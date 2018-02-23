@@ -121,6 +121,17 @@ target_compile_definitions(${PROJECT_NAME} PRIVATE
 							MCUBOOT_USE_FLASH_AREA_GET_SECTORS
 							MBEDTLS_CONFIG_FILE="config-boot.h"
 						)
+if (BL1)
+	target_compile_definitions(${PROJECT_NAME} PRIVATE
+								BL1
+							)
+endif()
+
+if (BL2_NO_SWAP)
+	target_compile_definitions(${PROJECT_NAME} PRIVATE
+								MCUBOOT_NO_SWAP
+							)
+endif()
 
 #Finally let cmake system apply changes after the whole project is defined.
 embedded_project_end(${PROJECT_NAME})
