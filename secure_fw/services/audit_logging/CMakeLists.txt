@@ -62,4 +62,8 @@ add_dependencies(tfm_audit ${MBEDTLS_TARGET_NAME}_install)
 #Ask the compiler to merge the mbedtls and the audit logging libraries.
 compiler_merge_library(DEST tfm_audit LIBS "${MBEDTLS_INSTALL_DIR}/lib/${CMAKE_STATIC_LIBRARY_PREFIX_C}mbedcrypto${CMAKE_STATIC_LIBRARY_SUFFIX_C}")
 
+#Set common compiler and linker flags
+config_setting_shared_compiler_flags(tfm_audit)
+config_setting_shared_linker_flags(tfm_audit)
+
 embedded_project_end(tfm_audit)
