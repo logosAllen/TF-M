@@ -13,7 +13,7 @@
 #include "uart_stdout.h"
 #include "secure_utilities.h"
 #include "secure_fw/spm/spm_api.h"
-
+#include "target_cfg.h"
 /*
  * Avoids the semihosting issue
  * FixMe: describe 'semihosting issue'
@@ -58,6 +58,9 @@ REGION_DECLARE(Image$$, TFM_UNPRIV_SCRATCH, $$ZI$$Limit);
 #define All_SEL_STATUS (SPNIDEN_SEL_STATUS | SPIDEN_SEL_STATUS | \
                         NIDEN_SEL_STATUS | DBGEN_SEL_STATUS)
 
+/* Get NS code region */
+extern const struct memory_region_limits memory_regions;
+
 void configure_debug_registers(void)
 {
     volatile struct sysctrl_t *sys_ctrl =
@@ -96,15 +99,16 @@ void configure_debug_registers(void)
 void configure_ns_code(void)
 {
     /* SCB_NS.VTOR points to the Non-secure vector table base address */
-    SCB_NS->VTOR = (NS_CODE_START);
+    SCB_NS->VTOR = memory_regions.non_secure_code_start;
 
     /* Setups Main stack pointer of the non-secure code */
-    uint32_t ns_msp = *((uint32_t *)(NS_CODE_START));
+    uint32_t ns_msp = *((uint32_t *)memory_regions.non_secure_code_start);
 
     __TZ_set_MSP_NS(ns_msp);
 
     /* The entry contains address of the Reset_handler (CMSIS-CORE) function */
-    uint32_t entry_ptr = *((uint32_t *)(NS_CODE_START + 4));
+    uint32_t entry_ptr = *((uint32_t *)(memory_regions.non_secure_code_start
+                                        + 4));
 
     /* Clears LSB of the function address to indicate the function-call
      * will perform the switch from secure to non-secure
