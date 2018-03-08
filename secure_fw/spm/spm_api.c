@@ -15,6 +15,7 @@
 #include "tfm_api.h"
 #include "mpu_armv8m_drv.h"
 #include "region_defs.h"
+#include "target_cfg.h"
 #include "secure_fw/core/tfm_core.h"
 
 struct spm_partition_db_t g_spm_partition_db = {0,};
@@ -30,6 +31,9 @@ struct spm_partition_db_t g_spm_partition_db = {0,};
 
 /* This should move to platform retarget */
 struct mpu_armv8m_dev_t dev_mpu_s = { MPU_BASE };
+
+/* Get veneer region to configure MPU */
+extern const struct memory_region_limits memory_regions;
 
 typedef enum {
     TFM_INIT_FAILURE,
@@ -144,14 +148,15 @@ REGION_DECLARE(Image$$, TFM_UNPRIV_SCRATCH, $$ZI$$Limit);
 
 enum spm_err_t tfm_spm_mpu_init(void)
 {
-    mpu_armv8m_clean(&dev_mpu_s);
-
     struct mpu_armv8m_region_cfg_t region_cfg;
+
+    mpu_armv8m_clean(&dev_mpu_s);
 
     /* Veneer region */
     region_cfg.region_nr = MPU_REGION_VENEERS;
-    region_cfg.region_base = CMSE_VENEER_REGION_START;
-    region_cfg.region_limit = CMSE_VENEER_REGION_LIMIT;
+    region_cfg.region_base  = memory_regions.veneer_base;
+    region_cfg.region_limit = memory_regions.veneer_limit;
+
     region_cfg.attr_access = MPU_ARMV8M_AP_RO_PRIV_UNPRIV;
     region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
     region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_OK;
@@ -232,8 +237,8 @@ static enum spm_err_t tfm_spm_set_share_region(
             res = SPM_ERR_OK;
             break;
         case TFM_BUFFER_SHARE_NS_CODE:
-            region_cfg.region_base = NS_CODE_START;
-            region_cfg.region_limit = NS_CODE_LIMIT;
+            region_cfg.region_base = memory_regions.non_secure_partition_base;
+            region_cfg.region_limit = memory_regions.non_secure_partition_limit;
             /* Only allow read access to NS code region and keep
              * exec.never attribute
              */
