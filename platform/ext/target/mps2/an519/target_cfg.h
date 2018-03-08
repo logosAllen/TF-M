@@ -42,6 +42,22 @@ enum ppc_bank_e
 };
 
 /**
+ * \brief Store the addresses of memory regions
+ */
+struct memory_region_limits {
+    uint32_t non_secure_code_start;
+    uint32_t non_secure_partition_base;
+    uint32_t non_secure_partition_limit;
+    uint32_t veneer_base;
+    uint32_t veneer_limit;
+#ifdef BL2
+    uint32_t secondary_partition_base;
+    uint32_t secondary_partition_limit;
+#endif /* BL2 */
+};
+
+
+/**
  * \brief BusFault, UsageFault, MemManageFault and SecureFault
  *        are not present on AN519 so the body of this function
  *        is empty
@@ -56,7 +72,7 @@ void enable_fault_handlers(void);
 void nvic_interrupt_target_state_cfg();
 
 /**
- * \brief This function enable the interrupts associated
+ * \brief This function enables the interrupts associated
  *        to the secure peripherals (plus MPC and PPC)
  */
 void nvic_interrupt_enable();
