@@ -97,8 +97,6 @@
 
 /* CMSE Veneers region */
 #define CMSE_VENEER_REGION_START  (S_CODE_LIMIT + 1)
-#define CMSE_VENEER_REGION_LIMIT  (CMSE_VENEER_REGION_START + \
-                                   CMSE_VENEER_REGION_SIZE - 1)
 
 /* Non-secure regions */
 #define NS_IMAGE_PRIMARY_AREA_OFFSET \
