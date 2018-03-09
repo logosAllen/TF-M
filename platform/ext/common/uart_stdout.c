@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017 ARM Limited
+ * Copyright (c) 2017-2018 ARM Limited
  *
  * Licensed under the Apace License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -38,6 +38,15 @@ __attribute__ ((weak)) int fputc(int ch, FILE *f) {
 
     /* Return character written */
     return ch;
+}
+
+int _write(int fd, char * str, int len)
+{
+    for (int i = 0; i < len; i++)
+    {
+        uart_putc(str[i]);
+    }
+    return len;
 }
 
 extern struct arm_uart_dev_t ARM_UART0_DEV_S, ARM_UART0_DEV_NS;
