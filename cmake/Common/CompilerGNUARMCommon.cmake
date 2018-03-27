@@ -157,8 +157,8 @@ function(compiler_merge_library)
 	##Find the cmake script doing the merge.
 	find_file(_MERGE_SCRIPT "GNUArMerge.cmake" PATHS ${CMAKE_MODULE_PATH} PATH_SUFFIXES Common NO_DEFAULT_PATH)
 
- 	#Now add a custom command for each source library to our custom target to
- 	#merge into the destination.
+	#Now add a custom command for each source library to our custom target to
+	#merge into the destination.
 	foreach(SRC_LIB ${_LIBS})
 		get_filename_component(_SRC_LIB_NAME "${SRC_LIB}"  NAME)
 		add_custom_command(TARGET ${_DEST} POST_BUILD
