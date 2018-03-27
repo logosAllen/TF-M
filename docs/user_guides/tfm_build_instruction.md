@@ -28,12 +28,12 @@ git clone https://github.com/ARM-software/CMSIS_5.git -b 5.2.0
 cd trusted-firmware-m
 mkdir cmake_build
 cd cmake_build
-cmake ../ -G"Unix Makefiles" -DTARGET_PLATFORM=AN521
+cmake ../ -G"Unix Makefiles" -DTARGET_PLATFORM=AN521 -DCOMPILER=ARMCLANG
 make
 ```
 
 ### Concept of build config files
-The build configuration for TF-M is provided to the build system by two
+The build configuration for TF-M is provided to the build system by three
 different components:
 
 * The way applications are built is specified by providing one of the
@@ -44,6 +44,11 @@ cmake command. (See examples below.)
 * The target platform can be specified by adding the
 `-DTARGET_PLATFORM=<target platform name>` option to the cmake command (See
   examples below.)
+* The compiler toolchain to be used for the build must be specified by adding
+the `-DCOMPILER=<compiler name>` option to the cmake command (See examples
+below.) The possible values are
+    - ARMCLANG
+    - GNUARM
 
 *Note* For all the applications we build the level 2 bootloader
 
@@ -61,7 +66,7 @@ cd <TF-M base folder>
 cd trusted-firmware-m
 mkdir cmake_test
 cd cmake_test
-cmake -G"Unix Makefiles" -DPROJ_CONFIG=`readlink -f ../ConfigRegression.cmake` -DTARGET_PLATFORM=AN521 ../
+cmake -G"Unix Makefiles" -DPROJ_CONFIG=`readlink -f ../ConfigRegression.cmake` -DTARGET_PLATFORM=AN521 -DCOMPILER=ARMCLANG ../
 make
 ```
 
@@ -72,7 +77,7 @@ cd <TF-M base folder>
 cd trusted-firmware-m
 mkdir cmake_test
 cd cmake_test
-cmake -G"Unix Makefiles" -DPROJ_CONFIG=`cygpath -m ../ConfigRegression.cmake` -DTARGET_PLATFORM=AN521 ../
+cmake -G"Unix Makefiles" -DPROJ_CONFIG=`cygpath -m ../ConfigRegression.cmake` -DTARGET_PLATFORM=AN521 -DCOMPILER=ARMCLANG ../
 make
 ```
 
@@ -84,14 +89,14 @@ system can export these files using "install" target in to a single folder.
 *On Windows*
 
 ```
-cmake -G"Unix Makefiles" -DPROJ_CONFIG=`cygpath -m ../ConfigRegression.cmake` -DTARGET_PLATFORM=AN521 ../
+cmake -G"Unix Makefiles" -DPROJ_CONFIG=`cygpath -m ../ConfigRegression.cmake` -DTARGET_PLATFORM=AN521 -DCOMPILER=ARMCLANG ../
 make install
 ```
 
 *On Linux*
 
 ```
-cmake -G"Unix Makefiles" -DPROJ_CONFIG=`readlink -f ../ConfigRegression.cmake` -DTARGET_PLATFORM=AN521 ../
+cmake -G"Unix Makefiles" -DPROJ_CONFIG=`readlink -f ../ConfigRegression.cmake` -DTARGET_PLATFORM=AN521 -DCOMPILER=ARMCLANG ../
 make install
 ```
 
