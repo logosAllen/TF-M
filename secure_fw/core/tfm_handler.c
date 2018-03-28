@@ -122,6 +122,7 @@ __attribute__((naked)) void SVC_Handler(void)
 __attribute__((naked)) void SVC_Handler(void)
 {
     __ASM(
+    ".syntax unified\n"
     "MOVS    r0, #4\n"  /* Check store SP in thread mode to r0 */
     "MOV     r1, lr\n"
     "TST     r0, r1\n"
