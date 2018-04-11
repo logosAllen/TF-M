@@ -2,7 +2,7 @@
 
 Contributions to TF-M project need to follow the process below.
 
-`Note` Please contact [Maintainers](../maintainers.md) for any questions.
+`Note` Please contact [Maintainers](./maintainers.md) for any questions.
 
 - Create an issue in http://issues.trustedfirmware.org
   to keep others informed about your ongoing work.
@@ -13,13 +13,13 @@ Contributions to TF-M project need to follow the process below.
 - Update relevant documentation.
 - Test your changes and add details to the commit description.
 - Add the issue number and details to commit description as well.
-- The code is accepted under [DCO](../dco.txt), Developer Certificate
+- The code is accepted under [DCO](./dco.txt), Developer Certificate
   of Origin, so you must add following fields to your commit description.
   ```
   Author: Full Name <email address>
   Signed-off-by: Full Name <email address>
 
-  Note: Sign off authority needs to adhere to the [DCO](../dco.txt) rules.
+  Note: Sign off authority needs to adhere to the [DCO](./dco.txt) rules.
   ```
 - You may add other fields in the commit message.
 - Submit your patch for review at http://review.trustedfirmware.org
