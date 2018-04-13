@@ -78,11 +78,11 @@ install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/framework/integ_test.h
 				${CMAKE_CURRENT_SOURCE_DIR}/interface/include/svc_core_test_ns.h
 				${CMAKE_CURRENT_SOURCE_DIR}/suites/sst/non_secure/os_wrapper.h
 				${CMAKE_CURRENT_SOURCE_DIR}/interface/include/sst_test_service_svc.h
-		DESTINATION tfm/test/inc)
+		DESTINATION export/tfm/test/inc)
 
 install(TARGETS tfm_non_secure_tests
-		DESTINATION tfm/test/lib
-		PUBLIC_HEADER DESTINATION tfm/test/inc)
+		DESTINATION export/tfm/test/lib
+		PUBLIC_HEADER DESTINATION export/tfm/test/inc)
 
 
 embedded_project_end(tfm_non_secure_tests)
