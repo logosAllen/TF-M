@@ -9,7 +9,19 @@
 #include "tfm_ss_core_test_2.h"
 #include "tfm_api.h"
 #include "tfm_secure_api.h"
+#include "spm_partition_defs.h"
 #include "test/test_services/tfm_core_test/core_test_defs.h"
+
+/* Don't initialise caller_partition_id_zi and expect it to be linked in the
+ * zero-initialised data area
+ */
+static int32_t caller_client_id_zi;
+
+/* Initialise caller_partition_id_rw and expect it to be linked in the
+ * read-write data area
+ */
+static int32_t caller_client_id_rw = 0x89abcdefu;
+
 
 /* FIXME: Add a testcase to test that a failed init makes the secure partition
  * closed, and none of its functions can be called.
@@ -22,6 +34,44 @@ int32_t core_test_2_init(void)
 
 int32_t spm_core_test_2_slave_service(void)
 {
+    return TFM_SUCCESS;
+}
+
+int32_t spm_core_test_2_check_caller_client_id(void)
+{
+    int32_t caller_client_id_stack = ~0x00u;
+    int ret;
+
+    caller_client_id_zi = ~0x00u;
+
+    /* test with invalid output pointers */
+    ret = tfm_core_get_caller_client_id((int32_t *) 0x0);
+    if (ret != TFM_ERROR_INVALID_PARAMETER) {
+        return CORE_TEST_ERRNO_TEST_FAULT;
+    }
+
+    ret = tfm_core_get_caller_client_id((int32_t *) 0xFFF12000);
+    if (ret != TFM_ERROR_INVALID_PARAMETER) {
+        return CORE_TEST_ERRNO_TEST_FAULT;
+    }
+
+    /* test with valid output pointers */
+    ret = tfm_core_get_caller_client_id(&caller_client_id_zi);
+    if (ret != TFM_SUCCESS || caller_client_id_zi != TFM_SP_CORE_TEST_ID) {
+        return CORE_TEST_ERRNO_TEST_FAULT;
+    }
+
+    ret = tfm_core_get_caller_client_id(&caller_client_id_rw);
+    if (ret != TFM_SUCCESS || caller_client_id_rw != TFM_SP_CORE_TEST_ID) {
+        return CORE_TEST_ERRNO_TEST_FAULT;
+    }
+
+    ret = tfm_core_get_caller_client_id(&caller_client_id_stack);
+    if (ret != TFM_SUCCESS ||
+            caller_client_id_stack != TFM_SP_CORE_TEST_ID) {
+        return CORE_TEST_ERRNO_TEST_FAULT;
+    }
+
     return TFM_SUCCESS;
 }
 
