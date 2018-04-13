@@ -81,8 +81,8 @@ install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/framework/integ_test.h
 		DESTINATION tfm/test/inc)
 
 install(TARGETS tfm_non_secure_tests
-		DESTINATION tfm/test/lib
-		PUBLIC_HEADER DESTINATION tfm/test/inc)
+		DESTINATION export/tfm/test/lib
+		PUBLIC_HEADER DESTINATION export/tfm/test/inc)
 
 
 embedded_project_end(tfm_non_secure_tests)
