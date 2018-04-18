@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c357454a_fc6ce420",
+        "filename": "platform/ext/target/musca_a/Device/Include/system_core_musca.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2018-04-18T08:07:03Z",
+      "side": 1,
+      "message": "I would expect that __CM33_REV has identical value if the comment is identical in line 23 and line 44. Why does a different define value correspond to the same Core revision comment?",
+      "revId": "0853dbca172580c73d81c23c4a26b448e3fd37ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a975e952_f58f4ab4",
+        "filename": "platform/ext/target/musca_a/Device/Source/armclang/musca_s.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2018-04-18T08:07:03Z",
+      "side": 1,
+      "message": "This naming convention is not in line with that used by other targets and would fail to build with TFM_LVL \u003d\u003d 3 option",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 24
+      },
+      "revId": "0853dbca172580c73d81c23c4a26b448e3fd37ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e73bf0e9_8fea2e27",
+        "filename": "platform/ext/target/musca_a/Device/Source/armclang/musca_s.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2018-04-18T08:07:03Z",
+      "side": 1,
+      "message": "What is tfm_utils? This seems not to match any other scatter file and there does not seem to be a target-specific reason to diverge.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 5
+      },
+      "revId": "0853dbca172580c73d81c23c4a26b448e3fd37ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
