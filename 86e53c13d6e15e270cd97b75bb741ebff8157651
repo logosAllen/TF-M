@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5200e52c_7a9ef044",
+        "filename": "platform/ext/target/mps2/an521/gcc/startup_cmsdk_mps2_an521_bl2.S",
+        "patchSetId": 7
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-05-02T11:52:33Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "303b4910_b19895ef",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 31
+      },
+      "revId": "86e53c13d6e15e270cd97b75bb741ebff8157651",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ace09cac_f8b33ae6",
         "filename": "platform/ext/target/mps2/an521/gcc/startup_cmsdk_mps2_an521_bl2.S",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2018-04-27T08:41:05Z",
       "side": 1,
       "message": "This should be part of the `def_irq_default_handler` macro below to ensue the proper address of handlers. Please move it to line 300.",
+      "range": {
+        "startLine": 294,
+        "startChar": 4,
+        "endLine": 294,
+        "endChar": 15
+      },
+      "revId": "86e53c13d6e15e270cd97b75bb741ebff8157651",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60aaca0b_ca33aa0c",
+        "filename": "platform/ext/target/mps2/an521/gcc/startup_cmsdk_mps2_an521_bl2.S",
+        "patchSetId": 7
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-05-02T11:52:33Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "ace09cac_f8b33ae6",
       "range": {
         "startLine": 294,
         "startChar": 4,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "71a0eef5_bfa69262",
+        "filename": "platform/ext/target/mps2/an521/gcc/startup_cmsdk_mps2_an521_bl2.S",
+        "patchSetId": 7
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-05-02T11:52:33Z",
+      "side": 1,
+      "message": "No they wont. Symbols have to be declared with \n\u0027.global symbol\u0027 or \u0027.globl symbol\u0027 \nto make them visible to the linker.",
+      "parentUuid": "9613d175_20ae47bd",
+      "range": {
+        "startLine": 324,
+        "startChar": 4,
+        "endLine": 385,
+        "endChar": 43
+      },
+      "revId": "86e53c13d6e15e270cd97b75bb741ebff8157651",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db24d824_0c30b90c",
         "filename": "platform/ext/target/mps2/an521/gcc/startup_cmsdk_mps2_an521_ns.S",
         "patchSetId": 7
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "87e78933_bbad8017",
+        "filename": "platform/ext/target/mps2/an521/gcc/startup_cmsdk_mps2_an521_ns.S",
+        "patchSetId": 7
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-05-02T11:52:33Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "db24d824_0c30b90c",
+      "range": {
+        "startLine": 286,
+        "startChar": 4,
+        "endLine": 286,
+        "endChar": 15
+      },
+      "revId": "86e53c13d6e15e270cd97b75bb741ebff8157651",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9caaa44_2bc2d08c",
         "filename": "platform/ext/target/mps2/an521/gcc/startup_cmsdk_mps2_an521_s.S",
         "patchSetId": 7
@@ -105,6 +201,30 @@
       "writtenOn": "2018-04-27T08:41:05Z",
       "side": 1,
       "message": "This should be part of the `def_irq_default_handler` macro below to ensue the proper address of handlers. Please move it to line 295.",
+      "range": {
+        "startLine": 289,
+        "startChar": 4,
+        "endLine": 289,
+        "endChar": 15
+      },
+      "revId": "86e53c13d6e15e270cd97b75bb741ebff8157651",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bc760fa_3c560d3f",
+        "filename": "platform/ext/target/mps2/an521/gcc/startup_cmsdk_mps2_an521_s.S",
+        "patchSetId": 7
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-05-02T11:52:33Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "d9caaa44_2bc2d08c",
       "range": {
         "startLine": 289,
         "startChar": 4,
