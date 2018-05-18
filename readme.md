@@ -51,6 +51,10 @@ limited testing`.
 
 ### In progress
 
+* GCC support for:
+	* CoreTest configuration for AN521
+	* AN519
+	* Musca test chip board
 * Ongoing and incremental support for PSA features.
 	* Level 3 PSA isolation
 	* PSA Crypto API support
