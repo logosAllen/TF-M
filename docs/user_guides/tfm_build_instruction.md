@@ -44,18 +44,18 @@ cmake command. (See examples below.)
 * The target platform can be specified by adding the
 `-DTARGET_PLATFORM=<target platform name>` option to the cmake command (See
   examples below.)
-* Platforms currently supported
-  * Cortex-M33 SSE-200 subsystem for MPS2+ (AN521)
-  `-DTARGET_PLATFORM=AN521`
-  * Cortex-M23 IoT Kit subsystem for MPS2+ (AN519)
-    `-DTARGET_PLATFORM=AN519`
-  * Musca-A1 test chip board (Cortex-M33 SSE-200 subsystem)
-    `-DTARGET_PLATFORM=MUSCA_A`
 * The compiler toolchain to be used for the build must be specified by adding
 the `-DCOMPILER=<compiler name>` option to the cmake command (See examples
 below.) The possible values are
     - ARMCLANG
     - GNUARM
+* Platforms currently supported
+  * Cortex-M33 SSE-200 subsystem for MPS2+ (AN521)
+    `-DTARGET_PLATFORM=AN521` with ARMCLANG and GNUARM
+  * Cortex-M23 IoT Kit subsystem for MPS2+ (AN519)
+    `-DTARGET_PLATFORM=AN519` with ARMCLANG
+  * Musca-A1 test chip board (Cortex-M33 SSE-200 subsystem)
+    `-DTARGET_PLATFORM=MUSCA_A` with ARMCLANG
 
 *Note* For all the applications we build the level 2 bootloader
 
