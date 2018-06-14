@@ -8,11 +8,15 @@
 #ifndef __TFM_API_H__
 #define __TFM_API_H__
 
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
+#include <stddef.h>
 #include <stdint.h>
+
+#include "interface/include/psa_client.h"
 
 #define TFM_INVALID_CLIENT_ID 0
 
