@@ -40,6 +40,16 @@
         "name": "MUSCA secure ld file",
         "short_name": "musca_s.ld",
         "output": "platform/ext/target/musca_a/Device/Source/gcc/musca_s.ld"
+    },
+    {
+        "name": "Secure Veneers C file",
+        "short_name": "tfm_veneers_c",
+        "output": "secure_fw/ns_callable/tfm_veneers.c"
+    },
+    {
+        "name": "Secure Veneers H file",
+        "short_name": "tfm_veneers_h",
+        "output": "interface/include/tfm_veneers.h"
     }
   ]
 }
