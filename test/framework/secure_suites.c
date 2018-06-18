@@ -12,7 +12,6 @@
 /* Service specific includes */
 #include "test/suites/sst/secure/sst_tests.h"
 #include "test/suites/audit/secure/audit_s_tests.h"
-#include "test/suites/invert/secure/invert_s_tests.h"
 #include "test/suites/crypto/secure/crypto_s_tests.h"
 
 #include "secure_fw/services/secure_storage/sst_object_system.h"
@@ -40,12 +39,6 @@ static struct test_suite_t test_suites[] = {
 
     /* Crypto test cases */
     {&register_testsuite_s_crypto_interface, 0, 0, 0},
-
-#ifdef TFM_PARTITION_TEST_CORE
-    /* Secure invert test cases */
-    /* Note: since this is sample code, only run if test services are enabled */
-    {&register_testsuite_s_invert_interface, 0, 0, 0},
-#endif /* TFM_PARTITION_TEST_CORE*/
 #endif /* SERVICES_TEST_S */
 #endif /* TFM_LVL == 3 */
 };
