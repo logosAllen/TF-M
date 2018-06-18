@@ -15,6 +15,13 @@
 extern "C" {
 #endif
 
+struct tfm_core_test_call_args_t {
+    struct psa_invec *in_vec;
+    size_t in_len;
+    struct psa_outvec *out_vec;
+    size_t out_len;
+};
+
 /**
  * \brief Calls the secure function provided in \ref fn_ptr
  *
@@ -23,7 +30,8 @@ extern "C" {
  *
  * \return Returns value depending on fn_ptr.
  */
-int32_t tfm_core_test_call(void *fn_ptr, int32_t args[]);
+int32_t tfm_core_test_call(void *fn_ptr,
+                                        struct tfm_core_test_call_args_t *args);
 
 #ifdef __cplusplus
 }

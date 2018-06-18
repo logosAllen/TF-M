@@ -12,7 +12,6 @@
 /* Service specific includes */
 #include "test/suites/sst/non_secure/sst_ns_tests.h"
 #include "test/suites/audit/non_secure/audit_ns_tests.h"
-#include "test/suites/invert/non_secure/invert_ns_tests.h"
 #include "test/suites/core/non_secure/core_ns_tests.h"
 
 static struct test_suite_t test_suites[] = {
@@ -20,11 +19,6 @@ static struct test_suite_t test_suites[] = {
 #ifdef SERVICES_TEST_NS
     /* List test cases which compliant with level 3 isolation */
 
-#ifdef TFM_PARTITION_TEST_CORE
-    /* Non-secure invert test cases */
-    /* Note: since this is sample code, only run if test services are enabled */
-    {&register_testsuite_ns_invert_interface, 0, 0, 0},
-#endif
 #endif /* SERVICES_TEST_NS */
 
 #else /* TFM_LVL == 3 */
@@ -46,12 +40,6 @@ static struct test_suite_t test_suites[] = {
 
     /* Non-secure Audit Logging test cases */
     {&register_testsuite_ns_audit_interface, 0, 0, 0},
-
-#ifdef TFM_PARTITION_TEST_CORE
-    /* Non-secure invert test cases */
-    /* Note: since this is sample code, only run if test services are enabled */
-    {&register_testsuite_ns_invert_interface, 0, 0, 0},
-#endif
 #endif /* SERVICES_TEST_NS */
 #endif /* TFM_LVL == 3 */
 
