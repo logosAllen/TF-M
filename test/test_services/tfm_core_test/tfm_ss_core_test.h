@@ -14,6 +14,7 @@ extern "C" {
 
 #include <inttypes.h>
 #include <limits.h>
+#include "tfm_api.h"
 
 /**
  * \brief Tests whether the initialisation of the service was successful.
@@ -21,7 +22,8 @@ extern "C" {
  * \return Returns \ref CORE_TEST_ERRNO_SUCCESS on success, and
  *                 \ref CORE_TEST_ERRNO_SP_NOT_INITED on failure.
  */
-int32_t spm_core_test_sfn_init_success(void);
+int32_t spm_core_test_sfn_init_success(struct psa_invec *in_vec, size_t in_len,
+                                    struct psa_outvec *out_vec, size_t out_len);
 
 /**
  * \brief Tests what happens when a service calls itself directly.
@@ -30,19 +32,20 @@ int32_t spm_core_test_sfn_init_success(void);
  *
  * \return Returns \ref CORE_TEST_ERRNO_SUCCESS.
  */
-int32_t spm_core_test_sfn_direct_recursion(int32_t depth);
+int32_t spm_core_test_sfn_direct_recursion(
+                                    struct psa_invec *in_vec, size_t in_len,
+                                    struct psa_outvec *out_vec, size_t out_len);
 
 /**
  * \brief Entry point for multiple test cases to be executed on the secure side.
  *
- * \param[in] a  The id of the testcase.
- * \param[in] b  First parameter for testcase.
- * \param[in] c  Second parameter for testcase.
- * \param[in] d  Third parameter for testcase.
+ * \param[in] in_vec[0]   The id of the testcase.
+ * \param[in] in_vec[1]   Core test parameters
  *
  * \return Can return various error codes.
  */
-int32_t spm_core_test_sfn(int32_t tc, int32_t arg1, int32_t arg2, int32_t arg3);
+int32_t spm_core_test_sfn(struct psa_invec *in_vec, size_t in_len,
+                          struct psa_outvec *out_vec, size_t out_len);
 
 #ifdef __cplusplus
 }
