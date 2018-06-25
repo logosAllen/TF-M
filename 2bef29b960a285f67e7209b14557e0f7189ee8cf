@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe4f095d_a96ebe7d",
+        "filename": "bl2/ext/mcuboot/MCUBoot.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2018-06-25T17:36:37Z",
+      "side": 1,
+      "message": "Does this have to be indented so far over?  With 8-character tab stops, this pushes the code very far to the right.",
+      "range": {
+        "startLine": 43,
+        "startChar": 6,
+        "endLine": 43,
+        "endChar": 16
+      },
+      "revId": "2bef29b960a285f67e7209b14557e0f7189ee8cf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
