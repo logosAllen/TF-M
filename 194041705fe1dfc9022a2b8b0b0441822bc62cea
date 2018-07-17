@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a138a2b_2191fb67",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-07-17T08:21:28Z",
+      "side": 1,
+      "message": "target_cfg.h shouldn\u0027t be included from this file. We are moving in the direction that all platform specific information should be available to the Core through tfm_spm_hal.h.\nSo I would recommend creating a getter function for non_secure_code_start in tfm_spm_hal.h, and call that in this file. The implementation of the function can be in the platform specific tfm_spm_hal.h.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "194041705fe1dfc9022a2b8b0b0441822bc62cea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
