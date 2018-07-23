@@ -1,0 +1,303 @@
+#-------------------------------------------------------------------------------
+# Copyright (c) 2018, Arm Limited. All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+#
+#-------------------------------------------------------------------------------
+
+{
+    "test_list": [
+    {
+    "description": "Test no substitution",
+    "expect_exception": False,
+    "template": ["quickbrownfox"],
+    "db": {"a": "b", "c": "d"},
+    "expected": ["quickbrownfox"]
+    },
+    {
+    "description": "Test simple substitution",
+    "expect_exception": False,
+    "template": ["@@a@@"],
+    "db": {"a": "b", "c": "d"},
+    "expected": ["b"]
+    },
+    {
+    "expect_exception": False,
+    "template": ["@!GENERATOR_START!@", "@@a@@", "@!GENERATOR_END!@"],
+    "db": [{"a": "b", "c": "d"}, {"a": "x", "c": "x"}],
+    "expected": ["b", "x"]},
+    {
+    "expect_exception": False,
+    "template": ["@!GENERATOR_BLOCK_START!@", "@@a@@", "@!GENERATOR_BLOCK_END!@"],
+    "db": [{"a": "b", "c": "d"}, {"a": "x", "c": "x"}],
+    "expected": ["b", "x"]},
+    {
+    "expect_exception": False,
+    "template": [
+        "@!GENERATOR_DONOTEDIT_WARNING!@",
+        "@!GENERATOR_BLOCK_START!@",
+        "@!GENERATOR_DONOTEDIT_WARNING!@",
+        "@@a@@",
+        "@!GENERATOR_BLOCK_END!@"
+    ],
+    "db": [{"a": "b", "c": "d"}, {"a": "x", "c": "x"}],
+    "expected": [
+        "/*********** WARNING: This is an auto-generated file. Do not edit! ***********/\n",
+        "/*********** WARNING: This is an auto-generated file. Do not edit! ***********/\n",
+        "b",
+        "/*********** WARNING: This is an auto-generated file. Do not edit! ***********/\n",
+        "x"
+    ]},
+    {
+    "expect_exception": False,
+    "template": [
+        "@!GENERATOR_BLOCK_START!@",
+        "@!GENERATOR_ITERATION_COUNTER!@",
+        "@@a@@",
+        "@!GENERATOR_BLOCK_END!@"
+    ],
+    "db": [{"a": "b", "c": "d"}, {"a": "x", "c": "x"}],
+    "expected": [
+        "0",
+        "b",
+        "1",
+        "x"
+    ]},
+    {
+    "expect_exception": False,
+    "template": [
+        "@!GENERATOR_BLOCK_START!@",
+        "@!GENERATOR_IF!@ @@a@@",
+        "found",
+        "@!GENERATOR_ELSE!@",
+        "not found",
+        "@!GENERATOR_ENDIF!@",
+        "@!GENERATOR_BLOCK_END!@"
+    ],
+    "db": [{"a": "b", "c": "d"}, {"a": "x", "c": "x"}, {"q": "x", "c": "x"}],
+    "expected": [
+        "found",
+        "found",
+        "not found",
+    ]},
+    {
+    "expect_exception": False,
+    "template": [
+        "@!GENERATOR_BLOCK_START!@",
+        "@!GENERATOR_CONDITIONAL_START!@ @@a@@",
+        "found",
+        "@!GENERATOR_CONDITIONAL_ELSE!@",
+        "not found",
+        "@!GENERATOR_CONDITIONAL_END!@",
+        "@!GENERATOR_BLOCK_END!@"
+    ],
+    "db": [{"a": "b", "c": "d"}, {"a": "x", "c": "x"}, {"q": "x", "c": "x"}],
+    "expected": [
+        "found",
+        "found",
+        "not found",
+    ]},
+    {
+    "description": "Condition without block - true case",
+    "expect_exception": False,
+    "template": [
+        "@!GENERATOR_CONDITIONAL_START!@ @@a@@",
+        "found",
+        "@!GENERATOR_CONDITIONAL_ELSE!@",
+        "not found",
+        "@!GENERATOR_CONDITIONAL_END!@",
+    ],
+    "db": [{"a": "b", "c": "d"}, {"a": "x", "c": "x"}, {"q": "x", "c": "x"}],
+    "expected": [
+        "found",
+    ]},
+    {
+    "description": "Condition without block - else case",
+    "expect_exception": False,
+    "template": [
+        "@!GENERATOR_CONDITIONAL_START!@ @@p@@",
+        "found",
+        "@!GENERATOR_CONDITIONAL_ELSE!@",
+        "not found",
+        "@!GENERATOR_CONDITIONAL_END!@",
+    ],
+    "db": [{"a": "b", "c": "d"}, {"a": "x", "c": "x"}, {"q": "x", "c": "x"}],
+    "expected": [
+        "not found",
+    ]},
+    {
+    "description": "Unfinished block",
+    "expect_exception": True,
+    "template": [
+        "@!GENERATOR_BLOCK_START!@",
+        "@!GENERATOR_ITERATION_COUNTER!@",
+        "@@a@@",
+    ],
+    "db": [{"a": "b", "c": "d"}, {"a": "x", "c": "x"}],
+    "expected": []},
+    {
+    "description": "Unfinished If with else",
+    "expect_exception": True,
+    "template": [
+        "@!GENERATOR_CONDITIONAL_START!@ @@a@@",
+        "found",
+        "@!GENERATOR_CONDITIONAL_ELSE!@",
+        "not found",
+    ],
+    "db": [{"a": "b", "c": "d"}, {"a": "x", "c": "x"}, {"q": "x", "c": "x"}],
+    "expected": []},
+    {
+    "description": "Unfinished If without else",
+    "expect_exception": True,
+    "template": [
+        "@!GENERATOR_CONDITIONAL_START!@ @@a@@",
+        "found",
+    ],
+    "db": [{"a": "b", "c": "d"}, {"a": "x", "c": "x"}, {"q": "x", "c": "x"}],
+    "expected": []},
+    {
+    "description": "Unfinished If in a block",
+    "expect_exception": True,
+    "template": [
+        "@!GENERATOR_BLOCK_START!@",
+        "@!GENERATOR_CONDITIONAL_START!@ @@a@@",
+        "found",
+        "@!GENERATOR_CONDITIONAL_ELSE!@",
+        "not found",
+        "@!GENERATOR_BLOCK_END!@"
+    ],
+    "db": [{"a": "b", "c": "d"}, {"a": "x", "c": "x"}, {"q": "x", "c": "x"}],
+    "expected": []},
+    {
+    "description": "embedded if in true branch",
+    "expect_exception": False,
+    "template": [
+        "@!GENERATOR_BLOCK_START!@",
+        "@!GENERATOR_CONDITIONAL_START!@ @@a@@",
+        "found a",
+        "@!GENERATOR_IF!@ @@c@@",
+        "found c",
+        "@!GENERATOR_ENDIF!@",
+        "@!GENERATOR_CONDITIONAL_ELSE!@",
+        "not found a",
+        "@!GENERATOR_CONDITIONAL_END!@",
+        "@!GENERATOR_BLOCK_END!@",
+    ],
+    "db": [{"a": "b", "c": "d"}, {"a": "x"}, {"q": "x", "c": "x"}],
+    "expected": [
+    "found a",
+    "found c",
+    "found a",
+    "not found a"]},
+    {
+    "description": "embedded if with else in true branch",
+    "expect_exception": False,
+    "template": [
+        "@!GENERATOR_BLOCK_START!@",
+        "@!GENERATOR_CONDITIONAL_START!@ @@a@@",
+        "found a",
+        "@!GENERATOR_IF!@ @@c@@",
+        "found c",
+        "@!GENERATOR_ELSE!@",
+        "not found c",
+        "@!GENERATOR_ENDIF!@",
+        "@!GENERATOR_CONDITIONAL_ELSE!@",
+        "not found a",
+        "@!GENERATOR_CONDITIONAL_END!@",
+        "@!GENERATOR_BLOCK_END!@",
+    ],
+    "db": [{"a": "b", "c": "d"}, {"a": "x"}, {"q": "x", "c": "x"}],
+    "expected": [
+    "found a",
+    "found c",
+    "found a",
+    "not found c",
+    "not found a"]},
+    {
+    "description": "embedded if in else branch",
+    "expect_exception": False,
+    "template": [
+        "@!GENERATOR_BLOCK_START!@",
+        "@!GENERATOR_CONDITIONAL_START!@ @@a@@",
+        "found a",
+        "@!GENERATOR_CONDITIONAL_ELSE!@",
+        "not found a",
+        "@!GENERATOR_IF!@ @@c@@",
+        "found c",
+        "@!GENERATOR_ENDIF!@",
+        "@!GENERATOR_CONDITIONAL_END!@",
+        "@!GENERATOR_BLOCK_END!@",
+    ],
+    "db": [{"a": "b", "c": "d"}, {"a": "x"}, {"q": "x", "c": "x"}],
+    "expected": [
+    "found a",
+    "found a",
+    "not found a",
+    "found c"]},
+    {
+    "description": "embedded if with else in else branch",
+    "expect_exception": False,
+    "template": [
+        "@!GENERATOR_BLOCK_START!@",
+        "@!GENERATOR_CONDITIONAL_START!@ @@a@@",
+        "found a",
+        "@!GENERATOR_CONDITIONAL_ELSE!@",
+        "not found a",
+        "@!GENERATOR_IF!@ @@c@@",
+        "found c",
+        "@!GENERATOR_ELSE!@",
+        "not found c",
+        "@!GENERATOR_ENDIF!@",
+        "@!GENERATOR_CONDITIONAL_END!@",
+        "@!GENERATOR_BLOCK_END!@",
+    ],
+    "db": [{"a": "b", "c": "d"}, {"a": "x"}, {"q": "x", "c": "x"}, {"q": "x", "z": "x"}],
+    "expected": [
+    "found a",
+    "found a",
+    "not found a",
+    "found c",
+    "not found a",
+    "not found c"]},
+    {
+    "description": "embedded blocks",
+    "expect_exception": True,
+    "template": [
+        "@!GENERATOR_BLOCK_START!@",
+        "@!GENERATOR_CONDITIONAL_START!@ @@a@@",
+        "@!GENERATOR_BLOCK_START!@",
+        "@@c@@",
+        "@!GENERATOR_BLOCK_END!@",
+        "found",
+        "@!GENERATOR_CONDITIONAL_ELSE!@",
+        "not found",
+        "@!GENERATOR_CONDITIONAL_END!@",
+        "@!GENERATOR_BLOCK_END!@"
+    ],
+    "db": [{"a": "b", "c": "d"}, {"a": "x", "c": "x"}, {"q": "x", "c": "x"}],
+    "expected": []},
+    {
+    "description": "multiple blocks",
+    "expect_exception": False,
+    "template": [
+        "@!GENERATOR_BLOCK_START!@",
+        "@!GENERATOR_CONDITIONAL_START!@ @@a@@",
+        "found",
+        "@!GENERATOR_CONDITIONAL_ELSE!@",
+        "not found",
+        "@!GENERATOR_CONDITIONAL_END!@",
+        "@!GENERATOR_BLOCK_END!@",
+        "@!GENERATOR_BLOCK_START!@",
+        "@@c@@",
+        "@!GENERATOR_BLOCK_END!@",
+    ],
+    "db": [{"a": "b", "c": "d"}, {"a": "x", "c": "x"}, {"q": "x", "c": "x"}],
+    "expected": [
+    "found",
+    "found",
+    "not found",
+    "d",
+    "x",
+    "x"]},
+    ]
+}

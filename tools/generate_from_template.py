@@ -5,111 +5,380 @@
 #
 #-------------------------------------------------------------------------------
 
-from __future__ import unicode_literals
-import os, re, io
-from keyword_substitution import keyword_substitute, Verbosity, log_print, REkeychain
+"""Generate from template
 
-VERBOSITY = Verbosity.warning
-log_print(Verbosity.debug, "Setting verbosity to", VERBOSITY, verbosity=VERBOSITY)
+This module parses a template file, does the necessary subsitutions based on a
+database, and returns the substituted file content.
 
-controlsymbol = "@!GENERATOR"
-controlblockstart = "@!GENERATOR_BLOCK_START!@"
-controlblockend = "@!GENERATOR_BLOCK_END!@"
-controlconditionstart = "@!GENERATOR_CONDITIONAL_START!@"
-controlconditionelse = "@!GENERATOR_CONDITIONAL_ELSE!@"
-controlconditionend = "@!GENERATOR_CONDITIONAL_END!@"
-control_print_iteration_counter = "@!GENERATOR_ITERATION_COUNTER!@"
-control_print_donotedit_warning = "@!GENERATOR_DONOTEDIT_WARNING!@"
+The entry point of the file is the
 
-donotedit_warning = "/*********** " + \
-                    "WARNING: This is an auto-generated file. Do not edit!" + \
-                    " ***********/\n"
+    generate_from_template_file(database, file_list)
+
+See the function's documentation for details.
+"""
 
 # All operations assume tf-m repo root as active working directory
 
+from __future__ import unicode_literals
+import io
+import re
+from enum import Enum
+from keyword_substitution import keyword_substitute, Verbosity
+from keyword_substitution import log_print, REkeychain
+
+__all__ = ["generate_from_template_file"]
+
+VERBOSITY = Verbosity.warning
+log_print(Verbosity.debug, "Setting verbosity to", \
+                                                 VERBOSITY, verbosity=VERBOSITY)
+
+class ControlType(Enum):
+    """The control types that can be used in a template"""
+    START = 1
+    END = 2
+    IF = 3
+    ELSE = 4
+    ENDIF = 5
+    DONOTEDIT_WARN = 6
+    ITER_COUNT = 7
+
+CONTROL_SYMBOL = "@!.*!@"
+# map control symbols to generators
+CONTROLS = {
+    "@!GENERATOR_START!@"             : ControlType.START,
+    "@!GENERATOR_IF!@"                : ControlType.IF,
+    "@!GENERATOR_DONOTEDIT_WARNING!@" : ControlType.DONOTEDIT_WARN,
+    "@!GENERATOR_ITERATION_COUNTER!@" : ControlType.ITER_COUNT,
+    # legacy controls
+    "@!GENERATOR_BLOCK_START!@"       : ControlType.START,
+    "@!GENERATOR_CONDITIONAL_START!@" : ControlType.IF,
+    }
+
+BLOCK_CONTROLS = {
+    "@!GENERATOR_END!@"               : ControlType.END,
+    # legacy controls
+    "@!GENERATOR_BLOCK_END!@"         : ControlType.END,
+}
+CONDITION_CONTROLS = {
+    "@!GENERATOR_ELSE!@"              : ControlType.ELSE,
+    "@!GENERATOR_ENDIF!@"             : ControlType.ENDIF,
+    # legacy controls
+    "@!GENERATOR_CONDITIONAL_ELSE!@"  : ControlType.ELSE,
+    "@!GENERATOR_CONDITIONAL_END!@"   : ControlType.ENDIF,
+}
+
+GENERATORS = {
+    ControlType.START          : "BlockGenerator",
+    ControlType.IF             : "ConditionGenerator",
+    ControlType.DONOTEDIT_WARN : "DonoteditWarningGenerator",
+    ControlType.ITER_COUNT     : "IterationCounterGenerator",
+}
+
+DONOTEDIT_WARNING = "/*********** " + \
+                    "WARNING: This is an auto-generated file. Do not edit!" + \
+                    " ***********/\n"
+
+def get_control_type(template, next_line, control_types):
+    """Return the type of control in a line
+
+    Keyword arguments:
+    template  -- The list of lines in the template file
+    next line -- the index of the line to be processed
+    control_types -- A dictionary assigning control types to control symbols
+    """
+    line = template[next_line]
+    matchobj = re.search(CONTROL_SYMBOL, line)
+    if matchobj:
+        match = matchobj.group(0)
+        try:
+            return control_types[match]
+        except KeyError:
+            return None
+    return None
+
 # Functions
-def substitute(manifest, line, MISSING_KEYS_ACTION):
-    outlist = keyword_substitute(manifest, line, MISSING_KEYS_ACTION)
-    outstring = ""
-    for outline in outlist:
-        outstring += ''.join(outline)
+def string_substitute(manifest, line, missing_keys_action):
+    """Return the substituted version of the provided line
+
+    Keyword arguments:
+    manifest            -- The database to do the substitution with. the
+                           database should not be of list type
+    line                -- The line to substitute
+    missing_keys_action -- The action to take in case of the key is missing from
+                           the database
+    """
+    if re.search(REkeychain, line):
+        outlist = keyword_substitute(manifest, line, missing_keys_action)
+        outstring = ""
+        for outline in outlist:
+            outstring += ''.join(outline)
+    else:
+        outstring = line
     log_print(Verbosity.info, outstring)
     return outstring
 
-def generate(db, outfile_name):
-    outfile = io.open(outfile_name, "w", newline='\n')
-    with io.open(outfile_name + '.template', "r") as template_file:
-        template = template_file.readlines()
+class Generator(object):
+    """The base generator class
 
-    output = []
-    blocks = []
-    blocklines = []
-    MISSING_KEYS_ACTION = 'replace False'
-    inblock = False
-    iteration_counter = 0
-    for lineno, line in enumerate(template):
-        if controlblockstart in line:
-            inblock = True
-            log_print(Verbosity.info, "Blockstart:", str(lineno))
-            blocklines = []
-        elif controlblockend in line:
-            inblock = False
-            iteration_counter = 0
-            log_print(Verbosity.info, "Blocklines:", str(blocklines))
-            for manifest in db:
-                ignore_line = False
-                for line in blocklines:
-                    if controlconditionstart in line:
-                        outstring = substitute(manifest, line, MISSING_KEYS_ACTION)
-                        if 'False' in outstring:
-                            log_print(Verbosity.info, "PRINT BLOCKED")
-                            ignore_line = True
-                    elif controlconditionend in line:
-                        log_print(Verbosity.info, "PRINT ENABLED")
-                        ignore_line = False
-                    elif controlconditionelse in line:
-                        log_print(Verbosity.info, "PRINT " + str(ignore_line))
-                        ignore_line = not ignore_line
-                    elif not ignore_line:
-                        if re.search(REkeychain, line):
-                            outstring = substitute(manifest, line, MISSING_KEYS_ACTION)
-                        else:
-                            outstring = line
-                        if control_print_iteration_counter in outstring:
-                            outstring = outstring.replace(
-                                            control_print_iteration_counter,
-                                            str(iteration_counter))
-                        elif controlsymbol in outstring:
-                            print "Invalid control symbol:", outstring
-                            print "exiting"
-                            exit(1)
-                        outfile.write(outstring)
-                iteration_counter += 1
-                # end for manifest in db
-            blocks.append(blocklines)
-        elif inblock:
-            # inside a generator block
-            # append line to blocklines to be processed by template generator
-            blocklines.append(line)
+    This class is the root of a generator hierarchy. It contains the entire
+    document that have to be substituted, once it is parsed with
+    process_template_lines.
+    Once the hierarchy is created, it is possible to create the substituted
+    document by calling the generate(...) method
+    """
+    iterator = 0
+    any_block_active = False
+
+
+    class GeneratorException(Exception):
+        """The exception thrown, in case of error"""
+        pass
+
+    def __init__(self):
+        self.generators = []
+
+    def _get_generator_class(self, template, next_line):
+        """create a generator class for the provided line
+
+        Keyword arguments:
+        template  -- The list of lines in the template file
+        next line -- the index of the line to be processed
+
+        This method returns the type of the generator that can process the
+        following line. If the line contains controls, a special generator is
+        returned. If not, LineGenerator is returned, which is simply a Generator
+        wrapper around a single line.
+        """
+        line = template[next_line]
+        matchobj = re.search(CONTROL_SYMBOL, line)
+        if matchobj:
+            match = matchobj.group(0)
+            try:
+                control_type = CONTROLS[match]
+                generator_class_name = GENERATORS[control_type]
+                class_obj = globals()[generator_class_name]
+            except KeyError:
+                raise self.GeneratorException(
+                    "Unexpected Generator control " + match + \
+                    " at line " + str(next_line+1))
+            return class_obj
+        return LineGenerator
+
+    def process_template_lines(self, template, next_line):
+        """Create the generator hierarchy based on the provided template file
+
+        Keyword arguments:
+        template  -- The list of lines in the template file
+        next_line -- The line to continue the processing with
+
+        This method creates an inner representation of the template document as
+        a hierarchy of generators. It returns the next line to be processed.
+        This method is overridden in all the child classes of this class.
+        """
+        self.generators = []
+
+        while next_line < len(template):
+            gen = self._get_generator_class(template, next_line)()
+            next_line = gen.process_template_lines(template, next_line)
+            self.generators.append(gen)
+        return next_line
+
+    def process_template(self, template):
+        """Create the generator hierarchy based on the provided template file
+
+        Keyword arguments:
+        template  -- The list of lines in the template file
+
+        This method creates an inner representation of the template document as
+        a hierarchy of generators.
+        """
+        Generator.any_block_active = False
+        self.process_template_lines(template, 0)
+
+    def generate(self, database, outlines):
+        """Generate the substituted document
+
+        Keyword arguments:
+        database       -- The database to do the substitution with
+        outlines -- The lines of the substituted document
+
+        This method is overridden in all the child classes of this class.
+        """
+        Generator.iterator = 0
+        for gen in self.generators:
+            gen.generate(database, outlines)
+
+class LineGenerator(Generator):
+    """Generator class to wrap a single line"""
+    def __init__(self):
+        Generator.__init__(self)
+        self.line = ""
+
+    def process_template_lines(self, template, next_line):
+        self.line = template[next_line]
+        return next_line+1
+
+    def generate(self, database, outlines):
+        substituted_line = string_substitute(
+            database, self.line, 'replace missing_key')
+        outlines.append(substituted_line)
+
+class BlockGenerator(Generator):
+    """Generator class to wrap a single block
+
+    Contains a list of generators that makes up this block
+    """
+    def __init__(self):
+        Generator.__init__(self)
+        self.generators = []
+
+    def process_template_lines(self, template, next_line):
+        if Generator.any_block_active:
+            raise self.GeneratorException(
+                "Embedded blocks are not allowed at line " + \
+                str(next_line+1))
+
+        Generator.any_block_active = True
+
+        next_line += 1 # skip the blockstart line
+        while next_line < len(template):
+            controltype = get_control_type(template, next_line, BLOCK_CONTROLS)
+            if controltype == ControlType.END:
+                Generator.any_block_active = False
+                return next_line+1
+
+            gen_class = self._get_generator_class(template, next_line)
+            gen = gen_class()
+            next_line = gen.process_template_lines(template, next_line)
+            self.generators.append(gen)
+        raise self.GeneratorException(
+            "Missing end of block at line " + \
+            str(next_line))
+
+
+    def generate(self, database, outlines):
+        Generator.iterator = 0
+        if isinstance(database, list):
+            # Expand list
+            for item in database:
+                for gen in self.generators:
+                    gen.generate(item, outlines)
+                Generator.iterator += 1
         else:
-            # outside a generator block
-            if control_print_donotedit_warning in line:
-                # print do not edit warning - Note: ignore rest of input line
-                line = donotedit_warning
-            elif control_print_iteration_counter in line:
-                # line contains an iteration counter request, replace with value
-                line = line.replace(control_print_iteration_counter, str(iteration_counter))
-            elif controlsymbol in line:
-                print "Invalid control symbol:", line
-                print "exiting"
-                exit(1)
-            outfile.write(line)
-    log_print(Verbosity.debug, "Blocks:" + str(blocks))
-    outfile.close()
-# def generate()
+            for gen in self.generators:
+                gen.generate(database, outlines)
 
-def generate_from_template_file(db, file_list):
-    for file in file_list:
-        outfile = file["output"]
-        print "Generating", outfile
-        generate(db, outfile)
+class ConditionGenerator(Generator):
+    """Generator class to wrap a single condition
+
+    Contains a string with the condition line to be evaluated in generation
+    phase, and two lists of generators, one for the 'true' branch, and one for
+    the 'else' branch.
+    """
+    def __init__(self):
+        Generator.__init__(self)
+        self.condition_line = ""
+        self.then_generators = []
+        self.else_generators = []
+
+    def process_template_lines(self, template, next_line):
+        else_active = False
+        self.condition_line = template[next_line]
+        next_line += 1
+        while next_line < len(template):
+            controltype = get_control_type(template, next_line, \
+                                           CONDITION_CONTROLS)
+
+            if controltype == ControlType.ELSE:
+                if else_active:
+                    raise self.GeneratorException(
+                        "Second else block is not allowed in line " + \
+                    str(next_line+1))
+                else_active = True
+                next_line += 1
+                continue
+
+            if controltype == ControlType.ENDIF:
+                return next_line+1
+
+            gen = self._get_generator_class(template, next_line)()
+            next_line = gen.process_template_lines(template, next_line)
+            if not else_active:
+                self.then_generators.append(gen)
+            else:
+                self.else_generators.append(gen)
+        raise self.GeneratorException(
+            "Missing end of condition at line " + \
+            str(next_line))
+
+
+    def generate(self, database, outlines):
+        if re.search(REkeychain, self.condition_line):
+            out_line = keyword_substitute(
+                database, self.condition_line, 'replace False')
+        else:
+            out_line = [re.split(r'\W+', self.condition_line)]
+#       if len(out_line) != 1:
+#           raise self.GeneratorException(
+#               "Ambiguous Generator conditional at line " + \
+#               self.GetLineNo(TemplateLine))
+        if 'False' in out_line[0]:
+            for gen in self.else_generators:
+                gen.generate(database, outlines)
+        else:
+            for gen in self.then_generators:
+                gen.generate(database, outlines)
+
+class DonoteditWarningGenerator(Generator):
+    """Generator class for the 'do not edit' warning"""
+    def __init__(self):
+        Generator.__init__(self)
+
+    def process_template_lines(self, template, next_line):
+        return next_line+1
+
+    def generate(self, database, outlines):
+        outlines.append(DONOTEDIT_WARNING)
+
+class IterationCounterGenerator(Generator):
+    """Generator class for the iteration count"""
+    def __init__(self):
+        Generator.__init__(self)
+        self.line = ""
+
+    def process_template_lines(self, template, next_line):
+        self.line = template[next_line]
+        return next_line+1
+
+    def generate(self, database, outlines):
+        # do substitution
+        outline = string_substitute(database, self.line, 'replace missing_key')
+        # line contains an iteration counter request, replace with value
+        match = re.search(CONTROL_SYMBOL, outline)
+        outline = outline.replace(match.group(0), str(Generator.iterator))
+        outlines.append(outline)
+
+def generate_from_template_file(database, file_list):
+    """substitute a list of files with the provided database.
+
+    Keyword arguments:
+    database  -- The database to do the substitution with
+    file_list -- The list of files to be substituted.
+
+    This method is the entry point for this module.
+    """
+    for template_file in file_list:
+        outfile_name = template_file["output"]
+        print "Generating", outfile_name
+        outfile = io.open(outfile_name, "w", newline='\n')
+        with io.open(outfile_name + '.template', "r") as template_file:
+            template = template_file.readlines()
+
+        generator = Generator()
+        generator.process_template(template)
+        out_lines = []
+        generator.generate(database, out_lines)
+        for line in out_lines:
+            outfile.write(line)
+        outfile.close()
+# def generate_from_template_file()
