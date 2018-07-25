@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02e1c7ab_eca41df5",
+        "filename": "interface/include/psa_crypto_extra.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000005
+      },
+      "writtenOn": "2018-07-25T14:39:19Z",
+      "side": 1,
+      "message": "Do we need this now?",
+      "revId": "e214413d21ed8e0f87c3d28daba4d3f1b38a8bbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70ddcc47_75449ebe",
+        "filename": "interface/include/psa_crypto_platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000005
+      },
+      "writtenOn": "2018-07-25T14:39:19Z",
+      "side": 1,
+      "message": "This bit will not work (that path is not there) - probably just remove for now.\nNot convinced a PSA API should have any dependency on MbedTLS anyway",
+      "revId": "e214413d21ed8e0f87c3d28daba4d3f1b38a8bbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4694b82_c036b69f",
+        "filename": "interface/include/psa_crypto_struct.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000005
+      },
+      "writtenOn": "2018-07-25T14:39:19Z",
+      "side": 1,
+      "message": "This will not work - is this entire header superfluous without MbedTLS?",
+      "revId": "e214413d21ed8e0f87c3d28daba4d3f1b38a8bbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd31c58d_391cd4ff",
+        "filename": "interface/include/psa_crypto_struct.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000005
+      },
+      "writtenOn": "2018-07-25T14:39:19Z",
+      "side": 1,
+      "message": "Are either of these Mbed defines ever going to be set?",
+      "revId": "e214413d21ed8e0f87c3d28daba4d3f1b38a8bbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
