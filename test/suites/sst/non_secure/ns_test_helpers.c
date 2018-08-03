@@ -9,6 +9,8 @@
 
 #include "os_wrapper.h"
 
+#include "tfm_ns_svc.h"
+
 #define SST_TEST_TASK_STACK_SIZE 2048
 
 struct test_task_t {
@@ -27,6 +29,8 @@ static uint32_t test_semaphore;
 static void test_task_runner(void *arg)
 {
     struct test_task_t *test = arg;
+
+    SVC(SVC_TFM_NSPM_REGISTER_CLIENT_ID);
 
     /* Call the test function */
     test->func(test->ret);

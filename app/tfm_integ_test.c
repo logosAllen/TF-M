@@ -218,6 +218,8 @@ static void mid_task(void *argument)
     osThreadState_t thread_pri_state;
     uint32_t idx;
 
+    SVC(SVC_TFM_NSPM_REGISTER_CLIENT_ID);
+
     thread_id_pri = *((osThreadId_t *)argument);
 
     /* go to sleep */
@@ -249,6 +251,8 @@ static void mid_task(void *argument)
 __attribute__((noreturn))
 static void pri_task(void *argument)
 {
+    SVC(SVC_TFM_NSPM_REGISTER_CLIENT_ID);
+
     /* go to sleep */
     osDelay(100U);
 
@@ -274,6 +278,8 @@ static void seq_task(void *argument)
                                   {.use_ns_lock=true, .timeout=osWaitForever};
     struct tfm_ns_lock_options ns_lock_opt_pri =
                                   {.use_ns_lock=true, .timeout=osWaitForever};
+
+    SVC(SVC_TFM_NSPM_REGISTER_CLIENT_ID);
 
     test_type = *((enum test_type *)argument);
 
