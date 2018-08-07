@@ -14,6 +14,18 @@ extern "C" {
 
 #include <stdint.h>
 
+#define TFM_INVALID_CLIENT_ID 0
+
+/**
+ * \brief returns whether the provided client is of a secure client
+ */
+#define TFM_CLIENT_ID_IS_S(client_id)  ((client_id)>0)
+
+/**
+ * \brief returns whether the provided client is of a non-secure client
+ */
+#define TFM_CLIENT_ID_IS_NS(client_id) ((client_id)<0)
+
 /* FixMe: sort out DEBUG compile option and limit return value options
  * on external interfaces */
 /* Note:
