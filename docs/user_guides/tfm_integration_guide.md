@@ -93,6 +93,9 @@ in `os_wrapper.h` contained in `<build_dir>/install/export/tfm/test/inc`. OS
 needs to provide the implementation of these wrappers to be able to run the
 tests.
 
+#### NS client Identification
+See [ns client identification documentation](tfm_ns_client_identification.md).
+
 --------------
 
 *Copyright (c) 2017-2018, Arm Limited. All rights reserved.*
