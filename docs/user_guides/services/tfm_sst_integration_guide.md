@@ -344,12 +344,38 @@ The SST service requires, from the non-secure side, a mechanism to retrieve
 a numerical ID associated to the running application/thread which performs
 the call to the SST service. That identifier is the one used to validate the
 access permissions against the requested asset.
-For API specification, please check:
-`interface/include/tfm_id_mngr.h`
 
-A stub implementation is provided in `interface/src/tfm_id_mngr_dummy.c`
+The ID of the current application/thread is known by TF-M, and the SST service
+queries the ID of the currently running client via a dedicated API.
 
-The system integrators **must** implement the non-secure ID manager based on
+The identity of secure clients can be tracked by TF-M core, because it also
+manages the contexts of the partitions. However to differentiate NS clients, it
+relies on the services provided by the NS OS.
+
+Tracking of context changes are possible by relying on the NS OS calling the
+Thread Context Management for Armv8-M TrustZone APIs, as described
+[here](https://www.keil.com/pack/doc/CMSIS/Core/html/group__context__trustzone__functions.html)
+
+However TF-M needs an extra API, to assign a client ID to the TZ context created
+as a result of the
+`TZ_MemoryId_t TZ_AllocModuleContext_S (TZ_ModuleId_t module)` call.
+
+To do this, the
+`enum tfm_status_e tfm_register_client_id (int32_t ns_client_id)` have to be
+called from an SVC handler, with the client ID of the currently running client.
+
+In the current implementation of TF-M, an SVC call is provided for the NS
+clients to be called at the beginning of their main function.
+
+```SVC(SVC_TFM_NSPM_REGISTER_CLIENT_ID);```
+
+The SVC call handler of the above SVC maps the name of the current thread to a
+hardcoded client id, and sends it to the TF-M core via the earlier discussed
+API.
+
+The mapping is implemented in `interface/src/tfm_nspm_svc_handler.c`.
+
+The system integrators **must** implement the non-secure ID mapping based on
 their application/threat model.
 
 The [integration guide](../tfm_integration_guide.md) provides further
