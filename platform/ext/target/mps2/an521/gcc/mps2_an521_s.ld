@@ -186,6 +186,13 @@ SECTIONS
     {
         *tfm_storage*:*(.text*)
         *tfm_storage*:*(.rodata*)
+        /* FIXME: Currently hardware components can only be mapped to one
+         *        partition in TFM_LVL=3. As SST service is the only
+         *        partition which uses the nv counters the API
+         *        implementation is located in this partition.
+         */
+        *dummy_nv_counters.o(.text*)
+        *dummy_nv_counters.o(.rodata*)
         . = ALIGN(32);
     } > FLASH
     Image$$TFM_SP_STORAGE$$RO$$Base = ADDR(.TFM_SP_STORAGE);
@@ -351,6 +358,12 @@ SECTIONS
     .TFM_SP_STORAGE_DATA : ALIGN(32)
     {
         *tfm_storage*:*(.data*)
+        /* FIXME: Currently hardware components can only be mapped to one
+         *        partition in TFM_LVL=3. As SST service is the only
+         *        partition which uses the nv counters the API
+         *        implementation is located in this partition.
+         */
+        *dummy_nv_counters.o(.data*)
         . = ALIGN(32);
     } > RAM AT> FLASH
     Image$$TFM_SP_STORAGE_DATA$$RW$$Base = ADDR(.TFM_SP_STORAGE_DATA);

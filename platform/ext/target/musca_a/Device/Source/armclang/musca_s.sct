@@ -52,6 +52,12 @@ LR_CODE S_CODE_START {
 
     TFM_SP_STORAGE +0 ALIGN 32 {
         *tfm_storage* (+RO)
+        /* FIXME: Currently hardware components can only be mapped to one
+         *        partition in TFM_LVL=3. As SST service is the only
+         *        partition which uses the nv counters the API
+         *        implementation is located in this partition.
+         */
+        dummy_nv_counters.o (+RO)
     }
 
     TFM_SP_AUDIT_LOG +0 ALIGN 32 {
@@ -90,6 +96,12 @@ LR_CODE S_CODE_START {
 
     TFM_SP_STORAGE_DATA +0 ALIGN 32 {
         *tfm_storage* (+RW +ZI)
+        /* FIXME: Currently hardware components can only be mapped to one
+         *        partition in TFM_LVL=3. As SST service is the only
+         *        partition which uses the nv counters the API
+         *        implementation is located in this partition.
+         */
+        dummy_nv_counters.o (+RW +ZI)
     }
 
     TFM_SP_STORAGE_STACK +0 ALIGN 128 EMPTY 0x2000 {
