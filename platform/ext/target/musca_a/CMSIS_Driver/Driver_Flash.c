@@ -32,6 +32,12 @@
 #define ARM_FLASH_DRV_VERSION      ARM_DRIVER_VERSION_MAJOR_MINOR(1, 1)
 #define ARM_FLASH_DRV_ERASE_VALUE  0xFF
 
+/* Defines to redirecting SST storage and NV counters to code sram */
+#define INIT_FLASH_ADDR_TO_REDIRECT_IN_CODE_SRAM  SST_FLASH_AREA_ADDR
+#define END_FLASH_ADDR_TO_REDIRECT_IN_CODE_SRAM   (SST_FLASH_AREA_ADDR + \
+                                                   FLASH_SST_AREA_SIZE + \
+                                                   FLASH_NV_COUNTERS_AREA_SIZE)
+
 /* FIXME: The following utility functions should be moved to a common place. */
 static int32_t memcpy4(void * to, const void * from, size_t size)
 {
@@ -219,9 +225,9 @@ static int32_t ARM_Flash_ReadData(uint32_t addr, void *data, uint32_t cnt)
         return ARM_DRIVER_ERROR_PARAMETER;
     }
 
-    /* Redirecting SST storage to code sram */
-    if(addr >= SST_FLASH_AREA_ADDR &&
-       addr <= SST_FLASH_AREA_ADDR + FLASH_SST_AREA_SIZE) {
+    /* Redirecting SST storage and NV counters to code sram */
+    if(addr >= INIT_FLASH_ADDR_TO_REDIRECT_IN_CODE_SRAM &&
+       addr <= END_FLASH_ADDR_TO_REDIRECT_IN_CODE_SRAM) {
         start_addr = S_CODE_SRAM_ALIAS_BASE + addr;
     }
 
@@ -245,9 +251,9 @@ static int32_t ARM_Flash_ProgramData(uint32_t addr, const void *data,
         return ARM_DRIVER_ERROR_PARAMETER;
     }
 
-    /* Redirecting SST storage to code sram */
-    if(addr >= SST_FLASH_AREA_ADDR &&
-       addr <= SST_FLASH_AREA_ADDR + FLASH_SST_AREA_SIZE) {
+    /* Redirecting SST storage and NV counters to code sram */
+    if(addr >= INIT_FLASH_ADDR_TO_REDIRECT_IN_CODE_SRAM &&
+       addr <= END_FLASH_ADDR_TO_REDIRECT_IN_CODE_SRAM) {
         start_addr = S_CODE_SRAM_ALIAS_BASE + addr;
 
         /* Check if the flash area to write the data was erased previously */
@@ -289,9 +295,9 @@ static int32_t ARM_Flash_EraseSector(uint32_t addr)
         return ARM_DRIVER_ERROR_PARAMETER;
     }
 
-    /* Redirecting SST storage to code sram */
-    if(addr >= SST_FLASH_AREA_ADDR &&
-       addr <= SST_FLASH_AREA_ADDR + FLASH_SST_AREA_SIZE) {
+    /* Redirecting SST storage and NV counters to code sram */
+    if(addr >= INIT_FLASH_ADDR_TO_REDIRECT_IN_CODE_SRAM &&
+       addr <= END_FLASH_ADDR_TO_REDIRECT_IN_CODE_SRAM) {
         /* Flash interface emulated over CODE SRAM. Writing it on 4 aligned
          * addresses is necessary, so use a special memset function.
          */
@@ -320,9 +326,9 @@ static int32_t ARM_Flash_EraseChip(void)
     /* Check driver capability erase_chip bit */
     if (DriverCapabilities.erase_chip == 1) {
         for (i = 0; i < FLASH0_DEV->data->sector_count; i++) {
-            /* Redirecting SST storage to code sram */
-            if(addr >= SST_FLASH_AREA_ADDR &&
-               addr <= SST_FLASH_AREA_ADDR + FLASH_SST_AREA_SIZE) {
+            /* Redirecting SST storage and NV counters to code sram */
+            if(addr >= INIT_FLASH_ADDR_TO_REDIRECT_IN_CODE_SRAM &&
+               addr <= END_FLASH_ADDR_TO_REDIRECT_IN_CODE_SRAM) {
                 rc = memset4((void *)addr - FLASH0_DEV->memory_base
                                + S_CODE_SRAM_ALIAS_BASE,
                         FLASH0_DEV->data->erased_value,
