@@ -5,7 +5,7 @@
  *
  */
 
-#include "test/framework/helpers.h"
+#include "test/framework/test_framework_helpers.h"
 #include "tfm_log_api.h"
 #include "log_s_tests.h"
 #include "tfm_api.h"

@@ -16,7 +16,7 @@
 #include "tfm_ns_svc.h"
 #include "tfm_ns_lock.h"
 #ifdef TEST_FRAMEWORK_NS
-#include "test/framework/integ_test.h"
+#include "test/framework/test_framework_integ_test.h"
 #endif
 #ifdef TFM_PARTITION_TEST_SECURE_SERVICES
 #include \
