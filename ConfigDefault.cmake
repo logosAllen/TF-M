@@ -16,7 +16,7 @@ elseif(${TARGET_PLATFORM} STREQUAL "AN521")
 elseif(${TARGET_PLATFORM} STREQUAL "AN519")
 	set (PLATFORM_CMAKE_FILE "${CMAKE_CURRENT_LIST_DIR}/platform/ext/Mps2AN519.cmake")
 elseif(${TARGET_PLATFORM} STREQUAL "MUSCA_A")
-        set(PLATFORM_CMAKE_FILE "${CMAKE_CURRENT_LIST_DIR}/platform/ext/musca_a.cmake")
+	set(PLATFORM_CMAKE_FILE "${CMAKE_CURRENT_LIST_DIR}/platform/ext/musca_a.cmake")
 else()
 	message(FATAL_ERROR "ERROR: Target \"${TARGET_PLATFORM}\" is not supported.")
 endif()
@@ -26,6 +26,9 @@ endif()
 #definitions) based on these.
 set (REGRESSION False)
 set (CORE_TEST False)
+
+# TF-M isolation level: 1..3
+set (TFM_LVL 1)
 
 #BL2 bootloader(MCUBoot) related settings
 set (BL2 True)
