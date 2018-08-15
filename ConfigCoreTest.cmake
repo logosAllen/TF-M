@@ -23,6 +23,7 @@ endif()
 #various project specific settings (e.g. what files to build, macro
 #definitions) based on these.
 set (REGRESSION False)
+set (REGRESSION_TFM_LVL_3 False)
 set (CORE_TEST True)
 
 #BL2 bootloader(MCUBoot) related settings
