@@ -129,7 +129,8 @@ are supported by which platforms:
 |    -     |             -            |   Swap <sup>3</sup>   |  No-swap <sup>4</sup> | RAM loading <sup>5</sup> |
 |  AN521   |            Yes           |          Yes          |          Yes          |            No            |
 |  AN519   |            Yes           |          Yes          |          Yes          |            No            |
-| Musca A1 |            No            |          No           |          No           |            Yes           |
+| Musca-A1 |            No            |          No           |          No           |            Yes           |
+| Musca-B1 |            No            |          Yes          |          No           |            No            |
 
 (1) To disable BL2, please turn off the `BL2` compiler switch in the
 top-level configuration files or in the command line
