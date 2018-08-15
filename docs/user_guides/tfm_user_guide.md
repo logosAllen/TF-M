@@ -196,16 +196,22 @@ This test is DEPRECATED and the test execution was SKIPPED
 
 ```
 
-## Execute TF-M example and regression tests on Musca-A1 test chip board ##
+## Execute TF-M example and regression tests on Musca test chip boards ##
 
 #### Example application
 
 1. Create a unified hex file comprising of both mcuboot and tfm_sign binary
-   * Windows
-   `srec_cat.exe bl2\ext\mcuboot\mcuboot.bin -Binary -offset 0x200000 tfm_sign.bin -Binary -offset 0x220000 -o tfm.hex -Intel`
-   * Linux
-   `srec_cat bl2/ext/mcuboot/mcuboot.bin -Binary -offset 0x200000 tfm_sign.bin -Binary -offset 0x220000 -o tfm.hex -Intel`
-2. Plug in the Musca-A1 board in your computer. The board should appear as USB
+  * For Musca-A1
+    * Windows
+    `srec_cat.exe bl2\ext\mcuboot\mcuboot.bin -Binary -offset 0x200000 tfm_sign.bin -Binary -offset 0x220000 -o tfm.hex -Intel`
+    * Linux
+    `srec_cat bl2/ext/mcuboot/mcuboot.bin -Binary -offset 0x200000 tfm_sign.bin -Binary -offset 0x220000 -o tfm.hex -Intel`
+  * For Musca-B1
+    * Windows
+    `srec_cat.exe bl2\ext\mcuboot\mcuboot.bin -Binary -offset 0x0 tfm_sign.bin -Binary -offset 0x20000 -o tfm.hex -Intel`
+    * Linux
+    `srec_cat bl2/ext/mcuboot/mcuboot.bin -Binary -offset 0x0 tfm_sign.bin -Binary -offset 0x20000 -o tfm.hex -Intel`
+2. Plug the Musca board into your computer. The board should appear as a USB
    drive
 3. Drag and drop `tfm.hex` to the USB drive
 4. Reset the board to execute the TF-M example application
