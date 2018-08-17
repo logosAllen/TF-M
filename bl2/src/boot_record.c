@@ -29,14 +29,14 @@ boot_add_data_to_shared_area(uint8_t        major_type,
     if (tlv_header->tlv_magic != SHARED_DATA_TLV_INFO_MAGIC) {
         memset((void *)BOOT_TFM_SHARED_DATA_BASE, 0, BOOT_TFM_SHARED_DATA_SIZE);
         tlv_header->tlv_magic   = SHARED_DATA_TLV_INFO_MAGIC;
-        tlv_header->tlv_tot_len = sizeof(struct shared_data_tlv_header);
+        tlv_header->tlv_tot_len = SHARED_DATA_HEADER_SIZE;
     }
 
     /* Check whether TLV entry is already added.
      * Get the boundaries of TLV section
      */
     tlv_end = BOOT_TFM_SHARED_DATA_BASE + tlv_header->tlv_tot_len;
-    offset  = BOOT_TFM_SHARED_DATA_BASE + sizeof(struct shared_data_tlv_header);
+    offset  = BOOT_TFM_SHARED_DATA_BASE + SHARED_DATA_HEADER_SIZE;
 
     /* Iterates over the TLV section looks for the same entry if found then
      * compare their value and size.
@@ -45,10 +45,9 @@ boot_add_data_to_shared_area(uint8_t        major_type,
         tlv_entry = *((struct shared_data_tlv_entry *)offset);
         if (tlv_entry.tlv_major_type == major_type &&
             tlv_entry.tlv_minor_type == minor_type ) {
-            tlv_data = (uint8_t *)offset +
-                       sizeof(struct shared_data_tlv_entry);
+            tlv_data = (uint8_t *)offset + SHARED_DATA_ENTRY_HEADER_SIZE;
            if (memcmp(tlv_data, data, size) != 0 ||
-               (tlv_entry.tlv_len - sizeof(struct shared_data_tlv_entry)) !=
+               (tlv_entry.tlv_len - SHARED_DATA_ENTRY_HEADER_SIZE) !=
                size) {
                /* Old value would be overwritten */
                return SHARED_MEMORY_OVERWRITE;
@@ -62,7 +61,7 @@ boot_add_data_to_shared_area(uint8_t        major_type,
     /* Add TLV entry */
     tlv_entry.tlv_major_type = major_type;
     tlv_entry.tlv_minor_type = minor_type;
-    tlv_entry.tlv_len        = size + sizeof(struct shared_data_tlv_entry);
+    tlv_entry.tlv_len        = SHARED_DATA_ENTRY_SIZE(size);
 
     /* Verify overflow of shared area */
     if ((tlv_header->tlv_tot_len + tlv_entry.tlv_len) >
@@ -71,9 +70,9 @@ boot_add_data_to_shared_area(uint8_t        major_type,
     }
 
     next_tlv = (uint8_t *)tlv_header + tlv_header->tlv_tot_len;
-    memcpy(next_tlv, &tlv_entry, sizeof(struct shared_data_tlv_entry));
+    memcpy(next_tlv, &tlv_entry, SHARED_DATA_ENTRY_HEADER_SIZE);
 
-    next_tlv += sizeof(struct shared_data_tlv_entry);
+    next_tlv += SHARED_DATA_ENTRY_HEADER_SIZE;
     memcpy(next_tlv, data, size);
 
     tlv_header->tlv_tot_len = tlv_header->tlv_tot_len + tlv_entry.tlv_len;
