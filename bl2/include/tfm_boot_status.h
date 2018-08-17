@@ -59,6 +59,8 @@ struct shared_data_tlv_header {
     uint16_t tlv_tot_len; /* size of whole TLV area (including this header) */
 };
 
+#define SHARED_DATA_HEADER_SIZE sizeof(struct shared_data_tlv_header)
+
 /**
  * Shared data TLV entry header format. All fields in little endian.
  *
@@ -73,6 +75,9 @@ struct shared_data_tlv_entry {
     uint8_t  tlv_minor_type;
     uint16_t tlv_len; /* size of single TLV entry (including this header). */
 };
+
+#define SHARED_DATA_ENTRY_HEADER_SIZE sizeof(struct shared_data_tlv_entry)
+#define SHARED_DATA_ENTRY_SIZE(size) (size + SHARED_DATA_ENTRY_HEADER_SIZE)
 
 #ifdef __cplusplus
 }
