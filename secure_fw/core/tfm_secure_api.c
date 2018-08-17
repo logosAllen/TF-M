@@ -817,8 +817,8 @@ void tfm_core_get_boot_data_handler(uint32_t *args)
 {
     uint8_t  tlv_major = (uint8_t)args[0];
     uint8_t *ptr       = (uint8_t *)args[1];
-    uint8_t *buf_start = (uint8_t *)args[1];
     uint16_t buf_size  = (uint16_t)args[2];
+    uint8_t *buf_start = ptr;
     uint32_t running_partition_idx =
             tfm_spm_partition_get_running_partition_idx();
     struct shared_data_tlv_header *tlv_header;
@@ -850,11 +850,11 @@ void tfm_core_get_boot_data_handler(uint32_t *args)
 
     /* Get the boundaries of TLV section */
     tlv_end = BOOT_TFM_SHARED_DATA_BASE + tlv_header->tlv_tot_len;
-    offset  = BOOT_TFM_SHARED_DATA_BASE + sizeof(struct shared_data_tlv_header);
+    offset  = BOOT_TFM_SHARED_DATA_BASE + SHARED_DATA_HEADER_SIZE;
 
     /* Add header to output buffer as well */
-    memcpy(ptr, tlv_header, sizeof(struct shared_data_tlv_header));
-    ptr += sizeof(struct shared_data_tlv_header);
+    tfm_memcpy(ptr, tlv_header, SHARED_DATA_HEADER_SIZE);
+    ptr += SHARED_DATA_HEADER_SIZE;
 
     /* Iterates over the TLV section and copy TLVs with requested major
      * type to the provided buffer.
@@ -868,7 +868,7 @@ void tfm_core_get_boot_data_handler(uint32_t *args)
                 return;
             }
 
-            memcpy(ptr, (const void *)(offset), tlv_entry.tlv_len);
+            tfm_memcpy(ptr, (const void *)(offset), tlv_entry.tlv_len);
 
             ptr += tlv_entry.tlv_len;
             tlv_header->tlv_tot_len += tlv_entry.tlv_len;
