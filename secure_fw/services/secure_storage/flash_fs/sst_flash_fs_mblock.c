@@ -857,7 +857,7 @@ enum psa_sst_err_t sst_flash_fs_mblock_init(void)
 
     /* Initialize Flash Interface */
     err = sst_flash_init();
-    if(err != PSA_SST_ERR_SUCCESS) {
+    if (err != PSA_SST_ERR_SUCCESS) {
         return err;
     }
 
