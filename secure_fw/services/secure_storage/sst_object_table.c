@@ -289,7 +289,11 @@ static enum psa_sst_err_t sst_object_table_set_crypto_key(void)
     enum psa_sst_err_t err;
     uint8_t sst_key[SST_KEY_LEN_BYTES];   /*!< Secure storage system key */
 
+#ifdef SST_KEY_DERIVATION
+    err = sst_crypto_get_sst_key(SST_KEY_LEN_BYTES, sst_key);
+#else
     err = sst_crypto_getkey(SST_KEY_LEN_BYTES, sst_key);
+#endif
     if (err != PSA_SST_ERR_SUCCESS) {
         return err;
     }
@@ -841,6 +845,14 @@ enum psa_sst_err_t sst_object_table_init(uint8_t *obj_data)
     sst_object_table_fs_read_table(&init_ctx);
 
 #ifdef SST_ENCRYPTION
+#ifdef SST_KEY_DERIVATION
+    /* Generate sst key to be used in the object table authentication */
+    err = sst_crypto_generate_sst_key();
+    if (err != PSA_SST_ERR_SUCCESS) {
+        return err;
+    }
+#endif /* SST_KEY_DERIVATION */
+
     /* Set object table key */
     err = sst_object_table_set_crypto_key();
     if (err != PSA_SST_ERR_SUCCESS) {

@@ -309,7 +309,8 @@ enum psa_sst_err_t sst_am_get_info(uint32_t asset_uuid,
         return PSA_SST_ERR_ASSET_NOT_FOUND;
     }
 
-    err = sst_object_get_info(asset_uuid, s_token, &tmp_info);
+    err = sst_object_get_info(asset_uuid, db_entry->owner_id,
+                              s_token, &tmp_info);
     if (err == PSA_SST_ERR_SUCCESS) {
         /* Use tmp_info to not leak information in case the previous function
          * returns and error. It avoids to leak information in case of error.
@@ -349,7 +350,8 @@ enum psa_sst_err_t sst_am_get_attributes(uint32_t asset_uuid,
         return PSA_SST_ERR_ASSET_NOT_FOUND;
     }
 
-    err = sst_object_get_attributes(asset_uuid, s_token, &tmp_attrs);
+    err = sst_object_get_attributes(asset_uuid, db_entry->owner_id,
+                                    s_token, &tmp_attrs);
     if (err == PSA_SST_ERR_SUCCESS) {
         /* Use tmp_attrs to not leak information incase the previous function
          * returns and error. It avoids to leak information in case of error.
@@ -400,7 +402,8 @@ enum psa_sst_err_t sst_am_set_attributes(uint32_t asset_uuid,
     /* FIXME: Check which bit attributes have been changed and check if those
      *        can be modified or not.
      */
-    err = sst_object_set_attributes(asset_uuid, s_token, attrs);
+    err = sst_object_set_attributes(asset_uuid, db_entry->owner_id,
+                                    s_token, attrs);
 
     return err;
 }
@@ -421,8 +424,8 @@ enum psa_sst_err_t sst_am_create(uint32_t asset_uuid,
         return PSA_SST_ERR_ASSET_NOT_FOUND;
     }
 
-    err = sst_object_create(asset_uuid, s_token, db_entry->type,
-                            db_entry->max_size);
+    err = sst_object_create(asset_uuid, db_entry->owner_id, s_token,
+                            db_entry->type, db_entry->max_size);
 
     return err;
 }
@@ -479,8 +482,8 @@ enum psa_sst_err_t sst_am_read(int32_t client_id, uint32_t asset_uuid,
     }
 #endif
 
-    err = sst_object_read(asset_uuid, s_token, local_data.data,
-                          local_data.offset, local_data.size);
+    err = sst_object_read(asset_uuid, db_entry->owner_id, s_token,
+                          local_data.data, local_data.offset, local_data.size);
 
     return err;
 }
@@ -525,8 +528,8 @@ enum psa_sst_err_t sst_am_write(uint32_t asset_uuid,
     }
 #endif
 
-    err = sst_object_write(asset_uuid, s_token, local_data.data,
-                           local_data.offset, local_data.size);
+    err = sst_object_write(asset_uuid, db_entry->owner_id, s_token,
+                           local_data.data, local_data.offset, local_data.size);
 
     return err;
 }
@@ -547,7 +550,7 @@ enum psa_sst_err_t sst_am_delete(uint32_t asset_uuid,
         return PSA_SST_ERR_ASSET_NOT_FOUND;
     }
 
-    err = sst_object_delete(asset_uuid, s_token);
+    err = sst_object_delete(asset_uuid, db_entry->owner_id, s_token);
 
     return err;
 }
