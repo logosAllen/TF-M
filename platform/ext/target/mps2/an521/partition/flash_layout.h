@@ -28,8 +28,9 @@
  *    0x0020_0000 Non-secure image secondary
  * 0x0028_0000 Scratch area(1 MB)
  * 0x0038_0000 Secure Storage Area(0.02 MB)
- * 0x0038_5000 NV counters area(16 Bytes)
- * 0x0038_5010 Unused(0.491 MB)
+ * 0x0038_5000 SST nonce area(32 Bytes)
+ * 0x0038_5020 NV counters area(16 Bytes)
+ * 0x0038_5030 Unused(0.491 MB)
  *
  * Flash layout on MPS2 AN521, if BL2 not defined:
  * 0x0000_0000 Secure     image
@@ -84,7 +85,10 @@
 #define FLASH_SST_AREA_OFFSET           (0x380000)
 #define FLASH_SST_AREA_SIZE             (0x5000)   /* 20 KB */
 
-#define FLASH_NV_COUNTERS_AREA_OFFSET   (0x385000)
+#define FLASH_SST_NONCE_AREA_OFFSET     (0x385000)
+#define FLASH_SST_NONCE_AREA_SIZE       (0x20)     /* 32 Bytes */
+
+#define FLASH_NV_COUNTERS_AREA_OFFSET   (0x385030)
 #define FLASH_NV_COUNTERS_AREA_SIZE     (0x10)     /* 16 Bytes */
 
 /* Offset and size definition in flash area, used by assemble.py */
@@ -109,11 +113,15 @@
 #define SST_NBR_OF_SECTORS  (FLASH_SST_AREA_SIZE / SST_SECTOR_SIZE)
 /* Specifies the smallest flash programmable unit in bytes */
 #define SST_FLASH_PROGRAM_UNIT  0x1
+/* Specifies SST nonce area */
+#define SST_NONCE_AREA_ADDR          FLASH_SST_NONCE_AREA_OFFSET
+#define SST_NONCE_AREA_SIZE          FLASH_SST_NONCE_AREA_SIZE
+#define SST_NONCE_SECTOR_BEGIN_ADDR  FLASH_SST_NONCE_AREA_OFFSET
 
 /* NV Counters definitions */
 #define TFM_NV_COUNTERS_AREA_ADDR    FLASH_NV_COUNTERS_AREA_OFFSET
 #define TFM_NV_COUNTERS_AREA_SIZE    FLASH_NV_COUNTERS_AREA_SIZE
-#define TFM_NV_COUNTERS_SECTOR_ADDR  FLASH_NV_COUNTERS_AREA_OFFSET
+#define TFM_NV_COUNTERS_SECTOR_ADDR  FLASH_SST_NONCE_AREA_OFFSET
 #define TFM_NV_COUNTERS_SECTOR_SIZE  FLASH_AREA_IMAGE_SECTOR_SIZE
 
 #endif /* __FLASH_LAYOUT_H__ */
