@@ -28,7 +28,8 @@ extern ARM_DRIVER_FLASH FLASH_DEV_NAME;
 #define MAX_BLOCK_DATA_COPY 256
 
 #ifdef SST_RAM_FS
-#define BLOCK_DATA_SIZE (SST_BLOCK_SIZE * SST_TOTAL_NUM_OF_BLOCKS)
+#define BLOCK_DATA_SIZE ((SST_BLOCK_SIZE * SST_TOTAL_NUM_OF_BLOCKS) + \
+                         SST_NONCE_AREA_SIZE)
 
 static uint8_t block_data[BLOCK_DATA_SIZE] = {0};
 #endif

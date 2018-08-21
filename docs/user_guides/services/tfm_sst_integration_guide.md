@@ -64,8 +64,11 @@ data block/sector.
 inherent failures of storage mediums (e.g. bad blocks in a NAND based device)
 is not supported by the current design.
 
-**Key Diversification** - In a more robust design, each asset would be encrypted
-through a different key.
+**Key Diversification** - The current implementation uses predictable nonce
+values to derive the SRK (Storage Root Key) and SST KEY. The nonce generation
+function must be updated to generate nonce values through a random number
+generator unit (RNG). More information is available in the Key Diversification
+section of this document.
 
 **Lifecycle Management** - Currently, it does not support any subscription based
 keys and certificates required in a secure lifecycle management. Hence, an
@@ -135,11 +138,11 @@ ability to plug-in other filesystems or filesystem proxys (supplicant).
 `flash_fs/sst_flash_fs.c` - Contains the `sst_flash_fs` implementation for
 the required interfaces.
 
-`flash_fs/sst_flash_fs_mbloc.c` - Contains the metadata block manipulation
+`flash_fs/sst_flash_fs_mblock.c` - Contains the metadata block manipulation
 functions required to implement the `sst_flash_fs` interfaces in
 `flash_fs/sst_flash_fs.c`.
 
-`flash_fs/sst_flash_fs_mbloc.c` - Contains the data block manipulation
+`flash_fs/sst_flash_fs_dblock.c` - Contains the data block manipulation
 functions required to implement the `sst_flash_fs` interfaces in
 `flash_fs/sst_flash_fs.c`.
 
@@ -188,6 +191,10 @@ use cases.
 
 `nv_counters/sst_nv_counters.c` - Implements the SST NV counters interfaces
 based on TF-M NV counters implementation provided by the platform.
+
+### Nonce Interface
+`nonce/sst_nonce.c/h` - Abstracts the nonce manipulation between the SST code
+and the flash storage area.
 
 ### Asset Definition
 
@@ -459,6 +466,28 @@ Currently, the SST service cryptographic operations are implemented in
 `secure_fw/services/secure_storage/crypto/sst_crypto_interface.c`, using
 Mbed TLS library.
 
+### Key Diversification
+
+SST service generates and uses the following keys:
+
+ - Secure Root Key (SRK): this key is derived from HUK and a SRK nonce value.
+   The Nonce value is stored in an internal flash memory
+
+ - SST Key: this key is derived from SRK and an SST nonce value. This key is
+   used to authenticate the object table content, and derive the file
+   encryption key. The SST nonce value is stored in an internal flash memory,
+   and it will be removed if the key is revoked.
+
+ - File Encryption Key: this key is derived from SST Key, asset owner
+   ID and file ID, at least. This key is used to encrypt/decrypt the asset
+   content. If a token value is provided, this token is used in conjunction with
+   the other parameters to derive the file encryption key.
+
+The implementation of each key generation function can be found in
+`secure_fw/services/secure_storage/crypto/sst_crypto_interface.c`
+
+SST service uses `mbedtls_pkcs5_pbkdf2_hmac` as a key derivation function (KDF).
+
 ### SST Service Features Flags
 
 SST service defines a set of flags that can be used to compile in/out certain
@@ -497,6 +526,9 @@ The list of SST services flags are:
    by default in the regression tests, if it is not defined by the platform.
    The SST regression tests reduce the life of the flash memory as they
    write/erase multiple times in the memory.
+ - `SST_KEY_DIVERSIFICATION`: this flag allows to enable/disable key
+   diversification in secure storage service. This flag takes effect only if the
+   target has a random number generator and `ENABLE_SECURE_STORAGE` flag is on.
 
 --------------
 

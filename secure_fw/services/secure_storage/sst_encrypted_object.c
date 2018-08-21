@@ -33,20 +33,32 @@ static uint8_t sst_crypto_buf[SST_MAX_ENCRYPTED_OBJ_SIZE];
  * \brief Gets the encryption key and sets it as the key to be used for
  *        cryptographic operations.
  *
+ * \param[in] fid       File ID
+ * \param[in] owner_id  File owner ID
+ * \param[in] s_token   Pointer to the asset's token \ref tfm_sst_token_t
+ *
  * \return Returns error code as specified in \ref psa_sst_err_t
  */
-static enum psa_sst_err_t sst_object_set_encryption_key(void)
+static enum psa_sst_err_t sst_object_set_encryption_key(uint32_t fid,
+                                          int32_t owner_id,
+                                          const struct tfm_sst_token_t *s_token)
 {
     enum psa_sst_err_t err;
 
     /* Key used for authenticated encryption and decryption */
     static uint8_t sst_encryption_key[SST_KEY_LEN_BYTES];
 
+#ifdef SST_KEY_DIVERSIFICATION
+    err = sst_crypto_get_file_key(fid, owner_id, s_token->token,
+                                  s_token->token_size,
+                                  SST_KEY_LEN_BYTES, sst_encryption_key);
+#else
     /* Get the encryption key */
-    err = sst_crypto_getkey(SST_KEY_LEN_BYTES, sst_encryption_key);
+    err = sst_crypto_get_base_key(SST_KEY_LEN_BYTES, sst_encryption_key);
     if (err != PSA_SST_ERR_SUCCESS) {
         return err;
     }
+#endif
 
     /* Set the key to be used for crypto operations */
     err = sst_crypto_setkey(SST_KEY_LEN_BYTES, sst_encryption_key);
@@ -59,22 +71,26 @@ static enum psa_sst_err_t sst_object_set_encryption_key(void)
  *        the associated data.
  *
  * \param[in]  fid       File ID
+ * \param[in]  owner_id  File owner ID
+ * \param[in]  s_token   Pointer to the asset's token \ref tfm_sst_token_t
  * \param[in]  cur_size  Size of the object data to decrypt
  * \param[in/out] obj    Pointer to the object structure to authenticate and
- *                       fill in with the decrypted data. The tag of the object
- *                       is the one stored in the object table for the given
- *                       File ID.
+ *                       fill in with the decrypted data. The tag of the
+ *                       object is the one stored in the object table for the
+ *                       given File ID.
  *
  * \return Returns error code as specified in \ref psa_sst_err_t
  */
 static enum psa_sst_err_t sst_object_auth_decrypt(uint32_t fid,
-                                                  uint32_t cur_size,
-                                                  struct sst_object_t *obj)
+                                          int32_t owner_id,
+                                          const struct tfm_sst_token_t *s_token,
+                                          uint32_t cur_size,
+                                          struct sst_object_t *obj)
 {
     enum psa_sst_err_t err;
     uint8_t *p_obj_data = (uint8_t *)&obj->header.info;
 
-    err = sst_object_set_encryption_key();
+    err = sst_object_set_encryption_key(fid, owner_id, s_token);
     if (err != PSA_SST_ERR_SUCCESS) {
         return err;
     }
@@ -108,6 +124,8 @@ static enum psa_sst_err_t sst_object_auth_decrypt(uint32_t fid,
  *        the associated data.
  *
  * \param[in]  fid       File ID
+ * \param[in]  owner_id  File owner ID
+ * \param[in]  s_token   Pointer to the asset's token \ref tfm_sst_token_t
  * \param[in]  cur_size  Size of the object data to encrypt
  * \param[out] obj       Pointer to the object structure to authenticate and
  *                       fill in with the encrypted data.
@@ -115,13 +133,15 @@ static enum psa_sst_err_t sst_object_auth_decrypt(uint32_t fid,
  * \return Returns error code as specified in \ref psa_sst_err_t
  */
 static enum psa_sst_err_t sst_object_auth_encrypt(uint32_t fid,
-                                                  uint32_t cur_size,
-                                                  struct sst_object_t *obj)
+                                          int32_t owner_id,
+                                          const struct tfm_sst_token_t *s_token,
+                                          uint32_t cur_size,
+                                          struct sst_object_t *obj)
 {
     enum psa_sst_err_t err;
     uint8_t *p_obj_data = (uint8_t *)&obj->header.info;
 
-    err = sst_object_set_encryption_key();
+    err = sst_object_set_encryption_key(fid, owner_id, s_token);
     if (err != PSA_SST_ERR_SUCCESS) {
         return err;
     }
@@ -151,17 +171,13 @@ static enum psa_sst_err_t sst_object_auth_encrypt(uint32_t fid,
 }
 
 enum psa_sst_err_t sst_encrypted_object_read(uint32_t fid,
+                                          int32_t owner_id,
                                           const struct tfm_sst_token_t *s_token,
                                           struct sst_object_t *obj)
 {
     enum psa_sst_err_t err;
     struct sst_file_info_t file_info;
     uint32_t decrypt_size;
-
-    /* FIXME: The token structure needs to be used when the key derivation
-     *        mechanism is in place to generate the specific object key.
-     */
-    (void)s_token;
 
     /* Get the current size of the encrypted object */
     err = sst_flash_fs_file_get_info(fid, &file_info);
@@ -182,7 +198,7 @@ enum psa_sst_err_t sst_encrypted_object_read(uint32_t fid,
                      GET_ALIGNED_FLASH_BYTES(sizeof(obj->header.crypto.ref.iv));
 
     /* Decrypt the object data */
-    err = sst_object_auth_decrypt(fid, decrypt_size, obj);
+    err = sst_object_auth_decrypt(fid, owner_id, s_token, decrypt_size, obj);
     if (err != PSA_SST_ERR_SUCCESS) {
         return err;
     }
@@ -191,16 +207,12 @@ enum psa_sst_err_t sst_encrypted_object_read(uint32_t fid,
 }
 
 enum psa_sst_err_t sst_encrypted_object_write(uint32_t fid,
+                                          int32_t owner_id,
                                           const struct tfm_sst_token_t *s_token,
                                           struct sst_object_t *obj)
 {
     enum psa_sst_err_t err;
     uint32_t wrt_size;
-
-    /* FIXME: The token structure needs to be used when the key derivation
-     *        mechanism is in place to generate the specific object key.
-     */
-    (void)s_token;
 
     wrt_size = SST_ENCRYPT_SIZE(obj->header.info.size_max) +
                sizeof(obj->header.crypto.ref.iv);
@@ -217,7 +229,7 @@ enum psa_sst_err_t sst_encrypted_object_write(uint32_t fid,
                                SST_ENCRYPT_SIZE(obj->header.info.size_current));
 
     /* Authenticate and encrypt the object */
-    err = sst_object_auth_encrypt(fid, wrt_size, obj);
+    err = sst_object_auth_encrypt(fid, owner_id, s_token, wrt_size, obj);
     if (err != PSA_SST_ERR_SUCCESS) {
         return err;
     }

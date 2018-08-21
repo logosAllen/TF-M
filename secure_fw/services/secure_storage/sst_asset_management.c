@@ -23,6 +23,7 @@
 extern struct sst_asset_policy_t asset_perms[];
 extern struct sst_asset_perm_t asset_perms_modes[];
 
+#define TFM_SST_TOKEN_STRUCT_SIZE sizeof(struct tfm_sst_token_t)
 /**
  * \brief Looks up for policy entry for give client and uuid
  *
@@ -297,6 +298,14 @@ enum psa_sst_err_t sst_am_get_info(uint32_t asset_uuid,
         return PSA_SST_ERR_SYSTEM_ERROR;
     }
 
+    bound_check = sst_utils_memory_bound_check(s_token,
+                                               TFM_SST_TOKEN_STRUCT_SIZE,
+                                               client_id,
+                                               TFM_MEMORY_ACCESS_RO);
+    if (bound_check != PSA_SST_ERR_SUCCESS) {
+        return PSA_SST_ERR_PARAM_ERROR;
+    }
+
     bound_check = sst_utils_memory_bound_check(info, PSA_SST_ASSET_INFO_SIZE,
                                                client_id,
                                                TFM_MEMORY_ACCESS_RW);
@@ -309,7 +318,8 @@ enum psa_sst_err_t sst_am_get_info(uint32_t asset_uuid,
         return PSA_SST_ERR_ASSET_NOT_FOUND;
     }
 
-    err = sst_object_get_info(asset_uuid, s_token, &tmp_info);
+    err = sst_object_get_info(asset_uuid, db_entry->owner_id,
+                              s_token, &tmp_info);
     if (err == PSA_SST_ERR_SUCCESS) {
         /* Use tmp_info to not leak information in case the previous function
          * returns and error. It avoids to leak information in case of error.
@@ -337,6 +347,14 @@ enum psa_sst_err_t sst_am_get_attributes(uint32_t asset_uuid,
         return PSA_SST_ERR_SYSTEM_ERROR;
     }
 
+    bound_check = sst_utils_memory_bound_check(s_token,
+                                               TFM_SST_TOKEN_STRUCT_SIZE,
+                                               client_id,
+                                               TFM_MEMORY_ACCESS_RO);
+    if (bound_check != PSA_SST_ERR_SUCCESS) {
+        return PSA_SST_ERR_PARAM_ERROR;
+    }
+
     bound_check = sst_utils_memory_bound_check(attrs, PSA_SST_ASSET_ATTR_SIZE,
                                                client_id,
                                                TFM_MEMORY_ACCESS_RW);
@@ -349,7 +367,8 @@ enum psa_sst_err_t sst_am_get_attributes(uint32_t asset_uuid,
         return PSA_SST_ERR_ASSET_NOT_FOUND;
     }
 
-    err = sst_object_get_attributes(asset_uuid, s_token, &tmp_attrs);
+    err = sst_object_get_attributes(asset_uuid, db_entry->owner_id,
+                                    s_token, &tmp_attrs);
     if (err == PSA_SST_ERR_SUCCESS) {
         /* Use tmp_attrs to not leak information incase the previous function
          * returns and error. It avoids to leak information in case of error.
@@ -376,6 +395,14 @@ enum psa_sst_err_t sst_am_set_attributes(uint32_t asset_uuid,
         return PSA_SST_ERR_SYSTEM_ERROR;
     }
 
+    bound_check = sst_utils_memory_bound_check(s_token,
+                                               TFM_SST_TOKEN_STRUCT_SIZE,
+                                               client_id,
+                                               TFM_MEMORY_ACCESS_RO);
+    if (bound_check != PSA_SST_ERR_SUCCESS) {
+        return PSA_SST_ERR_PARAM_ERROR;
+    }
+
     bound_check = sst_utils_memory_bound_check((uint8_t *)attrs,
                                                PSA_SST_ASSET_ATTR_SIZE,
                                                client_id,
@@ -400,7 +427,8 @@ enum psa_sst_err_t sst_am_set_attributes(uint32_t asset_uuid,
     /* FIXME: Check which bit attributes have been changed and check if those
      *        can be modified or not.
      */
-    err = sst_object_set_attributes(asset_uuid, s_token, attrs);
+    err = sst_object_set_attributes(asset_uuid, db_entry->owner_id,
+                                    s_token, attrs);
 
     return err;
 }
@@ -416,13 +444,19 @@ enum psa_sst_err_t sst_am_create(uint32_t asset_uuid,
         return PSA_SST_ERR_SYSTEM_ERROR;
     }
 
+    err = sst_utils_memory_bound_check(s_token, TFM_SST_TOKEN_STRUCT_SIZE,
+                                       client_id, TFM_MEMORY_ACCESS_RO);
+    if (err != PSA_SST_ERR_SUCCESS) {
+        return PSA_SST_ERR_PARAM_ERROR;
+    }
+
     db_entry = sst_am_get_db_entry(client_id, asset_uuid, SST_PERM_WRITE);
     if (db_entry == NULL) {
         return PSA_SST_ERR_ASSET_NOT_FOUND;
     }
 
-    err = sst_object_create(asset_uuid, s_token, db_entry->type,
-                            db_entry->max_size);
+    err = sst_object_create(asset_uuid, db_entry->owner_id, s_token,
+                            db_entry->type, db_entry->max_size);
 
     return err;
 }
@@ -460,6 +494,12 @@ enum psa_sst_err_t sst_am_read(int32_t client_id, uint32_t asset_uuid,
         return PSA_SST_ERR_SYSTEM_ERROR;
     }
 
+    err = sst_utils_memory_bound_check(s_token, TFM_SST_TOKEN_STRUCT_SIZE,
+                                       client_id, TFM_MEMORY_ACCESS_RO);
+    if (err != PSA_SST_ERR_SUCCESS) {
+        return PSA_SST_ERR_PARAM_ERROR;
+    }
+
     /* Check client ID permissions */
     db_entry = sst_am_get_db_entry(caller_id, asset_uuid, SST_PERM_READ);
     if (db_entry == NULL) {
@@ -479,8 +519,8 @@ enum psa_sst_err_t sst_am_read(int32_t client_id, uint32_t asset_uuid,
     }
 #endif
 
-    err = sst_object_read(asset_uuid, s_token, local_data.data,
-                          local_data.offset, local_data.size);
+    err = sst_object_read(asset_uuid, db_entry->owner_id, s_token,
+                          local_data.data, local_data.offset, local_data.size);
 
     return err;
 }
@@ -496,6 +536,12 @@ enum psa_sst_err_t sst_am_write(uint32_t asset_uuid,
 
     if (tfm_core_get_caller_client_id(&client_id) != TFM_SUCCESS) {
         return PSA_SST_ERR_SYSTEM_ERROR;
+    }
+
+    err = sst_utils_memory_bound_check(s_token, TFM_SST_TOKEN_STRUCT_SIZE,
+                                       client_id, TFM_MEMORY_ACCESS_RO);
+    if (err != PSA_SST_ERR_SUCCESS) {
+        return PSA_SST_ERR_PARAM_ERROR;
     }
 
     /* Check client ID permissions */
@@ -525,8 +571,8 @@ enum psa_sst_err_t sst_am_write(uint32_t asset_uuid,
     }
 #endif
 
-    err = sst_object_write(asset_uuid, s_token, local_data.data,
-                           local_data.offset, local_data.size);
+    err = sst_object_write(asset_uuid, db_entry->owner_id, s_token,
+                           local_data.data, local_data.offset, local_data.size);
 
     return err;
 }
@@ -542,12 +588,18 @@ enum psa_sst_err_t sst_am_delete(uint32_t asset_uuid,
         return PSA_SST_ERR_SYSTEM_ERROR;
     }
 
+    err = sst_utils_memory_bound_check(s_token, TFM_SST_TOKEN_STRUCT_SIZE,
+                                       client_id, TFM_MEMORY_ACCESS_RO);
+    if (err != PSA_SST_ERR_SUCCESS) {
+        return PSA_SST_ERR_PARAM_ERROR;
+    }
+
     db_entry = sst_am_get_db_entry(client_id, asset_uuid, SST_PERM_WRITE);
     if (db_entry == NULL) {
         return PSA_SST_ERR_ASSET_NOT_FOUND;
     }
 
-    err = sst_object_delete(asset_uuid, s_token);
+    err = sst_object_delete(asset_uuid, db_entry->owner_id, s_token);
 
     return err;
 }

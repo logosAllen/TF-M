@@ -19,13 +19,14 @@ extern "C" {
 /**
  * \brief Reads object referenced by the object File ID.
  *
- * \param[in]  fid      File ID
- * \param[in]  s_token  Pointer to the asset's token \ref tfm_sst_token_t
- * \param[out] obj      Pointer to the object structure to fill in
+ * \param[in]  fid       File ID
+ * \param[in]  owner_id  File owner ID
+ * \param[in]  s_token   Pointer to the asset's token \ref tfm_sst_token_t
+ * \param[out] obj       Pointer to the object structure to fill in
  *
  * \return Returns error code specified in \ref psa_sst_err_t
  */
-enum psa_sst_err_t sst_encrypted_object_read(uint32_t fid,
+enum psa_sst_err_t sst_encrypted_object_read(uint32_t fid, int32_t owner_id,
                                           const struct tfm_sst_token_t *s_token,
                                           struct sst_object_t *obj);
 
@@ -33,9 +34,10 @@ enum psa_sst_err_t sst_encrypted_object_read(uint32_t fid,
  * \brief Creates and writes a new encrypted object based on the given
  *        sst_object_t structure data.
  *
- * \param[in]     fid      File ID
- * \param[in]     s_token  Pointer to the asset's token \ref tfm_sst_token_t
- * \param[in/out] obj      Pointer to the object structure to write.
+ * \param[in]     fid       File ID
+ * \param[in]     owner_id  File owner ID
+ * \param[in]     s_token   Pointer to the asset's token \ref tfm_sst_token_t
+ * \param[in/out] obj       Pointer to the object structure to write.
  *
  * Note: The function will use obj to store the encrypted data before write it
  *       into the flash to reduce the memory requirements and the number of
@@ -44,7 +46,7 @@ enum psa_sst_err_t sst_encrypted_object_read(uint32_t fid,
  *
  * \return Returns error code specified in \ref psa_sst_err_t
  */
-enum psa_sst_err_t sst_encrypted_object_write(uint32_t fid,
+enum psa_sst_err_t sst_encrypted_object_write(uint32_t fid, int32_t owner_id,
                                           const struct tfm_sst_token_t *s_token,
                                           struct sst_object_t *obj);
 

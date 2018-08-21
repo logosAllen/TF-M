@@ -8,12 +8,12 @@
 #ifndef __SST_CRYPTO_INTERFACE_H__
 #define __SST_CRYPTO_INTERFACE_H__
 
+#include <stdint.h>
+#include "tfm_sst_defs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-#include <stdint.h>
-#include "tfm_sst_defs.h"
 
 #define SST_KEY_LEN_BITS  128
 #define SST_TAG_LEN_BYTES  16
@@ -40,14 +40,52 @@ union sst_crypto_t {
 enum psa_sst_err_t sst_crypto_init(void);
 
 /**
- * \brief Gets a key for specific client id
+ * \brief Gets the SST base key.
  *
- * \param[in]  key_len  Key len
- * \param[out] key      Cryptographic key
+ * \param[in]  key_size  Size of the buffer to store the SST key
+ * \param[out] key       Buffer to store the SST key
  *
- * \return Returns values as described in \ref psa_sst_err_t
+ * \return Returns error code specified in \ref psa_sst_err_t
  */
-enum psa_sst_err_t sst_crypto_getkey(uint32_t key_len, uint8_t *key);
+enum psa_sst_err_t sst_crypto_get_base_key(uint32_t key_size, uint8_t *key);
+
+#ifdef SST_KEY_DIVERSIFICATION
+/**
+ * \brief Generates the SST base key based on SRK (Storage Root Key)
+ *        and the SST nonce value stored in the internal flash.
+ *
+ * \return Returns error code specified in \ref psa_sst_err_t
+ */
+enum psa_sst_err_t sst_crypto_generate_base_key(void);
+
+/**
+ * \brief Invalidates the SST base key by removing nonce value.
+ */
+enum psa_sst_err_t sst_crypto_invalidate_base_key(void);
+
+/**
+ * \brief Generates and gets the file encryption key based on the given
+ *        information and the SST key.
+ *
+ * \param[in]  fid         File ID
+ * \param[in]  owner_id    ID of the file owner
+ * \param[in]  token       Token to be used to generate the object
+ *                         key. This parameter can be NULL if there is not token
+ *                         to be used.
+ * \param[in]  token_size  Size of the token. This parameter can be 0 if there
+ *                         is not token to be used.
+ * \param[in]  key_size    Size of the buffer to store the key
+ * \param[out] key         Buffer to store the generated key
+ *
+ * \return Returns error code specified in \ref psa_sst_err_t
+ */
+enum psa_sst_err_t sst_crypto_get_file_key(uint32_t fid,
+                                           int32_t owner_id,
+                                           const uint8_t *token,
+                                           uint32_t token_size,
+                                           uint32_t key_size,
+                                           uint8_t *key);
+#endif /* SST_KEY_DIVERSIFICATION */
 
 /**
  * \brief Sets key for crypto operations

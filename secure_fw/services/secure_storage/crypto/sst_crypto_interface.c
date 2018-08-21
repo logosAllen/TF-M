@@ -14,8 +14,13 @@
 
 #define MBEDTLS_CONFIG_FILE "tfm_mbedtls_config.h"
 #include "mbedtls/gcm.h"
+#include "mbedtls/pkcs5.h"
 #include "mbedtls/memory_buffer_alloc.h"
 #include "platform/include/tfm_plat_crypto_keys.h"
+
+#ifdef SST_KEY_DIVERSIFICATION
+#include "secure_fw/services/secure_storage/nonce/sst_nonce.h"
+#endif
 
 /* FIXME: most of this implementation will be replaced by crypto service API
  *        calls
@@ -29,6 +34,182 @@ static uint8_t sst_crypto_iv_buf[SST_IV_LEN_BYTES];
 /* Static buffer to be used by mbedtls for memory allocation */
 static uint8_t mbedtls_mem_buf[SST_MBEDTLS_MEM_BUF_LEN];
 
+#define SST_CRYPTO_MAX_KEY_LEN  (0x7FFFFFFF)
+
+#ifdef SST_KEY_DIVERSIFICATION
+
+#define SST_CRYPTO_HUK_SIZE          SST_KEY_LEN_BYTES
+#define SST_CRYPTO_SRK_SIZE          SST_KEY_LEN_BYTES
+#define SST_CRYPTO_SST_KEY_SIZE      SST_KEY_LEN_BYTES
+#define SST_CRYPTO_INVALID_DATA_VAL  0
+#define SST_CRYPTO_SST_KEY_INVALID   0
+#define SST_CRYPTO_SST_KEY_VALID     1
+#define SST_CRYPTO_SHA256_SIZE       32
+#define SST_CRYPTO_USE_HMAC          1
+#define SST_CRYPTO_MAX_TOKEN_SIZE    16
+
+struct sst_file_nonce_t {
+    uint32_t fid;                              /*!< File ID */
+    int32_t  owner_id;                         /*!< ID of file owner */
+    uint8_t  token[SST_CRYPTO_MAX_TOKEN_SIZE]; /*!< Token value */
+};
+
+struct __attribute__((__packed__)) sst_key_t {
+    uint8_t val[SST_CRYPTO_SST_KEY_SIZE]; /*!< SST key value */
+    uint8_t state;       /*!< SST key state */
+    uint8_t reserved[3]; /*!< 32 bits alignment */
+};
+
+struct sst_crypto_key_ctx_t {
+    struct sst_file_nonce_t file_nonce;  /*!< File nonce value */
+    struct sst_key_t sst_key;            /*!< SST service SST key to derive
+                                          *   the object keys
+                                          */
+};
+
+/* SST crypto key context */
+static struct sst_crypto_key_ctx_t sst_key_ctx;
+
+#define SST_CRYPTO_FILE_NONCE_SIZE  sizeof(struct sst_file_nonce_t)
+#define SST_CRYPTO_KEY_CTX_SIZE     sizeof(struct sst_crypto_key_ctx_t)
+
+/**
+ * \brief Key derivation function (KDF)
+ *
+ * \param[in]  key        Pointer to the key used to derive the new key
+ * \param[in]  k_len      Key length
+ * \param[in]  nonce      Nonce value
+ * \param[in]  n_len      Nonce length
+ * \param[in]  d_key_len  Derived key length
+ * \param[out] d_key      Buffer pointer to store the derived key
+ *
+ * \return Returns values as described in \ref psa_sst_err_t
+ */
+static enum psa_sst_err_t sst_crypto_kdf(const uint8_t *key, uint32_t k_len,
+                                         const uint8_t *nonce, uint32_t n_len,
+                                         uint32_t d_key_len, uint8_t *d_key)
+{
+    const mbedtls_md_info_t *info_sha256;
+    uint32_t itr_cnt = SST_CRYPTO_SHA256_SIZE;
+    int32_t ret;
+    mbedtls_md_context_t sha256_ctx;
+
+    mbedtls_md_init(&sha256_ctx);
+
+    info_sha256 = mbedtls_md_info_from_type(MBEDTLS_MD_SHA256);
+    if (info_sha256 == NULL) {
+        mbedtls_md_free(&sha256_ctx);
+        return PSA_SST_ERR_SYSTEM_ERROR;
+    }
+
+    ret = mbedtls_md_setup(&sha256_ctx, info_sha256, SST_CRYPTO_USE_HMAC);
+    if (ret != 0) {
+        mbedtls_md_free(&sha256_ctx);
+        return PSA_SST_ERR_SYSTEM_ERROR;
+    }
+
+    if (d_key_len > SST_CRYPTO_SHA256_SIZE) {
+        itr_cnt = d_key_len;
+    }
+
+    ret = mbedtls_pkcs5_pbkdf2_hmac(&sha256_ctx, key, k_len, nonce, n_len,
+                                    itr_cnt, d_key_len, d_key);
+
+    mbedtls_md_free(&sha256_ctx);
+
+    if (ret != 0) {
+        return PSA_SST_ERR_SYSTEM_ERROR;
+    }
+
+    return PSA_SST_ERR_SUCCESS;
+}
+
+/**
+ * \brief Derives a new key based on the given key and a random nonce
+ *        value.
+ *
+ * \note  The nonce value is generated and stored inside the function based on
+ *        the provided nonce type.
+ *
+ * \param[in]  key        Pointer to the key used to derive the new key
+ * \param[in]  k_len      Key length
+ * \param[in]  n_type     Nonce type to use
+ * \param[in]  d_key_len  Derived key length
+ * \param[out] d_key      Buffer pointer to store the derived key
+ *
+ * \return Returns values as described in \ref psa_sst_err_t
+ */
+static enum psa_sst_err_t sst_crypto_derive_key(const uint8_t *key,
+                                                uint32_t k_len,
+                                                enum sst_nonce_t n_type,
+                                                uint32_t d_key_len,
+                                                uint8_t *d_key)
+{
+    enum psa_sst_err_t err;
+    uint8_t nonce[SST_NONCE_SIZE];
+    int32_t nonce_valid;
+
+    err = sst_nonce_read(n_type, nonce);
+    if (err != PSA_SST_ERR_SUCCESS) {
+        return err;
+    }
+
+    /* Validate nonce value to know if the a current stored nonce value is
+     * valid.
+     */
+    nonce_valid = sst_nonce_validate(nonce);
+    if (nonce_valid == SST_NONCE_INVALID) {
+        /* Generate a nonce value */
+        err = sst_nonce_generate(nonce);
+        if (err != PSA_SST_ERR_SUCCESS) {
+            return err;
+        }
+    }
+
+    /* Derive key */
+    err = sst_crypto_kdf(key, k_len, nonce, SST_NONCE_SIZE, d_key_len, d_key);
+    if (err != PSA_SST_ERR_SUCCESS) {
+        return err;
+    }
+
+    if (nonce_valid == SST_NONCE_INVALID) {
+       /* Save new nonce value */
+       err = sst_nonce_write(n_type, nonce);
+    }
+
+    return err;
+}
+
+/**
+ * \brief Gets storage root key (SRK) which is derived from HUK and a random
+ *        nonce value.
+ *
+ * \param[in]  k_len  Key length
+ * \param[out] key    Buffer pointer to store the SRK key
+ *
+ * \return Returns values as described in \ref psa_sst_err_t
+ */
+static enum psa_sst_err_t sst_crypto_get_srk(uint32_t k_len, uint8_t *key)
+{
+    uint8_t huk[SST_CRYPTO_HUK_SIZE];
+    enum tfm_plat_err_t plat_err;
+
+    /* FIXME: The SST service has to get storage root key (SRK) from the crypto
+     *        service directly as the HUK must not be accessible to SST
+     *        service.
+     *        For the moment, the following implementation generates the SRK.
+     */
+    plat_err = tfm_plat_get_crypto_huk(huk, SST_CRYPTO_HUK_SIZE);
+    if (plat_err != TFM_PLAT_ERR_SUCCESS) {
+        return PSA_SST_ERR_SYSTEM_ERROR;
+    }
+
+    /* Derive SRK from HUK and SRK nonce value */
+    return sst_crypto_derive_key(huk, SST_CRYPTO_HUK_SIZE,
+                                 SST_SRK_NONCE, k_len, key);
+}
+#endif /* SST_KEY_DIVERSIFICATION */
+
 enum psa_sst_err_t sst_crypto_init(void)
 {
     mbedtls_gcm_free(&sst_crypto_gcm_ctx);
@@ -40,6 +221,12 @@ enum psa_sst_err_t sst_crypto_init(void)
 
     mbedtls_gcm_init(&sst_crypto_gcm_ctx);
 
+#ifdef SST_KEY_DIVERSIFICATION
+    /* Initialise context structure */
+    sst_utils_memset(&sst_key_ctx, SST_CRYPTO_INVALID_DATA_VAL,
+                     SST_CRYPTO_KEY_CTX_SIZE);
+#endif
+
     /* Currently returns SUCCESS as the mbedtls functions called
      * are void. When integrated with crypto engine or service
      * a return value may be required.
@@ -47,32 +234,127 @@ enum psa_sst_err_t sst_crypto_init(void)
     return PSA_SST_ERR_SUCCESS;
 }
 
-enum psa_sst_err_t sst_crypto_getkey(uint32_t key_len, uint8_t *key)
+enum psa_sst_err_t sst_crypto_get_base_key(uint32_t key_size, uint8_t *key)
 {
+#ifdef SST_KEY_DIVERSIFICATION
+    if (key_size < SST_CRYPTO_SST_KEY_SIZE) {
+        return PSA_SST_ERR_PARAM_ERROR;
+    }
+
+    if (sst_key_ctx.sst_key.state == SST_CRYPTO_SST_KEY_INVALID) {
+        return PSA_SST_ERR_SYSTEM_ERROR;
+    }
+
+    sst_utils_memcpy(key, sst_key_ctx.sst_key.val, SST_CRYPTO_SST_KEY_SIZE);
+#else
     enum tfm_plat_err_t err;
 
-    /* FIXME: if key diversification is desired, the client ID
-     * can be used to derive a key from the HUK derived key.
-     * However, this is tricky for shared resources which can
-     * be accessed by multiple clients (i.e. multiple client ID)
-     *
-     * To be fixed in later revisions. Currently, just use the
-     * same HUK (derived) key for all the crypto operations.
-     */
     err = tfm_plat_get_crypto_huk(key, key_len);
     if (err != TFM_PLAT_ERR_SUCCESS) {
         return PSA_SST_ERR_SYSTEM_ERROR;
     }
+#endif /* SST_KEY_DIVERSIFICATION */
 
     return PSA_SST_ERR_SUCCESS;
 }
 
+#ifdef SST_KEY_DIVERSIFICATION
+enum psa_sst_err_t sst_crypto_generate_base_key(void)
+{
+    enum psa_sst_err_t err;
+    uint8_t srk[SST_CRYPTO_SRK_SIZE];
+
+    /* Get storage root key (SRK) */
+    err = sst_crypto_get_srk(SST_CRYPTO_SRK_SIZE, srk);
+    if (err != PSA_SST_ERR_SUCCESS) {
+        return err;
+    }
+
+    /* Derive SST key from SRK and SST nonce value */
+    err = sst_crypto_derive_key(srk, SST_CRYPTO_SRK_SIZE, SST_KEY_NONCE,
+                                SST_CRYPTO_SST_KEY_SIZE,
+                                sst_key_ctx.sst_key.val);
+    if (err != PSA_SST_ERR_SUCCESS) {
+        return err;
+    }
+
+    sst_key_ctx.sst_key.state = SST_CRYPTO_SST_KEY_VALID;
+
+    return PSA_SST_ERR_SUCCESS;
+}
+
+enum psa_sst_err_t sst_crypto_invalidate_base_key(void)
+{
+    enum psa_sst_err_t err = PSA_SST_ERR_SUCCESS;
+
+    if (sst_key_ctx.sst_key.state == SST_CRYPTO_SST_KEY_VALID) {
+        sst_key_ctx.sst_key.state = SST_CRYPTO_SST_KEY_INVALID;
+        sst_utils_memset(sst_key_ctx.sst_key.val, SST_DEFAULT_EMPTY_BUFF_VAL,
+                         SST_CRYPTO_SST_KEY_SIZE);
+
+        err = sst_nonce_invalidate(SST_KEY_NONCE);
+    }
+
+    return err;
+}
+
+enum psa_sst_err_t sst_crypto_get_file_key(uint32_t fid,
+                                           int32_t owner_id,
+                                           const uint8_t *token,
+                                           uint32_t token_size,
+                                           uint32_t key_size,
+                                           uint8_t *key)
+{
+    enum psa_sst_err_t err;
+
+    if (key_size < SST_KEY_LEN_BYTES) {
+        return PSA_SST_ERR_PARAM_ERROR;
+    }
+
+    if (token_size > SST_CRYPTO_MAX_TOKEN_SIZE) {
+        return PSA_SST_ERR_PARAM_ERROR;
+    }
+
+    /* Concatenate values to create nonce value for object key derivation */
+    sst_key_ctx.file_nonce.fid = fid;
+    sst_key_ctx.file_nonce.owner_id = owner_id;
+    if (token_size > 0) {
+        if (token == NULL) {
+            return PSA_SST_ERR_PARAM_ERROR;
+        }
+
+        sst_utils_memcpy(sst_key_ctx.file_nonce.token, token, token_size);
+    }
+
+    /* Generate object key */
+    err = sst_crypto_kdf(sst_key_ctx.sst_key.val, SST_CRYPTO_SST_KEY_SIZE,
+                         (const uint8_t *)&sst_key_ctx.file_nonce,
+                         SST_CRYPTO_FILE_NONCE_SIZE,
+                         SST_CRYPTO_SST_KEY_SIZE, key);
+
+    if (token_size > 0) {
+        /* Clean nonce value used to generate the object key */
+        sst_utils_memset(&sst_key_ctx.file_nonce, SST_CRYPTO_INVALID_DATA_VAL,
+                         SST_CRYPTO_FILE_NONCE_SIZE);
+    }
+
+    return err;
+}
+#endif /* SST_KEY_DIVERSIFICATION */
+
 enum psa_sst_err_t sst_crypto_setkey(uint32_t key_len, const uint8_t *key)
 {
     int32_t err;
+    uint32_t keybits;
+
+    if (key_len > SST_CRYPTO_MAX_KEY_LEN) {
+        return PSA_SST_ERR_PARAM_ERROR;
+    }
+
+    keybits = (key_len * 8);
 
     err = mbedtls_gcm_setkey(&sst_crypto_gcm_ctx, MBEDTLS_CIPHER_ID_AES,
-                             key, key_len*8);
+                             key, keybits);
     if (err != 0) {
         return PSA_SST_ERR_SYSTEM_ERROR;
     }
