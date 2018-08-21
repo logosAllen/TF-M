@@ -72,7 +72,7 @@ void sst_global_unlock(void);
  *
  * \return Returns error code as specified in \ref psa_sst_err_t
  */
-enum psa_sst_err_t sst_utils_memory_bound_check(void *addr,
+enum psa_sst_err_t sst_utils_memory_bound_check(const void *addr,
                                                 uint32_t size,
                                                 uint32_t client_id,
                                                 uint32_t access);
