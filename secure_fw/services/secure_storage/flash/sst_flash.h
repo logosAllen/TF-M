@@ -129,6 +129,42 @@ enum psa_sst_err_t sst_flash_block_to_block_move(uint32_t dst_block,
  */
 enum psa_sst_err_t sst_flash_erase_block(uint32_t block_id);
 
+/**
+ * \brief Reads data from the position specified by flash_addr.
+ *
+ * \param[in]  flash_addr  Flash address to read the content
+ * \param[in]  size        Number of bytes to read
+ * \param[out] buff        Buffer pointer to store the data read
+ *
+ * \return Returns PSA_SST_ERR_SUCCESS if the function is executed correctly.
+ *         Otherwise, it returns PSA_SST_ERR_SYSTEM_ERROR.
+ */
+enum psa_sst_err_t sst_flash_read_addr(uint32_t flash_addr, uint32_t size,
+                                       uint8_t *buff);
+
+/**
+ * \brief Writes data into the position specified by flash_addr.
+ *
+ * \param[in] flash_addr Flash address to write the content
+ * \param[in] size       Number of bytes to write
+ * \param[in] buff       Buffer pointer to the write data
+ *
+ * \return Returns PSA_SST_ERR_SUCCESS if the function is executed correctly.
+ *         Otherwise, it returns PSA_SST_ERR_SYSTEM_ERROR.
+ */
+enum psa_sst_err_t sst_flash_write_addr(uint32_t flash_addr, uint32_t size,
+                                        const uint8_t *buff);
+
+/**
+ * \brief Erases flash sector.
+ *
+ * \param[in] flash_addr  Start address of the flash sector to erase
+ *
+ * \return Returns PSA_SST_ERR_SUCCESS if the function is executed correctly.
+ *         Otherwise, it returns PSA_SST_ERR_SYSTEM_ERROR.
+ */
+enum psa_sst_err_t sst_flash_erase_block_addr(uint32_t flash_addr);
+
 #ifdef __cplusplus
 }
 #endif

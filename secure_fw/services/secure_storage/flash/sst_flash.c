@@ -28,7 +28,8 @@ extern ARM_DRIVER_FLASH FLASH_DEV_NAME;
 #define MAX_BLOCK_DATA_COPY 256
 
 #ifdef SST_RAM_FS
-#define BLOCK_DATA_SIZE (SST_BLOCK_SIZE * SST_TOTAL_NUM_OF_BLOCKS)
+#define BLOCK_DATA_SIZE ((SST_BLOCK_SIZE * SST_TOTAL_NUM_OF_BLOCKS) + \
+                         SST_NONCE_AREA_SIZE)
 
 static uint8_t block_data[BLOCK_DATA_SIZE] = {0};
 #endif
@@ -91,7 +92,7 @@ static enum psa_sst_err_t flash_init(void)
     int32_t err;
 
     err = FLASH_DEV_NAME.Initialize(NULL);
-    if(err != ARM_DRIVER_OK) {
+    if (err != ARM_DRIVER_OK) {
         return PSA_SST_ERR_SYSTEM_ERROR;
     }
 
@@ -226,5 +227,22 @@ enum psa_sst_err_t sst_flash_erase_block(uint32_t block_id)
      */
     flash_addr = get_phys_address(block_id, BLOCK_START_OFFSET);
 
+    return flash_erase(flash_addr);
+}
+
+enum psa_sst_err_t sst_flash_read_addr(uint32_t flash_addr, uint32_t size,
+                                       uint8_t *buff)
+{
+    return flash_read(flash_addr, size, buff);
+}
+
+enum psa_sst_err_t sst_flash_write_addr(uint32_t flash_addr, uint32_t size,
+                                        const uint8_t *buff)
+{
+    return flash_write(flash_addr, size, buff);
+}
+
+enum psa_sst_err_t sst_flash_erase_block_addr(uint32_t flash_addr)
+{
     return flash_erase(flash_addr);
 }
