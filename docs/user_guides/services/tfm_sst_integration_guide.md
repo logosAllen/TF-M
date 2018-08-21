@@ -294,6 +294,7 @@ following items:
  - `type` - PSA asset type
  - `asset_uuid` - Asset unique ID.
  - `max_size` - Asset maximum size.
+ - `owner_id` - Client ID which owns the asset
  - `perms_count` - Number of clients specified in `asset_perms_modes`
    vector which have access rights for this asset in a direct or referenced
    way.
@@ -311,12 +312,14 @@ const struct sst_asset_policy_t asset_perms[] = {
     .type = PSA_SST_ASSET_KEY_AES,
     .asset_uuid = SST_ASSET_ID_AES_KEY_128,
     .max_size = SST_ASSET_MAX_SIZE_AES_KEY_128,
+    .owner_id = SST_CLIENT_ID_1,
     .perms_count = SST_ASSET_PERMS_COUNT_AES_KEY_128,
     .perms_modes_start_idx = 0,
 }, {
     .type = PSA_SST_ASSET_KEY_AES,
     .asset_uuid = SST_ASSET_ID_AES_KEY_192,
     .max_size = SST_ASSET_MAX_SIZE_AES_KEY_192,
+    .owner_id = SST_CLIENT_ID_2,
     .perms_count = SST_ASSET_PERMS_COUNT_AES_KEY_192,
     .perms_modes_start_idx = 1,
 }};
@@ -378,6 +381,7 @@ following fields in the YAML file:
  - `name` - Asset name defined as a string.
  - `uuid` - Asset unique ID defined as an integer.
  - `max_size` - Asset maximum size defined as an integer.
+ - `owner_id` - Client ID which owns the asset as an integer.
  - `client_perms` - List of client IDs which have access to this asset.
  - `client_id` - Client ID defined as an integer.
  - `perms` - List of access permissions types allowed for this client. Each
@@ -399,6 +403,7 @@ An example of asset definition in YAML format can be found below:
   "name": "AES_KEY_128",
   "uuid": 1,
   "max_size": 16,
+  "owner_id": 1,
   "client_perms": [
     {
       "client_id": 1,

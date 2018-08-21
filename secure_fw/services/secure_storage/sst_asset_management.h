@@ -38,9 +38,10 @@ struct sst_asset_perm_t {
 
 struct sst_asset_policy_t {
     uint32_t type;         /*!< Asset type */
-    uint16_t asset_uuid;   /*!< Asset's unique ID */
+    uint32_t asset_uuid;   /*!< Asset unique ID */
+    uint32_t max_size;     /*!< Asset maximum size */
+    int32_t  owner_id;     /*!< Asset owner ID */
     uint16_t perms_count;  /*!< Number of permissions owned by this asset */
-    uint16_t max_size;     /*!< Policy maximum size fo this asset */
     uint16_t perms_modes_start_idx; /*!< First permission index */
 };
 
