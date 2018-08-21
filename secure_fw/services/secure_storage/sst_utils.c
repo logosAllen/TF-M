@@ -23,7 +23,7 @@ void sst_global_unlock(void)
     return;
 }
 
-enum psa_sst_err_t sst_utils_memory_bound_check(void *addr,
+enum psa_sst_err_t sst_utils_memory_bound_check(const void *addr,
                                                 uint32_t size,
                                                 uint32_t client_id,
                                                 uint32_t access)
@@ -35,8 +35,8 @@ enum psa_sst_err_t sst_utils_memory_bound_check(void *addr,
      * has permission to read/write to the memory area specified
      * by addr and size.
      */
-    (void) client_id;
-    err = tfm_core_memory_permission_check(addr, size, access);
+    (void)client_id;
+    err = tfm_core_memory_permission_check((void *)addr, size, access);
 
     return err;
 }

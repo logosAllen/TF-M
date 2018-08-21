@@ -8,12 +8,12 @@
 #ifndef __SST_OBJECT_SYSTEM_H__
 #define __SST_OBJECT_SYSTEM_H__
 
+#include <inttypes.h>
+#include "tfm_sst_defs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-#include <inttypes.h>
-#include "tfm_sst_defs.h"
 
 /**
  * \brief Prepares the secure storage system for usage, populating internal
@@ -28,13 +28,14 @@ enum psa_sst_err_t sst_system_prepare(void);
  * \brief Creates a new object with given object UUID.
  *
  * \param[in] uuid     Object UUID
+ * \param[in] owner_id Object owner ID
  * \param[in] s_token  Pointer to the asset's token \ref tfm_sst_token_t
  * \param[in] type     Object type
  * \param[in] size     Object size
  *
  * \return Returns error code specified in \ref psa_sst_err_t
  */
-enum psa_sst_err_t sst_object_create(uint32_t uuid,
+enum psa_sst_err_t sst_object_create(uint32_t uuid, int32_t owner_id,
                                      const struct tfm_sst_token_t *s_token,
                                      uint32_t type, uint32_t size);
 
@@ -43,6 +44,7 @@ enum psa_sst_err_t sst_object_create(uint32_t uuid,
  *        in the data buffer.
  *
  * \param[in]  uuid     Object UUID
+ * \param[in]  owner_id Object owner ID
  * \param[in]  s_token  Pointer to the asset's token \ref tfm_sst_token_t
  * \param[out] data     Data buffer to store the object data
  * \param[in]  offset   Offset from where the read is going to start
@@ -50,7 +52,7 @@ enum psa_sst_err_t sst_object_create(uint32_t uuid,
  *
  * \return Returns error code specified in \ref psa_sst_err_t
  */
-enum psa_sst_err_t sst_object_read(uint32_t uuid,
+enum psa_sst_err_t sst_object_read(uint32_t uuid, int32_t owner_id,
                                    const struct tfm_sst_token_t *s_token,
                                    uint8_t *data, uint32_t offset,
                                    uint32_t size);
@@ -58,6 +60,7 @@ enum psa_sst_err_t sst_object_read(uint32_t uuid,
  * \brief Writes data into the object referenced by object UUID.
  *
  * \param[in] uuid     Object UUID
+ * \param[in] owner_id Object owner ID
  * \param[in] s_token  Pointer to the asset's token \ref tfm_sst_token_t
  * \param[in] data     Data buffer to write into object object
  * \param[in] offset   Offset from where the write is going to start
@@ -65,32 +68,34 @@ enum psa_sst_err_t sst_object_read(uint32_t uuid,
  *
  * \return Returns number of bytes read or a relevant error \ref psa_sst_err_t
  */
-enum psa_sst_err_t sst_object_write(uint32_t uuid,
+enum psa_sst_err_t sst_object_write(uint32_t uuid, int32_t owner_id,
                                     const struct tfm_sst_token_t *s_token,
                                     const uint8_t *data, uint32_t offset,
                                     uint32_t size);
 /**
  * \brief Deletes the object referenced by object UUID.
  *
- * \param[in] uuid  Object UUID
+ * \param[in] uuid     Object UUID
+ * \param[in] owner_id Object owner ID
  * \param[in] s_token  Pointer to the asset's token \ref tfm_sst_token_t
  *
  * \return Returns error code specified in \ref psa_sst_err_t
  */
-enum psa_sst_err_t sst_object_delete(uint32_t uuid,
+enum psa_sst_err_t sst_object_delete(uint32_t uuid, int32_t owner_id,
                                      const struct tfm_sst_token_t *s_token);
 
 /**
  * \brief Gets the object information referenced by object UUID.
  *
  * \param[in]  uuid     Object UUID
+ * \param[in]  owner_id Object owner ID
  * \param[in]  s_token  Pointer to the asset's token \ref tfm_sst_token_t
  * \param[out] info     Pointer to store the object's information
  *                      \ref struct psa_sst_asset_info_t
  *
  * \return Returns error code specified in \ref psa_sst_err_t
  */
-enum psa_sst_err_t sst_object_get_info(uint32_t uuid,
+enum psa_sst_err_t sst_object_get_info(uint32_t uuid, int32_t owner_id,
                                        const struct tfm_sst_token_t *s_token,
                                        struct psa_sst_asset_info_t *info);
 
@@ -98,26 +103,28 @@ enum psa_sst_err_t sst_object_get_info(uint32_t uuid,
  * \brief Gets the object attributes referenced by object UUID.
  *
  * \param[in]  uuid     Object UUID
+ * \param[in]  owner_id Object owner ID
  * \param[in]  s_token  Pointer to the asset's token \ref tfm_sst_token_t
  * \param[out] attrs    Pointer to store the object's attributes
  *                      \ref psa_sst_asset_attrs_t
  *
  * \return Returns error code as specified in \ref psa_sst_err_t
  */
-enum psa_sst_err_t sst_object_get_attributes(uint32_t uuid,
+enum psa_sst_err_t sst_object_get_attributes(uint32_t uuid, int32_t owner_id,
                                           const struct tfm_sst_token_t *s_token,
                                           struct psa_sst_asset_attrs_t *attrs);
 /**
  * \brief Sets the specific object attributes referenced by object UUID.
  *
- * \param[in] uuid     Object UUID \ref tfm_sst_token_t
+ * \param[in] uuid     Object UUID
+ * \param[in] owner_id Object owner ID
  * \param[in] s_token  Pointer to the asset's token \ref tfm_sst_token_t
  * \param[in] attrs    Pointer to new the object's attributes
  *                     \ref psa_sst_asset_attrs_t
  *
  * \return Returns error code as specified in \ref psa_sst_err_t
  */
-enum psa_sst_err_t sst_object_set_attributes(uint32_t uuid,
+enum psa_sst_err_t sst_object_set_attributes(uint32_t uuid, int32_t owner_id,
                                      const struct tfm_sst_token_t *s_token,
                                      const struct psa_sst_asset_attrs_t *attrs);
 
