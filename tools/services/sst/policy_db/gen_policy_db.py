@@ -14,7 +14,7 @@ from string import Template
 
 # Set default values
 py_app_path = os.path.abspath(__file__).split(os.path.basename(__file__))[0]
-py_app_version = "1.0"
+py_app_version = "1.1"
 default_yaml_file = "tfm_sst_policy_db_definition.yaml"
 default_output_path = "secure_fw/services/secure_storage/assets"
 default_output_filename = "sst_asset_defs"
@@ -141,6 +141,7 @@ def validate_asset_defs(asset_defs):
                     {'fname': "type",         'ptype': str},
                     {'fname': "uuid",         'ptype': int},
                     {'fname': "max_size",     'ptype': int},
+                    {'fname': "owner_id",     'ptype': int},
                     {'fname': "client_perms", 'ptype': list}]
 
     # Variable to store the valid asset UUIDs to check that it is unique in the
@@ -160,6 +161,11 @@ def validate_asset_defs(asset_defs):
         if asset['max_size'] <= 0:
             raise Exception(tpl_bad_value.format(asset['name'], "max_size",
                                                  asset['max_size']))
+
+        if asset['owner_id'] == 0:
+            raise Exception(tpl_bad_owner.format(asset['name'],
+                                                 "owner_id",
+                                                 asset['owner_id']))
 
         validate_asset_perms_fields(asset['client_perms'], asset['name'])
 
@@ -188,6 +194,9 @@ def generate_asset_header(asset_defs, output_filename):
         asset_sizes_str += max_tpl_str.format(asset['name'], asset['max_size'])
         if asset['max_size'] > max_size:
             max_size = asset['max_size']
+
+        if not asset['owner_id'] in client_id_list:
+            client_id_list.append(asset['owner_id'])
 
         for client in asset['client_perms']:
             if not client['client_id'] in client_id_list:
@@ -234,9 +243,10 @@ def generate_asset_source(asset_defs, client_id_list, output_filename):
                      "    .type = %s,\n"
                      "    .asset_uuid = SST_ASSET_ID_%s,\n"
                      "    .max_size = SST_ASSET_MAX_SIZE_%s,\n"
+                     "    .owner_id = SST_CLIENT_ID_%d,\n"
                      "    .perms_count = %d,\n"
                      "    .perms_modes_start_idx = %d,\n"
-                     "},")
+                     "}, ")
 
     start_idx = 0
     asset_defs_str = ""
@@ -244,18 +254,20 @@ def generate_asset_source(asset_defs, client_id_list, output_filename):
         asset_defs_str += tpl_asset_def % (asset['type'],
                                            asset['name'],
                                            asset['name'],
+                                           client_id_list.index(
+                                                             asset['owner_id']),
                                            len(asset['client_perms']),
                                            start_idx)
         start_idx = start_idx + len(asset['client_perms'])
 
-    # Remove last comma
-    asset_defs_str = asset_defs_str[:-1]
+    # Remove last comma and space
+    asset_defs_str = asset_defs_str[:-2]
 
     # Template to define the asset permissions
     tpl_asset_perms = ("{\n"
                        "    .client_id = SST_CLIENT_ID_%d,\n"
                        "    .perm = %s,\n"
-                       "},")
+                       "}, ")
 
     asset_perms_str = ""
     for asset in asset_defs:
@@ -271,8 +283,8 @@ def generate_asset_source(asset_defs, client_id_list, output_filename):
             asset_perms_str += tpl_asset_perms % (
                                       client_id_list.index(client['client_id']),
                                       client_perms)
-    # Remove last comma
-    asset_perms_str = asset_perms_str[:-1]
+    # Remove last comma and space
+    asset_perms_str = asset_perms_str[:-2]
 
     # Create dictionary with the keys and content to replace in the template
     tpl_dict = {'asset_defs': asset_defs_str,
