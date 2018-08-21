@@ -19,7 +19,7 @@ extern "C" {
  * \brief Include all the SVC handler headers
  */
 #include "tfm_sst_svc_handler.h"
-#include "tfm_log_svc_handler.h"
+#include "tfm_audit_svc_handler.h"
 #include "svc_core_test_ns.h"
 #include "sst_test_service_svc.h"
 
@@ -48,9 +48,10 @@ extern "C" {
     X(SVC_TFM_SST_READ, tfm_sst_svc_read) \
     X(SVC_TFM_SST_WRITE, tfm_sst_svc_write) \
     X(SVC_TFM_SST_DELETE, tfm_sst_svc_delete) \
-    X(SVC_TFM_LOG_RETRIEVE, tfm_log_svc_retrieve) \
-    X(SVC_TFM_LOG_GET_INFO, tfm_log_svc_get_info) \
-    X(SVC_TFM_LOG_DELETE_ITEMS, tfm_log_svc_delete_items)
+    X(SVC_TFM_AUDIT_RETRIEVE_RECORD, tfm_audit_svc_retrieve_record) \
+    X(SVC_TFM_AUDIT_GET_INFO, tfm_audit_svc_get_info) \
+    X(SVC_TFM_AUDIT_GET_RECORD_INFO, tfm_audit_svc_get_record_info) \
+    X(SVC_TFM_AUDIT_DELETE_RECORD, tfm_audit_svc_delete_record)
 
 /**
  * \def LIST_SVC_CORE_TEST_INTERACTIVE
