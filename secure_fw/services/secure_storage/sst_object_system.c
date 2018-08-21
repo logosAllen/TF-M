@@ -190,7 +190,7 @@ release_sst_lock_and_return:
     return err;
 }
 
-enum psa_sst_err_t sst_object_read(uint32_t uuid,
+enum psa_sst_err_t sst_object_read(uint32_t uuid, int32_t owner_id,
                                    const struct tfm_sst_token_t *s_token,
                                    uint8_t *data, uint32_t offset,
                                    uint32_t size)
@@ -198,6 +198,7 @@ enum psa_sst_err_t sst_object_read(uint32_t uuid,
     enum psa_sst_err_t err = PSA_SST_ERR_SYSTEM_ERROR;
 
 #ifndef SST_ENCRYPTION
+    (void)owner_id;
     (void)s_token;
 #endif
 
@@ -218,7 +219,7 @@ enum psa_sst_err_t sst_object_read(uint32_t uuid,
 
         /* Read object */
 #ifdef SST_ENCRYPTION
-        err = sst_encrypted_object_read(g_obj_tbl_info.fid, s_token,
+        err = sst_encrypted_object_read(g_obj_tbl_info.fid, owner_id, s_token,
                                         &g_sst_object);
 #else
         /* Read object header */
@@ -254,13 +255,14 @@ release_sst_lock_and_return:
     return err;
 }
 
-enum psa_sst_err_t sst_object_create(uint32_t uuid,
+enum psa_sst_err_t sst_object_create(uint32_t uuid, int32_t owner_id,
                                      const struct tfm_sst_token_t *s_token,
                                      uint32_t type, uint32_t size)
 {
     enum psa_sst_err_t err = PSA_SST_ERR_SYSTEM_ERROR;
 
 #ifndef SST_ENCRYPTION
+    (void)owner_id;
     (void)s_token;
 #endif
 
@@ -283,8 +285,8 @@ enum psa_sst_err_t sst_object_create(uint32_t uuid,
             sst_init_empty_object(type, size, &g_sst_object);
 
 #ifdef SST_ENCRYPTION
-            err = sst_encrypted_object_write(g_obj_tbl_info.fid, s_token,
-                                             &g_sst_object);
+            err = sst_encrypted_object_write(g_obj_tbl_info.fid, owner_id,
+                                             s_token, &g_sst_object);
 #else
             err = sst_write_object(SST_OBJECT_HEADER_SIZE);
 #endif
@@ -313,7 +315,7 @@ release_sst_lock_and_return:
     return err;
 }
 
-enum psa_sst_err_t sst_object_write(uint32_t uuid,
+enum psa_sst_err_t sst_object_write(uint32_t uuid, int32_t owner_id,
                                     const struct tfm_sst_token_t *s_token,
                                     const uint8_t *data, uint32_t offset,
                                     uint32_t size)
@@ -323,7 +325,7 @@ enum psa_sst_err_t sst_object_write(uint32_t uuid,
 
 #ifndef SST_ENCRYPTION
     uint32_t wrt_size;
-
+    (void)owner_id;
     (void)s_token;
 #endif
 
@@ -344,7 +346,7 @@ enum psa_sst_err_t sst_object_write(uint32_t uuid,
 
         /* Read the object */
 #ifdef SST_ENCRYPTION
-        err = sst_encrypted_object_read(g_obj_tbl_info.fid, s_token,
+        err = sst_encrypted_object_read(g_obj_tbl_info.fid, owner_id, s_token,
                                         &g_sst_object);
 #else
         /* Read object header */
@@ -390,7 +392,7 @@ enum psa_sst_err_t sst_object_write(uint32_t uuid,
         }
 
 #ifdef SST_ENCRYPTION
-        err = sst_encrypted_object_write(g_obj_tbl_info.fid, s_token,
+        err = sst_encrypted_object_write(g_obj_tbl_info.fid, owner_id, s_token,
                                          &g_sst_object);
 #else
         wrt_size = SST_OBJECT_SIZE(g_sst_object.header.info.size_current);
@@ -429,13 +431,14 @@ release_sst_lock_and_return:
     return err;
 }
 
-enum psa_sst_err_t sst_object_get_info(uint32_t uuid,
+enum psa_sst_err_t sst_object_get_info(uint32_t uuid, int32_t owner_id,
                                        const struct tfm_sst_token_t *s_token,
                                        struct psa_sst_asset_info_t *info)
 {
     enum psa_sst_err_t err = PSA_SST_ERR_SYSTEM_ERROR;
 
 #ifndef SST_ENCRYPTION
+    (void)owner_id;
     (void)s_token;
 #endif
 
@@ -451,7 +454,7 @@ enum psa_sst_err_t sst_object_get_info(uint32_t uuid,
         }
 
 #ifdef SST_ENCRYPTION
-        err = sst_encrypted_object_read(g_obj_tbl_info.fid, s_token,
+        err = sst_encrypted_object_read(g_obj_tbl_info.fid, owner_id, s_token,
                                         &g_sst_object);
 #else
         err = sst_read_object(READ_HEADER_ONLY);
@@ -474,13 +477,14 @@ release_sst_lock_and_return:
     return err;
 }
 
-enum psa_sst_err_t sst_object_get_attributes(uint32_t uuid,
+enum psa_sst_err_t sst_object_get_attributes(uint32_t uuid, int32_t owner_id,
                                           const struct tfm_sst_token_t *s_token,
                                           struct psa_sst_asset_attrs_t *attrs)
 {
     enum psa_sst_err_t err = PSA_SST_ERR_SYSTEM_ERROR;
 
 #ifndef SST_ENCRYPTION
+    (void)owner_id;
     (void)s_token;
 #endif
 
@@ -497,7 +501,7 @@ enum psa_sst_err_t sst_object_get_attributes(uint32_t uuid,
 
 #ifdef SST_ENCRYPTION
         /* Read the object from the the persistent area */
-        err = sst_encrypted_object_read(g_obj_tbl_info.fid, s_token,
+        err = sst_encrypted_object_read(g_obj_tbl_info.fid, owner_id, s_token,
                                         &g_sst_object);
 #else
         /* Read object header */
@@ -521,7 +525,7 @@ release_sst_lock_and_return:
     return err;
 }
 
-enum psa_sst_err_t sst_object_set_attributes(uint32_t uuid,
+enum psa_sst_err_t sst_object_set_attributes(uint32_t uuid, int32_t owner_id,
                                       const struct tfm_sst_token_t *s_token,
                                       const struct psa_sst_asset_attrs_t *attrs)
 {
@@ -529,6 +533,7 @@ enum psa_sst_err_t sst_object_set_attributes(uint32_t uuid,
     uint32_t old_fid;
 
 #ifndef SST_ENCRYPTION
+    (void)owner_id;
     (void)s_token;
 #endif
 
@@ -545,7 +550,7 @@ enum psa_sst_err_t sst_object_set_attributes(uint32_t uuid,
 
         /* Read the object from the object system */
 #ifdef SST_ENCRYPTION
-        err = sst_encrypted_object_read(g_obj_tbl_info.fid, s_token,
+        err = sst_encrypted_object_read(g_obj_tbl_info.fid, owner_id, s_token,
                                         &g_sst_object);
 #else
         /* Read object header */
@@ -569,7 +574,7 @@ enum psa_sst_err_t sst_object_set_attributes(uint32_t uuid,
         }
 
 #ifdef SST_ENCRYPTION
-        err = sst_encrypted_object_write(g_obj_tbl_info.fid, s_token,
+        err = sst_encrypted_object_write(g_obj_tbl_info.fid, owner_id, s_token,
                                          &g_sst_object);
 #else
         /* Write g_sst_object */
@@ -606,12 +611,13 @@ release_sst_lock_and_return:
     return err;
 }
 
-enum psa_sst_err_t sst_object_delete(uint32_t uuid,
+enum psa_sst_err_t sst_object_delete(uint32_t uuid, int32_t owner_id,
                                      const struct tfm_sst_token_t *s_token)
 {
     enum psa_sst_err_t err = PSA_SST_ERR_SYSTEM_ERROR;
 
     /* FIXME: Authenticate object data to validate token before delete it. */
+    (void)owner_id;
     (void)s_token;
 
     if (sst_system_ready == SST_SYSTEM_READY) {
