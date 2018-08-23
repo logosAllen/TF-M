@@ -299,5 +299,39 @@
     "d",
     "x",
     "x"]},
+    {
+    "description": "IFEQ true",
+    "expect_exception": False,
+    "template": [
+        "@!GENERATOR_BLOCK_START!@",
+        "@!GENERATOR_IFEQ!@ @@a@@ x",
+        "match",
+        "@!GENERATOR_CONDITIONAL_ELSE!@",
+        "no match",
+        "@!GENERATOR_CONDITIONAL_END!@",
+        "@!GENERATOR_BLOCK_END!@",
+    ],
+    "db": [{"a": "b", "c": "d"}, {"a": "x", "c": "x"}, {"q": "x", "c": "x"}],
+    "expected": [
+    "no match",
+    "match",
+    "no match"]},
+    {
+    "description": "IFEQ true reverse condition",
+    "expect_exception": False,
+    "template": [
+        "@!GENERATOR_BLOCK_START!@",
+        "@!GENERATOR_IFEQ!@ b @@a@@",
+        "match",
+        "@!GENERATOR_CONDITIONAL_ELSE!@",
+        "no match",
+        "@!GENERATOR_CONDITIONAL_END!@",
+        "@!GENERATOR_BLOCK_END!@",
+    ],
+    "db": [{"a": "b", "c": "d"}, {"a": "x", "c": "x"}, {"q": "x", "c": "x"}],
+    "expected": [
+    "match",
+    "no match",
+    "no match"]},
     ]
 }

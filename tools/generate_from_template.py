@@ -29,8 +29,9 @@ from keyword_substitution import log_print, REkeychain
 __all__ = ["generate_from_template_file"]
 
 VERBOSITY = Verbosity.warning
-log_print(Verbosity.debug, "Setting verbosity to", \
-                                                 VERBOSITY, verbosity=VERBOSITY)
+log_print(Verbosity.debug, "Setting verbosity to",
+          VERBOSITY, verbosity=VERBOSITY)
+
 
 class ControlType(Enum):
     """The control types that can be used in a template"""
@@ -42,16 +43,22 @@ class ControlType(Enum):
     DONOTEDIT_WARN = 6
     ITER_COUNT = 7
 
-CONTROL_SYMBOL = "@!.*!@"
+CONTROL_SYMBOL_PATTERN = "@!.*!@"
+
+CONTROL_SYMBOL_IF = "@!GENERATOR_IF!@"
+CONTROL_SYMBOL_LEGACY_IF = "@!GENERATOR_CONDITIONAL_START!@"
+CONTROL_SYMBOL_IFEQ = "@!GENERATOR_IFEQ!@"
+
 # map control symbols to generators
 CONTROLS = {
     "@!GENERATOR_START!@"             : ControlType.START,
-    "@!GENERATOR_IF!@"                : ControlType.IF,
+    CONTROL_SYMBOL_IF                 : ControlType.IF,
+    CONTROL_SYMBOL_IFEQ               : ControlType.IF,
     "@!GENERATOR_DONOTEDIT_WARNING!@" : ControlType.DONOTEDIT_WARN,
     "@!GENERATOR_ITERATION_COUNTER!@" : ControlType.ITER_COUNT,
     # legacy controls
     "@!GENERATOR_BLOCK_START!@"       : ControlType.START,
-    "@!GENERATOR_CONDITIONAL_START!@" : ControlType.IF,
+    CONTROL_SYMBOL_LEGACY_IF          : ControlType.IF,
     }
 
 BLOCK_CONTROLS = {
@@ -78,6 +85,7 @@ DONOTEDIT_WARNING = "/*********** " + \
                     "WARNING: This is an auto-generated file. Do not edit!" + \
                     " ***********/\n"
 
+
 def get_control_type(template, next_line, control_types):
     """Return the type of control in a line
 
@@ -87,14 +95,15 @@ def get_control_type(template, next_line, control_types):
     control_types -- A dictionary assigning control types to control symbols
     """
     line = template[next_line]
-    matchobj = re.search(CONTROL_SYMBOL, line)
-    if matchobj:
-        match = matchobj.group(0)
+    match_obj = re.search(CONTROL_SYMBOL_PATTERN, line)
+    if match_obj:
+        match = match_obj.group(0)
         try:
             return control_types[match]
         except KeyError:
             return None
     return None
+
 
 # Functions
 def string_substitute(manifest, line, missing_keys_action):
@@ -108,14 +117,15 @@ def string_substitute(manifest, line, missing_keys_action):
                            the database
     """
     if re.search(REkeychain, line):
-        outlist = keyword_substitute(manifest, line, missing_keys_action)
-        outstring = ""
-        for outline in outlist:
-            outstring += ''.join(outline)
+        out_list = keyword_substitute(manifest, line, missing_keys_action)
+        out_string = ""
+        for outline in out_list:
+            out_string += ''.join(outline)
     else:
-        outstring = line
-    log_print(Verbosity.info, outstring)
-    return outstring
+        out_string = line
+    log_print(Verbosity.info, out_string)
+    return out_string
+
 
 class Generator(object):
     """The base generator class
@@ -128,7 +138,6 @@ class Generator(object):
     """
     iterator = 0
     any_block_active = False
-
 
     class GeneratorException(Exception):
         """The exception thrown, in case of error"""
@@ -150,9 +159,9 @@ class Generator(object):
         wrapper around a single line.
         """
         line = template[next_line]
-        matchobj = re.search(CONTROL_SYMBOL, line)
-        if matchobj:
-            match = matchobj.group(0)
+        match_obj = re.search(CONTROL_SYMBOL_PATTERN, line)
+        if match_obj:
+            match = match_obj.group(0)
             try:
                 control_type = CONTROLS[match]
                 generator_class_name = GENERATORS[control_type]
@@ -208,6 +217,7 @@ class Generator(object):
         for gen in self.generators:
             gen.generate(database, outlines)
 
+
 class LineGenerator(Generator):
     """Generator class to wrap a single line"""
     def __init__(self):
@@ -222,6 +232,7 @@ class LineGenerator(Generator):
         substituted_line = string_substitute(
             database, self.line, 'replace missing_key')
         outlines.append(substituted_line)
+
 
 class BlockGenerator(Generator):
     """Generator class to wrap a single block
@@ -240,10 +251,10 @@ class BlockGenerator(Generator):
 
         Generator.any_block_active = True
 
-        next_line += 1 # skip the blockstart line
+        next_line += 1  # skip the block start line
         while next_line < len(template):
-            controltype = get_control_type(template, next_line, BLOCK_CONTROLS)
-            if controltype == ControlType.END:
+            control_type = get_control_type(template, next_line, BLOCK_CONTROLS)
+            if control_type == ControlType.END:
                 Generator.any_block_active = False
                 return next_line+1
 
@@ -252,9 +263,7 @@ class BlockGenerator(Generator):
             next_line = gen.process_template_lines(template, next_line)
             self.generators.append(gen)
         raise self.GeneratorException(
-            "Missing end of block at line " + \
-            str(next_line))
-
+            "Missing end of block at line " + str(next_line))
 
     def generate(self, database, outlines):
         Generator.iterator = 0
@@ -268,6 +277,7 @@ class BlockGenerator(Generator):
             for gen in self.generators:
                 gen.generate(database, outlines)
 
+
 class ConditionGenerator(Generator):
     """Generator class to wrap a single condition
 
@@ -278,27 +288,29 @@ class ConditionGenerator(Generator):
     def __init__(self):
         Generator.__init__(self)
         self.condition_line = ""
+        self.condition_line_number = 0
         self.then_generators = []
         self.else_generators = []
 
     def process_template_lines(self, template, next_line):
         else_active = False
         self.condition_line = template[next_line]
+        self.condition_line_number = next_line
         next_line += 1
         while next_line < len(template):
-            controltype = get_control_type(template, next_line, \
-                                           CONDITION_CONTROLS)
+            control_type = get_control_type(template, next_line,
+                                            CONDITION_CONTROLS)
 
-            if controltype == ControlType.ELSE:
+            if control_type == ControlType.ELSE:
                 if else_active:
                     raise self.GeneratorException(
-                        "Second else block is not allowed in line " + \
-                    str(next_line+1))
+                        "Second else block is not allowed in line " +
+                        str(next_line+1))
                 else_active = True
                 next_line += 1
                 continue
 
-            if controltype == ControlType.ENDIF:
+            if control_type == ControlType.ENDIF:
                 return next_line+1
 
             gen = self._get_generator_class(template, next_line)()
@@ -308,26 +320,80 @@ class ConditionGenerator(Generator):
             else:
                 self.else_generators.append(gen)
         raise self.GeneratorException(
-            "Missing end of condition at line " + \
-            str(next_line))
+            "Missing end of condition at line " + str(next_line))
 
+    @staticmethod
+    def __tokenise_condition_line(condition_line):
+        result = []
+        raw_tokens = re.split(r'[^\w@!]+', condition_line)
+
+        for raw_token in raw_tokens:
+            token = raw_token.rstrip()
+            if token:
+                result.append(token)
+        return result
+
+    def __evaluate_condition(self, condition_line):
+        tokens = ConditionGenerator.__tokenise_condition_line(condition_line)
+
+        if len(tokens) < 2:
+            raise self.GeneratorException(
+                "Missing condition at line " + \
+                str(self.condition_line_number))
+
+        condition_is_true = True
+
+        if tokens[0] == CONTROL_SYMBOL_IF or \
+           tokens[0] == CONTROL_SYMBOL_LEGACY_IF:
+            if len(tokens) < 2:
+                raise self.GeneratorException(
+                    "Not enough parameters for condition at line " + \
+                    str(self.condition_line_number))
+            if 'False' in tokens[1]:
+                condition_is_true = False
+        elif tokens[0] == CONTROL_SYMBOL_IFEQ:
+            if len(tokens) < 3:
+                raise self.GeneratorException(
+                    "Not enough parameters for condition at line " + \
+                    str(self.condition_line_number))
+            if tokens[1] != tokens[2]:
+                condition_is_true = False
+        else:
+            raise self.GeneratorException(
+                "Invalid Control symbol '" + str(tokens[0]) + "' at line " + \
+                str(self.condition_line_number))
+        return condition_is_true
+
+    @staticmethod
+    def __stringify_list(lst):
+        result = ''
+        if isinstance(lst, type([])):
+            for item in lst:
+                result += " "
+                result += ConditionGenerator.__stringify_list(item)
+        else:
+            result = lst
+        return result
 
     def generate(self, database, outlines):
         if re.search(REkeychain, self.condition_line):
-            out_line = keyword_substitute(
+            out_lines = keyword_substitute(
                 database, self.condition_line, 'replace False')
         else:
-            out_line = [re.split(r'\W+', self.condition_line)]
-#       if len(out_line) != 1:
-#           raise self.GeneratorException(
-#               "Ambiguous Generator conditional at line " + \
-#               self.GetLineNo(TemplateLine))
-        if 'False' in out_line[0]:
-            for gen in self.else_generators:
-                gen.generate(database, outlines)
-        else:
+            out_lines = [re.split(r'\W+', self.condition_line)]
+
+        out_line = ConditionGenerator.__stringify_list(out_lines)
+
+        # use the first tokens as condition
+        condition_is_true = self.__evaluate_condition(out_line)
+
+        if condition_is_true:
             for gen in self.then_generators:
                 gen.generate(database, outlines)
+        else:
+            for gen in self.else_generators:
+                gen.generate(database, outlines)
+
 
 class DonoteditWarningGenerator(Generator):
     """Generator class for the 'do not edit' warning"""
@@ -339,6 +405,7 @@ class DonoteditWarningGenerator(Generator):
 
     def generate(self, database, outlines):
         outlines.append(DONOTEDIT_WARNING)
+
 
 class IterationCounterGenerator(Generator):
     """Generator class for the iteration count"""
@@ -354,9 +421,10 @@ class IterationCounterGenerator(Generator):
         # do substitution
         outline = string_substitute(database, self.line, 'replace missing_key')
         # line contains an iteration counter request, replace with value
-        match = re.search(CONTROL_SYMBOL, outline)
+        match = re.search(CONTROL_SYMBOL_PATTERN, outline)
         outline = outline.replace(match.group(0), str(Generator.iterator))
         outlines.append(outline)
+
 
 def generate_from_template_file(database, file_list):
     """substitute a list of files with the provided database.
@@ -367,8 +435,8 @@ def generate_from_template_file(database, file_list):
 
     This method is the entry point for this module.
     """
-    for template_file in file_list:
-        outfile_name = template_file["output"]
+    for template_file_name in file_list:
+        outfile_name = template_file_name["output"]
         print "Generating", outfile_name
         outfile = io.open(outfile_name, "w", newline='\n')
         with io.open(outfile_name + '.template', "r") as template_file:

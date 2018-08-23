@@ -28,7 +28,7 @@ def set_test_result(test, tcidx, passed):
         test["result"] = "PASSED"
     else:
         print "Test", tcidx, "FAILED"
-        test["result"] = "FAILED"
+        test["result"] = "FAILED*"
 
 def evaluate_no_exception_test_run(test, out_lines, tcidx):
     """Evaluate the result of a test if no exception was expected, and no
@@ -75,7 +75,7 @@ def runtest(tcidx, test):
     generator = Generator()
     try:
         generator.process_template(test["template"])
-    except Generator.GeneratorException:
+    except Generator.GeneratorException as exc:
         exception_during_generation = True
 
     if not exception_during_generation:
@@ -88,7 +88,8 @@ def runtest(tcidx, test):
         if expect_exception:
             print "Parse exception was expected"
         else:
-            print "No parse exception was expected"
+            print "No parse exception was expected, got"
+            print str(exc)
     else:
         if not expect_exception:
             evaluate_no_exception_test_run(test, out_lines, tcidx)

@@ -10,29 +10,29 @@
 #ifndef __TFM_PARTITION_LIST_INC__
 #define __TFM_PARTITION_LIST_INC__
 
-@!GENERATOR_BLOCK_START!@
-@!GENERATOR_CONDITIONAL_START!@ @@attr.conditional@@
+@!GENERATOR_START!@
+@!GENERATOR_IF!@ @@attr.conditional@@
 #ifdef @@attr.conditional@@
-@!GENERATOR_CONDITIONAL_END!@
+@!GENERATOR_ENDIF!@
 /******** @@manifest.tfm_partition_name@@ ********/
-@!GENERATOR_CONDITIONAL_START!@ @@manifest.tfm_trusted@@
+@!GENERATOR_IFEQ!@ @@manifest.type@@ TRUSTED
 PARTITION_DECLARE(@@manifest.tfm_partition_name@@, SPM_PART_FLAG_SECURE | SPM_PART_FLAG_TRUSTED);
-@!GENERATOR_CONDITIONAL_ELSE!@
+@!GENERATOR_ELSE!@
 PARTITION_DECLARE(@@manifest.tfm_partition_name@@, SPM_PART_FLAG_SECURE);
-@!GENERATOR_CONDITIONAL_END!@
+@!GENERATOR_ENDIF!@
 PARTITION_ADD_INIT_FUNC(@@manifest.tfm_partition_name@@, @@manifest.tfm_init_symbol@@);
-@!GENERATOR_CONDITIONAL_START!@ @@manifest.mmio_regions.conditional@@
+@!GENERATOR_IF!@ @@manifest.mmio_regions.conditional@@
 #ifdef @@manifest.mmio_regions.conditional@@
-@!GENERATOR_CONDITIONAL_END!@
-@!GENERATOR_CONDITIONAL_START!@ @@manifest.mmio_regions.name@@
+@!GENERATOR_ENDIF!@
+@!GENERATOR_IF!@ @@manifest.mmio_regions.name@@
 PARTITION_ADD_PERIPHERAL(@@manifest.tfm_partition_name@@, @@manifest.mmio_regions.name@@);
-@!GENERATOR_CONDITIONAL_END!@
-@!GENERATOR_CONDITIONAL_START!@ @@manifest.mmio_regions.conditional@@
+@!GENERATOR_ENDIF!@
+@!GENERATOR_IF!@ @@manifest.mmio_regions.conditional@@
 #endif /* @@manifest.mmio_regions.conditional@@ */
-@!GENERATOR_CONDITIONAL_END!@
-@!GENERATOR_CONDITIONAL_START!@ @@attr.conditional@@
+@!GENERATOR_ENDIF!@
+@!GENERATOR_IF!@ @@attr.conditional@@
 #endif /* @@attr.conditional@@ */
-@!GENERATOR_CONDITIONAL_END!@
+@!GENERATOR_ENDIF!@
 
-@!GENERATOR_BLOCK_END!@
+@!GENERATOR_END!@
 #endif /* __TFM_PARTITION_LIST_INC__ */
