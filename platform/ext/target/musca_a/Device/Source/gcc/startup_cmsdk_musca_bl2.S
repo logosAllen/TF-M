@@ -145,7 +145,6 @@ Reset_Handler:
 not_the_core_to_run_on:
     bne     not_the_core_to_run_on
 
-#ifdef __STARTUP_COPY_MULTIPLE
 /*  Multiple sections scheme.
  *
  *  Between symbol address __copy_table_start__ and __copy_table_end__,
@@ -177,27 +176,7 @@ not_the_core_to_run_on:
     b    .L_loop0
 
 .L_loop0_done:
-#else
-/*  Single section scheme.
- *
- *  The ranges of copy from/to are specified by following symbols
- *    __etext: LMA of start of the section to copy from. Usually end of text
- *    __data_start__: VMA of start of the section to copy to
- *    __data_end__: VMA of end of the section to copy to
- *
- *  All addresses must be aligned to 4 bytes boundary.
- */
-    ldr    r1, =__etext
-    ldr    r2, =__data_start__
-    ldr    r3, =__data_end__
 
-.L_loop1:
-    cmp    r2, r3
-    ittt    lt
-    ldrlt    r0, [r1], #4
-    strlt    r0, [r2], #4
-    blt    .L_loop1
-#endif /*__STARTUP_COPY_MULTIPLE */
 
 /*  This part of work usually is done in C library startup code. Otherwise,
  *  define this macro to enable it in this startup.
