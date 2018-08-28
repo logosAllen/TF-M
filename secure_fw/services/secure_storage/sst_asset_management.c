@@ -12,6 +12,7 @@
 #include "assets/sst_asset_defs.h"
 #include "sst_object_system.h"
 #include "sst_utils.h"
+#include "flash/sst_flash.h"
 #include "tfm_secure_api.h"
 #include "tfm_sst_defs.h"
 
@@ -203,6 +204,7 @@ static enum psa_sst_err_t validate_policy_db(void)
 enum psa_sst_err_t sst_am_prepare(void)
 {
     enum psa_sst_err_t err;
+
     /* FIXME: outcome of this function should determine
      * state machine of asset manager. If this
      * step fails other APIs shouldn't entertain
