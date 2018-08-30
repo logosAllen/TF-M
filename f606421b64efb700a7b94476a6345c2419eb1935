@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1b09d96d_0ebfd3ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-08-30T13:41:09Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "4296a3a6_1a3825ad",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 65
+      },
+      "revId": "f606421b64efb700a7b94476a6345c2419eb1935",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e1087e0_32cadbba",
         "filename": "docs/user_guides/services/tfm_sst_integration_guide.md",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-08-29T12:58:47Z",
       "side": 1,
       "message": "As the identification is done by the TF-M core, this section should be refactor as follows:\n\n### Client Identification\n\nTF-M core tracks the current client IDs running in the secure or non-secure processing environment. It provides a dedicated API to retrieve the client ID which performs the service request. \n\nSST service uses that TF-M core API to retrieve the client ID and validate the access permission against the requested asset.",
+      "range": {
+        "startLine": 341,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 31
+      },
+      "revId": "f606421b64efb700a7b94476a6345c2419eb1935",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99005119_f846192c",
+        "filename": "docs/user_guides/services/tfm_sst_integration_guide.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-08-30T13:41:09Z",
+      "side": 1,
+      "message": "Replaced the text",
+      "parentUuid": "3e1087e0_32cadbba",
       "range": {
         "startLine": 341,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "fb8b7078_99f6fe1f",
+        "filename": "docs/user_guides/services/tfm_sst_integration_guide.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-08-30T13:41:09Z",
+      "side": 1,
+      "message": "Moved to its own MD file",
+      "parentUuid": "aa26329b_c5d4f787",
+      "range": {
+        "startLine": 348,
+        "startChar": 0,
+        "endLine": 379,
+        "endChar": 31
+      },
+      "revId": "f606421b64efb700a7b94476a6345c2419eb1935",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92fc0734_8ccb78a6",
         "filename": "interface/include/tfm_api.h",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2018-08-29T12:58:47Z",
       "side": 1,
       "message": "I think it is better as follows:\n```\n * \\brief Checks if the provided client ID is a secure\n *        client.\n```\n\nThe documentation can be extended as follows:\n/**\n * \\brief Checks if the provided client ID is a secure \n *        client.\n *\n * \\param[in] client_id Client ID to check\n *\n * \\return It returns 1 if the client Id is secure.\n *         Otherwise, it returns 0.\n */",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "f606421b64efb700a7b94476a6345c2419eb1935",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "28e11c5f_19d2071d",
+        "filename": "interface/include/tfm_api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-08-30T13:41:09Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "92fc0734_8ccb78a6",
       "range": {
         "startLine": 20,
         "startChar": 10,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "7159aacb_64be4b44",
+        "filename": "interface/include/tfm_api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-08-30T13:41:09Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "eabc896d_3b8717da",
+      "range": {
+        "startLine": 25,
+        "startChar": 10,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "f606421b64efb700a7b94476a6345c2419eb1935",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43ba4f30_0c7fd69d",
         "filename": "secure_fw/services/secure_storage/sst_asset_management.c",
         "patchSetId": 2
@@ -128,6 +248,30 @@
       "writtenOn": "2018-08-29T12:58:47Z",
       "side": 1,
       "message": "I think it would be better as follows:\n...\nif (TFM_CLIENT_ID_IS_S(client_id) \u003d\u003d 0) {\n...",
+      "range": {
+        "startLine": 105,
+        "startChar": 12,
+        "endLine": 105,
+        "endChar": 42
+      },
+      "revId": "f606421b64efb700a7b94476a6345c2419eb1935",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e0ab466d_fb3069d7",
+        "filename": "secure_fw/services/secure_storage/sst_asset_management.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-08-30T13:41:09Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "43ba4f30_0c7fd69d",
       "range": {
         "startLine": 105,
         "startChar": 12,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "4592c184_47ddcfa6",
+        "filename": "secure_fw/services/secure_storage/sst_asset_management.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-08-30T13:41:09Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "a0d9225d_228973b5",
+      "range": {
+        "startLine": 119,
+        "startChar": 15,
+        "endLine": 119,
+        "endChar": 45
+      },
+      "revId": "f606421b64efb700a7b94476a6345c2419eb1935",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cd0ca6f_d3ee5237",
         "filename": "secure_fw/services/secure_storage/sst_asset_management.c",
         "patchSetId": 2
@@ -174,6 +342,30 @@
       "writtenOn": "2018-08-29T12:58:47Z",
       "side": 1,
       "message": "Please, remove this second \u0027to\u0027",
+      "range": {
+        "startLine": 442,
+        "startChar": 15,
+        "endLine": 442,
+        "endChar": 17
+      },
+      "revId": "f606421b64efb700a7b94476a6345c2419eb1935",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e47b72b4_6c896e88",
+        "filename": "secure_fw/services/secure_storage/sst_asset_management.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-08-30T13:41:09Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "7cd0ca6f_d3ee5237",
       "range": {
         "startLine": 442,
         "startChar": 15,
