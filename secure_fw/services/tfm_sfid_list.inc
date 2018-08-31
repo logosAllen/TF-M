@@ -26,6 +26,21 @@
     {audit_core_get_record_info, TFM_AUDIT_GET_RECORD_INFO_SFID},
     {audit_core_delete_record, TFM_AUDIT_DELETE_RECORD_SFID},
 
+    /******** TFM_SP_CRYPTO ********/
+    {tfm_crypto_alloc_operation, TFM_PSA_ALLOC_OPERATION_SFID},
+    {tfm_crypto_check_operation, TFM_PSA_CHECK_OPERATION_SFID},
+    {tfm_crypto_release_operation, TFM_PSA_RELEASE_OPERATION_SFID},
+    {tfm_crypto_import_key, PSA_IMPORT_KEY_SFID},
+    {tfm_crypto_destroy_key, PSA_DESTROY_KEY_SFID},
+    {tfm_crypto_get_key_information, PSA_GET_KEY_INFORMATION_SFID},
+    {tfm_crypto_export_key, PSA_EXPORT_KEY_SFID},
+    {tfm_crypto_encrypt_set_iv, PSA_ENCRYPT_SET_IV_SFID},
+    {tfm_crypto_encrypt_setup, PSA_ENCRYPT_SETUP_SFID},
+    {tfm_crypto_decrypt_setup, PSA_DECRYPT_SETUP_SFID},
+    {tfm_crypto_cipher_update_wrapper, PSA_CIPHER_UPDATE_SFID},
+    {tfm_crypto_cipher_abort, PSA_CIPHER_ABORT_SFID},
+    {tfm_crypto_cipher_finish, PSA_CIPHER_FINISH_SFID},
+
 #ifdef TFM_PARTITION_TEST_CORE
     /******** TFM_SP_CORE_TEST ********/
     {spm_core_test_sfn, TFM_CORE_TEST_SFN_SFID},

@@ -13,6 +13,11 @@
 #ifndef PSA_CRYPTO_H
 #define PSA_CRYPTO_H
 
+/* The psa_crypto_platform.h header provides fundamental definitions used by
+ * this header, which are specific to the platform being used.
+ */
+#include "psa_crypto_platform.h"
+
 #include <stddef.h>
 
 #ifdef __DOXYGEN_ONLY__
@@ -1926,5 +1931,9 @@ psa_status_t psa_generate_key(psa_key_slot_t key,
 #ifdef __cplusplus
 }
 #endif
+
+/* The file "psa_crypto_extra.h" contains vendor-specific definitions. This
+ * can include vendor-defined algorithms, extra functions, etc. */
+#include "psa_crypto_extra.h"
 
 #endif /* PSA_CRYPTO_H */
