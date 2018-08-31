@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fa36f0ab_dff37a34",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-08-31T16:11:40Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "cc4da9c4_5fb31002",
+      "range": {
+        "startLine": 462,
+        "startChar": 4,
+        "endLine": 462,
+        "endChar": 12
+      },
+      "revId": "8c78e9f692e7c83d931c05d2f3bd81af29bbc19b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "29170f5d_d1606089",
         "filename": "secure_fw/core/tfm_secure_api.c",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "bc90a028_5d5bbe0d",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-08-31T16:11:40Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "29170f5d_d1606089",
+      "range": {
+        "startLine": 464,
+        "startChar": 4,
+        "endLine": 464,
+        "endChar": 12
+      },
+      "revId": "8c78e9f692e7c83d931c05d2f3bd81af29bbc19b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef3376f1_88b631cb",
         "filename": "secure_fw/spm/spm_api.h",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2018-08-31T09:30:53Z",
       "side": 1,
       "message": "This is not aligned with the argument above",
+      "range": {
+        "startLine": 245,
+        "startChar": 43,
+        "endLine": 245,
+        "endChar": 51
+      },
+      "revId": "8c78e9f692e7c83d931c05d2f3bd81af29bbc19b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "12a9bce1_7aa3a161",
+        "filename": "secure_fw/spm/spm_api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-08-31T16:11:40Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "ef3376f1_88b631cb",
       "range": {
         "startLine": 245,
         "startChar": 43,
