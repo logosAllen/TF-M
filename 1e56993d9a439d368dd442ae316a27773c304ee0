@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1d1b1f9_c15f7c82",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-08-31T12:25:00Z",
+      "side": 1,
+      "message": "As TFM_LVL is now an input to this module, we shall not chnage it\u0027s vale. It is fine to issue a warning or error if the core_test requires tfm_lvl \u003d 3 but silently changing the value does not seems right.\nAlso as TFM_LVL is now an input, could you please check if it is defined (like line 8-10)?",
+      "revId": "1e56993d9a439d368dd442ae316a27773c304ee0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
