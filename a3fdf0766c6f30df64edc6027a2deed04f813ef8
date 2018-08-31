@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7229205f_2b722a9f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:49:02Z",
+      "side": 1,
+      "message": "Added a bit more detail.",
+      "parentUuid": "90e56952_38b3c794",
+      "revId": "a3fdf0766c6f30df64edc6027a2deed04f813ef8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19fd177f_d93d6a31",
         "filename": "secure_fw/services/secure_storage/sst_core.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "4a7b6af8_bcba69f8",
+        "filename": "secure_fw/services/secure_storage/sst_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:49:02Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "19fd177f_d93d6a31",
+      "revId": "a3fdf0766c6f30df64edc6027a2deed04f813ef8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "918364b2_667a68a3",
         "filename": "secure_fw/services/secure_storage/sst_encrypted_object.c",
         "patchSetId": 1
@@ -47,6 +83,30 @@
       "writtenOn": "2018-08-30T10:08:08Z",
       "side": 1,
       "message": "Could reuse code by doing SST_ENCRYPT_SIZE(SST_MAX_OBJECT_DATA_SIZE)",
+      "range": {
+        "startLine": 25,
+        "startChar": 35,
+        "endLine": 27,
+        "endChar": 63
+      },
+      "revId": "a3fdf0766c6f30df64edc6027a2deed04f813ef8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d2bf86de_ab11c617",
+        "filename": "secure_fw/services/secure_storage/sst_encrypted_object.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:49:02Z",
+      "side": 1,
+      "message": "I agree. Changed in my last patch version.",
+      "parentUuid": "918364b2_667a68a3",
       "range": {
         "startLine": 25,
         "startChar": 35,
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "830f3e00_64d2127b",
+        "filename": "secure_fw/services/secure_storage/sst_object_system.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:49:02Z",
+      "side": 1,
+      "message": "I agree. Moved inside the function.",
+      "parentUuid": "7f49ecbe_3b52cb05",
+      "range": {
+        "startLine": 296,
+        "startChar": 11,
+        "endLine": 297,
+        "endChar": 44
+      },
+      "revId": "a3fdf0766c6f30df64edc6027a2deed04f813ef8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d895774_c1732e59",
         "filename": "secure_fw/services/secure_storage/sst_object_system.c",
         "patchSetId": 1
@@ -93,6 +177,30 @@
       "writtenOn": "2018-08-30T10:08:08Z",
       "side": 1,
       "message": "leaving",
+      "range": {
+        "startLine": 317,
+        "startChar": 51,
+        "endLine": 317,
+        "endChar": 56
+      },
+      "revId": "a3fdf0766c6f30df64edc6027a2deed04f813ef8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "176b5304_30b56566",
+        "filename": "secure_fw/services/secure_storage/sst_object_system.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:49:02Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "1d895774_c1732e59",
       "range": {
         "startLine": 317,
         "startChar": 51,
@@ -128,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "0fd438a1_6f2a3952",
+        "filename": "secure_fw/services/secure_storage/sst_object_system.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:49:02Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "6e51a0c8_cf5ef4e5",
+      "range": {
+        "startLine": 349,
+        "startChar": 22,
+        "endLine": 349,
+        "endChar": 27
+      },
+      "revId": "a3fdf0766c6f30df64edc6027a2deed04f813ef8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4e9be71_a042d32c",
         "filename": "secure_fw/services/secure_storage/sst_object_system.c",
         "patchSetId": 1
@@ -139,6 +271,30 @@
       "writtenOn": "2018-08-30T10:08:08Z",
       "side": 1,
       "message": "object",
+      "range": {
+        "startLine": 456,
+        "startChar": 52,
+        "endLine": 456,
+        "endChar": 59
+      },
+      "revId": "a3fdf0766c6f30df64edc6027a2deed04f813ef8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96fb9908_4fa4851f",
+        "filename": "secure_fw/services/secure_storage/sst_object_system.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:49:02Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "e4e9be71_a042d32c",
       "range": {
         "startLine": 456,
         "startChar": 52,
@@ -174,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "79d7232d_ddb74966",
+        "filename": "secure_fw/services/secure_storage/sst_object_system.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:49:02Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "d656c1fe_90c66945",
+      "range": {
+        "startLine": 478,
+        "startChar": 51,
+        "endLine": 478,
+        "endChar": 56
+      },
+      "revId": "a3fdf0766c6f30df64edc6027a2deed04f813ef8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d34d5671_30181e63",
         "filename": "secure_fw/services/secure_storage/sst_object_system.c",
         "patchSetId": 1
@@ -185,6 +365,30 @@
       "writtenOn": "2018-08-30T10:08:08Z",
       "side": 1,
       "message": "object",
+      "range": {
+        "startLine": 501,
+        "startChar": 52,
+        "endLine": 501,
+        "endChar": 59
+      },
+      "revId": "a3fdf0766c6f30df64edc6027a2deed04f813ef8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07daca2c_0f397f48",
+        "filename": "secure_fw/services/secure_storage/sst_object_system.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:49:02Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "d34d5671_30181e63",
       "range": {
         "startLine": 501,
         "startChar": 52,
@@ -220,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "987fb119_e2aecd5d",
+        "filename": "secure_fw/services/secure_storage/sst_object_system.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:49:02Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "0cc6c1a8_0ef5c19b",
+      "range": {
+        "startLine": 525,
+        "startChar": 51,
+        "endLine": 525,
+        "endChar": 56
+      },
+      "revId": "a3fdf0766c6f30df64edc6027a2deed04f813ef8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0909151a_03faa4eb",
         "filename": "secure_fw/services/secure_storage/sst_object_system.c",
         "patchSetId": 1
@@ -231,6 +459,30 @@
       "writtenOn": "2018-08-30T10:08:08Z",
       "side": 1,
       "message": "object",
+      "range": {
+        "startLine": 549,
+        "startChar": 52,
+        "endLine": 549,
+        "endChar": 59
+      },
+      "revId": "a3fdf0766c6f30df64edc6027a2deed04f813ef8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "955f0bda_5b8ee614",
+        "filename": "secure_fw/services/secure_storage/sst_object_system.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:49:02Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "0909151a_03faa4eb",
       "range": {
         "startLine": 549,
         "startChar": 52,
@@ -266,6 +518,30 @@
     },
     {
       "key": {
+        "uuid": "0edfcb88_e920ac5a",
+        "filename": "secure_fw/services/secure_storage/sst_object_system.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:49:02Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "4f18985b_7cbab036",
+      "range": {
+        "startLine": 610,
+        "startChar": 51,
+        "endLine": 610,
+        "endChar": 56
+      },
+      "revId": "a3fdf0766c6f30df64edc6027a2deed04f813ef8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d021014_44d4ea3b",
         "filename": "secure_fw/services/secure_storage/sst_object_table.c",
         "patchSetId": 1
@@ -277,6 +553,30 @@
       "writtenOn": "2018-08-30T10:08:08Z",
       "side": 1,
       "message": "plus",
+      "range": {
+        "startLine": 40,
+        "startChar": 46,
+        "endLine": 40,
+        "endChar": 51
+      },
+      "revId": "a3fdf0766c6f30df64edc6027a2deed04f813ef8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2c922c34_ea308a83",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:49:02Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "2d021014_44d4ea3b",
       "range": {
         "startLine": 40,
         "startChar": 46,
@@ -312,6 +612,30 @@
     },
     {
       "key": {
+        "uuid": "fc757121_ee74b8b6",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:49:02Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "84c5e997_429a391a",
+      "range": {
+        "startLine": 41,
+        "startChar": 30,
+        "endLine": 41,
+        "endChar": 37
+      },
+      "revId": "a3fdf0766c6f30df64edc6027a2deed04f813ef8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8ca9073_7f65e46a",
         "filename": "secure_fw/services/secure_storage/sst_object_table.c",
         "patchSetId": 1
@@ -323,6 +647,30 @@
       "writtenOn": "2018-08-30T10:08:08Z",
       "side": 1,
       "message": "extra space",
+      "range": {
+        "startLine": 54,
+        "startChar": 10,
+        "endLine": 54,
+        "endChar": 11
+      },
+      "revId": "a3fdf0766c6f30df64edc6027a2deed04f813ef8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02bb7aa3_8003d1fc",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:49:02Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "f8ca9073_7f65e46a",
       "range": {
         "startLine": 54,
         "startChar": 10,
@@ -358,6 +706,30 @@
     },
     {
       "key": {
+        "uuid": "0489aecb_c4d5fd4c",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:49:02Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "febb3601_350e53d6",
+      "range": {
+        "startLine": 58,
+        "startChar": 10,
+        "endLine": 58,
+        "endChar": 11
+      },
+      "revId": "a3fdf0766c6f30df64edc6027a2deed04f813ef8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6cb3801f_d78224d9",
         "filename": "secure_fw/services/secure_storage/sst_object_table.c",
         "patchSetId": 1
@@ -369,6 +741,30 @@
       "writtenOn": "2018-08-30T10:08:08Z",
       "side": 1,
       "message": "object",
+      "range": {
+        "startLine": 102,
+        "startChar": 47,
+        "endLine": 102,
+        "endChar": 54
+      },
+      "revId": "a3fdf0766c6f30df64edc6027a2deed04f813ef8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "688bb57d_49f51d72",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:49:02Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "6cb3801f_d78224d9",
       "range": {
         "startLine": 102,
         "startChar": 47,
@@ -404,6 +800,30 @@
     },
     {
       "key": {
+        "uuid": "9150f77b_21259407",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:49:02Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "4bf9377a_f974cac0",
+      "range": {
+        "startLine": 130,
+        "startChar": 36,
+        "endLine": 130,
+        "endChar": 41
+      },
+      "revId": "a3fdf0766c6f30df64edc6027a2deed04f813ef8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "deb937f1_b4934b96",
         "filename": "secure_fw/services/secure_storage/sst_object_table.c",
         "patchSetId": 1
@@ -415,6 +835,30 @@
       "writtenOn": "2018-08-30T10:08:08Z",
       "side": 1,
       "message": "persistent",
+      "range": {
+        "startLine": 190,
+        "startChar": 32,
+        "endLine": 190,
+        "endChar": 41
+      },
+      "revId": "a3fdf0766c6f30df64edc6027a2deed04f813ef8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a99f4c4_ba607702",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:49:02Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "deb937f1_b4934b96",
       "range": {
         "startLine": 190,
         "startChar": 32,
@@ -450,6 +894,30 @@
     },
     {
       "key": {
+        "uuid": "c77340ed_1b87552c",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:49:02Z",
+      "side": 1,
+      "message": "The results are stored in the table and they are checked at the end of the init process. However, in the last patch version, the function prototype has been changed to not return any value.",
+      "parentUuid": "2090ed92_eef57b8d",
+      "range": {
+        "startLine": 210,
+        "startChar": 11,
+        "endLine": 210,
+        "endChar": 30
+      },
+      "revId": "a3fdf0766c6f30df64edc6027a2deed04f813ef8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8cfe03db_838d083b",
         "filename": "secure_fw/services/secure_storage/sst_object_table.c",
         "patchSetId": 1
@@ -461,6 +929,30 @@
       "writtenOn": "2018-08-30T10:08:08Z",
       "side": 1,
       "message": "Should this function return an error if both tables are invalid?",
+      "range": {
+        "startLine": 334,
+        "startChar": 11,
+        "endLine": 334,
+        "endChar": 30
+      },
+      "revId": "a3fdf0766c6f30df64edc6027a2deed04f813ef8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcf55f6f_019eb91a",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:49:02Z",
+      "side": 1,
+      "message": "The results are stored in the table and they are checked at the end of the init process. However, in the last patch version, the function prototype has been changed to not return any value.",
+      "parentUuid": "8cfe03db_838d083b",
       "range": {
         "startLine": 334,
         "startChar": 11,
@@ -496,6 +988,30 @@
     },
     {
       "key": {
+        "uuid": "39b8f25c_3052a488",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:49:02Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "ab4c4937_e1601e6c",
+      "range": {
+        "startLine": 525,
+        "startChar": 4,
+        "endLine": 525,
+        "endChar": 6
+      },
+      "revId": "a3fdf0766c6f30df64edc6027a2deed04f813ef8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ddbfdd1_0da79c00",
         "filename": "secure_fw/services/secure_storage/sst_object_table.c",
         "patchSetId": 1
@@ -507,6 +1023,30 @@
       "writtenOn": "2018-08-30T10:08:08Z",
       "side": 1,
       "message": "extra space",
+      "range": {
+        "startLine": 612,
+        "startChar": 38,
+        "endLine": 612,
+        "endChar": 39
+      },
+      "revId": "a3fdf0766c6f30df64edc6027a2deed04f813ef8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b89d3e17_599929e1",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:49:02Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "4ddbfdd1_0da79c00",
       "range": {
         "startLine": 612,
         "startChar": 38,
@@ -542,6 +1082,30 @@
     },
     {
       "key": {
+        "uuid": "b8c814ba_ede975d1",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:49:02Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "795803ea_f9754d4d",
+      "range": {
+        "startLine": 633,
+        "startChar": 7,
+        "endLine": 633,
+        "endChar": 20
+      },
+      "revId": "a3fdf0766c6f30df64edc6027a2deed04f813ef8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63a7b99f_8b94af1d",
         "filename": "secure_fw/services/secure_storage/sst_object_table.c",
         "patchSetId": 1
@@ -553,6 +1117,30 @@
       "writtenOn": "2018-08-30T10:08:08Z",
       "side": 1,
       "message": "scratch",
+      "range": {
+        "startLine": 634,
+        "startChar": 11,
+        "endLine": 634,
+        "endChar": 17
+      },
+      "revId": "a3fdf0766c6f30df64edc6027a2deed04f813ef8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7f1aa08_d3ec14f7",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:49:02Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "63a7b99f_8b94af1d",
       "range": {
         "startLine": 634,
         "startChar": 11,
@@ -605,6 +1193,30 @@
     },
     {
       "key": {
+        "uuid": "9e37bb21_8da92e8b",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:49:02Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "eede08cd_1dcaa298",
+      "range": {
+        "startLine": 27,
+        "startChar": 47,
+        "endLine": 27,
+        "endChar": 53
+      },
+      "revId": "a3fdf0766c6f30df64edc6027a2deed04f813ef8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b3b53ea_070effc7",
         "filename": "secure_fw/services/secure_storage/sst_object_table.h",
         "patchSetId": 1
@@ -616,6 +1228,30 @@
       "writtenOn": "2018-08-30T10:08:08Z",
       "side": 1,
       "message": "table",
+      "range": {
+        "startLine": 52,
+        "startChar": 31,
+        "endLine": 52,
+        "endChar": 38
+      },
+      "revId": "a3fdf0766c6f30df64edc6027a2deed04f813ef8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "435175ca_8c95e1bc",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:49:02Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "6b3b53ea_070effc7",
       "range": {
         "startLine": 52,
         "startChar": 31,
