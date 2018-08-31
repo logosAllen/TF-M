@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f8c6f56_c7651e0f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2018-08-31T13:37:22Z",
+      "side": 1,
+      "message": "This bullet point is a bit confusing.\n\nSuggestion:\n\"Avoid PPC configuration for standard UART as it is a shared NS resource, not secure partition-private\"\nor similar",
+      "range": {
+        "startLine": 13,
+        "startChar": 3,
+        "endLine": 13,
+        "endChar": 67
+      },
+      "revId": "2aa937fc7a8eda5fd0bf40593a7eaae124bf0848",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f5207de_f786a4b4",
+        "filename": "test/test_services/tfm_secure_client_service/manifest.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2018-08-31T13:37:22Z",
+      "side": 1,
+      "message": "while this has not been common practice, I think we should start using the benefits of comments in our YAML files.\nAn explanation of the two different UART drivers would be a nice comment here to highlight the complexities of supporting multiple platforms with a single manifest file.\nAlso, while it\u0027s not a critical part of this change, but could you check and comment in this review if adding the same linker patterns to CLANG scatter file would work?\nThe reason for the request is simple: I would like to understand if this change introduces issues when the scatter files are to be generated from templates like linker scripts are.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 26
+      },
+      "revId": "2aa937fc7a8eda5fd0bf40593a7eaae124bf0848",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
