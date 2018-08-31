@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2ec7a95b_df9213d2",
+        "filename": "test/suites/sst/secure/nv_counters/test_sst_nv_counters.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:57:18Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "61f4d223_176e8783",
+      "revId": "3acb9565bc405b7f8a695c0c6b050dafdda4839c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "74d2c109_dfc6171f",
         "filename": "test/suites/sst/secure/sst_rollback_protection_testsuite.c",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "a0e10030_2ed1d03b",
+        "filename": "test/suites/sst/secure/sst_rollback_protection_testsuite.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:57:18Z",
+      "side": 1,
+      "message": "I agree. Added in my last patch version.",
+      "parentUuid": "74d2c109_dfc6171f",
+      "range": {
+        "startLine": 604,
+        "startChar": 8,
+        "endLine": 604,
+        "endChar": 34
+      },
+      "revId": "3acb9565bc405b7f8a695c0c6b050dafdda4839c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dfd7d9d1_613238f3",
         "filename": "test/suites/sst/secure/sst_tests.h",
         "patchSetId": 2
@@ -53,6 +95,30 @@
       "writtenOn": "2018-08-30T14:41:49Z",
       "side": 1,
       "message": "defined(SST_ROLLBACK_PROTECTION) \u0026\u0026 defined(SST_ENCRYPTION)",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 47
+      },
+      "revId": "3acb9565bc405b7f8a695c0c6b050dafdda4839c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "866bd5c8_8278dad7",
+        "filename": "test/suites/sst/secure/sst_tests.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:57:18Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "dfd7d9d1_613238f3",
       "range": {
         "startLine": 31,
         "startChar": 4,
