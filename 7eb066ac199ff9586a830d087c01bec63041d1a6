@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "624e5b4b_9835cd01",
+        "filename": "secure_fw/services/secure_storage/flash_fs/sst_flash_fs_mblock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:58:14Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "d6ecf444_58b56788",
+      "range": {
+        "startLine": 89,
+        "startChar": 10,
+        "endLine": 91,
+        "endChar": 18
+      },
+      "revId": "7eb066ac199ff9586a830d087c01bec63041d1a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9a20815_ccf03c68",
         "filename": "secure_fw/services/secure_storage/flash_fs/sst_flash_fs_mblock.c",
         "patchSetId": 2
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "81e91086_cdfe4350",
+        "filename": "secure_fw/services/secure_storage/flash_fs/sst_flash_fs_mblock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:58:14Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "0de3c17b_2fd8368f",
+      "range": {
+        "startLine": 1061,
+        "startChar": 4,
+        "endLine": 1061,
+        "endChar": 43
+      },
+      "revId": "7eb066ac199ff9586a830d087c01bec63041d1a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "919fde3e_6b529e99",
         "filename": "secure_fw/services/secure_storage/flash_fs/sst_flash_fs_mblock.h",
         "patchSetId": 2
@@ -82,6 +130,30 @@
       "writtenOn": "2018-08-30T14:05:39Z",
       "side": 1,
       "message": "Can use the new macro in sst_utils.h GET_ALIGNED_FLASH_BYTES(SST_MAX_OBJECT_SIZE)\n\nAlso, it\u0027s a bit difficult to tell from the review, but can this go in the .c?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 24
+      },
+      "revId": "7eb066ac199ff9586a830d087c01bec63041d1a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9264f69_9ad5dcc3",
+        "filename": "secure_fw/services/secure_storage/flash_fs/sst_flash_fs_mblock.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:58:14Z",
+      "side": 1,
+      "message": "I agree. Updated the define and moved to .c",
+      "parentUuid": "919fde3e_6b529e99",
       "range": {
         "startLine": 42,
         "startChar": 0,
@@ -140,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "fcdf7011_db964ff7",
+        "filename": "secure_fw/services/secure_storage/flash_fs/sst_flash_fs_mblock.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:58:14Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "42fd5a97_6a553654",
+      "range": {
+        "startLine": 66,
+        "startChar": 22,
+        "endLine": 66,
+        "endChar": 23
+      },
+      "revId": "7eb066ac199ff9586a830d087c01bec63041d1a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "242677bc_155a5cab",
         "filename": "secure_fw/services/secure_storage/flash_fs/sst_flash_fs_mblock.h",
         "patchSetId": 2
@@ -163,6 +259,30 @@
     },
     {
       "key": {
+        "uuid": "677dd8f8_4ff1e3d5",
+        "filename": "secure_fw/services/secure_storage/flash_fs/sst_flash_fs_mblock.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:58:14Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "242677bc_155a5cab",
+      "range": {
+        "startLine": 165,
+        "startChar": 29,
+        "endLine": 165,
+        "endChar": 31
+      },
+      "revId": "7eb066ac199ff9586a830d087c01bec63041d1a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2dcfad80_f2b42625",
         "filename": "secure_fw/services/secure_storage/flash_fs/sst_flash_fs_mblock.h",
         "patchSetId": 2
@@ -174,6 +294,30 @@
       "writtenOn": "2018-08-30T14:05:39Z",
       "side": 1,
       "message": "a",
+      "range": {
+        "startLine": 209,
+        "startChar": 17,
+        "endLine": 209,
+        "endChar": 19
+      },
+      "revId": "7eb066ac199ff9586a830d087c01bec63041d1a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ba80e6d_425ed499",
+        "filename": "secure_fw/services/secure_storage/flash_fs/sst_flash_fs_mblock.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-08-31T10:58:14Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "2dcfad80_f2b42625",
       "range": {
         "startLine": 209,
         "startChar": 17,
