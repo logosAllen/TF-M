@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22f715f6_cb1d7eed",
+        "filename": "secure_fw/core/CMakeLists.inc",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-09-03T13:42:34Z",
+      "side": 1,
+      "message": "This variable is not initialised in this file:\n./test/test_services/CMakeLists.inc\n\nIs it intentional?",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 33
+      },
+      "revId": "06f0ba216e999c5e46b0af13ece902b05e8ce514",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
