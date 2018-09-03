@@ -296,6 +296,30 @@
     },
     {
       "key": {
+        "uuid": "4caa4432_d74fbcd0",
+        "filename": "interface/src/tfm_audit_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-03T13:10:51Z",
+      "side": 1,
+      "message": "Agreed, after discussion offline and further analysis, best solution is to mark every field as const in this case.",
+      "parentUuid": "adc8eb6c_08f831e7",
+      "range": {
+        "startLine": 21,
+        "startChar": 41,
+        "endLine": 24,
+        "endChar": 77
+      },
+      "revId": "6ed53f8e02e1a5ef11606fd2399cbe709c8f7165",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "735ca416_4929b1e8",
         "filename": "secure_fw/services/audit_logging/audit_core.c",
         "patchSetId": 3
