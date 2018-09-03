@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "001b8280_56ef66af",
+        "filename": "docs/user_guides/tfm_integration_guide.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-03T11:46:54Z",
+      "side": 1,
+      "message": "Updated documentation",
+      "parentUuid": "1dbb424b_8e57edd0",
+      "range": {
+        "startLine": 77,
+        "startChar": 12,
+        "endLine": 77,
+        "endChar": 37
+      },
+      "revId": "89f1eed66a4aec9707412a9a21549a509fb63eab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d7c99fd_777d4976",
         "filename": "docs/user_guides/tfm_ns_client_identification.md",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "33e5309b_159b733c",
+        "filename": "docs/user_guides/tfm_ns_client_identification.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-03T11:46:54Z",
+      "side": 1,
+      "message": "I moved this section from tfm_sst_integration_guide.md and threat model was used there. \n\nHowever I think threat model makes sense here, as the system integrator can decide what degree it trusts the NS application, and choose the method accordingly.\n\nFor example one might chose that the NS application reports its client ID to the NS OS as plain integer, or for example require the value to be signed.",
+      "parentUuid": "0d7c99fd_777d4976",
+      "range": {
+        "startLine": 34,
+        "startChar": 18,
+        "endLine": 34,
+        "endChar": 24
+      },
+      "revId": "89f1eed66a4aec9707412a9a21549a509fb63eab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18443198_2bd81379",
         "filename": "test/test_services/tfm_sst_test_service/sst_test_service.c",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2018-09-03T10:48:06Z",
       "side": 1,
       "message": "use single line comment style",
+      "range": {
+        "startLine": 94,
+        "startChar": 1,
+        "endLine": 96,
+        "endChar": 7
+      },
+      "revId": "89f1eed66a4aec9707412a9a21549a509fb63eab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "761c6e00_be0740f3",
+        "filename": "test/test_services/tfm_sst_test_service/sst_test_service.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-03T11:46:54Z",
+      "side": 1,
+      "message": "Writing in a single line would make the line longer than 80 characers.\n\nI moved \u0027operation\u0027 to the next line.",
+      "parentUuid": "18443198_2bd81379",
       "range": {
         "startLine": 94,
         "startChar": 1,
