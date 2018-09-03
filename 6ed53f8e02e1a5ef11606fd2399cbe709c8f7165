@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "529d845b_411cc556",
+        "filename": "interface/include/audit_wrappers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-03T11:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ebfd005_46c2c21c",
+      "revId": "6ed53f8e02e1a5ef11606fd2399cbe709c8f7165",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbeb1116_60a6d872",
         "filename": "interface/include/audit_wrappers.h",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2018-09-03T09:33:29Z",
       "side": 1,
       "message": "In my opinion, this new line is not needed.",
+      "revId": "6ed53f8e02e1a5ef11606fd2399cbe709c8f7165",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84cf55e9_9d2b4d46",
+        "filename": "interface/include/audit_wrappers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-03T11:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbeb1116_60a6d872",
       "revId": "6ed53f8e02e1a5ef11606fd2399cbe709c8f7165",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "b325d4c9_abb83899",
+        "filename": "interface/include/audit_wrappers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-03T11:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfe0fd04_5d9560ef",
+      "revId": "6ed53f8e02e1a5ef11606fd2399cbe709c8f7165",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dff7ebc0_26d23259",
         "filename": "interface/include/tfm_audit_veneers.h",
         "patchSetId": 3
@@ -64,6 +118,30 @@
       "writtenOn": "2018-09-03T09:33:29Z",
       "side": 1,
       "message": "out",
+      "range": {
+        "startLine": 31,
+        "startChar": 10,
+        "endLine": 31,
+        "endChar": 12
+      },
+      "revId": "6ed53f8e02e1a5ef11606fd2399cbe709c8f7165",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f912544c_eef751ff",
+        "filename": "interface/include/tfm_audit_veneers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-03T11:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dff7ebc0_26d23259",
       "range": {
         "startLine": 31,
         "startChar": 10,
@@ -122,6 +200,30 @@
     },
     {
       "key": {
+        "uuid": "a189774c_0bdcd269",
+        "filename": "interface/src/tfm_audit_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-03T11:09:26Z",
+      "side": 1,
+      "message": "Declaring the variable as const like in this case makes all the fields const, obtaining the same effect (with the only drawback of the explicit casting when assigning each field). In general, const is a qualifier for variables, while using it on the fields of struct directly puts un-necessary constraints, i.e. initialisation of const fields must happen always, while leaving it to the user of the struct (to declare the struct variable as const if needed) is more flexible, in my view.",
+      "parentUuid": "6817e93d_916e7dc4",
+      "range": {
+        "startLine": 21,
+        "startChar": 41,
+        "endLine": 24,
+        "endChar": 77
+      },
+      "revId": "6ed53f8e02e1a5ef11606fd2399cbe709c8f7165",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "735ca416_4929b1e8",
         "filename": "secure_fw/services/audit_logging/audit_core.c",
         "patchSetId": 3
@@ -133,6 +235,30 @@
       "writtenOn": "2018-09-03T09:33:29Z",
       "side": 1,
       "message": "record?",
+      "range": {
+        "startLine": 219,
+        "startChar": 32,
+        "endLine": 219,
+        "endChar": 36
+      },
+      "revId": "6ed53f8e02e1a5ef11606fd2399cbe709c8f7165",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5fb2ab96_ebc38a2f",
+        "filename": "secure_fw/services/audit_logging/audit_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-03T11:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "735ca416_4929b1e8",
       "range": {
         "startLine": 219,
         "startChar": 32,
@@ -168,6 +294,30 @@
     },
     {
       "key": {
+        "uuid": "b5e2a2fd_196c16c0",
+        "filename": "secure_fw/services/audit_logging/audit_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-03T11:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "420825c8_cee365b4",
+      "range": {
+        "startLine": 306,
+        "startChar": 10,
+        "endLine": 306,
+        "endChar": 12
+      },
+      "revId": "6ed53f8e02e1a5ef11606fd2399cbe709c8f7165",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5da7d044_7c02b1cf",
         "filename": "secure_fw/services/audit_logging/audit_core.c",
         "patchSetId": 3
@@ -179,6 +329,30 @@
       "writtenOn": "2018-09-03T09:33:29Z",
       "side": 1,
       "message": "According to the coding guide lines, the output parameters should be at the end.\n\nThe same applies to other functions in this file.",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 313,
+        "endChar": 64
+      },
+      "revId": "6ed53f8e02e1a5ef11606fd2399cbe709c8f7165",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b634452e_d4427271",
+        "filename": "secure_fw/services/audit_logging/audit_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-03T11:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5da7d044_7c02b1cf",
       "range": {
         "startLine": 311,
         "startChar": 0,
@@ -214,6 +388,30 @@
     },
     {
       "key": {
+        "uuid": "33aa605c_b1787335",
+        "filename": "secure_fw/services/audit_logging/audit_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-03T11:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da2cd1d9_3003e0ae",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 363,
+        "endChar": 84
+      },
+      "revId": "6ed53f8e02e1a5ef11606fd2399cbe709c8f7165",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ea3f361_6ab11a47",
         "filename": "secure_fw/services/audit_logging/audit_core.c",
         "patchSetId": 3
@@ -225,6 +423,30 @@
       "writtenOn": "2018-09-03T09:33:29Z",
       "side": 1,
       "message": "records",
+      "range": {
+        "startLine": 519,
+        "startChar": 28,
+        "endLine": 519,
+        "endChar": 33
+      },
+      "revId": "6ed53f8e02e1a5ef11606fd2399cbe709c8f7165",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5e3792c_479bee78",
+        "filename": "secure_fw/services/audit_logging/audit_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-03T11:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ea3f361_6ab11a47",
       "range": {
         "startLine": 519,
         "startChar": 28,
@@ -260,6 +482,30 @@
     },
     {
       "key": {
+        "uuid": "9701a6d0_e36ec2cc",
+        "filename": "secure_fw/services/audit_logging/audit_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-03T11:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b5ec00a_84d9d1ba",
+      "range": {
+        "startLine": 522,
+        "startChar": 30,
+        "endLine": 522,
+        "endChar": 35
+      },
+      "revId": "6ed53f8e02e1a5ef11606fd2399cbe709c8f7165",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1581f101_638dffe5",
         "filename": "secure_fw/services/audit_logging/audit_core.h",
         "patchSetId": 3
@@ -271,6 +517,30 @@
       "writtenOn": "2018-09-03T09:33:29Z",
       "side": 1,
       "message": "IMO, it looks better if those parameters are aligned.",
+      "range": {
+        "startLine": 174,
+        "startChar": 46,
+        "endLine": 179,
+        "endChar": 68
+      },
+      "revId": "6ed53f8e02e1a5ef11606fd2399cbe709c8f7165",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "691e0c6e_d103f750",
+        "filename": "secure_fw/services/audit_logging/audit_core.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-03T11:09:26Z",
+      "side": 1,
+      "message": "Right, I missed this. Fixed.",
+      "parentUuid": "1581f101_638dffe5",
       "range": {
         "startLine": 174,
         "startChar": 46,
@@ -306,6 +576,30 @@
     },
     {
       "key": {
+        "uuid": "3dac8c86_5c68f1e1",
+        "filename": "secure_fw/services/audit_logging/audit_core.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-03T11:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f355c973_3d5484f8",
+      "range": {
+        "startLine": 250,
+        "startChar": 10,
+        "endLine": 250,
+        "endChar": 23
+      },
+      "revId": "6ed53f8e02e1a5ef11606fd2399cbe709c8f7165",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bb629c1_b20cdf3a",
         "filename": "test/suites/audit/non_secure/audit_ns_interface_testsuite.c",
         "patchSetId": 3
@@ -317,6 +611,30 @@
       "writtenOn": "2018-09-03T09:33:29Z",
       "side": 1,
       "message": "More than 80 characters.\n\nThere are other cases in this file.",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 82
+      },
+      "revId": "6ed53f8e02e1a5ef11606fd2399cbe709c8f7165",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99fc4135_9e4e6d30",
+        "filename": "test/suites/audit/non_secure/audit_ns_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-03T11:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bb629c1_b20cdf3a",
       "range": {
         "startLine": 67,
         "startChar": 4,
@@ -352,6 +670,30 @@
     },
     {
       "key": {
+        "uuid": "977def7b_11439241",
+        "filename": "test/suites/audit/non_secure/audit_ns_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-03T11:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc9f20d4_0131ead9",
+      "range": {
+        "startLine": 104,
+        "startChar": 23,
+        "endLine": 104,
+        "endChar": 40
+      },
+      "revId": "6ed53f8e02e1a5ef11606fd2399cbe709c8f7165",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a68e4bd_de74b46b",
         "filename": "test/suites/audit/non_secure/audit_ns_interface_testsuite.c",
         "patchSetId": 3
@@ -375,6 +717,30 @@
     },
     {
       "key": {
+        "uuid": "cedeed97_32800c4d",
+        "filename": "test/suites/audit/non_secure/audit_ns_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-03T11:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a68e4bd_de74b46b",
+      "range": {
+        "startLine": 105,
+        "startChar": 26,
+        "endLine": 105,
+        "endChar": 31
+      },
+      "revId": "6ed53f8e02e1a5ef11606fd2399cbe709c8f7165",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47d9b318_67db59a8",
         "filename": "test/suites/audit/secure/audit_s_interface_testsuite.c",
         "patchSetId": 3
@@ -386,6 +752,30 @@
       "writtenOn": "2018-09-03T09:33:29Z",
       "side": 1,
       "message": "Line longer than 80chars",
+      "range": {
+        "startLine": 369,
+        "startChar": 0,
+        "endLine": 369,
+        "endChar": 84
+      },
+      "revId": "6ed53f8e02e1a5ef11606fd2399cbe709c8f7165",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cf209d4e_8ace5676",
+        "filename": "test/suites/audit/secure/audit_s_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-03T11:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47d9b318_67db59a8",
       "range": {
         "startLine": 369,
         "startChar": 0,
