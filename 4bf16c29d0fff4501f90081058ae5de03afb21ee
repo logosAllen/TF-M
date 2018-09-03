@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "089a818a_921f6e02",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-09-03T13:46:43Z",
+      "side": 1,
+      "message": "in CommonConfig.cmake there is a distinction among supported platforms: AN521 and AN519 called reference platform, while Musca A1 is not. \n\nPls. consider to rephrase: \n\"enables it for all supported platforms\"",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 18
+      },
+      "revId": "4bf16c29d0fff4501f90081058ae5de03afb21ee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
