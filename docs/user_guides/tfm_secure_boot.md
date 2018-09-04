@@ -78,10 +78,9 @@ bootloader. Therefore images must be linked to slot 0. If the bootloader finds a
 valid image in slot 1, which is marked for upgrade, then contents of slot 0 and
 slot 1 will be swapped, before starting the new image from slot 0. Scratch area
 is used as a temporary storage place during image swapping. Update mark from
-slot 1 is removed when the swapping is successful. The boot loader can revert
-the swapping as a fall-back mechanism to recover the previous working firmware
-version after a faulty update. The swap operation is fail-safe and resistant to
-power-cut failures. For more details please refer to the MCUBoot [documentation](https://www.mcuboot.com/mcuboot/design.html).
+slot 1 is removed when the swapping is successful. The swap operation is
+fail-safe and resistant to power-cut failures. For more details please refer to
+the MCUBoot [documentation](https://www.mcuboot.com/mcuboot/design.html).
 
 ### Non-swapping operation
 This operation can be turned on with `MCUBOOT_NO_SWAP` compile time switch. See
@@ -94,10 +93,10 @@ aware, which slot hosts the active firmware and which acts as a staging area and
 it is responsible for downloading the proper firmware image. At boot time
 MCUBoot inspects the version number in the image header and passes execution to
 the newer firmware version. New image must be marked for upgrade which is
-automatically done by Python scripts at compile time. Revert functionality is
-also supported. Image verification is done the same way in both operational
-modes. If new image fails during authentication then MCUBoot erases the memory
-slot and starts the other image, after successful authentication.
+automatically done by Python scripts at compile time. Image verification is done
+the same way in both operational modes. If new image fails during authentication
+then MCUBoot erases the memory slot and starts the other image, after successful
+authentication.
 
 At build time automatically two binaries are generated:
 ```
