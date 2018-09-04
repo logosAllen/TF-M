@@ -11,6 +11,8 @@ elseif(NOT DEFINED CORE_TEST)
 	message(FATAL_ERROR "ERROR: Incomplete Configuration: CORE_TEST not defined, Include this file from a Config*.cmake")
 elseif(NOT DEFINED BL2)
 	message(FATAL_ERROR "ERROR: Incomplete Configuration: BL2 not defined, Include this file from a Config*.cmake")
+elseif(NOT DEFINED NS_IRQ_SUPPORT)
+	message(FATAL_ERROR "ERROR: Incomplete Configuration: NS_IRQ_SUPPORT not defined, Include this file from a Config*.cmake")
 endif()
 
 if(NOT DEFINED COMPILER)
@@ -158,6 +160,10 @@ endif()
 
 if (TFM_PARTITION_TEST_SST)
 	add_definitions(-DTFM_PARTITION_TEST_SST)
+endif()
+
+if (NS_IRQ_SUPPORT)
+	add_definitions(-DTFM_ENABLE_NS_IRQ)
 endif()
 
 if (BL2)

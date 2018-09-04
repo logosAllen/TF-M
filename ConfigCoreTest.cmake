@@ -29,4 +29,8 @@ set (CORE_TEST True)
 set (BL2 True)
 set (MCUBOOT_NO_SWAP False)
 
+#Experimental features
+#NS IRQ can pre-empt secure service execution
+set (NS_IRQ_SUPPORT False)
+
 include ("${CMAKE_CURRENT_LIST_DIR}/CommonConfig.cmake")

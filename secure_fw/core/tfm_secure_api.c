@@ -103,6 +103,19 @@ static int32_t tfm_push_lock(struct tfm_sfn_req_s *desc_ptr, uint32_t excReturn)
         return TFM_SECURE_LOCK_FAILED;
     }
 
+#ifndef TFM_ENABLE_NS_IRQ
+    if((caller_flags & SPM_PART_FLAG_SECURE) == 0) {
+        /* FixMe:
+         * Disable NS IRQ handling while secure service is running.
+         * This restriction is applied to limit the number of possible attack
+         * vectors.
+         * To be removed when NS IRQ handling and context management issues have
+         * been analysed and resolved.
+         */
+        __TZ_set_PRIMASK_NS(1);
+    }
+#endif
+
     partition_idx = get_partition_idx(desc_ptr->sp_id);
 
     curr_part_data = tfm_spm_partition_get_runtime_data(partition_idx);
@@ -226,6 +239,18 @@ static int32_t tfm_pop_lock(uint32_t *excReturn)
             current_partition_idx);
 
     tfm_secure_lock--;
+
+#ifndef TFM_ENABLE_NS_IRQ
+    if((return_partition_flags & SPM_PART_FLAG_SECURE) == 0) {
+        /* FixMe:
+         * Re-enable NS IRQ handling when secure service returns to NS client.
+         * To be removed when NS IRQ handling and context management issues have
+         * been analysed and resolved.
+         */
+        __TZ_set_PRIMASK_NS(0);
+    }
+#endif
+
 #if (TFM_LVL != 1) && (TFM_LVL != 2)
     /* Deconfigure completed partition environment */
     tfm_spm_partition_sandbox_deconfig(current_partition_idx);
