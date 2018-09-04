@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4edebcc5_c261ff25",
+        "filename": "platform/ext/target/mps2/an521/partition/region_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-04T12:05:22Z",
+      "side": 1,
+      "message": "increased for the other platforms too.",
+      "parentUuid": "a5bf6828_a1c00e72",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 48
+      },
+      "revId": "d9770d4b2f827d139c57fdee085aa4a31142d104",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "831b8ce6_8f0c2dcb",
         "filename": "secure_fw/core/tfm_nspm.c",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b7aa2f6b_f0b38384",
+        "filename": "secure_fw/core/tfm_nspm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-04T12:05:22Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "831b8ce6_8f0c2dcb",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 28
+      },
+      "revId": "d9770d4b2f827d139c57fdee085aa4a31142d104",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31f07333_cdb6534d",
         "filename": "secure_fw/core/tfm_nspm.c",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2018-09-03T12:00:25Z",
       "side": 1,
       "message": "Comment styles are mixed (/* */ and //)\nIs it intentional?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 56
+      },
+      "revId": "d9770d4b2f827d139c57fdee085aa4a31142d104",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc39f093_48202fff",
+        "filename": "secure_fw/core/tfm_nspm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-04T12:05:22Z",
+      "side": 1,
+      "message": "the // style comments are coming from the tz_context.h header",
+      "parentUuid": "31f07333_cdb6534d",
       "range": {
         "startLine": 40,
         "startChar": 0,
