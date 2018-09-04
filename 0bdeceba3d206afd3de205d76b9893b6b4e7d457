@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7bc6e2ab_11d23357",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-04T12:06:26Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "416e0854_cc72638f",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "0bdeceba3d206afd3de205d76b9893b6b4e7d457",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9753ae8c_cbe1548d",
         "filename": "app/CMakeLists.txt",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-09-03T11:39:23Z",
       "side": 1,
       "message": "use tab",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 5
+      },
+      "revId": "0bdeceba3d206afd3de205d76b9893b6b4e7d457",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84bf15a8_06eedafc",
+        "filename": "app/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-04T12:06:26Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "9753ae8c_cbe1548d",
       "range": {
         "startLine": 47,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5512b91e_285034f7",
+        "filename": "app/main_ns.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-04T12:06:26Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "8381a2f5_b25881d0",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 6
+      },
+      "revId": "0bdeceba3d206afd3de205d76b9893b6b4e7d457",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a691f410_4459efc7",
         "filename": "interface/include/tfm_ns_svc.h",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "2347c2d8_4aeac2ea",
+        "filename": "interface/include/tfm_ns_svc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-04T12:06:26Z",
+      "side": 1,
+      "message": "Yes, this file was published earlier, it had been removed temporarily in this commit:\nhttps://review.trustedfirmware.org/#/c/139/1/interface/include/tfm_ns_svc.h",
+      "parentUuid": "a691f410_4459efc7",
+      "range": {
+        "startLine": 2,
+        "startChar": 18,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "0bdeceba3d206afd3de205d76b9893b6b4e7d457",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8aff0383_ae0810eb",
         "filename": "interface/src/tfm_nspm_svc_handler.c",
         "patchSetId": 2
@@ -105,6 +201,30 @@
       "writtenOn": "2018-09-03T11:39:23Z",
       "side": 1,
       "message": "What should happen if there is no match?",
+      "range": {
+        "startLine": 63,
+        "startChar": 11,
+        "endLine": 63,
+        "endChar": 19
+      },
+      "revId": "0bdeceba3d206afd3de205d76b9893b6b4e7d457",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "67709598_43c99464",
+        "filename": "interface/src/tfm_nspm_svc_handler.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-04T12:06:26Z",
+      "side": 1,
+      "message": "In case there is no match, we continue the search in the table. \n\nIf no match found at all, we return error (0)",
+      "parentUuid": "8aff0383_ae0810eb",
       "range": {
         "startLine": 63,
         "startChar": 11,
