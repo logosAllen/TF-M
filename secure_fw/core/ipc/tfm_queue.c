@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2019, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -45,9 +45,9 @@ uint32_t tfm_queue_get_msg_signal(void)
     return q_used->signal;
 }
 
-psa_error_t tfm_queue_put_msg(psa_signal_t signal, uint32_t type,
-                            psa_invec *invec, size_t in_len,
-                            psa_outvec *outvec, size_t out_len)
+psa_status_t tfm_queue_put_msg(psa_signal_t signal, uint32_t type,
+                               psa_invec *invec, size_t in_len,
+                               psa_outvec *outvec, size_t out_len)
 {
     uint32_t i;
 
