@@ -163,6 +163,30 @@
       "revId": "d9770d4b2f827d139c57fdee085aa4a31142d104",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f50f97f_752004cc",
+        "filename": "secure_fw/core/tfm_nspm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-04T12:55:49Z",
+      "side": 1,
+      "message": "At the time of linking, the functions in the \"SFN\" section are added to the TFM_UNPRIV_CODE section. This is done to make them callable from unprivileged code.\n\nThe veneer functions in this file should only be called from privileged code. So we don\u0027t put them in the \"SFN\" section, and during linking they will be put in the ER_TFM_CODE section, which can only be run in privileged mode.",
+      "parentUuid": "b1559114_6f066eb7",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 37
+      },
+      "revId": "d9770d4b2f827d139c57fdee085aa4a31142d104",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
