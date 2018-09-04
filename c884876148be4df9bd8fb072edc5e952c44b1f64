@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "48befba1_4ed94f74",
+        "filename": "secure_fw/core/tfm_nspm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-04T12:05:49Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "4283bd4a_9f3d204d",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 26
+      },
+      "revId": "c884876148be4df9bd8fb072edc5e952c44b1f64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6742fcc0_7520d024",
         "filename": "secure_fw/core/tfm_nspm.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-09-03T11:53:11Z",
       "side": 1,
       "message": "Are this comment style is intentional?",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 51
+      },
+      "revId": "c884876148be4df9bd8fb072edc5e952c44b1f64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b33d83f7_9c58e57f",
+        "filename": "secure_fw/core/tfm_nspm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-04T12:05:49Z",
+      "side": 1,
+      "message": "the // style comments are coming from the tz_context.h header",
+      "parentUuid": "6742fcc0_7520d024",
       "range": {
         "startLine": 71,
         "startChar": 0,
