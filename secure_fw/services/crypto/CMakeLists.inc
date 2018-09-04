@@ -41,6 +41,7 @@ if (ENABLE_CRYPTO)
                     "${CRYPTO_DIR}/crypto_hash.c"
                     "${CRYPTO_DIR}/crypto_key.c"
                     "${CRYPTO_DIR}/crypto_wrappers.c"
+                    "${CRYPTO_DIR}/tfm_secure_crypto_api.c"
       )
 
   #Append all our source files to global lists.
