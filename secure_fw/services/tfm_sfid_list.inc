@@ -40,6 +40,11 @@
     {tfm_crypto_cipher_update_wrapper, PSA_CIPHER_UPDATE_SFID},
     {tfm_crypto_cipher_abort, PSA_CIPHER_ABORT_SFID},
     {tfm_crypto_cipher_finish, PSA_CIPHER_FINISH_SFID},
+    {tfm_crypto_hash_start, PSA_HASH_START_SFID},
+    {tfm_crypto_hash_update, PSA_HASH_UPDATE_SFID},
+    {tfm_crypto_hash_finish, PSA_HASH_FINISH_SFID},
+    {tfm_crypto_hash_verify, PSA_HASH_VERIFY_SFID},
+    {tfm_crypto_hash_abort, PSA_HASH_ABORT_SFID},
 
 #ifdef TFM_PARTITION_TEST_CORE
     /******** TFM_SP_CORE_TEST ********/
