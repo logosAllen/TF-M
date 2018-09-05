@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c08a6c9_fcf2a2e9",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-09-05T05:52:58Z",
+      "side": 1,
+      "message": "As far as I can see this macro is only used in TF-M Core. Can this be moved to secure_fw/CmakeLists.txt and use embedded_set_target_compile_defines() to limit the macro definition to TF-M Core?\nThe CMake variable NS_IRQ_SUPPORT may remain here and thus be global. This way other modules might use their own configuration as needed. I assume this setting may affect the NS application.",
+      "revId": "c760bb810518ee607e2bd323574549741ee2e1e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
