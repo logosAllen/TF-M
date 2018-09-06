@@ -103,6 +103,7 @@ static int32_t tfm_push_lock(struct tfm_sfn_req_s *desc_ptr, uint32_t excReturn)
         return TFM_SECURE_LOCK_FAILED;
     }
 
+#ifndef TFM_ENABLE_NS_EXC
     if((caller_flags & SPM_PART_FLAG_SECURE) == 0) {
         /* Disable NS exception handling while secure service is running.
          * FixMe:
@@ -113,6 +114,7 @@ static int32_t tfm_push_lock(struct tfm_sfn_req_s *desc_ptr, uint32_t excReturn)
          */
         __TZ_set_PRIMASK_NS(1);
     }
+#endif
 
     partition_idx = get_partition_idx(desc_ptr->sp_id);
 
@@ -238,6 +240,7 @@ static int32_t tfm_pop_lock(uint32_t *excReturn)
 
     tfm_secure_lock--;
 
+#ifndef TFM_ENABLE_NS_EXC
     if((return_partition_flags & SPM_PART_FLAG_SECURE) == 0) {
         /* Re-enable NS exceptions when secure service returns to NS client.
          * FixMe:
@@ -246,6 +249,7 @@ static int32_t tfm_pop_lock(uint32_t *excReturn)
          */
         __TZ_set_PRIMASK_NS(0);
     }
+#endif
 
 #if (TFM_LVL != 1) && (TFM_LVL != 2)
     /* Deconfigure completed partition environment */

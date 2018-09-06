@@ -162,6 +162,12 @@ function(set_up_secure_fw_build)
 		embedded_set_target_link_defines(TARGET ${EXE_NAME} DEFINES "TFM_PARTITION_TEST_CORE")
 	endif()
 
+	if(NOT DEFINED NS_EXCEPTION_SUPPORT)
+		message(FATAL_ERROR "ERROR: Incomplete Configuration: NS_EXCEPTION_SUPPORT not defined, Include this file from a Config*.cmake")
+	elseif (NS_EXCEPTION_SUPPORT)
+		add_definitions(-DTFM_ENABLE_NS_EXC)
+	endif()
+
 	if(NOT DEFINED PLATFORM_LINK_INCLUDES)
 		message(FATAL_ERROR "ERROR: Incomplete Configuration: PLATFORM_LINK_INCLUDES is not defined.")
 	endif()

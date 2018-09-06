@@ -31,4 +31,8 @@ set (CORE_TEST False)
 set (BL2 True)
 set (MCUBOOT_NO_SWAP False)
 
+#Experimental features - enable for development purposes
+#NS exception can pre-empt secure service execution
+set (NS_EXCEPTION_SUPPORT False)
+
 include ("${CMAKE_CURRENT_LIST_DIR}/CommonConfig.cmake")
