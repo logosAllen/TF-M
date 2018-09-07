@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "083766f5_5bde93f0",
+        "filename": "platform/ext/target/musca_a/Device/Source/gcc/musca_bl2.ld",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-07T18:07:54Z",
+      "side": 1,
+      "message": "To align the section size, this should be inside the section I think",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 17
+      },
+      "revId": "95fecfb5e58b52cca22742550f1c85607384c0ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b7ef7c7_264fb48f",
+        "filename": "platform/ext/target/musca_a/Device/Source/gcc/musca_bl2.ld",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-07T18:07:54Z",
+      "side": 1,
+      "message": "SIZEOF(section) can be used. It might be easier to read. (the same expression could be used for the Load.* symbols) However it is OK to me this way too.",
+      "range": {
+        "startLine": 95,
+        "startChar": 34,
+        "endLine": 95,
+        "endChar": 89
+      },
+      "revId": "95fecfb5e58b52cca22742550f1c85607384c0ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
