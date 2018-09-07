@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "298f171b_5c4d407c",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-09-07T08:44:40Z",
+      "side": 1,
+      "message": "I don\u0027t like this name as this macro is has nothing to do with adding ns exception support. I suggest something like NS_EXC_ALLOW_PREEMPT_TFM.",
+      "range": {
+        "startLine": 165,
+        "startChar": 16,
+        "endLine": 165,
+        "endChar": 36
+      },
+      "revId": "b67c38b8a683874e503723217f5bd0ebd1334603",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "879bda35_056e0eba",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-09-07T08:44:40Z",
+      "side": 1,
+      "message": "Same comment as above.",
+      "range": {
+        "startLine": 168,
+        "startChar": 20,
+        "endLine": 168,
+        "endChar": 37
+      },
+      "revId": "b67c38b8a683874e503723217f5bd0ebd1334603",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21806c54_ad029c26",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-09-07T08:44:40Z",
+      "side": 1,
+      "message": "I know that this is not the current pattern but I think it would be beneficial to use macro values for boolean macros and not macro definitions. This means we define all macros allays, but either with value 0 or non 0 (1). The code shall also check if all configuration macros are set. Example:\n\n#ifndef MY_BUTYFULL_CONFIG_MACRO\n#error Configuration is incomplete, definition of MY_BUTYFULL_CONFIG_MACRO is missing.\n/* This macro is a butifull example how configuration should be done with macros. */\n#endif\n\nlater:\n#if MY_BUTYFULL_CONFIG_MACRO\nconditional code\n#endif\n\nor\n#if MY_BUTYFULL_CONFIG_MACRO \u003d\u003d 0\nconditional code\n#endif\n\netc...\n\nBenefits:\nwhen someone has to build the TF-M with his own build system, the code will tell him how is need to be configured. The user will get error messages for all missing settings, and will find in the source near to the line for which the error is reported what the configuration does. Also the descriptive comment can go to doxygen doc.\n\nCould you please bring up this on the next TF-M standup?",
+      "range": {
+        "startLine": 106,
+        "startChar": 8,
+        "endLine": 106,
+        "endChar": 25
+      },
+      "revId": "b67c38b8a683874e503723217f5bd0ebd1334603",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
