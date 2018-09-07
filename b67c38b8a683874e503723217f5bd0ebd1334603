@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "92eceb37_8b3e5d8b",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-09-07T08:46:03Z",
+      "side": 1,
+      "message": "Please use embedded_set_target_compile_defines() instead.",
+      "range": {
+        "startLine": 168,
+        "startChar": 2,
+        "endLine": 168,
+        "endChar": 17
+      },
+      "revId": "b67c38b8a683874e503723217f5bd0ebd1334603",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21806c54_ad029c26",
         "filename": "secure_fw/core/tfm_secure_api.c",
         "patchSetId": 1
