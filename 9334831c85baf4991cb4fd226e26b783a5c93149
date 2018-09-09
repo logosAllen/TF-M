@@ -519,6 +519,30 @@
     },
     {
       "key": {
+        "uuid": "e3a2d882_9a91bad7",
+        "filename": "bl2/ext/mcuboot/bootutil/src/loader.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1562,
+      "author": {
+        "id": 1000031
+      },
+      "writtenOn": "2018-09-09T20:30:03Z",
+      "side": 1,
+      "message": "*\n..its slot, the base offsets...",
+      "parentUuid": "7a8b9a09_239f1c06",
+      "range": {
+        "startLine": 1562,
+        "startChar": 13,
+        "endLine": 1562,
+        "endChar": 28
+      },
+      "revId": "9334831c85baf4991cb4fd226e26b783a5c93149",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1aeb91cd_135b2616",
         "filename": "docs/user_guides/tfm_secure_boot.md",
         "patchSetId": 2
