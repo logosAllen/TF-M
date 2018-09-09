@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6ef3a555_ece3c3b5",
+        "filename": "bl2/ext/mcuboot/bootutil/include/bootutil/image.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000031
+      },
+      "writtenOn": "2018-09-09T20:07:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ea5864b_e5705828",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 64
+      },
+      "revId": "9334831c85baf4991cb4fd226e26b783a5c93149",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c37dc8c_a81fd707",
         "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-09-07T17:52:27Z",
       "side": 1,
       "message": "Should this be guarded by \u0027#ifdef MCUBOOT_RAM_LOADING\u0027 ?",
+      "range": {
+        "startLine": 77,
+        "startChar": 8,
+        "endLine": 79,
+        "endChar": 44
+      },
+      "revId": "9334831c85baf4991cb4fd226e26b783a5c93149",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5958e37b_b61f7202",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000031
+      },
+      "writtenOn": "2018-09-09T20:07:28Z",
+      "side": 1,
+      "message": "In this next patch, is the indentation of the guards, and placement of the comments in this function OK?",
+      "parentUuid": "4c37dc8c_a81fd707",
       "range": {
         "startLine": 77,
         "startChar": 8,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a9ca54f8_46f1728e",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000031
+      },
+      "writtenOn": "2018-09-09T20:07:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dac847ee_fe7199fd",
+      "range": {
+        "startLine": 145,
+        "startChar": 27,
+        "endLine": 145,
+        "endChar": 36
+      },
+      "revId": "9334831c85baf4991cb4fd226e26b783a5c93149",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d427950_053e2afa",
         "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2018-09-07T17:52:27Z",
       "side": 1,
       "message": "The two comments seems to be redundant",
+      "range": {
+        "startLine": 152,
+        "startChar": 4,
+        "endLine": 153,
+        "endChar": 37
+      },
+      "revId": "9334831c85baf4991cb4fd226e26b783a5c93149",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "025b0859_f019ecdf",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000031
+      },
+      "writtenOn": "2018-09-09T20:07:28Z",
+      "side": 1,
+      "message": "Done - the comments that appear in this function are the same as in bootutil_img_validate(), should the syntax change here be made there as well?",
+      "parentUuid": "8d427950_053e2afa",
       "range": {
         "startLine": 152,
         "startChar": 4,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "4b55defb_4779e373",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000031
+      },
+      "writtenOn": "2018-09-09T20:07:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17ed6f26_dd4ba9c1",
+      "range": {
+        "startLine": 174,
+        "startChar": 44,
+        "endLine": 174,
+        "endChar": 45
+      },
+      "revId": "9334831c85baf4991cb4fd226e26b783a5c93149",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e83d0f8_29f6fd2e",
         "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
         "patchSetId": 2
@@ -128,6 +248,30 @@
       "writtenOn": "2018-09-07T17:52:27Z",
       "side": 1,
       "message": "no linebreak necessary",
+      "range": {
+        "startLine": 175,
+        "startChar": 14,
+        "endLine": 175,
+        "endChar": 22
+      },
+      "revId": "9334831c85baf4991cb4fd226e26b783a5c93149",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d6004e5_8c2efe38",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000031
+      },
+      "writtenOn": "2018-09-09T20:07:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e83d0f8_29f6fd2e",
       "range": {
         "startLine": 175,
         "startChar": 14,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "fbb8a556_1c5d771c",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000031
+      },
+      "writtenOn": "2018-09-09T20:07:28Z",
+      "side": 1,
+      "message": "This check isn\u0027t performed in the hash check for images in flash, would it matter if it is here but not there (line 257)?",
+      "parentUuid": "5a79d8fb_fc091dc2",
+      "range": {
+        "startLine": 177,
+        "startChar": 12,
+        "endLine": 177,
+        "endChar": 43
+      },
+      "revId": "9334831c85baf4991cb4fd226e26b783a5c93149",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ece1135_ac900651",
         "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
         "patchSetId": 2
@@ -174,6 +342,30 @@
       "writtenOn": "2018-09-07T17:52:27Z",
       "side": 1,
       "message": "is it necessary to copy? The comparison could be done in place",
+      "range": {
+        "startLine": 181,
+        "startChar": 12,
+        "endLine": 182,
+        "endChar": 33
+      },
+      "revId": "9334831c85baf4991cb4fd226e26b783a5c93149",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "421b6e8c_935fb915",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000031
+      },
+      "writtenOn": "2018-09-09T20:07:28Z",
+      "side": 1,
+      "message": "I think you\u0027re right - the intermediate buffer isn\u0027t required",
+      "parentUuid": "4ece1135_ac900651",
       "range": {
         "startLine": 181,
         "startChar": 12,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "169f9e53_c8b9109e",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000031
+      },
+      "writtenOn": "2018-09-09T20:07:28Z",
+      "side": 1,
+      "message": "Not on purpose - thanks for spotting this!",
+      "parentUuid": "d948f0c4_12d621a2",
+      "range": {
+        "startLine": 188,
+        "startChar": 12,
+        "endLine": 188,
+        "endChar": 24
+      },
+      "revId": "9334831c85baf4991cb4fd226e26b783a5c93149",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "448e7eec_00275624",
         "filename": "bl2/ext/mcuboot/bootutil/src/loader.c",
         "patchSetId": 2
@@ -220,6 +436,30 @@
       "writtenOn": "2018-09-07T17:52:27Z",
       "side": 1,
       "message": "This function was guarded by \n#ifndef MCUBOOT_OVERWRITE_ONLY\nbefore it was moved. I don\u0027t really familiar with the relationship of the different configs, but it think it might be needed here. \nPlease ignore, if this hads been considered and left out deliberately.",
+      "range": {
+        "startLine": 364,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 23
+      },
+      "revId": "9334831c85baf4991cb4fd226e26b783a5c93149",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6ce93cf_38e36e27",
+        "filename": "bl2/ext/mcuboot/bootutil/src/loader.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1000031
+      },
+      "writtenOn": "2018-09-09T20:07:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "448e7eec_00275624",
       "range": {
         "startLine": 364,
         "startChar": 0,
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "7a8b9a09_239f1c06",
+        "filename": "bl2/ext/mcuboot/bootutil/src/loader.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1562,
+      "author": {
+        "id": 1000031
+      },
+      "writtenOn": "2018-09-09T20:07:28Z",
+      "side": 1,
+      "message": "I believe this is mandated - an image begins at the start of its slot, even if its size is smaller than its slot, and the base offsets of the slots are aligned with sectors (and the flash_area structs contain the slot offsets)",
+      "parentUuid": "144e5a36_d6d76f8e",
+      "range": {
+        "startLine": 1562,
+        "startChar": 13,
+        "endLine": 1562,
+        "endChar": 28
+      },
+      "revId": "9334831c85baf4991cb4fd226e26b783a5c93149",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1aeb91cd_135b2616",
         "filename": "docs/user_guides/tfm_secure_boot.md",
         "patchSetId": 2
@@ -278,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "714518e2_8f0030c2",
+        "filename": "docs/user_guides/tfm_secure_boot.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000031
+      },
+      "writtenOn": "2018-09-09T20:07:28Z",
+      "side": 1,
+      "message": "Done - does the 80 char limit matter in this case?",
+      "parentUuid": "1aeb91cd_135b2616",
+      "range": {
+        "startLine": 128,
+        "startChar": 6,
+        "endLine": 128,
+        "endChar": 8
+      },
+      "revId": "9334831c85baf4991cb4fd226e26b783a5c93149",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe1b70f1_588e67de",
         "filename": "docs/user_guides/tfm_secure_boot.md",
         "patchSetId": 2
@@ -289,6 +577,30 @@
       "writtenOn": "2018-09-07T17:52:27Z",
       "side": 1,
       "message": "This is not really accurate, as a preprocessor define, or macro is predefined for the compiler to turn on the feature. \nHowever in the top level config files, not the macro added directly to the command line, but a variable is set, and the macro is added in another cmake file. \n\nSo I would suggest:\n\u0027set the configuration variable `MCUBOOT_NO_SWAP` configuration variable to `on`\u0027\n\nThe same goes for \u0027MCUBOOT_RAM_LOADING\u0027 a few lines below",
+      "range": {
+        "startLine": 142,
+        "startChar": 27,
+        "endLine": 142,
+        "endChar": 72
+      },
+      "revId": "9334831c85baf4991cb4fd226e26b783a5c93149",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39cbdb64_4630afba",
+        "filename": "docs/user_guides/tfm_secure_boot.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000031
+      },
+      "writtenOn": "2018-09-09T20:07:28Z",
+      "side": 1,
+      "message": "Ok, as it can also be specified in the command line could the result be:\n\"To enable XIP No-swap, set the configuration variable \u0027MCUBOOT_NO_SWAP\u0027 to \u0027True\u0027 in the top-level configuration files, or include the MCUBOOT_NO_SWAP macro in the command line\" ?",
+      "parentUuid": "fe1b70f1_588e67de",
       "range": {
         "startLine": 142,
         "startChar": 27,
