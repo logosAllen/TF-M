@@ -22,6 +22,30 @@
       "revId": "4493ccbd4c6ccbb4f369f967d635a52f56471f9d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d546997d_a461c2b2",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2018-09-10T10:16:52Z",
+      "side": 1,
+      "message": "There is no CMSIS enum or macro for PRIMASK values. It\u0027s a one-bit register (PRIMASK[31:1] is RES0 according to ARMv8M ARM). PRIMASK[0] \u003d 1 enables, 0 disables priority masking.\nAny suggestion to improve legibility is welcome.",
+      "parentUuid": "030546dc_8877c896",
+      "range": {
+        "startLine": 114,
+        "startChar": 28,
+        "endLine": 114,
+        "endChar": 29
+      },
+      "revId": "4493ccbd4c6ccbb4f369f967d635a52f56471f9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
