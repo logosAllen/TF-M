@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7c9ad14_8f3a2931",
+        "filename": "secure_fw/services/secure_storage/sst_asset_management.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-10T12:55:23Z",
+      "side": 1,
+      "message": "This is not required as sst_flash_init has been moved to sst_core_prepare.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 28
+      },
+      "revId": "39b2b11b39c2c929e1b0c21cf8b1d1a43e058655",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
