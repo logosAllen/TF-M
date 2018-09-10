@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "0bbf5578_353021e2",
+        "filename": "platform/ext/target/musca_a/Device/Source/gcc/musca_bl2.ld",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-10T07:09:45Z",
+      "side": 1,
+      "message": "This is not exactly what I had in mind.\n\nI\u0027m not an expert on ld files, but something like this is happening:\nthe \u0027.\u0027 in the ld file is a special variable, called Location Counter. As the linker fills the output section \u0027.text\u0027, it keeps the \u0027.\u0027 updated to have the address of the next available address. If all the data is filled in the section, then the section is closed, and the value of \u0027.\u0027 is assigned to the end address. \n\nSo if we want the end of the section to be aligned, we have to align \u0027.\u0027 to 4. just before closing the section. so it should look something like this:\n\n        ...\n        KEEP(*(.eh_frame*))\n        . \u003d ALIGN(4); /* Align end of section */\n    } \u003e CODE_RAM AT \u003e FLASH\n\nFor examples, see musca_s.ld section .TFM_UNPRIV_CODE",
+      "parentUuid": "d4104c60_f4275b0b",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 17
+      },
+      "revId": "95fecfb5e58b52cca22742550f1c85607384c0ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b7ef7c7_264fb48f",
         "filename": "platform/ext/target/musca_a/Device/Source/gcc/musca_bl2.ld",
         "patchSetId": 1
