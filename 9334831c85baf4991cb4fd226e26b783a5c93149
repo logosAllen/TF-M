@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "37ed72c1_65b6e256",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-09-10T07:47:36Z",
+      "side": 1,
+      "message": "It\u0027s enough just do it here. Since that code is still aligned with the original repo, I do not want to drift away anyway.",
+      "parentUuid": "025b0859_f019ecdf",
+      "range": {
+        "startLine": 152,
+        "startChar": 4,
+        "endLine": 153,
+        "endChar": 37
+      },
+      "revId": "9334831c85baf4991cb4fd226e26b783a5c93149",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "17ed6f26_dd4ba9c1",
         "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
         "patchSetId": 2
@@ -319,6 +343,30 @@
       "side": 1,
       "message": "This check isn\u0027t performed in the hash check for images in flash, would it matter if it is here but not there (line 257)?",
       "parentUuid": "5a79d8fb_fc091dc2",
+      "range": {
+        "startLine": 177,
+        "startChar": 12,
+        "endLine": 177,
+        "endChar": 43
+      },
+      "revId": "9334831c85baf4991cb4fd226e26b783a5c93149",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e7471936_88785e5b",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-09-10T07:47:36Z",
+      "side": 1,
+      "message": "We discussed with Mate. Not necessary, we are turst in TLV creation at build time.",
+      "parentUuid": "fbb8a556_1c5d771c",
       "range": {
         "startLine": 177,
         "startChar": 12,
@@ -543,6 +591,30 @@
     },
     {
       "key": {
+        "uuid": "8575afd2_c49f522a",
+        "filename": "bl2/ext/mcuboot/bootutil/src/loader.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1562,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-09-10T07:47:36Z",
+      "side": 1,
+      "message": "Image have to start on sector boundary duo to erase during swapping.",
+      "parentUuid": "144e5a36_d6d76f8e",
+      "range": {
+        "startLine": 1562,
+        "startChar": 13,
+        "endLine": 1562,
+        "endChar": 28
+      },
+      "revId": "9334831c85baf4991cb4fd226e26b783a5c93149",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1aeb91cd_135b2616",
         "filename": "docs/user_guides/tfm_secure_boot.md",
         "patchSetId": 2
@@ -578,6 +650,30 @@
       "side": 1,
       "message": "Done - does the 80 char limit matter in this case?",
       "parentUuid": "1aeb91cd_135b2616",
+      "range": {
+        "startLine": 128,
+        "startChar": 6,
+        "endLine": 128,
+        "endChar": 8
+      },
+      "revId": "9334831c85baf4991cb4fd226e26b783a5c93149",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "369e30f7_8cd3640b",
+        "filename": "docs/user_guides/tfm_secure_boot.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-09-10T07:47:36Z",
+      "side": 1,
+      "message": "Ok.",
+      "parentUuid": "714518e2_8f0030c2",
       "range": {
         "startLine": 128,
         "startChar": 6,
