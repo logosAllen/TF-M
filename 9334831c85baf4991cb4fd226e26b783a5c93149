@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "cb481f55_c2c33e3b",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-10T07:53:49Z",
+      "side": 1,
+      "message": "They seem to be OK",
+      "parentUuid": "5958e37b_b61f7202",
+      "range": {
+        "startLine": 77,
+        "startChar": 8,
+        "endLine": 79,
+        "endChar": 44
+      },
+      "revId": "9334831c85baf4991cb4fd226e26b783a5c93149",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dac847ee_fe7199fd",
         "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
         "patchSetId": 2
@@ -202,6 +226,30 @@
       "side": 1,
       "message": "It\u0027s enough just do it here. Since that code is still aligned with the original repo, I do not want to drift away anyway.",
       "parentUuid": "025b0859_f019ecdf",
+      "range": {
+        "startLine": 152,
+        "startChar": 4,
+        "endLine": 153,
+        "endChar": 37
+      },
+      "revId": "9334831c85baf4991cb4fd226e26b783a5c93149",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e65350fc_6153afe1",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-10T07:53:49Z",
+      "side": 1,
+      "message": "Agree with Tamas",
+      "parentUuid": "37ed72c1_65b6e256",
       "range": {
         "startLine": 152,
         "startChar": 4,
@@ -367,6 +415,30 @@
       "side": 1,
       "message": "We discussed with Mate. Not necessary, we are turst in TLV creation at build time.",
       "parentUuid": "fbb8a556_1c5d771c",
+      "range": {
+        "startLine": 177,
+        "startChar": 12,
+        "endLine": 177,
+        "endChar": 43
+      },
+      "revId": "9334831c85baf4991cb4fd226e26b783a5c93149",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f174db2_9904402f",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-10T07:53:49Z",
+      "side": 1,
+      "message": "Agreed",
+      "parentUuid": "e7471936_88785e5b",
       "range": {
         "startLine": 177,
         "startChar": 12,
@@ -615,6 +687,30 @@
     },
     {
       "key": {
+        "uuid": "7a1145d1_0755e7db",
+        "filename": "bl2/ext/mcuboot/bootutil/src/loader.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1562,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-10T07:53:49Z",
+      "side": 1,
+      "message": "Ok",
+      "parentUuid": "e3a2d882_9a91bad7",
+      "range": {
+        "startLine": 1562,
+        "startChar": 13,
+        "endLine": 1562,
+        "endChar": 28
+      },
+      "revId": "9334831c85baf4991cb4fd226e26b783a5c93149",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1aeb91cd_135b2616",
         "filename": "docs/user_guides/tfm_secure_boot.md",
         "patchSetId": 2
@@ -686,6 +782,30 @@
     },
     {
       "key": {
+        "uuid": "1b741b1d_f8e90cca",
+        "filename": "docs/user_guides/tfm_secure_boot.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-10T07:53:49Z",
+      "side": 1,
+      "message": "Agree with Tamas",
+      "parentUuid": "369e30f7_8cd3640b",
+      "range": {
+        "startLine": 128,
+        "startChar": 6,
+        "endLine": 128,
+        "endChar": 8
+      },
+      "revId": "9334831c85baf4991cb4fd226e26b783a5c93149",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe1b70f1_588e67de",
         "filename": "docs/user_guides/tfm_secure_boot.md",
         "patchSetId": 2
@@ -721,6 +841,30 @@
       "side": 1,
       "message": "Ok, as it can also be specified in the command line could the result be:\n\"To enable XIP No-swap, set the configuration variable \u0027MCUBOOT_NO_SWAP\u0027 to \u0027True\u0027 in the top-level configuration files, or include the MCUBOOT_NO_SWAP macro in the command line\" ?",
       "parentUuid": "fe1b70f1_588e67de",
+      "range": {
+        "startLine": 142,
+        "startChar": 27,
+        "endLine": 142,
+        "endChar": 72
+      },
+      "revId": "9334831c85baf4991cb4fd226e26b783a5c93149",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb110844_ff0572aa",
+        "filename": "docs/user_guides/tfm_secure_boot.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-10T07:53:49Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "39cbdb64_4630afba",
       "range": {
         "startLine": 142,
         "startChar": 27,
