@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "baa6c4e3_2f8ccdf0",
+        "filename": "app/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-11T08:26:26Z",
+      "side": 1,
+      "message": "Tab instead of spaces",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 8
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b23e462_a5fd5a92",
+        "filename": "interface/include/tfm_crypto_veneers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-11T08:26:26Z",
+      "side": 1,
+      "message": "More than 80 characters.",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 81
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6802f01d_2894adf3",
+        "filename": "interface/include/tfm_crypto_veneers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-11T08:26:26Z",
+      "side": 1,
+      "message": "More than 80 characters.",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 81
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6304e874_f089775b",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-11T08:26:26Z",
+      "side": 1,
+      "message": "Tab instead of spaces",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 8
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db221403_cc5e687e",
+        "filename": "secure_fw/services/crypto/CMakeLists.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-11T08:26:26Z",
+      "side": 1,
+      "message": "In my opinion, it looks better if it is aligned.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 27
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03568c61_3106c789",
+        "filename": "secure_fw/services/crypto/crypto_psa_cipher.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-11T08:26:26Z",
+      "side": 1,
+      "message": "\u0027i\u0027 is uint8_t while \u0027mem_size\u0027 is size_t, is this intentional?",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 24
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2761ec34_afaa443b",
+        "filename": "secure_fw/services/crypto/crypto_psa_cipher.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-11T08:26:26Z",
+      "side": 1,
+      "message": "I think it is better as follows:\n\n...\nmbedtls_cipher_type_t type \u003d MBEDTLS_CIPHER_NONE;\n...\nif (PSA_BYTES_TO_BITS(key_size) \u003d\u003d 128) {\n  if (alg \u003d\u003d PSA_ALG_CBC_BASE) {\n    type \u003d MBEDTLS_CIPHER_AES_128_CBC;\n  } else if (alg \u003d\u003d PSA_ALG_CFB_BASE) {\n    if (c_mode \u003d\u003d TFM_CRYPTO_CIPHER_MODE_ENCRYPT) {\n      type \u003d MBEDTLS_CIPHER_AES_128_CFB128;\n    } \n  }\n}\n\nBetter to use a define for the hard-coded value \u0027128\u0027",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 5
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e6627b39_2e89110f",
+        "filename": "secure_fw/services/crypto/crypto_psa_cipher.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-11T08:26:26Z",
+      "side": 1,
+      "message": "I think it is better as follows:\n...\nif (operation-\u003ectx.cipher.operation !\u003d MBEDTLS_DECRYPT) {\n    return TFM_CRYPTO_ERR_PSA_ERROR_BAD_STATE;\n}\n\n/* This call is used to set the IV on the object */\nerr \u003d tfm_crypto_encrypt_set_iv(operation, input, input_length);\n\n*output_length \u003d 0;\n\nreturn err;\n...",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 9
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91748106_ae6f44ec",
+        "filename": "secure_fw/services/crypto/crypto_psa_cipher.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-11T08:26:26Z",
+      "side": 1,
+      "message": "I think it is better as follows:\n...\nif ((ret !\u003d 0) || (olen \u003d\u003d 0)) {\n    return TFM_CRYPTO_ERR_PSA_ERROR_COMMUNICATION_FAILURE;\n}\n...",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 261,
+        "endChar": 5
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00f8b58b_724a2504",
+        "filename": "secure_fw/services/crypto/psa_crypto_struct.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-11T08:26:26Z",
+      "side": 1,
+      "message": "uint32_t or uint8_t?",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 16
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df08ea25_a8b057fd",
+        "filename": "secure_fw/services/crypto/psa_crypto_struct.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-11T08:26:26Z",
+      "side": 1,
+      "message": "I think those fields can be defined as a bit fields in a single variable. Then, the structure size can be smaller.",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 29
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a25c811a_d7a53dae",
+        "filename": "secure_fw/services/crypto/psa_crypto_struct.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-11T08:26:26Z",
+      "side": 1,
+      "message": "I think those fields can be defined as a bit fields in a single variable. Then, the structure size can be smaller.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 19
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
