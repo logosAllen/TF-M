@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14880a0b_de2ae685",
+        "filename": "interface/include/psa_crypto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-11T16:06:23Z",
+      "side": 1,
+      "message": "More than 80 characters.",
+      "range": {
+        "startLine": 473,
+        "startChar": 0,
+        "endLine": 473,
+        "endChar": 88
+      },
+      "revId": "c17147443f7180a8e53c497eef090e9a8ee9a29f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b278fee9_843111a9",
+        "filename": "interface/include/psa_crypto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-11T16:06:23Z",
+      "side": 1,
+      "message": "Missing \\brief or only one * is required. Please, align it with all \u0027typedef ...\u0027 in this file.",
+      "range": {
+        "startLine": 939,
+        "startChar": 2,
+        "endLine": 939,
+        "endChar": 4
+      },
+      "revId": "c17147443f7180a8e53c497eef090e9a8ee9a29f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38af4552_938427b9",
+        "filename": "interface/include/tfm_crypto_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-11T16:06:23Z",
+      "side": 1,
+      "message": "More than 80 characters.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 83
+      },
+      "revId": "c17147443f7180a8e53c497eef090e9a8ee9a29f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ce27c6f_7e0d0146",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-11T16:06:23Z",
+      "side": 1,
+      "message": "\u0027oper\u0027 can be aligned with the first arg.\n\nOthers in this file.",
+      "range": {
+        "startLine": 22,
+        "startChar": 67,
+        "endLine": 22,
+        "endChar": 79
+      },
+      "revId": "c17147443f7180a8e53c497eef090e9a8ee9a29f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1086f4da_eac56fa9",
+        "filename": "secure_fw/ns_callable/tfm_crypto_veneers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-11T16:06:23Z",
+      "side": 1,
+      "message": "\u0027oper\u0027 can be aligned with the first arg.\n\nOthers in this file.",
+      "range": {
+        "startLine": 21,
+        "startChar": 68,
+        "endLine": 21,
+        "endChar": 79
+      },
+      "revId": "c17147443f7180a8e53c497eef090e9a8ee9a29f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6809a63b_8c3c249d",
+        "filename": "secure_fw/services/crypto/crypto_psa_init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-11T16:06:23Z",
+      "side": 1,
+      "message": "Line below.",
+      "range": {
+        "startLine": 16,
+        "startChar": 31,
+        "endLine": 16,
+        "endChar": 34
+      },
+      "revId": "c17147443f7180a8e53c497eef090e9a8ee9a29f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7888df6_1e6a079e",
+        "filename": "secure_fw/services/crypto/crypto_psa_key.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-11T16:06:23Z",
+      "side": 1,
+      "message": "Please, move it to the line below.\n\nOthers in this file.",
+      "range": {
+        "startLine": 17,
+        "startChar": 32,
+        "endLine": 17,
+        "endChar": 34
+      },
+      "revId": "c17147443f7180a8e53c497eef090e9a8ee9a29f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48ba29dd_2166045e",
+        "filename": "secure_fw/services/crypto/crypto_tfm_psa_alloc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-11T16:06:23Z",
+      "side": 1,
+      "message": "Please, move it to the line below.\n\nOthers in this file.",
+      "range": {
+        "startLine": 17,
+        "startChar": 32,
+        "endLine": 17,
+        "endChar": 34
+      },
+      "revId": "c17147443f7180a8e53c497eef090e9a8ee9a29f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4496cafc_cce6765d",
+        "filename": "secure_fw/services/crypto/crypto_tfm_psa_alloc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-11T16:06:23Z",
+      "side": 1,
+      "message": "\u0027oper\u0027 can be aligned with the first arg.\n\nOthers in this file.",
+      "range": {
+        "startLine": 56,
+        "startChar": 68,
+        "endLine": 56,
+        "endChar": 79
+      },
+      "revId": "c17147443f7180a8e53c497eef090e9a8ee9a29f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68983287_3226c261",
+        "filename": "secure_fw/services/crypto/psa_crypto_struct.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-11T16:06:23Z",
+      "side": 1,
+      "message": "Please, move it to the line below.",
+      "range": {
+        "startLine": 18,
+        "startChar": 32,
+        "endLine": 18,
+        "endChar": 34
+      },
+      "revId": "c17147443f7180a8e53c497eef090e9a8ee9a29f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5692f87_ff6faebf",
+        "filename": "secure_fw/services/crypto/psa_crypto_struct.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-11T16:06:23Z",
+      "side": 1,
+      "message": "Only one * is required.",
+      "range": {
+        "startLine": 78,
+        "startChar": 6,
+        "endLine": 78,
+        "endChar": 7
+      },
+      "revId": "c17147443f7180a8e53c497eef090e9a8ee9a29f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
