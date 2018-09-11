@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aabdd55d_adbb60ad",
+        "filename": "test/suites/crypto/non_secure/crypto_ns_interface_testsuite.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-11T08:26:52Z",
+      "side": 1,
+      "message": "In this function the variables are initialized to a specific value while in other functions are not initialized. I think it is better to align it.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 38
+      },
+      "revId": "a6673e08c92903607aeb6ba3f85c5464533fb71b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5269b20d_0707b9d7",
+        "filename": "test/suites/crypto/non_secure/crypto_ns_interface_testsuite.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-11T08:26:52Z",
+      "side": 1,
+      "message": "In my opinion, the blank lines are not required.\n\nThe same applies to other functions in this file.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 30
+      },
+      "revId": "a6673e08c92903607aeb6ba3f85c5464533fb71b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f275b02b_b97a0ac7",
+        "filename": "test/suites/crypto/non_secure/crypto_ns_interface_testsuite.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-11T08:26:52Z",
+      "side": 1,
+      "message": "In my opinion, it is better to use defines for hard-coded values.",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 243,
+        "endChar": 67
+      },
+      "revId": "a6673e08c92903607aeb6ba3f85c5464533fb71b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8192943_3ff64653",
+        "filename": "test/suites/crypto/non_secure/crypto_ns_interface_testsuite.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-11T08:26:52Z",
+      "side": 1,
+      "message": "In my opinion, better as follows:\nDecrypted length is different from the expected one.",
+      "revId": "a6673e08c92903607aeb6ba3f85c5464533fb71b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "892e797c_b8a4c0b4",
+        "filename": "test/suites/crypto/non_secure/crypto_ns_interface_testsuite.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-11T08:26:52Z",
+      "side": 1,
+      "message": "This sentence needs to be rephrased.",
+      "range": {
+        "startLine": 369,
+        "startChar": 19,
+        "endLine": 369,
+        "endChar": 72
+      },
+      "revId": "a6673e08c92903607aeb6ba3f85c5464533fb71b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "682a1df0_2681b884",
+        "filename": "test/suites/crypto/non_secure/crypto_ns_interface_testsuite.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-11T08:26:52Z",
+      "side": 1,
+      "message": "Missing space",
+      "range": {
+        "startLine": 373,
+        "startChar": 52,
+        "endLine": 373,
+        "endChar": 55
+      },
+      "revId": "a6673e08c92903607aeb6ba3f85c5464533fb71b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
