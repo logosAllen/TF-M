@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "79c83620_7e595c9c",
+        "filename": "app/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baa6c4e3_2f8ccdf0",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 8
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8046b793_eeca25d3",
         "filename": "interface/include/psa_crypto.h",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-09-11T13:39:14Z",
       "side": 1,
       "message": "should be on next line",
+      "range": {
+        "startLine": 1936,
+        "startChar": 63,
+        "endLine": 1936,
+        "endChar": 66
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaca3056_5a6959b6",
+        "filename": "interface/include/psa_crypto.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1936,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8046b793_eeca25d3",
       "range": {
         "startLine": 1936,
         "startChar": 63,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4f475ceb_922bf59d",
+        "filename": "interface/include/psa_crypto_extra.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58e6b02a_eab6187c",
+      "range": {
+        "startLine": 62,
+        "startChar": 67,
+        "endLine": 62,
+        "endChar": 78
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9784ccc4_afb19689",
         "filename": "interface/include/psa_crypto_extra.h",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2018-09-11T13:39:14Z",
       "side": 1,
       "message": "this can be aligned with the first arg",
+      "range": {
+        "startLine": 83,
+        "startChar": 68,
+        "endLine": 83,
+        "endChar": 78
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8df0de04_85df0741",
+        "filename": "interface/include/psa_crypto_extra.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9784ccc4_afb19689",
       "range": {
         "startLine": 83,
         "startChar": 68,
@@ -111,6 +207,24 @@
     },
     {
       "key": {
+        "uuid": "0e5e5f0e_1c77fe36",
+        "filename": "interface/include/tfm_crypto_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Agreed.",
+      "parentUuid": "6c5db75c_00bd5316",
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "451a6834_30c36282",
         "filename": "interface/include/tfm_crypto_api.h",
         "patchSetId": 1
@@ -122,6 +236,30 @@
       "writtenOn": "2018-09-11T13:39:14Z",
       "side": 1,
       "message": "I think this would look better aligned with the first arg",
+      "range": {
+        "startLine": 36,
+        "startChar": 67,
+        "endLine": 36,
+        "endChar": 80
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "febc3e72_74964d17",
+        "filename": "interface/include/tfm_crypto_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "451a6834_30c36282",
       "range": {
         "startLine": 36,
         "startChar": 67,
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "4794cf7e_0a603195",
+        "filename": "interface/include/tfm_crypto_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "377c55f9_34c86458",
+      "range": {
+        "startLine": 57,
+        "startChar": 68,
+        "endLine": 57,
+        "endChar": 80
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "efe51a38_40c57214",
         "filename": "interface/include/tfm_crypto_api.h",
         "patchSetId": 1
@@ -168,6 +330,30 @@
       "writtenOn": "2018-09-11T13:39:14Z",
       "side": 1,
       "message": "in",
+      "range": {
+        "startLine": 73,
+        "startChar": 26,
+        "endLine": 73,
+        "endChar": 28
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "629f3fe0_e7e058a5",
+        "filename": "interface/include/tfm_crypto_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efe51a38_40c57214",
       "range": {
         "startLine": 73,
         "startChar": 26,
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "0486ce51_e2c5df40",
+        "filename": "interface/include/tfm_crypto_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb49df4d_0a34ac9e",
+      "range": {
+        "startLine": 98,
+        "startChar": 55,
+        "endLine": 98,
+        "endChar": 56
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8b6b80ff_c996cbcc",
         "filename": "interface/include/tfm_crypto_api.h",
         "patchSetId": 1
@@ -214,6 +424,30 @@
       "writtenOn": "2018-09-11T13:39:14Z",
       "side": 1,
       "message": "missing \"to\"",
+      "range": {
+        "startLine": 113,
+        "startChar": 55,
+        "endLine": 113,
+        "endChar": 56
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "225ed6e4_088695a2",
+        "filename": "interface/include/tfm_crypto_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b6b80ff_c996cbcc",
       "range": {
         "startLine": 113,
         "startChar": 55,
@@ -249,6 +483,30 @@
     },
     {
       "key": {
+        "uuid": "1b4d8942_b7d9750b",
+        "filename": "interface/include/tfm_crypto_veneers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbb580c1_73dffcc3",
+      "range": {
+        "startLine": 31,
+        "startChar": 67,
+        "endLine": 31,
+        "endChar": 80
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "89423096_968714ef",
         "filename": "interface/include/tfm_crypto_veneers.h",
         "patchSetId": 1
@@ -260,6 +518,30 @@
       "writtenOn": "2018-09-11T13:39:14Z",
       "side": 1,
       "message": "I think this would look better aligned with the first arg",
+      "range": {
+        "startLine": 52,
+        "startChar": 68,
+        "endLine": 52,
+        "endChar": 80
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fc83e41_4720f55d",
+        "filename": "interface/include/tfm_crypto_veneers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89423096_968714ef",
       "range": {
         "startLine": 52,
         "startChar": 68,
@@ -295,6 +577,30 @@
     },
     {
       "key": {
+        "uuid": "9197f9e9_23af0ce8",
+        "filename": "interface/include/tfm_crypto_veneers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af1ef35a_30736bc6",
+      "range": {
+        "startLine": 68,
+        "startChar": 26,
+        "endLine": 68,
+        "endChar": 28
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bbd77a20_8a21138f",
         "filename": "interface/include/tfm_crypto_veneers.h",
         "patchSetId": 1
@@ -306,6 +612,30 @@
       "writtenOn": "2018-09-11T13:39:14Z",
       "side": 1,
       "message": "missing \"to\"",
+      "range": {
+        "startLine": 93,
+        "startChar": 55,
+        "endLine": 93,
+        "endChar": 56
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0a085d1_7d166fbc",
+        "filename": "interface/include/tfm_crypto_veneers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbd77a20_8a21138f",
       "range": {
         "startLine": 93,
         "startChar": 55,
@@ -341,6 +671,30 @@
     },
     {
       "key": {
+        "uuid": "ee7b1a61_c43e94cc",
+        "filename": "interface/include/tfm_crypto_veneers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b23e462_a5fd5a92",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 81
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6802f01d_2894adf3",
         "filename": "interface/include/tfm_crypto_veneers.h",
         "patchSetId": 1
@@ -352,6 +706,30 @@
       "writtenOn": "2018-09-11T08:26:26Z",
       "side": 1,
       "message": "More than 80 characters.",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 81
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8727cb60_54cd2691",
+        "filename": "interface/include/tfm_crypto_veneers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6802f01d_2894adf3",
       "range": {
         "startLine": 184,
         "startChar": 0,
@@ -381,6 +759,24 @@
     },
     {
       "key": {
+        "uuid": "eaa7cbd2_c6b23bee",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "As done for SST, this module is a TFM specific implementation of the generic psa_crypto.h (which is the generic PSA API). I think it makes sense to keep all the services aligned in the naming used, we can discuss later in case we have a strong opinion in renaming layers.",
+      "parentUuid": "2c31acba_6231b1a2",
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6304e874_f089775b",
         "filename": "secure_fw/CMakeLists.txt",
         "patchSetId": 1
@@ -392,6 +788,30 @@
       "writtenOn": "2018-09-11T08:26:26Z",
       "side": 1,
       "message": "Tab instead of spaces",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 8
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34ca3e93_901b2826",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6304e874_f089775b",
       "range": {
         "startLine": 113,
         "startChar": 0,
@@ -427,6 +847,30 @@
     },
     {
       "key": {
+        "uuid": "b3bc37bc_74ecc770",
+        "filename": "secure_fw/services/crypto/CMakeLists.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db221403_cc5e687e",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 27
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03568c61_3106c789",
         "filename": "secure_fw/services/crypto/crypto_psa_cipher.c",
         "patchSetId": 1
@@ -438,6 +882,30 @@
       "writtenOn": "2018-09-11T08:26:26Z",
       "side": 1,
       "message": "\u0027i\u0027 is uint8_t while \u0027mem_size\u0027 is size_t, is this intentional?",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 24
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9febed96_1370501d",
+        "filename": "secure_fw/services/crypto/crypto_psa_cipher.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03568c61_3106c789",
       "range": {
         "startLine": 49,
         "startChar": 14,
@@ -473,6 +941,30 @@
     },
     {
       "key": {
+        "uuid": "da8e74e4_5d02f447",
+        "filename": "secure_fw/services/crypto/crypto_psa_cipher.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2761ec34_afaa443b",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 5
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50d9d65e_fae1f272",
         "filename": "secure_fw/services/crypto/crypto_psa_cipher.c",
         "patchSetId": 1
@@ -484,6 +976,30 @@
       "writtenOn": "2018-09-11T13:39:14Z",
       "side": 1,
       "message": "extra space isn\u0027t needed, and below too",
+      "range": {
+        "startLine": 135,
+        "startChar": 36,
+        "endLine": 135,
+        "endChar": 37
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb33fc5e_7d0375f2",
+        "filename": "secure_fw/services/crypto/crypto_psa_cipher.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50d9d65e_fae1f272",
       "range": {
         "startLine": 135,
         "startChar": 36,
@@ -519,6 +1035,30 @@
     },
     {
       "key": {
+        "uuid": "8f0a527a_b9fca32d",
+        "filename": "secure_fw/services/crypto/crypto_psa_cipher.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Ooopssss :)",
+      "parentUuid": "b5f79f00_e34f1764",
+      "range": {
+        "startLine": 174,
+        "startChar": 18,
+        "endLine": 174,
+        "endChar": 19
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e6627b39_2e89110f",
         "filename": "secure_fw/services/crypto/crypto_psa_cipher.c",
         "patchSetId": 1
@@ -530,6 +1070,30 @@
       "writtenOn": "2018-09-11T08:26:26Z",
       "side": 1,
       "message": "I think it is better as follows:\n...\nif (operation-\u003ectx.cipher.operation !\u003d MBEDTLS_DECRYPT) {\n    return TFM_CRYPTO_ERR_PSA_ERROR_BAD_STATE;\n}\n\n/* This call is used to set the IV on the object */\nerr \u003d tfm_crypto_encrypt_set_iv(operation, input, input_length);\n\n*output_length \u003d 0;\n\nreturn err;\n...",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 9
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "37a766d3_605a1e59",
+        "filename": "secure_fw/services/crypto/crypto_psa_cipher.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6627b39_2e89110f",
       "range": {
         "startLine": 232,
         "startChar": 0,
@@ -565,6 +1129,30 @@
     },
     {
       "key": {
+        "uuid": "673dddf5_9aec9062",
+        "filename": "secure_fw/services/crypto/crypto_psa_cipher.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91748106_ae6f44ec",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 261,
+        "endChar": 5
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0d09f95_c79b3359",
         "filename": "secure_fw/services/crypto/crypto_psa_init.c",
         "patchSetId": 1
@@ -576,6 +1164,30 @@
       "writtenOn": "2018-09-11T13:39:14Z",
       "side": 1,
       "message": "These #includes don\u0027t look like they\u0027re required",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 30
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "127fdca8_54cf790e",
+        "filename": "secure_fw/services/crypto/crypto_psa_init.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0d09f95_c79b3359",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -611,6 +1223,30 @@
     },
     {
       "key": {
+        "uuid": "fe521544_db991acf",
+        "filename": "secure_fw/services/crypto/crypto_psa_init.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f6ed337_3c2e5a64",
+      "range": {
+        "startLine": 41,
+        "startChar": 22,
+        "endLine": 41,
+        "endChar": 37
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c65c4b0_94d7489d",
         "filename": "secure_fw/services/crypto/crypto_psa_key.c",
         "patchSetId": 1
@@ -622,6 +1258,30 @@
       "writtenOn": "2018-09-11T13:39:14Z",
       "side": 1,
       "message": "Only needs to be a uint8_t?",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 12
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcbd2f95_0b5dc188",
+        "filename": "secure_fw/services/crypto/crypto_psa_key.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c65c4b0_94d7489d",
       "range": {
         "startLine": 37,
         "startChar": 4,
@@ -657,6 +1317,30 @@
     },
     {
       "key": {
+        "uuid": "93700d55_52f0cecd",
+        "filename": "secure_fw/services/crypto/crypto_psa_key.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e543787_001eddae",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 13
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d5e7f5db_8fdefae2",
         "filename": "secure_fw/services/crypto/crypto_psa_key.c",
         "patchSetId": 1
@@ -668,6 +1352,30 @@
       "writtenOn": "2018-09-11T13:39:14Z",
       "side": 1,
       "message": "best to use size_t as it is compared with size_mem",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 12
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d377b2c_c7d011cf",
+        "filename": "secure_fw/services/crypto/crypto_psa_key.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Trying to minimise the usage of size_t unless it\u0027s specifically required by the function signature which has to match the PSA API signature.",
+      "parentUuid": "d5e7f5db_8fdefae2",
       "range": {
         "startLine": 85,
         "startChar": 4,
@@ -703,6 +1411,30 @@
     },
     {
       "key": {
+        "uuid": "94a78607_084a3211",
+        "filename": "secure_fw/services/crypto/crypto_psa_key.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d32eada_c065aa43",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 12
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "00f8b58b_724a2504",
         "filename": "secure_fw/services/crypto/psa_crypto_struct.h",
         "patchSetId": 1
@@ -714,6 +1446,30 @@
       "writtenOn": "2018-09-11T08:26:26Z",
       "side": 1,
       "message": "uint32_t or uint8_t?",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 16
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d7ea042_3ed64405",
+        "filename": "secure_fw/services/crypto/psa_crypto_struct.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00f8b58b_724a2504",
       "range": {
         "startLine": 50,
         "startChar": 8,
@@ -749,6 +1505,30 @@
     },
     {
       "key": {
+        "uuid": "fe656899_4515c00e",
+        "filename": "secure_fw/services/crypto/psa_crypto_struct.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "bitfields are platform dependent so, even though this is a platform specific header, I prefer to use uint8_t so to enforce the ordering. Also, our coding guideline inside docs/coding_guide.md explicitly says to avoid usage of bitfields.",
+      "parentUuid": "df08ea25_a8b057fd",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 29
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a25c811a_d7a53dae",
         "filename": "secure_fw/services/crypto/psa_crypto_struct.h",
         "patchSetId": 1
@@ -760,6 +1540,30 @@
       "writtenOn": "2018-09-11T08:26:26Z",
       "side": 1,
       "message": "I think those fields can be defined as a bit fields in a single variable. Then, the structure size can be smaller.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 19
+      },
+      "revId": "f7740f529ff79522ceaee0358e4a3cefcf48d5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b23dc1d_1b69dfc6",
+        "filename": "secure_fw/services/crypto/psa_crypto_struct.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-11T15:19:17Z",
+      "side": 1,
+      "message": "Same as above",
+      "parentUuid": "a25c811a_d7a53dae",
       "range": {
         "startLine": 112,
         "startChar": 0,
