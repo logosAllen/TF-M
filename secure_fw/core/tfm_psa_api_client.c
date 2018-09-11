@@ -14,9 +14,6 @@
 #include "tfm_api.h"
 #include "tfm_queue.h"
 
-/* FixMe: check if this is really needed */
-extern int32_t tfm_secure_lock;
-
 __attribute__ ((always_inline)) __STATIC_INLINE
 int32_t tfm_psa_veneer_sanity_check(struct tfm_sfn_req_s *desc_ptr)
 {
@@ -24,15 +21,7 @@ int32_t tfm_psa_veneer_sanity_check(struct tfm_sfn_req_s *desc_ptr)
         return TFM_ERROR_INVALID_EXC_MODE;
     }
 
-    if (desc_ptr->ns_caller) {
-        if (tfm_secure_lock != 0) {
-            /* Secure domain is already locked!
-             * FixMe: Decide if this is a fault or permitted in case of PSA
-             * API usage
-             */
-            return TFM_ERROR_SECURE_DOMAIN_LOCKED;
-        }
-    } else {
+    if (!desc_ptr->ns_caller) {
         /* Secure partition should not call a different secure partition
          * using TFM PSA veneers
          */
