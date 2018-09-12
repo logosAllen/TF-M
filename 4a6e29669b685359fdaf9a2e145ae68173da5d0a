@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "15f91486_9417494b",
+        "filename": "test/suites/crypto/non_secure/crypto_ns_interface_testsuite.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-12T10:59:53Z",
+      "side": 1,
+      "message": "I think is it better to add a comment to mention the current test scope.",
+      "parentUuid": "0eb17ec8_a7eb70a5",
+      "revId": "4a6e29669b685359fdaf9a2e145ae68173da5d0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae128cdf_f2708c9f",
         "filename": "test/suites/crypto/non_secure/crypto_ns_interface_testsuite.c",
         "patchSetId": 2
@@ -81,6 +99,29 @@
       "revId": "4a6e29669b685359fdaf9a2e145ae68173da5d0a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73dbdb08_ea68eea1",
+        "filename": "test/suites/crypto/non_secure/crypto_ns_interface_testsuite.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-12T10:59:53Z",
+      "side": 1,
+      "message": "i and comp_size have different types.",
+      "range": {
+        "startLine": 155,
+        "startChar": 14,
+        "endLine": 155,
+        "endChar": 25
+      },
+      "revId": "4a6e29669b685359fdaf9a2e145ae68173da5d0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
