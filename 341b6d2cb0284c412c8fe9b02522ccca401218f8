@@ -22,6 +22,30 @@
       "revId": "341b6d2cb0284c412c8fe9b02522ccca401218f8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f69a88e_343343ef",
+        "filename": "secure_fw/services/secure_storage/CMakeLists.inc",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-12T13:06:53Z",
+      "side": 1,
+      "message": "Yes. I think I\u0027ve replaced the tabs by spaces in the latest rebased. Fixed in the new version.",
+      "parentUuid": "10ae5fe6_748e180f",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 8
+      },
+      "revId": "341b6d2cb0284c412c8fe9b02522ccca401218f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
