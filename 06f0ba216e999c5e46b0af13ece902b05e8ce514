@@ -22,6 +22,30 @@
       "revId": "06f0ba216e999c5e46b0af13ece902b05e8ce514",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e427e07a_a381eaa5",
+        "filename": "secure_fw/core/CMakeLists.inc",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-12T12:17:07Z",
+      "side": 1,
+      "message": "No, it is not. The initialization has been added in the new patch version.",
+      "parentUuid": "22f715f6_cb1d7eed",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 33
+      },
+      "revId": "06f0ba216e999c5e46b0af13ece902b05e8ce514",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
