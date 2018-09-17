@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "38aa7c71_e6c1b557",
+        "filename": "tools/services/sst/policy_db/gen_policy_db.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-17T15:51:11Z",
+      "side": 1,
+      "message": "Ah, Ok, Sorry, for some reasons I assumed that the \u0027\\n\u0027-s are coming directly from the yaml file, but that is obviously not true. \nTo this is OK this way.",
+      "parentUuid": "5ed32a80_57ea876f",
+      "range": {
+        "startLine": 205,
+        "startChar": 4,
+        "endLine": 206,
+        "endChar": 40
+      },
+      "revId": "d50946552b3a0c50f91cc3bd333dc436299ee1fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d91e7210_45dd1634",
         "filename": "tools/services/sst/policy_db/gen_policy_db.py",
         "patchSetId": 1
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "9cbea431_c05f3c49",
+        "filename": "tools/services/sst/policy_db/gen_policy_db.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-17T15:51:11Z",
+      "side": 1,
+      "message": "From what I understood, this removes the comma, that would be present in https://review.trustedfirmware.org/#/c/235/2/secure_fw/services/secure_storage/assets/sst_asset_defs.c \nin line 76. (on the right panel).\nI found that the generated C code can be compiled even if that comma is present.",
+      "parentUuid": "a61293ef_eab8ea15",
+      "range": {
+        "startLine": 268,
+        "startChar": 4,
+        "endLine": 269,
+        "endChar": 42
+      },
+      "revId": "d50946552b3a0c50f91cc3bd333dc436299ee1fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56a24d7e_4b8c1ece",
         "filename": "tools/services/sst/policy_db/sst_asset_defs.c.template",
         "patchSetId": 1
@@ -131,6 +179,30 @@
       "side": 1,
       "message": "I agree. Added in the last patch version.",
       "parentUuid": "56a24d7e_4b8c1ece",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 48
+      },
+      "revId": "d50946552b3a0c50f91cc3bd333dc436299ee1fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93e4ec1f_38eab7c9",
+        "filename": "tools/services/sst/policy_db/sst_asset_defs.c.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-17T15:51:11Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "68e16458_297b7795",
       "range": {
         "startLine": 8,
         "startChar": 0,
