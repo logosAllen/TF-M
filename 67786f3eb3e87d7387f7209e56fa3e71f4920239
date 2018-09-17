@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d72f30f7_12f4bb81",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-17T10:24:20Z",
+      "side": 1,
+      "message": "I\u0027m not an expert on how the config variables in this file work, but if this feature is closely related to SST then it might worth to link it to an SST related config, like:\nTFM_PARTITION_TEST_SST",
+      "range": {
+        "startLine": 213,
+        "startChar": 6,
+        "endLine": 213,
+        "endChar": 16
+      },
+      "revId": "67786f3eb3e87d7387f7209e56fa3e71f4920239",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f826def1_cba7f70b",
+        "filename": "test/suites/sst/CMakeLists.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-17T10:24:20Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the block below depend only on SST_RAM_FS?\n\nIn secure_fw/services/secure_storage/CMakeLists.inc we only check for SST_RAM_FS. To me it would seem logical to do the same in the tests.",
+      "range": {
+        "startLine": 55,
+        "startChar": 15,
+        "endLine": 55,
+        "endChar": 37
+      },
+      "revId": "67786f3eb3e87d7387f7209e56fa3e71f4920239",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
