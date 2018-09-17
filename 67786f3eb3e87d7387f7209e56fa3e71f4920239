@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "030d9abe_d90b551d",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-17T15:35:17Z",
+      "side": 1,
+      "message": "This feature is introduced to avoid the flash degradation due to the execution of SST regression tests, which write/erase multiple times the SST memory area. The \u0027REGRESSION\u0027 flag indicates when the regression tests (secure and/or non-secure) are compiled in. I do not see a clear benefit of adding a \u0027SST_REGRESSION\u0027 to have exactly the same value than REGRESSION in this case.",
+      "parentUuid": "d72f30f7_12f4bb81",
+      "range": {
+        "startLine": 213,
+        "startChar": 6,
+        "endLine": 213,
+        "endChar": 16
+      },
+      "revId": "67786f3eb3e87d7387f7209e56fa3e71f4920239",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f826def1_cba7f70b",
         "filename": "test/suites/sst/CMakeLists.inc",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-09-17T10:24:20Z",
       "side": 1,
       "message": "Shouldn\u0027t the block below depend only on SST_RAM_FS?\n\nIn secure_fw/services/secure_storage/CMakeLists.inc we only check for SST_RAM_FS. To me it would seem logical to do the same in the tests.",
+      "range": {
+        "startLine": 55,
+        "startChar": 15,
+        "endLine": 55,
+        "endChar": 37
+      },
+      "revId": "67786f3eb3e87d7387f7209e56fa3e71f4920239",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55a5ceaf_68ae3877",
+        "filename": "test/suites/sst/CMakeLists.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-17T15:35:17Z",
+      "side": 1,
+      "message": "No, in this case. However, that was not clear in the change introduced in this file. So, I\u0027ve added a comment with information and renamed the C flag name.",
+      "parentUuid": "f826def1_cba7f70b",
       "range": {
         "startLine": 55,
         "startChar": 15,
