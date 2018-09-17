@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2fa0413d_6baf6d39",
+        "filename": "tools/services/sst/policy_db/gen_policy_db.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-17T13:06:13Z",
+      "side": 1,
+      "message": "I\u0027m not sure how platform independent we are trying to be here, but the yaml file might have \u0027\\r\\n\u0027 line endings. \nSo probably using a more universal solution, like the one described here https://stackoverflow.com/a/275025 would be better.\n\n(the same for all the other places where we are cutting the linebreaks)",
+      "range": {
+        "startLine": 205,
+        "startChar": 4,
+        "endLine": 206,
+        "endChar": 40
+      },
+      "revId": "d50946552b3a0c50f91cc3bd333dc436299ee1fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d91e7210_45dd1634",
+        "filename": "tools/services/sst/policy_db/gen_policy_db.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-17T13:06:13Z",
+      "side": 1,
+      "message": "Removing the comma is not necessary.\n\nThe same for the asset definitions",
+      "range": {
+        "startLine": 268,
+        "startChar": 4,
+        "endLine": 269,
+        "endChar": 42
+      },
+      "revId": "d50946552b3a0c50f91cc3bd333dc436299ee1fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56a24d7e_4b8c1ece",
+        "filename": "tools/services/sst/policy_db/sst_asset_defs.c.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-17T13:06:13Z",
+      "side": 1,
+      "message": "This file isn\u0027t really generated, and edits might happen to it.\n\nI\u0027d recommend using ${auto_gen_notice} or something similar, and let the generator script add the message.\n\nThe same is true for sst_asset_defs.h.template",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 48
+      },
+      "revId": "d50946552b3a0c50f91cc3bd333dc436299ee1fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
