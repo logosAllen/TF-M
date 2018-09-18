@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "99d9ef3a_c79c01a7",
+        "filename": "tools/services/sst/policy_db/gen_policy_db.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-18T16:17:58Z",
+      "side": 1,
+      "message": "The idea is to execute it as follow \u0027python gen_policy_table.py\u0027. In this case, it is not necessary to add execution rights to the file. However, \nI\u0027ve updated the tfm_sst_integration_guide.md to reflect it as it was not explicit on it.\n\nThis is also aligned with the other scripts in tools folder.",
+      "parentUuid": "f0c55558_d1a792f6",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 7
+      },
+      "revId": "9af8fc42eb05a535324936b24342f2d916791479",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02957245_832257f9",
         "filename": "tools/services/sst/policy_db/gen_policy_db.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "71829635_fe4f6040",
+        "filename": "tools/services/sst/policy_db/gen_policy_db.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-18T16:17:58Z",
+      "side": 1,
+      "message": "\u0027*.template\u0027 is used here to be aligned with the extension name used in other template files in TF-M.",
+      "parentUuid": "02957245_832257f9",
+      "range": {
+        "startLine": 33,
+        "startChar": 39,
+        "endLine": 33,
+        "endChar": 49
+      },
+      "revId": "9af8fc42eb05a535324936b24342f2d916791479",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee6853d1_9546c623",
         "filename": "tools/services/sst/policy_db/gen_policy_db.py",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2018-09-18T14:33:16Z",
       "side": 1,
       "message": "you can add an exception catch guard, to detect if the yaml file is not formatted properly:\n\ntry:\n    asset_def \u003d yaml.load(pFile)\nexcept yaml.YAMLError, exc:\n    print \"Error in asset definitins file:\", exc",
+      "range": {
+        "startLine": 294,
+        "startChar": 4,
+        "endLine": 294,
+        "endChar": 40
+      },
+      "revId": "9af8fc42eb05a535324936b24342f2d916791479",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8dc8d66_3d1f5c64",
+        "filename": "tools/services/sst/policy_db/gen_policy_db.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-18T16:17:58Z",
+      "side": 1,
+      "message": "An error in the YAML format is catch by the guard in the line 470. However, I\u0027ve added \u0027except yaml.YAMLError\u0027 in the guard to extend the error message and indicate a YAML format issue when the error is reported.",
+      "parentUuid": "ee6853d1_9546c623",
       "range": {
         "startLine": 294,
         "startChar": 4,
