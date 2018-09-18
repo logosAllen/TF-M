@@ -16,6 +16,7 @@
 #include "secure_fw/spm/spm_api.h"
 #include "region_defs.h"
 #include "tfm_api.h"
+#include "bl2/include/tfm_boot_status.h"
 
 #define EXC_RETURN_SECURE_FUNCTION 0xFFFFFFFD
 
@@ -809,5 +810,70 @@ void tfm_core_set_buffer_area_handler(uint32_t *args)
         *res_ptr = TFM_ERROR_INVALID_PARAMETER;
     }
 
+    return;
+}
+
+void tfm_core_get_boot_data_handler(uint32_t *args)
+{
+    uint8_t  tlv_major = (uint8_t)args[0];
+    uint8_t *ptr       = (uint8_t *)args[1];
+    uint8_t *buf_start = (uint8_t *)args[1];
+    uint16_t buf_size  = (uint16_t)args[2];
+    uint32_t running_partition_idx =
+            tfm_spm_partition_get_running_partition_idx();
+    struct shared_data_tlv_header *tlv_header;
+    struct shared_data_tlv_entry tlv_entry;
+    uintptr_t tlv_end, offset;
+    uint32_t res;
+
+    /* Make sure that the output pointer points to a memory area that is owned
+     * by the partition
+     */
+    res = check_buffer_access(running_partition_idx,
+                              (void*)buf_start,
+                              buf_size,
+                              2);
+    if (!res) {
+        /* Not in accessible range, return error */
+        args[0] = TFM_ERROR_INVALID_PARAMETER;
+        return;
+    }
+
+    /* FixMe: Check whether caller has access right to given tlv_major_type */
+
+    tlv_header = (struct shared_data_tlv_header *)BOOT_TFM_SHARED_DATA_BASE;
+
+    if (tlv_header->tlv_magic != SHARED_DATA_TLV_INFO_MAGIC) {
+        args[0] = TFM_ERROR_GENERIC;
+        return;
+    }
+
+    /* Get the boundaries of TLV section */
+    tlv_end = BOOT_TFM_SHARED_DATA_BASE + tlv_header->tlv_tot_len;
+    offset  = BOOT_TFM_SHARED_DATA_BASE + sizeof(struct shared_data_tlv_header);
+
+    /* Add header to output buffer as well */
+    memcpy(ptr, tlv_header, sizeof(struct shared_data_tlv_header));
+    ptr += sizeof(struct shared_data_tlv_header);
+
+    /* Iterates over the TLV section and copy TLVs with requested major
+     * type to the provided buffer.
+     */
+    for(; offset < tlv_end; offset += tlv_entry.tlv_len) {
+        tlv_entry = *((struct shared_data_tlv_entry *)offset);
+        if (tlv_entry.tlv_major_type == tlv_major) {
+            /* Check buffer overflow */
+            if ((ptr - buf_start + tlv_entry.tlv_len) > buf_size) {
+                args[0] = TFM_ERROR_INVALID_PARAMETER;
+                return;
+            }
+
+            memcpy(ptr, (const void *)(offset), tlv_entry.tlv_len);
+
+            ptr += tlv_entry.tlv_len;
+            tlv_header->tlv_tot_len += tlv_entry.tlv_len;
+        }
+    }
+    args[0] = TFM_SUCCESS;
     return;
 }
