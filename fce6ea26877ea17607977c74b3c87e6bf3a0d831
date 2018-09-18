@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f954c342_1523b202",
+        "filename": "platform/ext/target/mps2/an519/armclang/mps2_an519_s.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-18T16:24:18Z",
+      "side": 1,
+      "message": "Why the stacks and heap are located before ER_TFM_DATA and the other sections? Is this intentional?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 5
+      },
+      "revId": "fce6ea26877ea17607977c74b3c87e6bf3a0d831",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23b9689d_7fc15915",
+        "filename": "platform/ext/target/mps2/an521/armclang/mps2_an521_s.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-18T16:24:18Z",
+      "side": 1,
+      "message": "Why the stacks and heap are located before ER_TFM_DATA and the other sections? Is this intentional?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 5
+      },
+      "revId": "fce6ea26877ea17607977c74b3c87e6bf3a0d831",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "611bb7dd_27ebcc66",
+        "filename": "platform/ext/target/musca_a/Device/Source/armclang/musca_s.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-18T16:24:18Z",
+      "side": 1,
+      "message": "Why the stacks and heap are located before ER_TFM_DATA and the other sections? Is this intentional?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 5
+      },
+      "revId": "fce6ea26877ea17607977c74b3c87e6bf3a0d831",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "837a33f0_dcbc85b6",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-18T16:24:18Z",
+      "side": 1,
+      "message": "Is this required now?",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 53
+      },
+      "revId": "fce6ea26877ea17607977c74b3c87e6bf3a0d831",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "40df29df_af5c67e0",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-18T16:24:18Z",
+      "side": 1,
+      "message": "Is this required now?",
+      "range": {
+        "startLine": 296,
+        "startChar": 0,
+        "endLine": 296,
+        "endChar": 57
+      },
+      "revId": "fce6ea26877ea17607977c74b3c87e6bf3a0d831",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "74b20a14_045a9d67",
+        "filename": "secure_fw/spm/spm_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-09-18T16:24:18Z",
+      "side": 1,
+      "message": "Is these required now?",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 54
+      },
+      "revId": "fce6ea26877ea17607977c74b3c87e6bf3a0d831",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
