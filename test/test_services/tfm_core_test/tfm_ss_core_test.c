@@ -19,6 +19,7 @@
 
 static int32_t partition_init_done;
 
+#ifdef TFM_NS_CLIENT_IDENTIFICATION
 /* Don't initialise caller_partition_id_zi and expect it to be linked in the
  * zero-initialised data area
  */
@@ -28,6 +29,7 @@ static int32_t caller_client_id_zi;
  * read-write data area
  */
 static int32_t caller_client_id_rw = 0x89abcdefu;
+#endif /* TFM_NS_CLIENT_IDENTIFICATION */
 
 int32_t core_test_init(void)
 {
@@ -267,15 +269,18 @@ static int32_t test_get_caller_client_id(void)
 {
     /* Call to a special service that checks the caller service ID */
     int32_t ret;
+#ifdef TFM_NS_CLIENT_IDENTIFICATION
     int32_t caller_client_id_stack = ~0x00u;
 
     caller_client_id_zi = ~0x00u;
+#endif /* TFM_NS_CLIENT_IDENTIFICATION */
 
     ret = tfm_core_test_2_check_caller_client_id();
     if (ret != TFM_SUCCESS) {
         return CORE_TEST_ERRNO_SLAVE_SP_CALL_FAILURE;
     }
 
+#ifdef TFM_NS_CLIENT_IDENTIFICATION
     /* check caller id from place */
 
     /* test with invalid output pointers */
@@ -305,6 +310,7 @@ static int32_t test_get_caller_client_id(void)
             caller_client_id_stack != (int32_t)0x90000000) {
         return CORE_TEST_ERRNO_TEST_FAULT;
     }
+#endif /* TFM_NS_CLIENT_IDENTIFICATION */
 
     return TFM_SUCCESS;
 }
