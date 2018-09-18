@@ -978,6 +978,7 @@ static void tfm_svcall_psa_eoi(uint32_t *args)
 
     partition->signals &= ~irq_signal;
 
+    tfm_spm_hal_clear_pending_irq(irq_line);
     tfm_spm_hal_enable_irq(irq_line);
 }
 

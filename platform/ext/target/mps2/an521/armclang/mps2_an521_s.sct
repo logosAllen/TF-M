@@ -66,6 +66,8 @@ LR_CODE S_CODE_START {
         dummy_device_id.o (+RO)
         platform_retarget_dev.o (+RO)
         plat_test.o (+RO)
+        timer_cmsdk.o (+RO)
+        timer_cmsdk_drv.o (+RO)
         *(SFN)
         *armlib*
     }
@@ -136,6 +138,14 @@ LR_CODE S_CODE_START {
         *(TFM_SP_IPC_CLIENT_TEST_ATTR_FN)
     }
 #endif /* TFM_PSA_API */
+
+#ifdef TFM_PARTITION_TEST_CORE
+    TFM_IRQ_TEST_1 +0 ALIGN 32 {
+        *tfm_irq_test_service_1.* (+RO)
+        *timer_cmsdk.* (+RO)
+        *(TFM_IRQ_TEST_1_ATTR_FN)
+    }
+#endif /* TFM_PARTITION_TEST_CORE */
 
 
     /* Shared area between BL2 and runtime to exchange data */
@@ -275,6 +285,18 @@ LR_CODE S_CODE_START {
     TFM_SP_IPC_CLIENT_TEST_STACK +0 ALIGN 128 EMPTY 0x1000 {
     }
 #endif /* TFM_PSA_API */
+
+#ifdef TFM_PARTITION_TEST_CORE
+    TFM_IRQ_TEST_1_DATA +0 ALIGN 32 {
+        *tfm_irq_test_service_1.* (+RW +ZI)
+        *timer_cmsdk.* (+RW +ZI)
+        *(TFM_IRQ_TEST_1_ATTR_RW)
+        *(TFM_IRQ_TEST_1_ATTR_ZI)
+    }
+
+    TFM_IRQ_TEST_1_STACK +0 ALIGN 128 EMPTY 0x0400 {
+    }
+#endif /* TFM_PARTITION_TEST_CORE */
 
 
 #endif /* TFM_LVL == 1 */
