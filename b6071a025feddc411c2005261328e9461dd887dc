@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6fc7a745_2efbff86",
+        "filename": "secure_fw/core/tfm_nspm.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2018-09-19T09:20:28Z",
+      "side": 1,
+      "message": "There is no check for the incoming parameter. Please check if it\u0027s in NS range",
+      "range": {
+        "startLine": 265,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 63
+      },
+      "revId": "b6071a025feddc411c2005261328e9461dd887dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
