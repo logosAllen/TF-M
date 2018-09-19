@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "b8406284_e0a51dc2",
+        "filename": "platform/ext/target/mps2/an519/armclang/mps2_an519_s.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2018-09-19T14:44:27Z",
+      "side": 1,
+      "message": "BL2 uses different attributes when defining this area. (ALIGN 128 as I recall)\nA mismatch can result in an incorrect configuration if S_DATA_START is not correctly set.",
+      "revId": "fce6ea26877ea17607977c74b3c87e6bf3a0d831",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f954c342_1523b202",
         "filename": "platform/ext/target/mps2/an519/armclang/mps2_an519_s.sct",
         "patchSetId": 1
@@ -18,6 +35,29 @@
         "startChar": 0,
         "endLine": 44,
         "endChar": 5
+      },
+      "revId": "fce6ea26877ea17607977c74b3c87e6bf3a0d831",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5caa87fd_435e8f94",
+        "filename": "platform/ext/target/mps2/an519/gcc/mps2_an519_ns.ld",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2018-09-19T14:44:27Z",
+      "side": 1,
+      "message": "this line should not be needed. It seems to be unused. In the secure .ld it\u0027s not present.",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 28
       },
       "revId": "fce6ea26877ea17607977c74b3c87e6bf3a0d831",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
@@ -42,6 +82,40 @@
         "endLine": 44,
         "endChar": 5
       },
+      "revId": "fce6ea26877ea17607977c74b3c87e6bf3a0d831",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7d81f094_144d1a7b",
+        "filename": "platform/ext/target/mps2/an521/armclang/startup_cmsdk_mps2_an521_ns.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2018-09-19T14:44:27Z",
+      "side": 1,
+      "message": "If PSP is not set by __user_initial_stackheap, nor is it set in the way it is done in AN519 NS startup, how does this work? When is NS PSP set to the correct value?",
+      "revId": "fce6ea26877ea17607977c74b3c87e6bf3a0d831",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91ffc94d_81b38df0",
+        "filename": "platform/ext/target/mps2/an521/armclang/startup_cmsdk_mps2_an521_s.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2018-09-19T14:44:27Z",
+      "side": 1,
+      "message": "same as for NS image. Where is PSP set?",
       "revId": "fce6ea26877ea17607977c74b3c87e6bf3a0d831",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
