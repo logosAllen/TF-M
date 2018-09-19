@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "aaf1f7d7_f7a3f206",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-19T16:15:41Z",
+      "side": 1,
+      "message": "Permission + alignment check is moved to a separate function",
+      "parentUuid": "0afeb8f4_9e49add7",
+      "range": {
+        "startLine": 493,
+        "startChar": 0,
+        "endLine": 543,
+        "endChar": 15
+      },
+      "revId": "11d39dfc3f7b1ff87c8bf899af0889023d8296f3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cef5181_d4cdc298",
         "filename": "test/test_services/tfm_core_test/tfm_ss_core_test.c",
         "patchSetId": 11
@@ -36,6 +60,30 @@
       "writtenOn": "2018-09-19T10:13:00Z",
       "side": 1,
       "message": "Unclear comment. Please elaborate or delete",
+      "range": {
+        "startLine": 285,
+        "startChar": 4,
+        "endLine": 285,
+        "endChar": 36
+      },
+      "revId": "11d39dfc3f7b1ff87c8bf899af0889023d8296f3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bfa5f73_9d389d31",
+        "filename": "test/test_services/tfm_core_test/tfm_ss_core_test.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-19T16:15:41Z",
+      "side": 1,
+      "message": "Removed comment",
+      "parentUuid": "7cef5181_d4cdc298",
       "range": {
         "startLine": 285,
         "startChar": 4,
