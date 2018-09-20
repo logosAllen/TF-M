@@ -15,6 +15,9 @@
 #include "tfm_secure_api.h"
 #include "region_defs.h"
 #include "tfm_api.h"
+#ifdef TFM_PSA_API
+#include "compatible.h"
+#endif
 
 /* This SVC handler is called if veneer is running in thread mode */
 extern uint32_t tfm_core_partition_request_svc_handler(
@@ -185,6 +188,27 @@ uint32_t SVCHandler_main(uint32_t *svc_args, uint32_t lr)
     case TFM_SVC_PRINT:
         printf("\e[1;34m[Sec Thread] %s\e[0m\r\n", (char *)svc_args[0]);
         break;
+#ifdef TFM_PSA_API
+    case TFM_SVC_PSA_FRAMEWORK_VERSION:
+    case TFM_SVC_PSA_VERSION:
+    case TFM_SVC_PSA_CONNECT:
+    case TFM_SVC_PSA_CALL:
+    case TFM_SVC_PSA_CLOSE:
+    case TFM_SVC_PSA_WAIT_ANY:
+    case TFM_SVC_PSA_WAIT_INTERRUPT:
+    case TFM_SVC_PSA_GET:
+    case TFM_SVC_PSA_IDENTITY:
+    case TFM_SVC_PSA_SET_RHANDLE:
+    case TFM_SVC_PSA_READ:
+    case TFM_SVC_PSA_SKIP:
+    case TFM_SVC_PSA_WRITE:
+    case TFM_SVC_PSA_END:
+    case TFM_SVC_PSA_NOTIFY:
+    case TFM_SVC_PSA_CLEAR:
+    case TFM_SVC_PSA_EOI:
+        svc_args[0] = SVC_Handler_IPC(svc_number, svc_args);
+        break;
+#endif
     default:
         LOG_MSG("Unknown SVC number requested!");
         break;
