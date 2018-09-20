@@ -18,6 +18,27 @@ typedef enum {
     TFM_SVC_SET_SHARE_AREA,
     TFM_SVC_PRINT,
     TFM_SVC_IPC_REQUEST,
+#ifdef TFM_PSA_API
+    /* PSA Client SVC */
+    TFM_SVC_PSA_FRAMEWORK_VERSION,
+    TFM_SVC_PSA_VERSION,
+    TFM_SVC_PSA_CONNECT,
+    TFM_SVC_PSA_CALL,
+    TFM_SVC_PSA_CLOSE,
+    /* PSA Service SVC */
+    TFM_SVC_PSA_WAIT_ANY,
+    TFM_SVC_PSA_WAIT_INTERRUPT,
+    TFM_SVC_PSA_GET,
+    TFM_SVC_PSA_IDENTITY,
+    TFM_SVC_PSA_SET_RHANDLE,
+    TFM_SVC_PSA_READ,
+    TFM_SVC_PSA_SKIP,
+    TFM_SVC_PSA_WRITE,
+    TFM_SVC_PSA_END,
+    TFM_SVC_PSA_NOTIFY,
+    TFM_SVC_PSA_CLEAR,
+    TFM_SVC_PSA_EOI,
+#endif
 } tfm_svc_number_t;
 
 #define SVC(code) __ASM("svc %0" : : "I" (code))
