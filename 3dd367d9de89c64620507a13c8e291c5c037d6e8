@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6ae36a4b_1197f311",
+        "filename": "secure_fw/services/crypto/crypto_hash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-20T14:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "326e2891_1a159e7e",
+      "range": {
+        "startLine": 58,
+        "startChar": 3,
+        "endLine": 58,
+        "endChar": 32
+      },
+      "revId": "3dd367d9de89c64620507a13c8e291c5c037d6e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "581e22ce_f171c1db",
         "filename": "secure_fw/services/crypto/crypto_hash.c",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-09-20T14:02:38Z",
       "side": 1,
       "message": "Please, use /* */ instead of // for comments",
+      "range": {
+        "startLine": 129,
+        "startChar": 59,
+        "endLine": 129,
+        "endChar": 78
+      },
+      "revId": "3dd367d9de89c64620507a13c8e291c5c037d6e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95f14b28_e6e7abf9",
+        "filename": "secure_fw/services/crypto/crypto_hash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-20T14:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "581e22ce_f171c1db",
       "range": {
         "startLine": 129,
         "startChar": 59,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "735a79ae_1a20dacb",
+        "filename": "secure_fw/services/crypto/crypto_hash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-20T14:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbc26fe4_e4f1a061",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 5
+      },
+      "revId": "3dd367d9de89c64620507a13c8e291c5c037d6e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef0bca7b_922bccf8",
         "filename": "test/suites/crypto/non_secure/crypto_ns_interface_testsuite.c",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2018-09-20T14:02:38Z",
       "side": 1,
       "message": "In my opinion better as follows:\n...\nif (status !\u003d PSA_SUCCESS) {\n    if (status \u003d\u003d PSA_ERROR_NOT_SUPPORTED) {\n        TEST_FAIL(\"Algorithm NOT SUPPORTED by the implementation\");\n        return;\n    }\n\n    TEST_FAIL(\"Error setting up hash operation object\");\n    return;\n}\n...",
+      "range": {
+        "startLine": 507,
+        "startChar": 0,
+        "endLine": 515,
+        "endChar": 5
+      },
+      "revId": "3dd367d9de89c64620507a13c8e291c5c037d6e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71fa6388_75134a9c",
+        "filename": "test/suites/crypto/non_secure/crypto_ns_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-09-20T14:46:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef0bca7b_922bccf8",
       "range": {
         "startLine": 507,
         "startChar": 0,
