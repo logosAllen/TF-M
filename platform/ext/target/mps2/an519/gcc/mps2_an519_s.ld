@@ -166,6 +166,8 @@ SECTIONS
 
     .TFM_UNPRIV_CODE : ALIGN(32)
     {
+        *libc_nano*:*(.text*)
+        *libc_nano*:*(.rodata*)
         *tfm_unpriv_api.o(.text*)
         *tfm_unpriv_api.o(.rodata*)
         *dummy_crypto_keys.o(.text*)
@@ -246,8 +248,6 @@ SECTIONS
 #ifdef TFM_PARTITION_TEST_SECURE_SERVICES
     .TFM_SP_SECURE_TEST_PARTITION : ALIGN(32)
     {
-        *libc_nano*:*(.text*)
-        *libc_nano*:*(.rodata*)
         *tfm_secure_client_service.*(.text*)
         *test_framework*(.text*)
         *uart_stdout.*(.text*)
@@ -513,7 +513,6 @@ SECTIONS
 #ifdef TFM_PARTITION_TEST_SECURE_SERVICES
     .TFM_SP_SECURE_TEST_PARTITION_DATA : ALIGN(32)
     {
-        *libc_nano*:*(.data*)
         *tfm_secure_client_service.*(.data*)
         *test_framework*(.data*)
         *uart_stdout.*(.data*)
@@ -528,8 +527,6 @@ SECTIONS
 
     .TFM_SP_SECURE_TEST_PARTITION_BSS : ALIGN(32)
     {
-        *libc_nano*:*(.bss*)
-        *libc_nano*:*(COMMON)
         *tfm_secure_client_service.*(.bss*)
         *test_framework*(.bss*)
         *uart_stdout.*(.bss*)
@@ -561,6 +558,15 @@ SECTIONS
 
     .TFM_SP_SECURE_TEST_PARTITION_DATA : ALIGN(32)
     {
+        *libc_nano*:*(.data*)
+        . = ALIGN(32);
+    } > RAM AT> FLASH
+
+    .TFM_SP_SECURE_TEST_PARTITION_BSS : ALIGN(32)
+    {
+        *libc_nano*:*(.bss*)
+        *libc_nano*:*(COMMON)
+
         __end__ = .;
         PROVIDE(end = .);
         __HeapBase = .;
