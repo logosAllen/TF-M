@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "34286751_c51dbace",
+        "filename": "interface/include/tfm_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-21T14:37:32Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "0f789b5c_4580ddae",
+      "revId": "2cf4e1eb6eab1368baa5be967c287bdd5c8cdf2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e09b019d_389ce136",
         "filename": "interface/include/tfm_api.h",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2018-09-21T11:49:28Z",
       "side": 1,
       "message": "not necessary",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "2cf4e1eb6eab1368baa5be967c287bdd5c8cdf2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2fd98fcd_61cc84a3",
+        "filename": "interface/include/tfm_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-21T14:37:32Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "e09b019d_389ce136",
       "range": {
         "startLine": 16,
         "startChar": 0,
