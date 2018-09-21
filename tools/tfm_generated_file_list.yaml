@@ -37,6 +37,11 @@
         "output": "platform/ext/target/mps2/an519/gcc/mps2_an519_s.ld"
     },
     {
+        "name": "AN524 secure ld file",
+        "short_name": "mps3_an524_s.ld",
+        "output": "platform/ext/target/mps3/an524/device/source/gcc/mps3_an524_s.ld"
+    },
+    {
         "name": "MUSCA-A secure ld file",
         "short_name": "musca_a_s.ld",
         "output": "platform/ext/target/musca_a/Device/Source/gcc/musca_s.ld"
