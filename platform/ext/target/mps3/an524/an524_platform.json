@@ -1,0 +1,54 @@
+{
+  "name": "AN524 platform in TF-M",
+  "type": "platform",
+  "version": 1.0,
+  "module_list": [
+    {
+      "module_name": "an524 platform",
+      "repo_reference": "gerrit.oss.arm.com/iot-sw/shared/an524_sse-200_mps3",
+      "tag":"an524_1.0_IP",
+      "migration_list": [
+        {
+          "from":"platform/platform_base_address.h",
+          "to":"device/include"
+        },
+        {
+          "from":"platform/platform_description.h",
+          "to":"device/include"
+        },
+        {
+          "from":"platform/platform_irq.h",
+          "to":"device/include"
+        },
+        {
+          "from":"platform/platform_pins.h",
+          "to":"device/include"
+        },
+        {
+          "from":"platform/platform_regs.h",
+          "to":"device/include"
+        },
+        {
+          "from":"platform/system_core_init.h",
+          "to":"device/include"
+        },
+        {
+          "from":"platform/system_core_init.c",
+          "to":"device/source"
+        },
+        {
+          "from":"platform/cmsis.h",
+          "to":"device/include"
+        },
+        {
+          "from":"device_definition/device_definition.h",
+          "to":"device/include"
+        },
+        {
+          "from":"device_definition/device_definition.c",
+          "to":"device/source"
+        }
+      ]
+    }
+  ]
+}

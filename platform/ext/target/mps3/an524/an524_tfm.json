@@ -1,0 +1,38 @@
+{
+  "name": "AN524 support for TF-M",
+  "type": "tfm",
+  "version": 1.0,
+  "module_list": [
+    {
+      "module_name": "Copy from other platforms",
+      "repo_reference": "https://review.trustedfirmware.org/trusted-firmware-m",
+      "tag": "7619ee04427925959e5500c17b77d7c590e98785",
+      "migration_list": [
+        {
+          "from": "platform/ext/target/musca_b1/attest_hal.c",
+          "to":   "./"
+        },
+        {
+          "from": "platform/ext/target/musca_b1/CMSIS_Driver/Driver_Flash.c",
+          "to":   "cmsis_drivers/"
+        },
+        {
+          "from": "platform/ext/target/musca_b1/dummy_boot_seed.c",
+          "to":   "./"
+        },
+        {
+          "from": "platform/ext/target/musca_b1/dummy_crypto_keys.c",
+          "to":   "./"
+        },
+        {
+          "from": "platform/ext/target/musca_b1/dummy_device_id.c",
+          "to":   "./"
+        },
+        {
+          "from": "platform/ext/target/musca_b1/dummy_nv_counters.c",
+          "to":   "./"
+        }
+      ]
+    }
+  ]
+}

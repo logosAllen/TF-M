@@ -1,0 +1,74 @@
+{
+  "name": "AN524 drivers in TF-M",
+  "type": "drivers",
+  "version": 1.0,
+  "module_list": [
+    {
+      "module_name": "PPC drivers",
+      "repo_reference": "gerrit.oss.arm.com/iot-sw/shared/native_drivers/ppc_sse-200",
+      "tag": "r3p0_00eac0_1.6_IP",
+      "migration_list": [
+        {
+          "from": "cmsis/Driver_PPC.c",
+          "to": "cmsis_drivers"
+        },
+        {
+          "from": "native_driver",
+          "to": "native_drivers"
+        }
+      ]
+    },
+    {
+      "module_name": "MPC drivers",
+      "repo_reference": "gerrit.oss.arm.com/iot-sw/shared/native_drivers/mpc_sie-200",
+      "tag": "r3p0_2.3_IP",
+      "migration_list": [
+        {
+          "from": "native_driver",
+          "to": "native_drivers"
+        },
+        {
+          "from": "cmsis/Driver_MPC.c",
+          "to": "cmsis_drivers"
+        }
+      ]
+    },
+    {
+      "module_name": "MPU drivers",
+      "repo_reference": "gerrit.oss.arm.com/iot-sw/shared/native_drivers/mpu_armv8m",
+      "tag": "ARMv8.0-M_1.2_IP",
+      "migration_list": [
+        {
+          "from": "native_driver",
+          "to": "native_drivers"
+        }
+      ]
+    },
+    {
+      "module_name": "Timer driver",
+      "repo_reference": "gerrit.oss.arm.com/iot-sw/shared/native_drivers/timer_cmsdk",
+      "tag": "r1p0_1.5_IP",
+      "migration_list": [
+        {
+          "from": "native_driver",
+          "to": "native_drivers"
+        }
+      ]
+    },
+    {
+      "module_name": "CMSDK UART driver",
+      "repo_reference": "gerrit.oss.arm.com/iot-sw/shared/native_drivers/uart_cmsdk",
+      "tag": "r0p0_2.2_IP",
+      "migration_list": [
+        {
+          "from": "native_driver",
+          "to": "native_drivers"
+        },
+        {
+          "from": "CMSIS/Driver_USART.c",
+          "to": "cmsis_drivers"
+        }
+      ]
+    }
+  ]
+}
