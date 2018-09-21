@@ -19,6 +19,8 @@ uint32_t get_partition_idx(uint32_t partition_id);
 
 typedef int32_t(*sp_init_function)(void);
 
+#define TFM_STACK_SIZE  1024
+
 enum tfm_partition_type {
     APPLICATION_ROT = 0,
     PSA_ROT,
@@ -65,6 +67,10 @@ struct spm_partition_desc_t {
     struct tfm_spm_partition_platform_data_t *platform_data;
 #if TFM_LVL != 1
     struct tfm_spm_partition_memory_data_t memory_data;
+#endif
+#ifdef TFM_PSA_API
+    struct tfm_thrd_ctx sp_thrd;
+    uint8_t stack[TFM_STACK_SIZE] __attribute__((aligned(8)));
 #endif
 };
 
