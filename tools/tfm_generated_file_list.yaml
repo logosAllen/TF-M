@@ -37,6 +37,11 @@
         "output": "platform/ext/target/mps2/an519/gcc/mps2_an519_s.ld"
     },
     {
+        "name": "AN524 secure ld file",
+        "short_name": "mps3_an524_s.ld",
+        "output": "platform/ext/target/mps3/an524/device/source/gcc/mps3_an524_s.ld"
+    },
+    {
         "name": "MUSCA-A secure ld file",
         "short_name": "musca_a_s.ld",
         "output": "platform/ext/target/musca_a/Device/Source/gcc/musca_s.ld"
@@ -55,6 +60,11 @@
         "name": "AN519 secure sct file",
         "short_name": "mps2_an519_s.sct",
         "output": "platform/ext/target/mps2/an519/armclang/mps2_an519_s.sct"
+    },
+    {
+        "name": "AN524 secure sct file",
+        "short_name": "mps3_an524_s.sct",
+        "output": "platform/ext/target/mps3/an524/device/source/armclang/mps3_an524_s.sct"
     },
     {
         "name": "MUSCA-A secure sct file",
