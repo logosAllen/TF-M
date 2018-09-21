@@ -14,4 +14,8 @@ void tfm_panic(void);
 #define TFM_ASSERT(cond) {if(!(cond)) \
                           printf("Assert:%s:%d", __FUNCTION__, __LINE__);}
 
+/* Get the container function address from a member */
+#define TFM_TO_CONTAINER(ptr, type, member) \
+    (type *)((unsigned long)(ptr) - (unsigned long)&((type *)0)->member)
+
 #endif
