@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de2bedf2_ebb58198",
+        "filename": "platform/ext/target/mps2/an519/armclang/mps2_an519_s.sct",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2018-09-24T15:10:48Z",
+      "side": 1,
+      "message": "Is it safe to assume that this stack size is enough for all secure services even if one calls to another?\nIn level 1 the entire call chain uses the same stack.\nIs there a specific reason for decreasing it?",
+      "range": {
+        "startLine": 50,
+        "startChar": 40,
+        "endLine": 50,
+        "endChar": 46
+      },
+      "revId": "92c8252d25b029dd4b8fea06d716b8528df2faff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1d3bcc69_490ebbff",
+        "filename": "platform/ext/target/musca_a/Device/Source/gcc/musca_bl2.ld",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2018-09-24T15:10:48Z",
+      "side": 1,
+      "message": "mismatch in naming\nPlease check all other instances for copy-paste propagation of error",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 28
+      },
+      "revId": "92c8252d25b029dd4b8fea06d716b8528df2faff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "465186aa_72bde48c",
+        "filename": "platform/ext/target/musca_a/Device/Source/gcc/startup_cmsdk_musca_bl2.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2018-09-24T15:10:48Z",
+      "side": 1,
+      "message": "PSP is not used in BL2, still a default stack size seemingly identical to runtime images is allocated to it. Is that intentional?",
+      "revId": "92c8252d25b029dd4b8fea06d716b8528df2faff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
