@@ -170,8 +170,8 @@ SECTIONS
         *tfm_unpriv_api.o(.rodata*)
         *dummy_crypto_keys.o(.text*)
         *dummy_crypto_keys.o(.rodata*)
-	*dummy_nv_counters.o(.text*)
-	*dummy_nv_counters.o(.rodata*)
+        *dummy_nv_counters.o(.text*)
+        *dummy_nv_counters.o(.rodata*)
         *platform_retarget_dev.o(.text*)
         *platform_retarget_dev.o(.rodata*)
         *(SFN)
@@ -285,7 +285,7 @@ SECTIONS
 
 #endif /* TFM_LVL == 1 */
 
-    .ER_TFM_CODE :
+    .ER_TFM_CODE : ALIGN(4)
     {
         *(.text*)
 
@@ -329,7 +329,7 @@ SECTIONS
     Image$$TFM_UNPRIV_SCRATCH$$ZI$$Limit = ADDR(.TFM_UNPRIV_SCRATCH) + SIZEOF(.TFM_UNPRIV_SCRATCH);
 
 #else /* TFM_LVL == 1 */
-    .TFM_UNPRIV_RO_DATA :
+    .TFM_UNPRIV_RO_DATA : ALIGN(32)
     {
         */tfm_unpriv_api.o(.data*)
         */dummy_crypto_keys.o(.data*)
@@ -549,7 +549,7 @@ SECTIONS
         . = ALIGN(32);
     } > RAM AT> FLASH
 
-    .TFM_DATA :
+    .TFM_DATA : ALIGN(4)
     {
         *(.data*)
 
