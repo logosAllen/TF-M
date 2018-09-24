@@ -41,7 +41,6 @@ enum mt25ql_error_t {
     MT25QL_ERR_NONE               = QSPI_IP6514E_ERR_NONE,
     MT25QL_ERR_WRONG_ARGUMENT     = QSPI_IP6514E_ERR_WRONG_ARGUMENT,
     MT25QL_ERR_CTRL_NOT_DISABLED  = QSPI_IP6514E_ERR_CONTROLLER_NOT_DISABLED,
-    MT25QL_ERR_CTRL_NOT_IDLE      = QSPI_IP6514E_ERR_CONTROLLER_NOT_IDLE,
     MT25QL_ERR_READ_IN_PROGRESS   = QSPI_IP6514E_ERR_READ_IN_PROGRESS,
     MT25QL_ERR_WRITE_IN_PROGRESS  = QSPI_IP6514E_ERR_WRITE_IN_PROGRESS,
     MT25QL_ERR_ADDR_NOT_ALIGNED,
@@ -101,6 +100,39 @@ struct mt25ql_dev_t {
  *         * Number of address bytes set to 3
  */
 enum mt25ql_error_t mt25ql_cfg_optimal(struct mt25ql_dev_t* dev);
+
+/**
+ * \brief Configure the QSPI Flash controller and MT25QL Flash memory
+ *        to operate in single SPI mode.
+ *
+ * \param[in] dev     Pointer to MT25QL device structure \ref mt25ql_dev_t
+ *
+ * \return Return error code as specified in \ref mt25ql_error_t
+ *
+ * \note This function assumes that the Flash memory device and the QSPI Flash
+ *       controller operates with the same SPI protocol. This function will fail
+ *       if the Flash device is in a different configuration.
+ * \note The configuration used is the following:
+ *         * SPI mode (1 line for instruction, address and data)
+ *         * Read command is Fast Read with 8 dummy cycles
+ *         * Write command is Page Program with 0 dummy cycles
+ *         * Bytes per page set to 256
+ *         * Number of address bytes set to 3
+ */
+enum mt25ql_error_t mt25ql_cfg_single_spi(struct mt25ql_dev_t* dev);
+
+/**
+ * \brief Restore the QSPI Flash controller and MT25QL to default state.
+ *
+ * \param[in] dev     Pointer to MT25QL device structure \ref mt25ql_dev_t
+ *
+ * \return Return error code as specified in \ref mt25ql_error_t
+ *
+ * \note This function assumes that the Flash memory device and the QSPI Flash
+ *       controller operates with the same SPI protocol. This function will fail
+ *       if the Flash device is in a different configuration.
+ */
+enum mt25ql_error_t mt25ql_set_default_state(struct mt25ql_dev_t* dev);
 
 /**
  * \brief Read bytes from the flash memory (direct access)
