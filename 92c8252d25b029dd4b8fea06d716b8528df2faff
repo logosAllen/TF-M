@@ -25,6 +25,53 @@
     },
     {
       "key": {
+        "uuid": "3ae0a3ca_3025703b",
+        "filename": "platform/ext/target/mps2/an519/armclang/mps2_an519_s.sct",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-09-24T21:09:35Z",
+      "side": 1,
+      "message": "This was decreased in this change:\nhttps://review.trustedfirmware.org/#/c/253/ \nThere is not enough RAM on Musca A1, we were run out.\n\nWe need to find a better way to define stack sizes to avoid wasting RAM on constrained devices.\n\nGood white paper in this topic:\nhttps://community.arm.com/processors/b/blog/posts/how-much-stack-memory-do-i-need-for-my-arm-cortex--m-applications",
+      "parentUuid": "de2bedf2_ebb58198",
+      "range": {
+        "startLine": 50,
+        "startChar": 40,
+        "endLine": 50,
+        "endChar": 46
+      },
+      "revId": "92c8252d25b029dd4b8fea06d716b8528df2faff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fccd7079_067d4d4a",
+        "filename": "platform/ext/target/musca_a/Device/Source/armclang/startup_cmsdk_musca_s.s",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-09-24T21:09:35Z",
+      "side": 1,
+      "message": "Replace this to __rt_entry()",
+      "range": {
+        "startLine": 148,
+        "startChar": 83,
+        "endLine": 148,
+        "endChar": 106
+      },
+      "revId": "92c8252d25b029dd4b8fea06d716b8528df2faff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d3bcc69_490ebbff",
         "filename": "platform/ext/target/musca_a/Device/Source/gcc/musca_bl2.ld",
         "patchSetId": 4
@@ -48,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "28cb1b13_6724cc85",
+        "filename": "platform/ext/target/musca_a/Device/Source/gcc/musca_bl2.ld",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-09-24T21:09:35Z",
+      "side": 1,
+      "message": "Good catch, will be fixed.",
+      "parentUuid": "1d3bcc69_490ebbff",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 28
+      },
+      "revId": "92c8252d25b029dd4b8fea06d716b8528df2faff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "465186aa_72bde48c",
         "filename": "platform/ext/target/musca_a/Device/Source/gcc/startup_cmsdk_musca_bl2.S",
         "patchSetId": 4
@@ -59,6 +130,24 @@
       "writtenOn": "2018-09-24T15:10:48Z",
       "side": 1,
       "message": "PSP is not used in BL2, still a default stack size seemingly identical to runtime images is allocated to it. Is that intentional?",
+      "revId": "92c8252d25b029dd4b8fea06d716b8528df2faff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b0a4723_502e4296",
+        "filename": "platform/ext/target/musca_a/Device/Source/gcc/startup_cmsdk_musca_bl2.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-09-24T21:09:35Z",
+      "side": 1,
+      "message": "I think secure image start-up code and BL2 startup code was copied from the same file.\n\nShould I remove PSP allocation at all?",
+      "parentUuid": "465186aa_72bde48c",
       "revId": "92c8252d25b029dd4b8fea06d716b8528df2faff",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
