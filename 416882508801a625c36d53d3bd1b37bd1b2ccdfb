@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9cea16ff_be9b0f95",
+        "filename": "test/test_services/tfm_core_test/tfm_ss_core_test.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-24T14:02:25Z",
+      "side": 1,
+      "message": "The in_vec and out_vec arrays can be allocated on the stack.",
+      "range": {
+        "startLine": 290,
+        "startChar": 4,
+        "endLine": 290,
+        "endChar": 10
+      },
+      "revId": "416882508801a625c36d53d3bd1b37bd1b2ccdfb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
