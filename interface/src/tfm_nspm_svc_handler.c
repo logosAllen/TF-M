@@ -8,19 +8,19 @@
 
 #include "tfm_nspm_svc_handler.h"
 #include "cmsis_os2.h"
+#include "rtx_os.h"
 #include "tfm_api.h"
 #include "tfm_ns_svc.h"
 
-/* FIXME: following two functions are meant to be internally
- * available to RTX. The header file containing prototype of
- * these functions has complex header inclusion which leads
- * to compiler specific paths in CMSIS, which currently doesn't have
- * clang variant. To simplify this, following functions are directly
- * declared here (as opposed to header inclusion). After clear
- * separation of S and NS builds this will require to be revisited
+/* FIXME: The public osThreadGetName cannot be called in ISR context, so this
+ * function uses the internal structures of RTX2 instead of relying on public
+ * interface. Should be eliminated as soon as TF-M NS App starts to use CMSIS
+ * 5.3.0 or higher, and NS callers are identified by their TZ module ID.
  */
-extern osThreadId_t svcRtxThreadGetId(void);
-extern const char *svcRtxThreadGetName(osThreadId_t thread_id);
+const char *os_rtx_thread_get_curr_name (void)
+{
+    return osRtxInfo.thread.run.curr->name;
+}
 
 /* Translation table pair between OS threads and SST client IDs */
 struct thread_sst_clientid_pair {
@@ -43,7 +43,7 @@ static const char* get_active_task_name(void)
 {
     const char* thread_name;
 
-    thread_name = svcRtxThreadGetName(svcRtxThreadGetId());
+    thread_name = os_rtx_thread_get_curr_name();
 
     return thread_name;
 }
