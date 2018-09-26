@@ -5,6 +5,7 @@
  *
  */
 #include <inttypes.h>
+#include <limits.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -22,6 +23,7 @@
 #include "tfm_spm.h"
 #include "tfm_spm_signal_defs.h"
 #include "tfm_thread.h"
+#include "region_defs.h"
 
 static struct tfm_spm_partition_t g_spm_partition[SPM_MAX_PARTITIONS] = {};
 
@@ -458,6 +460,43 @@ static uint32_t tfm_spm_partition_get_priority_ext(uint32_t partition_idx)
 {
     return g_spm_partition_db.partitions[partition_idx].static_data.
                     partition_priority;
+}
+
+/* Macros to pick linker symbols and allow references to sections in all level*/
+#define REGION_DECLARE_EXT(a, b, c) extern uint32_t REGION_NAME(a, b, c)
+
+REGION_DECLARE_EXT(Image$$, ER_TFM_DATA, $$Base);
+REGION_DECLARE_EXT(Image$$, TFM_UNPRIV_SCRATCH, $$ZI$$Limit);
+
+/* FixMe: This is only valid for TFM LVL 1 now */
+int32_t tfm_memory_check(uint32_t *buffer, size_t len, bool ns_caller)
+{
+    uintptr_t base, limit;
+
+    /* If len is zero, this indicates an empty buffer and base is ignored */
+    if (len == 0) {
+        return IPC_SUCCESS;
+    }
+
+    if (!buffer) {
+        return IPC_ERROR_BAD_PARAMETERS;
+    }
+
+    if (ns_caller) {
+        base = (uintptr_t)NS_DATA_START;
+        limit = (uintptr_t)(NS_DATA_START + NS_DATA_SIZE);
+    } else {
+        base = (uintptr_t)&REGION_NAME(Image$$, ER_TFM_DATA, $$Base);
+        limit = (uintptr_t)&REGION_NAME(Image$$, TFM_UNPRIV_SCRATCH,
+                                        $$ZI$$Limit);
+    }
+
+    if ((uintptr_t)buffer < base || (uintptr_t)buffer > limit ||
+        (uintptr_t)(buffer + len) > limit ||
+        (uintptr_t)buffer > (UINT_MAX - len)) {
+        return IPC_ERROR_MEMORY_CHECK;
+    }
+    return IPC_SUCCESS;
 }
 
 /********************** SPM functions for thread mode ************************/
