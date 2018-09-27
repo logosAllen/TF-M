@@ -22,6 +22,30 @@
       "revId": "dbea993b0335f77bcee06aca4da20eab91e8a403",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5bbdbf1_678c6e22",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-09-27T15:10:05Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "136963e9_c6e7a133",
+      "range": {
+        "startLine": 531,
+        "startChar": 0,
+        "endLine": 538,
+        "endChar": 47
+      },
+      "revId": "dbea993b0335f77bcee06aca4da20eab91e8a403",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
