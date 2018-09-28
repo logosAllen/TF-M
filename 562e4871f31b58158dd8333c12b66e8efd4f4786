@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f2b2365_1fda1a85",
+        "filename": "platform/ext/target/musca_a/Libraries/mt25ql_flash_lib.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000044
+      },
+      "writtenOn": "2018-09-28T07:03:52Z",
+      "side": 1,
+      "message": "To be consistent with the rest of the code this should be 0U, not 0u",
+      "range": {
+        "startLine": 58,
+        "startChar": 34,
+        "endLine": 58,
+        "endChar": 36
+      },
+      "revId": "562e4871f31b58158dd8333c12b66e8efd4f4786",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
