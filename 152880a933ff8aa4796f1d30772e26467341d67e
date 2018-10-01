@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "a2fc45be_66f04bc9",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-10-01T14:25:39Z",
+      "side": 1,
+      "message": "Renamed in PS16 after discussing this with Marc.",
+      "parentUuid": "83e21d9c_0bd0b1fe",
+      "range": {
+        "startLine": 48,
+        "startChar": 13,
+        "endLine": 48,
+        "endChar": 36
+      },
+      "revId": "152880a933ff8aa4796f1d30772e26467341d67e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50264c65_1fea99b1",
         "filename": "secure_fw/services/crypto/crypto_alloc.c",
         "patchSetId": 13
