@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "83e21d9c_0bd0b1fe",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-10-01T12:55:08Z",
+      "side": 1,
+      "message": "This file implements the functions exported in psa_crypto.h so the names are correct. If you mean that for the three functions added in psa_crypto_extra.h which are APIs specific for the TFM implementation, the name should be amended, please let me know.",
+      "parentUuid": "b76b398f_ec7074d5",
+      "range": {
+        "startLine": 48,
+        "startChar": 13,
+        "endLine": 48,
+        "endChar": 36
+      },
+      "revId": "152880a933ff8aa4796f1d30772e26467341d67e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50264c65_1fea99b1",
         "filename": "secure_fw/services/crypto/crypto_alloc.c",
         "patchSetId": 13
@@ -94,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "dd30d4ba_ce00f00b",
+        "filename": "secure_fw/services/crypto/crypto_alloc.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-10-01T12:55:08Z",
+      "side": 1,
+      "message": "The current PSA APIs need the operation context (pointer) to be passed, not just an handle to a context.",
+      "parentUuid": "50264c65_1fea99b1",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 46
+      },
+      "revId": "152880a933ff8aa4796f1d30772e26467341d67e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22261f03_e2d940bb",
         "filename": "secure_fw/services/crypto/crypto_cipher.c",
         "patchSetId": 13
@@ -105,6 +153,30 @@
       "writtenOn": "2018-10-01T10:43:19Z",
       "side": 1,
       "message": "this is passed by non secure world right? where is it validated?",
+      "range": {
+        "startLine": 185,
+        "startChar": 8,
+        "endLine": 185,
+        "endChar": 17
+      },
+      "revId": "152880a933ff8aa4796f1d30772e26467341d67e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a68db9d_9617bdfd",
+        "filename": "secure_fw/services/crypto/crypto_cipher.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-10-01T12:55:08Z",
+      "side": 1,
+      "message": "The pointer is passed by the NS but it\u0027s pointing to a context stored in the Secure space so its contents can\u0027t be modified from NS. If you think this should be validated defensively every time I can add a check in each API that uses an operation context, although it will cause an (maybe small) overhead on each of these APIs.",
+      "parentUuid": "22261f03_e2d940bb",
       "range": {
         "startLine": 185,
         "startChar": 8,
