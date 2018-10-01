@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9eeb88b5_dde55bc8",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2018-10-01T10:43:19Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be tfm_crypto_alloc_operation?",
+      "range": {
+        "startLine": 21,
+        "startChar": 13,
+        "endLine": 21,
+        "endChar": 36
+      },
+      "revId": "152880a933ff8aa4796f1d30772e26467341d67e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80753c25_865d346b",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2018-10-01T10:43:19Z",
+      "side": 1,
+      "message": "same as above.",
+      "range": {
+        "startLine": 35,
+        "startChar": 13,
+        "endLine": 35,
+        "endChar": 38
+      },
+      "revId": "152880a933ff8aa4796f1d30772e26467341d67e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b76b398f_ec7074d5",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2018-10-01T10:43:19Z",
+      "side": 1,
+      "message": "same as above. applicable to all of the APIs in this file.",
+      "range": {
+        "startLine": 48,
+        "startChar": 13,
+        "endLine": 48,
+        "endChar": 36
+      },
+      "revId": "152880a933ff8aa4796f1d30772e26467341d67e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50264c65_1fea99b1",
+        "filename": "secure_fw/services/crypto/crypto_alloc.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2018-10-01T10:43:19Z",
+      "side": 1,
+      "message": "why not treat the oper as an opaque handle and use that as index?",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 46
+      },
+      "revId": "152880a933ff8aa4796f1d30772e26467341d67e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "22261f03_e2d940bb",
+        "filename": "secure_fw/services/crypto/crypto_cipher.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2018-10-01T10:43:19Z",
+      "side": 1,
+      "message": "this is passed by non secure world right? where is it validated?",
+      "range": {
+        "startLine": 185,
+        "startChar": 8,
+        "endLine": 185,
+        "endChar": 17
+      },
+      "revId": "152880a933ff8aa4796f1d30772e26467341d67e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
