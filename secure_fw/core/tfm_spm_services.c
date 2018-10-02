@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2018, Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2019, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -11,6 +11,7 @@
 #include "tfm_secure_api.h"
 #include "tfm_internal.h"
 #include "secure_fw/include/tfm_spm_services_api.h"
+#include "psa_service.h"
 
 uint8_t *tfm_scratch_area;
 int32_t tfm_scratch_area_size;
@@ -99,6 +100,88 @@ __attribute__((naked)) int32_t tfm_core_sfn_request(
 #error "Unsupported ARM Architecture."
 #endif
 
+#if defined(__ARM_ARCH_8M_MAIN__)
+__attribute__((naked)) void priv_irq_handler_main(uint32_t partition_id,
+                                                  uint32_t unpriv_handler,
+                                                  uint32_t irq_signal,
+                                                  uint32_t irq_line)
+{
+    __ASM(
+          /* Save the callee saved registers*/
+          "PUSH   {r4-r12, lr}\n"
+          /* Request SVC to configure environment for the unpriv IRQ handler */
+          "SVC    %[SVC_REQ]\n"
+          /* clear the callee saved registers to prevent information leak */
+          "MOV    r4, #0\n"
+          "MOV    r5, #0\n"
+          "MOV    r6, #0\n"
+          "MOV    r7, #0\n"
+          "MOV    r8, #0\n"
+          "MOV    r9, #0\n"
+          "MOV    r10, #0\n"
+          "MOV    r11, #0\n"
+          /* Branch to the unprivileged handler */
+          "BLX    lr\n"
+          /* Request SVC to reconfigure the environment of the interrupted
+           * partition
+           */
+          "SVC    %[SVC_RET]\n"
+            /* restore callee saved registers and return */
+          "POP    {r4-r12, pc}\n"
+          : : [SVC_REQ] "I" (TFM_SVC_DEPRIV_REQ)
+            , [SVC_RET] "I" (TFM_SVC_DEPRIV_RET)
+          : "r0");
+}
+#elif defined(__ARM_ARCH_8M_BASE__)
+__attribute__((naked)) void priv_irq_handler_main(uint32_t partition_id,
+                                                  uint32_t unpriv_handler,
+                                                  uint32_t irq_signal,
+                                                  uint32_t irq_line)
+{
+    __ASM(
+          /* Save the callee saved registers*/
+          "PUSH   {r4-r7, lr}\n"
+          "MOV    r4, r8\n"
+          "MOV    r5, r9\n"
+          "MOV    r6, r10\n"
+          "MOV    r7, r11\n"
+          "PUSH   {r4-r7}\n"
+          "MOV    r4, r12\n"
+          "PUSH   {r4}\n"
+          /* Request SVC to configure environment for the unpriv IRQ handler */
+          "SVC    %[SVC_REQ]\n"
+          /* clear the callee saved registers to prevent information leak */
+          "MOVS   r4, #0\n"
+          "MOV    r5, r4\n"
+          "MOV    r6, r4\n"
+          "MOV    r7, r4\n"
+          "MOV    r8, r4\n"
+          "MOV    r9, r4\n"
+          "MOV    r10, r4\n"
+          "MOV    r11, r4\n"
+          /* Branch to the unprivileged handler */
+          "BLX    lr\n"
+          /* Request SVC to reconfigure the environment of the interrupted
+           * partition
+           */
+          "SVC    %[SVC_RET]\n"
+          /* restore callee saved registers and return */
+          "POP    {r4}\n"
+          "MOV    r12, r4\n"
+          "POP    {r4-r7}\n"
+          "MOV    r8, r4\n"
+          "MOV    r9, r5\n"
+          "MOV    r10, r6\n"
+          "MOV    r11, r7\n"
+          "POP   {r4-r7, pc}\n"
+          : : [SVC_REQ] "I" (TFM_SVC_DEPRIV_REQ)
+          , [SVC_RET] "I" (TFM_SVC_DEPRIV_RET)
+          : "r0");
+}
+#else
+#error "Unsupported ARM Architecture."
+#endif
+
 __attribute__((naked))
 int32_t tfm_core_memory_permission_check(const void *ptr,
                                          uint32_t len,
@@ -163,3 +246,53 @@ int32_t tfm_core_get_boot_data(uint8_t major_type, void *ptr, uint32_t len)
         "BX     lr\n"
         : : "I" (TFM_SVC_GET_BOOT_DATA));
 }
+
+__attribute__((naked))
+void tfm_enable_irq(psa_signal_t irq_signal)
+{
+    __ASM("SVC %0\n"
+          "BX LR\n"
+          : : "I" (TFM_SVC_ENABLE_IRQ));
+}
+
+__attribute__((naked))
+void tfm_disable_irq(psa_signal_t irq_signal)
+{
+    __ASM("SVC %0\n"
+          "BX LR\n"
+          : : "I" (TFM_SVC_DISABLE_IRQ));
+}
+
+#ifndef TFM_PSA_API
+
+__attribute__((naked))
+static psa_signal_t psa_wait_internal(psa_signal_t signal_mask,
+                                      uint32_t timeout)
+{
+    __ASM("SVC %0\n"
+          "BX LR\n"
+          : : "I" (TFM_SVC_PSA_WAIT));
+}
+
+psa_signal_t psa_wait(psa_signal_t signal_mask, uint32_t timeout)
+{
+    /* FIXME: By using the 'WFI' instruction this function blocks until an
+     * interrupt happens. It is necessary to do this as the current
+     * implementation of tfm_core_psa_wait contains a busy wait, and because the
+     * wait runs with the priority of the SVC, so it cannot be interrupted.
+     * As a result this function returns after any interrupt is triggered, and
+     * not only in case the interrupt for the passed signal_mask is triggered.
+     */
+    __WFI();
+    return psa_wait_internal(signal_mask, timeout);
+}
+
+__attribute__((naked))
+void psa_eoi(psa_signal_t irq_signal)
+{
+    __ASM("SVC %0\n"
+          "BX LR\n"
+          : : "I" (TFM_SVC_PSA_EOI));
+}
+
+#endif
