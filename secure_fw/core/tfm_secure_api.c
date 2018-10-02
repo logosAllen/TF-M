@@ -7,6 +7,7 @@
 
 #include <stdio.h>
 #include <string.h>
+#include <stdint.h>
 #include <stdbool.h>
 #include <arm_cmse.h>
 #include "cmsis.h"
@@ -19,6 +20,7 @@
 #include "tfm_api.h"
 
 #define EXC_RETURN_SECURE_FUNCTION 0xFFFFFFFD
+#define ECX_RETURN_SECURE_HANDLER  0xFFFFFFF1
 
 #ifndef TFM_LVL
 #error TFM_LVL is not defined!
@@ -87,6 +89,40 @@ static int32_t *prepare_partition_iovec_ctx(
     *(--dst) = (uint32_t)iovec_args->out_vec;
     *(--dst) = iovec_args->in_len;
     *(--dst) = (uint32_t)iovec_args->in_vec;
+
+    return dst;
+}
+
+/**
+ * \brief Create a stack frame that sets the execution environment to thread
+ *        mode on exception return.
+ *
+ * \param[in] svc_ctx         The stacked SVC context
+ * \param[in] unpriv_handler  The unprivileged IRQ handler to be called
+ * \param[in] dst             A pointer where the context is to be created. (the
+ *                            pointer is considered to be a stack pointer, and
+ *                            the frame is created below it)
+ *
+ * \return a Pointer pointing at the created stack frame.
+ */
+static int32_t *prepare_partition_irq_ctx(
+                             const struct tfm_exc_stack_t *svc_ctx,
+                             sfn_t unpriv_handler,
+                             int32_t *dst)
+{
+    int i;
+
+    /* XPSR  = as was when called, but make sure it's thread mode */
+    *(--dst) = svc_ctx->XPSR & 0xFFFFFE00;
+    /* ReturnAddress = resume veneer in new context */
+    *(--dst) = svc_ctx->RetAddr;
+    /* LR = sfn address */
+    *(--dst) = (int32_t)unpriv_handler;
+
+    /* R12, R0-R3 unused arguments */
+    for (i = 0; i < 5; ++i) {
+        *(--dst) = 0;
+    }
 
     return dst;
 }
@@ -375,6 +411,7 @@ static int32_t check_partition_state(
     }
 
     if (curr_partition_state == SPM_PARTITION_STATE_RUNNING ||
+        curr_partition_state == SPM_PARTITION_STATE_HANDLING_IRQ ||
         curr_partition_state == SPM_PARTITION_STATE_SUSPENDED ||
         curr_partition_state == SPM_PARTITION_STATE_BLOCKED) {
         /* Recursion is not permitted! */
@@ -384,6 +421,27 @@ static int32_t check_partition_state(
         return TFM_SECURE_LOCK_FAILED;
     }
     return TFM_SUCCESS;
+}
+
+/**
+ * \brief Check whether the partitions for the secure function call are in a
+ *        proper state
+ *
+ * \param[in] called_partition_state    State of the partition to be called
+ *
+ * \return \ref TFM_SUCCESS if the check passes, error otherwise.
+ */
+static int32_t check_irq_partition_state(
+                                   enum spm_part_state_t called_partition_state)
+{
+    if (called_partition_state == SPM_PARTITION_STATE_IDLE ||
+        called_partition_state == SPM_PARTITION_STATE_RUNNING ||
+        called_partition_state == SPM_PARTITION_STATE_HANDLING_IRQ ||
+        called_partition_state == SPM_PARTITION_STATE_SUSPENDED ||
+        called_partition_state == SPM_PARTITION_STATE_BLOCKED) {
+        return TFM_SUCCESS;
+    }
+    return TFM_SECURE_LOCK_FAILED;
 }
 
 /**
@@ -552,6 +610,73 @@ static int32_t tfm_start_partition(struct tfm_sfn_req_s *desc_ptr,
     return TFM_SUCCESS;
 }
 
+#if TFM_LVL != 1
+static int32_t tfm_start_partition_for_irq_handling(
+                                                uint32_t handler_partition_id,
+                                                sfn_t unpriv_handler,
+                                                uint32_t excReturn,
+                                                struct tfm_exc_stack_t *svc_ctx)
+{
+    int32_t res;
+    uint32_t psp = __get_PSP();
+    uint32_t handler_partition_psp, handler_partition_psplim;
+    enum spm_part_state_t handler_partition_state;
+    uint32_t interrupted_partition_idx =
+            tfm_spm_partition_get_running_partition_idx();
+    const struct spm_partition_runtime_data_t *handler_part_data;
+    uint32_t handler_partition_idx;
+
+    handler_partition_idx = get_partition_idx(handler_partition_id);
+    handler_part_data = tfm_spm_partition_get_runtime_data(handler_partition_idx);
+    handler_partition_state = handler_part_data->partition_state;
+
+    res = check_irq_partition_state(handler_partition_state);
+    if (res != TFM_SUCCESS) {
+        return res;
+    }
+
+    /* save the current context of the interrupted partition */
+    tfm_spm_partition_push_interrupted_ctx(interrupted_partition_idx);
+
+    /* Save the psp as it was when the interrupt happened */
+    tfm_spm_partition_set_stack(interrupted_partition_idx, psp);
+
+    handler_partition_psp = handler_part_data->stack_ptr;
+    handler_partition_psplim =
+            tfm_spm_partition_get_stack_bottom(handler_partition_idx);
+
+    /* save the current context of the handler partition */
+    tfm_spm_partition_push_handler_ctx(handler_partition_idx);
+
+    /* Store caller for the partition */
+    tfm_spm_partition_set_caller_partition_idx(handler_partition_idx,
+                                               interrupted_partition_idx);
+
+#if (TFM_LVL != 2)
+    /* Dynamic partitioning is only done is TFM level 3 */
+    tfm_spm_partition_sandbox_deconfig(interrupted_partition_idx);
+
+    /* Configure partition execution environment */
+    if (tfm_spm_partition_sandbox_config(handler_partition_idx) != SPM_ERR_OK) {
+        ERROR_MSG("Failed to configure sandbox for partition!");
+        tfm_secure_api_error_handler();
+    }
+#endif
+
+    psp = (uint32_t)prepare_partition_irq_ctx(svc_ctx, unpriv_handler,
+                                              (int32_t *)handler_partition_psp);
+    __set_PSP(psp);
+    __set_PSPLIM(handler_partition_psplim);
+
+    tfm_spm_partition_set_state(interrupted_partition_idx,
+                                SPM_PARTITION_STATE_SUSPENDED);
+    tfm_spm_partition_set_state(handler_partition_idx,
+                                SPM_PARTITION_STATE_HANDLING_IRQ);
+
+    return TFM_SUCCESS;
+}
+#endif
+
 static int32_t tfm_return_from_partition(uint32_t *excReturn)
 {
     uint32_t current_partition_idx =
@@ -689,6 +814,67 @@ static int32_t tfm_return_from_partition(uint32_t *excReturn)
 
     return TFM_SUCCESS;
 }
+
+#if TFM_LVL != 1
+static int32_t tfm_return_from_partition_irq_handling(uint32_t *excReturn)
+{
+    uint32_t handler_partition_idx =
+            tfm_spm_partition_get_running_partition_idx();
+    const struct spm_partition_runtime_data_t *handler_part_data;
+    const struct spm_partition_runtime_data_t *interrupted_part_data;
+    uint32_t interrupted_partition_idx;
+    uint32_t psp = __get_PSP();
+    struct tfm_exc_stack_t *svc_ctx = (struct tfm_exc_stack_t *)psp;
+    uint32_t interrupted_partition_psplim;
+
+    if (handler_partition_idx == SPM_INVALID_PARTITION_IDX) {
+        return TFM_SECURE_UNLOCK_FAILED;
+    }
+
+    handler_part_data = tfm_spm_partition_get_runtime_data(handler_partition_idx);
+    interrupted_partition_idx = handler_part_data->caller_partition_idx;
+
+    if (interrupted_partition_idx == SPM_INVALID_PARTITION_IDX) {
+        return TFM_SECURE_UNLOCK_FAILED;
+    }
+
+    interrupted_part_data = tfm_spm_partition_get_runtime_data(
+            interrupted_partition_idx);
+
+#if (TFM_LVL != 2)
+    /* Deconfigure completed partition environment */
+    tfm_spm_partition_sandbox_deconfig(handler_partition_idx);
+
+    /* Configure the caller partition environment */
+    if (tfm_spm_partition_sandbox_config(interrupted_partition_idx)
+        != SPM_ERR_OK) {
+        ERROR_MSG("Failed to configure sandbox for partition!");
+        tfm_secure_api_error_handler();
+    }
+#endif
+
+    /* Restore caller context */
+    *excReturn = svc_ctx->RetAddr;
+
+    if (psp+sizeof(struct tfm_exc_stack_t) !=  handler_part_data->stack_ptr) {
+        ERROR_MSG("The interrupt handler unfolded its stack improperly!");
+        tfm_secure_api_error_handler();
+    }
+
+    psp = interrupted_part_data->stack_ptr;
+
+    tfm_spm_partition_pop_handler_ctx(handler_partition_idx);
+    tfm_spm_partition_pop_interrupted_ctx(interrupted_partition_idx);
+
+    interrupted_partition_psplim =
+        tfm_spm_partition_get_stack_bottom(interrupted_partition_idx);
+
+    __set_PSP(psp);
+    __set_PSPLIM(interrupted_partition_psplim);
+
+    return TFM_SUCCESS;
+}
+#endif
 
 void tfm_secure_api_error_handler(void)
 {
@@ -853,8 +1039,12 @@ void tfm_core_validate_secure_caller_handler(uint32_t *svc_args)
     uint32_t caller_partition_flags =
             tfm_spm_partition_get_flags(curr_part_data->caller_partition_idx);
 
-    if (!(running_partition_flags&SPM_PART_FLAG_SECURE))  {
+    if (!(running_partition_flags&SPM_PART_FLAG_SECURE) ||
+        curr_part_data->partition_state == SPM_PARTITION_STATE_HANDLING_IRQ ||
+        curr_part_data->partition_state == SPM_PARTITION_STATE_SUSPENDED)  {
         /* This handler shouldn't be called from outside partition context.
+         * Also if the current partition is handling IRQ, the caller partition
+         * index might not be valid;
          * Partitions are only allowed to run while S domain is locked.
          */
         svc_args[0] = TFM_ERROR_INVALID_PARAMETER;
@@ -950,8 +1140,12 @@ void tfm_core_get_caller_client_id_handler(uint32_t *svc_args)
             tfm_spm_partition_get_runtime_data(running_partition_idx);
     int res = 0;
 
-    if (!(running_partition_flags&SPM_PART_FLAG_SECURE))  {
+    if (!(running_partition_flags&SPM_PART_FLAG_SECURE) ||
+        curr_part_data->partition_state == SPM_PARTITION_STATE_HANDLING_IRQ ||
+        curr_part_data->partition_state == SPM_PARTITION_STATE_SUSPENDED)  {
         /* This handler shouldn't be called from outside partition context.
+         * Also if the current partition is handling IRQ, the caller partition
+         * index might not be valid;
          * Partitions are only allowed to run while S domain is locked.
          */
         svc_args[0] = TFM_ERROR_INVALID_PARAMETER;
@@ -1082,9 +1276,11 @@ void tfm_core_memory_permission_check_handler(uint32_t *svc_args)
 
 /* This SVC handler is called if veneer is running in thread mode */
 uint32_t tfm_core_partition_request_svc_handler(
-        struct tfm_exc_stack_t *svc_ctx, uint32_t excReturn)
+        uint32_t *svc_args, uint32_t excReturn)
 {
     struct tfm_sfn_req_s *desc_ptr;
+
+    struct tfm_exc_stack_t *svc_ctx = (struct tfm_exc_stack_t *)svc_args;
 
     if (!(excReturn & EXC_RETURN_STACK_PROCESS)) {
         /* Service request SVC called with MSP active.
@@ -1146,6 +1342,97 @@ uint32_t tfm_core_partition_return_handler(uint32_t lr)
     return lr;
 }
 
+/* This SVC handler is called if a deprivileged IRQ handler was executed, and
+ * the execution environment is to be set back for the privileged handler mode
+ */
+uint32_t tfm_core_depriv_return_handler(uint32_t *irq_svc_args, uint32_t lr)
+{
+    struct tfm_exc_stack_t *irq_svc_ctx =
+                                         (struct tfm_exc_stack_t *)irq_svc_args;
+
+    if (!(lr & EXC_RETURN_STACK_PROCESS)) {
+        /* Partition request SVC called with MSP active.
+         * FixMe: error severity TBD
+         */
+        ERROR_MSG("Partition request SVC called with MSP active!");
+        tfm_secure_api_error_handler();
+    }
+
+#if TFM_LVL == 1
+    /* For level 1, modify PSP, so that the SVC stack frame disappears,
+     * and return to the privileged handler using the stack frame still on the
+     * MSP stack.
+     */
+    uint32_t psp = __get_PSP();
+
+    irq_svc_ctx->RetAddr = ((struct tfm_exc_stack_t *)psp)->RetAddr;
+    psp += sizeof(struct tfm_exc_stack_t);
+    __set_PSP(psp);
+#else
+    int32_t res;
+
+    res = tfm_return_from_partition_irq_handling(&lr);
+    if (res != TFM_SUCCESS) {
+        /* Unlock errors indicate ctx database corruption or unknown anomalies
+         * Halt execution
+         */
+        ERROR_MSG("Secure API error during unlock!");
+        tfm_secure_api_error_handler();
+    }
+
+    irq_svc_ctx->RetAddr = lr;
+#endif
+
+    return ECX_RETURN_SECURE_HANDLER;
+}
+
+/* This SVC handler is called if an execution environment in thread mode is to
+ * be set up, to run an unprivileged IRQ handler
+ */
+uint32_t tfm_core_depriv_req_handler(uint32_t *svc_args, uint32_t excReturn)
+{
+    struct tfm_exc_stack_t *svc_ctx = (struct tfm_exc_stack_t *)svc_args;
+    uint32_t partition_id = svc_ctx->R0;
+    sfn_t unpriv_handler = (sfn_t)svc_ctx->R1;
+    int32_t res;
+
+    if (excReturn & EXC_RETURN_STACK_PROCESS) {
+        /* FixMe: error severity TBD */
+        ERROR_MSG("Partition request SVC called with MSP active!");
+        tfm_secure_api_error_handler();
+    }
+
+#if TFM_LVL == 1
+    {
+        int32_t *psp = (int32_t *)__get_PSP();
+        uint32_t partition_idx = get_partition_idx(partition_id);
+        const struct spm_partition_runtime_data_t *curr_part_data =
+                              tfm_spm_partition_get_runtime_data(partition_idx);
+        /* Create a stack frame on PS, and consume it by returning 0xFFFFFFFD */
+
+        res = check_irq_partition_state(curr_part_data->partition_state);
+        if (res != TFM_SUCCESS) {
+            /* FixMe: consider possible fault scenarios */
+            return excReturn;
+        }
+
+        psp = prepare_partition_irq_ctx(svc_ctx, unpriv_handler, psp);
+
+        __set_PSP((uint32_t)psp);
+    }
+#else
+    {
+        res = tfm_start_partition_for_irq_handling(partition_id, unpriv_handler,
+                                                   excReturn, svc_ctx);
+        if (res != TFM_SUCCESS) {
+            /* FixMe: consider possible fault scenarios */
+            return excReturn;
+        }
+    }
+#endif
+    return EXC_RETURN_SECURE_FUNCTION;
+}
+
 void tfm_core_set_buffer_area_handler(uint32_t *args)
 {
     /* r0 is stored in args[0] in exception stack frame
@@ -1165,8 +1452,13 @@ void tfm_core_set_buffer_area_handler(uint32_t *args)
      /* tfm_core_set_buffer_area() returns int32_t */
     int32_t *res_ptr = (int32_t *)&args[0];
 
-    if (!(running_partition_flags&SPM_PART_FLAG_SECURE)) {
-        /* This handler should only be called from a secure partition. */
+    if (!(running_partition_flags&SPM_PART_FLAG_SECURE) ||
+        curr_part_data->partition_state == SPM_PARTITION_STATE_HANDLING_IRQ ||
+        curr_part_data->partition_state == SPM_PARTITION_STATE_SUSPENDED)  {
+        /* This handler shouldn't be called from outside partition context.
+         * Also if the current partition is handling IRQ, the caller partition
+         * index might not be valid;
+         */
         *res_ptr = TFM_ERROR_INVALID_PARAMETER;
         return;
     }

@@ -60,4 +60,15 @@ void tfm_core_memory_permission_check_handler(const uint32_t svc_args[]);
  */
 void tfm_core_spm_request_handler(const struct tfm_exc_stack_t *svc_ctx);
 
+/**
+ *  \brief Handle deprivilege request
+ */
+extern uint32_t tfm_core_depriv_req_handler(uint32_t *svc_args,
+                                            uint32_t excReturn);
+
+/**
+ * \brief Handle request to return to privileged
+ */
+uint32_t tfm_core_depriv_return_handler(uint32_t *irq_svc_args, uint32_t lr);
+
 #endif /* __TFM_INTERNAL_H__ */
