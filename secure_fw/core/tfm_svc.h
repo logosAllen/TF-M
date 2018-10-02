@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2018, Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2019, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -20,6 +20,8 @@ typedef enum {
     TFM_SVC_SPM_REQUEST,
     TFM_SVC_PRINT,
     TFM_SVC_GET_BOOT_DATA,
+    TFM_SVC_DEPRIV_REQ,
+    TFM_SVC_DEPRIV_RET,
 #ifdef TFM_PSA_API
     TFM_SVC_IPC_REQUEST,
     TFM_SVC_SCHEDULE,
