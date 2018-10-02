@@ -97,4 +97,15 @@ void tfm_core_get_boot_data_handler(uint32_t args[]);
  */
 void tfm_core_validate_boot_data(void);
 
+/**
+ *  \brief Handle deprivilege request
+ */
+extern uint32_t tfm_core_depriv_req_handler(uint32_t *svc_args,
+                                            uint32_t excReturn);
+
+/**
+ * \brief Handle request to return to privileged
+ */
+uint32_t tfm_core_depriv_return_handler(uint32_t *irq_svc_args, uint32_t lr);
+
 #endif /* __TFM_INTERNAL_H__ */

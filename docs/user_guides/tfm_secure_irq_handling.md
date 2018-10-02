@@ -1,0 +1,74 @@
+# Secure IRQ handling user guide
+
+The ARMv8-M Architecture makes it possible, to configure interrupts to target
+secure state.
+
+TF-M makes it possible to declare IRQ handler functions in secure partitions,
+and assign them to IRQs. If an interrupt occurs, that targets secure state and
+it has a handler function assigned in a partition, then TF-M calls that handler
+function, with the isolation level determined by TFM_LVL define.
+
+By default TF-M sets up interrupts to target NS state. To configure an interrupt
+to target secure state and assign a handler to it the manifest of the partition
+have to be edited.
+
+See the following example:
+``` yaml
+{
+  "name": "...",
+  "tfm_partition_name": "...",
+  "type": "SECURE",
+
+  ...
+
+  "irqs": [
+    {
+      "line_num": "5",
+      "signal": "DUAL_TIMER"
+      "tfm_irq_name": "DUALTIMER_Handler",
+      "tfm_irq_priority": 96,
+    },
+    {
+      "line_num": "4",
+      "signal": "TIMER_1"
+      "tfm_irq_name": "TIMER1_Handler",
+      "tfm_irq_priority": 64,
+    }
+  ],
+
+  ...
+
+}
+```
+
+To set up a handler in a partition, the `irqs` node have to be
+added. A single secure partition can have handlers registered for multiple IRQs,
+in this case the list `irqs` has multiple elements in it.
+
+An IRQ handler is defined by the following nodes:
+* `line_num`: The number of the IRQ.
+* `tfm_irq_name`: The name of the privileged IRQ handler. This have to be the
+  same name that is set in the secure startup assembly file for this IRQ.
+* `tfm_irq_priority`: The priority of the IRQ. This number have to be in the
+  range [0-255] inclusive. Please note that some of the less significant bits of
+  this value might be dropped based on the number of priority bits implemented
+  in the platform.
+
+If an IRQ handler is registered, TF-M will:
+* Set the IRQ with number `line_num` to target secure state
+* Set the priority of IRQ with number `line_num` to `tfm_irq_priority`
+* Enable the IRQ with number `line_num`
+* Define a function with the name `tfm_irq_name`. This function will be put in
+  the vector table by the linker (as the handlers in the startup assembly are
+  defined as weak symbols). The code generated for this function will forward
+  the call to the function with the name manifest['irqs'][idx].signal post-fixed
+  with "_isr".
+
+The signature of the IRQ handler in the partition have to be the following:
+``` C
+void partition_irq_handler(void);
+```
+
+--------------
+
+*Copyright (c) 2018-2019, Arm Limited. All rights reserved.*
