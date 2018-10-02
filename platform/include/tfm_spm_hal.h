@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2019, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -146,6 +146,48 @@ uint32_t tfm_spm_hal_get_ns_MSP(void);
  */
 uint32_t tfm_spm_hal_get_ns_entry_point(void);
 
+/**
+ * \brief Set the priority of a secure IRQ
+ *
+ * \param[in] irq_line    The IRQ to set the priority for. Might be less than 0
+ * \param[in] priority    The priority to set. [0..255]
+ *
+ * This function sets the priority for the IRQ passed in the parameter. The
+ * least significant bits of the priority are set to zero based on the number
+ * of bits available for priority.
+ */
+void tfm_spm_hal_set_secure_irq_priority(int32_t irq_line, uint32_t priority);
+
+/**
+ * \brief Clears a pending IRQ
+ *
+ * \param[in] irq_line    The IRQ to clear pending for.
+ */
+void tfm_spm_hal_clear_pending_irq(int32_t irq_line);
+
+/**
+ * \brief Enables an IRQ
+ *
+ * \param[in] irq_line    The IRQ to be enabled.
+ */
+void tfm_spm_hal_enable_irq(int32_t irq_line);
+
+/**
+ * \brief Disables an IRQ
+ *
+ * \param[in] irq_line    The IRQ to be disabled
+ */
+void tfm_spm_hal_disable_irq(int32_t irq_line);
+
+/**
+ * \brief Set the target state of an IRQ to secure
+ *
+ * \param[in] irq_line    The IRQ to set the priority for.
+ *
+ * \return                0  if interrupt is assigned to Secure
+ *                        1  if interrupt is assigned to Non Secure
+ */
+uint32_t tfm_spm_hal_set_irq_target_state_secure(int32_t irq_line);
 
 #if TFM_LVL != 1
 /**
