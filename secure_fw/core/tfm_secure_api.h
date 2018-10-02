@@ -85,6 +85,8 @@ extern int32_t tfm_core_get_boot_data(uint8_t major_type, void *ptr,
 
 int32_t tfm_core_sfn_request(struct tfm_sfn_req_s *desc_ptr);
 
+void priv_irq_handler(uint32_t partition_id, uint32_t unpriv_handler);
+
 int32_t tfm_core_sfn_request_thread_mode(struct tfm_sfn_req_s *desc_ptr);
 
 #define TFM_CORE_IOVEC_SFN_REQUEST(id, fn, a, b, c, d) \
