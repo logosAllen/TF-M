@@ -1,0 +1,24 @@
+/*
+ * Copyright (c) 2018-2019, Arm Limited. All rights reserved.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ *
+ */
+
+{{utilities.donotedit_warning}}
+
+{% for manifest in manifests %}
+    {% if manifest.manifest.irqs %}
+        {% if manifest.attr.conditional %}
+#ifdef {{manifest.attr.conditional}}
+        {% endif %}
+        {% for handler in manifest.manifest.irqs %}
+tfm_spm_hal_set_secure_irq_priority({{handler.line_num}}, {{handler.tfm_irq_priority}});
+tfm_spm_hal_set_irq_target_state_secure({{handler.line_num}});
+        {% endfor %}
+        {% if manifest.attr.conditional %}
+#endif /* {{manifest.attr.conditional}} */
+        {% endif %}
+
+    {% endif %}
+{% endfor %}
