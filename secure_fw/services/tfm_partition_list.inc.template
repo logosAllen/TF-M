@@ -15,6 +15,11 @@
 #ifdef {{manifest.attr.conditional}}
     {% endif %}
 /******** {{manifest.manifest.name}} ********/
+    {% if manifest.manifest.irqs %}
+#define TFM_PARTITION_{{manifest.manifest.name}}_IRQ_COUNT {{manifest.manifest.irqs | length() }}
+    {% else %}
+#define TFM_PARTITION_{{manifest.manifest.name}}_IRQ_COUNT 0
+    {% endif %}
 PARTITION_DECLARE({{manifest.manifest.name}}, 0
     {% if manifest.manifest.tfm_partition_ipc %}
     | SPM_PART_FLAG_IPC
