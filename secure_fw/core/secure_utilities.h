@@ -104,4 +104,6 @@ __STATIC_INLINE void __set_CONTROL_SPSEL(uint32_t SPSEL)
     __ISB();
 }
 
+int32_t tfm_bitcount(uint32_t n);
+
 #endif /* __SECURE_UTILITIES_H__ */
