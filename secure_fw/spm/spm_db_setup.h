@@ -64,6 +64,13 @@ struct spm_partition_db_t {
 #else
 #define PARTITION_INIT_RUNTIME_DATA(data, partition)                \
     do {                                                            \
+        static uint32_t ctx_stack_ptr_##partition [                 \
+            (sizeof(struct interrupted_ctx_stack_frame_t) +         \
+                (TFM_PARTITION_##partition##_IRQ_COUNT) * (         \
+                    sizeof(struct interrupted_ctx_stack_frame_t) +  \
+                    sizeof(struct handler_ctx_stack_frame_t)        \
+            )) / sizeof(uint32_t)                                   \
+        ];                                                          \
         data.partition_state      = SPM_PARTITION_STATE_UNINIT;     \
         /* The top of the stack is reserved for the iovec        */ \
         /* parameters of the service called. That's why in       */ \
@@ -72,6 +79,8 @@ struct spm_partition_db_t {
         data.stack_ptr            =                                 \
                 PART_REGION_ADDR(partition, _STACK$$ZI$$Limit -     \
                                   sizeof(struct iovec_args_t));     \
+        data.ctx_stack = ctx_stack_ptr_##partition;                 \
+        data.ctx_stack_ptr = data.ctx_stack;                        \
     } while (0)
 #endif
 
@@ -108,7 +117,7 @@ struct spm_partition_db_t {
         part_ptr->static_data.partition_init = init_func;             \
     } while (0)
 
-#define PARTITION_ADD_PERIPHERAL(partition, peripheral)               \
+#define PARTITION_ADD_PERIPHERAL(partition, peripheral)                \
     do {                                                               \
         uint32_t partition_idx = get_partition_idx(partition##_ID);    \
         struct spm_partition_desc_t *part_ptr =                        \
