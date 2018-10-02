@@ -37,6 +37,9 @@ extern "C" {
 /* Return code from psa_get() */
 #define PSA_ERR_NOMSG           (INT32_MIN + 3)
 
+/* The mask used for timeout values */
+#define PSA_TIMEOUT_MASK        PSA_BLOCK
+
 /* Store a set of one or more Secure Partition signals */
 typedef uint32_t psa_signal_t;
 
