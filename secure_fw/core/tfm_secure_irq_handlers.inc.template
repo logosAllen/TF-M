@@ -1,0 +1,81 @@
+/*
+ * Copyright (c) 2018-2019, Arm Limited. All rights reserved.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ *
+ */
+
+{{utilities.donotedit_warning}}
+
+/* Definitions of the signals of the IRQs */
+const struct tfm_core_irq_signal_data_t tfm_core_irq_signals[] = {
+{% for manifest in manifests %}
+    {% if manifest.manifest.irqs %}
+        {% if manifest.attr.conditional %}
+#ifdef {{manifest.attr.conditional}}
+        {% endif %}
+        {% for handler in manifest.manifest.irqs %}
+                {% if handler.line_num %}
+    { {{manifest.manifest.id}}, {{handler.signal}}, {{handler.line_num}}, {{handler.tfm_irq_priority}} },
+                {% elif handler.line_name %}
+    { {{manifest.manifest.id}}, {{handler.signal}}, {{handler.line_name}}, {{handler.tfm_irq_priority}}},
+                {% else %}
+#error "Neither line_num nor line_name is provided for 'irqs' in partition {{manifest.manifest.name}}"
+                {% endif %}
+        {% endfor %}
+        {% if manifest.attr.conditional %}
+#endif /* {{manifest.attr.conditional}} */
+        {% endif %}
+   {% endif %}
+{% endfor %}
+};
+
+const size_t tfm_core_irq_signals_count = sizeof(tfm_core_irq_signals) /
+                                          sizeof(*tfm_core_irq_signals);
+
+extern void priv_irq_handler_main(uint32_t partition_id,
+                                  uint32_t unpriv_handler,
+                                  uint32_t irq_signal,
+                                  uint32_t irq_line);
+
+/* Forward declarations of unpriv IRQ handlers*/
+{% for manifest in manifests %}
+    {% if manifest.manifest.irqs %}
+        {% if manifest.attr.conditional %}
+#ifdef {{manifest.attr.conditional}}
+        {% endif %}
+        {% for handler in manifest.manifest.irqs %}
+extern void {{handler.signal}}_isr(void);
+        {% endfor %}
+        {% if manifest.attr.conditional %}
+#endif /* {{manifest.attr.conditional}} */
+        {% endif %}
+
+    {% endif %}
+{% endfor %}
+
+/* Definitions of privileged IRQ handlers */
+{% for manifest in manifests %}
+    {% if manifest.manifest.irqs %}
+        {% if manifest.attr.conditional %}
+#ifdef {{manifest.attr.conditional}}
+        {% endif %}
+        {% for handler in manifest.manifest.irqs %}
+void {{handler.tfm_irq_name}}(void)
+{
+            {% if handler.line_num %}
+    priv_irq_handler_main({{manifest.manifest.id}}, (uint32_t){{handler.signal}}_isr, {{handler.signal}}, {{handler.line_num}});
+            {% elif handler.line_name %}
+    priv_irq_handler_main({{manifest.manifest.id}}, (uint32_t){{handler.signal}}_isr, {{handler.signal}}, {{handler.line_name}});
+            {% else %}
+#error "Neither line_num nor line_name is provided for 'irqs' in partition {{manifest.manifest.name}}"
+            {% endif %}
+}
+
+        {% endfor %}
+        {% if manifest.attr.conditional %}
+#endif /* {{manifest.attr.conditional}} */
+        {% endif %}
+
+    {% endif %}
+{% endfor %}
