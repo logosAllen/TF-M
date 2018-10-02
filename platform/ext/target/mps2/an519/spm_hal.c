@@ -6,6 +6,7 @@
  */
 
 #include <stdio.h>
+#include "cmsis.h"
 #include "platform/include/tfm_spm_hal.h"
 #include "spm_api.h"
 #include "spm_db.h"
@@ -321,4 +322,31 @@ uint32_t tfm_spm_hal_get_ns_MSP(void)
 uint32_t tfm_spm_hal_get_ns_entry_point(void)
 {
     return *((uint32_t *)(memory_regions.non_secure_code_start+ 4));
+}
+
+void tfm_spm_hal_set_secure_irq_priority(IRQn_Type IRQn, uint32_t priority)
+{
+    if ((int32_t)(IRQn) >= 0) {
+        NVIC->IPR[_IP_IDX(IRQn)]  =
+            ((uint32_t)(NVIC->IPR[_IP_IDX(IRQn)]  &
+                    ~(0xFFUL << _BIT_SHIFT(IRQn))) |
+            ((priority & (uint32_t)(~((1U << (8U - __NVIC_PRIO_BITS))-1)))
+                    << _BIT_SHIFT(IRQn)));
+    } else {
+        SCB->SHPR[_SHP_IDX(IRQn)] =
+            ((uint32_t)(SCB->SHPR[_SHP_IDX(IRQn)] &
+                    ~(0xFFUL << _BIT_SHIFT(IRQn))) |
+            ((priority & (uint32_t)(~((1U << (8U - __NVIC_PRIO_BITS))-1)))
+                    << _BIT_SHIFT(IRQn)));
+    }
+}
+
+void tfm_spm_hal_enable_irq(IRQn_Type IRQn)
+{
+    NVIC_EnableIRQ(IRQn);
+}
+
+uint32_t tfm_spm_hal_set_irq_target_state_secure(IRQn_Type IRQn)
+{
+    return NVIC_ClearTargetState(IRQn);
 }

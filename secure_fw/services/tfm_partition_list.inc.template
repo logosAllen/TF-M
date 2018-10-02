@@ -10,11 +10,23 @@
 #ifndef __TFM_PARTITION_LIST_INC__
 #define __TFM_PARTITION_LIST_INC__
 
+#ifdef COUNT_IRQ
+#error "ERROR: COUNT_IRQ is already defined"
+#endif
+
+#define COUNT_IRQ(irq_number) +1
+
 @!GENERATOR_BLOCK_START!@
 @!GENERATOR_CONDITIONAL_START!@ @@attr.conditional@@
 #ifdef @@attr.conditional@@
 @!GENERATOR_CONDITIONAL_END!@
 /******** @@manifest.tfm_partition_name@@ ********/
+#define TFM_PARTITION_@@manifest.tfm_partition_name@@_IRQ_COUNT ( \
+    0  \
+@!GENERATOR_CONDITIONAL_START!@ @@manifest.tfm_irq_handlers@@
+COUNT_IRQ(@@manifest.tfm_irq_handlers.tfm_irq_number@@)  \
+@!GENERATOR_CONDITIONAL_END!@
+)
 @!GENERATOR_CONDITIONAL_START!@ @@manifest.tfm_trusted@@
 PARTITION_DECLARE(@@manifest.tfm_partition_name@@, SPM_PART_FLAG_SECURE | SPM_PART_FLAG_TRUSTED);
 @!GENERATOR_CONDITIONAL_ELSE!@
@@ -35,4 +47,7 @@ PARTITION_ADD_PERIPHERAL(@@manifest.tfm_partition_name@@, @@manifest.mmio_region
 @!GENERATOR_CONDITIONAL_END!@
 
 @!GENERATOR_BLOCK_END!@
+
+#undef COUNT_IRQ
+
 #endif /* __TFM_PARTITION_LIST_INC__ */
