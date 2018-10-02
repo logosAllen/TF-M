@@ -95,10 +95,11 @@ void HardFault_Handler(void)
 __attribute__((naked)) void SVC_Handler(void)
 {
     __ASM(
-    "TST     lr, #4\n"  /* Check store SP in thread mode to r0 */
-    "IT      EQ\n"
-    "BXEQ    lr\n"
-    "MRS     r0, PSP\n"
+    "MRS     r2, MSP\n"
+    "TST     lr, #4\n"
+    "ITE     EQ\n"
+    "MOVEQ   r0, r2\n"
+    "MRSNE   r0, PSP\n"
     "MOV     r1, lr\n"
     "BL      SVCHandler_main\n"
     "BX      r0\n"
@@ -109,15 +110,16 @@ __attribute__((naked)) void SVC_Handler(void)
 {
     __ASM(
     ".syntax unified\n"
-    "MOVS    r0, #4\n"  /* Check store SP in thread mode to r0 */
-    "MOV     r1, lr\n"
-    "TST     r0, r1\n"
+    "MRS     r2, MSP\n"
+    "MOVS    r1, #4\n"
+    "MOV     r3, lr\n"
+    "MOV     r0, r2\n"
+    "TST     r1, r3\n"
     "BEQ     handler\n"
-    "MRS     r0, PSP\n"  /* Coming from thread mode */
-    "B sp_stored\n"
-    "handler:\n"
-    "BX      lr\n"  /* Coming from handler mode */
-    "sp_stored:\n"
+    "MRS     r0, PSP\n" /* If we are coming from thread mode, overwrite r0 with
+                         * PSP
+                         */
+    "handler:"
     "MOV     r1, lr\n"
     "BL      SVCHandler_main\n"
     "BX      r0\n"
@@ -127,7 +129,12 @@ __attribute__((naked)) void SVC_Handler(void)
 #error "Unsupported ARM Architecture."
 #endif
 
-uint32_t SVCHandler_main(uint32_t *svc_args, uint32_t lr)
+/* Include the definitions of the privileged IRQ handlers, and the declarations
+ * of the unprivileged handlers.
+ */
+#include "tfm_secure_irq_handlers.inc"
+
+uint32_t SVCHandler_main(uint32_t *svc_args, uint32_t lr, uint32_t *msp)
 {
     uint8_t svc_number;
     /*
@@ -171,6 +178,12 @@ uint32_t SVCHandler_main(uint32_t *svc_args, uint32_t lr)
         break;
     case TFM_SVC_PRINT:
         printf("\e[1;34m[Sec Thread] %s\e[0m\r\n", (char *)svc_args[0]);
+        break;
+    case TFM_SVC_DEPRIV_REQ:
+        lr = tfm_core_depriv_req_handler(svc_args, lr);
+        break;
+    case TFM_SVC_DEPRIV_RET:
+        lr = tfm_core_depriv_return_handler(msp, lr);
         break;
     default:
         LOG_MSG("Unknown SVC number requested!");

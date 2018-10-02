@@ -142,8 +142,11 @@ int32_t tfm_core_init(void)
      * secure peripherals
      */
     nvic_interrupt_target_state_cfg();
+    #include "secure_fw/services/setup_secure_interrupts.inc"
+
     /* Enable secure peripherals interrupts */
     nvic_interrupt_enable();
+    #include "secure_fw/services/enable_secure_interrupts.inc"
 
     tfm_scratch_area =
         (uint8_t *)&REGION_NAME(Image$$, TFM_UNPRIV_SCRATCH, $$ZI$$Base);

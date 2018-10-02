@@ -99,6 +99,84 @@ __attribute__((naked)) int32_t tfm_core_sfn_request(
 #error "Unsupported ARM Architecture."
 #endif
 
+#if defined(__ARM_ARCH_8M_MAIN__)
+__attribute__((naked)) void priv_irq_handler_main(uint32_t partition_id,
+                                             uint32_t unpriv_handler)
+{
+    __ASM(
+          /* Save the calee saved registers*/
+          "PUSH   {r4-r12, lr}\n"
+          /* Request SVC to configure environment for the unpriv IRQ handler */
+          "SVC    %[SVC_REQ]\n"
+          /* clear the callee saved registers to prevent information leak */
+          "MOV    r4, #0\n"
+          "MOV    r5, #0\n"
+          "MOV    r6, #0\n"
+          "MOV    r7, #0\n"
+          "MOV    r8, #0\n"
+          "MOV    r9, #0\n"
+          "MOV    r10, #0\n"
+          "MOV    r11, #0\n"
+          /* Branch to the unprivileged handler */
+          "BLX    lr\n"
+          /* Request SVC to reconfigure the environment of the interrupted
+           * partition
+           */
+          "SVC    %[SVC_RET]\n"
+            /* restore callee saved registers and return */
+          "POP    {r4-r12, pc}\n"
+          : : [SVC_REQ] "I" (TFM_SVC_DEPRIV_REQ)
+            , [SVC_RET] "I" (TFM_SVC_DEPRIV_RET)
+          : "r0");
+}
+#elif defined(__ARM_ARCH_8M_BASE__)
+__attribute__((naked)) void priv_irq_handler_main(uint32_t partition_id,
+                                             uint32_t unpriv_handler)
+{
+    __ASM(
+          /* Save the calee saved registers*/
+          "PUSH   {r4-r7, lr}\n"
+          "MOV    r4, r8\n"
+          "MOV    r5, r9\n"
+          "MOV    r6, r10\n"
+          "MOV    r7, r11\n"
+          "PUSH   {r4-r7}\n"
+          "MOV    r4, r12\n"
+          "PUSH   {r4}\n"
+          /* Request SVC to configure environment for the unpriv IRQ handler */
+          "SVC    %[SVC_REQ]\n"
+          /* clear the callee saved registers to prevent information leak */
+          "MOVS   r4, #0\n"
+          "MOV    r5, r4\n"
+          "MOV    r6, r4\n"
+          "MOV    r7, r4\n"
+          "MOV    r8, r4\n"
+          "MOV    r9, r4\n"
+          "MOV    r10, r4\n"
+          "MOV    r11, r4\n"
+          /* Branch to the unprivileged handler */
+          "BLX    lr\n"
+          /* Request SVC to reconfigure the environment of the interrupted
+           * partition
+           */
+          "SVC    %[SVC_RET]\n"
+          /* restore callee saved registers and return */
+          "POP    {r4}\n"
+          "MOV    r12, r4\n"
+          "POP    {r4-r7}\n"
+          "MOV    r8, r4\n"
+          "MOV    r9, r5\n"
+          "MOV    r10, r6\n"
+          "MOV    r11, r7\n"
+          "POP   {r4-r7, pc}\n"
+          : : [SVC_REQ] "I" (TFM_SVC_DEPRIV_REQ)
+          , [SVC_RET] "I" (TFM_SVC_DEPRIV_RET)
+          : "r0");
+}
+#else
+#error "Unsupported ARM Architecture."
+#endif
+
 __attribute__((naked))
 int32_t tfm_core_memory_permission_check(
             void *ptr, uint32_t len, int32_t access)
