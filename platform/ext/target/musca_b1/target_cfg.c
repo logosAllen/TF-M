@@ -90,6 +90,23 @@ void enable_fault_handlers(void)
                   | SCB_SHCSR_SECUREFAULTENA_Msk;
 }
 
+void system_reset_cfg(void)
+{
+    struct sysctrl_t *sysctrl = (struct sysctrl_t *)CMSDK_SYSCTRL_BASE_S;
+    uint32_t reg_value = SCB->AIRCR;
+
+    /* Enable system reset request for cpu 0, to be triggered via
+     * NVIC_SystemReset function.
+     */
+    sysctrl->resetmask |= (1U << 4U);
+
+    /* Enable system reset request only to the secure world */
+    reg_value |= (uint32_t)((0x5FAUL << SCB_AIRCR_VECTKEY_Pos) |
+                            SCB_AIRCR_SYSRESETREQS_Msk);
+
+    SCB->AIRCR = reg_value;
+}
+
 /*----------------- NVIC interrupt target state to NS configuration ----------*/
 void nvic_interrupt_target_state_cfg()
 {
