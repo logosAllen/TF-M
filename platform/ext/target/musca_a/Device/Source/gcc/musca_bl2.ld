@@ -100,7 +100,7 @@ SECTIONS
     .ARM.extab :
     {
         *(.ARM.extab* .gnu.linkonce.armextab.*)
-    } > FLASH
+    } > FLASH AT > FLASH
 
     __exidx_start = .;
     .ARM.exidx :
