@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee5e3491_306ed879",
+        "filename": "cmake/Compiler/GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-10-09T15:25:37Z",
+      "side": 1,
+      "message": "I would prefer this change to be moved to CommonConfig.cmake. See the function \"config_setting_shared_linker_flags\".\nI think this setting is tf-m related and not a generic GNUARM compiler specific value.",
+      "revId": "17c490bca0c21a56c10faf94f36f732e63d07240",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
