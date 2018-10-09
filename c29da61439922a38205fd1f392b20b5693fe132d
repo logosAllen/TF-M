@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6272fa8f_57077e1a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-10-09T08:31:14Z",
+      "side": 1,
+      "message": "This is not added in this commit. The memory area is already mentioned in the commit message heading. If it really needs to be mentioned, a descripion should be added above this block.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "c29da61439922a38205fd1f392b20b5693fe132d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c7cd36d_e9301d8b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-10-09T08:31:14Z",
+      "side": 1,
+      "message": "Not necessary",
+      "range": {
+        "startLine": 12,
+        "startChar": 21,
+        "endLine": 12,
+        "endChar": 31
+      },
+      "revId": "c29da61439922a38205fd1f392b20b5693fe132d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1112a013_c5493145",
+        "filename": "bl2/include/boot_record.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-10-09T08:31:14Z",
+      "side": 1,
+      "message": "The function can also return 2. I would recommend introducing an enum for the return type as more than the trivial 0/1 return values are possible.",
+      "range": {
+        "startLine": 27,
+        "startChar": 53,
+        "endLine": 27,
+        "endChar": 54
+      },
+      "revId": "c29da61439922a38205fd1f392b20b5693fe132d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c91f5f6_89f8b682",
+        "filename": "bl2/include/tfm_boot_status.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-10-09T08:31:14Z",
+      "side": 1,
+      "message": "This seems to be referring to the two other fields in this structure, while they are never referenced as headers. So easy to misunderstand this comment and think that it refers to shared_data_tlv_header.\n\nI would recommend to reword this as \u0027including TLV entry header\u0027, and maybe commenting the two header fields (but that might be too much)",
+      "range": {
+        "startLine": 60,
+        "startChar": 41,
+        "endLine": 60,
+        "endChar": 61
+      },
+      "revId": "c29da61439922a38205fd1f392b20b5693fe132d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54350102_eddc58e8",
+        "filename": "bl2/src/boot_record.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-10-09T08:31:14Z",
+      "side": 1,
+      "message": "unnecessary space",
+      "range": {
+        "startLine": 26,
+        "startChar": 7,
+        "endLine": 26,
+        "endChar": 8
+      },
+      "revId": "c29da61439922a38205fd1f392b20b5693fe132d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
