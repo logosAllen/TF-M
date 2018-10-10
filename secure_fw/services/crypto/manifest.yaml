@@ -20,15 +20,15 @@
     {
       "sfid": "TFM_CRYPTO_ALLOC_OPERATION_SFID",
       "signal": "TFM_CRYPTO_ALLOC_OPERATION",
-      "tfm_symbol": "tfm_crypto_alloc_operation",
+      "tfm_symbol": "tfm_crypto_operation_alloc",
       "non_secure_clients": true,
       "minor_version": 1,
       "minor_policy": "strict"
     },
     {
-      "sfid": "TFM_CRYPTO_CHECK_OPERATION_SFID",
-      "signal": "TFM_CRYPTO_CHECK_OPERATION",
-      "tfm_symbol": "tfm_crypto_check_operation",
+      "sfid": "TFM_CRYPTO_LOOKUP_OPERATION_SFID",
+      "signal": "TFM_CRYPTO_LOOKUP_OPERATION",
+      "tfm_symbol": "tfm_crypto_operation_lookup",
       "non_secure_clients": true,
       "minor_version": 1,
       "minor_policy": "strict"
@@ -36,7 +36,7 @@
     {
       "sfid": "TFM_CRYPTO_RELEASE_OPERATION_SFID",
       "signal": "TFM_CRYPTO_RELEASE_OPERATION",
-      "tfm_symbol": "tfm_crypto_release_operation",
+      "tfm_symbol": "tfm_crypto_operation_release",
       "non_secure_clients": true,
       "minor_version": 1,
       "minor_policy": "strict"
