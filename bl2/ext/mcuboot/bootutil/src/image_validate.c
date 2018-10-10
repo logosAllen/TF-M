@@ -62,12 +62,11 @@ bootutil_img_hash(struct image_header *hdr, const struct flash_area *fap,
         bootutil_sha256_update(&sha256_ctx, seed, seed_len);
     }
 
-    size = hdr->ih_img_size + hdr->ih_hdr_size;
-
     /*
      * Hash is computed over image header and image itself. No TLV is
      * included ATM.
      */
+    size = hdr->ih_img_size + hdr->ih_hdr_size;
     for (off = 0; off < size; off += blk_sz) {
         blk_sz = size - off;
         if (blk_sz > tmp_buf_sz) {
