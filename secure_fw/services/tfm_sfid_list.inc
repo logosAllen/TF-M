@@ -27,9 +27,9 @@
     {audit_core_delete_record, TFM_AUDIT_DELETE_RECORD_SFID},
 
     /******** TFM_SP_CRYPTO ********/
-    {tfm_crypto_alloc_operation, TFM_CRYPTO_ALLOC_OPERATION_SFID},
-    {tfm_crypto_check_operation, TFM_CRYPTO_CHECK_OPERATION_SFID},
-    {tfm_crypto_release_operation, TFM_CRYPTO_RELEASE_OPERATION_SFID},
+    {tfm_crypto_operation_alloc, TFM_CRYPTO_ALLOC_OPERATION_SFID},
+    {tfm_crypto_operation_lookup, TFM_CRYPTO_LOOKUP_OPERATION_SFID},
+    {tfm_crypto_operation_release, TFM_CRYPTO_RELEASE_OPERATION_SFID},
     {tfm_crypto_import_key, TFM_CRYPTO_IMPORT_KEY_SFID},
     {tfm_crypto_destroy_key, TFM_CRYPTO_DESTROY_KEY_SFID},
     {tfm_crypto_get_key_information, TFM_CRYPTO_GET_KEY_INFORMATION_SFID},
@@ -57,6 +57,7 @@
     /******** TFM_SP_CORE_TEST_2 ********/
     {spm_core_test_2_slave_service, TFM_CORE_TEST_2_SFN_SLAVE_SERVICE_SFID},
     {spm_core_test_2_sfn_invert, TFM_CORE_TEST_2_SFN_INVERT_SFID},
+    {spm_core_test_2_check_caller_client_id, TFM_CORE_TEST_2_SFN_CHECK_CALLER_CLIENT_ID_SFID},
 #endif /* TFM_PARTITION_TEST_CORE */
 
 #ifdef TFM_PARTITION_TEST_SST
