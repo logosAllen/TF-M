@@ -10,11 +10,25 @@
 #ifndef __TFM_PARTITION_DEFS_INC__
 #define __TFM_PARTITION_DEFS_INC__
 
+#ifdef LAST_PARTITION_ID
+#error "LAST_PARTITION_ID is defined"
+#endif
+
+#define LAST_PARTITION_ID (TFM_SP_BASE - 1)
+
 @!GENERATOR_BLOCK_START!@
 @!GENERATOR_CONDITIONAL_START!@ @@attr.conditional@@
 #ifdef @@attr.conditional@@
 @!GENERATOR_CONDITIONAL_END!@
-#define @@manifest.tfm_partition_name@@_ID (TFM_SP_BASE + @!GENERATOR_ITERATION_COUNTER!@)
+#define @@manifest.tfm_partition_name@@_ID (@@manifest.id@@)
+#if @@manifest.tfm_partition_name@@_ID <= LAST_PARTITION_ID
+#error "invalid partition ID @@manifest.id@@ for partition @@manifest.tfm_partition_name@@" \
+       "The id of a partition must be greater or equal to TFM_SP_BASE and the partitions" \
+       "have to be in tools/tfm_manifest_list.yaml in increaling order based on their" \
+       "partition id"
+#endif
+#undef LAST_PARTITION_ID
+#define LAST_PARTITION_ID @@manifest.tfm_partition_name@@_ID
 @!GENERATOR_CONDITIONAL_START!@ @@attr.conditional@@
 #endif /* @@attr.conditional@@ */
 @!GENERATOR_CONDITIONAL_END!@
