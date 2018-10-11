@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06600437_d1dab859",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-10-11T13:49:05Z",
+      "side": 1,
+      "message": "Would it be possible to rewrite the return expression to do the condition computation separately and just return the result of the check, i.e.:\n\nint32_t check_result \u003d \u003ccondition with parentheses\u003e;\nreturn check_result;",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 53
+      },
+      "revId": "69e37bf806457df1e893d305f62646c65c4ac0f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a81559f_ecc14198",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-10-11T13:49:05Z",
+      "side": 1,
+      "message": "The same observation above applies here as well. I think it would help readability to compute the difference bits separately and then return the final check result.",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 80
+      },
+      "revId": "69e37bf806457df1e893d305f62646c65c4ac0f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1e3bc0a4_6b631dff",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-10-11T13:49:05Z",
+      "side": 1,
+      "message": "Better to add parentheses inside an if condition to separate operand of the OR.",
+      "range": {
+        "startLine": 147,
+        "startChar": 8,
+        "endLine": 147,
+        "endChar": 29
+      },
+      "revId": "69e37bf806457df1e893d305f62646c65c4ac0f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39b29538_0a883e77",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-10-11T13:49:05Z",
+      "side": 1,
+      "message": "Please use an explicit check instead of using !\u003cexpression\u003e. It\u0027s very easy to not see the ! when analysing this expression.",
+      "range": {
+        "startLine": 158,
+        "startChar": 12,
+        "endLine": 159,
+        "endChar": 58
+      },
+      "revId": "69e37bf806457df1e893d305f62646c65c4ac0f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e3c7a2b_6e564377",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-10-11T13:49:05Z",
+      "side": 1,
+      "message": "Same applies here. Please add parenthesis as well. It applies to other if conditions in this file.",
+      "range": {
+        "startLine": 169,
+        "startChar": 12,
+        "endLine": 170,
+        "endChar": 59
+      },
+      "revId": "69e37bf806457df1e893d305f62646c65c4ac0f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08598c4e_79f58788",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-10-11T13:49:05Z",
+      "side": 1,
+      "message": "explicit check !\u003d NULL (or \u003e0, not sure about the context here). Applies to other lines.",
+      "range": {
+        "startLine": 525,
+        "startChar": 8,
+        "endLine": 525,
+        "endChar": 34
+      },
+      "revId": "69e37bf806457df1e893d305f62646c65c4ac0f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
