@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d41b4419_8f1209df",
+        "filename": "test/suites/core/non_secure/core_test_api.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-10-11T13:33:04Z",
+      "side": 1,
+      "message": "It would be good to have doxygen style comments for this struct as well (i.e. description of struct fields), as it\u0027s being done for the function prototype below.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 2
+      },
+      "revId": "771fc652d2316bf2d495c4e57bd58b340e3814a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc22a43e_fc1734a2",
+        "filename": "test/test_services/tfm_core_test/tfm_ss_core_test.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-10-11T13:33:04Z",
+      "side": 1,
+      "message": "Better to parenthesize each of the expressions which are ORed for improved readability.",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 19
+      },
+      "revId": "771fc652d2316bf2d495c4e57bd58b340e3814a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a0d2412_d29ce307",
+        "filename": "test/test_services/tfm_core_test/tfm_ss_core_test.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-10-11T13:33:04Z",
+      "side": 1,
+      "message": "Parenthesize for better readability here as well",
+      "range": {
+        "startLine": 63,
+        "startChar": 8,
+        "endLine": 63,
+        "endChar": 19
+      },
+      "revId": "771fc652d2316bf2d495c4e57bd58b340e3814a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94b0e635_7c43883f",
+        "filename": "test/test_services/tfm_core_test/tfm_ss_core_test.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-10-11T13:33:04Z",
+      "side": 1,
+      "message": "Parenthesize here as well, especially as there are newlines involved. Applies to other if conditions in the remaining part of this file.",
+      "range": {
+        "startLine": 395,
+        "startChar": 12,
+        "endLine": 395,
+        "endChar": 40
+      },
+      "revId": "771fc652d2316bf2d495c4e57bd58b340e3814a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e77d4a1_d7c9d972",
+        "filename": "test/test_services/tfm_core_test/tfm_ss_core_test.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-10-11T13:33:04Z",
+      "side": 1,
+      "message": "No input/output parameters list",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 23,
+        "endChar": 65
+      },
+      "revId": "771fc652d2316bf2d495c4e57bd58b340e3814a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c63c9d3f_8d115532",
+        "filename": "test/test_services/tfm_core_test/tfm_ss_core_test.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-10-11T13:33:04Z",
+      "side": 1,
+      "message": "I think this is outdated.",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 73
+      },
+      "revId": "771fc652d2316bf2d495c4e57bd58b340e3814a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "202cc3b7_dde9f040",
+        "filename": "test/test_services/tfm_core_test/tfm_ss_core_test.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-10-11T13:33:04Z",
+      "side": 1,
+      "message": "I think this notation in doxygen will result in two different input parameters, while we would like only to have a single in_vec. You can describe contents of the in_vec array in the description of the in_vec input parameter.\nAlso, I think some input parameters are missing from the list",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 46
+      },
+      "revId": "771fc652d2316bf2d495c4e57bd58b340e3814a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a10ed27_7cd74b1b",
+        "filename": "test/test_services/tfm_core_test_2/tfm_ss_core_test_2.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-10-11T13:33:04Z",
+      "side": 1,
+      "message": "Parenthesize ORed conditions if possible as it improves readability. Applies to other if conditions in this file.",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 19
+      },
+      "revId": "771fc652d2316bf2d495c4e57bd58b340e3814a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d6789c2_1d0f341e",
+        "filename": "test/test_services/tfm_core_test_2/tfm_ss_core_test_2.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-10-11T13:33:04Z",
+      "side": 1,
+      "message": "Parenthesize expressions used in the OR, also helps using a consistent style (i.e. all expressions are parenthesized)",
+      "range": {
+        "startLine": 102,
+        "startChar": 8,
+        "endLine": 103,
+        "endChar": 40
+      },
+      "revId": "771fc652d2316bf2d495c4e57bd58b340e3814a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8a91d974_943e721f",
+        "filename": "test/test_services/tfm_core_test_2/tfm_ss_core_test_2.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-10-11T13:33:04Z",
+      "side": 1,
+      "message": "No input/output parameters list",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 36
+      },
+      "revId": "771fc652d2316bf2d495c4e57bd58b340e3814a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65816c12_1c32abe1",
+        "filename": "test/test_services/tfm_core_test_2/tfm_ss_core_test_2.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-10-11T13:33:04Z",
+      "side": 1,
+      "message": "No input/output parameters list",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 77
+      },
+      "revId": "771fc652d2316bf2d495c4e57bd58b340e3814a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
