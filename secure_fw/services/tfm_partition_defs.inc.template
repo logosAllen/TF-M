@@ -10,14 +10,25 @@
 #ifndef __TFM_PARTITION_DEFS_INC__
 #define __TFM_PARTITION_DEFS_INC__
 
-{% set ns = namespace(iterator_counter=0) %}
+#ifdef LAST_PARTITION_ID
+#error "LAST_PARTITION_ID is defined"
+#endif
+
+#define LAST_PARTITION_ID (TFM_SP_BASE - 1)
+
 {% for manifest in manifests %}
     {% if manifest.attr.conditional %}
 #ifdef {{manifest.attr.conditional}}
     {% endif %}
-#define {{manifest.manifest.name}}_ID (TFM_SP_BASE + {{ns.iterator_counter}})
-    {% set ns.found = true %}
-    {% set ns.iterator_counter = ns.iterator_counter + 1 %}
+#define {{manifest.manifest.name}}_ID ({{manifest.manifest.id}})
+#if {{manifest.manifest.name}}_ID <= LAST_PARTITION_ID
+#error "invalid partition ID {{manifest.manifest.id}} for partition {{manifest.manifest.name}}" \
+       "The id of a partition must be greater or equal to TFM_SP_BASE and the partitions" \
+       "have to be in tools/tfm_manifest_list.yaml in increaling order based on their" \
+       "partition id"
+#endif
+#undef LAST_PARTITION_ID
+#define LAST_PARTITION_ID {{manifest.manifest.name}}_ID
     {% if manifest.attr.conditional %}
 #endif /* {{manifest.attr.conditional}} */
     {% endif %}
