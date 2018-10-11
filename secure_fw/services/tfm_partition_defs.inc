@@ -10,30 +10,108 @@
 #ifndef __TFM_PARTITION_DEFS_INC__
 #define __TFM_PARTITION_DEFS_INC__
 
-#define TFM_SP_STORAGE_ID (TFM_SP_BASE + 0)
+#ifdef LAST_PARTITION_ID
+#error "LAST_PARTITION_ID is defined"
+#endif
 
-#define TFM_SP_AUDIT_LOG_ID (TFM_SP_BASE + 1)
+#define LAST_PARTITION_ID (TFM_SP_BASE - 1)
 
-#define TFM_SP_CRYPTO_ID (TFM_SP_BASE + 2)
+#define TFM_SP_STORAGE_ID (0x00000100)
+#if TFM_SP_STORAGE_ID <= LAST_PARTITION_ID
+#error "invalid partition ID 0x00000100 for partition TFM_SP_STORAGE" \
+       "The id of a partition must be greater or equal to TFM_SP_BASE and the partitions" \
+       "have to be in tools/tfm_manifest_list.yaml in increaling order based on their" \
+       "partition id"
+#endif
+#undef LAST_PARTITION_ID
+#define LAST_PARTITION_ID TFM_SP_STORAGE_ID
 
-#define TFM_SP_PLATFORM_ID (TFM_SP_BASE + 3)
+#define TFM_SP_AUDIT_LOG_ID (0x00000101)
+#if TFM_SP_AUDIT_LOG_ID <= LAST_PARTITION_ID
+#error "invalid partition ID 0x00000101 for partition TFM_SP_AUDIT_LOG" \
+       "The id of a partition must be greater or equal to TFM_SP_BASE and the partitions" \
+       "have to be in tools/tfm_manifest_list.yaml in increaling order based on their" \
+       "partition id"
+#endif
+#undef LAST_PARTITION_ID
+#define LAST_PARTITION_ID TFM_SP_AUDIT_LOG_ID
 
-#define TFM_SP_INITIAL_ATTESTATION_ID (TFM_SP_BASE + 4)
+#define TFM_SP_CRYPTO_ID (0x00000102)
+#if TFM_SP_CRYPTO_ID <= LAST_PARTITION_ID
+#error "invalid partition ID 0x00000102 for partition TFM_SP_CRYPTO" \
+       "The id of a partition must be greater or equal to TFM_SP_BASE and the partitions" \
+       "have to be in tools/tfm_manifest_list.yaml in increaling order based on their" \
+       "partition id"
+#endif
+#undef LAST_PARTITION_ID
+#define LAST_PARTITION_ID TFM_SP_CRYPTO_ID
+
+#define TFM_SP_PLATFORM_ID (0x00000103)
+#if TFM_SP_PLATFORM_ID <= LAST_PARTITION_ID
+#error "invalid partition ID 0x00000103 for partition TFM_SP_PLATFORM" \
+       "The id of a partition must be greater or equal to TFM_SP_BASE and the partitions" \
+       "have to be in tools/tfm_manifest_list.yaml in increaling order based on their" \
+       "partition id"
+#endif
+#undef LAST_PARTITION_ID
+#define LAST_PARTITION_ID TFM_SP_PLATFORM_ID
+
+#define TFM_SP_INITIAL_ATTESTATION_ID (0x00000104)
+#if TFM_SP_INITIAL_ATTESTATION_ID <= LAST_PARTITION_ID
+#error "invalid partition ID 0x00000104 for partition TFM_SP_INITIAL_ATTESTATION" \
+       "The id of a partition must be greater or equal to TFM_SP_BASE and the partitions" \
+       "have to be in tools/tfm_manifest_list.yaml in increaling order based on their" \
+       "partition id"
+#endif
+#undef LAST_PARTITION_ID
+#define LAST_PARTITION_ID TFM_SP_INITIAL_ATTESTATION_ID
 
 #ifdef TFM_PARTITION_TEST_CORE
-#define TFM_SP_CORE_TEST_ID (TFM_SP_BASE + 5)
+#define TFM_SP_CORE_TEST_ID (0x00000105)
+#if TFM_SP_CORE_TEST_ID <= LAST_PARTITION_ID
+#error "invalid partition ID 0x00000105 for partition TFM_SP_CORE_TEST" \
+       "The id of a partition must be greater or equal to TFM_SP_BASE and the partitions" \
+       "have to be in tools/tfm_manifest_list.yaml in increaling order based on their" \
+       "partition id"
+#endif
+#undef LAST_PARTITION_ID
+#define LAST_PARTITION_ID TFM_SP_CORE_TEST_ID
 #endif /* TFM_PARTITION_TEST_CORE */
 
 #ifdef TFM_PARTITION_TEST_CORE
-#define TFM_SP_CORE_TEST_2_ID (TFM_SP_BASE + 6)
+#define TFM_SP_CORE_TEST_2_ID (0x00000106)
+#if TFM_SP_CORE_TEST_2_ID <= LAST_PARTITION_ID
+#error "invalid partition ID 0x00000106 for partition TFM_SP_CORE_TEST_2" \
+       "The id of a partition must be greater or equal to TFM_SP_BASE and the partitions" \
+       "have to be in tools/tfm_manifest_list.yaml in increaling order based on their" \
+       "partition id"
+#endif
+#undef LAST_PARTITION_ID
+#define LAST_PARTITION_ID TFM_SP_CORE_TEST_2_ID
 #endif /* TFM_PARTITION_TEST_CORE */
 
 #ifdef TFM_PARTITION_TEST_SST
-#define TFM_SP_SST_TEST_PARTITION_ID (TFM_SP_BASE + 7)
+#define TFM_SP_SST_TEST_PARTITION_ID (0x00000107)
+#if TFM_SP_SST_TEST_PARTITION_ID <= LAST_PARTITION_ID
+#error "invalid partition ID 0x00000107 for partition TFM_SP_SST_TEST_PARTITION" \
+       "The id of a partition must be greater or equal to TFM_SP_BASE and the partitions" \
+       "have to be in tools/tfm_manifest_list.yaml in increaling order based on their" \
+       "partition id"
+#endif
+#undef LAST_PARTITION_ID
+#define LAST_PARTITION_ID TFM_SP_SST_TEST_PARTITION_ID
 #endif /* TFM_PARTITION_TEST_SST */
 
 #ifdef TFM_PARTITION_TEST_SECURE_SERVICES
-#define TFM_SP_SECURE_TEST_PARTITION_ID (TFM_SP_BASE + 8)
+#define TFM_SP_SECURE_TEST_PARTITION_ID (0x00000108)
+#if TFM_SP_SECURE_TEST_PARTITION_ID <= LAST_PARTITION_ID
+#error "invalid partition ID 0x00000108 for partition TFM_SP_SECURE_TEST_PARTITION" \
+       "The id of a partition must be greater or equal to TFM_SP_BASE and the partitions" \
+       "have to be in tools/tfm_manifest_list.yaml in increaling order based on their" \
+       "partition id"
+#endif
+#undef LAST_PARTITION_ID
+#define LAST_PARTITION_ID TFM_SP_SECURE_TEST_PARTITION_ID
 #endif /* TFM_PARTITION_TEST_SECURE_SERVICES */
 
 #define TFM_MAX_USER_PARTITIONS (9)
