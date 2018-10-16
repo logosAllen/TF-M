@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2e610154_c547baff",
+        "filename": "interface/include/tfm_api.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-10-16T18:49:26Z",
+      "side": 1,
+      "message": "You are right, the path is not necessary. Removed.",
+      "parentUuid": "54df0c95_c546cf8a",
+      "range": {
+        "startLine": 17,
+        "startChar": 10,
+        "endLine": 17,
+        "endChar": 41
+      },
+      "revId": "492ac566beb5f66522c247f0f2ef8b5de5704486",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ab08175_0dc0d55f",
         "filename": "platform/ext/target/mps2/an519/partition/region_defs.h",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2018-10-11T13:52:08Z",
       "side": 1,
       "message": "Should be FIXME (I know it\u0027s a trivial comment, but it\u0027s just to catch the eye at first look)",
+      "range": {
+        "startLine": 70,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 8
+      },
+      "revId": "492ac566beb5f66522c247f0f2ef8b5de5704486",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7223ecac_59706085",
+        "filename": "platform/ext/target/mps2/an519/partition/region_defs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-10-16T18:49:26Z",
+      "side": 1,
+      "message": "You are right, FIXME is used at an other place in this file, so better stay consistent. Also changed in the other region_defs.h files.",
+      "parentUuid": "6ab08175_0dc0d55f",
       "range": {
         "startLine": 70,
         "startChar": 3,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c324fda5_5271e178",
+        "filename": "platform/ext/target/mps2/an521/partition/region_defs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-10-16T18:49:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5732882_a0d28c7c",
+      "range": {
+        "startLine": 70,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 8
+      },
+      "revId": "492ac566beb5f66522c247f0f2ef8b5de5704486",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf5d1add_13ad4b99",
         "filename": "platform/ext/target/musca_a/partition/region_defs.h",
         "patchSetId": 7
@@ -82,6 +154,30 @@
       "writtenOn": "2018-10-11T13:52:08Z",
       "side": 1,
       "message": "Capital letters here as well.",
+      "range": {
+        "startLine": 54,
+        "startChar": 3,
+        "endLine": 54,
+        "endChar": 8
+      },
+      "revId": "492ac566beb5f66522c247f0f2ef8b5de5704486",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "677afa93_8472ca49",
+        "filename": "platform/ext/target/musca_a/partition/region_defs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2018-10-16T18:49:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf5d1add_13ad4b99",
       "range": {
         "startLine": 54,
         "startChar": 3,
