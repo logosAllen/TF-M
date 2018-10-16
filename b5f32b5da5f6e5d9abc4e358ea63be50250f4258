@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bd86a03e_1252499c",
+        "filename": "platform/ext/target/musca_b1/Device/Include/cmsis.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-10-16T10:49:00Z",
+      "side": 1,
+      "message": "I think for these ext/*/cmsis* files it is not a problem, as the license text has been copied verbatim from another repository",
+      "parentUuid": "c17463f0_b829c5e3",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 30
+      },
+      "revId": "b5f32b5da5f6e5d9abc4e358ea63be50250f4258",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9529708_bb137cec",
         "filename": "platform/ext/target/musca_b1/Device/Include/cmsis_cpu.h",
         "patchSetId": 1
