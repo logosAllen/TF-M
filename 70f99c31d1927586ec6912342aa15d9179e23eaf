@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7f1da726_eaff9ec1",
+        "filename": "interface/include/tfm_initial_attestation_veneers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-18T14:49:12Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "6b407b45_91bf1073",
+      "range": {
+        "startLine": 31,
+        "startChar": 28,
+        "endLine": 31,
+        "endChar": 29
+      },
+      "revId": "70f99c31d1927586ec6912342aa15d9179e23eaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a98784f_b1827d9c",
         "filename": "secure_fw/ns_callable/tfm_initial_attestation_veneers.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-10-15T15:33:01Z",
       "side": 1,
       "message": "Please, remove this extra space.",
+      "range": {
+        "startLine": 18,
+        "startChar": 28,
+        "endLine": 18,
+        "endChar": 29
+      },
+      "revId": "70f99c31d1927586ec6912342aa15d9179e23eaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6590f71b_c29ea934",
+        "filename": "secure_fw/ns_callable/tfm_initial_attestation_veneers.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-18T14:49:12Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "0a98784f_b1827d9c",
       "range": {
         "startLine": 18,
         "startChar": 28,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3b4b5d33_9fb3acb0",
+        "filename": "secure_fw/services/initial_attestation/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-18T14:49:12Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "20fcd789_03c2d219",
+      "range": {
+        "startLine": 30,
+        "startChar": 75,
+        "endLine": 30,
+        "endChar": 76
+      },
+      "revId": "70f99c31d1927586ec6912342aa15d9179e23eaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "518e5c07_5545f9eb",
         "filename": "secure_fw/services/initial_attestation/attestation.h",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2018-10-15T15:33:01Z",
       "side": 1,
       "message": "Should this define be in the source file rather than in the header file? It seems is only used in that source file.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 76
+      },
+      "revId": "70f99c31d1927586ec6912342aa15d9179e23eaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e71f9e2_09776c3b",
+        "filename": "secure_fw/services/initial_attestation/attestation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-18T14:49:12Z",
+      "side": 1,
+      "message": "It also used by attestation_s_interface_testsuite.c and attestation_ns_interface_testsuite.c",
+      "parentUuid": "518e5c07_5545f9eb",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "74b4afa8_197aa708",
+        "filename": "secure_fw/services/initial_attestation/attestation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-18T14:49:12Z",
+      "side": 1,
+      "message": "It also used by attestation_s_interface_testsuite.c and attestation_ns_interface_testsuite.c",
+      "parentUuid": "b2bcea2e_d4ce0d30",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 76
+      },
+      "revId": "70f99c31d1927586ec6912342aa15d9179e23eaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ee7f7c0_6d3cd6c3",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 1
@@ -128,6 +248,30 @@
       "writtenOn": "2018-10-15T15:33:01Z",
       "side": 1,
       "message": "Should this global variable be static?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 37
+      },
+      "revId": "70f99c31d1927586ec6912342aa15d9179e23eaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f96b084_9006e311",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-18T14:49:12Z",
+      "side": 1,
+      "message": "OK, fixed.",
+      "parentUuid": "9ee7f7c0_6d3cd6c3",
       "range": {
         "startLine": 20,
         "startChar": 0,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "23d5d7d5_6ac6dc57",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-18T14:49:12Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "dd3e5e6b_bc745388",
+      "range": {
+        "startLine": 39,
+        "startChar": 11,
+        "endLine": 39,
+        "endChar": 28
+      },
+      "revId": "70f99c31d1927586ec6912342aa15d9179e23eaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4984b78c_f2295e21",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 1
@@ -174,6 +342,30 @@
       "writtenOn": "2018-10-15T15:33:01Z",
       "side": 1,
       "message": "Better \"static const uint8_t device_id[DEVICE_ID_SIZE] \u003d {DEVICE_ID_FOR_TEST};\"",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 68
+      },
+      "revId": "70f99c31d1927586ec6912342aa15d9179e23eaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bda7fee5_5497d235",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-18T14:49:12Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "4984b78c_f2295e21",
       "range": {
         "startLine": 54,
         "startChar": 4,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "f0604742_a1970f24",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-18T14:49:12Z",
+      "side": 1,
+      "message": "The usage is very simple and consistent in all case:\n0: success\n1: failure\nI would leave as it is now.",
+      "parentUuid": "95be9ec3_dcdba60e",
+      "range": {
+        "startLine": 57,
+        "startChar": 15,
+        "endLine": 57,
+        "endChar": 16
+      },
+      "revId": "70f99c31d1927586ec6912342aa15d9179e23eaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3acdd73_539e28c7",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 1
@@ -226,6 +442,24 @@
     },
     {
       "key": {
+        "uuid": "9740e570_0908a50c",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-18T14:49:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3acdd73_539e28c7",
+      "revId": "70f99c31d1927586ec6912342aa15d9179e23eaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9cbc83a1_fb13375b",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 1
@@ -237,6 +471,30 @@
       "writtenOn": "2018-10-15T15:33:01Z",
       "side": 1,
       "message": "This sizeof is used in multiple places in this file. In my opinion, it is better to use a define for:\ne.g \"#define TLV_HEADER_SIZE sizeof(struct shared_data_tlv_header)\"",
+      "range": {
+        "startLine": 81,
+        "startChar": 33,
+        "endLine": 81,
+        "endChar": 70
+      },
+      "revId": "70f99c31d1927586ec6912342aa15d9179e23eaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3310e337_ce76c468",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-18T14:49:12Z",
+      "side": 1,
+      "message": "Define was added to bl2/include/tfm_boot_status.h:\n#define SHARED_DATA_HEADER_SIZE sizeof(struct shared_data_tlv_header)",
+      "parentUuid": "9cbc83a1_fb13375b",
       "range": {
         "startLine": 81,
         "startChar": 33,
@@ -272,6 +530,30 @@
     },
     {
       "key": {
+        "uuid": "4464ae06_889b6ead",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-18T14:49:12Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "d5e830ef_564d9dfd",
+      "range": {
+        "startLine": 83,
+        "startChar": 66,
+        "endLine": 83,
+        "endChar": 71
+      },
+      "revId": "70f99c31d1927586ec6912342aa15d9179e23eaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c46a733e_55bcb413",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 1
@@ -283,6 +565,30 @@
       "writtenOn": "2018-10-15T15:33:01Z",
       "side": 1,
       "message": "In my opinion better as follows:\n\n...\n   for(; tlv_curr \u003c tlv_end; tlv_curr +\u003d tlv_entry-\u003etlv_len)  {\n       tlv_entry \u003d (struct shared_data_tlv_entry *)tlv_curr;\n       if (tlv_entry-\u003etlv_minor_type \u003d\u003d minor_type) {\n            *tlv_ptr \u003d (uint8_t *)tlv_entry;\n            *tlv_len \u003d tlv_entry -\u003etlv_len;\n            return 0;\n        }\n    }\n\n    return 1;\n}\n\nThe variable \"found\" is not required in this case.",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 13
+      },
+      "revId": "70f99c31d1927586ec6912342aa15d9179e23eaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70f58cc7_0a64caee",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-18T14:49:12Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "c46a733e_55bcb413",
       "range": {
         "startLine": 86,
         "startChar": 0,
@@ -318,6 +624,30 @@
     },
     {
       "key": {
+        "uuid": "d884ae3e_4282ced8",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-18T14:49:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "929d78c2_c0b8eaf2",
+      "range": {
+        "startLine": 103,
+        "startChar": 32,
+        "endLine": 103,
+        "endChar": 50
+      },
+      "revId": "70f99c31d1927586ec6912342aa15d9179e23eaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d17b2676_fa31d4b7",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 1
@@ -329,6 +659,30 @@
       "writtenOn": "2018-10-15T15:33:01Z",
       "side": 1,
       "message": "const uint8_t *tlv_ptr",
+      "range": {
+        "startLine": 105,
+        "startChar": 32,
+        "endLine": 105,
+        "endChar": 49
+      },
+      "revId": "70f99c31d1927586ec6912342aa15d9179e23eaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dbe14895_beb27dd6",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-18T14:49:12Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "d17b2676_fa31d4b7",
       "range": {
         "startLine": 105,
         "startChar": 32,
@@ -364,6 +718,30 @@
     },
     {
       "key": {
+        "uuid": "d317dfbb_ec57e154",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-18T14:49:12Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "1feb20fe_e5753bf5",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 13
+      },
+      "revId": "70f99c31d1927586ec6912342aa15d9179e23eaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b3c0d14_ffba4d8b",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 1
@@ -375,6 +753,30 @@
       "writtenOn": "2018-10-15T15:33:01Z",
       "side": 1,
       "message": "const uint8_t *data",
+      "range": {
+        "startLine": 130,
+        "startChar": 31,
+        "endLine": 130,
+        "endChar": 44
+      },
+      "revId": "70f99c31d1927586ec6912342aa15d9179e23eaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd9f09e4_9375768c",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-18T14:49:12Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "5b3c0d14_ffba4d8b",
       "range": {
         "startLine": 130,
         "startChar": 31,
@@ -410,6 +812,30 @@
     },
     {
       "key": {
+        "uuid": "275a0432_c059ea45",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-18T14:49:12Z",
+      "side": 1,
+      "message": "Define was added to bl2/include/tfm_boot_status.h:\n#define SHARED_DATA_ENTRY_HEADER_SIZE sizeof(struct shared_data_tlv_entry)",
+      "parentUuid": "cae5c4c8_13c63022",
+      "range": {
+        "startLine": 142,
+        "startChar": 8,
+        "endLine": 142,
+        "endChar": 44
+      },
+      "revId": "70f99c31d1927586ec6912342aa15d9179e23eaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8f0f6b9_23564c6a",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 1
@@ -421,6 +847,30 @@
       "writtenOn": "2018-10-15T15:33:01Z",
       "side": 1,
       "message": "This calculation is used in different places (lines 141, 147 and 152). I think it would be better to use a variable for it.",
+      "range": {
+        "startLine": 147,
+        "startChar": 31,
+        "endLine": 147,
+        "endChar": 75
+      },
+      "revId": "70f99c31d1927586ec6912342aa15d9179e23eaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4086b50a_53c8dbca",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-18T14:49:12Z",
+      "side": 1,
+      "message": "Macro was added to bl2/include/tfm_boot_status.h:\n#define SHARED_DATA_ENTRY_SIZE(size) (size + SHARED_DATA_ENTRY_HEADER_SIZE)",
+      "parentUuid": "b8f0f6b9_23564c6a",
       "range": {
         "startLine": 147,
         "startChar": 31,
@@ -456,6 +906,30 @@
     },
     {
       "key": {
+        "uuid": "dae31d9e_d19896bf",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-18T14:49:12Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "d2a103ce_46854748",
+      "range": {
+        "startLine": 266,
+        "startChar": 27,
+        "endLine": 266,
+        "endChar": 49
+      },
+      "revId": "70f99c31d1927586ec6912342aa15d9179e23eaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e22434f3_649d515c",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 1
@@ -467,6 +941,30 @@
       "writtenOn": "2018-10-15T15:33:01Z",
       "side": 1,
       "message": "Missing blank line between these 2 lines.",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 35
+      },
+      "revId": "70f99c31d1927586ec6912342aa15d9179e23eaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f341b87_5085cc63",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-18T14:49:12Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "e22434f3_649d515c",
       "range": {
         "startLine": 272,
         "startChar": 0,
@@ -502,6 +1000,30 @@
     },
     {
       "key": {
+        "uuid": "92f8a2a2_64810470",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-18T14:49:12Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "c4ca379c_d2779e6b",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 50
+      },
+      "revId": "70f99c31d1927586ec6912342aa15d9179e23eaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7aaf4678_80ce0ef1",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 1
@@ -513,6 +1035,30 @@
       "writtenOn": "2018-10-15T15:33:01Z",
       "side": 1,
       "message": "Would not be better a more descriptive name? Maybe \"status_err\"",
+      "range": {
+        "startLine": 303,
+        "startChar": 22,
+        "endLine": 303,
+        "endChar": 26
+      },
+      "revId": "70f99c31d1927586ec6912342aa15d9179e23eaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5fa505c_13b9881b",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-18T14:49:12Z",
+      "side": 1,
+      "message": "Replaced to tfm_err",
+      "parentUuid": "7aaf4678_80ce0ef1",
       "range": {
         "startLine": 303,
         "startChar": 22,
@@ -548,6 +1094,30 @@
     },
     {
       "key": {
+        "uuid": "70fd15a9_7cd8b647",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-18T14:49:12Z",
+      "side": 1,
+      "message": "Replaced to attest_err",
+      "parentUuid": "54c1cc48_079f74d6",
+      "range": {
+        "startLine": 304,
+        "startChar": 26,
+        "endLine": 304,
+        "endChar": 29
+      },
+      "revId": "70f99c31d1927586ec6912342aa15d9179e23eaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b458bd8_ca8b4bb5",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 1
@@ -559,6 +1129,30 @@
       "writtenOn": "2018-10-15T15:33:01Z",
       "side": 1,
       "message": "Why the code use goto when it can be \"return PSA_ATTEST_ERR_INVALID_INPUT;\" directly?\n\nI cannot see any extra action performed before the return in this function.",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 314,
+        "endChar": 19
+      },
+      "revId": "70f99c31d1927586ec6912342aa15d9179e23eaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd3f507e_3e4b546a",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-18T14:49:12Z",
+      "side": 1,
+      "message": "The rational is behind to have one single return point of this function.",
+      "parentUuid": "9b458bd8_ca8b4bb5",
       "range": {
         "startLine": 314,
         "startChar": 0,
@@ -594,6 +1188,30 @@
     },
     {
       "key": {
+        "uuid": "6a30703f_9a242065",
+        "filename": "secure_fw/services/initial_attestation/manifest.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-18T14:49:12Z",
+      "side": 1,
+      "message": "Replaced to 0x00000103",
+      "parentUuid": "12d5970c_4eab293d",
+      "range": {
+        "startLine": 14,
+        "startChar": 9,
+        "endLine": 14,
+        "endChar": 19
+      },
+      "revId": "70f99c31d1927586ec6912342aa15d9179e23eaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b352e2a9_c2c2b2fc",
         "filename": "secure_fw/services/initial_attestation/manifest.yaml",
         "patchSetId": 1
@@ -605,6 +1223,24 @@
       "writtenOn": "2018-10-15T15:33:01Z",
       "side": 1,
       "message": "Missing \"tfm_attestation_secure_api.c\" file.",
+      "revId": "70f99c31d1927586ec6912342aa15d9179e23eaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b66a448d_bff2be29",
+        "filename": "secure_fw/services/initial_attestation/manifest.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-18T14:49:12Z",
+      "side": 1,
+      "message": "I consider that file is not part of the service, hence it is linked to unpriv section.",
+      "parentUuid": "b352e2a9_c2c2b2fc",
       "revId": "70f99c31d1927586ec6912342aa15d9179e23eaf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
@@ -634,6 +1270,30 @@
     },
     {
       "key": {
+        "uuid": "b92c1598_7104a351",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-18T14:49:12Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "eedc5217_effb29ab",
+      "range": {
+        "startLine": 19,
+        "startChar": 15,
+        "endLine": 19,
+        "endChar": 16
+      },
+      "revId": "70f99c31d1927586ec6912342aa15d9179e23eaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40993285_208102c4",
         "filename": "secure_fw/services/initial_attestation/tfm_attestation_secure_api.c",
         "patchSetId": 1
@@ -645,6 +1305,24 @@
       "writtenOn": "2018-10-15T15:33:01Z",
       "side": 1,
       "message": "This blank line is not necessary.",
+      "revId": "70f99c31d1927586ec6912342aa15d9179e23eaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b23b130_3f3d0951",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-18T14:49:12Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "40993285_208102c4",
       "revId": "70f99c31d1927586ec6912342aa15d9179e23eaf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
