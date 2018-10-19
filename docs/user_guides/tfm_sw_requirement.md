@@ -5,6 +5,7 @@ The currently supported compiler versions are:
 - ARM Compiler v6.7.1.
 - ARM Compiler v6.9.
 - GNU Arm compiler v6.3.1
+- GNU Arm compiler v7.3
 
 *Note* The ARM compiler is provided via Keil uVision v5.24.1 or DS-5 v5.27.1.
 
