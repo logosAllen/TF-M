@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "c9442594_4adb19f7",
+        "filename": "platform/ext/target/mps2/an519/armclang/mps2_an519_s.sct",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-10-19T12:59:26Z",
+      "side": 1,
+      "message": "I understand that this is out of scope for this change, but you basically just say a repo wide naming convention is missing. This is not critical, but already makes our life harder as we can not write a simple pattern here to select properly.\n\nI created a ticket to organize followup actions. See https://developer.trustedfirmware.org/T121",
+      "parentUuid": "eb5adb5c_c10fd884",
+      "range": {
+        "startLine": 108,
+        "startChar": 9,
+        "endLine": 108,
+        "endChar": 42
+      },
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "226e265d_988b9843",
         "filename": "platform/ext/target/mps2/an519/gcc/mps2_an519_s.ld",
         "patchSetId": 3
@@ -143,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "50163669_1de5151b",
+        "filename": "platform/ext/target/mps2/an519/gcc/mps2_an519_s.ld",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-10-19T12:59:26Z",
+      "side": 1,
+      "message": "Do we have a ticket about this somewhere? We shall save this requirement somewhere to avoid forgetting it.",
+      "parentUuid": "84722873_c746d785",
+      "range": {
+        "startLine": 294,
+        "startChar": 1,
+        "endLine": 302,
+        "endChar": 54
+      },
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4873be4d_25fc8ede",
         "filename": "test/CMakeLists.txt",
         "patchSetId": 3
@@ -172,6 +220,24 @@
       "side": 1,
       "message": "I have not tested to set this to false. To be honest I just followed the pattern to be consistent. \n\nBut as I see the rational behind that this is just a switch to decide which service\u0027s test to run. \n\nThe services will be part of the S binary anyway, these switches just turn on/off test suite per service.  \n\nI.E: It gives you an option to run configRegression test, but turn off SST, because in some cases it takes too long to run.",
       "parentUuid": "4873be4d_25fc8ede",
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ac5b8958_88d0d9b2",
+        "filename": "test/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-10-19T12:59:26Z",
+      "side": 1,
+      "message": "Ok, thanks for clarifying.",
+      "parentUuid": "4919c14e_b9d6890f",
       "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
@@ -213,6 +279,24 @@
     },
     {
       "key": {
+        "uuid": "6b62e190_7a273baf",
+        "filename": "test/framework/non_secure_suites.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-10-19T12:59:26Z",
+      "side": 1,
+      "message": "Ok, I was not specific enough. What I am worried about is the \"modular\" structure of TF-M tests, which seem to be broken or at least limited. \nBut clearing this is out of scope for this change. Since you know the structure better, can you please create a maniphest ticket based on which the team can clean up this in the future?",
+      "parentUuid": "1615206c_8a6152c9",
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac2f3237_7bc1a958",
         "filename": "test/framework/test_framework.c",
         "patchSetId": 3
@@ -242,6 +326,24 @@
       "side": 1,
       "message": "This is funny, because it was cause a crash :)\n\nThe \"\\r\\n\" literal was placed in a section which was not accessible by SECURE_TEST_SERVICE and it caused a memmanage fault.\n\nSo the frequent string literals can cause a headache later on.",
       "parentUuid": "ac2f3237_7bc1a958",
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94076774_3245df9a",
+        "filename": "test/framework/test_framework.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-10-19T12:59:26Z",
+      "side": 1,
+      "message": "For me it seems this may need more work. Can you please create a maniphest ticket?",
+      "parentUuid": "e82f6a33_91d7bc69",
       "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
@@ -283,6 +385,24 @@
     },
     {
       "key": {
+        "uuid": "3395c1b8_eae78a48",
+        "filename": "test/suites/attestation/non_secure/attestation_ns_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-10-19T12:59:26Z",
+      "side": 1,
+      "message": "May I kindly ask you to capture this info in a comment? Would it be possible to use a doxygen comment for this? ;)",
+      "parentUuid": "286950c5_65045db2",
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d605430_93f26739",
         "filename": "test/suites/attestation/non_secure/attestation_ns_interface_testsuite.c",
         "patchSetId": 3
@@ -312,6 +432,24 @@
       "side": 1,
       "message": "Due to followed pattern in other test suites.",
       "parentUuid": "6d605430_93f26739",
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cea60249_523d81fa",
+        "filename": "test/suites/attestation/non_secure/attestation_ns_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-10-19T12:59:26Z",
+      "side": 1,
+      "message": "So you want to fix it everywhere? I really appreciate your enthusiasm :)\nSo wasting RAM on newer changing data is wrong. i suggest braking the bad pattern and fixing this. Also please create a ticket to fix other test files in the future.",
+      "parentUuid": "e8beeecd_4f06a999",
       "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
@@ -353,6 +491,30 @@
       "side": 1,
       "message": "I guess it is a quite common pattern to return 0 in case of success and return something else in case of fault.\n\nCan cause the implicit conversation of signed 1 to unsigned 1 any issue?",
       "parentUuid": "0f39fce0_8704a01e",
+      "range": {
+        "startLine": 44,
+        "startChar": 15,
+        "endLine": 44,
+        "endChar": 16
+      },
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "468fa987_315893b1",
+        "filename": "test/suites/attestation/non_secure/attestation_ns_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-10-19T12:59:26Z",
+      "side": 1,
+      "message": "You may get annoying MISRA warnings for these (implicit type conversion) \"problems\".\n\nAlso let me put a line from coding_guide.md here: \"Use enumeration for error codes to keep the code readable.\" \n\nSome functions return 1 for success and others 1 for an error. If you use enums then the reader don\u0027t have to understand your function to see where it is returning an error and where a success. \nFor this specific function the header comment says nothing about this. \n\nWhen it comes to boolean return values, the TF-M project shall define a standard for that, and enforce a consistent pattern (like all functions with a bool return type shall return \"is failed\" status). Also the project shall have a definition for the TFM_SUCCESS and the TFM_FAILURE (or similar) values globally. (Not in scope for this change.)\n\nUsing bool for the return type makes clear from the function signature what you can expect. So no need to lookup any enum values. \n\nOf course missing all this will not result in incorrect operation and thus might be annoying. Still it affects the quality of the code.",
+      "parentUuid": "411630b3_887a89e1",
       "range": {
         "startLine": 44,
         "startChar": 15,
@@ -634,6 +796,30 @@
     },
     {
       "key": {
+        "uuid": "8afecc0b_bbe91691",
+        "filename": "test/suites/attestation/non_secure/attestation_ns_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-10-19T12:59:26Z",
+      "side": 1,
+      "message": "Ok. At line 48 you use a different pattern... :)",
+      "parentUuid": "24e5d4c5_c6a879ed",
+      "range": {
+        "startLine": 113,
+        "startChar": 58,
+        "endLine": 113,
+        "endChar": 74
+      },
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04c349e8_0afc5209",
         "filename": "test/suites/attestation/non_secure/attestation_ns_interface_testsuite.c",
         "patchSetId": 3
@@ -663,6 +849,24 @@
       "side": 1,
       "message": "There is no such a macro. Same pattern used all test suit.",
       "parentUuid": "04c349e8_0afc5209",
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b4ba6ee_18c2b92b",
+        "filename": "test/suites/attestation/non_secure/attestation_ns_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-10-19T12:59:26Z",
+      "side": 1,
+      "message": "Ok.",
+      "parentUuid": "0d1d9a9a_5576be40",
       "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
@@ -704,6 +908,30 @@
       "side": 1,
       "message": "Fixed.\n\nIs there any difference between 0 and NULL?",
       "parentUuid": "04bb0374_1258c439",
+      "range": {
+        "startLine": 201,
+        "startChar": 48,
+        "endLine": 201,
+        "endChar": 52
+      },
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f65028b_d91d66b3",
+        "filename": "test/suites/attestation/non_secure/attestation_ns_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-10-19T12:59:26Z",
+      "side": 1,
+      "message": "NULL is usually defined as a pointer type. Otherwise they are the same. Still using NULL makes the code more readable because you know for the first sight, that the value is a null pointer value. Some architectures might have a dedicated type for pointers and in this case 0 and NULL might be quite different.",
+      "parentUuid": "bbf763f7_4d9ccae4",
       "range": {
         "startLine": 201,
         "startChar": 48,
@@ -833,6 +1061,30 @@
       "side": 1,
       "message": "No pattern. The reason to avoid to 80 character rule violation.\n\nI think with this line breaking it is more readable than brake the line at the function parameter list.",
       "parentUuid": "6497c123_098a6d51",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 4
+      },
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ecbf3bbf_b06dc217",
+        "filename": "test/suites/attestation/non_secure/attestation_ns_tests.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-10-19T12:59:26Z",
+      "side": 1,
+      "message": "Ahh I see. My gerrit configuration was incorrect (100 columns).",
+      "parentUuid": "0619aaa9_7690e89c",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -1080,6 +1332,30 @@
     },
     {
       "key": {
+        "uuid": "ec7ab744_9e598a4f",
+        "filename": "test/suites/attestation/secure/attestation_s_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-10-19T12:59:26Z",
+      "side": 1,
+      "message": "Because you are doing integer arithmetic on an an un-typed address here. (Whatever token_buf is, you want to get a byte offset relative to it\u0027s start address). If you use uint8_t you still do pointer arithmetic and use the fact that uint8_t has the size of one byte. So the result is correct. But casting the address value to an integer and increasing that is more close to what you try to do. When you read the code, you don\u0027t have to understand pointer arithmetic, nor have to know how big uint8_t is. And for storing a pointer value in an integer the standard defines uintptr_t.\nSmall difference I know, and the behavior of the two versions will be the same but still the uintptr_t based version is better.",
+      "parentUuid": "81565143_0d54fd86",
+      "range": {
+        "startLine": 53,
+        "startChar": 15,
+        "endLine": 53,
+        "endChar": 55
+      },
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d21408d_87c5ebfd",
         "filename": "test/suites/attestation/secure/attestation_s_interface_testsuite.c",
         "patchSetId": 3
@@ -1115,6 +1391,30 @@
       "side": 1,
       "message": "Why it is wrong?",
       "parentUuid": "5d21408d_87c5ebfd",
+      "range": {
+        "startLine": 62,
+        "startChar": 29,
+        "endLine": 62,
+        "endChar": 36
+      },
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e471193_7bf873ee",
+        "filename": "test/suites/attestation/secure/attestation_s_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-10-19T12:59:26Z",
+      "side": 1,
+      "message": "Looking closer now, (you are writing a return value) an uint8_t * cast would  be needed anyway, so unitptr_t would just add unnecessary complexity.\nPlease ignore this one.",
+      "parentUuid": "43b8bae1_0026f9f5",
       "range": {
         "startLine": 62,
         "startChar": 29,
@@ -1256,6 +1556,24 @@
     },
     {
       "key": {
+        "uuid": "5ba3dbb4_1b015ff0",
+        "filename": "test/suites/attestation/secure/attestation_s_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-10-19T12:59:26Z",
+      "side": 1,
+      "message": "The attestation service should define an API for communication with the boot-loader. Same is true for the tests. The the service and the test would not depend on the boot-loader, but on the API functions implemented by any boot-loader. \n\nWhat do you think, is this possible?",
+      "parentUuid": "58eb8b97_0bf92fdd",
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eac15db4_9ae62e83",
         "filename": "test/suites/attestation/secure/attestation_s_interface_testsuite.c",
         "patchSetId": 3
@@ -1332,6 +1650,24 @@
       "side": 1,
       "message": "Attestation service fails to init if there is no MCUBoot or any bootloader which provides the data in the required format.\n\nNo reason to test without MCUBoot. It can be done, but all attestation test case will fail.\n\nGood question how to support testing without BL2 in automated test environment? Should we make an exception in this case that it is still OK if just attestation test fails?",
       "parentUuid": "d3e2ced0_bfeba935",
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcde084a_884f1676",
+        "filename": "test/suites/attestation/secure/attestation_s_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-10-19T12:59:26Z",
+      "side": 1,
+      "message": "If we would have the API I mentioned, then the attestation service test could be tested with a reference implementation of that API when there is not BL2. The reference implementation would also serve as a \"template\" or example or piece documentation to show how the API need to be implemented.\n\nAlso why is the attestation service depending so strong on the BL? Why shall I be unable to get attestation data from a device which has not BL? Is this due to some PSA requirement?",
+      "parentUuid": "c468f5ec_c2740eda",
       "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
