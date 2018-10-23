@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de8c68ff_175d0346",
+        "filename": "secure_fw/services/initial_attestation/attestation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-10-23T10:00:16Z",
+      "side": 1,
+      "message": "Missing blank line between these 2 lines.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 3
+      },
+      "revId": "3cb2888262451f93b128dbb7f98d6e66613d2e74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d2fb26d2_c5e32fc1",
+        "filename": "secure_fw/services/initial_attestation/attestation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-10-23T10:00:16Z",
+      "side": 1,
+      "message": "Should in_vec and out_vec be const if they are input arguments?",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 67
+      },
+      "revId": "3cb2888262451f93b128dbb7f98d6e66613d2e74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4ee642e_e5617c53",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-10-23T10:00:16Z",
+      "side": 1,
+      "message": "This blank line is not needed base on the pattern used in line 260 onwards.",
+      "revId": "3cb2888262451f93b128dbb7f98d6e66613d2e74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8a83d0a3_b6dc70d0",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-10-23T10:00:16Z",
+      "side": 1,
+      "message": "Missing blank line between these 2 lines.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 34
+      },
+      "revId": "3cb2888262451f93b128dbb7f98d6e66613d2e74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ac15f671_86ff158a",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-10-23T10:00:16Z",
+      "side": 1,
+      "message": "Should the code use uint32_t/uint16_t instead of size_t to be aligned with the coding rules?",
+      "range": {
+        "startLine": 54,
+        "startChar": 39,
+        "endLine": 54,
+        "endChar": 45
+      },
+      "revId": "3cb2888262451f93b128dbb7f98d6e66613d2e74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24163a07_cfa80b46",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-10-23T10:00:16Z",
+      "side": 1,
+      "message": "FixMe: Boot seed must be provided by platform service and ported per target platform.",
+      "range": {
+        "startLine": 56,
+        "startChar": 7,
+        "endLine": 57,
+        "endChar": 23
+      },
+      "revId": "3cb2888262451f93b128dbb7f98d6e66613d2e74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05ee947a_ca166e2c",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-10-23T10:00:16Z",
+      "side": 1,
+      "message": "It identifies ...",
+      "range": {
+        "startLine": 71,
+        "startChar": 75,
+        "endLine": 72,
+        "endChar": 18
+      },
+      "revId": "3cb2888262451f93b128dbb7f98d6e66613d2e74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5d51094c_d22149b2",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-10-23T10:00:16Z",
+      "side": 1,
+      "message": "... Returns 0 on success. Otherwise, 1.\n\nThe same to other functions.",
+      "range": {
+        "startLine": 79,
+        "startChar": 11,
+        "endLine": 79,
+        "endChar": 31
+      },
+      "revId": "3cb2888262451f93b128dbb7f98d6e66613d2e74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "126ced8e_02156313",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-10-23T10:00:16Z",
+      "side": 1,
+      "message": "FixMe: Boot seed must be provided by platform service and ported per target platform.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 23
+      },
+      "revId": "3cb2888262451f93b128dbb7f98d6e66613d2e74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
