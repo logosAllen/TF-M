@@ -154,6 +154,29 @@
     },
     {
       "key": {
+        "uuid": "23db8c7e_21439294",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-10-24T13:51:29Z",
+      "side": 1,
+      "message": "... size ... , to be consistent with the variable name?",
+      "range": {
+        "startLine": 49,
+        "startChar": 33,
+        "endLine": 49,
+        "endChar": 39
+      },
+      "revId": "3cb2888262451f93b128dbb7f98d6e66613d2e74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac15f671_86ff158a",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 3
@@ -189,6 +212,30 @@
       "side": 1,
       "message": "Good question...the same was my original intention, but then I checked the crypto API, where size_t is widely used.\n\nsize_t and bool are also standard types in C. \n\nOur coding guideline is not clear enough:\n\"Use standard types e.g. `uint32_t`, `uint16_t`, `uint8_t`, `int32_t` etc.\"",
       "parentUuid": "ac15f671_86ff158a",
+      "range": {
+        "startLine": 54,
+        "startChar": 39,
+        "endLine": 54,
+        "endChar": 45
+      },
+      "revId": "3cb2888262451f93b128dbb7f98d6e66613d2e74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "097a9efe_ea872aa7",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-10-24T13:51:29Z",
+      "side": 1,
+      "message": "I guess the rule refers the use of standard types where the type size is fixed. That is why the examples are uint32_t, int32_t, etc; rather than unsigned int, int, etc.\n\nHowever, this file uses different types for sizes and/or lengths. So, in some cases it uses size_t (line 54) or uint16_t (line 151) or uint32_t (line 153). What is the reason for it?",
+      "parentUuid": "94febf9b_d6e2f3c1",
       "range": {
         "startLine": 54,
         "startChar": 39,
@@ -295,6 +342,29 @@
     },
     {
       "key": {
+        "uuid": "3e9e62d3_4078891c",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-10-24T13:51:29Z",
+      "side": 1,
+      "message": "... size ... , to be consistent with the variable name?",
+      "range": {
+        "startLine": 76,
+        "startChar": 33,
+        "endLine": 76,
+        "endChar": 39
+      },
+      "revId": "3cb2888262451f93b128dbb7f98d6e66613d2e74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d51094c_d22149b2",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 3
@@ -382,6 +452,29 @@
         "startChar": 0,
         "endLine": 84,
         "endChar": 23
+      },
+      "revId": "3cb2888262451f93b128dbb7f98d6e66613d2e74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2cf557c2_cd69496d",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-10-24T13:51:29Z",
+      "side": 1,
+      "message": "Length ..., to be consistent with the variable name?",
+      "range": {
+        "startLine": 102,
+        "startChar": 26,
+        "endLine": 102,
+        "endChar": 30
       },
       "revId": "3cb2888262451f93b128dbb7f98d6e66613d2e74",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
