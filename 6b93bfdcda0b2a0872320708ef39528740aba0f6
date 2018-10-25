@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6d59aa99_86685dde",
+        "filename": "platform/ext/target/musca_a/partition/region_defs.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-25T07:27:22Z",
+      "side": 1,
+      "message": "This modification is a result of a rebase.\n\nThe change was introduced due to this issue:\nhttps://developer.trustedfirmware.org/T119\n\nThe fix already merged to master:\nhttps://review.trustedfirmware.org/#/c/315/\n\nMore memory is allocated for S world is test suites are executed. The original 64KB of memory was not enough if regression test is built.",
+      "parentUuid": "4ca3740f_517222c5",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 6
+      },
+      "revId": "6b93bfdcda0b2a0872320708ef39528740aba0f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09535483_57cd66db",
         "filename": "platform/ext/target/musca_a/partition/region_defs.h",
         "patchSetId": 9
