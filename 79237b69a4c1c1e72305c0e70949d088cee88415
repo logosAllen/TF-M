@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d4fa568d_d2c35446",
+        "filename": "test/suites/attestation/secure/attestation_s_interface_testsuite.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-25T12:23:39Z",
+      "side": 1,
+      "message": "Ok, I changed to avoid the usage of \"found\" variable.",
+      "parentUuid": "6b7aa0c2_08436cdb",
+      "revId": "79237b69a4c1c1e72305c0e70949d088cee88415",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b4aef23_110e6ebb",
         "filename": "test/suites/attestation/secure/attestation_s_interface_testsuite.c",
         "patchSetId": 4
@@ -30,6 +48,30 @@
       "writtenOn": "2018-10-19T12:59:26Z",
       "side": 1,
       "message": "This should be either /** or /*!",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 2
+      },
+      "revId": "79237b69a4c1c1e72305c0e70949d088cee88415",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63359ebf_8a5b9454",
+        "filename": "test/suites/attestation/secure/attestation_s_interface_testsuite.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-25T12:23:39Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "1b4aef23_110e6ebb",
       "range": {
         "startLine": 147,
         "startChar": 0,
