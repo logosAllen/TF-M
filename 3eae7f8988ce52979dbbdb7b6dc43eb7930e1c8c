@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "193601cb_b7ab403c",
+        "filename": "platform/ext/target/mps2/an519/armclang/mps2_an519_s.sct",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-25T12:23:39Z",
+      "side": 1,
+      "message": "Ok, thanks for creating the ticket.",
+      "parentUuid": "c9442594_4adb19f7",
+      "range": {
+        "startLine": 108,
+        "startChar": 9,
+        "endLine": 108,
+        "endChar": 42
+      },
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "226e265d_988b9843",
         "filename": "platform/ext/target/mps2/an519/gcc/mps2_an519_s.ld",
         "patchSetId": 3
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "Do we have a ticket about this somewhere? We shall save this requirement somewhere to avoid forgetting it.",
       "parentUuid": "84722873_c746d785",
+      "range": {
+        "startLine": 294,
+        "startChar": 1,
+        "endLine": 302,
+        "endChar": 54
+      },
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76b52535_773bdde3",
+        "filename": "platform/ext/target/mps2/an519/gcc/mps2_an519_s.ld",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-25T12:23:39Z",
+      "side": 1,
+      "message": "https://developer.trustedfirmware.org/T125",
+      "parentUuid": "50163669_1de5151b",
       "range": {
         "startLine": 294,
         "startChar": 1,
@@ -350,6 +398,24 @@
     },
     {
       "key": {
+        "uuid": "667f92f4_d326f6e7",
+        "filename": "test/framework/test_framework.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-25T12:23:39Z",
+      "side": 1,
+      "message": "https://developer.trustedfirmware.org/T124",
+      "parentUuid": "94076774_3245df9a",
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23144617_721cc612",
         "filename": "test/suites/attestation/non_secure/attestation_ns_interface_testsuite.c",
         "patchSetId": 3
@@ -403,6 +469,24 @@
     },
     {
       "key": {
+        "uuid": "73c45be6_adcade41",
+        "filename": "test/suites/attestation/non_secure/attestation_ns_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-25T12:23:39Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "3395c1b8_eae78a48",
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d605430_93f26739",
         "filename": "test/suites/attestation/non_secure/attestation_ns_interface_testsuite.c",
         "patchSetId": 3
@@ -450,6 +534,24 @@
       "side": 1,
       "message": "So you want to fix it everywhere? I really appreciate your enthusiasm :)\nSo wasting RAM on newer changing data is wrong. i suggest braking the bad pattern and fixing this. Also please create a ticket to fix other test files in the future.",
       "parentUuid": "e8beeecd_4f06a999",
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31db2089_27e7d943",
+        "filename": "test/suites/attestation/non_secure/attestation_ns_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-25T12:23:39Z",
+      "side": 1,
+      "message": "https://developer.trustedfirmware.org/T126",
+      "parentUuid": "cea60249_523d81fa",
       "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
@@ -515,6 +617,30 @@
       "side": 1,
       "message": "You may get annoying MISRA warnings for these (implicit type conversion) \"problems\".\n\nAlso let me put a line from coding_guide.md here: \"Use enumeration for error codes to keep the code readable.\" \n\nSome functions return 1 for success and others 1 for an error. If you use enums then the reader don\u0027t have to understand your function to see where it is returning an error and where a success. \nFor this specific function the header comment says nothing about this. \n\nWhen it comes to boolean return values, the TF-M project shall define a standard for that, and enforce a consistent pattern (like all functions with a bool return type shall return \"is failed\" status). Also the project shall have a definition for the TFM_SUCCESS and the TFM_FAILURE (or similar) values globally. (Not in scope for this change.)\n\nUsing bool for the return type makes clear from the function signature what you can expect. So no need to lookup any enum values. \n\nOf course missing all this will not result in incorrect operation and thus might be annoying. Still it affects the quality of the code.",
       "parentUuid": "411630b3_887a89e1",
+      "range": {
+        "startLine": 44,
+        "startChar": 15,
+        "endLine": 44,
+        "endChar": 16
+      },
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8839ef07_bbd79d59",
+        "filename": "test/suites/attestation/non_secure/attestation_ns_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-25T12:23:39Z",
+      "side": 1,
+      "message": "I updated the comment to make it clear:\n\n\\return Returns 0 on success. Otherwise, 1.",
+      "parentUuid": "468fa987_315893b1",
       "range": {
         "startLine": 44,
         "startChar": 15,
@@ -808,6 +934,30 @@
       "side": 1,
       "message": "Ok. At line 48 you use a different pattern... :)",
       "parentUuid": "24e5d4c5_c6a879ed",
+      "range": {
+        "startLine": 113,
+        "startChar": 58,
+        "endLine": 113,
+        "endChar": 74
+      },
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77663c0e_84fd6d1f",
+        "filename": "test/suites/attestation/non_secure/attestation_ns_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-25T12:23:39Z",
+      "side": 1,
+      "message": "Pattern at line 48 was changed to be consistent",
+      "parentUuid": "8afecc0b_bbe91691",
       "range": {
         "startLine": 113,
         "startChar": 58,
@@ -1191,6 +1341,30 @@
     },
     {
       "key": {
+        "uuid": "37140656_5d7931aa",
+        "filename": "test/suites/attestation/secure/attestation_s_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-25T12:23:39Z",
+      "side": 1,
+      "message": "https://developer.trustedfirmware.org/T126",
+      "parentUuid": "43dda140_cc58240b",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 13
+      },
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "744df5c3_4f3c7da7",
         "filename": "test/suites/attestation/secure/attestation_s_interface_testsuite.c",
         "patchSetId": 3
@@ -1285,6 +1459,30 @@
     },
     {
       "key": {
+        "uuid": "8055e16b_d15c9fa0",
+        "filename": "test/suites/attestation/secure/attestation_s_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-25T12:23:39Z",
+      "side": 1,
+      "message": "I updated the comment to make it clear:\n\\return Returns 0 on success. Otherwise, 1.",
+      "parentUuid": "872504f0_768b70cb",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 15
+      },
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4b7d2c8_ba1b7224",
         "filename": "test/suites/attestation/secure/attestation_s_interface_testsuite.c",
         "patchSetId": 3
@@ -1356,6 +1554,30 @@
     },
     {
       "key": {
+        "uuid": "20f4086f_b0d9bf3d",
+        "filename": "test/suites/attestation/secure/attestation_s_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-25T12:23:39Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "ec7ab744_9e598a4f",
+      "range": {
+        "startLine": 53,
+        "startChar": 15,
+        "endLine": 53,
+        "endChar": 55
+      },
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d21408d_87c5ebfd",
         "filename": "test/suites/attestation/secure/attestation_s_interface_testsuite.c",
         "patchSetId": 3
@@ -1415,6 +1637,30 @@
       "side": 1,
       "message": "Looking closer now, (you are writing a return value) an uint8_t * cast would  be needed anyway, so unitptr_t would just add unnecessary complexity.\nPlease ignore this one.",
       "parentUuid": "43b8bae1_0026f9f5",
+      "range": {
+        "startLine": 62,
+        "startChar": 29,
+        "endLine": 62,
+        "endChar": 36
+      },
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24cd5cc4_10ea2811",
+        "filename": "test/suites/attestation/secure/attestation_s_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-25T12:23:39Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "6e471193_7bf873ee",
       "range": {
         "startLine": 62,
         "startChar": 29,
@@ -1574,6 +1820,24 @@
     },
     {
       "key": {
+        "uuid": "a34a708b_4090979f",
+        "filename": "test/suites/attestation/secure/attestation_s_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-25T12:23:39Z",
+      "side": 1,
+      "message": "The API to exchange data b/w BL and runtime exists. You can find it here:\nhttps://review.trustedfirmware.org/#/c/273/\nhttps://review.trustedfirmware.org/#/c/274/",
+      "parentUuid": "5ba3dbb4_1b015ff0",
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eac15db4_9ae62e83",
         "filename": "test/suites/attestation/secure/attestation_s_interface_testsuite.c",
         "patchSetId": 3
@@ -1668,6 +1932,24 @@
       "side": 1,
       "message": "If we would have the API I mentioned, then the attestation service test could be tested with a reference implementation of that API when there is not BL2. The reference implementation would also serve as a \"template\" or example or piece documentation to show how the API need to be implemented.\n\nAlso why is the attestation service depending so strong on the BL? Why shall I be unable to get attestation data from a device which has not BL? Is this due to some PSA requirement?",
       "parentUuid": "c468f5ec_c2740eda",
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b36b258_caff2b21",
+        "filename": "test/suites/attestation/secure/attestation_s_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-25T12:23:39Z",
+      "side": 1,
+      "message": "Yes, this is a PSA requirements in trusted boot and firmware update specification.\nBootloader must measure (calculates its hash) the SW components and provide this info to the runtime firmware.\nThe API to exchange data b/w BL and runtime exists. You can find it here:\nhttps://review.trustedfirmware.org/#/c/273/\nhttps://review.trustedfirmware.org/#/c/274/\n\nIn the test case I deliberately not using this API to get the image hash value, because I also want to test that the data is propagated properly in this path: BL2  -\u003e TF-M core  -\u003e Attestation service -\u003e Test service receives it int he token.\n\nSo I use an other way - direct access to image manifest - to retrieve the same hash value and compare them.",
+      "parentUuid": "fcde084a_884f1676",
       "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
