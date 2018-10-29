@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2bdb3846_ef40a99e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-10-29T16:37:50Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "f49f2038_7f1cdce6",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 57
+      },
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa0d282c_c01a56eb",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2018-10-26T15:49:07Z",
       "side": 1,
       "message": "pls. use a space: \"- Adds...\"",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 6
+      },
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b17d7c3_54fc9c45",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-10-29T16:37:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa0d282c_c01a56eb",
       "range": {
         "startLine": 12,
         "startChar": 2,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "15b3eba3_f871e2d4",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-10-29T16:37:50Z",
+      "side": 1,
+      "message": "File should be consistent now",
+      "parentUuid": "951c4769_1c0ea6e8",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 7
+      },
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72b3c112_ef4bec11",
         "filename": "ConfigRegressionTfmLevel3.cmake",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "eb540744_cee4d978",
+        "filename": "ConfigRegressionTfmLevel3.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-10-29T16:37:50Z",
+      "side": 1,
+      "message": "Core test has MPS2-specific code in it, so no Musca boards can run it",
+      "parentUuid": "72b3c112_ef4bec11",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 81
+      },
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97904210_1696be6a",
         "filename": "docs/user_guides/tfm_integration_guide.md",
         "patchSetId": 3
@@ -105,6 +201,30 @@
       "writtenOn": "2018-10-26T15:49:07Z",
       "side": 1,
       "message": "In most place we refer to it as Musca A. Here Musca A1 is used and the rest of the .md files.\n\nAs I know there won\u0027t me more board in A series.\n\nCould you clarify this?",
+      "range": {
+        "startLine": 15,
+        "startChar": 6,
+        "endLine": 15,
+        "endChar": 11
+      },
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "003ac1f3_1749880b",
+        "filename": "docs/user_guides/tfm_integration_guide.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-10-29T16:37:50Z",
+      "side": 1,
+      "message": "I think \"Musca-A\" is the official name, used in the TRM and on Arm Developer. I\u0027ll create a ticket to make these consistent.",
+      "parentUuid": "97904210_1696be6a",
       "range": {
         "startLine": 15,
         "startChar": 6,
@@ -163,6 +283,54 @@
     },
     {
       "key": {
+        "uuid": "8b3b501c_135d7b8b",
+        "filename": "docs/user_guides/tfm_secure_boot.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-10-29T16:37:50Z",
+      "side": 1,
+      "message": "Just not tested, but with some minor changes to the platform files I have no-swap firmware upgrade and no-BL2 working, so I\u0027ve updated this patch.",
+      "parentUuid": "d4a908d9_400ffc4b",
+      "range": {
+        "startLine": 133,
+        "startChar": 23,
+        "endLine": 133,
+        "endChar": 27
+      },
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c743fd2_ff2a1ab1",
+        "filename": "docs/user_guides/tfm_secure_boot.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-10-29T16:37:50Z",
+      "side": 1,
+      "message": "as above",
+      "parentUuid": "fe23f634_ac810477",
+      "range": {
+        "startLine": 133,
+        "startChar": 71,
+        "endLine": 133,
+        "endChar": 76
+      },
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4d836d6_04a08a31",
         "filename": "docs/user_guides/tfm_sw_requirement.md",
         "patchSetId": 3
@@ -174,6 +342,30 @@
       "writtenOn": "2018-10-26T15:49:07Z",
       "side": 1,
       "message": "We have this scripts, which can concatenate binaries:\nbl2/ext/mcuboot/scripts/assembly.py\n\nWould it be worth to enhance that script to create the mcuboot + tfm_signed  binary? Then we can reduce the dependencies on external tools and reduce the build steps.\n\nA *.bin file also can be programmed by DAPLink. It might take less time than programming the .hex.",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 44
+      },
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64c57740_98e9b114",
+        "filename": "docs/user_guides/tfm_sw_requirement.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-10-29T16:37:50Z",
+      "side": 1,
+      "message": "Yep, I think that\u0027s a good idea, I\u0027ll create a ticket. I did try a generating a .bin with srec_cat, which worked fine but took exactly the same amount of time as the .hex.",
+      "parentUuid": "a4d836d6_04a08a31",
       "range": {
         "startLine": 33,
         "startChar": 1,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "8efce7b4_e2958f52",
+        "filename": "platform/ext/musca_b1.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-10-29T16:37:50Z",
+      "side": 1,
+      "message": "Coding style says \"Use 4 spaces indentation. No tabs\" but also \"if existing code in the file\nviolates listed coding style rules then it is better to follow existing style\nin the file\". As this is a new file, I\u0027ve used spaces",
+      "parentUuid": "d2b28a55_f4f9c65d",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 11
+      },
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b02a715_499b53f8",
         "filename": "platform/ext/target/musca_b1/CMSIS_Driver/Config/RTE_Device.h",
         "patchSetId": 3
@@ -220,6 +436,30 @@
       "writtenOn": "2018-10-26T15:49:07Z",
       "side": 1,
       "message": "Should be: __RTE_DEVICE_H__ ?",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 22
+      },
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9055f489_c12c7911",
+        "filename": "platform/ext/target/musca_b1/CMSIS_Driver/Config/RTE_Device.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-10-29T16:37:50Z",
+      "side": 1,
+      "message": "Done. Also corrected PPC devices (although it doesn\u0027t make much difference as we don\u0027t yet use the PPC drivers)",
+      "parentUuid": "9b02a715_499b53f8",
       "range": {
         "startLine": 19,
         "startChar": 8,
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "78c535b8_79d72d47",
+        "filename": "platform/ext/target/musca_b1/CMSIS_Driver/Driver_Flash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-10-29T16:37:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea3f2005_1d6614fe",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69299060_8175690a",
         "filename": "platform/ext/target/musca_b1/CMSIS_Driver/Driver_MPC.c",
         "patchSetId": 3
@@ -266,6 +530,30 @@
       "writtenOn": "2018-10-26T15:49:07Z",
       "side": 1,
       "message": "more than 80 character, occurs several place in this file\n\nCould you fix the same files in other target folder?",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 96
+      },
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53d8bc56_ef0f801c",
+        "filename": "platform/ext/target/musca_b1/CMSIS_Driver/Driver_MPC.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-10-29T16:37:50Z",
+      "side": 1,
+      "message": "Done, will do other platforms in another commit",
+      "parentUuid": "69299060_8175690a",
       "range": {
         "startLine": 82,
         "startChar": 0,
@@ -301,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "13a026f3_45ec0090",
+        "filename": "platform/ext/target/musca_b1/CMSIS_Driver/Driver_USART.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-10-29T16:37:50Z",
+      "side": 1,
+      "message": "Done, will do other platforms in another commit",
+      "parentUuid": "3bcab74e_f7019b42",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 85
+      },
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ef20c1d_468d975b",
         "filename": "platform/ext/target/musca_b1/Device/Include/cmsis.h",
         "patchSetId": 3
@@ -312,6 +624,30 @@
       "writtenOn": "2018-10-26T15:49:07Z",
       "side": 1,
       "message": "2017? Should it be only 2018?\n\nIs it copied from Musca A file?",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73338a92_abcd550e",
+        "filename": "platform/ext/target/musca_b1/Device/Include/cmsis.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-10-29T16:37:50Z",
+      "side": 1,
+      "message": "It is copied and modified from the Musca-A file, which has a creation date of 2017",
+      "parentUuid": "1ef20c1d_468d975b",
       "range": {
         "startLine": 2,
         "startChar": 17,
@@ -347,6 +683,30 @@
     },
     {
       "key": {
+        "uuid": "1c663b47_f641ec21",
+        "filename": "platform/ext/target/musca_b1/Device/Include/platform_regs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-10-29T16:37:50Z",
+      "side": 1,
+      "message": "Musca-A is wrong, going by the TRMs. I\u0027ll fix it in another patch",
+      "parentUuid": "e5626266_49f1615d",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 32
+      },
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eef275a5_3e417902",
         "filename": "platform/ext/target/musca_b1/Device/Include/platform_retarget.h",
         "patchSetId": 3
@@ -358,6 +718,30 @@
       "writtenOn": "2018-10-26T15:49:07Z",
       "side": 1,
       "message": "Should be only 2018?",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 27
+      },
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e40cf52b_4c2bf566",
+        "filename": "platform/ext/target/musca_b1/Device/Include/platform_retarget.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-10-29T16:37:50Z",
+      "side": 1,
+      "message": "It is copied and modified from the Musca-A file, which has a creation date of 2017",
+      "parentUuid": "eef275a5_3e417902",
       "range": {
         "startLine": 2,
         "startChar": 17,
@@ -393,6 +777,30 @@
     },
     {
       "key": {
+        "uuid": "fbd83631_264f425f",
+        "filename": "platform/ext/target/musca_b1/Device/Include/platform_retarget.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-10-29T16:37:50Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "bac7176e_0536518f",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 47
+      },
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3cb71bd5_ddae6244",
         "filename": "platform/ext/target/musca_b1/Device/Include/platform_retarget_dev.h",
         "patchSetId": 3
@@ -404,6 +812,30 @@
       "writtenOn": "2018-10-26T15:49:07Z",
       "side": 1,
       "message": "Pls. check the dates, I\u0027m unsure what rules should be followed:\n- I saw that in case of CMSIS derivative files(ld, s,) you updated the dates to be aligned with original CMSIS file.\n- In other cases only 2018 present in the file: cmsis_cpu.h\n- In other cases 2017-2018 is present. Is this because they were copied from Musca A platform?",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "185b7839_bac63ab5",
+        "filename": "platform/ext/target/musca_b1/Device/Include/platform_retarget_dev.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-10-29T16:37:50Z",
+      "side": 1,
+      "message": "The rule followed is that if a file\u0027s contents are copied from somewhere else, then the creation date of the original file is used. So files copied from CMSIS repo should have around 2009 creation dates in general. Other files that have been copied from TF-M Musca-A should have the same creation date as Musca-A, mostly 2017.\n\nCmsis_cpu.h has a creation date of 2018 for Musca-A, I think it must have been added later than the other Musca-A files.",
+      "parentUuid": "3cb71bd5_ddae6244",
       "range": {
         "startLine": 2,
         "startChar": 17,
@@ -439,6 +871,30 @@
     },
     {
       "key": {
+        "uuid": "1e58483a_cb46cb4d",
+        "filename": "platform/ext/target/musca_b1/Device/Source/system_cmsdk_musca.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-10-29T16:37:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07ab3783_3029f629",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 31
+      },
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f50c1854_fccee385",
         "filename": "platform/ext/target/musca_b1/Native_Driver/mpu_armv8m_drv.h",
         "patchSetId": 3
@@ -450,6 +906,24 @@
       "writtenOn": "2018-10-26T15:49:07Z",
       "side": 1,
       "message": "Missing extern C definition. Also from original file.",
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "146a314b_8bff9b7f",
+        "filename": "platform/ext/target/musca_b1/Native_Driver/mpu_armv8m_drv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-10-29T16:37:50Z",
+      "side": 1,
+      "message": "Done, will fix Musca-A in another patch",
+      "parentUuid": "f50c1854_fccee385",
       "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
@@ -473,6 +947,24 @@
     },
     {
       "key": {
+        "uuid": "a75c9a74_f540a425",
+        "filename": "platform/ext/target/musca_b1/Native_Driver/musca_b1_scc_drv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-10-29T16:37:50Z",
+      "side": 1,
+      "message": "Done, will fix Musca-A in another patch",
+      "parentUuid": "6eadaa55_517cfd0a",
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ee048f8_1fa1c4c4",
         "filename": "platform/ext/target/musca_b1/Native_Driver/ppc_sse200_drv.h",
         "patchSetId": 3
@@ -490,6 +982,24 @@
     },
     {
       "key": {
+        "uuid": "f1f3c236_efbf62f7",
+        "filename": "platform/ext/target/musca_b1/Native_Driver/ppc_sse200_drv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-10-29T16:37:50Z",
+      "side": 1,
+      "message": "Done, will fix Musca-A in another patch",
+      "parentUuid": "4ee048f8_1fa1c4c4",
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5488ede8_5d0a0637",
         "filename": "platform/ext/target/musca_b1/Native_Driver/timer_cmsdk_drv.h",
         "patchSetId": 3
@@ -501,6 +1011,30 @@
       "writtenOn": "2018-10-26T15:49:07Z",
       "side": 1,
       "message": "more than 80 characters",
+      "range": {
+        "startLine": 90,
+        "startChar": 77,
+        "endLine": 90,
+        "endChar": 81
+      },
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8166926a_0aa68b35",
+        "filename": "platform/ext/target/musca_b1/Native_Driver/timer_cmsdk_drv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-10-29T16:37:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5488ede8_5d0a0637",
       "range": {
         "startLine": 90,
         "startChar": 77,
@@ -536,6 +1070,30 @@
     },
     {
       "key": {
+        "uuid": "71524d62_ef8f18a0",
+        "filename": "platform/ext/target/musca_b1/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-10-29T16:37:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24606305_20abfbcc",
+      "range": {
+        "startLine": 57,
+        "startChar": 64,
+        "endLine": 57,
+        "endChar": 77
+      },
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1356859_5e6e6548",
         "filename": "platform/ext/target/musca_b1/partition/flash_layout.h",
         "patchSetId": 3
@@ -547,6 +1105,30 @@
       "writtenOn": "2018-10-26T15:49:07Z",
       "side": 1,
       "message": "This block could be removed completely, if we are not planning to add RAM loading support to Musca B1. But RAM loading only a workaround on Musca A due to QSPI limitation, so I do not think so to support it.",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 54
+      },
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9f7a338_4c0ac1a9",
+        "filename": "platform/ext/target/musca_b1/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-10-29T16:37:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1356859_5e6e6548",
       "range": {
         "startLine": 109,
         "startChar": 0,
@@ -582,6 +1164,30 @@
     },
     {
       "key": {
+        "uuid": "e83c8057_5b9f4807",
+        "filename": "platform/ext/target/musca_b1/partition/region_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-10-29T16:37:50Z",
+      "side": 1,
+      "message": "This was confusing, it was being used as the size of the Code SRAM (which is 512 KB) lower down. I\u0027ve changed it to FLASH_TOTAL_SIZE which is consistent with how it is defined for AN521/AN519 and changed the Code SRAM definition",
+      "parentUuid": "229ecd22_54d10e9d",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 48
+      },
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ba67a7e_d7a3affc",
         "filename": "platform/ext/target/musca_b1/target_cfg.h",
         "patchSetId": 3
@@ -599,6 +1205,24 @@
     },
     {
       "key": {
+        "uuid": "31ce6e8f_75e884d2",
+        "filename": "platform/ext/target/musca_b1/target_cfg.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-10-29T16:37:50Z",
+      "side": 1,
+      "message": "Done, will fix other platforms in another commit",
+      "parentUuid": "5ba67a7e_d7a3affc",
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc8c1662_95a45e7c",
         "filename": "platform/ext/target/musca_b1/tfm_peripherals_def.h",
         "patchSetId": 3
@@ -610,6 +1234,24 @@
       "writtenOn": "2018-10-26T15:49:07Z",
       "side": 1,
       "message": "Missing extern C definition. Also from original file.",
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "51cf53ac_22f26219",
+        "filename": "platform/ext/target/musca_b1/tfm_peripherals_def.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-10-29T16:37:50Z",
+      "side": 1,
+      "message": "Done, will do other platforms in another commit",
+      "parentUuid": "dc8c1662_95a45e7c",
       "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false

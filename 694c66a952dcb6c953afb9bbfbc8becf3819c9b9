@@ -22,6 +22,30 @@
       "revId": "694c66a952dcb6c953afb9bbfbc8becf3819c9b9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7dd21096_21b90f22",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-10-29T16:37:50Z",
+      "side": 0,
+      "message": "Yes, it used to be used to configure UART differently for Musca-A, but that was removed a while ago. We don\u0027t add definitions for the other targets, so I removed it for consistency.",
+      "parentUuid": "beabadab_0cc5128b",
+      "range": {
+        "startLine": 108,
+        "startChar": 18,
+        "endLine": 108,
+        "endChar": 34
+      },
+      "revId": "694c66a952dcb6c953afb9bbfbc8becf3819c9b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
