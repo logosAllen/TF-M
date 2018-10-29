@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22150193_0eff1469",
+        "filename": "interface/include/tfm_initial_attestation_veneers.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-10-29T13:05:00Z",
+      "side": 1,
+      "message": "Missing const in in_vec and out_vec as both of them are documented as input parameters.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 49
+      },
+      "revId": "719b236c15f427f3c75d4220aad62dc7445c4bf5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e45415f7_61697956",
+        "filename": "secure_fw/ns_callable/tfm_initial_attestation_veneers.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-10-29T13:05:00Z",
+      "side": 1,
+      "message": "Missing const in in_vec and out_vec as both of them are documented as input parameters.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 47
+      },
+      "revId": "719b236c15f427f3c75d4220aad62dc7445c4bf5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5086f91b_3444bbd5",
+        "filename": "secure_fw/services/initial_attestation/attestation.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-10-29T13:05:00Z",
+      "side": 1,
+      "message": "Missing const in in_vec and out_vec as both of them are documented as input parameters.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 45
+      },
+      "revId": "719b236c15f427f3c75d4220aad62dc7445c4bf5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "736e058b_31dba7de",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-10-29T13:05:00Z",
+      "side": 1,
+      "message": "A define can be used in this case, as this attribute is used in 3 places in this file.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "719b236c15f427f3c75d4220aad62dc7445c4bf5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "623f83cb_85d0938b",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-10-29T13:05:00Z",
+      "side": 1,
+      "message": "Missing blank line.",
+      "range": {
+        "startLine": 410,
+        "startChar": 0,
+        "endLine": 411,
+        "endChar": 60
+      },
+      "revId": "719b236c15f427f3c75d4220aad62dc7445c4bf5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59d62f3e_42fdcf31",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-10-29T13:05:00Z",
+      "side": 1,
+      "message": "Missing const in in_vec and out_vec as both of them are documented as input parameters.",
+      "range": {
+        "startLine": 423,
+        "startChar": 0,
+        "endLine": 424,
+        "endChar": 44
+      },
+      "revId": "719b236c15f427f3c75d4220aad62dc7445c4bf5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b306d5bd_486078fa",
+        "filename": "secure_fw/services/initial_attestation/manifest.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-10-29T13:05:00Z",
+      "side": 1,
+      "message": "0x0400",
+      "range": {
+        "startLine": 16,
+        "startChar": 17,
+        "endLine": 16,
+        "endChar": 22
+      },
+      "revId": "719b236c15f427f3c75d4220aad62dc7445c4bf5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f29f40d8_ca1caf9c",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_secure_api.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-10-29T13:05:00Z",
+      "side": 1,
+      "message": "Please, remove extra space.",
+      "range": {
+        "startLine": 21,
+        "startChar": 42,
+        "endLine": 21,
+        "endChar": 44
+      },
+      "revId": "719b236c15f427f3c75d4220aad62dc7445c4bf5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
