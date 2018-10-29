@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "95eb06fe_85c4c44b",
+        "filename": "ConfigRegressionTfmLevel3.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-29T17:18:07Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "eb540744_cee4d978",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 81
+      },
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97904210_1696be6a",
         "filename": "docs/user_guides/tfm_integration_guide.md",
         "patchSetId": 3
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "I think \"Musca-A\" is the official name, used in the TRM and on Arm Developer. I\u0027ll create a ticket to make these consistent.",
       "parentUuid": "97904210_1696be6a",
+      "range": {
+        "startLine": 15,
+        "startChar": 6,
+        "endLine": 15,
+        "endChar": 11
+      },
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1246a74d_c500cfc8",
+        "filename": "docs/user_guides/tfm_integration_guide.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-29T17:18:07Z",
+      "side": 1,
+      "message": "Ok, please post a link here if ticket has created.",
+      "parentUuid": "003ac1f3_1749880b",
       "range": {
         "startLine": 15,
         "startChar": 6,
@@ -331,6 +379,30 @@
     },
     {
       "key": {
+        "uuid": "4c8d696b_f1b4b1d5",
+        "filename": "docs/user_guides/tfm_secure_boot.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-29T17:18:07Z",
+      "side": 1,
+      "message": "Great, thanks for your effort.",
+      "parentUuid": "8b3b501c_135d7b8b",
+      "range": {
+        "startLine": 133,
+        "startChar": 23,
+        "endLine": 133,
+        "endChar": 27
+      },
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4d836d6_04a08a31",
         "filename": "docs/user_guides/tfm_sw_requirement.md",
         "patchSetId": 3
@@ -378,6 +450,30 @@
     },
     {
       "key": {
+        "uuid": "dc4fe83d_396c12f1",
+        "filename": "docs/user_guides/tfm_sw_requirement.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-29T17:18:07Z",
+      "side": 1,
+      "message": "Ok, please post a link here if ticket has created.",
+      "parentUuid": "64c57740_98e9b114",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 44
+      },
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2b28a55_f4f9c65d",
         "filename": "platform/ext/musca_b1.cmake",
         "patchSetId": 3
@@ -413,6 +509,30 @@
       "side": 1,
       "message": "Coding style says \"Use 4 spaces indentation. No tabs\" but also \"if existing code in the file\nviolates listed coding style rules then it is better to follow existing style\nin the file\". As this is a new file, I\u0027ve used spaces",
       "parentUuid": "d2b28a55_f4f9c65d",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 11
+      },
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16fd9b60_bc674241",
+        "filename": "platform/ext/musca_b1.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-29T17:18:07Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "8efce7b4_e2958f52",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -742,6 +862,30 @@
       "side": 1,
       "message": "It is copied and modified from the Musca-A file, which has a creation date of 2017",
       "parentUuid": "eef275a5_3e417902",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 27
+      },
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75b2b0da_27bb8222",
+        "filename": "platform/ext/target/musca_b1/Device/Include/platform_retarget.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-29T17:18:07Z",
+      "side": 1,
+      "message": "Ok",
+      "parentUuid": "e40cf52b_4c2bf566",
       "range": {
         "startLine": 2,
         "startChar": 17,
@@ -1176,6 +1320,30 @@
       "side": 1,
       "message": "This was confusing, it was being used as the size of the Code SRAM (which is 512 KB) lower down. I\u0027ve changed it to FLASH_TOTAL_SIZE which is consistent with how it is defined for AN521/AN519 and changed the Code SRAM definition",
       "parentUuid": "229ecd22_54d10e9d",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 48
+      },
+      "revId": "5e02cc9d184f81affe74ebd42f5e9d7a8acfcdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07319674_8de42b25",
+        "filename": "platform/ext/target/musca_b1/partition/region_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-10-29T17:18:07Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "e83c8057_5b9f4807",
       "range": {
         "startLine": 22,
         "startChar": 0,
