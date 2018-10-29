@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "63998dfe_f8dc9df1",
+        "filename": "secure_fw/services/secure_storage/crypto/sst_crypto_interface.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-10-29T14:15:11Z",
+      "side": 1,
+      "message": "I agree. Fixed in my last patch.",
+      "parentUuid": "37eea068_b2845c8a",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 25
+      },
+      "revId": "45cb427fa60997ef92b28d8d61afe285f2cf95db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "beecd61e_445f0e99",
         "filename": "secure_fw/services/secure_storage/sst_object_system.h",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2018-10-29T10:02:13Z",
       "side": 1,
       "message": "Better to include them outside of the extern C block",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 25
+      },
+      "revId": "45cb427fa60997ef92b28d8d61afe285f2cf95db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ffccfb7b_da294f9f",
+        "filename": "secure_fw/services/secure_storage/sst_object_system.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-10-29T14:15:11Z",
+      "side": 1,
+      "message": "I agree. Fixed in my last patch.",
+      "parentUuid": "beecd61e_445f0e99",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "010a6946_2c8faa43",
+        "filename": "secure_fw/services/secure_storage/sst_utils.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-10-29T14:15:11Z",
+      "side": 1,
+      "message": "Added missing space in my last patch.",
+      "parentUuid": "d74aca51_5a1343f9",
+      "range": {
+        "startLine": 39,
+        "startChar": 44,
+        "endLine": 39,
+        "endChar": 50
+      },
+      "revId": "45cb427fa60997ef92b28d8d61afe285f2cf95db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67b87c0b_df7e36a7",
         "filename": "secure_fw/services/secure_storage/sst_utils.c",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2018-10-29T10:02:13Z",
       "side": 1,
       "message": "memset and memcpy are available, recently C-lib was made part of UNPRIV code.",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 3
+      },
+      "revId": "45cb427fa60997ef92b28d8d61afe285f2cf95db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ecd12c1e_f49e5e85",
+        "filename": "secure_fw/services/secure_storage/sst_utils.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-10-29T14:15:11Z",
+      "side": 1,
+      "message": "I agree. A different patch will be released handle this comment as this is out of the current scope.",
+      "parentUuid": "67b87c0b_df7e36a7",
       "range": {
         "startLine": 101,
         "startChar": 0,
