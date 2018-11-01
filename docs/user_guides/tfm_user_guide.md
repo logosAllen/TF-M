@@ -201,7 +201,7 @@ This test is DEPRECATED and the test execution was SKIPPED
 #### Example application with BL2 bootloader
 
 1. Create a unified hex file comprising of both mcuboot and tfm_sign binary
-  * For Musca-A1
+  * For Musca-A
     * Windows
     `srec_cat.exe bl2\ext\mcuboot\mcuboot.bin -Binary -offset 0x200000 tfm_sign.bin -Binary -offset 0x220000 -o tfm.hex -Intel`
     * Linux
@@ -281,4 +281,4 @@ upgrade is described in [secure boot](tfm_secure_boot.md) document.
 
 --------------
 
-*Copyright (c) 2017 - 2018, Arm Limited. All rights reserved.*
+*Copyright (c) 2017-2019, Arm Limited. All rights reserved.*
