@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76d5ac67_26bacce3",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-11-04T03:33:54Z",
+      "side": 1,
+      "message": "Hello, shouldn\u0027t challenge_obj not be fixed length to proper end-end flexibility and compatibility with EAT?  Also, I think it is risky programming style to have lengths of buffers implied. There should always be a length parameters associated with a binary buffer.",
+      "revId": "82453165fbba4f9444f4d65d2fe945a429aebd06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
