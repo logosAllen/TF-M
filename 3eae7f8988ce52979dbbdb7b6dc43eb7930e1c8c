@@ -1838,6 +1838,24 @@
     },
     {
       "key": {
+        "uuid": "646ea9f3_50423cea",
+        "filename": "test/suites/attestation/secure/attestation_s_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-11-05T09:43:15Z",
+      "side": 1,
+      "message": "So, to be clear. This test is using the API to get and verify mcuboot specific data. This means this is the mcuboot specific implementation of a test module. Can you please define a pattern to allow future modules supporting different boot-loaders? Just spend 10 minutes and check it the file needs to be split or renamed?",
+      "parentUuid": "a34a708b_4090979f",
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eac15db4_9ae62e83",
         "filename": "test/suites/attestation/secure/attestation_s_interface_testsuite.c",
         "patchSetId": 3
@@ -1950,6 +1968,24 @@
       "side": 1,
       "message": "Yes, this is a PSA requirements in trusted boot and firmware update specification.\nBootloader must measure (calculates its hash) the SW components and provide this info to the runtime firmware.\nThe API to exchange data b/w BL and runtime exists. You can find it here:\nhttps://review.trustedfirmware.org/#/c/273/\nhttps://review.trustedfirmware.org/#/c/274/\n\nIn the test case I deliberately not using this API to get the image hash value, because I also want to test that the data is propagated properly in this path: BL2  -\u003e TF-M core  -\u003e Attestation service -\u003e Test service receives it int he token.\n\nSo I use an other way - direct access to image manifest - to retrieve the same hash value and compare them.",
       "parentUuid": "fcde084a_884f1676",
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4cac3d4d_bcd3264d",
+        "filename": "test/suites/attestation/secure/attestation_s_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-11-05T09:43:15Z",
+      "side": 1,
+      "message": "I a real use case, the image hash value is known by the \"cloud\" or whoever want to use the attestation data. We could do the same here, \"inject\" the checksum value int the test. Then you don\u0027t need to break any security measures to do the comparison (it would work even with level 3).",
+      "parentUuid": "4b36b258_caff2b21",
       "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
