@@ -16,6 +16,24 @@
       "revId": "82453165fbba4f9444f4d65d2fe945a429aebd06",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3c7481e_e0e20c36",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-05T23:15:27Z",
+      "side": 1,
+      "message": "The rational why it was defined as fixed size to reduce implementation complexity and memory usage to minimum.\nI tend to agree with you that it has not too much impact on these if we would allow not fixed size challenge and would introduce a new parameter to the carry the size of the buffer.\nFurther if the challenge_obj is not just the nonce coming from the server instead a hash of input data (nonce and some additional data, which will be attested) then it would allow the usage of different hash algorithm on the caller side.\n\nDo you have an estimation does it cause any overhead in EAT token creation?",
+      "parentUuid": "76d5ac67_26bacce3",
+      "revId": "82453165fbba4f9444f4d65d2fe945a429aebd06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
