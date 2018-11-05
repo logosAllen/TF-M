@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "acccb48d_d0630f29",
+        "filename": "platform/ext/target/musca_a/Device/Source/gcc/musca_bl2.ld",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-11-05T13:41:39Z",
+      "side": 1,
+      "message": "This document http://infocenter.arm.com/help/topic/com.arm.doc.ihi0044f/IHI0044F_aaelf.pdf says: \"Names beginning \".ARM.exidx\" name sections containing index entries for section unwinding.\" also \"Names beginning .ARM.extab name sections containing exception unwinding information.\".\nAre we using unwinding at all? Do we need these sections?",
+      "revId": "c91ab6549b46adb8515507890ed63c41fa546698",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
