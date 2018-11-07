@@ -302,6 +302,49 @@ psa_status_t tfm_crypto_engine_cipher_finish(union engine_cipher_context *cp,
  * \return Return values as specified by \ref psa_status_t
  */
 psa_status_t tfm_crypto_engine_cipher_release(union engine_cipher_context *cp);
+
+/**
+ * \brief This function performs an AEAD encryption on the provided data
+ *
+ * \param[in/out] operation Pointer to the operation context for which the engine
+ *                          resources will be released
+ *
+ * \return Return values as specified by \ref psa_status_t
+ */
+psa_status_t tfm_crypto_engine_aead_encrypt(psa_key_type_t key_type,
+                                            psa_algorithm_t alg,
+                                            const uint8_t *key_data,
+                                            uint32_t key_size,
+                                            const uint8_t *nonce,
+                                            uint32_t nonce_length,
+                                            const uint8_t *additional_data,
+                                            uint32_t additional_data_length,
+                                            const uint8_t *plaintext,
+                                            uint32_t plaintext_length,
+                                            uint8_t *ciphertext,
+                                            uint32_t ciphertext_size,
+                                            uint32_t *ciphertext_length);
+/**
+ * \brief This function performs an AEAD decryption on the provided data
+ *
+ * \param[in/out] operation Pointer to the operation context for which the engine
+ *                          resources will be released
+ *
+ * \return Return values as specified by \ref psa_status_t
+ */
+psa_status_t tfm_crypto_engine_aead_decrypt(psa_key_type_t key_type,
+                                            psa_algorithm_t alg,
+                                            const uint8_t *key_data,
+                                            uint32_t key_size,
+                                            const uint8_t *nonce,
+                                            uint32_t nonce_length,
+                                            const uint8_t *additional_data,
+                                            uint32_t additional_data_length,
+                                            const uint8_t *ciphertext,
+                                            uint32_t ciphertext_length,
+                                            uint8_t *plaintext,
+                                            uint32_t plaintext_size,
+                                            uint32_t *plaintext_length);
 #ifdef __cplusplus
 }
 #endif
