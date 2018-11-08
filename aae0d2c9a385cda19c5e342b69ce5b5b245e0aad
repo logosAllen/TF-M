@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "17dafbab_916f86e0",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-08T09:50:45Z",
+      "side": 1,
+      "message": "It was requested by György in a previous patch-set to write all word with capital letter, because this is the name of the service.",
+      "parentUuid": "bc34b06f_c3c1f161",
+      "range": {
+        "startLine": 4,
+        "startChar": 25,
+        "endLine": 4,
+        "endChar": 32
+      },
+      "revId": "aae0d2c9a385cda19c5e342b69ce5b5b245e0aad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75dd0a77_30fee744",
         "filename": "docs/user_guides/services/tfm_attestation_integration_guide.md",
         "patchSetId": 8
@@ -71,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "a06ce153_2fda7d44",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-08T09:50:45Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "f7b4bf7f_eba542e3",
+      "range": {
+        "startLine": 11,
+        "startChar": 40,
+        "endLine": 11,
+        "endChar": 45
+      },
+      "revId": "aae0d2c9a385cda19c5e342b69ce5b5b245e0aad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8adf95b_39302042",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-08T09:50:45Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "75dd0a77_30fee744",
+      "range": {
+        "startLine": 11,
+        "startChar": 46,
+        "endLine": 11,
+        "endChar": 50
+      },
+      "revId": "aae0d2c9a385cda19c5e342b69ce5b5b245e0aad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3df5d5a_a287e7bd",
         "filename": "docs/user_guides/services/tfm_attestation_integration_guide.md",
         "patchSetId": 8
@@ -82,6 +154,30 @@
       "writtenOn": "2018-10-29T14:00:14Z",
       "side": 1,
       "message": "are",
+      "range": {
+        "startLine": 24,
+        "startChar": 62,
+        "endLine": 24,
+        "endChar": 64
+      },
+      "revId": "aae0d2c9a385cda19c5e342b69ce5b5b245e0aad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97afe77f_1aa5060e",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-08T09:50:45Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "d3df5d5a_a287e7bd",
       "range": {
         "startLine": 24,
         "startChar": 62,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "283a5e6f_bf8eb805",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-08T09:50:45Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "acf5f731_d9520ff6",
+      "range": {
+        "startLine": 32,
+        "startChar": 46,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "aae0d2c9a385cda19c5e342b69ce5b5b245e0aad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f0b346a_5eb99be0",
         "filename": "docs/user_guides/services/tfm_attestation_integration_guide.md",
         "patchSetId": 8
@@ -128,6 +248,30 @@
       "writtenOn": "2018-10-29T14:00:14Z",
       "side": 1,
       "message": "Please, rephrase.\n\nHowever, Does it make sense this sentence in the integration guide when it is clearly described in `psa_initial_attestation.h`?",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 67
+      },
+      "revId": "aae0d2c9a385cda19c5e342b69ce5b5b245e0aad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "905c0267_f38afe1b",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-08T09:50:45Z",
+      "side": 1,
+      "message": "Fixed.\nI would leave it here, because it makes it understandable without opening the header file.",
+      "parentUuid": "4f0b346a_5eb99be0",
       "range": {
         "startLine": 128,
         "startChar": 0,
