@@ -1856,6 +1856,24 @@
     },
     {
       "key": {
+        "uuid": "8e0658b9_fbd91f3e",
+        "filename": "test/suites/attestation/secure/attestation_s_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-08T09:32:36Z",
+      "side": 1,
+      "message": "This function must be ported if we change bootloader (which is unlikely) or change the format how are the measured values are stored (separate measurements per S and NS, which will happen soon).\nBut I do not think that this function should be placed in a separate file.",
+      "parentUuid": "646ea9f3_50423cea",
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eac15db4_9ae62e83",
         "filename": "test/suites/attestation/secure/attestation_s_interface_testsuite.c",
         "patchSetId": 3
@@ -1986,6 +2004,24 @@
       "side": 1,
       "message": "I a real use case, the image hash value is known by the \"cloud\" or whoever want to use the attestation data. We could do the same here, \"inject\" the checksum value int the test. Then you don\u0027t need to break any security measures to do the comparison (it would work even with level 3).",
       "parentUuid": "4b36b258_caff2b21",
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c21965d_4ec593ce",
+        "filename": "test/suites/attestation/secure/attestation_s_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-08T09:32:36Z",
+      "side": 1,
+      "message": "I had been thinking earlier before implementing this solution how to inject this data as input to the test. But so far I have no better idea. The value cannot be part of the image which is measured, because it only known if the image is ready. So it must be attached to the image in a place which is not covered by hash calculation. Actually this is the purpose of the concatenated TLVs manifest at the end of the image. This solution just extract the value from this place. Unfortunately in case of level 3 isolation the test service is limited only to his code and data space, so cannot access to the manifest section.",
+      "parentUuid": "4cac3d4d_bcd3264d",
       "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
