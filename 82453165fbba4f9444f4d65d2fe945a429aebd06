@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "39c9ebd8_a965c520",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-10T10:49:10Z",
+      "side": 1,
+      "message": "For me an interface with less parameter is more attractive and user friendly.\n\nI see two alternative to avoid the introduction this extra parameter: \n - These seems to me kind of build options, which can be achieved with optional defines at build time. IAS just calls Crypto with a hard coded key slot number, which references to the desired signing key. This hard coded key slot number can be switched at built time. The \"signature_short_circuit\" is not fully clear to me. I understand that in this case signing would have skipped. But hash calculation would still done and hash would stand as the signature?\n- Second options could be to merge these key selection option flags to the other suggest integer parameter for general option flags.",
+      "parentUuid": "e3203bca_37dbeaa5",
+      "revId": "82453165fbba4f9444f4d65d2fe945a429aebd06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76d5ac67_26bacce3",
         "filename": "interface/include/psa_initial_attestation_api.h",
         "patchSetId": 6
@@ -72,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "21d566f2_6a151994",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-10T10:49:10Z",
+      "side": 1,
+      "message": "I see your point. I think we should still define some kind of limit on the size of the challenge object. What is your view on it? I would choose 64bytes, if caller use SHA512 to squeeze the data.",
+      "parentUuid": "307c577c_cbbf6360",
+      "revId": "82453165fbba4f9444f4d65d2fe945a429aebd06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36edc10e_8beb6cd9",
         "filename": "interface/include/psa_initial_attestation_api.h",
         "patchSetId": 6
@@ -83,6 +119,41 @@
       "writtenOn": "2018-11-09T08:49:28Z",
       "side": 1,
       "message": "I also have a preference for an integer with some option flags. For our current plans, it is not needed, but I think it will be. The most obvious one is some setting for better privacy. It can be an int32_t. \n\nThis will make the interface not have to change for a very long time.",
+      "revId": "82453165fbba4f9444f4d65d2fe945a429aebd06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7616dc27_176e9fa5",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-10T10:49:10Z",
+      "side": 1,
+      "message": "I agree that this would make the interface more future proof. \n\nLater on implementation could return an error if it does not support a particular option. \n\nWhat kind of options comes to your mind?\n\nMy rough ideas, it could contain:\n- key selection flags\n- algorithm selection flags\n- indicating privacy mode (might it would leave out some claims, which makes the identification of device possible, but still do signing with an algorithm and key which proofs the device trustworthiness).\n- request of optional claims\n- etc.",
+      "parentUuid": "36edc10e_8beb6cd9",
+      "revId": "82453165fbba4f9444f4d65d2fe945a429aebd06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99ca1328_484ac822",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-10T10:49:10Z",
+      "side": 1,
+      "message": "Considering your feedback I would suggest this:\n\nenum psa_attest_err_t\npsa_initial_attest_get_token(const uint8_t *challenge_obj,\n                             uint32_t       challenge_size,\n                             uint8_t       *token,\n                             uint32_t      *token_size,\n                             uint32_t       option_flags);",
       "revId": "82453165fbba4f9444f4d65d2fe945a429aebd06",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
