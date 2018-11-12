@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c42c8421_9c174bdd",
+        "filename": "platform/ext/target/musca_b1/Device/Source/gcc/musca_bl2.ld",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-11-12T17:40:28Z",
+      "side": 1,
+      "message": "If AT\u003e is not specified then the linker chooses the load address. It seems to use the location counter \u0027.\u0027 by default, and because .text was in the CODE_RAM region, the location counter was pointing to where .text ends in CODE_RAM. The \"AT \u003e FLASH\" forces it to choose the next available load address in FLASH instead. (Moving the location counter back with \". \u003d LOADADDR(.text) + SIZEOF(.text)\" also worked as a fix but seemed more ugly.)\n\nWith this patch, .text is back in FLASH, so letting the linker choose the load address works fine.",
+      "parentUuid": "9e68fc30_64e18da8",
+      "range": {
+        "startLine": 77,
+        "startChar": 7,
+        "endLine": 77,
+        "endChar": 13
+      },
+      "revId": "b1aeaabad3875a282e48abc5b4f7336a4e890a25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d82ec6f_490185dd",
         "filename": "platform/ext/target/musca_b1/partition/flash_layout.h",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-11-10T13:24:17Z",
       "side": 1,
       "message": "Is it QSPI, because I saw a redirection in the QSPI flash driver?",
+      "range": {
+        "startLine": 28,
+        "startChar": 15,
+        "endLine": 28,
+        "endChar": 37
+      },
+      "revId": "b1aeaabad3875a282e48abc5b4f7336a4e890a25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97c0589d_60f7167d",
+        "filename": "platform/ext/target/musca_b1/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-11-12T17:40:28Z",
+      "side": 1,
+      "message": "There is a comment on line 83, the definitions in this file point to QSPI, but Driver_Flash.c redirects this to Code SRAM at runtime.",
+      "parentUuid": "8d82ec6f_490185dd",
       "range": {
         "startLine": 28,
         "startChar": 15,
