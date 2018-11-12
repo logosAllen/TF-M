@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "4137d5af_e0cebd14",
+        "filename": "platform/ext/target/musca_b1/Device/Source/gcc/musca_bl2.ld",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2018-11-12T18:29:44Z",
+      "side": 1,
+      "message": "Just to add to this, I debugged this a bit further and it turns out the linker would normally handle this situation itself, but it won\u0027t automatically move the location counter backwards, only forwards. On Musca-B1 the QSPI flash is before the code SRAM, so this is why the problem showed up here. I probably could have fixed the issue before by just putting the .text section further down the file, but after this patch it is correct anyway.",
+      "parentUuid": "c42c8421_9c174bdd",
+      "range": {
+        "startLine": 77,
+        "startChar": 7,
+        "endLine": 77,
+        "endChar": 13
+      },
+      "revId": "b1aeaabad3875a282e48abc5b4f7336a4e890a25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d82ec6f_490185dd",
         "filename": "platform/ext/target/musca_b1/partition/flash_layout.h",
         "patchSetId": 1
