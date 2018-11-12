@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0966b6ee_3a3fcd6b",
+        "filename": "platform/ext/target/mps2/an519/gcc/mps2_an519_s.ld",
+        "patchSetId": 9
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2018-11-12T13:33:53Z",
+      "side": 1,
+      "message": "heap is not yet supported in TFM as it has many security considerations.",
+      "range": {
+        "startLine": 371,
+        "startChar": 1,
+        "endLine": 379,
+        "endChar": 21
+      },
+      "revId": "9f578132941383482aefa8b113b515fb65303d8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
