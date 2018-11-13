@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "93417424_b440ea9d",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-13T14:43:35Z",
+      "side": 1,
+      "message": "I added the challenge_size parameter in PS10.",
+      "parentUuid": "21d566f2_6a151994",
+      "revId": "82453165fbba4f9444f4d65d2fe945a429aebd06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36edc10e_8beb6cd9",
         "filename": "interface/include/psa_initial_attestation_api.h",
         "patchSetId": 6
