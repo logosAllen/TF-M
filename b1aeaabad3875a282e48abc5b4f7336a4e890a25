@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "6a9d5ed7_c4034897",
+        "filename": "platform/ext/target/musca_b1/Device/Source/gcc/musca_bl2.ld",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-13T12:30:16Z",
+      "side": 1,
+      "message": "Ok, thanks.",
+      "parentUuid": "4137d5af_e0cebd14",
+      "range": {
+        "startLine": 77,
+        "startChar": 7,
+        "endLine": 77,
+        "endChar": 13
+      },
+      "revId": "b1aeaabad3875a282e48abc5b4f7336a4e890a25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d82ec6f_490185dd",
         "filename": "platform/ext/target/musca_b1/partition/flash_layout.h",
         "patchSetId": 1
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "There is a comment on line 83, the definitions in this file point to QSPI, but Driver_Flash.c redirects this to Code SRAM at runtime.",
       "parentUuid": "8d82ec6f_490185dd",
+      "range": {
+        "startLine": 28,
+        "startChar": 15,
+        "endLine": 28,
+        "endChar": 37
+      },
+      "revId": "b1aeaabad3875a282e48abc5b4f7336a4e890a25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97f7bd5d_03577cd3",
+        "filename": "platform/ext/target/musca_b1/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-13T12:30:16Z",
+      "side": 1,
+      "message": "Ok",
+      "parentUuid": "97c0589d_60f7167d",
       "range": {
         "startLine": 28,
         "startChar": 15,
