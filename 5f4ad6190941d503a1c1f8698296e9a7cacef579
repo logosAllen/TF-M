@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "efa15bae_c639e783",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2018-11-13T16:21:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c43d081a_642db7f0",
+      "range": {
+        "startLine": 178,
+        "startChar": 8,
+        "endLine": 178,
+        "endChar": 40
+      },
+      "revId": "5f4ad6190941d503a1c1f8698296e9a7cacef579",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e431302_63fc0bf8",
         "filename": "secure_fw/core/tfm_internal.h",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "eafb0199_e8ca3c3d",
+        "filename": "secure_fw/core/tfm_internal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2018-11-13T16:21:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e431302_63fc0bf8",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 65
+      },
+      "revId": "5f4ad6190941d503a1c1f8698296e9a7cacef579",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6c49c93_52e23143",
         "filename": "test/test_services/tfm_core_test/tfm_ss_core_test.c",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2018-11-13T15:31:15Z",
       "side": 1,
       "message": "Better readability is as follows, in my opinion:\n```\nif (ret !\u003d TFM_SUCCESS) {\n    return CORE_TEST_ERRNO_SLAVE_SP_CALL_FAILURE;\n}\n\nreturn CORE_TEST_ERRNO_SUCCESS;\n```",
+      "range": {
+        "startLine": 325,
+        "startChar": 0,
+        "endLine": 329,
+        "endChar": 5
+      },
+      "revId": "5f4ad6190941d503a1c1f8698296e9a7cacef579",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "29f08aa9_7a5104a2",
+        "filename": "test/test_services/tfm_core_test/tfm_ss_core_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2018-11-13T16:21:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6c49c93_52e23143",
       "range": {
         "startLine": 325,
         "startChar": 0,
