@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "d524b5cd_d52a8489",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-11-14T18:27:21Z",
+      "side": 1,
+      "message": "I think you know this... this will be replaced by CBOR encoding for EAT.",
+      "revId": "30e520dac821896fcb4680a2b86072b96daab9cf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d54a0254_18d9da48",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 11
@@ -42,6 +59,23 @@
         "endLine": 427,
         "endChar": 26
       },
+      "revId": "30e520dac821896fcb4680a2b86072b96daab9cf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a862d2d_990423b4",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-11-14T18:27:21Z",
+      "side": 1,
+      "message": "This looks like the place where my EAT code plugs in. Looks like it should fit reasonably well.",
       "revId": "30e520dac821896fcb4680a2b86072b96daab9cf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
