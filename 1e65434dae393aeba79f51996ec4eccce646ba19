@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c1c8da09_385d4967",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-14T22:22:16Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "9d22b719_5fd9d9bf",
+      "range": {
+        "startLine": 829,
+        "startChar": 30,
+        "endLine": 832,
+        "endChar": 32
+      },
+      "revId": "1e65434dae393aeba79f51996ec4eccce646ba19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1e30baec_2f601d3b",
         "filename": "secure_fw/core/tfm_secure_api.c",
         "patchSetId": 8
@@ -36,6 +60,30 @@
       "writtenOn": "2018-11-14T13:58:56Z",
       "side": 1,
       "message": "now that multiple functionalities are provided through svc, we need to refactor the code to provide helpful macros/functions that extract the input arguments and set the return code.",
+      "range": {
+        "startLine": 835,
+        "startChar": 8,
+        "endLine": 835,
+        "endChar": 12
+      },
+      "revId": "1e65434dae393aeba79f51996ec4eccce646ba19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8aa6f0ec_cbec0645",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-14T22:22:16Z",
+      "side": 1,
+      "message": "Agreed, but lets handle it in a separate change.",
+      "parentUuid": "1e30baec_2f601d3b",
       "range": {
         "startLine": 835,
         "startChar": 8,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "72c18323_8434543d",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-14T22:22:16Z",
+      "side": 1,
+      "message": "line 863",
+      "parentUuid": "2c1af103_01a869e1",
+      "range": {
+        "startLine": 853,
+        "startChar": 4,
+        "endLine": 853,
+        "endChar": 67
+      },
+      "revId": "1e65434dae393aeba79f51996ec4eccce646ba19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa6e9891_069240ee",
         "filename": "secure_fw/core/tfm_secure_api.c",
         "patchSetId": 8
@@ -82,6 +154,30 @@
       "writtenOn": "2018-11-14T13:58:56Z",
       "side": 1,
       "message": "using args instead local relatable variables makes the code unreadable.",
+      "range": {
+        "startLine": 861,
+        "startChar": 49,
+        "endLine": 861,
+        "endChar": 53
+      },
+      "revId": "1e65434dae393aeba79f51996ec4eccce646ba19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32ccf10a_f799725d",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-14T22:22:16Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "aa6e9891_069240ee",
       "range": {
         "startLine": 861,
         "startChar": 49,
