@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "159a6601_0672e8f0",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-11-14T18:59:42Z",
+      "side": 1,
+      "message": "I don\u0027t understand the key slot number stuff yet, but will work my way towards it.\n\nI do think there should be some good debug mode keys in commercial builds that can be selected at any time. I\u0027m pretty sure this will make it much easier to run full regression tests from NS on very SW build no matter what the HW is or how it is configured.  This will increase object code a little, but I think it is worth it. I dislike #ifdef for test modes, because you are not really testing the final build.",
+      "parentUuid": "39c9ebd8_a965c520",
+      "revId": "82453165fbba4f9444f4d65d2fe945a429aebd06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76d5ac67_26bacce3",
         "filename": "interface/include/psa_initial_attestation_api.h",
         "patchSetId": 6
@@ -126,6 +144,24 @@
     },
     {
       "key": {
+        "uuid": "26288881_a23449f5",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-11-14T18:59:42Z",
+      "side": 1,
+      "message": "Is the data that goes from S to NS copied through a marshaling buffer, or is it by reference / shared memory? Same question for data going the other way?  If it is by reference, it seems we can be very flexible with no maximums. If it is by copying through a marshaling buffer, then sizes get determined by the size of the marshaling buffer.",
+      "parentUuid": "21d566f2_6a151994",
+      "revId": "82453165fbba4f9444f4d65d2fe945a429aebd06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36edc10e_8beb6cd9",
         "filename": "interface/include/psa_initial_attestation_api.h",
         "patchSetId": 6
@@ -161,6 +197,24 @@
     },
     {
       "key": {
+        "uuid": "2d1050a1_2917d073",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-11-14T18:59:42Z",
+      "side": 1,
+      "message": "this looks about right",
+      "parentUuid": "7616dc27_176e9fa5",
+      "revId": "82453165fbba4f9444f4d65d2fe945a429aebd06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99ca1328_484ac822",
         "filename": "interface/include/psa_initial_attestation_api.h",
         "patchSetId": 6
@@ -172,6 +226,24 @@
       "writtenOn": "2018-11-10T10:49:10Z",
       "side": 1,
       "message": "Considering your feedback I would suggest this:\n\nenum psa_attest_err_t\npsa_initial_attest_get_token(const uint8_t *challenge_obj,\n                             uint32_t       challenge_size,\n                             uint8_t       *token,\n                             uint32_t      *token_size,\n                             uint32_t       option_flags);",
+      "revId": "82453165fbba4f9444f4d65d2fe945a429aebd06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1ba13ec_e83b16d8",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-11-14T18:59:42Z",
+      "side": 1,
+      "message": "Yes, then define four of the option_flags bits that are the key select integer. I think key select is pretty important and will be used in different ways in the long term because provisioning attestation keys is messy business. Three bits could be OK too, but it should be an integer because you can\u0027t use more than one attestation key at a time.\n\nIf an attestation key selected isn\u0027t available (or any other option) then return an error.",
+      "parentUuid": "99ca1328_484ac822",
       "revId": "82453165fbba4f9444f4d65d2fe945a429aebd06",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
