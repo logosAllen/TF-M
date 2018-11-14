@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f005bf7e_f8473936",
+        "filename": "bl2/ext/mcuboot/bootutil/src/loader.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2018-11-14T13:44:01Z",
+      "side": 1,
+      "message": "hardcoded value. shouldn\u0027t this be a macro?",
+      "range": {
+        "startLine": 270,
+        "startChar": 17,
+        "endLine": 270,
+        "endChar": 19
+      },
+      "revId": "8635c49a8deaabc8c1d0cb8867b3e7cf789a5cb5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac7f936b_5fb32f43",
+        "filename": "bl2/src/boot_record.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2018-11-14T13:44:01Z",
+      "side": 1,
+      "message": "this seems to make assumption on the content of memory after reset. Why not maintain global variables that contain the state of tlv table?",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 5
+      },
+      "revId": "8635c49a8deaabc8c1d0cb8867b3e7cf789a5cb5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e86581d_fbb6f650",
+        "filename": "bl2/src/boot_record.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2018-11-14T13:44:01Z",
+      "side": 1,
+      "message": "do we really need to iterate through all the items? If the bootloader is the only code making entries here then in the bootloader code we should be able to ensure that same TAG isn\u0027t used twice.",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 5
+      },
+      "revId": "8635c49a8deaabc8c1d0cb8867b3e7cf789a5cb5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
