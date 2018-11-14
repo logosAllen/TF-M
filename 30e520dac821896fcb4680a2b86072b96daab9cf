@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0e0a839b_c6fdc472",
+        "filename": "interface/src/tfm_initial_attestation_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-14T22:22:34Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "fe80bfdf_c91e2c99",
+      "range": {
+        "startLine": 14,
+        "startChar": 42,
+        "endLine": 14,
+        "endChar": 44
+      },
+      "revId": "30e520dac821896fcb4680a2b86072b96daab9cf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d524b5cd_d52a8489",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 11
@@ -36,6 +60,24 @@
       "writtenOn": "2018-11-14T18:27:21Z",
       "side": 1,
       "message": "I think you know this... this will be replaced by CBOR encoding for EAT.",
+      "revId": "30e520dac821896fcb4680a2b86072b96daab9cf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81625e71_9b5520f4",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-14T22:22:34Z",
+      "side": 1,
+      "message": "Yes, final format is going to be CBOR, this is just temporary solution. The rational behind this prototype to have a proof of concept version of attestation service.",
+      "parentUuid": "d524b5cd_d52a8489",
       "revId": "30e520dac821896fcb4680a2b86072b96daab9cf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "6e2611fd_05cf5b28",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-14T22:22:34Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "d54a0254_18d9da48",
+      "range": {
+        "startLine": 427,
+        "startChar": 4,
+        "endLine": 427,
+        "endChar": 26
+      },
+      "revId": "30e520dac821896fcb4680a2b86072b96daab9cf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a862d2d_990423b4",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 11
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "cfb2cc3c_8b25a20f",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-14T22:22:34Z",
+      "side": 1,
+      "message": "Yes, I envision the EAT code that it implements the same attest_add_* functions which add the CBOR encoded claims to the token buffer.",
+      "parentUuid": "7a862d2d_990423b4",
+      "revId": "30e520dac821896fcb4680a2b86072b96daab9cf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38ca9393_ee7c4dde",
         "filename": "secure_fw/services/initial_attestation/tfm_attestation_secure_api.c",
         "patchSetId": 11
@@ -93,6 +177,30 @@
       "writtenOn": "2018-11-14T14:59:47Z",
       "side": 1,
       "message": "Should we use memcpy and create a libc dependency in the service?\nThis is link to the Ashu\u0027s comment in https://review.trustedfirmware.org/#/c/trusted-firmware-m/+/250/ PS9.",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 10
+      },
+      "revId": "30e520dac821896fcb4680a2b86072b96daab9cf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "558b42fa_bfdb366e",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_secure_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-14T22:22:34Z",
+      "side": 1,
+      "message": "We have discussed this with Miklos and Ashu and we agreed on that it is OK to use libc functions, until they are working on buffers which are belongs to the caller service and do not use own buffers for temporary storage. Actually this latter was the reason why the GCC libc data section was made part of the secure_test service, because GCC printf use static data and even heap.\nHowever even we have concern about the usage of libc in terms of security this is not really matters until TF-M only supports officially level 1 isolation. When level 3 will be available we can asses libc and might replace it with a secure implementation. PSA generally does not forbid the code sharing.",
+      "parentUuid": "38ca9393_ee7c4dde",
       "range": {
         "startLine": 50,
         "startChar": 4,
