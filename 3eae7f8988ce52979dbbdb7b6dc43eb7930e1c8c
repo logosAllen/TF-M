@@ -558,6 +558,24 @@
     },
     {
       "key": {
+        "uuid": "fcb00b2c_1ce3cfa4",
+        "filename": "test/suites/attestation/non_secure/attestation_ns_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-11-14T14:40:44Z",
+      "side": 1,
+      "message": "The \"struct test_t\" is defined as follows in the test_framework.h:42\n\nstruct test_t {\n    TEST_FUN * const test;         /*!\u003c Test function to call */\n    const char *name;              /*!\u003c Test name */\n    const char *desc;              /*!\u003c Test description */\n    struct test_result_t ret;      /*!\u003c Test result */\n};\n\nThis structure defines the ret paramteter which is not a const const value.\n\nWhy the const should be required in this case?",
+      "parentUuid": "31db2089_27e7d943",
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f39fce0_8704a01e",
         "filename": "test/suites/attestation/non_secure/attestation_ns_interface_testsuite.c",
         "patchSetId": 3
