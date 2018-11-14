@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "191185bb_26a2bd60",
+        "filename": "test/suites/attestation/non_secure/attestation_ns_interface_testsuite.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-14T22:22:41Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "32438314_1cad8e0d",
+      "range": {
+        "startLine": 44,
+        "startChar": 43,
+        "endLine": 44,
+        "endChar": 45
+      },
+      "revId": "ec588c1e96cfb8de17496f786fe79efa0b03ba8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86bf5289_240a0f4d",
         "filename": "test/suites/attestation/non_secure/attestation_ns_interface_testsuite.c",
         "patchSetId": 12
@@ -36,6 +60,30 @@
       "writtenOn": "2018-11-14T14:40:44Z",
       "side": 1,
       "message": "Missing blank line between these 2 lines.",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 43
+      },
+      "revId": "ec588c1e96cfb8de17496f786fe79efa0b03ba8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "27dee25d_0a8e903e",
+        "filename": "test/suites/attestation/non_secure/attestation_ns_interface_testsuite.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-14T22:22:41Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "86bf5289_240a0f4d",
       "range": {
         "startLine": 209,
         "startChar": 0,
