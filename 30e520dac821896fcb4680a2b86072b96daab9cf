@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe80bfdf_c91e2c99",
+        "filename": "interface/src/tfm_initial_attestation_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-11-14T14:59:47Z",
+      "side": 1,
+      "message": "Please, use 1 space instead of 2.",
+      "range": {
+        "startLine": 14,
+        "startChar": 42,
+        "endLine": 14,
+        "endChar": 44
+      },
+      "revId": "30e520dac821896fcb4680a2b86072b96daab9cf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d54a0254_18d9da48",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-11-14T14:59:47Z",
+      "side": 1,
+      "message": "Should the challenge_buf be a \"const uint8_t *\" as it is an input argument?",
+      "range": {
+        "startLine": 427,
+        "startChar": 4,
+        "endLine": 427,
+        "endChar": 26
+      },
+      "revId": "30e520dac821896fcb4680a2b86072b96daab9cf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38ca9393_ee7c4dde",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_secure_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-11-14T14:59:47Z",
+      "side": 1,
+      "message": "Should we use memcpy and create a libc dependency in the service?\nThis is link to the Ashu\u0027s comment in https://review.trustedfirmware.org/#/c/trusted-firmware-m/+/250/ PS9.",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 10
+      },
+      "revId": "30e520dac821896fcb4680a2b86072b96daab9cf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
