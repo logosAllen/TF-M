@@ -594,6 +594,24 @@
     },
     {
       "key": {
+        "uuid": "83232bcf_a8727bf3",
+        "filename": "test/suites/attestation/non_secure/attestation_ns_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-11-15T09:59:05Z",
+      "side": 1,
+      "message": "It does not need to be. My mistake, sorry :)",
+      "parentUuid": "dbd288bd_c36165c9",
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f39fce0_8704a01e",
         "filename": "test/suites/attestation/non_secure/attestation_ns_interface_testsuite.c",
         "patchSetId": 3
