@@ -576,6 +576,24 @@
     },
     {
       "key": {
+        "uuid": "dbd288bd_c36165c9",
+        "filename": "test/suites/attestation/non_secure/attestation_ns_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-11-15T09:46:24Z",
+      "side": 1,
+      "message": "To clarify my question, why attestation_interface_tests should be const based on the struct test_t definition?",
+      "parentUuid": "fcb00b2c_1ce3cfa4",
+      "revId": "3eae7f8988ce52979dbbdb7b6dc43eb7930e1c8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f39fce0_8704a01e",
         "filename": "test/suites/attestation/non_secure/attestation_ns_interface_testsuite.c",
         "patchSetId": 3
