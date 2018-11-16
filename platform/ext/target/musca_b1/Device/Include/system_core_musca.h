@@ -17,38 +17,17 @@
 #ifndef __SYSTEM_CORE_MUSCA_H__
 #define __SYSTEM_CORE_MUSCA_H__
 
-#ifdef DUAL_CORE
-/* Both cores are used */
-/* --------  Configuration of the Cortex-M33 Processor and Core Peripherals  ------ */
+/* ----- Configuration of the Cortex-M33 Processor and Core Peripherals ----- */
+/* ----- This configuration can be applied to either of the cores ----------- */
 #define __CM33_REV                0x0002U   /* Core revision r0p2 */
 #define __SAUREGION_PRESENT       1U        /* SAU regions present */
 #define __MPU_PRESENT             1U        /* MPU present */
 #define __VTOR_PRESENT            1U        /* VTOR present */
-#define __NVIC_PRIO_BITS          4U        /* Number of Bits used for Priority Levels */
-#define __Vendor_SysTickConfig    0U        /* Set to 1 if different SysTick Config is used */
-
-#if defined CORE0
-#define __FPU_PRESENT             0U        /* no FPU present */
-#define __DSP_PRESENT             0U        /* no DSP extension present */
-#elif defined CORE1
+#define __NVIC_PRIO_BITS          4U        /* Number of Bits used for the
+                                             * Priority Levels */
+#define __Vendor_SysTickConfig    0U        /* Set to 1 if different SysTick
+                                             * Config is used */
 #define __FPU_PRESENT             1U        /* FPU present */
 #define __DSP_PRESENT             1U        /* DSP extension present */
-#else
-#error "Either CORE0 or CORE1 must be defined"
-#endif /* CORE0/1 */
-
-#else /* DUAL_CORE */
-
-/* Single core is used */
-/* --------  Configuration of the Cortex-M33 Processor and Core Peripherals  ------ */
-#define __CM33_REV                0x0002U   /* Core revision r0p2 */
-#define __SAUREGION_PRESENT       1U        /* SAU regions present */
-#define __MPU_PRESENT             1U        /* MPU present */
-#define __VTOR_PRESENT            1U        /* VTOR present */
-#define __NVIC_PRIO_BITS          4U        /* Number of Bits used for Priority Levels */
-#define __Vendor_SysTickConfig    0U        /* Set to 1 if different SysTick Config is used */
-#define __FPU_PRESENT             0U        /* no FPU present */
-#define __DSP_PRESENT             0U        /* no DSP extension present */
-#endif /* DUAL_CORE */
 
 #endif  /* __SYSTEM_CORE_MUSCA_H__ */
