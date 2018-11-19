@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "d4903ef0_343db729",
+        "filename": "bl2/src/boot_record.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-19T15:38:21Z",
+      "side": 1,
+      "message": "Ok, fixed: static global variable has introduced to track the state of shared memory.",
+      "parentUuid": "2a009ed9_9b60997a",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 5
+      },
+      "revId": "8635c49a8deaabc8c1d0cb8867b3e7cf789a5cb5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9e86581d_fbb6f650",
         "filename": "bl2/src/boot_record.c",
         "patchSetId": 8
@@ -203,6 +227,30 @@
       "side": 1,
       "message": "okay. in which case would it be better to just check if it is a duplicate value then just return error without overwriting, that will provide more deterministic behaviour rather than attempting to fix coding errors made elsewhere.",
       "parentUuid": "ef11e073_26ec5d4c",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 5
+      },
+      "revId": "8635c49a8deaabc8c1d0cb8867b3e7cf789a5cb5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cadbff45_0c42c752",
+        "filename": "bl2/src/boot_record.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-19T15:38:21Z",
+      "side": 1,
+      "message": "Ok, fair enough. Fixed.",
+      "parentUuid": "00b2e491_40492a9e",
       "range": {
         "startLine": 44,
         "startChar": 1,
