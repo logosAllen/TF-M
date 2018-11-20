@@ -215,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "120a3cd9_5d6bed54",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2018-11-20T14:48:57Z",
+      "side": 1,
+      "message": "check_buffer_access() is only checking if the incoming buffer belongs to the caller. It doesn\u0027t check if it is big enough to hold the (struct shared_data_tlv_header)",
+      "parentUuid": "a7cb3075_50e3fff9",
+      "range": {
+        "startLine": 853,
+        "startChar": 4,
+        "endLine": 853,
+        "endChar": 67
+      },
+      "revId": "1e65434dae393aeba79f51996ec4eccce646ba19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa6e9891_069240ee",
         "filename": "secure_fw/core/tfm_secure_api.c",
         "patchSetId": 8
