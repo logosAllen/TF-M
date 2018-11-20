@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "427a1376_ee9b55f3",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-20T21:12:43Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "368ed46c_5d3267ea",
+      "range": {
+        "startLine": 850,
+        "startChar": 42,
+        "endLine": 850,
+        "endChar": 65
+      },
+      "revId": "30e520dac821896fcb4680a2b86072b96daab9cf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86523f02_4fca3ef5",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 11
