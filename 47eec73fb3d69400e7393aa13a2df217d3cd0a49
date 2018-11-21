@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "e04fd2d9_1c8b6024",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2018-11-21T13:21:57Z",
+      "side": 1,
+      "message": "There is a broader challenge here. Validation of the TLV data is not limited to just checking the magic number. In a more robust system I would expect that all the TLV values are validated before marking the table as OK.\nThis table is a contract between two binaries. It is possible that data is mangled due to various possible reasons (malicious exploitation of some vulnerability in bootloader code, version mismatch between bootloader/runtime binary, temporal exposure of RAM to non-secure actors, mismatched addresses). If the data is not sanity checked, it will easily lead to exploits. For example, in the check-\nif ((ptr - buf_start + tlv_entry.tlv_len) \u003e buf_size) {\nif tlv_len is large enough it will cause integer overflow and this check will still pass erroneously.\n\nIn which case it becomes imperative to sanitize the whole table. If these checks are performed only at the initialization time, in this part of the code we just need a flag to indicate if the entries are valid or not, and based on that it will return error code or actual TLV entries to the caller. This works for the scenario where BL2 is not used as well.",
+      "parentUuid": "a3af74f8_82796f67",
+      "range": {
+        "startLine": 846,
+        "startChar": 0,
+        "endLine": 849,
+        "endChar": 5
+      },
+      "revId": "47eec73fb3d69400e7393aa13a2df217d3cd0a49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02c0acbe_24f9c030",
         "filename": "secure_fw/core/tfm_secure_api.c",
         "patchSetId": 13
