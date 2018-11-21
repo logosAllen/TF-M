@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a3af74f8_82796f67",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-21T12:54:33Z",
+      "side": 1,
+      "message": "Hmmm, currently we support TF-M without BL2, which actually won\u0027t be a nice feature as soon as attestation service will be merged. Because attestation relies on BL2. Test cases will fail without BL2.\n\nBut still if service call this function it can return an error and service can propagate this error further to SPM(this functions called from service init function), which results that the service will be set to closed state.\n\nBut if we would move it to TF-M init, then what should happen if TF-M runs without bootloader and shared data is not in the buffer? \na.) Should return an error and not starts at all? Then might better to remove without BL2 support at all.\nb.) Should silently run over?\n\nI would leave it here.",
+      "parentUuid": "36866acb_d4f1ecfd",
+      "range": {
+        "startLine": 846,
+        "startChar": 0,
+        "endLine": 849,
+        "endChar": 5
+      },
+      "revId": "47eec73fb3d69400e7393aa13a2df217d3cd0a49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02c0acbe_24f9c030",
         "filename": "secure_fw/core/tfm_secure_api.c",
         "patchSetId": 13
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "868c8528_20f70da3",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-21T12:54:33Z",
+      "side": 1,
+      "message": "Can we postpone this action until a new use case for TLV pop up?",
+      "parentUuid": "02c0acbe_24f9c030",
+      "revId": "47eec73fb3d69400e7393aa13a2df217d3cd0a49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2fe7e155_8f1af64d",
         "filename": "secure_fw/core/tfm_secure_api.c",
         "patchSetId": 13
@@ -53,6 +95,30 @@
       "writtenOn": "2018-11-21T10:36:05Z",
       "side": 1,
       "message": "please check if this struct copy can be avoided",
+      "range": {
+        "startLine": 868,
+        "startChar": 8,
+        "endLine": 868,
+        "endChar": 62
+      },
+      "revId": "47eec73fb3d69400e7393aa13a2df217d3cd0a49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb27eba2_bb25c9c5",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-21T12:54:33Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "2fe7e155_8f1af64d",
       "range": {
         "startLine": 868,
         "startChar": 8,
