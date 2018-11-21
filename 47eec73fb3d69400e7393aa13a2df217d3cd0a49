@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "36866acb_d4f1ecfd",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2018-11-21T11:57:13Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be checked only once at the TFM initialization time?",
+      "range": {
+        "startLine": 846,
+        "startChar": 0,
+        "endLine": 849,
+        "endChar": 5
+      },
+      "revId": "47eec73fb3d69400e7393aa13a2df217d3cd0a49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02c0acbe_24f9c030",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2018-11-21T11:57:13Z",
+      "side": 1,
+      "message": "General comments: \nShouldn\u0027t we abstract the TLV parsing to separate file? atleast separate function? I am sure there will be other places where we will use TLV.",
+      "revId": "47eec73fb3d69400e7393aa13a2df217d3cd0a49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2fe7e155_8f1af64d",
         "filename": "secure_fw/core/tfm_secure_api.c",
         "patchSetId": 13
