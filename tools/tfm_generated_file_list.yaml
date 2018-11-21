@@ -22,6 +22,11 @@
         "output": "secure_fw/services/tfm_partition_list.inc"
     },
     {
+        "name": "Secure Service list",
+        "short_name": "tfm_service_list",
+        "output": "secure_fw/services/tfm_service_list.inc"
+    },
+    {
         "name": "Secure Function list",
         "short_name": "tfm_sfid_list",
         "output": "secure_fw/services/tfm_sfid_list.inc"

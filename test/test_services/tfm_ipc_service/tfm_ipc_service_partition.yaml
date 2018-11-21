@@ -1,0 +1,29 @@
+#-------------------------------------------------------------------------------
+# Copyright (c) 2018, Arm Limited. All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+#
+#-------------------------------------------------------------------------------
+
+{
+  "name": "IPC_SERVICE_TEST",
+  "type": "APPLICATION_ROT",
+  "priority": "HIGH",
+  "id": "0x00000007",
+  "entry_point": "ipc_service_test_main",
+  "stack_size": "0x1000",
+  "heap_size": "0",
+  "ipc": true,
+  "source_files": [
+    "./ipc_service_test.c"
+  ],
+  "services" : [{
+    "name": "IPC_SID_BASIC",
+    "identifier": "0x00001000",
+    "signal": "IPC_BASIC_SIGNAL",
+    "non_secure_clients": "true",
+    "minor_version": 1,
+    "minor_policy": "STRICT"
+   }
+  ]
+}

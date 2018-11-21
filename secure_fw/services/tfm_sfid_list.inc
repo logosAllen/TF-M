@@ -80,8 +80,8 @@
 #endif /* TFM_PARTITION_TEST_SECURE_SERVICES */
 
 #ifdef TFM_PSA_API
-    /******** TFM_SP_IPC_SERVICE_TEST ********/
-    {False, TFM_CORE_TEST_SFN_SFID},
+    /******** False ********/
+    {False, False},
 #endif /* TFM_PSA_API */
 
 #ifdef TFM_PSA_API
