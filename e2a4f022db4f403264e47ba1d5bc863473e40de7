@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e87408aa_2db8e679",
+        "filename": "platform/include/tfm_plat_boot_seed.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-11-22T10:47:50Z",
+      "side": 1,
+      "message": "Test values should not be part of the HAL definition.",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 26
+      },
+      "revId": "e2a4f022db4f403264e47ba1d5bc863473e40de7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60c21f2c_831c305c",
+        "filename": "platform/include/tfm_plat_boot_seed.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-11-22T10:47:50Z",
+      "side": 1,
+      "message": "Why it is required size if the boot seed size is BOOT_SEED_SIZE?",
+      "range": {
+        "startLine": 49,
+        "startChar": 43,
+        "endLine": 49,
+        "endChar": 56
+      },
+      "revId": "e2a4f022db4f403264e47ba1d5bc863473e40de7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1b63e5b_49ccc4c1",
+        "filename": "platform/include/tfm_plat_device_id.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-11-22T10:47:50Z",
+      "side": 1,
+      "message": "Test values should not be part of the HAL definition.",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 26
+      },
+      "revId": "e2a4f022db4f403264e47ba1d5bc863473e40de7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fec51397_7e6b51a8",
+        "filename": "platform/include/tfm_plat_device_id.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-11-22T10:47:50Z",
+      "side": 1,
+      "message": "Why it is required size if the device size is DEVICE_ID_SIZE?",
+      "range": {
+        "startLine": 49,
+        "startChar": 43,
+        "endLine": 49,
+        "endChar": 56
+      },
+      "revId": "e2a4f022db4f403264e47ba1d5bc863473e40de7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
