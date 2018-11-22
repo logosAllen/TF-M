@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66f2e76f_d61c3b8c",
+        "filename": "secure_fw/services/secure_storage/crypto/sst_crypto_interface.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2018-11-22T12:56:09Z",
+      "side": 1,
+      "message": "sst mentioned twice. \u0027sst_crypto_get_base_key\u0027 perhaps?",
+      "range": {
+        "startLine": 50,
+        "startChar": 19,
+        "endLine": 50,
+        "endChar": 41
+      },
+      "revId": "609e9e2b789b513e26be535140243aa0846adce1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8a1bc484_a07cb7fa",
+        "filename": "secure_fw/services/secure_storage/crypto/sst_crypto_interface.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2018-11-22T12:56:09Z",
+      "side": 1,
+      "message": "shouldn\u0027t this flag be SST_KEY_DIVERSIFICATION?",
+      "range": {
+        "startLine": 52,
+        "startChar": 7,
+        "endLine": 52,
+        "endChar": 25
+      },
+      "revId": "609e9e2b789b513e26be535140243aa0846adce1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb74ccda_a2d542ce",
+        "filename": "secure_fw/services/secure_storage/flash/sst_flash.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2018-11-22T12:56:09Z",
+      "side": 1,
+      "message": "while these changes are required for key diversification, they are not necessarily directly related to key diversification. lets keep it as a separate patch that extends the sst flash interface.",
+      "revId": "609e9e2b789b513e26be535140243aa0846adce1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6be95006_3bf1fb02",
+        "filename": "secure_fw/services/secure_storage/sst_utils.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2018-11-22T12:56:09Z",
+      "side": 1,
+      "message": "change not related to key diversification",
+      "revId": "609e9e2b789b513e26be535140243aa0846adce1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71ba9007_1e5af44c",
+        "filename": "secure_fw/services/secure_storage/sst_utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2018-11-22T12:56:09Z",
+      "side": 1,
+      "message": "change not related to key diversification",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 74,
+        "endChar": 3
+      },
+      "revId": "609e9e2b789b513e26be535140243aa0846adce1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
