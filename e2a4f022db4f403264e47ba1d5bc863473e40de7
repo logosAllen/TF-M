@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "93539d4f_6aba81cb",
+        "filename": "platform/include/tfm_plat_boot_seed.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-23T10:01:29Z",
+      "side": 1,
+      "message": "Moved to dummy implementation.",
+      "parentUuid": "e87408aa_2db8e679",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 26
+      },
+      "revId": "e2a4f022db4f403264e47ba1d5bc863473e40de7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60c21f2c_831c305c",
         "filename": "platform/include/tfm_plat_boot_seed.h",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2018-11-22T10:47:50Z",
       "side": 1,
       "message": "Why it is required size if the boot seed size is BOOT_SEED_SIZE?",
+      "range": {
+        "startLine": 49,
+        "startChar": 43,
+        "endLine": 49,
+        "endChar": 56
+      },
+      "revId": "e2a4f022db4f403264e47ba1d5bc863473e40de7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "155c44c0_fb1c7125",
+        "filename": "platform/include/tfm_plat_boot_seed.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-23T10:01:29Z",
+      "side": 1,
+      "message": "I think it is a common pattern in TF-M to pass the size and pointer together even the size is fix.",
+      "parentUuid": "60c21f2c_831c305c",
       "range": {
         "startLine": 49,
         "startChar": 43,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e4531bae_1f181139",
+        "filename": "platform/include/tfm_plat_device_id.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-23T10:01:29Z",
+      "side": 1,
+      "message": "Moved to dummy implementation.",
+      "parentUuid": "c1b63e5b_49ccc4c1",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 26
+      },
+      "revId": "e2a4f022db4f403264e47ba1d5bc863473e40de7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fec51397_7e6b51a8",
         "filename": "platform/include/tfm_plat_device_id.h",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2018-11-22T10:47:50Z",
       "side": 1,
       "message": "Why it is required size if the device size is DEVICE_ID_SIZE?",
+      "range": {
+        "startLine": 49,
+        "startChar": 43,
+        "endLine": 49,
+        "endChar": 56
+      },
+      "revId": "e2a4f022db4f403264e47ba1d5bc863473e40de7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2776e6cf_3ee3e34f",
+        "filename": "platform/include/tfm_plat_device_id.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-11-23T10:01:29Z",
+      "side": 1,
+      "message": "Device ID size can be platform dependent. I changed the implementation that return with actually size.",
+      "parentUuid": "fec51397_7e6b51a8",
       "range": {
         "startLine": 49,
         "startChar": 43,
