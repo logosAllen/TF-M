@@ -87,6 +87,16 @@ void tfm_spm_hal_setup_isolation_hw(void);
  */
 void tfm_spm_hal_configure_default_isolation(
                  const struct tfm_spm_partition_platform_data_t *platform_data);
+/**
+ * \brief Configures the system debug properties.
+ *        The default configuration of this function should disable secure debug
+ *        when either DAUTH_NONE or DAUTH_NS_ONLY is set. It is up to the
+ *        platform owner to decide if secure debug can be turned on using
+ *        DAUTH_FULL in their system.
+ *        The DAUTH_CHIP_DEFAULT should not be considered a safe default option
+ *        unless explicitly noted by the chip vendor.
+ */
+void tfm_spm_hal_init_debug(void);
 
 /**
  * \brief Enables the fault handlers
