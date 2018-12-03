@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53ef1ea9_ca959325",
+        "filename": "platform/ext/musca_a.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2018-12-03T10:31:24Z",
+      "side": 1,
+      "message": "if boot seed is mandatory, why should it be driven by a build flag and not included by default?",
+      "range": {
+        "startLine": 182,
+        "startChar": 16,
+        "endLine": 182,
+        "endChar": 31
+      },
+      "revId": "1401edc223b22e3376311e704f9cba1d9a0a90b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dae88529_1ac7fbb1",
+        "filename": "platform/include/tfm_plat_boot_seed.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2018-12-03T10:31:24Z",
+      "side": 1,
+      "message": "Should we elaborate a bit?i.e. - what is the role of this boot seed, what properties should it exhibit (uniqueness, size, generation method - i.e. boot time v/s runtime)?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 16
+      },
+      "revId": "1401edc223b22e3376311e704f9cba1d9a0a90b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
