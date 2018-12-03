@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8e44873a_24696eaa",
+        "filename": "platform/include/tfm_plat_device_id.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-03T14:45:23Z",
+      "side": 1,
+      "message": "I added immutability requirement.\n\nI will check secrecy requirement.",
+      "parentUuid": "2fb8dc6f_0f688a23",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 37
+      },
+      "revId": "30cd02669661fc2b1b005d5c370cd2f9c8d45664",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cfd580d1_8ea92e88",
         "filename": "secure_fw/spm/CMakeLists.inc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2018-12-03T10:35:18Z",
       "side": 1,
       "message": "if the device ID is mandatory, it shouldn\u0027t be part of the build configuration and it should be included by default.",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 19
+      },
+      "revId": "30cd02669661fc2b1b005d5c370cd2f9c8d45664",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5751e6d_eeee5f75",
+        "filename": "secure_fw/spm/CMakeLists.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-03T14:45:23Z",
+      "side": 1,
+      "message": "The aim of this switch to determine whether a platform functionality should be compiled in to an executable or not. \n\nFor example: \n- this is set to False in case of NS app\n- this is set to True in case of S app\n\nI change this switch to true in the implementation of attestation service when service needs this functionality.",
+      "parentUuid": "cfd580d1_8ea92e88",
       "range": {
         "startLine": 53,
         "startChar": 4,
