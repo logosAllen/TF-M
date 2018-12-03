@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "178a3f57_f9ce94ee",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-03T14:45:00Z",
+      "side": 1,
+      "message": "Check was moved to TF-M init code and a variable is set to indicates status. I added a FixMe comment to note that might sanity check should be enhanced later.",
+      "parentUuid": "e04fd2d9_1c8b6024",
+      "range": {
+        "startLine": 846,
+        "startChar": 0,
+        "endLine": 849,
+        "endChar": 5
+      },
+      "revId": "47eec73fb3d69400e7393aa13a2df217d3cd0a49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02c0acbe_24f9c030",
         "filename": "secure_fw/core/tfm_secure_api.c",
         "patchSetId": 13
