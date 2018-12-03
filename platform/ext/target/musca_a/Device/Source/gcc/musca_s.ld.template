@@ -1,5 +1,5 @@
 ;/*
-; * Copyright (c) 2018 ARM Limited
+; * Copyright (c) 2018-2019 ARM Limited
 ; *
 ; * Licensed under the Apache License, Version 2.0 (the "License");
 ; * you may not use this file except in compliance with the License.
@@ -168,12 +168,12 @@ SECTIONS
         @@manifest.tfm_linker_pattern.object_list@@(.rodata*)
 @!GENERATOR_CONDITIONAL_END!@
         *(@@manifest.tfm_partition_name@@_ATTR_FN)
-        . = ALIGN(32);
     } > FLASH
+    . = ALIGN(32);
     Image$$@@manifest.tfm_partition_name@@$$RO$$Base = ADDR(.@@manifest.tfm_partition_name@@);
-    Image$$@@manifest.tfm_partition_name@@$$RO$$Limit = ADDR(.@@manifest.tfm_partition_name@@) + SIZEOF(.@@manifest.tfm_partition_name@@);
+    Image$$@@manifest.tfm_partition_name@@$$RO$$Limit = .;
     Image$$@@manifest.tfm_partition_name@@$$Base = ADDR(.@@manifest.tfm_partition_name@@);
-    Image$$@@manifest.tfm_partition_name@@$$Limit = ADDR(.@@manifest.tfm_partition_name@@) + SIZEOF(.@@manifest.tfm_partition_name@@);
+    Image$$@@manifest.tfm_partition_name@@$$Limit = .;
 
 @!GENERATOR_CONDITIONAL_START!@ @@attr.conditional@@
 #endif /* @@attr.conditional@@ */
@@ -320,10 +320,10 @@ SECTIONS
 @!GENERATOR_CONDITIONAL_START!@ @@manifest.tfm_linker_pattern.object_list@@
         @@manifest.tfm_linker_pattern.object_list@@(.data*)
 @!GENERATOR_CONDITIONAL_END!@
-        . = ALIGN(32);
     } > RAM AT> FLASH
+    . = ALIGN(32);
     Image$$@@manifest.tfm_partition_name@@_DATA$$RW$$Base = ADDR(.@@manifest.tfm_partition_name@@_DATA);
-    Image$$@@manifest.tfm_partition_name@@_DATA$$RW$$Limit = ADDR(.@@manifest.tfm_partition_name@@_DATA) + SIZEOF(.@@manifest.tfm_partition_name@@_DATA);
+    Image$$@@manifest.tfm_partition_name@@_DATA$$RW$$Limit = .;
 
     .@@manifest.tfm_partition_name@@_BSS : ALIGN(32)
     {
@@ -335,10 +335,10 @@ SECTIONS
         @@manifest.tfm_linker_pattern.object_list@@(.bss*)
         @@manifest.tfm_linker_pattern.object_list@@(COMMON)
 @!GENERATOR_CONDITIONAL_END!@
-        . = ALIGN(32);
     } > RAM AT> FLASH
+    . = ALIGN(32);
     Image$$@@manifest.tfm_partition_name@@_DATA$$ZI$$Base = ADDR(.@@manifest.tfm_partition_name@@_BSS);
-    Image$$@@manifest.tfm_partition_name@@_DATA$$ZI$$Limit = ADDR(.@@manifest.tfm_partition_name@@_BSS) + SIZEOF(.@@manifest.tfm_partition_name@@_BSS);
+    Image$$@@manifest.tfm_partition_name@@_DATA$$ZI$$Limit = .;
 
     .@@manifest.tfm_partition_name@@_STACK : ALIGN(128)
     {
