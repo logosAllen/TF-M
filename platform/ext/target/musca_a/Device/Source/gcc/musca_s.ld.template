@@ -157,12 +157,12 @@ SECTIONS
         {% endfor %}
     {% endif %}
         *({{manifest.manifest.name}}_ATTR_FN)
-        . = ALIGN(32);
     } > FLASH
+    . = ALIGN(32);
     Image$${{manifest.manifest.name}}$$RO$$Base = ADDR(.{{manifest.manifest.name}});
-    Image$${{manifest.manifest.name}}$$RO$$Limit = ADDR(.{{manifest.manifest.name}}) + SIZEOF(.{{manifest.manifest.name}});
+    Image$${{manifest.manifest.name}}$$RO$$Limit = .;
     Image$${{manifest.manifest.name}}$$Base = ADDR(.{{manifest.manifest.name}});
-    Image$${{manifest.manifest.name}}$$Limit = ADDR(.{{manifest.manifest.name}}) + SIZEOF(.{{manifest.manifest.name}});
+    Image$${{manifest.manifest.name}}$$Limit = .;
 
     {% if manifest.attr.conditional %}
 #endif /* {{manifest.attr.conditional}} */
@@ -315,10 +315,10 @@ SECTIONS
         {{pattern}}(.data*)
         {% endfor %}
     {% endif %}
-        . = ALIGN(32);
     } > RAM AT> FLASH
+    . = ALIGN(32);
     Image$${{manifest.manifest.name}}_DATA$$RW$$Base = ADDR(.{{manifest.manifest.name}}_DATA);
-    Image$${{manifest.manifest.name}}_DATA$$RW$$Limit = ADDR(.{{manifest.manifest.name}}_DATA) + SIZEOF(.{{manifest.manifest.name}}_DATA);
+    Image$${{manifest.manifest.name}}_DATA$$RW$$Limit = .;
 
     .{{manifest.manifest.name}}_BSS : ALIGN(32)
     {
@@ -334,10 +334,10 @@ SECTIONS
         {{pattern}}(COMMON)
         {% endfor %}
     {% endif %}
-        . = ALIGN(32);
     } > RAM AT> RAM
+    . = ALIGN(32);
     Image$${{manifest.manifest.name}}_DATA$$ZI$$Base = ADDR(.{{manifest.manifest.name}}_BSS);
-    Image$${{manifest.manifest.name}}_DATA$$ZI$$Limit = ADDR(.{{manifest.manifest.name}}_BSS) + SIZEOF(.{{manifest.manifest.name}}_BSS);
+    Image$${{manifest.manifest.name}}_DATA$$ZI$$Limit = .;
 
     .{{manifest.manifest.name}}_STACK : ALIGN(128)
     {
