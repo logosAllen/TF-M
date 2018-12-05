@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4a872f5_bf721886",
+        "filename": "secure_fw/core/tfm_boot_data.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2018-12-05T10:32:58Z",
+      "side": 1,
+      "message": "Validation may, in a next patch, include checking that tlv_tot_len \u003d sum_for_all_tlv_entries(tlv_entry-\u003etlv_len)",
+      "revId": "1483e289f72580159edcaa0e1a9dcfd8dbb4baea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
