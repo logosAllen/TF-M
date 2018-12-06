@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "545e22bd_e863fba0",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-12-06T16:02:29Z",
+      "side": 1,
+      "message": "The text has been updated in PS2.",
+      "parentUuid": "b001b37e_8ab8e655",
+      "range": {
+        "startLine": 92,
+        "startChar": 10,
+        "endLine": 97,
+        "endChar": 53
+      },
+      "revId": "b042721d3cc4116188504ded6ff45ecf9c5cbcc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4c1e1fa_da47ba46",
         "filename": "secure_fw/core/tfm_core.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-12-06T07:30:00Z",
       "side": 1,
       "message": "Mentioning registers here might not be general enough, I would suggest something like\n\"Configure Debug Authentication\"",
+      "range": {
+        "startLine": 78,
+        "startChar": 7,
+        "endLine": 78,
+        "endChar": 50
+      },
+      "revId": "b042721d3cc4116188504ded6ff45ecf9c5cbcc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0851604d_23a28d20",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2018-12-06T16:02:29Z",
+      "side": 1,
+      "message": "I agree. Fixed in PS2.",
+      "parentUuid": "e4c1e1fa_da47ba46",
       "range": {
         "startLine": 78,
         "startChar": 7,
