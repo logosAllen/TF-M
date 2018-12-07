@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b18b667_b2a7543d",
+        "filename": "app/main_ns.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-12-07T15:28:00Z",
+      "side": 1,
+      "message": "Can you please add a some details about the bug? Most preferably a link to the description.",
+      "revId": "2d90693a119938e52fee5e0145b46972e75418f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4cb58347_77a5d723",
+        "filename": "docs/user_guides/tfm_sw_requirement.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2018-12-07T15:28:00Z",
+      "side": 1,
+      "message": "I suggest rewording these notes to reflect the fact we support multiple versions now.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 65
+      },
+      "revId": "2d90693a119938e52fee5e0145b46972e75418f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
