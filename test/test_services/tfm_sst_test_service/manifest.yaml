@@ -56,5 +56,38 @@
     "object_list": [
       "*sst_test_service.*"
     ]
-  }
+  },
+  "services": [{
+    "name": "SST_TEST_SERVICE_SFN_SETUP_SID",
+    "sid": "0x00003000",
+    "signal": "PSA_SST_TEST_SERVICE_SETUP",
+    "non_secure_clients": "true",
+    "minor_version": 1,
+    "minor_policy": "STRICT"
+    },
+    {
+    "name": "SST_TEST_SERVICE_SFN_DUMMY_ENCRYPT_SID",
+    "sid": "0x00003001",
+    "signal": "PSA_SST_TEST_SERVICE_DUMMY_ENCRYPT",
+    "non_secure_clients": "true",
+    "minor_version": 1,
+    "minor_policy": "STRICT"
+    },
+    {
+    "name": "SST_TEST_SERVICE_SFN_DUMMY_DECRYPT_SID",
+    "sid": "0x00003002",
+    "signal": "PSA_SST_TEST_SERVICE_DUMMY_DECRYPT",
+    "non_secure_clients": "true",
+    "minor_version": 1,
+    "minor_policy": "STRICT"
+    },
+    {
+    "name": "SST_TEST_SERVICE_SFN_CLEAN_SID",
+    "sid": "0x00003003",
+    "signal": "PSA_SST_TEST_SERVICE_CLEAN",
+    "non_secure_clients": "true",
+    "minor_version": 1,
+    "minor_policy": "STRICT"
+    }
+  ]
 }
