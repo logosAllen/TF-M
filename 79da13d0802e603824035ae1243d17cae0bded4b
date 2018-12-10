@@ -22,6 +22,30 @@
       "revId": "79da13d0802e603824035ae1243d17cae0bded4b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e441ab5d_ca3c798f",
+        "filename": "secure_fw/services/audit_logging/tfm_audit_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2018-12-10T16:05:48Z",
+      "side": 1,
+      "message": "You are right, they are not really required here and don\u0027t help in readability. I will remove them.",
+      "parentUuid": "b9665c91_8fa14e6d",
+      "range": {
+        "startLine": 21,
+        "startChar": 57,
+        "endLine": 21,
+        "endChar": 65
+      },
+      "revId": "79da13d0802e603824035ae1243d17cae0bded4b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
