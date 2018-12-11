@@ -22,12 +22,6 @@ extern "C" {
 #define TFM_CRYPTO_ERR_PSA_ERROR_OFFSET (TFM_PARTITION_SPECIFIC_ERROR_MIN)
 
 /**
- * \brief This defines the maximum supported key length in bytes
- *
- */
-#define TFM_CRYPTO_MAX_KEY_LENGTH (32)
-
-/**
  * \brief This value is used to mark an handle as invalid.
  *
  */

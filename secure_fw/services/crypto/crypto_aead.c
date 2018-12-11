@@ -16,6 +16,16 @@
 #include "tfm_crypto_api.h"
 #include "crypto_utils.h"
 
+/**
+ * \def CRYPTO_AEAD_MAX_KEY_LENGTH
+ *
+ * \brief Specifies the maximum key length supported by the
+ *        AEAD operations in this implementation
+ */
+#ifndef CRYPTO_AEAD_MAX_KEY_LENGTH
+#define CRYPTO_AEAD_MAX_KEY_LENGTH (32)
+#endif
+
 /*!
  * \defgroup public_psa Public functions, PSA
  *
@@ -36,7 +46,7 @@ enum tfm_crypto_err_t tfm_crypto_aead_encrypt(psa_key_slot_t key,
 {
     psa_status_t status = PSA_SUCCESS;
     enum tfm_crypto_err_t err;
-    uint8_t key_data[TFM_CRYPTO_MAX_KEY_LENGTH];
+    uint8_t key_data[CRYPTO_AEAD_MAX_KEY_LENGTH];
     uint32_t key_size;
     psa_key_type_t key_type;
 
@@ -99,7 +109,7 @@ enum tfm_crypto_err_t tfm_crypto_aead_encrypt(psa_key_slot_t key,
                              PSA_KEY_USAGE_ENCRYPT,
                              alg,
                              key_data,
-                             TFM_CRYPTO_MAX_KEY_LENGTH,
+                             CRYPTO_AEAD_MAX_KEY_LENGTH,
                              (size_t *)&key_size);
     if (err != TFM_CRYPTO_ERR_PSA_SUCCESS) {
         return err;
@@ -137,7 +147,7 @@ enum tfm_crypto_err_t tfm_crypto_aead_decrypt(psa_key_slot_t key,
 {
     psa_status_t status = PSA_SUCCESS;
     enum tfm_crypto_err_t err;
-    uint8_t key_data[TFM_CRYPTO_MAX_KEY_LENGTH];
+    uint8_t key_data[CRYPTO_AEAD_MAX_KEY_LENGTH];
     uint32_t key_size;
     psa_key_type_t key_type;
 
@@ -199,7 +209,7 @@ enum tfm_crypto_err_t tfm_crypto_aead_decrypt(psa_key_slot_t key,
                              PSA_KEY_USAGE_DECRYPT,
                              alg,
                              key_data,
-                             TFM_CRYPTO_MAX_KEY_LENGTH,
+                             CRYPTO_AEAD_MAX_KEY_LENGTH,
                              (size_t *)&key_size);
     if (err != TFM_CRYPTO_ERR_PSA_SUCCESS) {
         return err;
