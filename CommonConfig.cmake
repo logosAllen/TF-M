@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2018, Arm Limited. All rights reserved.
+# Copyright (c) 2018-2019, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -147,7 +147,6 @@ if (SERVICE_TEST_S)
 	add_definitions(-DTFM_PARTITION_TEST_SECURE_SERVICES)
 	set(TEST_FRAMEWORK_S ON)
 	set(TFM_PARTITION_TEST_SECURE_SERVICES ON)
-	set(TFM_PARTITION_TEST_SST ON)
 endif()
 
 if (SERVICE_TEST_NS)
@@ -226,6 +225,10 @@ if (NOT DEFINED ENABLE_SECURE_STORAGE)
 		else()
 			set (SST_RAM_FS OFF)
 		endif()
+	endif()
+
+	if (NOT DEFINED PSA_PROTECTED_STORAGE)
+		set (PSA_PROTECTED_STORAGE ON)
 	endif()
 endif()
 
