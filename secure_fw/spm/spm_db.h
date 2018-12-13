@@ -8,7 +8,7 @@
 #ifndef __SPM_DB_H__
 #define __SPM_DB_H__
 
-typedef int32_t(*sp_init_function)(void);
+typedef tfm_status_t(*sp_init_function)(void);
 
 /**
  * Holds the fields of the partition DB used by the SPM code. The values of
