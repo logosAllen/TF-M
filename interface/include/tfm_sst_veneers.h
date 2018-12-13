@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2018, Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2019, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -8,119 +8,167 @@
 #ifndef __TFM_SST_VENEERS_H__
 #define __TFM_SST_VENEERS_H__
 
+#include <stdint.h>
+
+#include "psa_protected_storage.h"
+#include "tfm_sst_defs.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-#include "tfm_sst_defs.h"
+/**
+ * \brief Creates a new or modifies an existing asset. (Veneer function)
+ *
+ * \param[in] uid           The unique identifier for the data
+ * \param[in] data_length   The size in bytes of the data in `p_data`
+ * \param[in] p_data        A buffer containing the data
+ * \param[in] create_flags  The flags indicating the properties of the data
+ *
+ * \return A status indicating the success/failure of the operation as specified
+ *         in \ref tfm_sst_err_t
+ *
+ * \retval TFM_SST_ERR_SUCCESS              The operation completed successfully
+ * \retval TFM_SST_ERR_WRITE_ONCE           The operation failed because the
+ *                                          provided uid value was already
+ *                                          created with PSA_PS_FLAG_WRITE_ONCE
+ * \retval TFM_SST_ERR_INVALID_ARGUMENT     The operation failed because one or
+ *                                          more of the given arguments were
+ *                                          invalid (null pointer, etc.)
+ * \retval TFM_SST_ERR_FLAGS_NOT_SUPPORTED  The operation failed because one or
+ *                                          more of the flags provided in
+ *                                          `create_flags` is not supported or
+ *                                          is not valid
+ * \retval TFM_SST_ERR_INSUFFICIENT_SPACE   The operation failed because there
+ *                                          was insufficient space on the
+ *                                          storage medium
+ * \retval TFM_SST_ERR_STORAGE_FAILURE      The operation failed because the
+ *                                          physical storage has failed (fatal
+ *                                          error)
+ * \retval TFM_SST_ERR_OPERATION_FAILED     The operation failed because of an
+ *                                          unspecified internal failure.
+ */
+enum tfm_sst_err_t tfm_sst_veneer_set(const psa_ps_uid_t *uid,
+                                      uint32_t data_length,
+                                      const void *p_data,
+                                      psa_ps_create_flags_t create_flags);
 
 /**
- * \brief Allocates space for the asset, referenced by asset UUID,
- *        without setting any data in the asset.
+ * \brief Gets the asset data for the provided uid. (Veneer function)
  *
- * \param[in] s_token     Pointer to the asset's token \ref tfm_sst_token_t
- * \param[in] asset_uuid  Asset UUID \ref tfm_sst_asset_id_t
+ * \param[in]  uid          The unique identifier for the data
+ * \param[in]  data_offset  The offset within the data associated with the `uid`
+ *                          to start retrieving data
+ * \param[in]  data_length  The amount of data to read (and the minimum
+ *                          allocated size of the `p_data` buffer)
+ * \param[out] p_data       The buffer where the data will be placed upon
+ *                          successful completion
  *
- * \return Returns PSA_SST_ERR_SUCCESS if the asset has been created correctly.
- *         If SST area is not prepared, it returns
- *         PSA_SST_ERR_ASSET_NOT_PREPARED. If SST area is full, it returns
- *         PSA_SST_ERR_STORAGE_SYSTEM_FULL. If application id doesn't have the
- *         write rights, it returns PSA_SST_ERR_PERMS_NOT_ALLOWED.
+ * \return A status indicating the success/failure of the operation as specified
+ *         in \ref tfm_sst_err_t
+ *
+ * \retval TFM_SST_ERR_SUCCESS           The operation completed successfully
+ * \retval TFM_SST_ERR_INVALID_ARGUMENT  The operation failed because one or
+ *                                       more of the given arguments were
+ *                                       invalid (null pointer, etc.)
+ * \retval TFM_SST_ERR_UID_NOT_FOUND     The operation failed because the
+ *                                       provided uid value was not found in the
+ *                                       storage
+ * \retval TFM_SST_ERR_INCORRECT_SIZE    The operation failed because the data
+ *                                       associated with provided uid is not the
+ *                                       same size as `data_size`
+ * \retval TFM_SST_ERR_STORAGE_FAILURE   The operation failed because the
+ *                                       physical storage has failed (fatal
+ *                                       error)
+ * \retval TFM_SST_ERR_OPERATION_FAILED  The operation failed because of an
+ *                                       unspecified internal failure
+ * \retval TFM_SST_ERR_DATA_CORRUPT      The operation failed because of an
+ *                                       authentication failure when attempting
+ *                                       to get the key
+ * \retval TFM_SST_ERR_AUTH_FAILED       The operation failed because of an
+ *                                       unspecified internal failure
  */
-enum psa_sst_err_t tfm_sst_veneer_create(uint32_t asset_uuid,
-                                         const struct tfm_sst_token_t *s_token);
+enum tfm_sst_err_t tfm_sst_veneer_get(const psa_ps_uid_t *uid,
+                                      uint32_t data_offset,
+                                      uint32_t data_length,
+                                      void *p_data);
 
 /**
- * \brief Gets asset's information referenced by asset UUID.
+ * \brief Gets the metadata for the provided uid. (Veneer function)
  *
- * \param[in]  asset_uuid  Asset UUID
- * \param[in]  s_token     Pointer to the asset's token \ref tfm_sst_token_t
- * \param[out] info        Pointer to store the asset's information
- *                         \ref psa_sst_asset_info_t
+ * \param[in]  uid     The unique identifier for the data
+ * \param[out] p_info  A pointer to the `psa_ps_info_t` struct that will be
+ *                     populated with the metadata
  *
- * \return Returns error code as specified in \ref psa_sst_err_t
+ * \return A status indicating the success/failure of the operation as specified
+ *         in \ref tfm_sst_err_t
+ *
+ * \retval TFM_SST_ERR_SUCCESS           The operation completed successfully
+ * \retval TFM_SST_ERR_INVALID_ARGUMENT  The operation failed because one or
+ *                                       more of the given arguments were
+ *                                       invalid (null pointer, etc.)
+ * \retval TFM_SST_ERR_UID_NOT_FOUND     The operation failed because the
+ *                                       provided uid value was not found in the
+ *                                       storage
+ * \retval TFM_SST_ERR_STORAGE_FAILURE   The operation failed because the
+ *                                       physical storage has failed (fatal
+ *                                       error)
+ * \retval TFM_SST_ERR_OPERATION_FAILED  The operation failed because of an
+ *                                       unspecified internal failure
+ * \retval TFM_SST_ERR_DATA_CORRUPT      The operation failed because of an
+ *                                       authentication failure when attempting
+ *                                       to get the key
+ * \retval TFM_SST_ERR_AUTH_FAILED       The operation failed because of an
+ *                                       unspecified internal failure
  */
-enum psa_sst_err_t tfm_sst_veneer_get_info(uint32_t asset_uuid,
-                                          const struct tfm_sst_token_t *s_token,
-                                          struct psa_sst_asset_info_t *info);
+enum tfm_sst_err_t tfm_sst_veneer_get_info(const psa_ps_uid_t *uid,
+                                           struct psa_ps_info_t *p_info);
 
 /**
- * \brief Gets asset's attributes referenced by asset UUID.
+ * \brief Removes the provided uid and its associated data from storage. (Veneer
+ *        function)
  *
- * \param[in]  asset_uuid  Asset UUID
- * \param[in]  s_token     Pointer to the asset's token \ref tfm_sst_token_t
- * \param[out] attrs       Pointer to store the asset's attributes
- *                         \ref tfm_sst_asset_attrs_t
+ * \param[in] uid  The unique identifier for the data to be removed
  *
- * \return Returns error code as specified in \ref psa_sst_err_t
+ * \return A status indicating the success/failure of the operation as specified
+ *         in \ref tfm_sst_err_t
+ *
+ * \retval TFM_SST_ERR_SUCCESS           The operation completed successfully
+ * \retval TFM_SST_ERR_INVALID_ARGUMENT  The operation failed because one or
+ *                                       more of the given arguments were
+ *                                       invalid (null pointer, etc.)
+ * \retval TFM_SST_ERR_UID_NOT_FOUND     The operation failed because the
+ *                                       provided uid value was not found in the
+ *                                       storage
+ * \retval TFM_SST_ERR_WRITE_ONCE        The operation failed because the
+ *                                       provided uid value was created with
+ *                                       PSA_PS_WRITE_ONCE_FLAG
+ * \retval TFM_SST_ERR_STORAGE_FAILURE   The operation failed because the
+ *                                       physical storage has failed (fatal
+ *                                       error)
+ * \retval TFM_SST_ERR_OPERATION_FAILED  The operation failed because of an
+ *                                       unspecified internal failure
  */
-enum psa_sst_err_t tfm_sst_veneer_get_attributes(uint32_t asset_uuid,
-                                          const struct tfm_sst_token_t *s_token,
-                                          struct psa_sst_asset_attrs_t *attrs);
+enum tfm_sst_err_t tfm_sst_veneer_remove(const psa_ps_uid_t *uid);
 
 /**
- * \brief Sets asset's attributes referenced by asset UUID.
+ * \brief Gets a bitmask with flags set for all of the optional features
+ *        supported by the implementation. (Veneer function)
  *
- * \param[in] asset_uuid  Asset UUID
- * \param[in] s_token     Pointer to the asset's token \ref tfm_sst_token_t
- * \param[in] attrs       Pointer to new the asset's attributes
- *                        \ref psa_sst_asset_attrs_t
+ * \param[out] support_flags  A pointer to a variable that will be populated
+ *                            with a uint32_t bitmask value which contains all
+ *                            the bits set for all the optional features
+ *                            supported by the implementation
  *
- * \return Returns error code as specified in \ref psa_sst_err_t
+ * \return A status indicating the success/failure of the operation as specified
+ *         in \ref tfm_sst_err_t
+ *
+ * \retval TFM_SST_ERR_SUCCESS           The operation completed successfully
+ * \retval TFM_SST_ERR_OPERATION_FAILED  The operation failed because of an
+ *                                       unspecified internal failure
  */
-enum psa_sst_err_t tfm_sst_veneer_set_attributes(uint32_t asset_uuid,
-                                     const struct tfm_sst_token_t *s_token,
-                                     const struct psa_sst_asset_attrs_t *attrs);
+enum tfm_sst_err_t tfm_sst_veneer_get_support(uint32_t *support_flags);
 
-/**
- * \brief Reads asset's data from asset referenced by asset UUID.
- *
-
- * \param[in]     client_id   Client ID which calls the service.
- *                            In case, the caller is a secure partition, this
- *                            parameter can be a non-secure or secure client ID
- *                            if the read is in behalf of that client.
- * \param[in]     asset_uuid  Asset UUID
- * \param[in]     s_token     Pointer to the asset's token
- *                            \ref tfm_sst_token_t
- * \param[in/out] data        Pointer to data vector \ref tfm_sst_buf_t to
- *                            store data, size and offset
- *
- * \return Returns the number of bytes written or a castable \ref psa_sst_err_t
- *         value
- */
-enum psa_sst_err_t tfm_sst_veneer_read(int32_t client_id,
-                                       uint32_t asset_uuid,
-                                       const struct tfm_sst_token_t *s_token,
-                                       struct tfm_sst_buf_t *data);
-
-/**
- * \brief Writes data into an asset referenced by asset UUID.
- *
- * \param[in] asset_uuid  Asset UUID
- * \param[in] s_token     Pointer to the asset's token \ref tfm_sst_token_t
- * \param[in] data        Pointer to data vector \ref tfm_sst_buf_t which
- *                        contains the data to write
- *
- * \return Returns the number of bytes written or a castable \ref psa_sst_err_t
- *         value
- */
-enum psa_sst_err_t tfm_sst_veneer_write(uint32_t asset_uuid,
-                                        const struct tfm_sst_token_t *s_token,
-                                        struct tfm_sst_buf_t *data);
-
-/**
- * \brief Deletes the asset referenced by the asset UUID.
- *
- * \param[in] asset_uuid  Asset UUID
- * \param[in] s_token     Pointer to the asset's token \ref tfm_sst_token_t
- *
- * \return Returns PSA_SST_ERR_PERMS_NOT_ALLOWED if the asset can't be deleted
- *         to by this app ID. Returns PSA_SST_ERR_ASSET_REF_INVALID, if asset
- *         no longer exists. Otherwise, PSA_SST_ERR_SUCCESS.
- */
-enum psa_sst_err_t tfm_sst_veneer_delete(uint32_t asset_uuid,
-                                         const struct tfm_sst_token_t *s_token);
 #ifdef __cplusplus
 }
 #endif
