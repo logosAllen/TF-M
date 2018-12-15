@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018, Arm Limited. All rights reserved.
+ * Copyright (c) 2018 - 2019, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -11,6 +11,7 @@
 #include "audit_core.h"
 #include "psa_audit_defs.h"
 #include "tfm_secure_api.h"
+#include "tfm_weak_api.h"
 
 /*!
  * \def AUDIT_UART_REDIRECTION
@@ -556,10 +557,15 @@ enum psa_audit_err audit_core_add_record(const struct psa_audit_record *record)
     uint32_t num_items = 0, stored_size = 0;
     int32_t partition_id;
 
+#if TFM_MODULAR == 0
     /* Get the value of the partition ID of the caller through TFM secure API */
     if (tfm_core_get_caller_client_id(&partition_id) != TFM_SUCCESS) {
         return PSA_AUDIT_ERR_FAILURE;
     }
+#elif TFM_MODULAR == 1
+    /* Get the partition ID of the caller by custom implementation */
+    partition_id = custom_get_caller_client_id();
+#endif
 
     /* Check if the partition ID of the caller is from NS world */
     if (TFM_CLIENT_ID_IS_NS(partition_id)) {
