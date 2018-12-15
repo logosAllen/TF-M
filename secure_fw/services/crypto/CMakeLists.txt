@@ -52,7 +52,11 @@ include(${TFM_ROOT_DIR}/BuildMbedtls.cmake)
 
 #Specify what we build (for the crypto service, build as a static library)
 add_library(tfm_crypto STATIC ${ALL_SRC_ASM} ${ALL_SRC_C})
-embedded_set_target_compile_defines(TARGET tfm_crypto LANGUAGE C DEFINES __ARM_FEATURE_CMSE=3 __thumb2__ TFM_LVL=${TFM_LVL} MBEDTLS_CONFIG_FILE="platform/ext/common/tfm_mbedtls_config.h")
+if (TFM_MODULAR)
+embedded_set_target_compile_defines(TARGET tfm_crypto LANGUAGE C DEFINES __ARM_FEATURE_CMSE=3 __thumb2__ TFM_LVL=${TFM_LVL} TFM_MODULAR=1 MBEDTLS_CONFIG_FILE="platform/ext/common/tfm_mbedtls_config.h")
+else()
+embedded_set_target_compile_defines(TARGET tfm_crypto LANGUAGE C DEFINES __ARM_FEATURE_CMSE=3 __thumb2__ TFM_LVL=${TFM_LVL} TFM_MODULAR=0 MBEDTLS_CONFIG_FILE="platform/ext/common/tfm_mbedtls_config.h")
+endif()
 #Add a dependency on the mbed_tls_lib_install target.
 add_dependencies(tfm_crypto ${MBEDTLS_TARGET_NAME}_install)
 #Ask the compiler to merge the mbed TLS and the secure storage libraries.

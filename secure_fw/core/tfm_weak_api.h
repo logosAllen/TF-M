@@ -19,4 +19,10 @@
  */
 __WEAK int32_t custom_get_caller_client_id(void);
 
+/**
+ * \brief Checks if a secure service's access to a memory location is permitted.
+ */
+__WEAK int32_t custom_memory_permission_check(
+            void *ptr, uint32_t len, int32_t access);
+
 #endif /* __TFM_WEAK_API_H__ */
