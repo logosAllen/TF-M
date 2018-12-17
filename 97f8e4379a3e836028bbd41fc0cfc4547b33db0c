@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af458474_60d6268b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-17T15:00:56Z",
+      "side": 1,
+      "message": "Pls check the pattern of previous commit messages.\n\nSomething like this:\n\"qcbor: add qcbor library\n\nDetails:\n - xxxxx\n - yyyyy \n\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 111
+      },
+      "revId": "97f8e4379a3e836028bbd41fc0cfc4547b33db0c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cdf8fe3a_38f9e9e6",
+        "filename": "ext/lib/qcbor/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-17T15:00:56Z",
+      "side": 1,
+      "message": "Please apply this rule to enhance readability:\n\nLines with max 80 characters length.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 7
+      },
+      "revId": "97f8e4379a3e836028bbd41fc0cfc4547b33db0c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72eb28f8_1ccad34c",
+        "filename": "ext/lib/qcbor/inc/UsefulBuf.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-17T15:00:56Z",
+      "side": 1,
+      "message": "Cause compilation error",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 9
+      },
+      "revId": "97f8e4379a3e836028bbd41fc0cfc4547b33db0c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc012bba_4584300f",
+        "filename": "ext/lib/qcbor/inc/UsefulBuf.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-17T15:00:56Z",
+      "side": 1,
+      "message": "Cause compilation error",
+      "range": {
+        "startLine": 160,
+        "startChar": 3,
+        "endLine": 160,
+        "endChar": 8
+      },
+      "revId": "97f8e4379a3e836028bbd41fc0cfc4547b33db0c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ecf4d945_0ffd0a18",
+        "filename": "ext/lib/qcbor/src/ieee754.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-17T15:00:56Z",
+      "side": 1,
+      "message": "Cause warning:\no\tC:/arm/src/tf-m/ext/lib/qcbor/src/ieee754.c:308:82: warning: shift count \u003e\u003d width of type [-Wshift-count-overflow]\no\t        const uint64_t uDoubleSignificandSubnormal \u003d uDoubleSignificand + (0x01L \u003c\u003c DOUBLE_NUM_SIGNIFICAND_BITS);",
+      "range": {
+        "startLine": 308,
+        "startChar": 74,
+        "endLine": 308,
+        "endChar": 113
+      },
+      "revId": "97f8e4379a3e836028bbd41fc0cfc4547b33db0c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1d5f043f_f3ebe579",
+        "filename": "ext/lib/qcbor/test/qcbor_decode_tests.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-17T15:00:56Z",
+      "side": 1,
+      "message": "Pls. use string.h instead.\nStrings.h is not platform independent.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "revId": "97f8e4379a3e836028bbd41fc0cfc4547b33db0c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d066ce97_3483e3e9",
+        "filename": "ext/lib/qcbor/test/qcbor_decode_tests.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-17T15:00:56Z",
+      "side": 1,
+      "message": "Not within #ifdef #endif block. Similar function it does in qcbor_encode_test.c",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 83
+      },
+      "revId": "97f8e4379a3e836028bbd41fc0cfc4547b33db0c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da42cd14_04f4c951",
+        "filename": "ext/lib/qcbor/test/qcbor_decode_tests.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-17T15:00:56Z",
+      "side": 1,
+      "message": "Does it necessary? It cause linking error: \n“ARMLINK: ERROR: L6200E: SYMBOL __STDOUT MULTIPLY DEFINED”",
+      "range": {
+        "startLine": 54,
+        "startChar": 3,
+        "endLine": 54,
+        "endChar": 18
+      },
+      "revId": "97f8e4379a3e836028bbd41fc0cfc4547b33db0c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
