@@ -19,7 +19,7 @@ uint32_t get_partition_idx(uint32_t partition_id);
 
 typedef int32_t(*sp_init_function)(void);
 
-#define TFM_STACK_SIZE  1024
+#define TFM_STACK_SIZE  (1024 * 5)
 
 enum tfm_partition_type {
     APPLICATION_ROT = 0,
