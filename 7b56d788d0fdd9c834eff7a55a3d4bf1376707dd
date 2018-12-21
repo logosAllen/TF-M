@@ -1,0 +1,1079 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "366caecf_adc29a1a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Please follow the pattern of existing commits in the repo:\n\"\nCOSE: xxxx\n\nyyyyy\n\"\nhttps://chris.beams.io/posts/git-commit/",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 48
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f365ea2e_330c9457",
+        "filename": "secure_fw/services/initial_attestation/attest_token.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Block comment:\n/*\n *\n *\n */",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 5
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "529764b2_80437923",
+        "filename": "secure_fw/services/initial_attestation/attest_token.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Coding guideline:\n\" In the switch statement, aligned cases with the switch keyword.\"",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 15
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "636f1e98_93fee5cc",
+        "filename": "secure_fw/services/initial_attestation/attest_token.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Coding guideline:\n\"Max 80 characters length. Text files are exception as stated above.\"",
+      "range": {
+        "startLine": 116,
+        "startChar": 72,
+        "endLine": 116,
+        "endChar": 83
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a57f3d9b_a0245735",
+        "filename": "secure_fw/services/initial_attestation/attest_token.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "__ATTEST_TOKEN_H__",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 22
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b4c10f7_d1a8c0d7",
+        "filename": "secure_fw/services/initial_attestation/attest_token.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Could be a single line comment",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 3
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9428af56_d9dfa6a8",
+        "filename": "secure_fw/services/initial_attestation/attest_token.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Please be aligned with block comment style:\n/*\n *\n */",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 28
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bfa5e964_9a311a24",
+        "filename": "secure_fw/services/initial_attestation/attest_token.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Please be aligned with the 80 character rule.",
+      "range": {
+        "startLine": 78,
+        "startChar": 76,
+        "endLine": 78,
+        "endChar": 85
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba27f7b5_de2cef2d",
+        "filename": "secure_fw/services/initial_attestation/attest_token.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Please format comments in the following way for better readability and alignment with existing code base:\n- Description text are aligned\n- A bit bigger space between parameter name and text\n- Use \\ rather than @\n\n/**\n * \\brief Add a 64-bit signed integer claim\n *\n * \\param[in] me     Token Creation Context\n * \\param[in] label  Integer label for claim\n * \\param[in] value  The integer claim data\n */",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 3
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee2b5b59_620e611b",
+        "filename": "secure_fw/services/initial_attestation/attest_token.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Might copy/paste error",
+      "range": {
+        "startLine": 144,
+        "startChar": 18,
+        "endLine": 144,
+        "endChar": 39
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bdc6287c_c7bc9924",
+        "filename": "secure_fw/services/initial_attestation/attest_token.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Might copy/paste error",
+      "range": {
+        "startLine": 154,
+        "startChar": 21,
+        "endLine": 154,
+        "endChar": 42
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5bc513c_79790cd0",
+        "filename": "secure_fw/services/initial_attestation/attest_token.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "It can be\nReturns error code as specified in \\ref psa_attest_err_t",
+      "range": {
+        "startLine": 170,
+        "startChar": 13,
+        "endLine": 170,
+        "endChar": 47
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3702b85e_cf201a3b",
+        "filename": "secure_fw/services/initial_attestation/t_cose/inc/t_cose_sign1.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Please be aligned with 80 characters rule",
+      "range": {
+        "startLine": 28,
+        "startChar": 66,
+        "endLine": 28,
+        "endChar": 87
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e0ff3d53_52d33912",
+        "filename": "secure_fw/services/initial_attestation/t_cose/inc/t_cose_sign1.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "__T_COSE_SIGN1_H__",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 26
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bda2b00d_7c6ddcea",
+        "filename": "secure_fw/services/initial_attestation/t_cose/inc/t_cose_sign1.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Block comment:\n/*\n *\n */",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 5
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "343977f0_a493026b",
+        "filename": "secure_fw/services/initial_attestation/t_cose/inc/t_cose_sign1.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Please follow the style recommendation in attest_token.h",
+      "range": {
+        "startLine": 71,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 6
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35940095_5ba8348c",
+        "filename": "secure_fw/services/initial_attestation/t_cose/inc/t_cose_sign1.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Is this really fits here? \n\nI mean this is a complete description how to create and sing a token. I think we can find a better place.",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 16
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8031a2d2_de7040bc",
+        "filename": "secure_fw/services/initial_attestation/t_cose/inc/t_cose_sign1.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Please use:\n\\ref t_cose_err_t",
+      "range": {
+        "startLine": 121,
+        "startChar": 22,
+        "endLine": 121,
+        "endChar": 42
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adf230f4_5f717552",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_defines.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Please be aligned with 80 characters rule.",
+      "range": {
+        "startLine": 28,
+        "startChar": 75,
+        "endLine": 28,
+        "endChar": 87
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d73c09b_3127fd32",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_defines.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "__T_COSE_DEFINES_H__",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 24
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58f5a32a_8787437a",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_defines.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Block comment:\n/*\n *\n */",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 3
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "650d6586_ca426a8d",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_defines.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Coding guideline:\n\" In the switch statement, aligned cases with the switch keyword.\"",
+      "range": {
+        "startLine": 89,
+        "startChar": 3,
+        "endLine": 90,
+        "endChar": 12
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "136e4426_ef749359",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Please be aligned with 80 character rule.",
+      "range": {
+        "startLine": 26,
+        "startChar": 72,
+        "endLine": 28,
+        "endChar": 87
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "347c6222_b38046c1",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Please document the static function according to the same style as the public ones.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 3
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "40793a97_fcddb5ad",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Please wrap the line to only contains one parameter per line and use /* */",
+      "range": {
+        "startLine": 61,
+        "startChar": 39,
+        "endLine": 65,
+        "endChar": 103
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e270a4d_44659105",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Please use only one line for separation.",
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7b63b37_4b90817c",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "should go to next line",
+      "range": {
+        "startLine": 126,
+        "startChar": 79,
+        "endLine": 126,
+        "endChar": 81
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d366e14f_eae864ce",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "I like better the style in line 80-83.",
+      "range": {
+        "startLine": 141,
+        "startChar": 48,
+        "endLine": 141,
+        "endChar": 101
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45e7423c_4a3a95dc",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Comments should be C90 style rather than C99:\n/* Comment */",
+      "range": {
+        "startLine": 147,
+        "startChar": 44,
+        "endLine": 147,
+        "endChar": 50
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "539edd3a_80f75838",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "I like better the style in line 80-83.",
+      "range": {
+        "startLine": 163,
+        "startChar": 32,
+        "endLine": 163,
+        "endChar": 106
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2256cbf9_7d21a532",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "A function will be available to get the public key in COSE encoding.",
+      "range": {
+        "startLine": 228,
+        "startChar": 1,
+        "endLine": 238,
+        "endChar": 43
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ffa4a422_c910c616",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Please document defines according to doxygen style\n\n/*!\n * \\def T_COSE_SIZE_OF_TBS\n *\n * \\brief This is the size of the first part of the CBOR encoded\n *         TBS bytes. It is around 20 bytes. See \n *        create_tbs_hash()\n */",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 3
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86c01709_d5597e41",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "I like the style better in line 205-209",
+      "range": {
+        "startLine": 278,
+        "startChar": 2,
+        "endLine": 283,
+        "endChar": 29
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96e82b68_450848bf",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Please insert an empty line before return.",
+      "range": {
+        "startLine": 370,
+        "startChar": 4,
+        "endLine": 370,
+        "endChar": 10
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75466382_ed8cf24c",
+        "filename": "secure_fw/services/initial_attestation/token_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Please be aligned with 80 characters rule",
+      "range": {
+        "startLine": 27,
+        "startChar": 72,
+        "endLine": 28,
+        "endChar": 87
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e62c294_f602803c",
+        "filename": "secure_fw/services/initial_attestation/token_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "wrap line to contains one parameter per line",
+      "range": {
+        "startLine": 37,
+        "startChar": 36,
+        "endLine": 37,
+        "endChar": 73
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b4dbf89_6a3c760b",
+        "filename": "secure_fw/services/initial_attestation/token_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Please provide a more elaborate example about:\n- creating sumbod claim\n- Creating array\n- etc.\n\nPlease consider this format:\n{\n\n   / nonce /                  11: byte array    \n   / UEID /                   8:  byte array\n   / origination /            23: StringOrUrl \n   / clientID /               -75001: integer\n   / security lifecycle /     -75002: integer\n   / version /                -75003: integer\n   / submod / 30:\n      [\n         / boot status / {\n            / submod_name /   30:\u0027TFM-1\u0027,\n            / boot seed /   \n         },\n         / bootloader / {\n           / submod_name /    30:\u0027BL\u0027,\n           / signerID /       -75005: byte array\n           / version /        -75006: string\n           / epoch /          -75007: integer\n           / measurement /    -75008: byte array\n         }\n      ]\n}",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 5
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "52cdb0bb_a73316f5",
+        "filename": "secure_fw/services/initial_attestation/useful_vec.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Please be aligned with 80 character rule",
+      "range": {
+        "startLine": 26,
+        "startChar": 69,
+        "endLine": 28,
+        "endChar": 87
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cf50baf4_ff5b3bce",
+        "filename": "secure_fw/services/initial_attestation/useful_vec.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "__USEFUL_VEC_H__",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 20
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6250ef18_c233af70",
+        "filename": "secure_fw/services/initial_attestation/useful_vec.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Please document defines according to doxygen style\n\n/*!\n * \\def USEFUL_VEC_NULL_OUTVEC\n *\n * \\brief A NULL UsefulBuf is one that has no memory associated \n *        the say way NULL points to nothing. It does not matter \n *        what len is.\n */",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 3
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9a860d4_b2d518cd",
+        "filename": "secure_fw/services/initial_attestation/useful_vec.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "in case of functions open bracket should be in separate line",
+      "range": {
+        "startLine": 54,
+        "startChar": 62,
+        "endLine": 54,
+        "endChar": 64
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03902656_f7c38dd2",
+        "filename": "test/suites/attestation/non_secure/token_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "please remove unnecessary/trailing white spaces",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 1
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d44e669b_150b8aff",
+        "filename": "test/suites/attestation/non_secure/token_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Please be aligned with 80 character rule",
+      "range": {
+        "startLine": 28,
+        "startChar": 75,
+        "endLine": 28,
+        "endChar": 87
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "313af619_9be2e8d3",
+        "filename": "test/suites/attestation/non_secure/token_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Block comment \n/*\n *\n */",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 4
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ccd38bf_40429e4c",
+        "filename": "test/suites/attestation/non_secure/token_test.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "please remove unnecessary/trailing white spaces",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 1
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4520a583_019fc775",
+        "filename": "test/suites/attestation/non_secure/token_test.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "Please be aligned with 80 character rule",
+      "range": {
+        "startLine": 28,
+        "startChar": 75,
+        "endLine": 28,
+        "endChar": 87
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df8f49f9_35911fa7",
+        "filename": "test/suites/attestation/non_secure/token_test.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T11:40:26Z",
+      "side": 1,
+      "message": "__TOKEN_TEST_H__",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 19
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
