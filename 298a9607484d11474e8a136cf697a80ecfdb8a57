@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26fc9858_674667aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T08:41:41Z",
+      "side": 1,
+      "message": "Please always use a topic identifier at the beginning of the subject line, allowed max length of this line in 50 character:\n\"QCBOR: Initial check in of qcbor\"\n\nPlease update the body with relevant description.\n\nWe follows this style:\nhttps://chris.beams.io/posts/git-commit/",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 26
+      },
+      "revId": "298a9607484d11474e8a136cf697a80ecfdb8a57",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e01a0f60_fb6912a5",
+        "filename": "ext/lib/qcbor/test/run_tests.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T08:41:41Z",
+      "side": 1,
+      "message": "This test case is failing. Return value: -5",
+      "range": {
+        "startLine": 118,
+        "startChar": 15,
+        "endLine": 118,
+        "endChar": 34
+      },
+      "revId": "298a9607484d11474e8a136cf697a80ecfdb8a57",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd1e50ce_b5b758cb",
+        "filename": "ext/lib/qcbor/test/run_tests.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T08:41:41Z",
+      "side": 1,
+      "message": "This test case is very time consuming on target:\n- 5-10 minutes in simulator which is running on a Core i7 laptop\n- up to 40 minutes if running on target\n\nCould be reduced the scope/complexity of the test case to gain some time but not to loose too much from test coverage?",
+      "range": {
+        "startLine": 133,
+        "startChar": 3,
+        "endLine": 133,
+        "endChar": 39
+      },
+      "revId": "298a9607484d11474e8a136cf697a80ecfdb8a57",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f66f3517_220b8c3d",
+        "filename": "ext/lib/qcbor/test/run_tests.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T08:41:41Z",
+      "side": 1,
+      "message": "Please, update this function to be able to receive an array of strings.\ncost char  **szTestName,\n\nIt should iterate over the list of test cases and execute all. last element in the input array can be NULL pointer to terminate test execution.",
+      "range": {
+        "startLine": 160,
+        "startChar": 14,
+        "endLine": 160,
+        "endChar": 36
+      },
+      "revId": "298a9607484d11474e8a136cf697a80ecfdb8a57",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ac2807ef_0ceafb5f",
+        "filename": "ext/lib/qcbor/test/run_tests.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2018-12-21T08:41:41Z",
+      "side": 1,
+      "message": "Please use \"\\r\\n\" to fit to Windows platform as well.",
+      "range": {
+        "startLine": 183,
+        "startChar": 28,
+        "endLine": 183,
+        "endChar": 30
+      },
+      "revId": "298a9607484d11474e8a136cf697a80ecfdb8a57",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
