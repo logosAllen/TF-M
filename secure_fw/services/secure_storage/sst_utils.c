@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2018, Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2019, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "tfm_secure_api.h"
 #include "tfm_sst_defs.h"
+#include "tfm_weak_api.h"
 #include "assets/sst_asset_defs.h"
 #include "sst_utils.h"
 
@@ -36,7 +37,12 @@ enum psa_sst_err_t sst_utils_memory_bound_check(void *addr,
      * by addr and size.
      */
     (void) client_id;
+
+#if (TFM_MODULAR == 0)
     err = tfm_core_memory_permission_check(addr, size, access);
+#elif (TFM_MODULAR == 1)
+    err = custom_memory_permission_check(addr, size, access);
+#endif
 
     return err;
 }
@@ -86,7 +92,11 @@ enum psa_sst_err_t sst_utils_check_contained_in(uint32_t superset_start,
 
 uint32_t sst_utils_validate_secure_caller(void)
 {
+#if (TFM_MODULAR == 0)
     return tfm_core_validate_secure_caller();
+#elif (TFM_MODULAR == 1)
+    return custom_validate_secure_caller();
+#endif
 }
 
 enum psa_sst_err_t sst_utils_validate_fid(uint32_t fid)
