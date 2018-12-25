@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2018, Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2019, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -14,6 +14,7 @@
 #include "sst_utils.h"
 #include "tfm_secure_api.h"
 #include "tfm_sst_defs.h"
+#include "tfm_weak_api.h"
 
 /******************************/
 /* Asset management functions */
@@ -293,9 +294,14 @@ enum psa_sst_err_t sst_am_get_info(uint32_t asset_uuid,
     uint8_t all_perms = SST_PERM_REFERENCE | SST_PERM_READ | SST_PERM_WRITE;
     int32_t client_id;
 
+#if TFM_MODULAR == 0
     if (tfm_core_get_caller_client_id(&client_id) != TFM_SUCCESS) {
         return PSA_SST_ERR_SYSTEM_ERROR;
     }
+#elif TFM_MODULAR == 1
+    /* Get the client_id by custom implementation */
+    client_id = custom_get_caller_client_id();
+#endif
 
     bound_check = sst_utils_memory_bound_check(info, PSA_SST_ASSET_INFO_SIZE,
                                                client_id,
@@ -333,9 +339,14 @@ enum psa_sst_err_t sst_am_get_attributes(uint32_t asset_uuid,
     struct psa_sst_asset_attrs_t tmp_attrs;
     int32_t client_id;
 
+#if TFM_MODULAR == 0
     if (tfm_core_get_caller_client_id(&client_id) != TFM_SUCCESS) {
         return PSA_SST_ERR_SYSTEM_ERROR;
     }
+#elif TFM_MODULAR == 1
+    /* Get the client_id by custom implementation */
+    client_id = custom_get_caller_client_id();
+#endif
 
     bound_check = sst_utils_memory_bound_check(attrs, PSA_SST_ASSET_ATTR_SIZE,
                                                client_id,
@@ -372,9 +383,14 @@ enum psa_sst_err_t sst_am_set_attributes(uint32_t asset_uuid,
     enum psa_sst_err_t err;
     int32_t client_id;
 
+#if TFM_MODULAR == 0
     if (tfm_core_get_caller_client_id(&client_id) != TFM_SUCCESS) {
         return PSA_SST_ERR_SYSTEM_ERROR;
     }
+#elif TFM_MODULAR == 1
+    /* Get the client_id by custom implementation */
+    client_id = custom_get_caller_client_id();
+#endif
 
     bound_check = sst_utils_memory_bound_check((uint8_t *)attrs,
                                                PSA_SST_ASSET_ATTR_SIZE,
@@ -412,9 +428,14 @@ enum psa_sst_err_t sst_am_create(uint32_t asset_uuid,
     struct sst_asset_policy_t *db_entry;
     int32_t client_id;
 
+#if TFM_MODULAR == 0
     if (tfm_core_get_caller_client_id(&client_id) != TFM_SUCCESS) {
         return PSA_SST_ERR_SYSTEM_ERROR;
     }
+#elif TFM_MODULAR == 1
+    /* Get the client_id by custom implementation */
+    client_id = custom_get_caller_client_id();
+#endif
 
     db_entry = sst_am_get_db_entry(client_id, asset_uuid, SST_PERM_WRITE);
     if (db_entry == NULL) {
@@ -456,9 +477,14 @@ enum psa_sst_err_t sst_am_read(int32_t client_id, uint32_t asset_uuid,
         }
     }
 
+#if TFM_MODULAR == 0
     if (tfm_core_get_caller_client_id(&caller_id) != TFM_SUCCESS) {
         return PSA_SST_ERR_SYSTEM_ERROR;
     }
+#elif TFM_MODULAR == 1
+    /* Get the caller_id by custom implementation */
+    caller_id = custom_get_caller_client_id();
+#endif
 
     /* Check client ID permissions */
     db_entry = sst_am_get_db_entry(caller_id, asset_uuid, SST_PERM_READ);
@@ -494,9 +520,14 @@ enum psa_sst_err_t sst_am_write(uint32_t asset_uuid,
     struct sst_asset_policy_t *db_entry;
     int32_t client_id;
 
+#if TFM_MODULAR == 0
     if (tfm_core_get_caller_client_id(&client_id) != TFM_SUCCESS) {
         return PSA_SST_ERR_SYSTEM_ERROR;
     }
+#elif TFM_MODULAR == 1
+    /* Get the client_id by custom implementation */
+    client_id = custom_get_caller_client_id();
+#endif
 
     /* Check client ID permissions */
     db_entry = sst_am_get_db_entry(client_id, asset_uuid, SST_PERM_WRITE);
@@ -538,9 +569,14 @@ enum psa_sst_err_t sst_am_delete(uint32_t asset_uuid,
     struct sst_asset_policy_t *db_entry;
     int32_t client_id;
 
+#if TFM_MODULAR == 0
     if (tfm_core_get_caller_client_id(&client_id) != TFM_SUCCESS) {
         return PSA_SST_ERR_SYSTEM_ERROR;
     }
+#elif TFM_MODULAR == 1
+    /* Get the client_id by custom implementation */
+    client_id = custom_get_caller_client_id();
+#endif
 
     db_entry = sst_am_get_db_entry(client_id, asset_uuid, SST_PERM_WRITE);
     if (db_entry == NULL) {

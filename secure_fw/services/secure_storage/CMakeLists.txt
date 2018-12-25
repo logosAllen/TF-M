@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2017-2018, Arm Limited. All rights reserved.
+# Copyright (c) 2017-2019, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -55,6 +55,13 @@ config_setting_shared_compiler_flags(tfm_storage)
 config_setting_shared_linker_flags(tfm_storage)
 
 embedded_set_target_compile_defines(TARGET tfm_storage LANGUAGE C DEFINES __ARM_FEATURE_CMSE=3 __thumb2__ TFM_LVL=${TFM_LVL})
+
+if (TFM_MODULAR)
+	target_compile_definitions(tfm_storage PRIVATE TFM_MODULAR=1)
+else()
+	target_compile_definitions(tfm_storage PRIVATE TFM_MODULAR=0)
+endif()
+
 #Add a dependency on the mbed_tls_lib_install target.
 add_dependencies(tfm_storage ${MBEDTLS_TARGET_NAME}_install)
 #Ask the compiler to merge the mbedtls and the secure storage libraries.
