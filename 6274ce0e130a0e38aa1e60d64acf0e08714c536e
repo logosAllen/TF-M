@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "167d47f0_63fded66",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-12-26T02:32:42Z",
+      "side": 1,
+      "message": "This patch provides fundamental components like thread and wait object for PSA Secure IPC implementation.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 35
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "924a93ec_53334893",
+        "filename": "secure_fw/core/ipc/tfm_arch_v8m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-12-26T02:32:42Z",
+      "side": 1,
+      "message": "Collect return value by:\n\n void exit_zone(void *retval)",
+      "range": {
+        "startLine": 30,
+        "startChar": 12,
+        "endLine": 30,
+        "endChar": 21
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb2e57c6_7e84c8df",
+        "filename": "secure_fw/core/ipc/tfm_thread.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-12-26T02:32:42Z",
+      "side": 1,
+      "message": "takes",
+      "range": {
+        "startLine": 135,
+        "startChar": 60,
+        "endLine": 135,
+        "endChar": 64
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e2f76b0_246b16d0",
+        "filename": "secure_fw/core/ipc/tfm_thread.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-12-26T02:32:42Z",
+      "side": 1,
+      "message": "Should be thrd_init(). The function provided for IDLE never be executed since caller context is been collected and overrides initial settings.",
+      "range": {
+        "startLine": 147,
+        "startChar": 27,
+        "endLine": 147,
+        "endChar": 38
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81c7776b_9a196a91",
+        "filename": "secure_fw/core/ipc/tfm_utils.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2018-12-26T02:32:42Z",
+      "side": 1,
+      "message": "More debug message here?",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 9
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
