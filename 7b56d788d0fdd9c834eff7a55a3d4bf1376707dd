@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "383f3716_2ef8ecc7",
+        "filename": "secure_fw/services/initial_attestation/attest_token.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f365ea2e_330c9457",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 5
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "529764b2_80437923",
         "filename": "secure_fw/services/initial_attestation/attest_token.c",
         "patchSetId": 2
@@ -59,6 +83,30 @@
       "writtenOn": "2018-12-21T11:40:26Z",
       "side": 1,
       "message": "Coding guideline:\n\" In the switch statement, aligned cases with the switch keyword.\"",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 15
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3962fe17_600558a2",
+        "filename": "secure_fw/services/initial_attestation/attest_token.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "529764b2_80437923",
       "range": {
         "startLine": 70,
         "startChar": 4,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "6f6bd379_a22c9449",
+        "filename": "secure_fw/services/initial_attestation/attest_token.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "636f1e98_93fee5cc",
+      "range": {
+        "startLine": 116,
+        "startChar": 72,
+        "endLine": 116,
+        "endChar": 83
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a57f3d9b_a0245735",
         "filename": "secure_fw/services/initial_attestation/attest_token.h",
         "patchSetId": 2
@@ -105,6 +177,30 @@
       "writtenOn": "2018-12-21T11:40:26Z",
       "side": 1,
       "message": "__ATTEST_TOKEN_H__",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 22
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc6e1038_f299a12a",
+        "filename": "secure_fw/services/initial_attestation/attest_token.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a57f3d9b_a0245735",
       "range": {
         "startLine": 33,
         "startChar": 8,
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "651ad177_b9539e89",
+        "filename": "secure_fw/services/initial_attestation/attest_token.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b4c10f7_d1a8c0d7",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 3
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9428af56_d9dfa6a8",
         "filename": "secure_fw/services/initial_attestation/attest_token.h",
         "patchSetId": 2
@@ -151,6 +271,30 @@
       "writtenOn": "2018-12-21T11:40:26Z",
       "side": 1,
       "message": "Please be aligned with block comment style:\n/*\n *\n */",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 28
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "505692fe_26f49481",
+        "filename": "secure_fw/services/initial_attestation/attest_token.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9428af56_d9dfa6a8",
       "range": {
         "startLine": 56,
         "startChar": 1,
@@ -186,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "4a506360_45b0e748",
+        "filename": "secure_fw/services/initial_attestation/attest_token.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfa5e964_9a311a24",
+      "range": {
+        "startLine": 78,
+        "startChar": 76,
+        "endLine": 78,
+        "endChar": 85
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba27f7b5_de2cef2d",
         "filename": "secure_fw/services/initial_attestation/attest_token.h",
         "patchSetId": 2
@@ -197,6 +365,30 @@
       "writtenOn": "2018-12-21T11:40:26Z",
       "side": 1,
       "message": "Please format comments in the following way for better readability and alignment with existing code base:\n- Description text are aligned\n- A bit bigger space between parameter name and text\n- Use \\ rather than @\n\n/**\n * \\brief Add a 64-bit signed integer claim\n *\n * \\param[in] me     Token Creation Context\n * \\param[in] label  Integer label for claim\n * \\param[in] value  The integer claim data\n */",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 3
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ebd5aa4_912c2b09",
+        "filename": "secure_fw/services/initial_attestation/attest_token.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba27f7b5_de2cef2d",
       "range": {
         "startLine": 119,
         "startChar": 0,
@@ -232,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "01282dd9_96a0a78a",
+        "filename": "secure_fw/services/initial_attestation/attest_token.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee2b5b59_620e611b",
+      "range": {
+        "startLine": 144,
+        "startChar": 18,
+        "endLine": 144,
+        "endChar": 39
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bdc6287c_c7bc9924",
         "filename": "secure_fw/services/initial_attestation/attest_token.h",
         "patchSetId": 2
@@ -243,6 +459,30 @@
       "writtenOn": "2018-12-21T11:40:26Z",
       "side": 1,
       "message": "Might copy/paste error",
+      "range": {
+        "startLine": 154,
+        "startChar": 21,
+        "endLine": 154,
+        "endChar": 42
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81ef287e_3e418a79",
+        "filename": "secure_fw/services/initial_attestation/attest_token.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdc6287c_c7bc9924",
       "range": {
         "startLine": 154,
         "startChar": 21,
@@ -393,6 +633,30 @@
     },
     {
       "key": {
+        "uuid": "e2a5f5d8_f1223f0c",
+        "filename": "secure_fw/services/initial_attestation/t_cose/inc/t_cose_sign1.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "This is a description of how to use t_cose, not EAT / attestation.  This is the public interface for t_cose, so it seems right.\n\nI\u0027m 90% sure this will work for CWT just fine.  I\u0027m 60% sure it can be used for any thing that needs cose sign 1, but I haven\u0027t verified that or thought that through. It is also just one tiny piece of COSE.",
+      "parentUuid": "35940095_5ba8348c",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 16
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8031a2d2_de7040bc",
         "filename": "secure_fw/services/initial_attestation/t_cose/inc/t_cose_sign1.h",
         "patchSetId": 2
@@ -439,6 +703,30 @@
     },
     {
       "key": {
+        "uuid": "1a8e2774_a3723c55",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_defines.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adf230f4_5f717552",
+      "range": {
+        "startLine": 28,
+        "startChar": 75,
+        "endLine": 28,
+        "endChar": 87
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d73c09b_3127fd32",
         "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_defines.h",
         "patchSetId": 2
@@ -450,6 +738,30 @@
       "writtenOn": "2018-12-21T11:40:26Z",
       "side": 1,
       "message": "__T_COSE_DEFINES_H__",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 24
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ec933886_682f0ee2",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_defines.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d73c09b_3127fd32",
       "range": {
         "startLine": 32,
         "startChar": 8,
@@ -485,6 +797,30 @@
     },
     {
       "key": {
+        "uuid": "adc1b1e4_502aea30",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_defines.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58f5a32a_8787437a",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 3
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "650d6586_ca426a8d",
         "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_defines.h",
         "patchSetId": 2
@@ -508,6 +844,30 @@
     },
     {
       "key": {
+        "uuid": "1c787c19_7b26d785",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_defines.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "650d6586_ca426a8d",
+      "range": {
+        "startLine": 89,
+        "startChar": 3,
+        "endLine": 90,
+        "endChar": 12
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "136e4426_ef749359",
         "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1.c",
         "patchSetId": 2
@@ -519,6 +879,30 @@
       "writtenOn": "2018-12-21T11:40:26Z",
       "side": 1,
       "message": "Please be aligned with 80 character rule.",
+      "range": {
+        "startLine": 26,
+        "startChar": 72,
+        "endLine": 28,
+        "endChar": 87
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "28aae9e6_101dae43",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "136e4426_ef749359",
       "range": {
         "startLine": 26,
         "startChar": 72,
@@ -577,6 +961,30 @@
     },
     {
       "key": {
+        "uuid": "adda009b_d8e236f8",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40793a97_fcddb5ad",
+      "range": {
+        "startLine": 61,
+        "startChar": 39,
+        "endLine": 65,
+        "endChar": 103
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e270a4d_44659105",
         "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1.c",
         "patchSetId": 2
@@ -617,6 +1025,30 @@
     },
     {
       "key": {
+        "uuid": "f9851fdd_bc251dc7",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7b63b37_4b90817c",
+      "range": {
+        "startLine": 126,
+        "startChar": 79,
+        "endLine": 126,
+        "endChar": 81
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d366e14f_eae864ce",
         "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1.c",
         "patchSetId": 2
@@ -628,6 +1060,30 @@
       "writtenOn": "2018-12-21T11:40:26Z",
       "side": 1,
       "message": "I like better the style in line 80-83.",
+      "range": {
+        "startLine": 141,
+        "startChar": 48,
+        "endLine": 141,
+        "endChar": 101
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2712c375_7b7cd20a",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d366e14f_eae864ce",
       "range": {
         "startLine": 141,
         "startChar": 48,
@@ -663,6 +1119,30 @@
     },
     {
       "key": {
+        "uuid": "74037956_a78a29df",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45e7423c_4a3a95dc",
+      "range": {
+        "startLine": 147,
+        "startChar": 44,
+        "endLine": 147,
+        "endChar": 50
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "539edd3a_80f75838",
         "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1.c",
         "patchSetId": 2
@@ -674,6 +1154,30 @@
       "writtenOn": "2018-12-21T11:40:26Z",
       "side": 1,
       "message": "I like better the style in line 80-83.",
+      "range": {
+        "startLine": 163,
+        "startChar": 32,
+        "endLine": 163,
+        "endChar": 106
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42db143c_41b16688",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "539edd3a_80f75838",
       "range": {
         "startLine": 163,
         "startChar": 32,
@@ -732,6 +1236,30 @@
     },
     {
       "key": {
+        "uuid": "c06bc0bc_c16c9c93",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffa4a422_c910c616",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 3
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86c01709_d5597e41",
         "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1.c",
         "patchSetId": 2
@@ -743,6 +1271,30 @@
       "writtenOn": "2018-12-21T11:40:26Z",
       "side": 1,
       "message": "I like the style better in line 205-209",
+      "range": {
+        "startLine": 278,
+        "startChar": 2,
+        "endLine": 283,
+        "endChar": 29
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1bbe0450_f16a7b53",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86c01709_d5597e41",
       "range": {
         "startLine": 278,
         "startChar": 2,
@@ -778,6 +1330,30 @@
     },
     {
       "key": {
+        "uuid": "fc56d6b2_330efc1d",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96e82b68_450848bf",
+      "range": {
+        "startLine": 370,
+        "startChar": 4,
+        "endLine": 370,
+        "endChar": 10
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75466382_ed8cf24c",
         "filename": "secure_fw/services/initial_attestation/token_main.c",
         "patchSetId": 2
@@ -789,6 +1365,30 @@
       "writtenOn": "2018-12-21T11:40:26Z",
       "side": 1,
       "message": "Please be aligned with 80 characters rule",
+      "range": {
+        "startLine": 27,
+        "startChar": 72,
+        "endLine": 28,
+        "endChar": 87
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1654645f_73b6f311",
+        "filename": "secure_fw/services/initial_attestation/token_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75466382_ed8cf24c",
       "range": {
         "startLine": 27,
         "startChar": 72,
@@ -824,6 +1424,30 @@
     },
     {
       "key": {
+        "uuid": "e2c58e35_daff18cc",
+        "filename": "secure_fw/services/initial_attestation/token_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e62c294_f602803c",
+      "range": {
+        "startLine": 37,
+        "startChar": 36,
+        "endLine": 37,
+        "endChar": 73
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b4dbf89_6a3c760b",
         "filename": "secure_fw/services/initial_attestation/token_main.c",
         "patchSetId": 2
@@ -835,6 +1459,30 @@
       "writtenOn": "2018-12-21T11:40:26Z",
       "side": 1,
       "message": "Please provide a more elaborate example about:\n- creating sumbod claim\n- Creating array\n- etc.\n\nPlease consider this format:\n{\n\n   / nonce /                  11: byte array    \n   / UEID /                   8:  byte array\n   / origination /            23: StringOrUrl \n   / clientID /               -75001: integer\n   / security lifecycle /     -75002: integer\n   / version /                -75003: integer\n   / submod / 30:\n      [\n         / boot status / {\n            / submod_name /   30:\u0027TFM-1\u0027,\n            / boot seed /   \n         },\n         / bootloader / {\n           / submod_name /    30:\u0027BL\u0027,\n           / signerID /       -75005: byte array\n           / version /        -75006: string\n           / epoch /          -75007: integer\n           / measurement /    -75008: byte array\n         }\n      ]\n}",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 5
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2230db1_70740add",
+        "filename": "secure_fw/services/initial_attestation/token_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b4dbf89_6a3c760b",
       "range": {
         "startLine": 58,
         "startChar": 0,
@@ -870,6 +1518,30 @@
     },
     {
       "key": {
+        "uuid": "5b19e17e_2bf3cefc",
+        "filename": "secure_fw/services/initial_attestation/useful_vec.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52cdb0bb_a73316f5",
+      "range": {
+        "startLine": 26,
+        "startChar": 69,
+        "endLine": 28,
+        "endChar": 87
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf50baf4_ff5b3bce",
         "filename": "secure_fw/services/initial_attestation/useful_vec.h",
         "patchSetId": 2
@@ -881,6 +1553,30 @@
       "writtenOn": "2018-12-21T11:40:26Z",
       "side": 1,
       "message": "__USEFUL_VEC_H__",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 20
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e055cd9d_c755a3ea",
+        "filename": "secure_fw/services/initial_attestation/useful_vec.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf50baf4_ff5b3bce",
       "range": {
         "startLine": 33,
         "startChar": 8,
@@ -916,6 +1612,30 @@
     },
     {
       "key": {
+        "uuid": "c8510302_d9f1f10f",
+        "filename": "secure_fw/services/initial_attestation/useful_vec.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6250ef18_c233af70",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 3
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9a860d4_b2d518cd",
         "filename": "secure_fw/services/initial_attestation/useful_vec.h",
         "patchSetId": 2
@@ -927,6 +1647,30 @@
       "writtenOn": "2018-12-21T11:40:26Z",
       "side": 1,
       "message": "in case of functions open bracket should be in separate line",
+      "range": {
+        "startLine": 54,
+        "startChar": 62,
+        "endLine": 54,
+        "endChar": 64
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b31b58c_321cfbc3",
+        "filename": "secure_fw/services/initial_attestation/useful_vec.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9a860d4_b2d518cd",
       "range": {
         "startLine": 54,
         "startChar": 62,
@@ -985,6 +1729,30 @@
     },
     {
       "key": {
+        "uuid": "e580da35_1c944182",
+        "filename": "test/suites/attestation/non_secure/token_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d44e669b_150b8aff",
+      "range": {
+        "startLine": 28,
+        "startChar": 75,
+        "endLine": 28,
+        "endChar": 87
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "313af619_9be2e8d3",
         "filename": "test/suites/attestation/non_secure/token_test.c",
         "patchSetId": 2
@@ -996,6 +1764,30 @@
       "writtenOn": "2018-12-21T11:40:26Z",
       "side": 1,
       "message": "Block comment \n/*\n *\n */",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 4
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e57e70b_c5a299c7",
+        "filename": "test/suites/attestation/non_secure/token_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "313af619_9be2e8d3",
       "range": {
         "startLine": 40,
         "startChar": 1,
@@ -1031,6 +1823,30 @@
     },
     {
       "key": {
+        "uuid": "0018e651_4991017c",
+        "filename": "test/suites/attestation/non_secure/token_test.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ccd38bf_40429e4c",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 1
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4520a583_019fc775",
         "filename": "test/suites/attestation/non_secure/token_test.h",
         "patchSetId": 2
@@ -1054,6 +1870,30 @@
     },
     {
       "key": {
+        "uuid": "99776e66_62000c20",
+        "filename": "test/suites/attestation/non_secure/token_test.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4520a583_019fc775",
+      "range": {
+        "startLine": 28,
+        "startChar": 75,
+        "endLine": 28,
+        "endChar": 87
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df8f49f9_35911fa7",
         "filename": "test/suites/attestation/non_secure/token_test.h",
         "patchSetId": 2
@@ -1065,6 +1905,30 @@
       "writtenOn": "2018-12-21T11:40:26Z",
       "side": 1,
       "message": "__TOKEN_TEST_H__",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 19
+      },
+      "revId": "7b56d788d0fdd9c834eff7a55a3d4bf1376707dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9dd76377_a3aed8d2",
+        "filename": "test/suites/attestation/non_secure/token_test.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2018-12-29T00:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df8f49f9_35911fa7",
       "range": {
         "startLine": 32,
         "startChar": 8,
