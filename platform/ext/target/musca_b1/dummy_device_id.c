@@ -19,6 +19,7 @@
 extern const uint8_t  initial_attestation_raw_public_key_hash[];
 extern const uint32_t initial_attestation_raw_public_key_hash_size;
 
+const uint8_t verification_service_uri[] = "www.trustedfirmware.org";
 /**
  * Instance ID is mapped to EAT Universal Entity ID (UEID)
  * This implementation creates the instance ID as follows:
@@ -48,6 +49,30 @@ enum tfm_plat_err_t tfm_plat_get_instance_id(uint32_t *size, uint8_t *buf)
     }
     /* Instance ID size:  1 type byte + size of public key hash */
     *size = initial_attestation_raw_public_key_hash_size + 1;
+
+    return TFM_PLAT_ERR_SUCCESS;
+}
+
+enum tfm_plat_err_t tfm_plat_get_implementation_id(uint32_t *size,
+                                                   uint8_t  *buf)
+{
+    /* FixMe: This getter function must be ported per target platform. */
+
+    uint32_t i;
+    uint8_t *p_dst = buf;
+    const uint8_t *p_impl_id = verification_service_uri;
+    uint32_t impl_id_size = sizeof(verification_service_uri);
+
+    if (*size < impl_id_size) {
+        return TFM_PLAT_ERR_SYSTEM_ERR;
+    }
+
+    for (i = impl_id_size; i > 0; i--) {
+        *p_dst = *p_impl_id;
+        p_impl_id++;
+        p_dst++;
+    }
+    *size = impl_id_size;
 
     return TFM_PLAT_ERR_SUCCESS;
 }
