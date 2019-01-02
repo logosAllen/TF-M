@@ -12,7 +12,8 @@
  *
  * The interfaces defined in this file are meant to provide the following
  * attributes of the device:
- *  - Instance ID: Unique identifier of the device.
+ *  - Instance ID:       Unique identifier of the device.
+ *  - Implementation ID: Original implementation signer of the attestation key.
  */
 
 /**
@@ -35,6 +36,13 @@ extern "C" {
 #define INSTANCE_ID_MAX_SIZE (33u)
 
 /**
+ * \def IMPLEMENTATION_ID_MAX_SIZE
+ *
+ * \brief Maximum size of implementation ID in bytes
+ */
+#define IMPLEMENTATION_ID_MAX_SIZE (129u) /* 128 + 1 Null-terminated string */
+
+/**
  * \brief Get the UEID of the device.
  *
  * This mandatory claim represents the unique identifier of the instance.
@@ -50,6 +58,27 @@ extern "C" {
  * \return  Returns error code specified in \ref tfm_plat_err_t
  */
 enum tfm_plat_err_t tfm_plat_get_instance_id(uint32_t *size, uint8_t *buf);
+
+/**
+ * \brief Get the Implementation ID of the device.
+ *
+ * This mandatory claim represents the original implementation signer of the
+ * attestation key and identifies the contract between the report and
+ * verification. A verification service will use this claim to locate the
+ * details of the verification process. The claim will be represented by the
+ * EAT standard claim origination. The EAT definition for origination is
+ * StringOrURI. If used as a URI then would be a string that would identify the
+ * unique verification service entry-point. If used with a fixed verification
+ * service, this would be a representation of a 256 bit hash ID.
+ *
+ * \param[in/out] size  The size of the buffer in bytes to store the
+ *                      implementation ID
+ * \param[out]    buf   Pointer to the buffer to store the implementation ID
+ *
+ * \return  Returns error code specified in \ref tfm_plat_err_t
+ */
+enum tfm_plat_err_t tfm_plat_get_implementation_id(uint32_t *size,
+                                                   uint8_t  *buf);
 
 #ifdef __cplusplus
 }
