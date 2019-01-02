@@ -14,6 +14,7 @@
  * attributes of the device:
  *  - Instance ID:       Unique identifier of the device.
  *  - Implementation ID: Original implementation signer of the attestation key.
+ *  - Hardware version:  Identify the GDSII that went to fabrication.
  */
 
 /**
@@ -41,6 +42,15 @@ extern "C" {
  * \brief Maximum size of implementation ID in bytes
  */
 #define IMPLEMENTATION_ID_MAX_SIZE (129u) /* 128 + 1 Null-terminated string */
+
+/**
+ * \def HW_VERSION_MAX_SIZE
+ *
+ * \brief Maximum size of hardware version in bytes
+ *
+ * Recommended to use the European Article Number format: EAN-13
+ */
+#define HW_VERSION_MAX_SIZE (14u) /* 13 + 1 Null-terminated string */
 
 /**
  * \brief Get the UEID of the device.
@@ -79,6 +89,21 @@ enum tfm_plat_err_t tfm_plat_get_instance_id(uint32_t *size, uint8_t *buf);
  */
 enum tfm_plat_err_t tfm_plat_get_implementation_id(uint32_t *size,
                                                    uint8_t  *buf);
+
+/**
+ * \brief Get the hardware version of the device.
+ *
+ * This optional claim provides metadata linking the token to the GDSII that
+ * went to fabrication for this instance. It is represented as CBOR text string.
+ * It is recommended to use for identification the format of the European
+ * Article Number: EAN-13.
+ *
+ * \param[in/out] size  The size of the buffer in bytes to store the HW version
+ * \param[out]    buf   Pointer to the buffer to store the HW version
+ *
+ * \return  Returns error code specified in \ref tfm_plat_err_t
+ */
+enum tfm_plat_err_t tfm_plat_get_hw_version(uint32_t *size, uint8_t *buf);
 
 #ifdef __cplusplus
 }
