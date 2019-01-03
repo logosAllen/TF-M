@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb271971_ec3adfb7",
+        "filename": "secure_fw/services/secure_storage/sst_asset_management.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000037
+      },
+      "writtenOn": "2019-01-03T16:04:38Z",
+      "side": 1,
+      "message": "Perhaps psa_msg_t.client_id should be used instead?",
+      "revId": "47cc6499519fbbde22f1c8fa2572cc781520f263",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f59b69ff_bde93e4c",
+        "filename": "secure_fw/services/secure_storage/sst_asset_management.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1000037
+      },
+      "writtenOn": "2019-01-03T16:04:38Z",
+      "side": 1,
+      "message": "psa_write to the null buffer or to the too small buffer should be treated as a programming error and psa_write will not return.\nThus msg_outsize[0] must be asserted before calling to psa_write command",
+      "range": {
+        "startLine": 480,
+        "startChar": 8,
+        "endLine": 480,
+        "endChar": 17
+      },
+      "revId": "47cc6499519fbbde22f1c8fa2572cc781520f263",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c6cda38_9d3d125e",
+        "filename": "secure_fw/services/secure_storage/sst_asset_management.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1000037
+      },
+      "writtenOn": "2019-01-03T16:04:38Z",
+      "side": 1,
+      "message": "i would suggest reading out msg-\u003ein_size[0] before calling to psa_read.\n\nSPE and NSPE images on a real system could be updated separately. Thus there can be mismatches in the arguments marshaling/un-marshaling. NSPE being older/newer version could send wrong input size. It it shorter you will detect it with your if statement below. But in case the input is unexpectedly larger, you will miss it. This could lead to unexpected results.",
+      "revId": "47cc6499519fbbde22f1c8fa2572cc781520f263",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "921256a6_72ecbddf",
+        "filename": "secure_fw/services/secure_storage/sst_asset_management.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1000037
+      },
+      "writtenOn": "2019-01-03T16:04:38Z",
+      "side": 1,
+      "message": "I think PSA_DROP_CONNECTION should be returned in this case.\nThis is a non recoverable error, which caused either by an attack or by SNPE/SPE version mismatch.\n\nThis will either disconnect the caller or kill it depending on SPM implementation.",
+      "revId": "47cc6499519fbbde22f1c8fa2572cc781520f263",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
