@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4abb6d1c_a108abda",
+        "filename": "platform/ext/target/mps2/an521/armclang/mps2_an521_s.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-03T18:45:31Z",
+      "side": 1,
+      "message": "Extra hashmark?",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 1
+      },
+      "revId": "f02c2bb89ff9c7be887e63d6d5bca2c49736e95b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07b441fc_a938d705",
+        "filename": "test/test_services/tfm_ipc_client/ipc_client_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-03T18:45:31Z",
+      "side": 1,
+      "message": "Should this be a FIXME?",
+      "range": {
+        "startLine": 12,
+        "startChar": 3,
+        "endLine": 12,
+        "endChar": 8
+      },
+      "revId": "f02c2bb89ff9c7be887e63d6d5bca2c49736e95b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c3aa6da_4144f18d",
+        "filename": "test/test_services/tfm_ipc_client/manifest.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-03T18:45:31Z",
+      "side": 1,
+      "message": "see comments in tfm_ipc_service/manifest.yaml",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 3
+      },
+      "revId": "f02c2bb89ff9c7be887e63d6d5bca2c49736e95b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ee1fe90_7bea6ffb",
+        "filename": "test/test_services/tfm_ipc_service/manifest.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-03T18:45:31Z",
+      "side": 1,
+      "message": "\"tfm_symbol\" key is missing from the secure_functions node",
+      "range": {
+        "startLine": 22,
+        "startChar": 32,
+        "endLine": 22,
+        "endChar": 33
+      },
+      "revId": "f02c2bb89ff9c7be887e63d6d5bca2c49736e95b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8d897f4_cbbeab3d",
+        "filename": "test/test_services/tfm_ipc_service/manifest.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-03T18:45:31Z",
+      "side": 1,
+      "message": "This should be:\n\n  \"tfm_linker_pattern\": {\n    \"library_list\": [\n      \"*ipc_service_test.*\"\n    ]\n  }\n\n(library_list have to be added)",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 3
+      },
+      "revId": "f02c2bb89ff9c7be887e63d6d5bca2c49736e95b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
