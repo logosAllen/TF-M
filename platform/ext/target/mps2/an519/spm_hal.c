@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2019, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -23,6 +23,11 @@ extern ARM_DRIVER_MPC Driver_SRAM1_MPC;
 extern const struct memory_region_limits memory_regions;
 
 struct mpu_armv8m_dev_t dev_mpu_s = { MPU_BASE };
+
+enum tfm_spm_security_lifecycle_t tfm_spm_hal_get_security_lifecycle(void)
+{
+    return TFM_SLC_PROVISIONED;
+}
 
 void tfm_spm_hal_init_isolation_hw(void)
 {
