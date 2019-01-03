@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2019, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include "tfm_secure_api.h"
 #include "spm_api.h"
+#include "platform/include/tfm_plat_defs.h"
 
 /**
  * \brief Holds peripheral specific data fields required to manage the
@@ -61,6 +62,17 @@ struct tfm_spm_partition_memory_data_t
 #endif
 
 /**
+ * \brief Security lifecycle of the device
+ */
+enum tfm_spm_security_lifecycle_t {
+    ASSEMBLY = 0,
+    PROVISONING,
+    PROVISIONED,
+    CONSTRAINED_DEBUG,
+    UNCONSTRAINED_DEBUG,
+};
+
+/**
  * \brief This function initialises the HW used for isolation, and sets the
  *        default configuration for them.
  *
@@ -99,6 +111,17 @@ void tfm_spm_hal_configure_default_isolation(
  *        be set. Otherwise, a compile error needs to be triggered.
  */
 void tfm_spm_hal_init_debug(void);
+
+/**
+ * \brief Retrieve the security lifecycle of the device
+ *
+ * Security lifecycle is a mandatory claim in the initial attestation token.
+ *
+ * \return According to \ref tfm_spm_security_lifecycle_t
+ *
+ */
+TFM_LINK_SET_OBJECT_IN_PARTITION_SECTION("TFM_SP_INITIAL_ATTESTATION")
+enum tfm_spm_security_lifecycle_t tfm_spm_hal_get_security_lifecycle(void);
 
 /**
  * \brief Enables the fault handlers
