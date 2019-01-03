@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c512e7f1_49a437bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-03T18:52:19Z",
+      "side": 1,
+      "message": "This can be solved by adding a new attribute tfm_partition_ipc to the ipc manifest yaml files with value true, to the same level as \"tfm_partition_name\", and modify PARTITION_DECLARE in tfm_partition_list.inc.template like this:\n\nPARTITION_DECLARE(@@manifest.name@@, SPM_PART_FLAG_SECURE   \\\n@!GENERATOR_CONDITIONAL_START!@ @@manifest.tfm_trusted@@\n    | SPM_PART_FLAG_TRUSTED    \\\n@!GENERATOR_CONDITIONAL_END!@\n@!GENERATOR_CONDITIONAL_START!@ @@manifest.tfm_partition_ipc@@\n    | SPM_PART_FLAG_IPC     \\\n@!GENERATOR_CONDITIONAL_END!@\n    , @@manifest.type@@, @@manifest.id@@, @@manifest.priority@@,\n@@manifest.stack_size@@, @@manifest.heap_size@@);\n\n(The \u0027\\\u0027 characters might not be necessary for the C preprocessor)",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 50
+      },
+      "revId": "5eef68401e0e7565854bebfa743ecd3860876a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b03b29b_1468715d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-03T18:52:19Z",
+      "side": 1,
+      "message": "Which file is this comment about? Maybe together we could find a\nsolution, and we could avoid the hacking of the generated files",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 24
+      },
+      "revId": "5eef68401e0e7565854bebfa743ecd3860876a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7c58820_dc481512",
+        "filename": "secure_fw/services/secure_storage/manifest.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-03T18:52:19Z",
+      "side": 1,
+      "message": "The APPLICATION_ROT type seems to be a synonym to the partition being trusted. As from now the type is passed to the PARTITION_DECLARE macro, the trusted flag could be added to the\npartition in the spm_db_setup.h, and the \"tfm_trusted\" key could be eliminated.\n(Of course this applies to all the other manifest files)",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 28
+      },
+      "revId": "5eef68401e0e7565854bebfa743ecd3860876a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eced1996_19516382",
+        "filename": "secure_fw/services/secure_storage/manifest.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-03T18:52:19Z",
+      "side": 1,
+      "message": "It seems that from now, the meaning of name is the same as tfm_partition_name.\nWhy not get rid of tfm_partition_name, and use the name attribute everywhere instead?",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 41
+      },
+      "revId": "5eef68401e0e7565854bebfa743ecd3860876a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b069cfc3_0ed69248",
+        "filename": "secure_fw/spm/spm_db.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-03T18:52:19Z",
+      "side": 1,
+      "message": "I think these fields would only be necessary for TFM_LVL!\u003d1, as in case of TFM_LVL!\u003d1 a common stack is used. the best place probably would be tfm_spm_partition_memory_data_t.\n\nI don\u0027t understand why these fields are added at all. It seems that they are not used at all.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 33
+      },
+      "revId": "5eef68401e0e7565854bebfa743ecd3860876a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7d95dfe4_9c2351f3",
+        "filename": "secure_fw/spm/spm_db_setup.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-03T18:52:19Z",
+      "side": 1,
+      "message": "These shouldn\u0027t be passed in the macro, it could be calculated using the linker generated symbols (i.e. PART_REGION_ADDR(...) )",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 45
+      },
+      "revId": "5eef68401e0e7565854bebfa743ecd3860876a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70ca31c5_ca042c46",
+        "filename": "test/test_services/tfm_ipc_client/tfm_ipc_client_partition.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-03T18:52:19Z",
+      "side": 1,
+      "message": "The linker_pattern attribute (required) should not be eliminated",
+      "revId": "5eef68401e0e7565854bebfa743ecd3860876a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4a77748_1813c37f",
+        "filename": "test/test_services/tfm_ipc_service/tfm_ipc_service_partition.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-03T18:52:19Z",
+      "side": 1,
+      "message": "The linker_pattern attribute (required) should not be eliminated",
+      "revId": "5eef68401e0e7565854bebfa743ecd3860876a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
