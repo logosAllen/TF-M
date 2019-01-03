@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "104db868_342e1b50",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-01-03T09:26:47Z",
+      "side": 1,
+      "message": "I think the correct way of testing this would be\n\nif (NOT DEFINED TFM_MODULAR)\n\nwhich means that if TFM_MODULAR is not defined from the cmake command line, then set the default value to off.",
+      "range": {
+        "startLine": 108,
+        "startChar": 3,
+        "endLine": 108,
+        "endChar": 18
+      },
+      "revId": "70bdcdd8f8a13171ad8a4729204de2fa159153c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacd9846_26d4c9aa",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-01-03T09:26:47Z",
+      "side": 1,
+      "message": "Add one tab of indentation here",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 21
+      },
+      "revId": "70bdcdd8f8a13171ad8a4729204de2fa159153c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7df13e47_10ea2416",
         "filename": "ConfigModular.cmake",
         "patchSetId": 1
