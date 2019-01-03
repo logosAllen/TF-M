@@ -25,6 +25,236 @@
     },
     {
       "key": {
+        "uuid": "1aeddc74_e9cd3405",
+        "filename": "secure_fw/core/ipc/include/tfm_thread.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-03T10:09:18Z",
+      "side": 1,
+      "message": "Lower",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 8
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb801d8b_8d7a8145",
+        "filename": "secure_fw/core/ipc/include/tfm_thread.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-03T10:09:18Z",
+      "side": 1,
+      "message": "I think having a macro for \u003c\u003d is a bit overkill, even if smaller priority value means greater priority. \n\nI either recommend to eliminate the macro, or specify it for priority. i.e:\n#define THRD_PRIOR_GE(a, b) ((((tfm_thrd_ctx*)(a))-\u003eprior) \u003c\u003d (((tfm_thrd_ctx*)(b))-\u003eprior))\nor something similar, and call it like \n\nTHRD_PRIOR_GE(node, *head)\n\nThe same for THRD_PRIOR_LT",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa9ee469_b36abc0d",
+        "filename": "secure_fw/core/ipc/include/tfm_thread.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-03T10:09:18Z",
+      "side": 1,
+      "message": "Should this simply be exit value?",
+      "range": {
+        "startLine": 46,
+        "startChar": 37,
+        "endLine": 46,
+        "endChar": 53
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cab16be3_858213bf",
+        "filename": "secure_fw/core/ipc/include/tfm_thread.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-03T10:09:18Z",
+      "side": 1,
+      "message": "higher",
+      "range": {
+        "startLine": 63,
+        "startChar": 41,
+        "endLine": 63,
+        "endChar": 47
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "af5b6d4e_bc646ae9",
+        "filename": "secure_fw/core/ipc/include/tfm_thread.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-03T10:09:18Z",
+      "side": 1,
+      "message": "schedulable",
+      "range": {
+        "startLine": 68,
+        "startChar": 55,
+        "endLine": 68,
+        "endChar": 65
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5594e6bd_c4449c11",
+        "filename": "secure_fw/core/ipc/include/tfm_thread.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-03T10:09:18Z",
+      "side": 1,
+      "message": "called",
+      "range": {
+        "startLine": 189,
+        "startChar": 27,
+        "endLine": 189,
+        "endChar": 32
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6eb9399e_9eab901e",
+        "filename": "secure_fw/core/ipc/include/tfm_thread.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-03T10:09:18Z",
+      "side": 1,
+      "message": "I would suggest: \"save current\"",
+      "range": {
+        "startLine": 194,
+        "startChar": 3,
+        "endLine": 194,
+        "endChar": 16
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2dae621c_de8c7507",
+        "filename": "secure_fw/core/ipc/include/tfm_thread.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-03T10:09:18Z",
+      "side": 1,
+      "message": "called",
+      "range": {
+        "startLine": 202,
+        "startChar": 27,
+        "endLine": 202,
+        "endChar": 32
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c6c9fcd_82f7029b",
+        "filename": "secure_fw/core/ipc/include/tfm_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-03T10:09:18Z",
+      "side": 1,
+      "message": "I have a few improvement ideas for this assert implementation:\n - Going to infinite loop in case of assertion failure might help debugging what went wrong\n - using the form \n   do { ... } while(0) \n   is often used in macros like this. In this case it is more difficult to misuse the macro (e.g. \u0027;\u0027 have to be added when called...)\n - Provide an empty implementation for the assert, so that in release version the extra checks are removed",
+      "range": {
+        "startLine": 14,
+        "startChar": 8,
+        "endLine": 14,
+        "endChar": 18
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1127e7a_3fbad09d",
+        "filename": "secure_fw/core/ipc/include/tfm_wait.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-03T10:09:18Z",
+      "side": 1,
+      "message": "evnt",
+      "range": {
+        "startLine": 17,
+        "startChar": 38,
+        "endLine": 17,
+        "endChar": 42
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "924a93ec_53334893",
         "filename": "secure_fw/core/ipc/tfm_arch_v8m.c",
         "patchSetId": 1
@@ -41,6 +271,144 @@
         "startChar": 12,
         "endLine": 30,
         "endChar": 21
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d28a3875_667334a4",
+        "filename": "secure_fw/core/ipc/tfm_arch_v8m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-03T10:09:18Z",
+      "side": 1,
+      "message": "process stack pointer and process stack limit register",
+      "range": {
+        "startLine": 80,
+        "startChar": 3,
+        "endLine": 80,
+        "endChar": 23
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2aaa84da_d0f4adae",
+        "filename": "secure_fw/core/ipc/tfm_thread.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-03T10:09:18Z",
+      "side": 1,
+      "message": "I would suggest explaining the other macros, as (at least for me the meaning is not straightforward) (I might not even got it correctly)\n\nRUNN_HEAD: Set regularly to the highest priority thread that is ready to run. It is guaranteed that the highest priority thread that is ready to run is in the RUNN_HEAD list, however the head item in RUNN_HEAD might not be ready to run.\n\nCURTHRD: the currently running thread. \nI would suggest to rename this to CURR_THRD.",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 33
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e1c2f9c_447fb1b5",
+        "filename": "secure_fw/core/ipc/tfm_thread.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-03T10:09:18Z",
+      "side": 1,
+      "message": "Should this be static (and be removed from tfm_thread.h)?",
+      "range": {
+        "startLine": 29,
+        "startChar": 21,
+        "endLine": 29,
+        "endChar": 41
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff5fed23_29a83c6f",
+        "filename": "secure_fw/core/ipc/tfm_thread.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-03T10:09:18Z",
+      "side": 1,
+      "message": "depth",
+      "range": {
+        "startLine": 66,
+        "startChar": 3,
+        "endLine": 66,
+        "endChar": 9
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08905ec2_68d9cfb3",
+        "filename": "secure_fw/core/ipc/tfm_thread.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-03T10:09:18Z",
+      "side": 1,
+      "message": "Doing a memset here seems to be an overkill, as the single member not initialized explicitly is exitval. (It might not be necessary to be initialised at all)",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 37
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9230ac46_5125747d",
+        "filename": "secure_fw/core/ipc/tfm_thread.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-03T10:09:18Z",
+      "side": 1,
+      "message": "The return value seems never to be used, so I don\u0027t see why the old status is returned. \n\nIt would be most straightforward to me to return an errir code, like THRD_ERR_INVALID_PARAM and THRD_SUCCESS",
+      "range": {
+        "startLine": 126,
+        "startChar": 4,
+        "endLine": 126,
+        "endChar": 22
       },
       "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
