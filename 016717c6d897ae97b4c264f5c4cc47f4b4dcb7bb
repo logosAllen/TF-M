@@ -118,6 +118,30 @@
       "revId": "016717c6d897ae97b4c264f5c4cc47f4b4dcb7bb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fac1d634_190a1227",
+        "filename": "interface/include/psa_crypto.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-01-03T14:35:05Z",
+      "side": 1,
+      "message": "To be clearer: In this patch, PSA_FRAMEWORK_VERSION is LESS than 0x100 always, so the #if #endif above is not needed. \nIn the next patch, which brings PSA_FRAMEWORK_VERSION to 0x100, we can remove this bit altogether as the IPC header will always define psa_status_t.\nBasically we just modify this header in the next patch and discard this patch altogether.",
+      "parentUuid": "c403a876_0dbc09b0",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 32
+      },
+      "revId": "016717c6d897ae97b4c264f5c4cc47f4b4dcb7bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
