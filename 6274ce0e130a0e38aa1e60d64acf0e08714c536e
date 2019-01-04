@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "62920c48_52167f19",
+        "filename": "secure_fw/core/ipc/include/tfm_thread.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-01-04T02:12:51Z",
+      "side": 1,
+      "message": "Hi Mate, define a macro for comparing the priority is for the flexibility purpose; to avoid the new architecture would change the priority rules like \u0027lower indicates higher\u0027 to \u0027higher indicates higher\u0027. And.. yes, the MACRO name is not correct. Will try your suggestion and change the name to THRD_PRIOR_HIGHER(a, b)",
+      "parentUuid": "bb801d8b_8d7a8145",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa9ee469_b36abc0d",
         "filename": "secure_fw/core/ipc/include/tfm_thread.h",
         "patchSetId": 1
@@ -82,6 +106,30 @@
       "writtenOn": "2019-01-03T10:09:18Z",
       "side": 1,
       "message": "Should this simply be exit value?",
+      "range": {
+        "startLine": 46,
+        "startChar": 37,
+        "endLine": 46,
+        "endChar": 53
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2490582a_72475a27",
+        "filename": "secure_fw/core/ipc/include/tfm_thread.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-01-04T02:12:51Z",
+      "side": 1,
+      "message": "Plan to remove this member since this value is not used at current.",
+      "parentUuid": "aa9ee469_b36abc0d",
       "range": {
         "startLine": 46,
         "startChar": 37,
@@ -186,6 +234,30 @@
     },
     {
       "key": {
+        "uuid": "35357559_9f93d1f4",
+        "filename": "secure_fw/core/ipc/include/tfm_thread.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-01-04T02:12:51Z",
+      "side": 1,
+      "message": "Yeah, thanks for your reminder. I will run a grammar tool to purge all these things in new patchset.",
+      "parentUuid": "6eb9399e_9eab901e",
+      "range": {
+        "startLine": 194,
+        "startChar": 3,
+        "endLine": 194,
+        "endChar": 16
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2dae621c_de8c7507",
         "filename": "secure_fw/core/ipc/include/tfm_thread.h",
         "patchSetId": 1
@@ -232,6 +304,30 @@
     },
     {
       "key": {
+        "uuid": "fdd4d4ec_e2008da1",
+        "filename": "secure_fw/core/ipc/include/tfm_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-01-04T02:12:51Z",
+      "side": 1,
+      "message": "Will do first two points first. The third one needs a release flag which involves more modifications in patchset and let\u0027s do it in another topic.",
+      "parentUuid": "0c6c9fcd_82f7029b",
+      "range": {
+        "startLine": 14,
+        "startChar": 8,
+        "endLine": 14,
+        "endChar": 18
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1127e7a_3fbad09d",
         "filename": "secure_fw/core/ipc/include/tfm_wait.h",
         "patchSetId": 1
@@ -243,6 +339,30 @@
       "writtenOn": "2019-01-03T10:09:18Z",
       "side": 1,
       "message": "evnt",
+      "range": {
+        "startLine": 17,
+        "startChar": 38,
+        "endLine": 17,
+        "endChar": 42
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "62180a7c_18dc508b",
+        "filename": "secure_fw/core/ipc/include/tfm_wait.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-01-04T02:12:51Z",
+      "side": 1,
+      "message": "yes, lower case.",
+      "parentUuid": "e1127e7a_3fbad09d",
       "range": {
         "startLine": 17,
         "startChar": 38,
@@ -301,6 +421,30 @@
     },
     {
       "key": {
+        "uuid": "8fcf0660_5a4a4194",
+        "filename": "secure_fw/core/ipc/tfm_arch_v8m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-01-04T02:12:51Z",
+      "side": 1,
+      "message": "I have refined this code in patchset and this part is changed. Will update.",
+      "parentUuid": "d28a3875_667334a4",
+      "range": {
+        "startLine": 80,
+        "startChar": 3,
+        "endLine": 80,
+        "endChar": 23
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2aaa84da_d0f4adae",
         "filename": "secure_fw/core/ipc/tfm_thread.c",
         "patchSetId": 1
@@ -312,6 +456,30 @@
       "writtenOn": "2019-01-03T10:09:18Z",
       "side": 1,
       "message": "I would suggest explaining the other macros, as (at least for me the meaning is not straightforward) (I might not even got it correctly)\n\nRUNN_HEAD: Set regularly to the highest priority thread that is ready to run. It is guaranteed that the highest priority thread that is ready to run is in the RUNN_HEAD list, however the head item in RUNN_HEAD might not be ready to run.\n\nCURTHRD: the currently running thread. \nI would suggest to rename this to CURR_THRD.",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 33
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abedbd0b_052661c9",
+        "filename": "secure_fw/core/ipc/tfm_thread.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-01-04T02:12:51Z",
+      "side": 1,
+      "message": "This line is an orphan left in the last update.",
+      "parentUuid": "2aaa84da_d0f4adae",
       "range": {
         "startLine": 17,
         "startChar": 3,
@@ -347,6 +515,30 @@
     },
     {
       "key": {
+        "uuid": "39bde278_b74d8dcd",
+        "filename": "secure_fw/core/ipc/tfm_thread.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-01-04T02:12:51Z",
+      "side": 1,
+      "message": "This API may be used by wait object sources; let\u0027s see if we need to change the design.",
+      "parentUuid": "0e1c2f9c_447fb1b5",
+      "range": {
+        "startLine": 29,
+        "startChar": 21,
+        "endLine": 29,
+        "endChar": 41
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff5fed23_29a83c6f",
         "filename": "secure_fw/core/ipc/tfm_thread.c",
         "patchSetId": 1
@@ -358,6 +550,30 @@
       "writtenOn": "2019-01-03T10:09:18Z",
       "side": 1,
       "message": "depth",
+      "range": {
+        "startLine": 66,
+        "startChar": 3,
+        "endLine": 66,
+        "endChar": 9
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a9e305f_0c956fa9",
+        "filename": "secure_fw/core/ipc/tfm_thread.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-01-04T02:12:51Z",
+      "side": 1,
+      "message": "Y",
+      "parentUuid": "ff5fed23_29a83c6f",
       "range": {
         "startLine": 66,
         "startChar": 3,
@@ -393,6 +609,30 @@
     },
     {
       "key": {
+        "uuid": "cffd8ca4_51adf1a8",
+        "filename": "secure_fw/core/ipc/tfm_thread.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-01-04T02:12:51Z",
+      "side": 1,
+      "message": "the purpose is to clean the context. But since context is cleared later, this line could be removed.",
+      "parentUuid": "08905ec2_68d9cfb3",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 37
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9230ac46_5125747d",
         "filename": "secure_fw/core/ipc/tfm_thread.c",
         "patchSetId": 1
@@ -404,6 +644,30 @@
       "writtenOn": "2019-01-03T10:09:18Z",
       "side": 1,
       "message": "The return value seems never to be used, so I don\u0027t see why the old status is returned. \n\nIt would be most straightforward to me to return an errir code, like THRD_ERR_INVALID_PARAM and THRD_SUCCESS",
+      "range": {
+        "startLine": 126,
+        "startChar": 4,
+        "endLine": 126,
+        "endChar": 22
+      },
+      "revId": "6274ce0e130a0e38aa1e60d64acf0e08714c536e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "69b5e32f_459867ce",
+        "filename": "secure_fw/core/ipc/tfm_thread.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-01-04T02:12:51Z",
+      "side": 1,
+      "message": "To provide more flexibility -- some caller (wait api e.g.) may judge if the status is changed correctly.\nBut if it is not used now let remove this feature.",
+      "parentUuid": "9230ac46_5125747d",
       "range": {
         "startLine": 126,
         "startChar": 4,
