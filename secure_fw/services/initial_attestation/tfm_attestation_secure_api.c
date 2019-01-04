@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2019, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -65,6 +65,49 @@ psa_initial_attest_get_token(const uint8_t *challenge_obj,
     /* Copy output token to local buffer */
     tfm_memcpy(token, out_vec[0].base, out_vec[0].len);
     *token_size = out_vec[0].len;
+
+    return err;
+}
+
+__attribute__((section("SFN")))
+enum psa_attest_err_t
+psa_initial_attest_get_token_size(uint32_t  challenge_size,
+                                  uint32_t *token_size)
+{
+    enum psa_attest_err_t err;
+    psa_invec   *in_vec;
+    psa_outvec *out_vec;
+
+    if (tfm_core_set_buffer_area(TFM_BUFFER_SHARE_SCRATCH) != TFM_SUCCESS) {
+        return PSA_ATTEST_ERR_GENERAL;
+    }
+
+    /*
+     * Scratch area layout
+     * ---------------------------
+     * | out_vec[0] | token_size |
+     * ---------------------------
+     */
+
+    /*
+     * Scratch area layout
+     * --------------------------------------
+     * |in_vec[0] | out_vec[0] | token_size |
+     * --------------------------------------
+     */
+
+    in_vec  = (psa_invec  *)(tfm_scratch_area);
+    out_vec = (psa_outvec *)(in_vec + 1);
+
+    in_vec[0].len   = challenge_size;
+    out_vec[0].base = out_vec + 1; /* Points to the next word in the scratch */
+    out_vec[0].len  = sizeof(uint32_t);
+
+    err = tfm_attest_veneer_get_token_size(in_vec, 1, out_vec, 1);
+    if (err != PSA_ATTEST_ERR_SUCCESS) {
+        return err;
+    }
+    *token_size = *(uint32_t *)out_vec[0].base;
 
     return err;
 }
