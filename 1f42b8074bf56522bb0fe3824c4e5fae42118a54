@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cff72991_9fab0dec",
+        "filename": "secure_fw/core/ipc/include/tfm_spm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-04T13:14:43Z",
+      "side": 1,
+      "message": "context",
+      "range": {
+        "startLine": 188,
+        "startChar": 40,
+        "endLine": 188,
+        "endChar": 46
+      },
+      "revId": "1f42b8074bf56522bb0fe3824c4e5fae42118a54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd6dafc8_3c19ac2e",
+        "filename": "secure_fw/core/ipc/include/tfm_spm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-04T13:14:43Z",
+      "side": 1,
+      "message": "should this be \\ref ?",
+      "range": {
+        "startLine": 204,
+        "startChar": 31,
+        "endLine": 204,
+        "endChar": 32
+      },
+      "revId": "1f42b8074bf56522bb0fe3824c4e5fae42118a54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bca65ff_e6d1ef7c",
+        "filename": "secure_fw/core/ipc/include/tfm_spm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-04T13:14:43Z",
+      "side": 1,
+      "message": "output",
+      "range": {
+        "startLine": 209,
+        "startChar": 37,
+        "endLine": 209,
+        "endChar": 42
+      },
+      "revId": "1f42b8074bf56522bb0fe3824c4e5fae42118a54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0dd5a30f_e3e8870f",
+        "filename": "secure_fw/core/ipc/include/tfm_spm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-04T13:14:43Z",
+      "side": 1,
+      "message": "output",
+      "range": {
+        "startLine": 210,
+        "startChar": 38,
+        "endLine": 210,
+        "endChar": 43
+      },
+      "revId": "1f42b8074bf56522bb0fe3824c4e5fae42118a54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "69752708_e4738f5c",
+        "filename": "secure_fw/core/ipc/include/tfm_spm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-04T13:14:43Z",
+      "side": 1,
+      "message": "out_len",
+      "range": {
+        "startLine": 210,
+        "startChar": 14,
+        "endLine": 210,
+        "endChar": 20
+      },
+      "revId": "1f42b8074bf56522bb0fe3824c4e5fae42118a54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24fba3c1_955f3999",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-04T13:14:43Z",
+      "side": 1,
+      "message": "tfm_spm_get_partition_by_id could be called to prevent code duplication.",
+      "range": {
+        "startLine": 167,
+        "startChar": 4,
+        "endLine": 171,
+        "endChar": 5
+      },
+      "revId": "1f42b8074bf56522bb0fe3824c4e5fae42118a54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a21e097_e3c1cfdb",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-04T13:14:43Z",
+      "side": 1,
+      "message": "According to the comment for SPM_MAX_PARTITIONS there is no guarantee that the actual number of partions equals to this number (as this is only an upper limit.)\n\nUse g_spm_partition_db.partition_count instead.\n\nThe same is true for all the other usages of SPM_MAX_PARTITIONS.",
+      "range": {
+        "startLine": 205,
+        "startChar": 20,
+        "endLine": 205,
+        "endChar": 38
+      },
+      "revId": "1f42b8074bf56522bb0fe3824c4e5fae42118a54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d4a0b0b1_6be6a03e",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-04T13:14:43Z",
+      "side": 1,
+      "message": "This should be partition_id",
+      "range": {
+        "startLine": 311,
+        "startChar": 13,
+        "endLine": 311,
+        "endChar": 26
+      },
+      "revId": "1f42b8074bf56522bb0fe3824c4e5fae42118a54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2931ae2_b1d72678",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-04T13:14:43Z",
+      "side": 1,
+      "message": "An even stronger check is could be to check whether the msg_handle (interpreted as a pointer) is inside the msg pool memory area. This also can be done in constant time. \n\nTo absolutely be sure, it should be checked that the free list in the msg pool doesn\u0027t contain the handle, but this can only be done in linear time. I also cannot really decide whether this is necessary.",
+      "range": {
+        "startLine": 318,
+        "startChar": 4,
+        "endLine": 321,
+        "endChar": 5
+      },
+      "revId": "1f42b8074bf56522bb0fe3824c4e5fae42118a54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c977e44e_377c2902",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-04T13:14:43Z",
+      "side": 1,
+      "message": "Why the \u0027- 8\u0027 is necessary?",
+      "range": {
+        "startLine": 442,
+        "startChar": 43,
+        "endLine": 442,
+        "endChar": 47
+      },
+      "revId": "1f42b8074bf56522bb0fe3824c4e5fae42118a54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "235fc0c3_10ffdbe1",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-04T13:14:43Z",
+      "side": 1,
+      "message": "I think this naming is a bit misleading, as the stack top often refers to the actual top of stack, i.e the location pointed by the SP. \n\nI would suggest using \u0027limit\u0027 instead.",
+      "range": {
+        "startLine": 445,
+        "startChar": 44,
+        "endLine": 445,
+        "endChar": 47
+      },
+      "revId": "1f42b8074bf56522bb0fe3824c4e5fae42118a54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "52c58395_615990bb",
+        "filename": "secure_fw/spm/spm_db.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-04T13:14:43Z",
+      "side": 1,
+      "message": "If I\u0027m not mistaken, this buffer is going to be used by the service in the partition. However its size seems not to be dependent on the stack size defined in the manifests. \n\nThe current implementation of TF-M defines the partition stacks in the linker scripts/sct files in separate sections. those could be used in the IPC imlplementation too. \n\nHowever it is true, that at the moment the separate stacks for each partition are only created when TFM_LVL define is set to 3. This behaviour could be changed, so that separate stack are used by partitions even if TFM_LVL is 1. \n\nSo this is OK at he moment as it is, however I would be happy to see a FIXME here, stating the limitations of this solution, and describing the solution that I proposed.",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 62
+      },
+      "revId": "1f42b8074bf56522bb0fe3824c4e5fae42118a54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
