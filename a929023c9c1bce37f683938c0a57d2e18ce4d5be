@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92a73ba0_c3394144",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-04T14:01:18Z",
+      "side": 1,
+      "message": "In the ld template file, the symbols are not specified this way. \nplease also fix the ld template:\nFrom:\n\nImage$$TFM_DATA$$RW$$Base \u003d ADDR(.TFM_DATA);\nImage$$TFM_DATA$$RW$$Limit \u003d ADDR(.TFM_DATA) + SIZEOF(.TFM_DATA);\n\nto \n\nImage$$ER_TFM_DATA$$Base \u003d ADDR(.TFM_DATA);\nImage$$ER_TFM_DATA$$Limit \u003d ADDR(.TFM_DATA) + SIZEOF(.TFM_DATA);\n\nDo this for all the platforms, and do not forget to run the generator scripts.",
+      "range": {
+        "startLine": 468,
+        "startChar": 28,
+        "endLine": 468,
+        "endChar": 39
+      },
+      "revId": "a929023c9c1bce37f683938c0a57d2e18ce4d5be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3861bc4_550921f8",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-04T14:01:18Z",
+      "side": 1,
+      "message": "This quite heavily relies on the order the sections are placed by the linker. I would suggest to explicitly enumerate the allowed regions, to be immune to occasional changes in the scatter file.",
+      "range": {
+        "startLine": 489,
+        "startChar": 8,
+        "endLine": 491,
+        "endChar": 53
+      },
+      "revId": "a929023c9c1bce37f683938c0a57d2e18ce4d5be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d558b0db_422a9bba",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-04T14:01:18Z",
+      "side": 1,
+      "message": "This is not necessary, as this can only be true if \n(uintptr_t)(buffer + len) \u003e limit \nwhich is checked",
+      "range": {
+        "startLine": 494,
+        "startChar": 36,
+        "endLine": 494,
+        "endChar": 61
+      },
+      "revId": "a929023c9c1bce37f683938c0a57d2e18ce4d5be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc6f6cea_19d05461",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-04T14:01:18Z",
+      "side": 1,
+      "message": "buffer is uint32_t, so as a result:\nbuffer + len \u003d\u003d (uint8_t*)buffer + len*4\n\nBased on the usages this seems to be a bug, I would suggest to change the type of buffer to (void *) and cast to (uint8_t *) for the addition.",
+      "range": {
+        "startLine": 495,
+        "startChar": 20,
+        "endLine": 495,
+        "endChar": 32
+      },
+      "revId": "a929023c9c1bce37f683938c0a57d2e18ce4d5be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03a86622_d4cd486f",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-04T14:01:18Z",
+      "side": 1,
+      "message": "I would move this overflow check to be the first one.\n\nSo the logic will be: first check that the input data is not nonsense, and then check that it is within limits.",
+      "range": {
+        "startLine": 496,
+        "startChar": 8,
+        "endLine": 496,
+        "endChar": 44
+      },
+      "revId": "a929023c9c1bce37f683938c0a57d2e18ce4d5be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
