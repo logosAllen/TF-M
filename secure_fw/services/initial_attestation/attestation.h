@@ -50,7 +50,20 @@ enum psa_attest_err_t
 initial_attest_get_token(const psa_invec  *in_vec,  uint32_t num_invec,
                                psa_outvec *out_vec, uint32_t num_outvec);
 
-
+/**
+ * \brief Get the size of the initial attestation token
+ *
+ * \param[in]     in_vec      Unused
+ * \param[in]     num_invec   Unused
+ * \param[out]    out_vec     Pointer to out_vec array, which contains pointer
+ *                            where to store the output data
+ * \param[in]     num_outvec  Number of elements in out_vec array
+ *
+ * \return Returns error code as specified in \ref psa_attest_err_t
+ */
+enum psa_attest_err_t
+initial_attest_get_token_size(const psa_invec  *in_vec,  uint32_t num_invec,
+                                    psa_outvec *out_vec, uint32_t num_outvec);
 #ifdef __cplusplus
 }
 #endif
