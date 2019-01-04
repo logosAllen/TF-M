@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "01091ce6_907e79cd",
+        "filename": "secure_fw/services/secure_storage/sst_asset_management.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-01-04T08:17:45Z",
+      "side": 1,
+      "message": "To align with library mode, here only two parameters (client_id and request_type) passed in, so could not use psa_msg_t.",
+      "parentUuid": "cb271971_ec3adfb7",
+      "revId": "47cc6499519fbbde22f1c8fa2572cc781520f263",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f59b69ff_bde93e4c",
         "filename": "secure_fw/services/secure_storage/sst_asset_management.c",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2019-01-03T16:04:38Z",
       "side": 1,
       "message": "psa_write to the null buffer or to the too small buffer should be treated as a programming error and psa_write will not return.\nThus msg_outsize[0] must be asserted before calling to psa_write command",
+      "range": {
+        "startLine": 480,
+        "startChar": 8,
+        "endLine": 480,
+        "endChar": 17
+      },
+      "revId": "47cc6499519fbbde22f1c8fa2572cc781520f263",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df569aa5_e6ffdec4",
+        "filename": "secure_fw/services/secure_storage/sst_asset_management.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-01-04T08:17:45Z",
+      "side": 1,
+      "message": "For null buffer situation, psa_call will check it and return IPC_ERROR_BAD_PARAMETERS in tfm_memory_check().\nFor too small buffer situation, psa_write will check it and cause panic cunrrently.",
+      "parentUuid": "f59b69ff_bde93e4c",
       "range": {
         "startLine": 480,
         "startChar": 8,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "4d543236_bbcba144",
+        "filename": "secure_fw/services/secure_storage/sst_asset_management.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-01-04T08:17:45Z",
+      "side": 1,
+      "message": "Ideally, the in_size[0] is equal to sizeof(struct tfm_sst_id_t).\nYeah, I will add these in_size parameters check to avoid the version mismatch.",
+      "parentUuid": "3c6cda38_9d3d125e",
+      "revId": "47cc6499519fbbde22f1c8fa2572cc781520f263",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "921256a6_72ecbddf",
         "filename": "secure_fw/services/secure_storage/sst_asset_management.c",
         "patchSetId": 1
@@ -70,6 +130,24 @@
       "writtenOn": "2019-01-03T16:04:38Z",
       "side": 1,
       "message": "I think PSA_DROP_CONNECTION should be returned in this case.\nThis is a non recoverable error, which caused either by an attack or by SNPE/SPE version mismatch.\n\nThis will either disconnect the caller or kill it depending on SPM implementation.",
+      "revId": "47cc6499519fbbde22f1c8fa2572cc781520f263",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "49ac36b0_82c0d013",
+        "filename": "secure_fw/services/secure_storage/sst_asset_management.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-01-04T08:17:45Z",
+      "side": 1,
+      "message": "will consider it and update in next patch set.",
+      "parentUuid": "921256a6_72ecbddf",
       "revId": "47cc6499519fbbde22f1c8fa2572cc781520f263",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
