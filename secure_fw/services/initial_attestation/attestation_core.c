@@ -20,6 +20,15 @@
 #include "platform/include/tfm_plat_boot_seed.h"
 #include "platform/include/tfm_spm_hal.h"
 
+#define IAT_VERSION_1 (1u)
+
+/*!
+ * \var iat_version
+ *
+ * \brief Indicates the version of the initial attestation token encoding
+ */
+static uint32_t iat_version = IAT_VERSION_1;
+
 #define MAX_BOOT_STATUS 512
 
 /*!
@@ -385,6 +394,31 @@ attest_add_hw_version_claim(uint32_t token_buf_size, uint8_t *token_buf)
 #endif /* TFM_LVL == 1 */
 
 /*!
+ * \brief Static function to add version claim to attestation token.
+ *
+ * \param[in]  token_buf_size Size of token buffer in bytes
+ * \param[out] token_buf      Pointer to buffer which stores the token
+ *
+ * \return Returns error code as specified in \ref psa_attest_err_t
+ */
+static enum psa_attest_err_t
+attest_add_iat_version_claim(uint32_t token_buf_size, uint8_t *token_buf)
+{
+    uint32_t res;
+
+    res = attest_add_tlv(TLV_MINOR_IAS_IAT_VERSION,
+                         sizeof(uint32_t),
+                         (uint8_t *)&iat_version,
+                         token_buf_size,
+                         token_buf);
+    if (res != 0) {
+        return PSA_ATTEST_ERR_TOKEN_BUFFER_OVERFLOW;
+    }
+
+    return PSA_ATTEST_ERR_SUCCESS;
+}
+
+/*!
  * \brief Static function to add caller id claim to attestation token.
  *
  * \param[in]  token_buf_size Size of token buffer in bytes
@@ -565,6 +599,11 @@ initial_attest_get_token(const psa_invec  *in_vec,  uint32_t num_invec,
         goto error;
     }
 #endif /* TFM_LVL == 1 */
+
+    attest_err = attest_add_iat_version_claim(*token_buf_size, token_buf);
+    if (attest_err != PSA_ATTEST_ERR_SUCCESS) {
+        goto error;
+    }
 
     if (challenge_buf_size > 0) {
         attest_err = attest_add_challenge_claim(challenge_buf_size,
