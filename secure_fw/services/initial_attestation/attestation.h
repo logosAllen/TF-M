@@ -23,6 +23,7 @@ extern "C" {
 #define TLV_MINOR_IAS_IMPLEMENTATION_ID  0x13
 #define TLV_MINOR_IAS_HW_VERSION         0x14
 #define TLV_MINOR_IAS_SECURITY_LIFECYCLE 0x15
+#define TLV_MINOR_IAS_IAT_VERSION        0x16
 
 /*!
  * \brief Initialise the initial attestation service during the TF-M boot up
