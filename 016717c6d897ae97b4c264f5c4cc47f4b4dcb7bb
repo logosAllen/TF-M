@@ -142,6 +142,30 @@
       "revId": "016717c6d897ae97b4c264f5c4cc47f4b4dcb7bb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "157f9cb9_63fb22d2",
+        "filename": "interface/include/psa_crypto.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-04T03:04:02Z",
+      "side": 1,
+      "message": "Yes, I know it. But it may not make sense to do that in IPC patch, because the IPC patch is only for IPC version update, the topic is not same with this.",
+      "parentUuid": "fac1d634_190a1227",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 32
+      },
+      "revId": "016717c6d897ae97b4c264f5c4cc47f4b4dcb7bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
