@@ -84,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "4f6b309b_56f28478",
+        "filename": "secure_fw/services/secure_storage/sst_asset_management.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1000037
+      },
+      "writtenOn": "2019-01-06T16:14:38Z",
+      "side": 1,
+      "message": "The idea is not to allow arbitrary NSPE caller (attacker) to cause panic in SP code, as it exposes you to denial of service attacks. Assuming in production SPE panic will perform device reset, this exploit can be used as a good rest tool, bypassing platform reset service.\n\nPanic on secure side \"punishes\" SP code. The reason for calling panic on SPE side is as it is considered a programming error. Instead of \"punishing\" the caller. The \"punishment\" of choice according to FF programming model is returning PSA_DROP_CONNECTION error. How SPM responses to PSA_DROP_CONNECTION is an ImpDef (preferably reset client). SPM must set connection state to dropped. Further attempts to call psa_call on a dropped connection shall be rejected and optionally cause panic on the caller side.\n\nPlease this avoid programming error :)",
+      "parentUuid": "df569aa5_e6ffdec4",
+      "range": {
+        "startLine": 480,
+        "startChar": 8,
+        "endLine": 480,
+        "endChar": 17
+      },
+      "revId": "47cc6499519fbbde22f1c8fa2572cc781520f263",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c6cda38_9d3d125e",
         "filename": "secure_fw/services/secure_storage/sst_asset_management.c",
         "patchSetId": 1
