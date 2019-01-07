@@ -108,6 +108,30 @@
     },
     {
       "key": {
+        "uuid": "6526962b_203d2e61",
+        "filename": "secure_fw/services/secure_storage/sst_asset_management.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-01-07T04:05:40Z",
+      "side": 1,
+      "message": "Hi Alexander,\nThanks for the explanation. This sounds that the zero-length checking still necessary in services; while I had thought that SPM should handle all the necessary checking.\nIt the case you pointed, I think one more checking is necessary: to check if the data length to be written is larger than the size of iovecs; which would cause a panic() too.",
+      "parentUuid": "4f6b309b_56f28478",
+      "range": {
+        "startLine": 480,
+        "startChar": 8,
+        "endLine": 480,
+        "endChar": 17
+      },
+      "revId": "47cc6499519fbbde22f1c8fa2572cc781520f263",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c6cda38_9d3d125e",
         "filename": "secure_fw/services/secure_storage/sst_asset_management.c",
         "patchSetId": 1
