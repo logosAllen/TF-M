@@ -132,6 +132,30 @@
     },
     {
       "key": {
+        "uuid": "ffb6853a_c918961e",
+        "filename": "secure_fw/services/secure_storage/sst_asset_management.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1000037
+      },
+      "writtenOn": "2019-01-07T07:20:12Z",
+      "side": 1,
+      "message": "SPM cannot handle zero checks, as some SID can be written to work with no input and output iovecs. Thus zero length in/outvec is a totally valid usecase from SPM point of view.\nAs you have mentioned the check before write is required. \n\nI have not posted comments for all the places in the code where the check is missing, but they all should be carefully reviewed and treated the same way.",
+      "parentUuid": "6526962b_203d2e61",
+      "range": {
+        "startLine": 480,
+        "startChar": 8,
+        "endLine": 480,
+        "endChar": 17
+      },
+      "revId": "47cc6499519fbbde22f1c8fa2572cc781520f263",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c6cda38_9d3d125e",
         "filename": "secure_fw/services/secure_storage/sst_asset_management.c",
         "patchSetId": 1
