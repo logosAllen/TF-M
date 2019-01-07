@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6d8097fe_fa9075d9",
+        "filename": "secure_fw/core/ipc/include/tfm_pools.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-07T02:18:13Z",
+      "side": 1,
+      "message": "Yes, it will be better.",
+      "parentUuid": "d55d32c3_055faafd",
+      "range": {
+        "startLine": 40,
+        "startChar": 25,
+        "endLine": 40,
+        "endChar": 32
+      },
+      "revId": "40b368a480e35e6cde1ac822dd4ec99d05848d7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e83bef6_456bf7f4",
         "filename": "secure_fw/core/ipc/tfm_pools.c",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c1f0ca27_37bedf57",
+        "filename": "secure_fw/core/ipc/tfm_pools.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-07T02:18:13Z",
+      "side": 1,
+      "message": "Yes, it should be removed.",
+      "parentUuid": "6e83bef6_456bf7f4",
+      "range": {
+        "startLine": 36,
+        "startChar": 19,
+        "endLine": 36,
+        "endChar": 41
+      },
+      "revId": "40b368a480e35e6cde1ac822dd4ec99d05848d7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea5a1a07_c7a68087",
         "filename": "secure_fw/core/ipc/tfm_pools.c",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2019-01-03T13:30:42Z",
       "side": 1,
       "message": "This signature of tfm_pool_alloc would come handy, if we had general pools of different sizes (like 4B, 8B, 16B, ...) and we would use the pools from various files, and we wouldn\u0027t want the caller to deal with the pool instances. \n\nHowever in this case, we have 3 very specific pool, each pool for a different purpose. I think for this application having an interface \nvoid *tfm_pool_alloc(tfm_pool_instance_t* pool)\n\nand call it like \nvoid *tfm_pool_alloc((tfm_pool_instance_t*) msg_db_pool)\nwould be better.\n\nOr to go further, the TFM_POOL_DECLARE macro could be modified to something like \n#define TFM_POOL_DECLARE(name, chunksz, num) \\\n    static uint8_t name_pool_buf[... ]       \\\n                        __attribute__((aligned(4))); \\\n    static  tfm_pool_instance_t name [] \u003d name_pool_buf;\n\nand even the tfm_pool_instance_t* typecast in the tfm_pool_alloc call could be avoided. \n\nThis way we can eliminate the pool lookup in case of every alloc, and won\u0027t be in a trouble, if any of the structures have the same size sometimes in the future.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 33
+      },
+      "revId": "40b368a480e35e6cde1ac822dd4ec99d05848d7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "964b090b_0fb2e05a",
+        "filename": "secure_fw/core/ipc/tfm_pools.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-07T02:18:13Z",
+      "side": 1,
+      "message": "Thanks to your good suggestion. In this way, it can decrease the times to look up the pool instance.\nIn design this pool, my original intention is to create a common memory pool which could be allocated by \u0027size\u0027. It looks like a common memory API. So, it can be used by more client of the same size. But now, I think this is not too make sense for a specific pool.\nSo, I will try to refine this patch according your suggestion.",
+      "parentUuid": "ea5a1a07_c7a68087",
       "range": {
         "startLine": 67,
         "startChar": 0,
