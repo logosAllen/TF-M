@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9d6c3d4_ca55e02f",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000037
+      },
+      "writtenOn": "2019-01-07T13:08:45Z",
+      "side": 1,
+      "message": "psa_outvec and psa_invec are structs which received by pointer from NSPE. \nWe must check the pointer validity before de-referencing it.",
+      "revId": "ddb90e4d8abd5f233bccf850d288f624f74c7988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c19c5d2b_db3e1e93",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000037
+      },
+      "writtenOn": "2019-01-07T13:08:45Z",
+      "side": 1,
+      "message": "The handle is for the connection. I do not see how the connection is represented in the code base.\n\nConnection has its own state machine. One of the important states is \"dropped\" - which should be triggered by PSA_DROP_CONNECTION.",
+      "revId": "ddb90e4d8abd5f233bccf850d288f624f74c7988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4553536c_537d1c1c",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000037
+      },
+      "writtenOn": "2019-01-07T13:08:45Z",
+      "side": 1,
+      "message": "this is a classical use case for TOCTOU attacks.\nyou have to obtain a copy of the in_vecs \u0026 out_vecs first and then validate the sizes",
+      "revId": "ddb90e4d8abd5f233bccf850d288f624f74c7988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2428678c_5d6f3591",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000037
+      },
+      "writtenOn": "2019-01-07T13:08:45Z",
+      "side": 1,
+      "message": "It is against the FF design.\nIn case psa_connect succeeds, it is assumed that SPM have the required resources to host the communication and it is not expected to fail during psa_call/close.\n\nIn mbed implementation we managed to block the caller thread until we get the resource, but in your case it is not possible as this code runs in a handler mode.\n\nOne possible solution is to allocate a message during connect.\nPlease note that it is not optimized for cases when services are written to have long lived connections.",
+      "revId": "ddb90e4d8abd5f233bccf850d288f624f74c7988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "420e4efc_16df6747",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000037
+      },
+      "writtenOn": "2019-01-07T13:08:45Z",
+      "side": 1,
+      "message": "Why are we ignoring this error condition?\nYou were not able to deliver disconnect message, due to resource exhaustion. Ignoring it will cause a resource leak",
+      "revId": "ddb90e4d8abd5f233bccf850d288f624f74c7988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
