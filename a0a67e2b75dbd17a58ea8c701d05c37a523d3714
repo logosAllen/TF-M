@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eaeb14fb_2507ef7a",
+        "filename": "platform/ext/target/mps2/an519/dummy_crypto_keys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-08T09:15:19Z",
+      "side": 1,
+      "message": "It seems the words got mixed up a bit here. (The same for the other platforms)",
+      "range": {
+        "startLine": 72,
+        "startChar": 69,
+        "endLine": 74,
+        "endChar": 14
+      },
+      "revId": "a0a67e2b75dbd17a58ea8c701d05c37a523d3714",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c7c58de6_0ea034b5",
+        "filename": "platform/ext/target/musca_b1/dummy_crypto_keys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-08T09:15:19Z",
+      "side": 1,
+      "message": "Is the \n\"\nMusca B does not have any available hardware unique key engine, so a software stub has been implemented in this case.\n\"\nremark missing on purpose?",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 3
+      },
+      "revId": "a0a67e2b75dbd17a58ea8c701d05c37a523d3714",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
