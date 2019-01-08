@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "f3757c55_ca5e4543",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-08T08:29:26Z",
+      "side": 1,
+      "message": "Ah, Ok, I see now. Yes, the current solution cannot really support this. The generator script would probably need to be modified. \n\nI suggest to leave it as it is for now, and have another look at it once the generator script is replaced (https://developer.trustedfirmware.org/w/tf_m/design/code_generation_with_jinja2/).",
+      "parentUuid": "457ffea3_64683195",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 24
+      },
+      "revId": "5eef68401e0e7565854bebfa743ecd3860876a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7c58820_dc481512",
         "filename": "secure_fw/services/secure_storage/manifest.yaml",
         "patchSetId": 1
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "In PSA FF, the stack size is required, for every partition need its own stack to run as a thread. It will be used when partition thread initiated. But the implementation had not been finished yet.",
       "parentUuid": "b069cfc3_0ed69248",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 33
+      },
+      "revId": "5eef68401e0e7565854bebfa743ecd3860876a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2105271_45a721bb",
+        "filename": "secure_fw/spm/spm_db.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-08T08:29:26Z",
+      "side": 1,
+      "message": "Ok",
+      "parentUuid": "601b6fea_b332f078",
       "range": {
         "startLine": 53,
         "startChar": 0,
