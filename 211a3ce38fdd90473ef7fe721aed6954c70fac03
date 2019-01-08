@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "737df080_a913cbaa",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000068
+      },
+      "writtenOn": "2019-01-08T23:39:43Z",
+      "side": 1,
+      "message": "There is a newer draft https://tools.ietf.org/html/draft-mandyam-eat-01",
+      "range": {
+        "startLine": 70,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 51
+      },
+      "revId": "211a3ce38fdd90473ef7fe721aed6954c70fac03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb92751f_9604e2c4",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000068
+      },
+      "writtenOn": "2019-01-08T23:39:43Z",
+      "side": 1,
+      "message": "We should force value to be of type byte string (EAT specification does not say).",
+      "range": {
+        "startLine": 73,
+        "startChar": 6,
+        "endLine": 75,
+        "endChar": 66
+      },
+      "revId": "211a3ce38fdd90473ef7fe721aed6954c70fac03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daf95f6f_f798e44f",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000068
+      },
+      "writtenOn": "2019-01-08T23:39:43Z",
+      "side": 1,
+      "message": "Value is encoded as byte string.",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 80,
+        "endChar": 43
+      },
+      "revId": "211a3ce38fdd90473ef7fe721aed6954c70fac03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "994b59c8_9ac43f0c",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000068
+      },
+      "writtenOn": "2019-01-08T23:39:43Z",
+      "side": 1,
+      "message": "Custom claim with value encoded as a text or byte string.",
+      "range": {
+        "startLine": 82,
+        "startChar": 6,
+        "endLine": 90,
+        "endChar": 55
+      },
+      "revId": "211a3ce38fdd90473ef7fe721aed6954c70fac03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5329f53b_505e3a99",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000068
+      },
+      "writtenOn": "2019-01-08T23:39:43Z",
+      "side": 1,
+      "message": "Custom claim with value encoded as unsigned integer (enum). We need to define mapping of PSA states to integer values. Is there a default value? Should we add some form of “unknown” state or special state for development platforms?",
+      "range": {
+        "startLine": 92,
+        "startChar": 6,
+        "endLine": 94,
+        "endChar": 70
+      },
+      "revId": "211a3ce38fdd90473ef7fe721aed6954c70fac03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "403ace19_dc20e74d",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000068
+      },
+      "writtenOn": "2019-01-08T23:39:43Z",
+      "side": 1,
+      "message": "Custom claim with value encoded as unsigned integer.\n\nDo we actually need this? There are two parts to that question:\n- Is that a version could be inferred by the set of PSA claims present and possibly their types. If in later version we wanted to change some things, extensions are easy, but changes could be implemented with new claims instead.\n- We can say absence of version is version 0, and only add it when we feel we need it.",
+      "range": {
+        "startLine": 96,
+        "startChar": 6,
+        "endLine": 96,
+        "endChar": 74
+      },
+      "revId": "211a3ce38fdd90473ef7fe721aed6954c70fac03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7129897e_61306c8e",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000068
+      },
+      "writtenOn": "2019-01-08T23:39:43Z",
+      "side": 1,
+      "message": "Custom claim with value encoded as a *signed* integer.",
+      "range": {
+        "startLine": 98,
+        "startChar": 6,
+        "endLine": 99,
+        "endChar": 65
+      },
+      "revId": "211a3ce38fdd90473ef7fe721aed6954c70fac03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29d69278_65be5f3a",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000068
+      },
+      "writtenOn": "2019-01-08T23:39:43Z",
+      "side": 1,
+      "message": "This claim could be encoded as a 13 bytes long text string. Although it could in theory be encoded in 6 bytes long byte string.\n\nDuring the workshop we mentioned that this could only be realistically implemented if this information could be queried by the SoC. At the time we did not think it was the case. Tamas might have some updated information.",
+      "range": {
+        "startLine": 101,
+        "startChar": 6,
+        "endLine": 105,
+        "endChar": 0
+      },
+      "revId": "211a3ce38fdd90473ef7fe721aed6954c70fac03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "631f9f19_c59f0d8e",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000068
+      },
+      "writtenOn": "2019-01-08T23:39:43Z",
+      "side": 1,
+      "message": "Custom claim with a value is encoded as byte string.",
+      "range": {
+        "startLine": 106,
+        "startChar": 6,
+        "endLine": 108,
+        "endChar": 50
+      },
+      "revId": "211a3ce38fdd90473ef7fe721aed6954c70fac03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9c53a01_3904a0fe",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000068
+      },
+      "writtenOn": "2019-01-08T23:39:43Z",
+      "side": 1,
+      "message": "Custom claim with value encoded as an array of maps value. I think the keys in the map should be unsigned integers (not registered claims keys).\n[Note: A case could be made to have an array of arrays and use tags on the values.]\n\n- 0 Type: unsigned integer (enum): Bootloader (0), PRoT (1), ARoT (2), Application (3).\n- 1 Measurement: byte string\n- 2 Epoch: unsigned integer\n- 3 Signer ID: byte string (optional)\n- 4 Version: text string (optional)\n\nMeasurement and Signer ID are hashes so would typically be 32 bytes (or 48 or 64).\n\nI reordered the fields (with the idea that it is most logical the entries would be added in order of the key value):\n- I like the type to be first because it is the most likely filter.\n- I think the mandatory fields should be first.\n- I put version last because it has a variable length.",
+      "range": {
+        "startLine": 110,
+        "startChar": 1,
+        "endLine": 122,
+        "endChar": 80
+      },
+      "revId": "211a3ce38fdd90473ef7fe721aed6954c70fac03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
