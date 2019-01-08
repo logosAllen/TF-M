@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2017-2018, Arm Limited. All rights reserved.
+# Copyright (c) 2017-2019, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -191,6 +191,10 @@ function(set_up_secure_fw_build)
 		message(FATAL_ERROR "Incomplete build configuration: TEST_FRAMEWORK_S is undefined.")
 	elseif (TEST_FRAMEWORK_S)
 		embedded_set_target_link_defines(TARGET ${EXE_NAME} DEFINES "TEST_FRAMEWORK_S")
+	endif()
+
+	if (TFM_MODULAR)
+		embedded_set_target_link_defines(TARGET ${EXE_NAME} DEFINES "TFM_MODULAR")
 	endif()
 
 	if (NOT DEFINED TEST_FRAMEWORK_NS)

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018 Arm Limited
+ * Copyright (c) 2018 - 2019 Arm Limited
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -266,7 +266,8 @@ void mpc_init_cfg(void)
 
     mpc_data_region2->Initialize();
 
-#if defined(TEST_FRAMEWORK_S) || defined(TEST_FRAMEWORK_NS)
+#if defined(TEST_FRAMEWORK_S) || defined(TEST_FRAMEWORK_NS) \
+        || defined(TFM_MODULAR)
     /* To run the regression tests on Musca A1, it is required to assign more
      * RAM memory in the secure execution environment.
      * So, the secure RAM memory size is 96KB and the non-secure one is 32 KB.
