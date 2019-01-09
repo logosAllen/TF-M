@@ -41,6 +41,9 @@ set (SS_CORE_C_SRC
 
 #Append all our source files to global lists.
 list(APPEND ALL_SRC_C ${SS_CORE_C_SRC})
+if (TFM_MODULAR)
+	list(APPEND ALL_SRC_C "${SS_CORE_DIR}/tfm_weak_api.c")
+endif()
 unset(SS_CORE_C_SRC)
 
 #Setting include directories
