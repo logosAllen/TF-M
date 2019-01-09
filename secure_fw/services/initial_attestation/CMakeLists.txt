@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2018, Arm Limited. All rights reserved.
+# Copyright (c) 2018-2019, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -37,5 +37,7 @@ embedded_set_target_compile_defines(TARGET tfm_attest LANGUAGE C DEFINES __ARM_F
 #Set common compiler and linker flags
 config_setting_shared_compiler_flags(tfm_attest)
 config_setting_shared_linker_flags(tfm_attest)
+
+target_compile_definitions(tfm_attest PRIVATE TEST_WITH_TFM)
 
 embedded_project_end(tfm_attest)
