@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6b16211a_28910e46",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-09T22:46:59Z",
+      "side": 1,
+      "message": "It is not due to any security concern.\n\nPSA Security Model defines challenge as a hash of some input data. Therefore only discrete sizes are accepted.\n\nFurthermore it has direct effect on token size, which must kept to be low due to addressing constrained devices.",
+      "parentUuid": "7ef6b8b2_35f81f55",
+      "revId": "211a3ce38fdd90473ef7fe721aed6954c70fac03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "737df080_a913cbaa",
         "filename": "interface/include/psa_initial_attestation_api.h",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2019-01-08T23:39:43Z",
       "side": 1,
       "message": "There is a newer draft https://tools.ietf.org/html/draft-mandyam-eat-01",
+      "range": {
+        "startLine": 70,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 51
+      },
+      "revId": "211a3ce38fdd90473ef7fe721aed6954c70fac03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cde53a3_f50bf0ed",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-09T22:46:59Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "737df080_a913cbaa",
       "range": {
         "startLine": 70,
         "startChar": 3,
@@ -89,6 +131,54 @@
     },
     {
       "key": {
+        "uuid": "4e9f91d0_85598e2a",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-09T22:46:59Z",
+      "side": 1,
+      "message": "Added:\nValue is encoded as byte string.",
+      "parentUuid": "2d23708f_0925e928",
+      "range": {
+        "startLine": 73,
+        "startChar": 6,
+        "endLine": 75,
+        "endChar": 66
+      },
+      "revId": "211a3ce38fdd90473ef7fe721aed6954c70fac03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88ef3555_da388757",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-09T22:46:59Z",
+      "side": 1,
+      "message": "Added:\nValue is encoded as byte string.",
+      "parentUuid": "bb92751f_9604e2c4",
+      "range": {
+        "startLine": 73,
+        "startChar": 6,
+        "endLine": 75,
+        "endChar": 66
+      },
+      "revId": "211a3ce38fdd90473ef7fe721aed6954c70fac03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "daf95f6f_f798e44f",
         "filename": "interface/include/psa_initial_attestation_api.h",
         "patchSetId": 1
@@ -100,6 +190,30 @@
       "writtenOn": "2019-01-08T23:39:43Z",
       "side": 1,
       "message": "Value is encoded as byte string.",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 80,
+        "endChar": 43
+      },
+      "revId": "211a3ce38fdd90473ef7fe721aed6954c70fac03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e65d3973_24a0b7f3",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-09T22:46:59Z",
+      "side": 1,
+      "message": "Added.",
+      "parentUuid": "daf95f6f_f798e44f",
       "range": {
         "startLine": 77,
         "startChar": 6,
@@ -135,6 +249,30 @@
     },
     {
       "key": {
+        "uuid": "31f328d0_52feb0d6",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-09T22:46:59Z",
+      "side": 1,
+      "message": "Added.",
+      "parentUuid": "994b59c8_9ac43f0c",
+      "range": {
+        "startLine": 82,
+        "startChar": 6,
+        "endLine": 90,
+        "endChar": 55
+      },
+      "revId": "211a3ce38fdd90473ef7fe721aed6954c70fac03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5329f53b_505e3a99",
         "filename": "interface/include/psa_initial_attestation_api.h",
         "patchSetId": 1
@@ -146,6 +284,30 @@
       "writtenOn": "2019-01-08T23:39:43Z",
       "side": 1,
       "message": "Custom claim with value encoded as unsigned integer (enum). We need to define mapping of PSA states to integer values. Is there a default value? Should we add some form of “unknown” state or special state for development platforms?",
+      "range": {
+        "startLine": 92,
+        "startChar": 6,
+        "endLine": 94,
+        "endChar": 70
+      },
+      "revId": "211a3ce38fdd90473ef7fe721aed6954c70fac03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "216b72fa_5b040aed",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-09T22:46:59Z",
+      "side": 1,
+      "message": "Added:\nCustom claim with value encoded as unsigned integer (enum). Possible values: Assembly (0), Provisioning (1), Provisioned (2), Constrained Debug (3), Unconstrained Debug (4).",
+      "parentUuid": "5329f53b_505e3a99",
       "range": {
         "startLine": 92,
         "startChar": 6,
@@ -181,6 +343,30 @@
     },
     {
       "key": {
+        "uuid": "8f0cc185_6c3f20ae",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-09T22:46:59Z",
+      "side": 1,
+      "message": "Added:\nCustom claim with value encoded as unsigned integer.\n\nBut your question is still open, waiting for feedbacks.",
+      "parentUuid": "403ace19_dc20e74d",
+      "range": {
+        "startLine": 96,
+        "startChar": 6,
+        "endLine": 96,
+        "endChar": 74
+      },
+      "revId": "211a3ce38fdd90473ef7fe721aed6954c70fac03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7129897e_61306c8e",
         "filename": "interface/include/psa_initial_attestation_api.h",
         "patchSetId": 1
@@ -192,6 +378,30 @@
       "writtenOn": "2019-01-08T23:39:43Z",
       "side": 1,
       "message": "Custom claim with value encoded as a *signed* integer.",
+      "range": {
+        "startLine": 98,
+        "startChar": 6,
+        "endLine": 99,
+        "endChar": 65
+      },
+      "revId": "211a3ce38fdd90473ef7fe721aed6954c70fac03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74669283_97661a53",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-09T22:46:59Z",
+      "side": 1,
+      "message": "Added:\nCustom claim with value encoded as a *signed* integer. Negative number represents non-secure caller, positive numbers represents secure callers, zero is invalid.",
+      "parentUuid": "7129897e_61306c8e",
       "range": {
         "startLine": 98,
         "startChar": 6,
@@ -227,6 +437,30 @@
     },
     {
       "key": {
+        "uuid": "1c7e7d95_157d62ef",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-09T22:46:59Z",
+      "side": 1,
+      "message": "I would vote for text string encoding just for easier handling.",
+      "parentUuid": "29d69278_65be5f3a",
+      "range": {
+        "startLine": 101,
+        "startChar": 6,
+        "endLine": 105,
+        "endChar": 0
+      },
+      "revId": "211a3ce38fdd90473ef7fe721aed6954c70fac03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "631f9f19_c59f0d8e",
         "filename": "interface/include/psa_initial_attestation_api.h",
         "patchSetId": 1
@@ -238,6 +472,30 @@
       "writtenOn": "2019-01-08T23:39:43Z",
       "side": 1,
       "message": "Custom claim with a value is encoded as byte string.",
+      "range": {
+        "startLine": 106,
+        "startChar": 6,
+        "endLine": 108,
+        "endChar": 50
+      },
+      "revId": "211a3ce38fdd90473ef7fe721aed6954c70fac03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3aa0fbf_5760aa52",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-09T22:46:59Z",
+      "side": 1,
+      "message": "Added",
+      "parentUuid": "631f9f19_c59f0d8e",
       "range": {
         "startLine": 106,
         "startChar": 6,
@@ -273,6 +531,30 @@
     },
     {
       "key": {
+        "uuid": "0649b214_ff960355",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-09T22:46:59Z",
+      "side": 1,
+      "message": "The reordering makes sense to me I updated the header.\n\nI would prefer the encoding of boot status as an array of array of maps value.\nBoot status:{{0:\u003cType\u003e, 1:\u003cMeasurement\u003e, 2:Epoch} {0:\u003cType\u003e, 1:\u003cMeasurement\u003e, 2:Epoch}}\n\nThe claims related to the same SW components should go to a nested array within boot status array.\n\nType: Why unsigned integer? Is it more compact?\n\nKey in map: Should not it be in the ARM range?",
+      "parentUuid": "c9c53a01_3904a0fe",
+      "range": {
+        "startLine": 110,
+        "startChar": 1,
+        "endLine": 122,
+        "endChar": 80
+      },
+      "revId": "211a3ce38fdd90473ef7fe721aed6954c70fac03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e491a5a5_ff5329b7",
         "filename": "interface/include/psa_initial_attestation_api.h",
         "patchSetId": 1
@@ -284,6 +566,24 @@
       "writtenOn": "2019-01-09T02:01:43Z",
       "side": 1,
       "message": "The challenge size has to be an input here. The output token size depends on it.",
+      "revId": "211a3ce38fdd90473ef7fe721aed6954c70fac03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a71aba2_40aa4e23",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-09T22:46:59Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "e491a5a5_ff5329b7",
       "revId": "211a3ce38fdd90473ef7fe721aed6954c70fac03",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
