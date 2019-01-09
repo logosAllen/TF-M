@@ -9,6 +9,7 @@
 #define __ATTESTATION_TESTS_COMMON_H__
 
 #include "psa_initial_attestation_api.h"
+#include "tfm_attestation_error_mapping.h"
 
 #ifdef __cplusplus
 extern "C" {

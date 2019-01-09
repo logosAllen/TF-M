@@ -9,6 +9,7 @@
 #include <string.h>
 #include <stddef.h>
 #include "psa_initial_attestation_api.h"
+#include "tfm_attestation_error_mapping.h"
 #include "attestation.h"
 #include "secure_utilities.h"
 #include "tfm_api.h"
