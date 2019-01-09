@@ -10,6 +10,7 @@
 #include <stddef.h>
 #include "psa_initial_attestation_api.h"
 #include "attestation.h"
+#include "attestation_key.h"
 #include "secure_utilities.h"
 #include "tfm_api.h"
 #include "tfm_secure_api.h"
@@ -19,6 +20,14 @@
 #include "platform/include/tfm_plat_device_id.h"
 #include "platform/include/tfm_plat_boot_seed.h"
 #include "tfm_attest_hal.h"
+
+/*!
+ * \var key_registered
+ *
+ * \brief Indicates whether the attestation key was registered to crypto
+ *        service or not.
+ */
+static uint32_t key_registered = 0;
 
 #define MAX_BOOT_STATUS 512
 
@@ -589,6 +598,17 @@ initial_attest_get_token(const psa_invec  *in_vec,  uint32_t num_invec,
     size_t   challenge_buf_size  = in_vec[0].len;
     uint8_t *token_buf           = (uint8_t *)out_vec[0].base;
     size_t  *token_buf_size      = &(out_vec[0].len);
+
+    /* Register attestation key to crypto service at first call */
+    if (key_registered == 0) {
+        attest_err = attest_get_and_register_initial_attestation_key();
+
+        if (attest_err != PSA_ATTEST_ERR_SUCCESS) {
+            goto error;
+        } else {
+            key_registered = 1;
+        }
+    }
 
     attest_err = attest_verify_challenge_size(challenge_buf_size);
     if (attest_err != PSA_ATTEST_ERR_SUCCESS) {

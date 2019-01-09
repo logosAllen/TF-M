@@ -25,6 +25,7 @@ extern "C" {
  * \brief This value is used to mark an handle as invalid.
  *
  */
+#define TFM_CRYPTO_MAX_KEY_LENGTH (64)
 #define TFM_CRYPTO_INVALID_HANDLE (0xFFFFFFFF)
 
 /**

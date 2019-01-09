@@ -19,7 +19,7 @@
  *        key stores supported.
  */
 #ifndef TFM_CRYPTO_KEY_STORAGE_NUM
-#define TFM_CRYPTO_KEY_STORAGE_NUM (4)
+#define TFM_CRYPTO_KEY_STORAGE_NUM (5)
 #endif
 
 /**
