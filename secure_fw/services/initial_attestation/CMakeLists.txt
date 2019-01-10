@@ -34,8 +34,10 @@ endif()
 add_library(tfm_attest STATIC ${ALL_SRC_ASM} ${ALL_SRC_C})
 embedded_set_target_compile_defines(TARGET tfm_attest LANGUAGE C DEFINES __ARM_FEATURE_CMSE=3 __thumb2__ TFM_LVL=${TFM_LVL})
 
-#Set common compiler and linker flags
+add_subdirectory(${TFM_ROOT_DIR}/lib/ext/qcbor ${CMAKE_CURRENT_BINARY_DIR}/qcbor)
+target_link_libraries(tfm_attest PUBLIC tfm_qcbor)
+
+#Set common compiler flags
 config_setting_shared_compiler_flags(tfm_attest)
-config_setting_shared_linker_flags(tfm_attest)
 
 embedded_project_end(tfm_attest)

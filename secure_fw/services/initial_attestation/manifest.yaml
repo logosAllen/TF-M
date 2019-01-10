@@ -41,7 +41,8 @@
   ],
   "tfm_linker_pattern": [
     "library_list": [
-      "*tfm_attest*"
+      "*tfm_attest*",
+      "*tfm_qcbor*",
     ]
   ]
 }
