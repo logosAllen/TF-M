@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ef7ab10_0ce95e84",
+        "filename": "interface/include/tfm_veneers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-01-10T10:12:11Z",
+      "side": 1,
+      "message": "I didn\u0027t notice the double prefixing here, doesn\u0027t look good. Probably we should enforce (in another patch?) that the API names in Crypto drop the tfm_ prefix to avoid this duplication?",
+      "range": {
+        "startLine": 36,
+        "startChar": 13,
+        "endLine": 36,
+        "endChar": 21
+      },
+      "revId": "5b026a45b25c3931fd08a93d9001302c76b01a76",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
