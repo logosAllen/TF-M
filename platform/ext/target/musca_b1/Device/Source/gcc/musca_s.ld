@@ -1,5 +1,5 @@
 ;/*
-; * Copyright (c) 2009-2018 ARM Limited
+; * Copyright (c) 2009-2019 ARM Limited
 ; *
 ; * Licensed under the Apache License, Version 2.0 (the "License");
 ; * you may not use this file except in compliance with the License.
@@ -260,7 +260,9 @@ SECTIONS
     .TFM_SP_INITIAL_ATTESTATION : ALIGN(32)
     {
         *tfm_attest*:*(.text*)
+        *tfm_qcbor*:*(.text*)
         *tfm_attest*:*(.rodata*)
+        *tfm_qcbor*:*(.rodata*)
         *(TFM_SP_INITIAL_ATTESTATION_ATTR_FN)
         . = ALIGN(32);
     } > FLASH
@@ -567,6 +569,7 @@ SECTIONS
     .TFM_SP_INITIAL_ATTESTATION_DATA : ALIGN(32)
     {
         *tfm_attest*:*(.data*)
+        *tfm_qcbor*:*(.data*)
         . = ALIGN(32);
     } > RAM AT> FLASH
     Image$$TFM_SP_INITIAL_ATTESTATION_DATA$$RW$$Base = ADDR(.TFM_SP_INITIAL_ATTESTATION_DATA);
@@ -575,7 +578,9 @@ SECTIONS
     .TFM_SP_INITIAL_ATTESTATION_BSS : ALIGN(32)
     {
         *tfm_attest*:*(.bss*)
+        *tfm_qcbor*:*(.bss*)
         *tfm_attest*:*(COMMON)
+        *tfm_qcbor*:*(COMMON)
         . = ALIGN(32);
     } > RAM AT> FLASH
     Image$$TFM_SP_INITIAL_ATTESTATION_DATA$$ZI$$Base = ADDR(.TFM_SP_INITIAL_ATTESTATION_BSS);
