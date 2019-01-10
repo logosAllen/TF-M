@@ -46,6 +46,30 @@
       "revId": "5b026a45b25c3931fd08a93d9001302c76b01a76",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1014c107_5ad15638",
+        "filename": "interface/include/tfm_veneers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-10T12:14:56Z",
+      "side": 1,
+      "message": "I\u0027m not sure that renaming service functions would be the right way to go.\n\nServices are expected to provide concise client API. If a crypto implementation is tfm-specific, it makes sense that secure service functions are called tfm_*. Since partitions are not tightly coupled to SPM, they need to have naming conventions that support portability.\n\nWhile duplicate prefixes look silly, it makes - some - sense for them to be like that in the veneers:\nThese veneers are a \"transport layer\" between non-secure and secure PE. This transport layer is hidden both from the client and the service internals, and the tfm_ prefix applied to all secure services to generate veneers is characteristic of TF-M\u0027s function call-based \"transport\".\n\nSo in this particular case the first prefix denotes the tfm-specific transport layer, the second corresponds to the service implementation.\n\nMy proposal is to hide transport layer naming convention by providing a MACRO that takes the secure service function name and substitues whatever the veneer name is for the transport layer. This would hide TF-M-internal naming convention from service owners and eliminate some dependencies.\nNote that this issue is not related to the current change, I will address it in a Phabricator ticket as a proposal and all involved can comment if/how that should be implemented.",
+      "parentUuid": "8ef7ab10_0ce95e84",
+      "range": {
+        "startLine": 36,
+        "startChar": 13,
+        "endLine": 36,
+        "endChar": 21
+      },
+      "revId": "5b026a45b25c3931fd08a93d9001302c76b01a76",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
