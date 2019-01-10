@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1a142259_6683babf",
+        "filename": "secure_fw/core/ipc/include/tfm_spm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-10T06:41:14Z",
+      "side": 1,
+      "message": "Will fix it.",
+      "parentUuid": "cff72991_9fab0dec",
+      "range": {
+        "startLine": 188,
+        "startChar": 40,
+        "endLine": 188,
+        "endChar": 46
+      },
+      "revId": "1f42b8074bf56522bb0fe3824c4e5fae42118a54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd6dafc8_3c19ac2e",
         "filename": "secure_fw/core/ipc/include/tfm_spm.h",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "4b45d531_d8b8c23b",
+        "filename": "secure_fw/core/ipc/include/tfm_spm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-10T06:41:14Z",
+      "side": 1,
+      "message": "Yes, it is wrong, will fix it.",
+      "parentUuid": "cd6dafc8_3c19ac2e",
+      "range": {
+        "startLine": 204,
+        "startChar": 31,
+        "endLine": 204,
+        "endChar": 32
+      },
+      "revId": "1f42b8074bf56522bb0fe3824c4e5fae42118a54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bca65ff_e6d1ef7c",
         "filename": "secure_fw/core/ipc/include/tfm_spm.h",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2019-01-04T13:14:43Z",
       "side": 1,
       "message": "output",
+      "range": {
+        "startLine": 209,
+        "startChar": 37,
+        "endLine": 209,
+        "endChar": 42
+      },
+      "revId": "1f42b8074bf56522bb0fe3824c4e5fae42118a54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e315cfa_ecd3f0ba",
+        "filename": "secure_fw/core/ipc/include/tfm_spm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-10T06:41:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bca65ff_e6d1ef7c",
       "range": {
         "startLine": 209,
         "startChar": 37,
@@ -117,6 +189,54 @@
     },
     {
       "key": {
+        "uuid": "9737d0ab_275acc69",
+        "filename": "secure_fw/core/ipc/include/tfm_spm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-10T06:41:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69752708_e4738f5c",
+      "range": {
+        "startLine": 210,
+        "startChar": 14,
+        "endLine": 210,
+        "endChar": 20
+      },
+      "revId": "1f42b8074bf56522bb0fe3824c4e5fae42118a54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bbe639c_52e4fa7e",
+        "filename": "secure_fw/core/ipc/include/tfm_spm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-10T06:41:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dd5a30f_e3e8870f",
+      "range": {
+        "startLine": 210,
+        "startChar": 38,
+        "endLine": 210,
+        "endChar": 43
+      },
+      "revId": "1f42b8074bf56522bb0fe3824c4e5fae42118a54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24fba3c1_955f3999",
         "filename": "secure_fw/core/ipc/tfm_spm.c",
         "patchSetId": 1
@@ -128,6 +248,30 @@
       "writtenOn": "2019-01-04T13:14:43Z",
       "side": 1,
       "message": "tfm_spm_get_partition_by_id could be called to prevent code duplication.",
+      "range": {
+        "startLine": 167,
+        "startChar": 4,
+        "endLine": 171,
+        "endChar": 5
+      },
+      "revId": "1f42b8074bf56522bb0fe3824c4e5fae42118a54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3af2667e_269ebb29",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-10T06:41:14Z",
+      "side": 1,
+      "message": "Yes, it will be better.",
+      "parentUuid": "24fba3c1_955f3999",
       "range": {
         "startLine": 167,
         "startChar": 4,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "e5f6ccbc_73859812",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-10T06:41:14Z",
+      "side": 1,
+      "message": "Yes, It will be better if could. But you can see line 26 in this file, it needs to declare an array by using SPM_MAX_PARTITIONS. So I suggest keep it like this and enhance it in the future.",
+      "parentUuid": "3a21e097_e3c1cfdb",
+      "range": {
+        "startLine": 205,
+        "startChar": 20,
+        "endLine": 205,
+        "endChar": 38
+      },
+      "revId": "1f42b8074bf56522bb0fe3824c4e5fae42118a54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4a0b0b1_6be6a03e",
         "filename": "secure_fw/core/ipc/tfm_spm.c",
         "patchSetId": 1
@@ -174,6 +342,30 @@
       "writtenOn": "2019-01-04T13:14:43Z",
       "side": 1,
       "message": "This should be partition_id",
+      "range": {
+        "startLine": 311,
+        "startChar": 13,
+        "endLine": 311,
+        "endChar": 26
+      },
+      "revId": "1f42b8074bf56522bb0fe3824c4e5fae42118a54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "577f8a15_88531204",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-10T06:41:14Z",
+      "side": 1,
+      "message": "Yes, I will fix it.",
+      "parentUuid": "d4a0b0b1_6be6a03e",
       "range": {
         "startLine": 311,
         "startChar": 13,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "2c11823c_b396458a",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-10T06:41:14Z",
+      "side": 1,
+      "message": "Yea, it is not good to just use a magic number to define the validity of a message. It may be not good to check it inside the msg pool memory, because the memory pool may be replaced by dynamic allocate function in the future.\nIt suggests to keep it as know, I will enhancement in the next step.",
+      "parentUuid": "e2931ae2_b1d72678",
+      "range": {
+        "startLine": 318,
+        "startChar": 4,
+        "endLine": 321,
+        "endChar": 5
+      },
+      "revId": "1f42b8074bf56522bb0fe3824c4e5fae42118a54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16b22a1d_005e0cff",
         "filename": "secure_fw/core/ipc/tfm_spm.c",
         "patchSetId": 1
@@ -220,6 +436,30 @@
       "writtenOn": "2019-01-07T15:10:00Z",
       "side": 1,
       "message": "According to the specification, \"If an input vector has not been provided by the client, then the corresponding in_size[] value for that vector is zero.\"\n\nso msg-\u003emsg.in_size[in_len .. PSA_MAX_IOVEC] should be set to 0.",
+      "range": {
+        "startLine": 363,
+        "startChar": 9,
+        "endLine": 363,
+        "endChar": 31
+      },
+      "revId": "1f42b8074bf56522bb0fe3824c4e5fae42118a54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ba1e913_b0aa2505",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-10T06:41:14Z",
+      "side": 1,
+      "message": "Yes, you are right. I think the message buffer should be memset before using it.",
+      "parentUuid": "16b22a1d_005e0cff",
       "range": {
         "startLine": 363,
         "startChar": 9,
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "2d0fd8d3_3fb53690",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-10T06:41:14Z",
+      "side": 1,
+      "message": "It is not used anymore, I will remove it.",
+      "parentUuid": "c977e44e_377c2902",
+      "range": {
+        "startLine": 442,
+        "startChar": 43,
+        "endLine": 442,
+        "endChar": 47
+      },
+      "revId": "1f42b8074bf56522bb0fe3824c4e5fae42118a54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "235fc0c3_10ffdbe1",
         "filename": "secure_fw/core/ipc/tfm_spm.c",
         "patchSetId": 1
@@ -278,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "04deaea7_550b7f07",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-10T06:41:14Z",
+      "side": 1,
+      "message": "Yes, I agree with you. I will refine it.",
+      "parentUuid": "235fc0c3_10ffdbe1",
+      "range": {
+        "startLine": 445,
+        "startChar": 44,
+        "endLine": 445,
+        "endChar": 47
+      },
+      "revId": "1f42b8074bf56522bb0fe3824c4e5fae42118a54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52c58395_615990bb",
         "filename": "secure_fw/spm/spm_db.h",
         "patchSetId": 1
@@ -289,6 +577,30 @@
       "writtenOn": "2019-01-04T13:14:43Z",
       "side": 1,
       "message": "If I\u0027m not mistaken, this buffer is going to be used by the service in the partition. However its size seems not to be dependent on the stack size defined in the manifests. \n\nThe current implementation of TF-M defines the partition stacks in the linker scripts/sct files in separate sections. those could be used in the IPC imlplementation too. \n\nHowever it is true, that at the moment the separate stacks for each partition are only created when TFM_LVL define is set to 3. This behaviour could be changed, so that separate stack are used by partitions even if TFM_LVL is 1. \n\nSo this is OK at he moment as it is, however I would be happy to see a FIXME here, stating the limitations of this solution, and describing the solution that I proposed.",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 62
+      },
+      "revId": "1f42b8074bf56522bb0fe3824c4e5fae42118a54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d37b0b51_e03d253f",
+        "filename": "secure_fw/spm/spm_db.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-10T06:41:14Z",
+      "side": 1,
+      "message": "Yes, you are right. I agree with you to use the partition stacks in linker files, and it also what need to do in the next step. I will add a FIXME here to describe it as your suggestion.",
+      "parentUuid": "52c58395_615990bb",
       "range": {
         "startLine": 73,
         "startChar": 4,
