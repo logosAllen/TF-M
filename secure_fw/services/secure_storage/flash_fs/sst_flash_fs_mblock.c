@@ -87,7 +87,7 @@
  * \note  The active_swap_count must be the last member to allow it to be
  *        programmed last.
  */
-struct __attribute__((__packed__)) sst_metadata_block_header_t {
+struct __attribute__((__aligned__(SST_FLASH_PROGRAM_UNIT))) sst_metadata_block_header_t {
     uint32_t scratch_dblock;    /*!< Physical block ID of the data
                                  *   section's scratch block
                                  */
