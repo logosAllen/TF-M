@@ -1,0 +1,372 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "684f89e5_466fa258",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-11T12:23:34Z",
+      "side": 1,
+      "message": "Please always use a topic identifier at the beginning of the subject line, allowed max length of this line in 50 character:\n\"QCBOR: Initial check in of qcbor\"\n\nPlease update the body with relevant description.\n\nWe follows this style:\nhttps://chris.beams.io/posts/git-commit/",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 26
+      },
+      "revId": "366fea78dd466661a182cafed783a58ce08913b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e345b10c_73b01009",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-11T12:23:34Z",
+      "side": 1,
+      "message": "I suggest:\n\nCBOR: add QCBOR library\n\nDetails:\n - xxx\n - yyy",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 10
+      },
+      "revId": "366fea78dd466661a182cafed783a58ce08913b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b369014_e67caa1a",
+        "filename": "ext/lib/qcbor/inc/UsefulBuf.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-11T12:23:34Z",
+      "side": 1,
+      "message": "Please remove trailing white-space errors. Several occurrence in this file.",
+      "range": {
+        "startLine": 456,
+        "startChar": 0,
+        "endLine": 456,
+        "endChar": 1
+      },
+      "revId": "366fea78dd466661a182cafed783a58ce08913b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2c551ed4_d3b363d8",
+        "filename": "ext/lib/qcbor/inc/qcbor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-11T12:23:34Z",
+      "side": 1,
+      "message": "Date was not updated. Is it intentional?",
+      "range": {
+        "startLine": 3,
+        "startChar": 15,
+        "endLine": 3,
+        "endChar": 19
+      },
+      "revId": "366fea78dd466661a182cafed783a58ce08913b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5bab6c2_8713f77f",
+        "filename": "ext/lib/qcbor/inc/qcbor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-11T12:23:34Z",
+      "side": 1,
+      "message": "Please remove trailing white-space errors.",
+      "range": {
+        "startLine": 642,
+        "startChar": 0,
+        "endLine": 642,
+        "endChar": 3
+      },
+      "revId": "366fea78dd466661a182cafed783a58ce08913b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed7229d5_3d9dfc72",
+        "filename": "ext/lib/qcbor/src/UsefulBuf.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-11T12:23:34Z",
+      "side": 1,
+      "message": "Date was not updated. Is it intentional?",
+      "range": {
+        "startLine": 3,
+        "startChar": 15,
+        "endLine": 3,
+        "endChar": 20
+      },
+      "revId": "366fea78dd466661a182cafed783a58ce08913b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c79f419a_326b5923",
+        "filename": "ext/lib/qcbor/src/qcbor_decode.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-11T12:23:34Z",
+      "side": 1,
+      "message": "Date was not updated. Is it intentional?",
+      "range": {
+        "startLine": 3,
+        "startChar": 15,
+        "endLine": 3,
+        "endChar": 20
+      },
+      "revId": "366fea78dd466661a182cafed783a58ce08913b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9a14904_4a688ca2",
+        "filename": "ext/lib/qcbor/src/qcbor_encode.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-11T12:23:34Z",
+      "side": 1,
+      "message": "Date was not updated. Is it intentional?",
+      "range": {
+        "startLine": 3,
+        "startChar": 15,
+        "endLine": 3,
+        "endChar": 20
+      },
+      "revId": "366fea78dd466661a182cafed783a58ce08913b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8cdab9d4_7ce0c98f",
+        "filename": "ext/lib/qcbor/test/UsefulBuf_Tests.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-11T12:23:34Z",
+      "side": 1,
+      "message": "Please remove trailing white-space errors.",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 406,
+        "endChar": 3
+      },
+      "revId": "366fea78dd466661a182cafed783a58ce08913b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21603789_fc01b190",
+        "filename": "ext/lib/qcbor/test/qcbor_decode_tests.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-11T12:23:34Z",
+      "side": 1,
+      "message": "Date was not updated. Is it intentional?",
+      "range": {
+        "startLine": 3,
+        "startChar": 15,
+        "endLine": 3,
+        "endChar": 19
+      },
+      "revId": "366fea78dd466661a182cafed783a58ce08913b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5da5ccda_ce17f914",
+        "filename": "ext/lib/qcbor/test/qcbor_decode_tests.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-11T12:23:34Z",
+      "side": 1,
+      "message": "Date was not updated. Is it intentional?",
+      "range": {
+        "startLine": 3,
+        "startChar": 15,
+        "endLine": 3,
+        "endChar": 19
+      },
+      "revId": "366fea78dd466661a182cafed783a58ce08913b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4e8c827_dcabc2ba",
+        "filename": "ext/lib/qcbor/test/qcbor_decode_tests.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-11T12:23:34Z",
+      "side": 1,
+      "message": "Please remove trailing white-space errors.",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 1
+      },
+      "revId": "366fea78dd466661a182cafed783a58ce08913b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c644e086_fb22d9c4",
+        "filename": "ext/lib/qcbor/test/qcbor_encode_tests.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1408,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-11T12:23:34Z",
+      "side": 1,
+      "message": "Please remove trailing white-space errors. Several occurrence.",
+      "range": {
+        "startLine": 1408,
+        "startChar": 0,
+        "endLine": 1408,
+        "endChar": 3
+      },
+      "revId": "366fea78dd466661a182cafed783a58ce08913b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b45b6444_dd2fddb4",
+        "filename": "ext/lib/qcbor/test/qcbor_encode_tests.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1897,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-11T12:23:34Z",
+      "side": 1,
+      "message": "Compile error:\n\n\"\nRe-run cmake no build system arguments\nC:/arm/src/tf-m/ext/lib/qcbor/test/qcbor_encode_tests.c:1877:61: error: implicit conversion from \u0027unsigned long long\u0027 to \u0027size_t\u0027 (aka \u0027unsigned int\u0027) changes value from 6442450942 to 2147483646 [-Werror,-Wconstant-conversion]\n   UsefulBuf Giant \u003d (UsefulBuf){NULL, (uint64_t)UINT32_MAX + ((uint64_t)UINT32_MAX / 2)};\n                                ~      ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~\nC:/arm/src/tf-m/ext/lib/qcbor/test/qcbor_encode_tests.c:1882:70: error: implicit conversion from \u0027unsigned long long\u0027 to \u0027size_t\u0027 (aka \u0027unsigned int\u0027) changes value from 4294977295 to 9999 [-Werror,-Wconstant-conversion]\n   QCBOREncode_AddBytes(\u0026EC, (UsefulBufC){NULL, (uint64_t)UINT32_MAX + 10000ULL});\n                                         ~      ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~\nC:/arm/src/tf-m/ext/lib/qcbor/test/qcbor_encode_tests.c:1892:69: error: implicit conversion from \u0027unsigned long long\u0027 to \u0027size_t\u0027 (aka \u0027unsigned int\u0027) changes value from 4294977295 to 9999 [-Werror,-Wconstant-conversion]\n   QCBOREncode_AddBytes(\u0026EC, (UsefulBufC){NULL, (uint64_t)UINT32_MAX+10000ULL});\n                                         ~      ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~\n\"",
+      "range": {
+        "startLine": 1877,
+        "startChar": 0,
+        "endLine": 1897,
+        "endChar": 16
+      },
+      "revId": "366fea78dd466661a182cafed783a58ce08913b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "299329bd_a4a1cb79",
+        "filename": "ext/lib/qcbor/test/qcbor_encode_tests.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-11T12:23:34Z",
+      "side": 1,
+      "message": "Date was not updated. Is it intentional?",
+      "range": {
+        "startLine": 3,
+        "startChar": 15,
+        "endLine": 3,
+        "endChar": 19
+      },
+      "revId": "366fea78dd466661a182cafed783a58ce08913b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45590d74_8eb72af7",
+        "filename": "ext/lib/qcbor/test/run_tests.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-11T12:23:34Z",
+      "side": 1,
+      "message": "Please replace all \"\\n\" -\u003e \"\\r\\n\"  to fit Windows.\n\nDoes it cause any trouble on MAC/Linux?",
+      "range": {
+        "startLine": 212,
+        "startChar": 30,
+        "endLine": 212,
+        "endChar": 32
+      },
+      "revId": "366fea78dd466661a182cafed783a58ce08913b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
