@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2100f63e_69ad9266",
+        "filename": "secure_fw/services/initial_attestation/attestation_key.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-01-11T16:45:13Z",
+      "side": 1,
+      "message": "Put a FixMe here to remind that this will have to be replaced by the Secure API interface when that will be in available, instead of calling directly the veneer.",
+      "range": {
+        "startLine": 96,
+        "startChar": 21,
+        "endLine": 96,
+        "endChar": 49
+      },
+      "revId": "d81b5afeba9113fc8ae5f2136df603efa678cbf7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e84ae60_c04716d0",
+        "filename": "secure_fw/services/initial_attestation/attestation_key.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-01-11T16:45:13Z",
+      "side": 1,
+      "message": "Same reminder here",
+      "range": {
+        "startLine": 129,
+        "startChar": 21,
+        "endLine": 129,
+        "endChar": 49
+      },
+      "revId": "d81b5afeba9113fc8ae5f2136df603efa678cbf7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
