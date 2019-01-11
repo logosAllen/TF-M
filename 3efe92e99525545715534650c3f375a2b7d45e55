@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "88d8ada3_f7963a9e",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-11T07:35:47Z",
+      "side": 1,
+      "message": "You are right, for level 1 this seems to be OK (as long as the stack of the secure partitions is located in the TFM_DATA section). So I\u0027m OK with this as it is now.\n\nNotes:\nIf there are plans to move the stacks to separate sections, then the tfm_memory_check will be more complicated if written this way. You might consider using cmse_check_address_range to simplify the implementation ( http://infocenter.arm.com/help/topic/com.arm.doc.ecm0359818/ECM0359818_armv8m_security_extensions_reqs_on_dev_tools_1_0.pdf ).\nIt is already used in TF-M: https://review.trustedfirmware.org/#/c/trusted-firmware-m/+/255/16/secure_fw/core/tfm_secure_api.c",
+      "parentUuid": "8493c7af_cf572332",
+      "range": {
+        "startLine": 135,
+        "startChar": 8,
+        "endLine": 135,
+        "endChar": 24
+      },
+      "revId": "3efe92e99525545715534650c3f375a2b7d45e55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9591d94_21a87159",
         "filename": "secure_fw/core/ipc/tfm_svcalls.c",
         "patchSetId": 1
@@ -283,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "4f10018c_4fb7a8df",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-11T07:35:47Z",
+      "side": 1,
+      "message": "Ok.",
+      "parentUuid": "94ecd535_1ec43496",
+      "range": {
+        "startLine": 503,
+        "startChar": 60,
+        "endLine": 503,
+        "endChar": 61
+      },
+      "revId": "3efe92e99525545715534650c3f375a2b7d45e55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5da00df6_2600b01d",
         "filename": "secure_fw/core/ipc/tfm_utils.c",
         "patchSetId": 1
@@ -318,6 +366,30 @@
       "side": 1,
       "message": "I just want that it can spend less CPU time to skip some byte if its value is zero. Of course, there are some arithmetic quicker than this as you suggest in another file. I can optimize it when needed.",
       "parentUuid": "5da00df6_2600b01d",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 5
+      },
+      "revId": "3efe92e99525545715534650c3f375a2b7d45e55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25e81cc8_18a5bc11",
+        "filename": "secure_fw/core/ipc/tfm_utils.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-11T07:35:47Z",
+      "side": 1,
+      "message": "Ah, Ok, I didn\u0027t get it for the first time. It indeed speeds up the check if there is a very small number of ones in the mask.",
+      "parentUuid": "803ff5bd_b97fc772",
       "range": {
         "startLine": 21,
         "startChar": 0,
