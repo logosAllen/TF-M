@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2631e487_c1551f60",
+        "filename": "platform/ext/target/mps2/an519/dummy_device_id.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-01-11T15:18:21Z",
+      "side": 1,
+      "message": "static",
+      "revId": "cd97804764bf77f7ff21b5163c25886584076371",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0f4c566f_e95d2553",
+        "filename": "platform/include/tfm_plat_device_id.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-01-11T15:18:21Z",
+      "side": 1,
+      "message": "What is the description as a output?",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 41
+      },
+      "revId": "cd97804764bf77f7ff21b5163c25886584076371",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
