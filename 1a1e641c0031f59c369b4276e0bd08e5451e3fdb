@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "836b9cdd_56c128e4",
+        "filename": "secure_fw/services/crypto/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-01-11T17:21:47Z",
+      "side": 1,
+      "message": "I think style should be without space (2018-2019) to be consistent with majority of other source files.",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 27
+      },
+      "revId": "1a1e641c0031f59c369b4276e0bd08e5451e3fdb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1508a49_aa9be33a",
+        "filename": "secure_fw/services/crypto/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-01-11T17:21:47Z",
+      "side": 1,
+      "message": "Put the full embedded_set_target_compile_defines(...) here, with TFM_MODULAR\u003d1 in one case, and TFM_MODULAR\u003d0 in the other branch of the if(...)",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 27
+      },
+      "revId": "1a1e641c0031f59c369b4276e0bd08e5451e3fdb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94332a36_097a4a31",
+        "filename": "secure_fw/services/crypto/crypto_utils.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-01-11T17:21:47Z",
+      "side": 1,
+      "message": "No spaces.",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 28
+      },
+      "revId": "1a1e641c0031f59c369b4276e0bd08e5451e3fdb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76574a31_239b4253",
+        "filename": "secure_fw/services/crypto/crypto_utils.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-01-11T17:21:47Z",
+      "side": 1,
+      "message": "use parentheses in the #if conditions for readability.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "1a1e641c0031f59c369b4276e0bd08e5451e3fdb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
