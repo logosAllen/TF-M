@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "714561b5_e98f66a7",
+        "filename": "secure_fw/services/audit_logging/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-01-11T16:53:31Z",
+      "side": 1,
+      "message": "Better to put the TFM_MODULAR\u003d${TFM_MODULAR} inside the embedded_set_target_compile_defines().",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 7
+      },
+      "revId": "bd401ff5b1239a6e570e843f5f6bba364648cf46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc01ae92_4a805645",
+        "filename": "secure_fw/services/audit_logging/audit_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-01-11T16:53:31Z",
+      "side": 1,
+      "message": "Please put in parentheses for readability",
+      "range": {
+        "startLine": 560,
+        "startChar": 4,
+        "endLine": 560,
+        "endChar": 20
+      },
+      "revId": "bd401ff5b1239a6e570e843f5f6bba364648cf46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cc7703c_cbc0cc3b",
+        "filename": "secure_fw/services/audit_logging/audit_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-01-11T16:53:31Z",
+      "side": 1,
+      "message": "Parentheses also here",
+      "range": {
+        "startLine": 565,
+        "startChar": 6,
+        "endLine": 565,
+        "endChar": 22
+      },
+      "revId": "bd401ff5b1239a6e570e843f5f6bba364648cf46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ba9d45d_f165f6be",
+        "filename": "secure_fw/services/audit_logging/audit_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-01-11T16:53:31Z",
+      "side": 1,
+      "message": "How is the custom_get_caller_client_id() API going to check if it failed? Are we assuming custom get caller client ID will never fail? I think this prototype will limit custom implementations, we need to enforce a prototype similar to tfm_core_get_caller_client_id()",
+      "range": {
+        "startLine": 567,
+        "startChar": 4,
+        "endLine": 567,
+        "endChar": 48
+      },
+      "revId": "bd401ff5b1239a6e570e843f5f6bba364648cf46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
