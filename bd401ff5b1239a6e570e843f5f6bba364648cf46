@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1c8e246a_99d24243",
+        "filename": "secure_fw/services/audit_logging/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-01-11T17:18:57Z",
+      "side": 1,
+      "message": "I see that is not possible because it will be ON and not 1. But what about putting the full embedded_set_target_compile_defines(...) in the switch here, and in one case TFM_MODULAR\u003d1, in the other TFM_MODULAR\u003d0.",
+      "parentUuid": "714561b5_e98f66a7",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 7
+      },
+      "revId": "bd401ff5b1239a6e570e843f5f6bba364648cf46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc01ae92_4a805645",
         "filename": "secure_fw/services/audit_logging/audit_core.c",
         "patchSetId": 2
