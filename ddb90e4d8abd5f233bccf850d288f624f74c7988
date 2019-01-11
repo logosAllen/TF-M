@@ -156,6 +156,24 @@
       "revId": "ddb90e4d8abd5f233bccf850d288f624f74c7988",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "162b68c3_f488f00c",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-01-11T06:36:18Z",
+      "side": 1,
+      "message": "I think this place is related to the comment at line 169: psa_close() should have no reason with out of memory error after a successful psa_connect.\nWe will put a comment here to fix this issue in the future topic.",
+      "parentUuid": "420e4efc_16df6747",
+      "revId": "ddb90e4d8abd5f233bccf850d288f624f74c7988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
