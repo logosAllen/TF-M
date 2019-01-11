@@ -22,6 +22,75 @@
       "revId": "1593d551205bfc0e6795cdc4274c6f06e78bf1dd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d45cdd9_9f2e6c50",
+        "filename": "secure_fw/core/tfm_weak_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-01-11T17:00:34Z",
+      "side": 1,
+      "message": "This API can\u0027t return -1 suggesting that this value is an equivalent of an error code. I think this prototype has to be reworked (better to align to the existing one available in TFM core). The weak implementation here will then have to return a generic error.",
+      "range": {
+        "startLine": 14,
+        "startChar": 11,
+        "endLine": 14,
+        "endChar": 13
+      },
+      "revId": "1593d551205bfc0e6795cdc4274c6f06e78bf1dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ecc2a38d_a445809d",
+        "filename": "secure_fw/core/tfm_weak_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-01-11T17:00:34Z",
+      "side": 1,
+      "message": "Don\u0027t think it makes sense to use TFM return errors directly as these are API\u0027s that will be used when TFM is not present. Need to define a different naming convention.",
+      "range": {
+        "startLine": 20,
+        "startChar": 11,
+        "endLine": 20,
+        "endChar": 28
+      },
+      "revId": "1593d551205bfc0e6795cdc4274c6f06e78bf1dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47b1dbf8_97932ddb",
+        "filename": "secure_fw/core/tfm_weak_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-01-11T17:00:34Z",
+      "side": 1,
+      "message": "We need to describe exactly the input and output parameters expected from the third party implementers which will implement them. My suggestion is to align the prototype to the corresponding TFM core already existing API.",
+      "range": {
+        "startLine": 18,
+        "startChar": 3,
+        "endLine": 18,
+        "endChar": 49
+      },
+      "revId": "1593d551205bfc0e6795cdc4274c6f06e78bf1dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
