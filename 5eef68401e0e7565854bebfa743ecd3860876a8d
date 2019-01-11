@@ -357,6 +357,30 @@
     },
     {
       "key": {
+        "uuid": "d5406621_3e78c1a4",
+        "filename": "secure_fw/spm/spm_db.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-11T08:58:46Z",
+      "side": 1,
+      "message": "Yea, of course. That will be removed too then.",
+      "parentUuid": "53414f6e_bb870294",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 33
+      },
+      "revId": "5eef68401e0e7565854bebfa743ecd3860876a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d95dfe4_9c2351f3",
         "filename": "secure_fw/spm/spm_db_setup.h",
         "patchSetId": 1
