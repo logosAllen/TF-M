@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "54ae5d0d_ee991600",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-11T09:48:39Z",
+      "side": 1,
+      "message": "Yes, it will be better to use the same memory check function to do that. I will try to use them in the next topic.",
+      "parentUuid": "88d8ada3_f7963a9e",
+      "range": {
+        "startLine": 135,
+        "startChar": 8,
+        "endLine": 135,
+        "endChar": 24
+      },
+      "revId": "3efe92e99525545715534650c3f375a2b7d45e55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9591d94_21a87159",
         "filename": "secure_fw/core/ipc/tfm_svcalls.c",
         "patchSetId": 1
