@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "899f4784_5d48b236",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-01-11T05:15:08Z",
+      "side": 1,
+      "message": "will add the pointer check in next patch set.",
+      "parentUuid": "d9d6c3d4_ca55e02f",
+      "revId": "ddb90e4d8abd5f233bccf850d288f624f74c7988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c19c5d2b_db3e1e93",
         "filename": "secure_fw/core/ipc/tfm_svcalls.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2019-01-07T13:08:45Z",
       "side": 1,
       "message": "The handle is for the connection. I do not see how the connection is represented in the code base.\n\nConnection has its own state machine. One of the important states is \"dropped\" - which should be triggered by PSA_DROP_CONNECTION.",
+      "revId": "ddb90e4d8abd5f233bccf850d288f624f74c7988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bae8029f_c0284643",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-01-11T05:15:08Z",
+      "side": 1,
+      "message": "Currently we don\u0027t have full state machine support for connections.\nThis need some effort to fix. will create incoming patches for this.",
+      "parentUuid": "c19c5d2b_db3e1e93",
       "revId": "ddb90e4d8abd5f233bccf850d288f624f74c7988",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "48fde3ce_f234697a",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-01-11T05:15:08Z",
+      "side": 1,
+      "message": "will do that check.",
+      "parentUuid": "4553536c_537d1c1c",
+      "revId": "ddb90e4d8abd5f233bccf850d288f624f74c7988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2428678c_5d6f3591",
         "filename": "secure_fw/core/ipc/tfm_svcalls.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2019-01-07T13:08:45Z",
       "side": 1,
       "message": "It is against the FF design.\nIn case psa_connect succeeds, it is assumed that SPM have the required resources to host the communication and it is not expected to fail during psa_call/close.\n\nIn mbed implementation we managed to block the caller thread until we get the resource, but in your case it is not possible as this code runs in a handler mode.\n\nOne possible solution is to allocate a message during connect.\nPlease note that it is not optimized for cases when services are written to have long lived connections.",
+      "revId": "ddb90e4d8abd5f233bccf850d288f624f74c7988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "939c5076_470ad0cf",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-01-11T05:15:08Z",
+      "side": 1,
+      "message": "Yeah, we should wait until a resource is valid. Since current is just a simple implementation. We will put some comments here and fix this problem in another topic.",
+      "parentUuid": "2428678c_5d6f3591",
       "revId": "ddb90e4d8abd5f233bccf850d288f624f74c7988",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
