@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0927a4c0_62983387",
+        "filename": "platform/ext/target/mps2/an519/dummy_crypto_keys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-01-11T15:09:51Z",
+      "side": 1,
+      "message": "I think it is better to add it at the top of the file to be common for both functions.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 3
+      },
+      "revId": "01ed02ccec6e4c345e70cfc13fc2d54c2e1dac2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2349e4a_dc42e9d2",
+        "filename": "platform/include/tfm_plat_crypto_keys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-01-11T15:09:51Z",
+      "side": 1,
+      "message": "Output parameter based on the description. If it is an input parameter, a const is missing in the function prototype.",
+      "range": {
+        "startLine": 92,
+        "startChar": 10,
+        "endLine": 92,
+        "endChar": 12
+      },
+      "revId": "01ed02ccec6e4c345e70cfc13fc2d54c2e1dac2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
