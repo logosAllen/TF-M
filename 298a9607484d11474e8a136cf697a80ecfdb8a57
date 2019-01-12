@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7676981b_c324a91a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-01-12T19:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26fc9858_674667aa",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 26
+      },
+      "revId": "298a9607484d11474e8a136cf697a80ecfdb8a57",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9f797de_8642eeeb",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5534f75d_fcded6c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-01-12T19:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9f797de_8642eeeb",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 10
+      },
+      "revId": "298a9607484d11474e8a136cf697a80ecfdb8a57",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "524406ca_fe88e583",
         "filename": "ext/lib/qcbor/test/qcbor_decode_tests.c",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2019-01-04T11:21:41Z",
       "side": 1,
       "message": "Please initialise these variables, because it cause a compilation error with GNUARM if optimisation level is 03. \n\nCompiler error message:\nC:/arm/src/tf-m/ext/lib/qcbor/test/qcbor_decode_tests.c:579:7: error: \u0027s4\u0027 may be used uninitialized in this function [-Werror\u003dmaybe-uninitialized]\n       memcmp(\"haven token\", s4, 11) !\u003d0) {\n       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nC:/arm/src/tf-m/ext/lib/qcbor/test/qcbor_decode_tests.c:578:7: error: \u0027s3\u0027 may be used uninitialized in this function [-Werror\u003dmaybe-uninitialized]\n       memcmp(\"galactic\", s3, 8) !\u003d0 ||\n       ^~~~~~~~~~~~~~~~~~~~~~~~~\nC:/arm/src/tf-m/ext/lib/qcbor/test/qcbor_decode_tests.c:576:15: error: \u0027i4\u0027 may be used uninitialized in this function [-Werror\u003dmaybe-uninitialized]\n    if(i1 !\u003d 23 ||\n       ~~~~~~~~~~~\n       i2 !\u003d 6000 ||\n       ~~~~~~~~~~~~~\n       i3 !\u003d 8 ||\n       ~~~~~~~~^~\n       i4 !\u003d 11 ||\n       ~~~~~~~~ \nC:/arm/src/tf-m/ext/lib/qcbor/test/qcbor_decode_tests.c:575:18: error: \u0027i3\u0027 may be used uninitialized in this function [-Werror\u003dmaybe-uninitialized]\n    if(i1 !\u003d 23 ||\n       ~~~~~~~~~~~ \n       i2 !\u003d 6000 ||\n       ~~~~~~~~~~~^~\n       i3 !\u003d 8 ||\n       ~~~~~~~     \nC:/arm/src/tf-m/ext/lib/qcbor/test/qcbor_decode_tests.c:574:16: error: \u0027i2\u0027 may be used uninitialized in this function [-Werror\u003dmaybe-uninitialized]\n    if(i1 !\u003d 23 ||\n       ~~~~~~~~~^~\n       i2 !\u003d 6000 ||\n       ~~~~~~~~~~\nC:/arm/src/tf-m/ext/lib/qcbor/test/qcbor_decode_tests.c:574:6: error: \u0027i1\u0027 may be used uninitialized in this function [-Werror\u003dmaybe-uninitialized]\n    if(i1 !\u003d 23 ||",
+      "range": {
+        "startLine": 563,
+        "startChar": 3,
+        "endLine": 565,
+        "endChar": 26
+      },
+      "revId": "298a9607484d11474e8a136cf697a80ecfdb8a57",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e7985d7_dd292f35",
+        "filename": "ext/lib/qcbor/test/qcbor_decode_tests.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-01-12T19:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "524406ca_fe88e583",
       "range": {
         "startLine": 563,
         "startChar": 3,
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "ed60b7c4_856ac2cf",
+        "filename": "ext/lib/qcbor/test/run_tests.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-01-12T19:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd1e50ce_b5b758cb",
+      "range": {
+        "startLine": 133,
+        "startChar": 3,
+        "endLine": 133,
+        "endChar": 39
+      },
+      "revId": "298a9607484d11474e8a136cf697a80ecfdb8a57",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f66f3517_220b8c3d",
         "filename": "ext/lib/qcbor/test/run_tests.c",
         "patchSetId": 1
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "abc4f6d0_c6b8a2ab",
+        "filename": "ext/lib/qcbor/test/run_tests.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-01-12T19:40:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f66f3517_220b8c3d",
+      "range": {
+        "startLine": 160,
+        "startChar": 14,
+        "endLine": 160,
+        "endChar": 36
+      },
+      "revId": "298a9607484d11474e8a136cf697a80ecfdb8a57",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac2807ef_0ceafb5f",
         "filename": "ext/lib/qcbor/test/run_tests.c",
         "patchSetId": 1
@@ -151,6 +271,30 @@
       "writtenOn": "2018-12-21T08:41:41Z",
       "side": 1,
       "message": "Please use \"\\r\\n\" to fit to Windows platform as well.",
+      "range": {
+        "startLine": 183,
+        "startChar": 28,
+        "endLine": 183,
+        "endChar": 30
+      },
+      "revId": "298a9607484d11474e8a136cf697a80ecfdb8a57",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3953b132_cdd7efab",
+        "filename": "ext/lib/qcbor/test/run_tests.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-01-12T19:40:55Z",
+      "side": 1,
+      "message": "I need to come up with a proper portable solution to this.",
+      "parentUuid": "ac2807ef_0ceafb5f",
       "range": {
         "startLine": 183,
         "startChar": 28,
