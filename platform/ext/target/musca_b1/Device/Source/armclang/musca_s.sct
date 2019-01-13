@@ -1,7 +1,7 @@
 #! armclang --target=arm-arm-none-eabi -march=armv8-m.main -E -xc
 
 /*
- * Copyright (c) 2018 ARM Limited
+ * Copyright (c) 2018-2019 ARM Limited
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,6 +15,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
+/*********** WARNING: This is an auto-generated file. Do not edit! ***********/
 
 #include "region_defs.h"
 
@@ -97,7 +99,9 @@ LR_CODE S_CODE_START {
         *tfm_ss_core_test.* (+RO)
         *(TFM_SP_CORE_TEST_ATTR_FN)
     }
+#endif /* TFM_PARTITION_TEST_CORE */
 
+#ifdef TFM_PARTITION_TEST_CORE
     TFM_SP_CORE_TEST_2 +0 ALIGN 32 {
         *tfm_ss_core_test_2.* (+RO)
         *(TFM_SP_CORE_TEST_2_ATTR_FN)
@@ -116,13 +120,15 @@ LR_CODE S_CODE_START {
         *tfm_secure_client_service.* (+RO)
         *test_framework* (+RO)
         *uart_stdout.* (+RO)
-        *uart_pl011_drv.* (+RO)
         *Driver_USART.* (+RO)
+        *arm_uart_drv.* (+RO)
+        *uart_pl011_drv.* (+RO)
         *secure_suites.* (+RO)
         *attestation_s_interface_testsuite.* (+RO)
         *(TFM_SP_SECURE_TEST_PARTITION_ATTR_FN)
     }
 #endif /* TFM_PARTITION_TEST_SECURE_SERVICES */
+
 
     /* Shared area between BL2 and runtime to exchange data */
     TFM_SHARED_DATA S_DATA_START ALIGN 32 OVERLAY EMPTY BOOT_TFM_SHARED_DATA_SIZE {
@@ -187,31 +193,33 @@ LR_CODE S_CODE_START {
         *tfm_attest* (+RW +ZI)
     }
 
-    TFM_SP_INITIAL_ATTESTATION_STACK +0 ALIGN 128 EMPTY 0x400 {
+    TFM_SP_INITIAL_ATTESTATION_STACK +0 ALIGN 128 EMPTY 0x0400 {
     }
 
 #ifdef TFM_PARTITION_TEST_CORE
     TFM_SP_CORE_TEST_DATA +0 ALIGN 32 {
-        tfm_ss_core_test.o (+RW +ZI)
+        *tfm_ss_core_test.* (+RW +ZI)
     }
 
-    TFM_SP_CORE_TEST_STACK +0 ALIGN 128 EMPTY 0x400 {
+    TFM_SP_CORE_TEST_STACK +0 ALIGN 128 EMPTY 0x0400 {
     }
+#endif /* TFM_PARTITION_TEST_CORE */
 
+#ifdef TFM_PARTITION_TEST_CORE
     TFM_SP_CORE_TEST_2_DATA +0 ALIGN 32 {
-        tfm_ss_core_test_2.o (+RW +ZI)
+        *tfm_ss_core_test_2.* (+RW +ZI)
     }
 
-    TFM_SP_CORE_TEST_2_STACK +0 ALIGN 128 EMPTY 0x400 {
+    TFM_SP_CORE_TEST_2_STACK +0 ALIGN 128 EMPTY 0x0400 {
     }
 #endif /* TFM_PARTITION_TEST_CORE */
 
 #ifdef TFM_PARTITION_TEST_SST
     TFM_SP_SST_TEST_PARTITION_DATA +0 ALIGN 32 {
-        sst_test_service.o (+RW +ZI)
+        *sst_test_service.* (+RW +ZI)
     }
 
-    TFM_SP_SST_TEST_PARTITION_STACK +0 ALIGN 128 EMPTY 0x400 {
+    TFM_SP_SST_TEST_PARTITION_STACK +0 ALIGN 128 EMPTY 0x0400 {
     }
 #endif /* TFM_PARTITION_TEST_SST */
 
@@ -220,8 +228,9 @@ LR_CODE S_CODE_START {
         *tfm_secure_client_service.* (+RW +ZI)
         *test_framework* (+RW +ZI)
         *uart_stdout.* (+RW +ZI)
-        *uart_pl011_drv.* (+RW +ZI)
         *Driver_USART.* (+RW +ZI)
+        *arm_uart_drv.* (+RW +ZI)
+        *uart_pl011_drv.* (+RW +ZI)
         *secure_suites.* (+RW +ZI)
         *attestation_s_interface_testsuite.* (+RW +ZI)
     }
@@ -229,6 +238,7 @@ LR_CODE S_CODE_START {
     TFM_SP_SECURE_TEST_PARTITION_STACK +0 ALIGN 128 EMPTY 0x1000 {
     }
 #endif /* TFM_PARTITION_TEST_SECURE_SERVICES */
+
 
 #endif /* TFM_LVL == 1 */
 
