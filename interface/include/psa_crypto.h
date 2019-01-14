@@ -58,6 +58,15 @@ extern "C" {
 
 #if !defined(PSA_SUCCESS)
 
+/**
+ * \brief Function return status.
+ *
+ * This is either #PSA_SUCCESS (which is zero), indicating success,
+ * or a nonzero value indicating that an error occurred. Errors are
+ * encoded as one of the \c PSA_ERROR_xxx values defined here.
+ */
+typedef int32_t psa_status_t;
+
 /** The action was completed successfully. */
 #define PSA_SUCCESS ((psa_status_t)0)
 
