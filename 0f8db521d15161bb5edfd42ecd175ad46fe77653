@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "467fc022_5defff80",
+        "filename": "secure_fw/core/tfm_weak_api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-01-14T10:50:46Z",
+      "side": 1,
+      "message": "Please add a space between these two lines, applies to all prototypes here.",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 71
+      },
+      "revId": "0f8db521d15161bb5edfd42ecd175ad46fe77653",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
