@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85b5c05f_e7cdc3ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-14T15:35:46Z",
+      "side": 1,
+      "message": "QCBOR: Add a general purpose CBOR encoder/decoder",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "1825eed8e70b0318dc5bc2d846b5061a3dae14c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a11d5f2b_b19e7d6b",
+        "filename": "ext/lib/qcbor/README.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-14T15:35:46Z",
+      "side": 1,
+      "message": "pls remove",
+      "range": {
+        "startLine": 26,
+        "startChar": 73,
+        "endLine": 26,
+        "endChar": 75
+      },
+      "revId": "1825eed8e70b0318dc5bc2d846b5061a3dae14c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b91e20ba_db6dd782",
+        "filename": "ext/lib/qcbor/test/run_tests.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-14T15:35:46Z",
+      "side": 1,
+      "message": "I think  \\n is unnecessary here",
+      "range": {
+        "startLine": 212,
+        "startChar": 30,
+        "endLine": 212,
+        "endChar": 32
+      },
+      "revId": "1825eed8e70b0318dc5bc2d846b5061a3dae14c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1018ca3_93c91c12",
+        "filename": "ext/lib/qcbor/test/run_tests.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-14T15:35:46Z",
+      "side": 1,
+      "message": "pls remove",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 1
+      },
+      "revId": "1825eed8e70b0318dc5bc2d846b5061a3dae14c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e53220e_553c1c0f",
+        "filename": "ext/lib/qcbor/test/run_tests.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-14T15:35:46Z",
+      "side": 1,
+      "message": "A comment could be useful, something similar:\n\nReplace \\n with the platform specific definition of newline(\\n, \\r\\n, etc.)",
+      "range": {
+        "startLine": 56,
+        "startChar": 11,
+        "endLine": 56,
+        "endChar": 33
+      },
+      "revId": "1825eed8e70b0318dc5bc2d846b5061a3dae14c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
