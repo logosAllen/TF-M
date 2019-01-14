@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e4cb850_08484582",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-14T09:02:11Z",
+      "side": 1,
+      "message": "If the name of the enums are not specified by some document, I would suggest adding some prefix to them. \n\nLike TFM_LIFECYCLE_ASSEMBLY or TFM_LCS_ASSEMBLY (LifeCycle State, this seems to be a widespread abbreviation)",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 12
+      },
+      "revId": "a9889a70ac2ed35fa50d86b9e9b6d98ef5913643",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
