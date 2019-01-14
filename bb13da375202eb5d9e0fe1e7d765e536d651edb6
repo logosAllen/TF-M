@@ -45,6 +45,30 @@
       "revId": "bb13da375202eb5d9e0fe1e7d765e536d651edb6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7d96b842_cf268dc1",
+        "filename": "ConfigModular.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2019-01-14T07:18:32Z",
+      "side": 1,
+      "message": "Not needed for modular, I was used it when no flash driver implemented.\nRemoved at patch set 2.",
+      "parentUuid": "ef3b6b51_01cf208d",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 19
+      },
+      "revId": "bb13da375202eb5d9e0fe1e7d765e536d651edb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
