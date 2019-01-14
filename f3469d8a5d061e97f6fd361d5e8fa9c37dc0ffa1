@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44b3a6df_7300faa9",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-14T09:11:29Z",
+      "side": 1,
+      "message": "I would suggest not to rely on the size of the enum. It is not specified by the language standard, and might change from compiler to compiler.",
+      "range": {
+        "startLine": 435,
+        "startChar": 32,
+        "endLine": 435,
+        "endChar": 65
+      },
+      "revId": "f3469d8a5d061e97f6fd361d5e8fa9c37dc0ffa1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
