@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "6ae6a588_278c6876",
+        "filename": "secure_fw/services/audit_logging/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-01-14T10:48:02Z",
+      "side": 1,
+      "message": "Ok",
+      "parentUuid": "6495a2d0_3c50b03c",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 7
+      },
+      "revId": "bd401ff5b1239a6e570e843f5f6bba364648cf46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc01ae92_4a805645",
         "filename": "secure_fw/services/audit_logging/audit_core.c",
         "patchSetId": 2
