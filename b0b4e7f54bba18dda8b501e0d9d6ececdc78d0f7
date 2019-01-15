@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "544ecc86_78493102",
+        "filename": "ConfigModular.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-01-15T13:20:20Z",
+      "side": 1,
+      "message": "This is a new file. So, you can align it in this patch.\n\nFor the others, we can create an extra patch to align the styles.",
+      "parentUuid": "14b4a939_4d33f79c",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 2
+      },
+      "revId": "b0b4e7f54bba18dda8b501e0d9d6ececdc78d0f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16a10ba8_6e7fddfb",
         "filename": "ConfigModular.cmake",
         "patchSetId": 3
