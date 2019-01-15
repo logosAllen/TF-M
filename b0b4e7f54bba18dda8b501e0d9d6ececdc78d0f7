@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d9c6e264_05a00e93",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2019-01-15T13:00:30Z",
+      "side": 1,
+      "message": "Hi,\n\nIn this file and other cmake files, some comments with space after \"#\", some are not.",
+      "parentUuid": "efe75423_59590e79",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 2
+      },
+      "revId": "b0b4e7f54bba18dda8b501e0d9d6ececdc78d0f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de61fd7b_9744bada",
         "filename": "ConfigModular.cmake",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "14b4a939_4d33f79c",
+        "filename": "ConfigModular.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2019-01-15T13:00:30Z",
+      "side": 1,
+      "message": "File from existing config files, when we remove this exra \"#\", it won\u0027t be align with other files I think.\nHow about do these style in another patch which remove extra \"#\" in config files together?",
+      "parentUuid": "de61fd7b_9744bada",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 2
+      },
+      "revId": "b0b4e7f54bba18dda8b501e0d9d6ececdc78d0f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16a10ba8_6e7fddfb",
         "filename": "ConfigModular.cmake",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2019-01-15T11:35:05Z",
       "side": 1,
       "message": "This blank space needs to be removed or blank spaces are missing in the other lines to align the style.",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 2
+      },
+      "revId": "b0b4e7f54bba18dda8b501e0d9d6ececdc78d0f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a793287b_c19d2b1f",
+        "filename": "ConfigModular.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2019-01-15T13:00:30Z",
+      "side": 1,
+      "message": "The same, shall we do the space and # alignment in every cmake config file in another patch.\n\nThanks",
+      "parentUuid": "16a10ba8_6e7fddfb",
       "range": {
         "startLine": 32,
         "startChar": 1,
