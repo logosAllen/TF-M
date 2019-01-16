@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88e6c902_b331646f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-16T08:47:41Z",
+      "side": 1,
+      "message": "typo: init",
+      "range": {
+        "startLine": 14,
+        "startChar": 11,
+        "endLine": 14,
+        "endChar": 14
+      },
+      "revId": "24989fdd4eb9c3307d1ca88ce469cd603e1e869f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb8e1287_c2cfa554",
+        "filename": "secure_fw/core/ipc/tfm_pools.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-16T08:47:41Z",
+      "side": 1,
+      "message": "Doing this won\u0027t cause any performance gain, as the pool is received as a  parameter. The fixme isn\u0027t necessary anymore I think.",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 50
+      },
+      "revId": "24989fdd4eb9c3307d1ca88ce469cd603e1e869f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
