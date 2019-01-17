@@ -25,6 +25,108 @@
     },
     {
       "key": {
+        "uuid": "2d3205cf_b4d98634",
+        "filename": "platform/include/tfm_plat_crypto_keys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-01-17T21:30:38Z",
+      "side": 1,
+      "message": "Suggest reference to IANA COSE curve registry in comment. https://www.iana.org/assignments/cose/cose.xhtml#elliptic-curves\n\nSuggest explicit assignment of each enum since they are very clearly defined in the registry. For example X448 \u003d 5.  As-is it will break if someone adds to this in the wrong place.",
+      "revId": "01ed02ccec6e4c345e70cfc13fc2d54c2e1dac2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42d7f65f_0b90beb0",
+        "filename": "platform/include/tfm_plat_crypto_keys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-01-17T21:30:38Z",
+      "side": 1,
+      "message": "Formally speaking, raw format isn\u0027t really a thing. What underlies COSE and ASN.1 representations is http://www.secg.org/sec1-v2.pdf\n\nHopefully crypto libraries used use this format too, but they could do different. In theory they could take an array of uint64_t in some weird byte order if they wanted to.",
+      "revId": "01ed02ccec6e4c345e70cfc13fc2d54c2e1dac2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c32ac728_cd54bd35",
+        "filename": "platform/include/tfm_plat_crypto_keys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-01-17T21:30:38Z",
+      "side": 1,
+      "message": "Typo -- puby_key_size",
+      "revId": "01ed02ccec6e4c345e70cfc13fc2d54c2e1dac2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c1d0c6c_582e22d2",
+        "filename": "platform/include/tfm_plat_crypto_keys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-01-17T21:30:38Z",
+      "side": 1,
+      "message": "Is it allowed for any of the values to be NULL? In particular can only the private part be returned? If so, this force the caller to compute the public key, which is difficult if there is no EC code handy to do it.",
+      "revId": "01ed02ccec6e4c345e70cfc13fc2d54c2e1dac2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "687148ed_5ff11706",
+        "filename": "platform/include/tfm_plat_crypto_keys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-01-17T21:30:38Z",
+      "side": 1,
+      "message": "Seems like the length of the key needs to be returned somewhere. \n\nShould document what sort of key this is. For example \"The key returned simple unstructured bits useful as a key for AES, HMAC or similar\"\n\nShould describe the lifetime of the key returned.",
+      "revId": "01ed02ccec6e4c345e70cfc13fc2d54c2e1dac2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5bd91dd_9da5f55f",
+        "filename": "platform/include/tfm_plat_crypto_keys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-01-17T21:30:38Z",
+      "side": 1,
+      "message": "I am going to write the attestation code expecting to get the pub key x and y. If this function doesn\u0027t provide the pub key x and y, the chip maker / integrator is going to have to find the EC code to convert from private to x and y.",
+      "revId": "01ed02ccec6e4c345e70cfc13fc2d54c2e1dac2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2349e4a_dc42e9d2",
         "filename": "platform/include/tfm_plat_crypto_keys.h",
         "patchSetId": 2
@@ -36,6 +138,30 @@
       "writtenOn": "2019-01-11T15:09:51Z",
       "side": 1,
       "message": "Output parameter based on the description. If it is an input parameter, a const is missing in the function prototype.",
+      "range": {
+        "startLine": 92,
+        "startChar": 10,
+        "endLine": 92,
+        "endChar": 12
+      },
+      "revId": "01ed02ccec6e4c345e70cfc13fc2d54c2e1dac2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "607180df_414f25b6",
+        "filename": "platform/include/tfm_plat_crypto_keys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-01-17T21:30:38Z",
+      "side": 1,
+      "message": "I\u0027d label this one in/out based on how it is used.",
+      "parentUuid": "c2349e4a_dc42e9d2",
       "range": {
         "startLine": 92,
         "startChar": 10,
