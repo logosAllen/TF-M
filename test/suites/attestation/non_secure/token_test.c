@@ -1,5 +1,6 @@
 /*
  * token_test.c
+ * Copyright (c) 2019, Arm Limited.
  *
  * Copyright (c) 2018-2019, Laurence Lundblade. All rights reserved.
  *
@@ -13,6 +14,7 @@
 #include "attest_token.h"
 #include "useful_buf.h"
 #include "token_main.h"
+#include "psa_initial_attestation_api.h"
 #include "t_cose_sign1_verify.h"
 #include "attest_eat_defines.h"
 #include "attest_token_decode.h"
@@ -46,13 +48,27 @@ int token_main_alt(uint32_t option_flag,
 {
     USEFUL_BUF_MAKE_STACK_UB(nonce2_storage, 68);
     struct useful_buf_c nonce2;
+    uint32_t res;
 
     nonce2 = useful_buf_copy(nonce2_storage, nonce);
     /* Now for the hack... */
     memcpy((uint8_t *)nonce2.ptr + nonce2.len, (uint8_t *) &option_flag, 4);
     nonce2.len += 4;
 
-    return token_main(nonce2, buffer, completed_token);
+    if (buffer.ptr == NULL && buffer.len == INT32_MAX) {
+        res = psa_initial_attest_get_token_size(nonce2.len,
+                                                (uint32_t *)&buffer.len);
+    } else {
+        res = psa_initial_attest_get_token(nonce2.ptr,
+                                           nonce2.len,
+                                           buffer.ptr,
+                                           (uint32_t *)&buffer.len);
+    }
+
+    completed_token->ptr = buffer.ptr;
+    completed_token->len = buffer.len;
+
+    return res;
 }
 
 

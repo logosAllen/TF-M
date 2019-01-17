@@ -43,7 +43,7 @@
 void attest_token_decode_init(struct attest_token_decode_context *me,
                               uint32_t options)
 {
-    memset(me, sizeof(struct attest_token_decode_context), 0);
+/*    memset(me, sizeof(struct attest_token_decode_context), 0);*/
     me->options = options;
 }
 
