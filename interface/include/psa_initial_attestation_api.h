@@ -157,19 +157,6 @@ enum psa_attest_err_t {
  */
 
 /**
- * Calculated based on:
- *  - COSE header
- *    - Algorithm identifier
- *    - Key ID
- *  - Claims in initial attestation token
- *  - COSE Signature
- *
- * This size (in bytes) is a maximum value, actual token size can be smaller.
- */
-/* FixMe: Just initial value it must be updated if claims are fixed */
-#define PSA_INITIAL_ATTEST_TOKEN_SIZE (512u)
-
-/**
  * \brief Get initial attestation token
  *
  * \param[in]     challenge_obj   Pointer to buffer where challenge input is
