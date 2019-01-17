@@ -257,6 +257,10 @@ function(set_up_app_build)
 		add_dependencies(${EXE_NAME} tfm_non_secure_tests)
 	endif()
 
+	#Add QCBOR library
+	target_link_libraries(${EXE_NAME} tfm_qcbor)
+	add_dependencies(${EXE_NAME} tfm_qcbor)
+
 	#Ensure secure_fw is built before our executable.
 	add_dependencies(${EXE_NAME} ${S_BIN})
 
@@ -278,6 +282,10 @@ if (NOT TARGET_TFM_S_EXISTED)
 	set(S_VENEER_FILE_LOCATION "${CMAKE_CURRENT_BINARY_DIR}")
 	add_subdirectory(../secure_fw ${CMAKE_CURRENT_BINARY_DIR}/secure_fw)
 endif()
+
+#Add QCBOR library directory
+#set(QCBOR_DIR "${TFM_ROOT_DIR}/ext/lib/qcbor")
+#add_subdirectory(${QCBOR_DIR} ${CMAKE_BINARY_DIR}/qcbor/build)
 
 if (LINK_TO_BOTH_MEMORY_REGION)
 	#Link to primary memory region
