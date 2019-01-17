@@ -38,6 +38,10 @@
     "attestation_core.c",
     "attestation_crypto_stub.c",
     "attestation_key.c",
+    "attest_token.c",
+    "attest_crypto.c",
+    "t_cose/src/t_cose_sign1.c",
+    "t_cose/src/t_cose_util.c",
   ],
   "tfm_linker_pattern": [
     "library_list": [
