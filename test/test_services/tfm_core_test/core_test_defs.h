@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2018, Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2019, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -32,6 +32,42 @@ extern "C" {
 #define CORE_TEST_ID_IOVEC_SANITIZATION   1015
 #define CORE_TEST_ID_OUTVEC_WRITE         1016
 #define CORE_TEST_ID_BLOCK                2001
+
+#define SPM_CORE_TEST_SID_INIT_SUCCESS                 0x00002100
+#define SPM_CORE_TEST_SID_DIRECT_RECURSION             0x00002101
+#define SPM_CORE_TEST_SID_MPU_ACCESS                   0x00002102
+#define SPM_CORE_TEST_SID_MEMORY_PERMISSIONS           0x00002103
+#define SPM_CORE_TEST_SID_SHARE_REDIRECTION            0x00002104
+#define SPM_CORE_TEST_SID_SS_TO_SS                     0x00002105
+#define SPM_CORE_TEST_SID_SS_TO_SS_BUFFER              0x00002106
+#define SPM_CORE_TEST_SID_OUTVEC_WRITE                 0x00002107
+#define SPM_CORE_TEST_SID_PERIPHERAL_ACCESS            0x00002108
+#define SPM_CORE_TEST_SID_GET_CALLER_CLIENT_ID         0x00002109
+#define SPM_CORE_TEST_SID_SPM_REQUEST                  0x0000210A
+#define SPM_CORE_TEST_SID_BLOCK                        0x0000210B
+#define SPM_CORE_TEST_SID_NS_THREAD                    0x0000210C
+#define SPM_CORE_TEST_MIN_VER_INIT_SUCCESS                 0x0001
+#define SPM_CORE_TEST_MIN_VER_DIRECT_RECURSION             0x0001
+#define SPM_CORE_TEST_MIN_VER_MPU_ACCESS                   0x0001
+#define SPM_CORE_TEST_MIN_VER_MEMORY_PERMISSIONS           0x0001
+#define SPM_CORE_TEST_MIN_VER_SHARE_REDIRECTION            0x0001
+#define SPM_CORE_TEST_MIN_VER_SS_TO_SS                     0x0001
+#define SPM_CORE_TEST_MIN_VER_SS_TO_SS_BUFFER              0x0001
+#define SPM_CORE_TEST_MIN_VER_OUTVEC_WRITE                 0x0001
+#define SPM_CORE_TEST_MIN_VER_PERIPHERAL_ACCESS            0x0001
+#define SPM_CORE_TEST_MIN_VER_GET_CALLER_CLIENT_ID         0x0001
+#define SPM_CORE_TEST_MIN_VER_SPM_REQUEST                  0x0001
+#define SPM_CORE_TEST_MIN_VER_BLOCK                        0x0001
+#define SPM_CORE_TEST_MIN_VER_NS_THREAD                    0x0001
+
+#define SPM_CORE_TEST_2_SID_SLAVE_SERVICE              0x00002200
+#define SPM_CORE_TEST_2_SID_CHECK_CALLER_CLIENT_ID     0x00002201
+#define SPM_CORE_TEST_2_SID_GET_EVERY_SECOND_BYTE      0x00002202
+#define SPM_CORE_TEST_2_SID_INVERT                     0x00002203
+#define SPM_CORE_TEST_2_MIN_VER_SLAVE_SERVICE              0x0001
+#define SPM_CORE_TEST_2_MIN_VER_CHECK_CALLER_CLIENT_ID     0x0001
+#define SPM_CORE_TEST_2_MIN_VER_GET_EVERY_SECOND_BYTE      0x0001
+#define SPM_CORE_TEST_2_MIN_VER_INVERT                     0x0001
 
 /* Use lower 16 bits in return value for error code, upper 16 for line number
  * in test service

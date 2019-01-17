@@ -11,6 +11,7 @@
   "priority": "NORMAL",
   "id": "0x00000002",
   "entry_point": "core_test_init",
+  "tfm_partition_ipc": true,
   "stack_size": "0x0400",
   "heap_size": "0x0400",
   "mmio_regions": [
@@ -52,5 +53,111 @@
     "object_list": [
       "*tfm_ss_core_test.*"
     ]
-  }
+  },
+  "services": [
+    {
+      "name": "SPM_CORE_TEST_SID_INIT_SUCCESS",
+      "sid": "0x00002100",
+      "signal": "SPM_CORE_TEST_SIGNAL_INIT_SUCCESS",
+      "non_secure_clients": "true",
+      "minor_version": 1,
+      "minor_policy": "STRICT"
+    },
+    {
+      "name": "SPM_CORE_TEST_SID_DIRECT_RECURSION",
+      "sid": "0x00002101",
+      "signal": "SPM_CORE_TEST_SIGNAL_DIRECT_RECURSION",
+      "non_secure_clients": "true",
+      "minor_version": 1,
+      "minor_policy": "STRICT"
+    },
+    {
+      "name": "SPM_CORE_TEST_SID_MPU_ACCESS",
+      "sid": "0x00002102",
+      "signal": "SPM_CORE_TEST_SIGNAL_MPU_ACCESS",
+      "non_secure_clients": "true",
+      "minor_version": 1,
+      "minor_policy": "STRICT"
+    },
+    {
+      "name": "SPM_CORE_TEST_SID_MEMORY_PERMISSIONS",
+      "sid": "0x00002103",
+      "signal": "SPM_CORE_TEST_SIGNAL_MEMORY_PERMISSIONS",
+      "non_secure_clients": "true",
+      "minor_version": 1,
+      "minor_policy": "STRICT"
+    },
+    {
+      "name": "SPM_CORE_TEST_SID_SHARE_REDIRECTION",
+      "sid": "0x00002104",
+      "signal": "SPM_CORE_TEST_SIGNAL_SHARE_REDIRECTION",
+      "non_secure_clients": "true",
+      "minor_version": 1,
+      "minor_policy": "STRICT"
+    },
+    {
+      "name": "SPM_CORE_TEST_SID_SS_TO_SS",
+      "sid": "0x00002105",
+      "signal": "SPM_CORE_TEST_SIGNAL_SS_TO_SS",
+      "non_secure_clients": "true",
+      "minor_version": 1,
+      "minor_policy": "STRICT"
+    },
+    {
+      "name": "SPM_CORE_TEST_SID_SS_TO_SS_BUFFER",
+      "sid": "0x00002106",
+      "signal": "SPM_CORE_TEST_SIGNAL_SS_TO_SS_BUFFER",
+      "non_secure_clients": "true",
+      "minor_version": 1,
+      "minor_policy": "STRICT"
+    },
+    {
+      "name": "SPM_CORE_TEST_SID_OUTVEC_WRITE",
+      "sid": "0x00002107",
+      "signal": "SPM_CORE_TEST_SIGNAL_OUTVEC_WRITE",
+      "non_secure_clients": "true",
+      "minor_version": 1,
+      "minor_policy": "STRICT"
+    },
+    {
+      "name": "SPM_CORE_TEST_SID_PERIPHERAL_ACCESS",
+      "sid": "0x00002108",
+      "signal": "SPM_CORE_TEST_SIGNAL_PERIPHERAL_ACCESS",
+      "non_secure_clients": "true",
+      "minor_version": 1,
+      "minor_policy": "STRICT"
+    },
+    {
+      "name": "SPM_CORE_TEST_SID_GET_CALLER_CLIENT_ID",
+      "sid": "0x00002109",
+      "signal": "SPM_CORE_TEST_SIGNAL_GET_CALLER_CLIENT_ID",
+      "non_secure_clients": "true",
+      "minor_version": 1,
+      "minor_policy": "STRICT"
+    },
+    {
+      "name": "SPM_CORE_TEST_SID_SPM_REQUEST",
+      "sid": "0x0000210A",
+      "signal": "SPM_CORE_TEST_SIGNAL_SPM_REQUEST",
+      "non_secure_clients": "true",
+      "minor_version": 1,
+      "minor_policy": "STRICT"
+    },
+    {
+      "name": "SPM_CORE_TEST_SID_BLOCK",
+      "sid": "0x0000210B",
+      "signal": "SPM_CORE_TEST_SIGNAL_BLOCK",
+      "non_secure_clients": "true",
+      "minor_version": 1,
+      "minor_policy": "STRICT"
+    },
+    {
+      "name": "SPM_CORE_TEST_SID_NS_THREAD",
+      "sid": "0x0000210C",
+      "signal": "SPM_CORE_TEST_SIGNAL_NS_THREAD",
+      "non_secure_clients": "true",
+      "minor_version": 1,
+      "minor_policy": "STRICT"
+    }
+  ]
 }
