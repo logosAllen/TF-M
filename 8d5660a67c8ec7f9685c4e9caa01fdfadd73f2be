@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e08505df_15550610",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-18T14:59:57Z",
+      "side": 1,
+      "message": "\"Platform\" in TF-M terminology is a specific SoC/board, i.e. hardware platform.\nJudging by the functions, these would be SPM API functions, not platform functions.",
+      "range": {
+        "startLine": 9,
+        "startChar": 20,
+        "endLine": 9,
+        "endChar": 42
+      },
+      "revId": "8d5660a67c8ec7f9685c4e9caa01fdfadd73f2be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
