@@ -11,6 +11,7 @@
 #include "arm_cmse.h"
 #include "tfm_svc.h"
 #include "secure_utilities.h"
+#include "tfm_secure_api_extend.h"
 #include "tfm_core.h"
 #include "tfm_api.h"
 
@@ -49,14 +50,6 @@ struct tfm_sfn_req_s {
     int32_t ns_caller : 1;
 };
 
-enum tfm_buffer_share_region_e {
-    TFM_BUFFER_SHARE_DISABLE,
-    TFM_BUFFER_SHARE_NS_CODE,
-    TFM_BUFFER_SHARE_SCRATCH,
-    TFM_BUFFER_SHARE_PRIV, /* only for TCB in level 2, all in level 1 */
-    TFM_BUFFER_SHARE_DEFAULT,
-};
-
 enum tfm_ns_region_e {
     TFM_NS_REGION_CODE = 0,
     TFM_NS_REGION_DATA,
@@ -70,8 +63,6 @@ enum tfm_memory_access_e {
     TFM_MEMORY_ACCESS_RO = 1,
     TFM_MEMORY_ACCESS_RW = 2,
 };
-
-extern int32_t tfm_core_set_buffer_area(enum tfm_buffer_share_region_e share);
 
 extern int32_t tfm_core_validate_secure_caller(void);
 

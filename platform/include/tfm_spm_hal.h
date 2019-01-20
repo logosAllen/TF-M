@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include "tfm_secure_api.h"
 #include "spm_api.h"
+#include "tfm_spm_hal_extend.h"
 #include "platform/include/tfm_plat_defs.h"
 
 /**
@@ -60,17 +61,6 @@ struct tfm_spm_partition_memory_data_t
     uint32_t stack_top;    /*!< The top of the stack for the partition. */
 };
 #endif
-
-/**
- * \brief Security lifecycle of the device
- */
-enum tfm_spm_security_lifecycle_t {
-    ASSEMBLY = 0,
-    PROVISONING,
-    PROVISIONED,
-    CONSTRAINED_DEBUG,
-    UNCONSTRAINED_DEBUG,
-};
 
 /**
  * \brief This function initialises the HW used for isolation, and sets the

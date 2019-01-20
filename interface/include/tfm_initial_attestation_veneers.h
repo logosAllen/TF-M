@@ -12,7 +12,7 @@
 extern "C" {
 #endif
 
-#include "psa_client.h"
+#include "tfm_client.h"
 
 /**
  * \brief Get initial attestation token

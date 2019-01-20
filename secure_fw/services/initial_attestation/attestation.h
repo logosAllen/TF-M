@@ -8,37 +8,11 @@
 #ifndef __ATTESTATION_H__
 #define __ATTESTATION_H__
 
-#include "psa_initial_attestation_api.h"
-#include "psa_client.h"
+#include "attestation_core_impl.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-/* Extension of shared data TLVs, defined in bl2/include/tfm_boot_status.h */
-/* #define GENERAL_BOOT_SEED          0x00 */ /* Defined in tfm_boot_status.h */
-#define GENERAL_INSTANCE_ID        0x01
-#define GENERAL_CHALLENGE          0x02
-#define GENERAL_CALLER_ID          0x03
-#define GENERAL_IMPLEMENTATION_ID  0x04
-#define GENERAL_HW_VERSION         0x05
-#define GENERAL_SECURITY_LIFECYCLE 0x06
-#define GENERAL_IAT_VERSION        0x07
-
-#define TLV_MINOR_IAS_INSTANCE_ID \
-                            ((MODULE_GENERAL << 6) | GENERAL_INSTANCE_ID)
-#define TLV_MINOR_IAS_CHALLENGE \
-                            ((MODULE_GENERAL << 6) | GENERAL_CHALLENGE)
-#define TLV_MINOR_IAS_CALLER_ID \
-                            ((MODULE_GENERAL << 6) | GENERAL_CALLER_ID)
-#define TLV_MINOR_IAS_IMPLEMENTATION_ID \
-                            ((MODULE_GENERAL << 6) | GENERAL_IMPLEMENTATION_ID)
-#define TLV_MINOR_IAS_HW_VERSION \
-                            ((MODULE_GENERAL << 6) | GENERAL_HW_VERSION)
-#define TLV_MINOR_IAS_SECURITY_LIFECYCLE \
-                            ((MODULE_GENERAL << 6) | GENERAL_SECURITY_LIFECYCLE)
-#define TLV_MINOR_IAS_IAT_VERSION \
-                            ((MODULE_GENERAL << 6) | GENERAL_IAT_VERSION)
 
 /*!
  * \brief Initialise the initial attestation service during the TF-M boot up

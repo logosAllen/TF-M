@@ -7,9 +7,7 @@
 
 #include "psa_initial_attestation_api.h"
 #include "tfm_initial_attestation_veneers.h"
-#include "secure_utilities.h"
-#include "psa_client.h"
-#include "tfm_secure_api.h"
+#include "tfm_attestation_includes.h"
 #include <string.h>
 
 /* FIXME: If iovec will be supported by SPM then remove the usage of

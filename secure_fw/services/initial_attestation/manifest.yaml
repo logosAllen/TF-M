@@ -36,6 +36,7 @@
   ],
   "source_files": [
     "attestation_core.c",
+    "attestation_core_impl.c",
     "attestation_key.c",
   ],
   "tfm_linker_pattern": [

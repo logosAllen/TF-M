@@ -10,7 +10,7 @@
 #include "tfm_secure_api.h"
 #include "tfm_api.h"
 #include "spm_partition_defs.h"
-#include "psa_client.h"
+#include "tfm_client.h"
 
 __tfm_secure_gateway_attributes__
 enum psa_attest_err_t

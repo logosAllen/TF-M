@@ -8,7 +8,7 @@
 #include "psa_initial_attestation_api.h"
 #include "tfm_initial_attestation_veneers.h"
 #include "tfm_ns_lock.h"
-#include "psa_client.h"
+#include "tfm_client.h"
 
 enum psa_attest_err_t
 psa_initial_attest_get_token(const uint8_t *challenge_obj,

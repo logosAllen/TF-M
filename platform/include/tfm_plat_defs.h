@@ -12,16 +12,7 @@
  *       target.
  */
 
-#include <stdint.h>
-#include <limits.h>
-
-enum tfm_plat_err_t {
-    TFM_PLAT_ERR_SUCCESS = 0,
-    TFM_PLAT_ERR_SYSTEM_ERR,
-    TFM_PLAT_ERR_MAX_VALUE,
-    /* Following entry is only to ensure the error code of int size */
-    TFM_PLAT_ERR_FORCE_INT_SIZE = INT_MAX
-};
+#include "tfm_plat_defs_extend.h"
 
 /*!
  * \def TFM_LINK_SET_OBJECT_IN_PARTITION_SECTION(TFM_PARTITION_NAME)
