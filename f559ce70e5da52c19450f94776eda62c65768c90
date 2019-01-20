@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f04fa137_fdbc4475",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-20T10:24:25Z",
+      "side": 1,
+      "message": "As far as I recall, the limit addresses (at least for the IMAGE$$...) symbols are the first byte of the memory area AFTER the buffer. So if (buffer + len) \u003d\u003d limit, than this is still acceptable. \nSo I think \u003c\u003d should be used here (however I might be wrong).",
+      "range": {
+        "startLine": 481,
+        "startChar": 46,
+        "endLine": 481,
+        "endChar": 47
+      },
+      "revId": "f559ce70e5da52c19450f94776eda62c65768c90",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
