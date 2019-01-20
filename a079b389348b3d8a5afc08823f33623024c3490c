@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "d40bae1f_e8455813",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-01-20T23:32:03Z",
+      "side": 1,
+      "message": "I don\u0027t really see the point of enforcing challenge sizes at all. There\u0027s no buffer that needs to be sized to hold it on the non-secure side. There\u0027s no consequence for the secure-side code for having a weird challenge size. This is just unnecessary code, documentation and test cases.\n\n(I won\u0027t bug you about this any further)",
+      "revId": "a079b389348b3d8a5afc08823f33623024c3490c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ee0a1e1_abd325ff",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 1
@@ -13,6 +30,30 @@
       "writtenOn": "2019-01-13T12:23:24Z",
       "side": 1,
       "message": "This should probably be removed.",
+      "range": {
+        "startLine": 602,
+        "startChar": 4,
+        "endLine": 602,
+        "endChar": 71
+      },
+      "revId": "a079b389348b3d8a5afc08823f33623024c3490c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ed27906_7e62aee0",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-01-20T23:32:03Z",
+      "side": 1,
+      "message": "We need a way to trigger a test mode especially as there is no EC crypto available yet to be able to actually do an end-end test. The idea of an options flag that would avoid this hack, and others, was rejected. I consider that rejection to be a not-very-good decision that is already causing problems in having to have this work-around to test.",
+      "parentUuid": "5ee0a1e1_abd325ff",
       "range": {
         "startLine": 602,
         "startChar": 4,
