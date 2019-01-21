@@ -24,9 +24,31 @@ extern const struct memory_region_limits memory_regions;
 
 struct mpu_armv8m_dev_t dev_mpu_s = { MPU_BASE };
 
+/* Example verification service URL for initial attestation token */
+static const char verification_service_url[] = "www.trustedfirmware.org";
+
+/* Example profile definition document for initial attestation token */
+static const char attestation_profile_definition[] = "psa-tfm-profile-1.md";
+
 enum tfm_spm_security_lifecycle_t tfm_spm_hal_get_security_lifecycle(void)
 {
     return TFM_SLC_PROVISIONED;
+}
+
+const char *
+tfm_spm_hal_get_verification_service_for_attestation(uint32_t *size)
+{
+    *size = sizeof(verification_service_url) - 1;
+
+    return verification_service_url;
+}
+
+const char *
+tfm_spm_hal_get_profile_definition_for_attestation(uint32_t *size)
+{
+    *size = sizeof(attestation_profile_definition) - 1;
+
+    return attestation_profile_definition;
 }
 
 void tfm_spm_hal_init_isolation_hw(void)
