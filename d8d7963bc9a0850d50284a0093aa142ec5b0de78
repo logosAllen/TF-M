@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de2e75a9_418c6fae",
+        "filename": "interface/include/psa_client.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-21T11:05:45Z",
+      "side": 1,
+      "message": "this is in/out as the base addresses and the reserved size need to be provided as inputs to this function call [in], while the callee can modify the length [out]",
+      "range": {
+        "startLine": 102,
+        "startChar": 10,
+        "endLine": 102,
+        "endChar": 13
+      },
+      "revId": "d8d7963bc9a0850d50284a0093aa142ec5b0de78",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b44049b9_8c86011a",
+        "filename": "interface/include/psa_client.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-21T11:05:45Z",
+      "side": 1,
+      "message": "this is only input parameter. The value cannot be changed by the called service.",
+      "range": {
+        "startLine": 103,
+        "startChar": 10,
+        "endLine": 103,
+        "endChar": 16
+      },
+      "revId": "d8d7963bc9a0850d50284a0093aa142ec5b0de78",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23e32ccf_8f4a16c1",
+        "filename": "interface/include/psa_service.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-21T11:05:45Z",
+      "side": 1,
+      "message": "The original brief (base: line 51) seemed to be correctly worded. I see no reason for this change.",
+      "range": {
+        "startLine": 72,
+        "startChar": 38,
+        "endLine": 72,
+        "endChar": 47
+      },
+      "revId": "d8d7963bc9a0850d50284a0093aa142ec5b0de78",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8d91d9a_0a439876",
+        "filename": "interface/include/tfm_api.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-21T11:05:45Z",
+      "side": 1,
+      "message": "this is an invec containing the descriptor for all outvecs",
+      "range": {
+        "startLine": 114,
+        "startChar": 33,
+        "endLine": 114,
+        "endChar": 43
+      },
+      "revId": "d8d7963bc9a0850d50284a0093aa142ec5b0de78",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7aed95e_5527f653",
+        "filename": "interface/src/tfm_psa_ns_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-21T11:05:45Z",
+      "side": 1,
+      "message": "due to extra serialization step on Arm-v8M, this is the correct type for the argument our_vecs that is passed to the tfm veneer. There parameters are constants",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 31
+      },
+      "revId": "d8d7963bc9a0850d50284a0093aa142ec5b0de78",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "446184bb_6fb84bb0",
+        "filename": "secure_fw/core/tfm_psa_api_client.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-21T11:05:45Z",
+      "side": 1,
+      "message": "this is incorrect. See de-serialization code at PS4 line 125. The handler receives constant invecs and extracts the outvec array pointer from the const invec structure.",
+      "range": {
+        "startLine": 146,
+        "startChar": 33,
+        "endLine": 146,
+        "endChar": 43
+      },
+      "revId": "d8d7963bc9a0850d50284a0093aa142ec5b0de78",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
