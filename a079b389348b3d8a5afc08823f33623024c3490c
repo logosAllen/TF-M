@@ -63,6 +63,30 @@
       "revId": "a079b389348b3d8a5afc08823f33623024c3490c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a28ab77_7ebd989c",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-21T13:21:37Z",
+      "side": 1,
+      "message": "In the final version it might be removed, but some test cases are currently rely on this.",
+      "parentUuid": "5ee0a1e1_abd325ff",
+      "range": {
+        "startLine": 602,
+        "startChar": 4,
+        "endLine": 602,
+        "endChar": 71
+      },
+      "revId": "a079b389348b3d8a5afc08823f33623024c3490c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
