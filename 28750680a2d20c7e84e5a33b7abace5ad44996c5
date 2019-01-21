@@ -22,6 +22,30 @@
       "revId": "28750680a2d20c7e84e5a33b7abace5ad44996c5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16452ce1_2b2ab44c",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-21T02:36:00Z",
+      "side": 1,
+      "message": "Yes, you are right, it needs to add it.",
+      "parentUuid": "b25db760_b0a862fe",
+      "range": {
+        "startLine": 342,
+        "startChar": 4,
+        "endLine": 342,
+        "endChar": 41
+      },
+      "revId": "28750680a2d20c7e84e5a33b7abace5ad44996c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
