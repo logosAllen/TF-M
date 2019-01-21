@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b4263171_deb5d965",
+        "filename": "platform/ext/target/mps2/an519/dummy_device_id.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-21T13:19:43Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "2631e487_c1551f60",
+      "revId": "cd97804764bf77f7ff21b5163c25886584076371",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e5881ab_36b50061",
         "filename": "platform/ext/target/mps2/an519/dummy_device_id.c",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2019-01-13T13:48:41Z",
       "side": 1,
       "message": "Is this fixme fixed?",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 73
+      },
+      "revId": "cd97804764bf77f7ff21b5163c25886584076371",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47ae6cc8_fb141610",
+        "filename": "platform/ext/target/mps2/an519/dummy_device_id.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-21T13:19:43Z",
+      "side": 1,
+      "message": "Fixed a note added to the file: \n * NOTE: Functions in this file must be ported per target platform.",
+      "parentUuid": "6e5881ab_36b50061",
       "range": {
         "startLine": 59,
         "startChar": 4,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "48ad66e8_c6c52904",
+        "filename": "platform/ext/target/mps2/an519/dummy_device_id.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-21T13:19:43Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "386bb6d7_8618dbe4",
+      "range": {
+        "startLine": 64,
+        "startChar": 13,
+        "endLine": 64,
+        "endChar": 25
+      },
+      "revId": "cd97804764bf77f7ff21b5163c25886584076371",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f4c566f_e95d2553",
         "filename": "platform/include/tfm_plat_device_id.h",
         "patchSetId": 2
@@ -76,6 +142,30 @@
       "writtenOn": "2019-01-11T15:18:21Z",
       "side": 1,
       "message": "What is the description as a output?",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 41
+      },
+      "revId": "cd97804764bf77f7ff21b5163c25886584076371",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3b907b3_ce00ecf5",
+        "filename": "platform/include/tfm_plat_device_id.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-21T13:19:43Z",
+      "side": 1,
+      "message": "The input value is also used to check whether the buffer big enough to store the implementation IDthere. \n\nAt the end the pointer is updated with the exact size of implementation ID.",
+      "parentUuid": "0f4c566f_e95d2553",
       "range": {
         "startLine": 74,
         "startChar": 0,
