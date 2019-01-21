@@ -647,6 +647,54 @@ attest_add_challenge_claim(struct attest_token_ctx *me,
 }
 
 /*!
+ * \brief Static function to add the verification service indicator claim
+ *        to the attestation token.
+ *
+ * \param[in]  me  Token encoding context
+ *
+ * \return Returns error code as specified in \ref psa_attest_err_t
+ */
+static enum psa_attest_err_t
+attest_add_verification_service(struct attest_token_ctx *me)
+{
+    psa_invec service;
+    uint32_t size;
+
+    service.base = tfm_spm_hal_get_verification_service_for_attestation(&size);
+
+    if (service.base) {
+        service.len = size;
+        attest_token_add_tstr(me, EAT_CBOR_LABEL_ORIGINATION, service);
+    }
+
+    return PSA_ATTEST_ERR_SUCCESS;
+}
+
+/*!
+ * \brief Static function to add the name of the profile definition document
+ *
+ * \param[in]  me  Token encoding context
+ *
+ * \return Returns error code as specified in \ref psa_attest_err_t
+ */
+static enum psa_attest_err_t
+attest_add_profile_definition(struct attest_token_ctx *me)
+{
+    psa_invec profile;
+    uint32_t size;
+
+    profile.base = tfm_spm_hal_get_profile_definition_for_attestation(&size);
+
+    if (profile.base) {
+        profile.len = size;
+        attest_token_add_tstr(me, EAT_CBOR_ARM_LABEL_PROFILE_DEFINITION,
+                              profile);
+    }
+
+    return PSA_ATTEST_ERR_SUCCESS;
+}
+
+/*!
  * \brief Static function to verify the input challenge size
  *
  *  Only discrete sizes are accepted.
@@ -763,6 +811,16 @@ initial_attest_get_token(const psa_invec  *in_vec,  uint32_t num_invec,
 
     if (!(option_flags & TOKEN_OPT_OMIT_CLAIMS)) {
         attest_err = attest_add_boot_seed_claim(&attest_token_ctx);
+        if (attest_err != PSA_ATTEST_ERR_SUCCESS) {
+            goto error;
+        }
+
+        attest_err = attest_add_verification_service(&attest_token_ctx);
+        if (attest_err != PSA_ATTEST_ERR_SUCCESS) {
+            goto error;
+        }
+
+        attest_err = attest_add_profile_definition(&attest_token_ctx);
         if (attest_err != PSA_ATTEST_ERR_SUCCESS) {
             goto error;
         }
