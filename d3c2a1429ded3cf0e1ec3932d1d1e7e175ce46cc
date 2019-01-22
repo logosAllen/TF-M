@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1ffad96_c3ad8ba6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-22T15:16:05Z",
+      "side": 1,
+      "message": "This bullet suggests that the existing spm database structure is amended to contain thread information, but the code suggests that a completely independent new database is created",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 30
+      },
+      "revId": "d3c2a1429ded3cf0e1ec3932d1d1e7e175ce46cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98246a03_e8887b7e",
+        "filename": "secure_fw/core/ipc/include/tfm_spm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-22T15:16:05Z",
+      "side": 1,
+      "message": "typo: HANDLE",
+      "range": {
+        "startLine": 17,
+        "startChar": 20,
+        "endLine": 17,
+        "endChar": 26
+      },
+      "revId": "d3c2a1429ded3cf0e1ec3932d1d1e7e175ce46cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2286262_246b36f1",
+        "filename": "secure_fw/core/ipc/include/tfm_spm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-22T15:16:05Z",
+      "side": 1,
+      "message": "The name \"service handle\" is misleading in my opinion.\nHandles are references to connections and active messages, and not services.\nThe same comment applies to all instances in this file, i.e. for functions, arguments associated with connection handles.\nMessage handles are managed using functions with the name *_msg_*, which would provide for a good pattern for connections, probably using *_conn_* instead of \"service\"",
+      "range": {
+        "startLine": 20,
+        "startChar": 7,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "d3c2a1429ded3cf0e1ec3932d1d1e7e175ce46cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24db4a6f_0735e847",
+        "filename": "secure_fw/core/ipc/include/tfm_spm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-22T15:16:05Z",
+      "side": 1,
+      "message": "Legacy?",
+      "range": {
+        "startLine": 56,
+        "startChar": 24,
+        "endLine": 56,
+        "endChar": 31
+      },
+      "revId": "d3c2a1429ded3cf0e1ec3932d1d1e7e175ce46cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbc85a2d_c2ecffe2",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-22T15:16:05Z",
+      "side": 1,
+      "message": "global variable g_spm_partition_db is defined as extern later on in this file. Having both g_spm_partition_db and g_spm_partition is really confusing. The new variable introduced in this file should have a name that reflects why it is used in addition to the existing one and for the reader to be able to tell them apart.",
+      "revId": "d3c2a1429ded3cf0e1ec3932d1d1e7e175ce46cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6176975_76208f0b",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-22T15:16:05Z",
+      "side": 1,
+      "message": "Is there a specific technical limitation why the pre-existing database is not amended with extra fields to support IPC implementation?\nIf this a temporary solution, please create a Phabricator ticket for consolidation of the two data sets and link it here.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 75
+      },
+      "revId": "d3c2a1429ded3cf0e1ec3932d1d1e7e175ce46cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1e46827_61708ea3",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-22T15:16:05Z",
+      "side": 1,
+      "message": "\"_db_\" seems to be unnecessary. This is a handle pool as far as I can tell.",
+      "range": {
+        "startLine": 29,
+        "startChar": 25,
+        "endLine": 29,
+        "endChar": 34
+      },
+      "revId": "d3c2a1429ded3cf0e1ec3932d1d1e7e175ce46cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "897bee34_6987bc8c",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-22T15:16:05Z",
+      "side": 1,
+      "message": "typo: spm",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 7
+      },
+      "revId": "d3c2a1429ded3cf0e1ec3932d1d1e7e175ce46cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aedf1a9a_e5fafb31",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-22T15:16:05Z",
+      "side": 1,
+      "message": "global variable should be declared at start of file",
+      "range": {
+        "startLine": 404,
+        "startChar": 0,
+        "endLine": 405,
+        "endChar": 52
+      },
+      "revId": "d3c2a1429ded3cf0e1ec3932d1d1e7e175ce46cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb071cc3_30f34ed9",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-22T15:16:05Z",
+      "side": 1,
+      "message": "What does \"ext\" posfix mean in this context?\nThe same question applies to all consecutive functions.\nThese functions seem to be alternative implementations of existing functions in spm_api.c. If that is the case, those functions should keep their original names, be grouped to a separate file for each operational model and the build configuration should select either one implementation or the other.",
+      "range": {
+        "startLine": 407,
+        "startChar": 52,
+        "endLine": 407,
+        "endChar": 55
+      },
+      "revId": "d3c2a1429ded3cf0e1ec3932d1d1e7e175ce46cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce32bec3_7d521490",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-22T15:16:05Z",
+      "side": 1,
+      "message": "Naming confusing, it is very difficult to understand purpose without checking macro definition.",
+      "range": {
+        "startLine": 412,
+        "startChar": 16,
+        "endLine": 412,
+        "endChar": 32
+      },
+      "revId": "d3c2a1429ded3cf0e1ec3932d1d1e7e175ce46cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
