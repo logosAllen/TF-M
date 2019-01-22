@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40564310_0fea2b5e",
+        "filename": "secure_fw/core/ipc/include/tfm_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-22T14:55:56Z",
+      "side": 1,
+      "message": "Use of word \"function\" unclear in this context.\nAs I interpret the purpose of this macro, the description could be\n/* Get container structure start address from member */",
+      "range": {
+        "startLine": 23,
+        "startChar": 21,
+        "endLine": 23,
+        "endChar": 29
+      },
+      "revId": "c54f8093b46686378fc964ebca92f942b7081462",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fe87ee2_d37e5ebb",
+        "filename": "secure_fw/core/ipc/include/tfm_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-22T14:55:56Z",
+      "side": 1,
+      "message": "Name is confusing.\nTFM_GET_CONTAINER_PTR() or similar recommended.",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "c54f8093b46686378fc964ebca92f942b7081462",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebe9d6f5_16e993af",
+        "filename": "secure_fw/core/ipc/include/tfm_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-22T14:55:56Z",
+      "side": 1,
+      "message": "Could offsetof() be used instead of current implementation to provide for more compiler-friendly and readable implementation?",
+      "range": {
+        "startLine": 25,
+        "startChar": 36,
+        "endLine": 25,
+        "endChar": 71
+      },
+      "revId": "c54f8093b46686378fc964ebca92f942b7081462",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
