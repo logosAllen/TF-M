@@ -42,6 +42,7 @@
     "attest_crypto.c",
     "t_cose/src/t_cose_sign1.c",
     "t_cose/src/t_cose_util.c",
+    "attestation_tfm.c",
   ],
   "tfm_linker_pattern": [
     "library_list": [
