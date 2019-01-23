@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0a46f66_b37eda24",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-23T12:54:28Z",
+      "side": 1,
+      "message": "These checks are not sufficient. NS thread may have passed malicious non-zero memory pointers (e.g. pointing to secure memory). Only pointers to NS memory should be dereferenced, otherwise further processing of data may leak information to NS actor.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 33
+      },
+      "revId": "0cc5d477629ff4889ee14601b2d602afbf0b2ecf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6cce3e9a_63796800",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-23T12:54:28Z",
+      "side": 1,
+      "message": "Can/should it be checked that the handle provided is owned by NSPE and not a secure partition?",
+      "revId": "0cc5d477629ff4889ee14601b2d602afbf0b2ecf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
