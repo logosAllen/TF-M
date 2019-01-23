@@ -41,6 +41,7 @@ if (ENABLE_INITIAL_ATTESTATION)
 		"${INITIAL_ATTESTATION_DIR}/attest_crypto.c"
 		"${INITIAL_ATTESTATION_DIR}/t_cose/src/t_cose_sign1_sign.c"
 		"${INITIAL_ATTESTATION_DIR}/t_cose/src/t_cose_util.c"
+		"${INITIAL_ATTESTATION_DIR}/attestation_tfm.c"
 		)
 
 	#Setting include directories
@@ -48,6 +49,7 @@ if (ENABLE_INITIAL_ATTESTATION)
 	embedded_include_directories(PATH ${TFM_ROOT_DIR}/interface/include ABSOLUTE)
 	embedded_include_directories(PATH ${TFM_ROOT_DIR}/platform/ext/common ABSOLUTE)
 	embedded_include_directories(PATH ${TFM_ROOT_DIR}/platform/include ABSOLUTE)
+	embedded_include_directories(PATH ${TFM_ROOT_DIR}/bl2/include ABSOLUTE)
 	embedded_include_directories(PATH ${TFM_ROOT_DIR}/secure_fw/core ABSOLUTE)
 	embedded_include_directories(PATH ${TFM_ROOT_DIR}/secure_fw/spm ABSOLUTE)
 	embedded_include_directories(PATH ${TFM_ROOT_DIR}/lib/ext/qcbor/inc ABSOLUTE)
