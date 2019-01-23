@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f00c9b7_3a3ffcfa",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-23T08:52:09Z",
+      "side": 1,
+      "message": "This comment is confusing.\npsa_wait() is called by RoT service. This SVCall should only return in case of PSA_BLOCK when you have an asserted signal. ZERO should not be returned by this function in that case.\nCould you clarify this comment?",
+      "range": {
+        "startLine": 92,
+        "startChar": 61,
+        "endLine": 93,
+        "endChar": 28
+      },
+      "revId": "38406d16f051fe4ca8a6d7fd9eff37de4521876a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe4b1dc4_6f8a9dc6",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-23T08:52:09Z",
+      "side": 1,
+      "message": "even if we don\u0027t support fault isolation at this point, tfm_panic() should at the least get, as a parameter, the partition at fault, in order to assist debug/audit/future improvements.\nPlease ensure that that is addressed, if not in this change, then a related one, or a Phabricator issue.",
+      "revId": "38406d16f051fe4ca8a6d7fd9eff37de4521876a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fbce5b04_5bb15f22",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-23T08:52:09Z",
+      "side": 1,
+      "message": "here, and in all functions below where msg_handle is mapped to a msg_body_t*:\nThere should be a check to make sure that the service calling this API is the actual owner of the handle - it should not be possible for one service to manipulate messages of another service.\nPlease add FixMe or perform necessary check",
+      "revId": "38406d16f051fe4ca8a6d7fd9eff37de4521876a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c9fd3d67_42d7086a",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-23T08:52:09Z",
+      "side": 1,
+      "message": "The comment suggests that the check function guarantees to detect if a memory is read-only.\nDoes tfm_memory_check always check for write permission?\nPlease clarify comment if there\u0027s no need to check for write access, add fixme if that check is missing at this point.\nIf write access is indeed checked, no action is needed.",
+      "revId": "38406d16f051fe4ca8a6d7fd9eff37de4521876a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7da30bf0_7a5fa1e4",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-23T08:52:09Z",
+      "side": 1,
+      "message": "According to PSA FF specification:\n\"On return from psa_call() , the len value will update to indicate the number of bytes of data written to the\nbuffer by the RoT Service.\"\nI couldn\u0027t find the sender message being updated with the length written either here or at psa_reply() handler.\nIs this a missing functionality or is it implemented elsewhere? If so, could you point me to the file/line where the sender-side message is updated?",
+      "range": {
+        "startLine": 455,
+        "startChar": 0,
+        "endLine": 458,
+        "endChar": 1
+      },
+      "revId": "38406d16f051fe4ca8a6d7fd9eff37de4521876a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a316bd1e_d5733346",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-23T08:52:09Z",
+      "side": 1,
+      "message": "Can you clarify what this comment indicates and why it\u0027s significant to highlight at this point?",
+      "range": {
+        "startLine": 557,
+        "startChar": 0,
+        "endLine": 560,
+        "endChar": 7
+      },
+      "revId": "38406d16f051fe4ca8a6d7fd9eff37de4521876a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bba634c5_4d42d885",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-23T08:52:09Z",
+      "side": 1,
+      "message": "minor comment, can be addressed in separate commit - or not at all, it\u0027s just a suggestion:\nIn my opinion it is safer and clearer to define a macro to check if a partition_id is secure. That macro can then be used throughout the code for this purpose.",
+      "revId": "38406d16f051fe4ca8a6d7fd9eff37de4521876a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46360f93_ea09b761",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-01-23T08:52:09Z",
+      "side": 1,
+      "message": "What does this code do? The comment suggests that an operation is done on multiple threads, while the function call seems to work on a single partition.\nThe function name is also unclear for me. Could you provide some explanation?",
+      "range": {
+        "startLine": 604,
+        "startChar": 1,
+        "endLine": 606,
+        "endChar": 72
+      },
+      "revId": "38406d16f051fe4ca8a6d7fd9eff37de4521876a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
