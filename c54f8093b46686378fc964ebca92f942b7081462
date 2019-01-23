@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d9b00386_82b285dc",
+        "filename": "secure_fw/core/ipc/include/tfm_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-23T03:28:47Z",
+      "side": 1,
+      "message": "Yea, your suggestion is better. I will update it.",
+      "parentUuid": "40564310_0fea2b5e",
+      "range": {
+        "startLine": 23,
+        "startChar": 21,
+        "endLine": 23,
+        "endChar": 29
+      },
+      "revId": "c54f8093b46686378fc964ebca92f942b7081462",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fe87ee2_d37e5ebb",
         "filename": "secure_fw/core/ipc/include/tfm_utils.h",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8b6ca328_deb87d95",
+        "filename": "secure_fw/core/ipc/include/tfm_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-23T03:28:47Z",
+      "side": 1,
+      "message": "I think TFM_GET_CONTAINER_PTR is ok. I will update it.",
+      "parentUuid": "7fe87ee2_d37e5ebb",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "c54f8093b46686378fc964ebca92f942b7081462",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebe9d6f5_16e993af",
         "filename": "secure_fw/core/ipc/include/tfm_utils.h",
         "patchSetId": 5
@@ -59,6 +107,30 @@
       "writtenOn": "2019-01-22T14:55:56Z",
       "side": 1,
       "message": "Could offsetof() be used instead of current implementation to provide for more compiler-friendly and readable implementation?",
+      "range": {
+        "startLine": 25,
+        "startChar": 36,
+        "endLine": 25,
+        "endChar": 71
+      },
+      "revId": "c54f8093b46686378fc964ebca92f942b7081462",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "04ec64de_e21938c2",
+        "filename": "secure_fw/core/ipc/include/tfm_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-23T03:28:47Z",
+      "side": 1,
+      "message": "OK, your suggestion is more reasonable, I will update it.",
+      "parentUuid": "ebe9d6f5_16e993af",
       "range": {
         "startLine": 25,
         "startChar": 36,
