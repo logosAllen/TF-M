@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "afe61022_52ef250a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-23T07:24:33Z",
+      "side": 1,
+      "message": "Sorry for some confuse. It means that except the newly created database, the \"thread info\" and \"stack\" are added to the library SPM structure, you can see the code change in spm_db.h for detail.",
+      "parentUuid": "b1ffad96_c3ad8ba6",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 30
+      },
+      "revId": "d3c2a1429ded3cf0e1ec3932d1d1e7e175ce46cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98246a03_e8887b7e",
         "filename": "secure_fw/core/ipc/include/tfm_spm.h",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2019-01-22T15:16:05Z",
       "side": 1,
       "message": "typo: HANDLE",
+      "range": {
+        "startLine": 17,
+        "startChar": 20,
+        "endLine": 17,
+        "endChar": 26
+      },
+      "revId": "d3c2a1429ded3cf0e1ec3932d1d1e7e175ce46cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6af1f6f_28726105",
+        "filename": "secure_fw/core/ipc/include/tfm_spm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-23T07:24:33Z",
+      "side": 1,
+      "message": "Sorry for that, I will fix it.",
+      "parentUuid": "98246a03_e8887b7e",
       "range": {
         "startLine": 17,
         "startChar": 20,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b8ba5006_fb32fcc1",
+        "filename": "secure_fw/core/ipc/include/tfm_spm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-23T07:24:33Z",
+      "side": 1,
+      "message": "Yes, you are right. It will be better to name it as connection handle. I will use the conn instead of service.",
+      "parentUuid": "a2286262_246b36f1",
+      "range": {
+        "startLine": 20,
+        "startChar": 7,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "d3c2a1429ded3cf0e1ec3932d1d1e7e175ce46cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24db4a6f_0735e847",
         "filename": "secure_fw/core/ipc/include/tfm_spm.h",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2019-01-22T15:16:05Z",
       "side": 1,
       "message": "Legacy?",
+      "range": {
+        "startLine": 56,
+        "startChar": 24,
+        "endLine": 56,
+        "endChar": 31
+      },
+      "revId": "d3c2a1429ded3cf0e1ec3932d1d1e7e175ce46cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9f3b942_42dabbec",
+        "filename": "secure_fw/core/ipc/include/tfm_spm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-23T07:24:33Z",
+      "side": 1,
+      "message": "Yes, it is a mistake. I think it should use library here.",
+      "parentUuid": "24db4a6f_0735e847",
       "range": {
         "startLine": 56,
         "startChar": 24,
@@ -134,6 +230,48 @@
     },
     {
       "key": {
+        "uuid": "1facaeed_1f479417",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-23T07:24:33Z",
+      "side": 1,
+      "message": "No specific technical limitation. It just wants to spend little effort to develop IPC feature.\nI had created a ticket for it: https://developer.trustedfirmware.org/T186.",
+      "parentUuid": "b6176975_76208f0b",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 75
+      },
+      "revId": "d3c2a1429ded3cf0e1ec3932d1d1e7e175ce46cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2dd7a49_0dd47ce2",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-23T07:24:33Z",
+      "side": 1,
+      "message": "Yes, you are right. I will change its name to g_spm_ipc_partition.",
+      "parentUuid": "bbc85a2d_c2ecffe2",
+      "revId": "d3c2a1429ded3cf0e1ec3932d1d1e7e175ce46cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1e46827_61708ea3",
         "filename": "secure_fw/core/ipc/tfm_spm.c",
         "patchSetId": 4
@@ -145,6 +283,30 @@
       "writtenOn": "2019-01-22T15:16:05Z",
       "side": 1,
       "message": "\"_db_\" seems to be unnecessary. This is a handle pool as far as I can tell.",
+      "range": {
+        "startLine": 29,
+        "startChar": 25,
+        "endLine": 29,
+        "endChar": 34
+      },
+      "revId": "d3c2a1429ded3cf0e1ec3932d1d1e7e175ce46cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd8eb5bc_9094d621",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-23T07:24:33Z",
+      "side": 1,
+      "message": "OK, I will remove it.",
+      "parentUuid": "d1e46827_61708ea3",
       "range": {
         "startLine": 29,
         "startChar": 25,
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "becbf4bb_6f210f50",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-23T07:24:33Z",
+      "side": 1,
+      "message": "Yes, I will fix it.",
+      "parentUuid": "897bee34_6987bc8c",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 7
+      },
+      "revId": "d3c2a1429ded3cf0e1ec3932d1d1e7e175ce46cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aedf1a9a_e5fafb31",
         "filename": "secure_fw/core/ipc/tfm_spm.c",
         "patchSetId": 4
@@ -191,6 +377,30 @@
       "writtenOn": "2019-01-22T15:16:05Z",
       "side": 1,
       "message": "global variable should be declared at start of file",
+      "range": {
+        "startLine": 404,
+        "startChar": 0,
+        "endLine": 405,
+        "endChar": 52
+      },
+      "revId": "d3c2a1429ded3cf0e1ec3932d1d1e7e175ce46cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1763940b_8821d91b",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-23T07:24:33Z",
+      "side": 1,
+      "message": "Yes, I will move it.",
+      "parentUuid": "aedf1a9a_e5fafb31",
       "range": {
         "startLine": 404,
         "startChar": 0,
@@ -226,6 +436,30 @@
     },
     {
       "key": {
+        "uuid": "5ce1f42c_39864850",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-23T07:24:33Z",
+      "side": 1,
+      "message": "\"ext\" just used to describe this is a extend function for existing SPM. They will be merged into spm_api.c in new created\nticket above.",
+      "parentUuid": "eb071cc3_30f34ed9",
+      "range": {
+        "startLine": 407,
+        "startChar": 52,
+        "endLine": 407,
+        "endChar": 55
+      },
+      "revId": "d3c2a1429ded3cf0e1ec3932d1d1e7e175ce46cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce32bec3_7d521490",
         "filename": "secure_fw/core/ipc/tfm_spm.c",
         "patchSetId": 4
@@ -237,6 +471,30 @@
       "writtenOn": "2019-01-22T15:16:05Z",
       "side": 1,
       "message": "Naming confusing, it is very difficult to understand purpose without checking macro definition.",
+      "range": {
+        "startLine": 412,
+        "startChar": 16,
+        "endLine": 412,
+        "endChar": 32
+      },
+      "revId": "d3c2a1429ded3cf0e1ec3932d1d1e7e175ce46cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ef435eeb_55725b51",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-23T07:24:33Z",
+      "side": 1,
+      "message": "OK, will update it.",
+      "parentUuid": "ce32bec3_7d521490",
       "range": {
         "startLine": 412,
         "startChar": 16,
