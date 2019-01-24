@@ -177,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "9554762b_d5939a69",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-01-24T08:33:52Z",
+      "side": 1,
+      "message": "The implementation of updating outvec parameter is to be added in next patchset (in psa_reply probably).",
+      "parentUuid": "7da30bf0_7a5fa1e4",
+      "range": {
+        "startLine": 455,
+        "startChar": 0,
+        "endLine": 458,
+        "endChar": 1
+      },
+      "revId": "38406d16f051fe4ca8a6d7fd9eff37de4521876a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a316bd1e_d5733346",
         "filename": "secure_fw/core/ipc/tfm_svcalls.c",
         "patchSetId": 3
@@ -270,6 +294,30 @@
       "writtenOn": "2019-01-23T08:52:09Z",
       "side": 1,
       "message": "What does this code do? The comment suggests that an operation is done on multiple threads, while the function call seems to work on a single partition.\nThe function name is also unclear for me. Could you provide some explanation?",
+      "range": {
+        "startLine": 604,
+        "startChar": 1,
+        "endLine": 606,
+        "endChar": 72
+      },
+      "revId": "38406d16f051fe4ca8a6d7fd9eff37de4521876a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7961cad_7ce53bc0",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-01-24T08:33:52Z",
+      "side": 1,
+      "message": "The thread waiting for DOORBELL may be blocked in a psa_wait. Set return value since if the condition is ready, it just gets returned from psa_wait with the correct return value. Will add comments here.",
+      "parentUuid": "46360f93_ea09b761",
       "range": {
         "startLine": 604,
         "startChar": 1,
