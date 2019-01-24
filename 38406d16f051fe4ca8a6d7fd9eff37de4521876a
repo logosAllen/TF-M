@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "02907b37_a26cfcac",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-24T07:08:46Z",
+      "side": 1,
+      "message": "Sorry for this confuse.\nIPC work in the thread mode and the thread scheduler is trigger by \"pendSV\" interrupt which fellow the \"SVCall\" interrupt. So it needs to return one value here to finish the current \"SVCall\".\nBut the ZERO is not right, it is out of date. Sorry to that.\nIn process of thread scheduler, it finds the SP thread which calls the psa_wait() had been in \"BLOCK\" status, and the BLOCK status is set by tfm_event_wait() in line 96 if no return signals. So the return value will not be received by SP actually.\nThe actual return value is set when there are some client API calls through tfm_spm_send_event() function. The tfm_spm_send_event() will call tfm_event_owner_retval() who will re-set the old value to actual return value in stack.\nI will clarify this comment to let it more clear.",
+      "parentUuid": "6f00c9b7_3a3ffcfa",
+      "range": {
+        "startLine": 92,
+        "startChar": 61,
+        "endLine": 93,
+        "endChar": 28
+      },
+      "revId": "38406d16f051fe4ca8a6d7fd9eff37de4521876a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe4b1dc4_6f8a9dc6",
         "filename": "secure_fw/core/ipc/tfm_svcalls.c",
         "patchSetId": 3
@@ -36,6 +60,24 @@
       "writtenOn": "2019-01-23T08:52:09Z",
       "side": 1,
       "message": "even if we don\u0027t support fault isolation at this point, tfm_panic() should at the least get, as a parameter, the partition at fault, in order to assist debug/audit/future improvements.\nPlease ensure that that is addressed, if not in this change, then a related one, or a Phabricator issue.",
+      "revId": "38406d16f051fe4ca8a6d7fd9eff37de4521876a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0554ea91_c845dc48",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-24T07:08:46Z",
+      "side": 1,
+      "message": "I had created a ticket for this: https://developer.trustedfirmware.org/T188",
+      "parentUuid": "fe4b1dc4_6f8a9dc6",
       "revId": "38406d16f051fe4ca8a6d7fd9eff37de4521876a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "8cbba7dd_531e7d3d",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-24T07:08:46Z",
+      "side": 1,
+      "message": "Yes, you are right. This Fixme had been added to the implementation of tfm_spm_get_msg_from_handle suggest by Mate.",
+      "parentUuid": "fbce5b04_5bb15f22",
+      "revId": "38406d16f051fe4ca8a6d7fd9eff37de4521876a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9fd3d67_42d7086a",
         "filename": "secure_fw/core/ipc/tfm_svcalls.c",
         "patchSetId": 3
@@ -70,6 +130,24 @@
       "writtenOn": "2019-01-23T08:52:09Z",
       "side": 1,
       "message": "The comment suggests that the check function guarantees to detect if a memory is read-only.\nDoes tfm_memory_check always check for write permission?\nPlease clarify comment if there\u0027s no need to check for write access, add fixme if that check is missing at this point.\nIf write access is indeed checked, no action is needed.",
+      "revId": "38406d16f051fe4ca8a6d7fd9eff37de4521876a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df910fd0_9a4056fa",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-24T07:08:46Z",
+      "side": 1,
+      "message": "It indeed needs to check if the memory is writable here. But the memory check function does not check the write permission now. I will add a FixMe for that.",
+      "parentUuid": "c9fd3d67_42d7086a",
       "revId": "38406d16f051fe4ca8a6d7fd9eff37de4521876a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
@@ -122,6 +200,30 @@
     },
     {
       "key": {
+        "uuid": "48bf24d0_0c254280",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-24T07:08:46Z",
+      "side": 1,
+      "message": "The sentence in the brace is not used anymore, I will remove it.",
+      "parentUuid": "a316bd1e_d5733346",
+      "range": {
+        "startLine": 557,
+        "startChar": 0,
+        "endLine": 560,
+        "endChar": 7
+      },
+      "revId": "38406d16f051fe4ca8a6d7fd9eff37de4521876a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bba634c5_4d42d885",
         "filename": "secure_fw/core/ipc/tfm_svcalls.c",
         "patchSetId": 3
@@ -133,6 +235,24 @@
       "writtenOn": "2019-01-23T08:52:09Z",
       "side": 1,
       "message": "minor comment, can be addressed in separate commit - or not at all, it\u0027s just a suggestion:\nIn my opinion it is safer and clearer to define a macro to check if a partition_id is secure. That macro can then be used throughout the code for this purpose.",
+      "revId": "38406d16f051fe4ca8a6d7fd9eff37de4521876a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "542d9a04_36c0c774",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-01-24T07:08:46Z",
+      "side": 1,
+      "message": "I find there is one macro \"TFM_CLIENT_ID_IS_S\" in tfm_api.h, I will use it directly.",
+      "parentUuid": "bba634c5_4d42d885",
       "revId": "38406d16f051fe4ca8a6d7fd9eff37de4521876a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
