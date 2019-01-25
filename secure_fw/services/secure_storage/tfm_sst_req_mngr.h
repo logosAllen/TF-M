@@ -10,7 +10,6 @@
 
 #include <stdint.h>
 
-#include "tfm_sst_defs.h"
 #include "tfm_veneers.h"
 
 #ifdef __cplusplus
