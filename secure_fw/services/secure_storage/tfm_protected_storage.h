@@ -169,19 +169,10 @@ enum tfm_sst_err_t tfm_sst_remove(const psa_ps_uid_t *uid);
  * \brief Gets a bitmask with flags set for all of the optional features
  *        supported by the implementation.
  *
- * \param[out] support_flags  A pointer to a variable that will be populated
- *                            with a uint32_t bitmask value which contains all
- *                            the bits set for all the optional features
- *                            supported by the implementation
- *
- * \return A status indicating the success/failure of the operation as specified
- *         in \ref tfm_sst_err_t
- *
- * \retval TFM_SST_ERR_SUCCESS           The operation completed successfully
- * \retval TFM_SST_ERR_OPERATION_FAILED  The operation failed because of an
- *                                       unspecified internal failure
+ * \return Bitmask value which contains all the bits set for all the optional
+ *         features supported by the implementation
  */
-enum tfm_sst_err_t tfm_sst_get_support(uint32_t *support_flags);
+uint32_t tfm_sst_get_support(void);
 
 #ifdef __cplusplus
 }

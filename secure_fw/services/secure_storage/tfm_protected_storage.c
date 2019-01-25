@@ -9,7 +9,6 @@
 
 #include "secure_fw/core/tfm_secure_api.h"
 #include "sst_object_system.h"
-#include "sst_utils.h"
 #include "tfm_api.h"
 
 enum tfm_sst_err_t tfm_sst_init(void)
@@ -51,30 +50,12 @@ enum tfm_sst_err_t tfm_sst_set(const psa_ps_uid_t *uid,
     enum tfm_status_e status;
     int32_t client_id;
 
-    status = tfm_core_memory_permission_check((psa_ps_uid_t *)uid,
-                                              sizeof(psa_ps_uid_t),
-                                              TFM_MEMORY_ACCESS_RO);
-    if (status != TFM_SUCCESS) {
+    /* Check that the UID is valid */
+    if (*uid == TFM_SST_INVALID_UID) {
         return TFM_SST_ERR_INVALID_ARGUMENT;
     }
 
-    /* If the data length is zero, then just check the p_data pointer is not
-     * NULL, otherwise perform a memory permission check on the region.
-     */
-    if (data_length == 0) {
-        if (p_data == NULL) {
-            return TFM_SST_ERR_INVALID_ARGUMENT;
-        }
-    } else {
-        status = tfm_core_memory_permission_check((void *)p_data, data_length,
-                                                  TFM_MEMORY_ACCESS_RO);
-        if (status != TFM_SUCCESS) {
-            return TFM_SST_ERR_INVALID_ARGUMENT;
-        }
-    }
-
-    /* Check that the UID is valid */
-    if (*uid == SST_INVALID_UID) {
+    if ((data_length == 0) && (p_data == NULL)) {
         return TFM_SST_ERR_INVALID_ARGUMENT;
     }
 
@@ -102,30 +83,12 @@ enum tfm_sst_err_t tfm_sst_get(const psa_ps_uid_t *uid,
     enum tfm_status_e status;
     int32_t client_id;
 
-    status = tfm_core_memory_permission_check((psa_ps_uid_t *)uid,
-                                              sizeof(psa_ps_uid_t),
-                                              TFM_MEMORY_ACCESS_RO);
-    if (status != TFM_SUCCESS) {
+    /* Check that the UID is valid */
+    if (*uid == TFM_SST_INVALID_UID) {
         return TFM_SST_ERR_INVALID_ARGUMENT;
     }
 
-    /* If the data length is zero, then just check the p_data pointer is not
-     * NULL, otherwise perform a memory permission check on the region.
-     */
-    if (data_length == 0) {
-        if (p_data == NULL) {
-            return TFM_SST_ERR_INVALID_ARGUMENT;
-        }
-    } else {
-        status = tfm_core_memory_permission_check((void *)p_data, data_length,
-                                                  TFM_MEMORY_ACCESS_RW);
-        if (status != TFM_SUCCESS) {
-            return TFM_SST_ERR_INVALID_ARGUMENT;
-        }
-    }
-
-    /* Check that the UID is valid */
-    if (*uid == SST_INVALID_UID) {
+    if ((data_length == 0) && (p_data == NULL)) {
         return TFM_SST_ERR_INVALID_ARGUMENT;
     }
 
@@ -145,22 +108,12 @@ enum tfm_sst_err_t tfm_sst_get_info(const psa_ps_uid_t *uid,
     enum tfm_status_e status;
     int32_t client_id;
 
-    status = tfm_core_memory_permission_check((psa_ps_uid_t *)uid,
-                                              sizeof(psa_ps_uid_t),
-                                              TFM_MEMORY_ACCESS_RO);
-    if (status != TFM_SUCCESS) {
-        return TFM_SST_ERR_INVALID_ARGUMENT;
-    }
-
-    status = tfm_core_memory_permission_check(p_info,
-                                              sizeof(struct psa_ps_info_t),
-                                              TFM_MEMORY_ACCESS_RW);
-    if (status != TFM_SUCCESS) {
-        return TFM_SST_ERR_INVALID_ARGUMENT;
-    }
-
     /* Check that the UID is valid */
-    if (*uid == SST_INVALID_UID) {
+    if (*uid == TFM_SST_INVALID_UID) {
+        return TFM_SST_ERR_INVALID_ARGUMENT;
+    }
+
+    if (p_info == NULL) {
         return TFM_SST_ERR_INVALID_ARGUMENT;
     }
 
@@ -179,15 +132,8 @@ enum tfm_sst_err_t tfm_sst_remove(const psa_ps_uid_t *uid)
     enum tfm_status_e status;
     int32_t client_id;
 
-    status = tfm_core_memory_permission_check((psa_ps_uid_t *)uid,
-                                              sizeof(psa_ps_uid_t),
-                                              TFM_MEMORY_ACCESS_RO);
-    if (status != TFM_SUCCESS) {
-        return TFM_SST_ERR_INVALID_ARGUMENT;
-    }
-
     /* Check that the UID is valid */
-    if (*uid == SST_INVALID_UID) {
+    if (*uid == TFM_SST_INVALID_UID) {
         return TFM_SST_ERR_INVALID_ARGUMENT;
     }
 
@@ -201,7 +147,7 @@ enum tfm_sst_err_t tfm_sst_remove(const psa_ps_uid_t *uid)
     return sst_object_delete(*uid, client_id);
 }
 
-enum tfm_sst_err_t tfm_sst_get_support(uint32_t *support_flags)
+uint32_t tfm_sst_get_support(void)
 {
     /*
      * This function returns a bitmask with flags set for all of the optional
@@ -210,7 +156,5 @@ enum tfm_sst_err_t tfm_sst_get_support(uint32_t *support_flags)
      * SST service does not support the optional extended PSA PS API yet.
      */
 
-    *support_flags = 0;
-
-    return TFM_SST_ERR_SUCCESS;
+    return 0;
 }
