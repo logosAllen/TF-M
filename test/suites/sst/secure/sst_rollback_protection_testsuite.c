@@ -105,7 +105,7 @@ void register_testsuite_s_rollback_protection(struct test_suite_t *p_test_suite)
  */
 static void tfm_sst_test_4001(struct test_result_t *ret)
 {
-    enum tfm_sst_err_t err;
+    psa_ps_status_t err;
     psa_ps_status_t status;
     const psa_ps_uid_t uid = TEST_UID;
     const psa_ps_create_flags_t flags = PSA_PS_FLAG_NONE;
@@ -124,7 +124,7 @@ static void tfm_sst_test_4001(struct test_result_t *ret)
 
     /* Reads NV counter 1 to get the saved value to compare it later */
     err = test_sst_read_nv_counter(TFM_SST_NV_COUNTER_1, &old_nvc_1);
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("Read should not fail");
         return;
     }
@@ -142,7 +142,7 @@ static void tfm_sst_test_4001(struct test_result_t *ret)
 
     /* Reads NV counter 1 to get the current value */
     err = test_sst_read_nv_counter(TFM_SST_NV_COUNTER_1, &nvc_1);
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("Read should not fail");
         return;
     }
@@ -157,7 +157,7 @@ static void tfm_sst_test_4001(struct test_result_t *ret)
 
     /* Reads NV counter 2 to get the current value */
     err = test_sst_read_nv_counter(TFM_SST_NV_COUNTER_2, &nvc_2);
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("Read should not fail");
         return;
     }
@@ -169,7 +169,7 @@ static void tfm_sst_test_4001(struct test_result_t *ret)
 
     /* Reads NV counter 3 to get the current value */
     err = test_sst_read_nv_counter(TFM_SST_NV_COUNTER_3, &nvc_3);
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("Read should not fail");
         return;
     }
@@ -186,7 +186,7 @@ static void tfm_sst_test_4001(struct test_result_t *ret)
      * the SST area authentication is aligned with those values.
      */
     err = sst_system_prepare();
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("AM prepare should not fail");
         return;
     }
@@ -221,7 +221,7 @@ static void tfm_sst_test_4001(struct test_result_t *ret)
  */
 static void tfm_sst_test_4002(struct test_result_t *ret)
 {
-    enum tfm_sst_err_t err;
+    psa_ps_status_t err;
     psa_ps_status_t status;
     const psa_ps_uid_t uid = TEST_UID;
     const psa_ps_create_flags_t flags = PSA_PS_FLAG_NONE;
@@ -237,19 +237,19 @@ static void tfm_sst_test_4002(struct test_result_t *ret)
 
     /* Increments all counters to make that SST area version old/invalid */
     err = test_sst_increment_nv_counter(TFM_SST_NV_COUNTER_1);
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("Increment should not fail");
         return;
     }
 
     err = test_sst_increment_nv_counter(TFM_SST_NV_COUNTER_2);
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("Increment should not fail");
         return;
     }
 
     err = test_sst_increment_nv_counter(TFM_SST_NV_COUNTER_3);
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("Increment should not fail");
         return;
     }
@@ -261,7 +261,7 @@ static void tfm_sst_test_4002(struct test_result_t *ret)
      * NV counters values.
      */
     err = sst_system_prepare();
-    if (err != TFM_SST_ERR_OPERATION_FAILED) {
+    if (err != PSA_PS_ERROR_OPERATION_FAILED) {
         TEST_FAIL("SST system prepare should fail as version is old");
         return;
     }
@@ -278,26 +278,26 @@ static void tfm_sst_test_4002(struct test_result_t *ret)
 
     /* Aligns NV counters with the SST area version */
     err = test_sst_decrement_nv_counter(TFM_SST_NV_COUNTER_1);
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("Decrement should not fail");
         return;
     }
 
     err = test_sst_decrement_nv_counter(TFM_SST_NV_COUNTER_2);
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("Decrement should not fail");
         return;
     }
 
     err = test_sst_decrement_nv_counter(TFM_SST_NV_COUNTER_3);
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("Decrement should not fail");
         return;
     }
 
     /* Calls sst_system_prepare to mark the SST area as a valid image */
     err = sst_system_prepare();
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("SST system prepare should not fail");
         return;
     }
@@ -320,7 +320,7 @@ static void tfm_sst_test_4002(struct test_result_t *ret)
  */
 static void tfm_sst_test_4003(struct test_result_t *ret)
 {
-    enum tfm_sst_err_t err;
+    psa_ps_status_t err;
     psa_ps_status_t status;
     const psa_ps_uid_t uid = TEST_UID;
     const psa_ps_create_flags_t flags = PSA_PS_FLAG_NONE;
@@ -340,7 +340,7 @@ static void tfm_sst_test_4003(struct test_result_t *ret)
      * and make the current SST area version match NV counter 1 and 2 values.
      */
     err = test_sst_decrement_nv_counter(TFM_SST_NV_COUNTER_3);
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("Decrement should not fail");
         return;
     }
@@ -352,7 +352,7 @@ static void tfm_sst_test_4003(struct test_result_t *ret)
      * 2 values.
      */
     err = sst_system_prepare();
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("SST system prepare should not fail");
         return;
     }
@@ -390,7 +390,7 @@ static void tfm_sst_test_4003(struct test_result_t *ret)
  */
 static void tfm_sst_test_4004(struct test_result_t *ret)
 {
-    enum tfm_sst_err_t err;
+    psa_ps_status_t err;
     psa_ps_status_t status;
     const psa_ps_uid_t uid = TEST_UID;
     const psa_ps_create_flags_t flags = PSA_PS_FLAG_NONE;
@@ -410,7 +410,7 @@ static void tfm_sst_test_4004(struct test_result_t *ret)
      * and make the current SST area version match NV counter 2 and 3 values.
      */
     err = test_sst_increment_nv_counter(TFM_SST_NV_COUNTER_1);
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("Increment should not fail");
         return;
     }
@@ -422,7 +422,7 @@ static void tfm_sst_test_4004(struct test_result_t *ret)
      * and 3 values.
      */
     err = sst_system_prepare();
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("SST system prepare should not fail");
         return;
     }
@@ -460,7 +460,7 @@ static void tfm_sst_test_4004(struct test_result_t *ret)
  */
 static void tfm_sst_test_4005(struct test_result_t *ret)
 {
-    enum tfm_sst_err_t err;
+    psa_ps_status_t err;
     psa_ps_status_t status;
     const psa_ps_uid_t uid = TEST_UID;
     const psa_ps_create_flags_t flags = PSA_PS_FLAG_NONE;
@@ -480,13 +480,13 @@ static void tfm_sst_test_4005(struct test_result_t *ret)
      * counter 1 only.
      */
     err = test_sst_decrement_nv_counter(TFM_SST_NV_COUNTER_2);
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("Decrement should not fail");
         return;
     }
 
     err = test_sst_decrement_nv_counter(TFM_SST_NV_COUNTER_3);
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("Decrement should not fail");
         return;
     }
@@ -497,7 +497,7 @@ static void tfm_sst_test_4005(struct test_result_t *ret)
      * Prepare should not fail as the SST area version match the NV counter 1.
      */
     err = sst_system_prepare();
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("SST system prepare should not fail");
         return;
     }
@@ -532,7 +532,7 @@ static void tfm_sst_test_4005(struct test_result_t *ret)
  */
 static void tfm_sst_test_4006(struct test_result_t *ret)
 {
-    enum tfm_sst_err_t err;
+    psa_ps_status_t err;
     psa_ps_status_t status;
     const psa_ps_uid_t uid = TEST_UID;
     const psa_ps_create_flags_t flags = PSA_PS_FLAG_NONE;
@@ -552,19 +552,19 @@ static void tfm_sst_test_4006(struct test_result_t *ret)
      * version match NV counter 1 only.
      */
     err = test_sst_decrement_nv_counter(TFM_SST_NV_COUNTER_2);
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("Decrement should not fail");
         return;
     }
 
     err = test_sst_decrement_nv_counter(TFM_SST_NV_COUNTER_3);
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("Decrement should not fail");
         return;
     }
 
     err = test_sst_decrement_nv_counter(TFM_SST_NV_COUNTER_3);
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("Decrement should not fail");
         return;
     }
@@ -575,7 +575,7 @@ static void tfm_sst_test_4006(struct test_result_t *ret)
      * Prepare should not fail as the SST area version match the NV counter 1.
      */
     err = sst_system_prepare();
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("SST system prepare should not fail");
         return;
     }
@@ -610,7 +610,7 @@ static void tfm_sst_test_4006(struct test_result_t *ret)
  */
 static void tfm_sst_test_4007(struct test_result_t *ret)
 {
-    enum tfm_sst_err_t err;
+    psa_ps_status_t err;
     psa_ps_status_t status;
     const psa_ps_uid_t uid = TEST_UID;
     const psa_ps_create_flags_t flags = PSA_PS_FLAG_NONE;
@@ -628,13 +628,13 @@ static void tfm_sst_test_4007(struct test_result_t *ret)
      * version match NV counter 2 only.
      */
     err = test_sst_increment_nv_counter(TFM_SST_NV_COUNTER_1);
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("Increment should not fail");
         return;
     }
 
     err = test_sst_decrement_nv_counter(TFM_SST_NV_COUNTER_3);
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("Decrement should not fail");
         return;
     }
@@ -646,7 +646,7 @@ static void tfm_sst_test_4007(struct test_result_t *ret)
      * the other counters are different.
      */
     err = sst_system_prepare();
-    if (err != TFM_SST_ERR_OPERATION_FAILED) {
+    if (err != PSA_PS_ERROR_OPERATION_FAILED) {
         TEST_FAIL("SST system prepare should fail");
         return;
     }
@@ -663,20 +663,20 @@ static void tfm_sst_test_4007(struct test_result_t *ret)
 
     /* Aligns NV counters with the SST area version */
     err = test_sst_decrement_nv_counter(TFM_SST_NV_COUNTER_1);
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("Decrement should not fail");
         return;
     }
 
     err = test_sst_increment_nv_counter(TFM_SST_NV_COUNTER_3);
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("Increment should not fail");
         return;
     }
 
     /* Calls sst_system_prepare to mark the SST area as a valid image */
     err = sst_system_prepare();
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("SST system prepare should not fail");
         return;
     }
@@ -697,7 +697,7 @@ static void tfm_sst_test_4007(struct test_result_t *ret)
  */
 static void tfm_sst_test_4008(struct test_result_t *ret)
 {
-    enum tfm_sst_err_t err;
+    psa_ps_status_t err;
     psa_ps_status_t status;
     const psa_ps_uid_t uid = TEST_UID;
     const psa_ps_create_flags_t flags = PSA_PS_FLAG_NONE;
@@ -715,19 +715,19 @@ static void tfm_sst_test_4008(struct test_result_t *ret)
      * version match NV counter 3 only.
      */
     err = test_sst_increment_nv_counter(TFM_SST_NV_COUNTER_1);
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("Increment should not fail");
         return;
     }
 
     err = test_sst_increment_nv_counter(TFM_SST_NV_COUNTER_1);
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("Increment should not fail");
         return;
     }
 
     err = test_sst_increment_nv_counter(TFM_SST_NV_COUNTER_2);
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("Increment should not fail");
         return;
     }
@@ -739,7 +739,7 @@ static void tfm_sst_test_4008(struct test_result_t *ret)
      * the other counters are different.
      */
     err = sst_system_prepare();
-    if (err != TFM_SST_ERR_OPERATION_FAILED) {
+    if (err != PSA_PS_ERROR_OPERATION_FAILED) {
         TEST_FAIL("AM prepare should fail");
         return;
     }
@@ -756,26 +756,26 @@ static void tfm_sst_test_4008(struct test_result_t *ret)
 
     /* Align NV counters with the SST area version */
     err = test_sst_decrement_nv_counter(TFM_SST_NV_COUNTER_1);
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("Decrement should not fail");
         return;
     }
 
     err = test_sst_decrement_nv_counter(TFM_SST_NV_COUNTER_1);
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("Decrement should not fail");
         return;
     }
 
     err = test_sst_decrement_nv_counter(TFM_SST_NV_COUNTER_2);
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("Decrement should not fail");
         return;
     }
 
     /* Calls sst_system_prepare to mark the SST area as a valid image */
     err = sst_system_prepare();
-    if (err != TFM_SST_ERR_SUCCESS) {
+    if (err != PSA_PS_SUCCESS) {
         TEST_FAIL("SST system prepare should not fail");
         return;
     }
