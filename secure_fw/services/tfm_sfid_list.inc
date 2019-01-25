@@ -11,11 +11,11 @@
 #define __TFM_SFID_LIST_INC__
 
     /******** TFM_SP_STORAGE ********/
-    {tfm_sst_set, TFM_SST_SET_SFID},
-    {tfm_sst_get, TFM_SST_GET_SFID},
-    {tfm_sst_get_info, TFM_SST_GET_INFO_SFID},
-    {tfm_sst_remove, TFM_SST_REMOVE_SFID},
-    {tfm_sst_get_support, TFM_SST_GET_SUPPORT_SFID},
+    {tfm_sst_set_req, TFM_SST_SET_SFID},
+    {tfm_sst_get_req, TFM_SST_GET_SFID},
+    {tfm_sst_get_info_req, TFM_SST_GET_INFO_SFID},
+    {tfm_sst_remove_req, TFM_SST_REMOVE_SFID},
+    {tfm_sst_get_support_req, TFM_SST_GET_SUPPORT_SFID},
 
     /******** TFM_SP_AUDIT_LOG ********/
     {audit_core_retrieve_record, TFM_AUDIT_RETRIEVE_RECORD_SFID},
