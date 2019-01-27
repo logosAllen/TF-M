@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "9fa18c01_221e811f",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000037
+      },
+      "writtenOn": "2019-01-27T22:14:01Z",
+      "side": 1,
+      "message": "There are scenarios where one SP calls another.\nPSA FF suggests that such a calls should be performed via IPC mechanism.\nIn such a case in/out vectors can be allocated from SP memory, which is secure.\nIn isolation level \u003e 1 I would expect SPM to check that the pointers belong to memory visible to the caller.",
+      "parentUuid": "ca2e55d6_00531385",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 33
+      },
+      "revId": "0cc5d477629ff4889ee14601b2d602afbf0b2ecf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6cce3e9a_63796800",
         "filename": "secure_fw/core/ipc/tfm_svcalls.c",
         "patchSetId": 3
