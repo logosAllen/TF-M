@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62e37547_248c8b50",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-28T10:49:59Z",
+      "side": 1,
+      "message": "In this cmake files tab characters should be used for indentation",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 3
+      },
+      "revId": "86201b776fd749198e6799ac3c157803550ca56b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1e69c151_f89b96a5",
+        "filename": "platform/ext/target/musca_a/MUSCA_A.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-28T10:49:59Z",
+      "side": 1,
+      "message": "dummy_boot_seed.c is not added",
+      "range": {
+        "startLine": 184,
+        "startChar": 2,
+        "endLine": 184,
+        "endChar": 6
+      },
+      "revId": "86201b776fd749198e6799ac3c157803550ca56b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8657db50_5b15ff34",
+        "filename": "ConfigCoreTest.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-28T10:49:59Z",
+      "side": 0,
+      "message": "Config Coretest is not supported by MUSCA_A and MUSCA_B1 platforms, but this change seems to let them be built.",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 78
+      },
+      "revId": "9051a46afde3a23a0a922a957a738137b5fcd1a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
