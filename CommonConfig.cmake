@@ -15,12 +15,36 @@ elseif(NOT DEFINED TFM_LVL)
 	message(FATAL_ERROR "ERROR: Incomplete Configuration: TFM_LVL not defined, Include this file from a Config*.cmake")
 endif()
 
+if(NOT DEFINED TARGET_PLATFORM)
+	message(FATAL_ERROR "ERROR: TARGET_PLATFORM is not set in command line")
+endif()
+
 if(NOT DEFINED COMPILER)
 	message(FATAL_ERROR "ERROR: COMPILER is not set in command line")
 elseif((NOT ${COMPILER} STREQUAL "ARMCLANG") AND (NOT ${COMPILER} STREQUAL "GNUARM"))
 	message(FATAL_ERROR "ERROR: Compiler \"${COMPILER}\" is not supported.")
 endif()
 
+set(TFM_ROOT_DIR  ${CMAKE_CURRENT_LIST_DIR})
+set(PLATFORM_EXT_DIR "${TFM_ROOT_DIR}/platform/ext")
+
+file(GLOB_RECURSE PLATFORM_CMAKE_FILES ${PLATFORM_EXT_DIR}/*.cmake)
+set(PLATFORM_CMAKE_FILE ${PLATFORM_CMAKE_FILES})
+list(FILTER PLATFORM_CMAKE_FILE INCLUDE REGEX "/${TARGET_PLATFORM}.cmake" )
+list(LENGTH PLATFORM_CMAKE_FILE n)
+
+if(NOT n EQUAL 1)
+	message("Available Platforms:")
+
+	FOREACH(PLATFORM_CMAKE_FILE ${PLATFORM_CMAKE_FILES})
+		get_filename_component(ITEM_FILENAME ${PLATFORM_CMAKE_FILE} NAME_WE)
+		message("\t\"${ITEM_FILENAME}\"")
+	ENDFOREACH(PLATFORM_CMAKE_FILE)
+
+	message(FATAL_ERROR "ERROR: Target \"${TARGET_PLATFORM}\" is not supported.")
+endif()
+
+#default setting for all platform, maybe override by different platform
 set(BUILD_CMSIS_CORE Off)
 set(BUILD_RETARGET Off)
 set(BUILD_NATIVE_DRIVERS Off)
@@ -34,13 +58,19 @@ set(BUILD_UART_STDOUT Off)
 set(BUILD_FLASH Off)
 set(BUILD_BOOT_SEED Off)
 set(BUILD_DEVICE_ID Off)
-if(NOT DEFINED PLATFORM_CMAKE_FILE)
-	message (FATAL_ERROR "Platform specific CMake is not defined. Please set PLATFORM_CMAKE_FILE.")
-elseif(NOT EXISTS ${PLATFORM_CMAKE_FILE})
-	message (FATAL_ERROR "Platform specific CMake \"${PLATFORM_CMAKE_FILE}\" file does not exist. Please fix value of PLATFORM_CMAKE_FILE.")
-else()
-	include(${PLATFORM_CMAKE_FILE})
-endif()
+set(TFM_PARTITION_TEST_CORE OFF)
+set(CORE_TEST_POSITIVE OFF)
+set(CORE_TEST_INTERACTIVE OFF)
+set(TEST_FRAMEWORK_S OFF)
+set(REFERENCE_PLATFORM OFF)
+set(TFM_PARTITION_TEST_SECURE_SERVICES OFF)
+set(SERVICES_TEST_ENABLED OFF)
+set(TEST_FRAMEWORK_S  OFF)
+set(TEST_FRAMEWORK_NS OFF)
+# Option to demonstrate usage of secure-only peripheral
+set(SECURE_UART1 OFF)
+
+include(${PLATFORM_CMAKE_FILE})
 
 if (NOT DEFINED IMAGE_VERSION)
 	set(IMAGE_VERSION 0.0.0+0)
@@ -91,25 +121,6 @@ endif()
 #in this file to set mbedtls and BL2 flags
 list_to_string(COMMON_COMPILE_FLAGS_STR ${COMMON_COMPILE_FLAGS})
 
-#Settings which shall be set for all projects the same way based
-# on the variables above.
-set (TFM_PARTITION_TEST_CORE OFF)
-set (CORE_TEST_POSITIVE OFF)
-set (CORE_TEST_INTERACTIVE OFF)
-set (TEST_FRAMEWORK_S OFF)
-set (REFERENCE_PLATFORM OFF)
-set (TFM_PARTITION_TEST_SECURE_SERVICES OFF)
-set (SERVICES_TEST_ENABLED OFF)
-set (TEST_FRAMEWORK_S  OFF)
-set (TEST_FRAMEWORK_NS OFF)
-
-if(${TARGET_PLATFORM} STREQUAL "AN521" OR ${TARGET_PLATFORM} STREQUAL "AN519")
-	set (REFERENCE_PLATFORM ON)
-endif()
-
-# Option to demonstrate usage of secure-only peripheral
-set (SECURE_UART1 OFF)
-
 if (REGRESSION)
 	set(SERVICES_TEST_ENABLED ON)
 endif()
@@ -123,10 +134,14 @@ if (SERVICES_TEST_ENABLED)
 endif()
 
 if (CORE_TEST)
-	set(CORE_TEST_POSITIVE ON)
-	set(CORE_TEST_INTERACTIVE OFF)
-	set(TFM_PARTITION_TEST_SECURE_SERVICES ON)
-	add_definitions(-DTFM_PARTITION_TEST_SECURE_SERVICES)
+	if (REFERENCE_PLATFORM)
+		set(CORE_TEST_POSITIVE ON)
+		set(CORE_TEST_INTERACTIVE OFF)
+		set (TFM_PARTITION_TEST_SECURE_SERVICES ON)
+		add_definitions(-DTFM_PARTITION_TEST_SECURE_SERVICES)
+	else()
+		message(FATAL_ERROR "ERROR: CORE_TEST only supported on reference platform.")
+	endif()
 endif()
 
 if (CORE_TEST_INTERACTIVE)
