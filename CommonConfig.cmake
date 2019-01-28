@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2018, Arm Limited. All rights reserved.
+# Copyright (c) 2018-2019, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -14,6 +14,29 @@ elseif(NOT DEFINED BL2)
 elseif(NOT DEFINED TFM_LVL)
 	message(FATAL_ERROR "ERROR: Incomplete Configuration: TFM_LVL not defined, Include this file from a Config*.cmake")
 endif()
+
+if(NOT DEFINED TARGET_PLATFORM)
+	message(FATAL_ERROR "ERROR: TARGET_PLATFORM is not set in command line")
+endif()
+
+file(GLOB_RECURSE PLATFORM_CMAKE_FILES ${CMAKE_CURRENT_LIST_DIR}/platform/ext/*.cmake)
+set(PLATFORM_CMAKE_FILE ${PLATFORM_CMAKE_FILES})
+list(FILTER PLATFORM_CMAKE_FILE INCLUDE REGEX "/${TARGET_PLATFORM}.cmake" )
+list(LENGTH PLATFORM_CMAKE_FILE n)
+
+if(NOT n EQUAL 1)
+    message("Available Platforms:")
+
+    FOREACH(PLATFORM_CMAKE_FILE ${PLATFORM_CMAKE_FILES})
+        get_filename_component(ITEM_FILENAME ${PLATFORM_CMAKE_FILE} NAME_WE)
+        message("\t\"${ITEM_FILENAME}\"")
+    ENDFOREACH(PLATFORM_CMAKE_FILE)
+
+    message(FATAL_ERROR "ERROR: Target \"${TARGET_PLATFORM}\" is not supported.")
+endif()
+
+set(TFM_ROOT_DIR  ${CMAKE_CURRENT_LIST_DIR})
+set(PLATFORM_EXT_DIR "${TFM_ROOT_DIR}/platform/ext")
 
 if(NOT DEFINED COMPILER)
 	message(FATAL_ERROR "ERROR: COMPILER is not set in command line")
