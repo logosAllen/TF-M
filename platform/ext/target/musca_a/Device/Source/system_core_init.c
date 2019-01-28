@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017 ARM Limited
+ * Copyright (c) 2017-2019 Arm Limited. All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,7 +18,9 @@
  * This file is derivative of CMSIS V5.01 \Device\ARM\ARMCM33\Source\system_ARMCM33.c
  */
 
-#include "system_cmsdk_musca.h"
+#include <stdint.h>
+#include "system_core_init.h"
+#include "platform_description.h"
 
 /*----------------------------------------------------------------------------
   Define clocks
