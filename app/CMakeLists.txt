@@ -19,7 +19,6 @@ project(tfm_ns LANGUAGES ASM C)
 embedded_project_fixup()
 
 set(APP_DIR ${CMAKE_CURRENT_LIST_DIR})
-get_filename_component(TFM_ROOT_DIR ${APP_DIR}/.. ABSOLUTE)
 set(INTERFACE_DIR ${TFM_ROOT_DIR}/interface)
 set(TEST_INTERFACE_DIR ${TFM_ROOT_DIR}/test/interface)
 
