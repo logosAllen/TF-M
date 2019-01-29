@@ -22,6 +22,30 @@
       "revId": "f3469d8a5d061e97f6fd361d5e8fa9c37dc0ffa1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6dd563cd_bf8e2368",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-29T13:26:35Z",
+      "side": 1,
+      "message": "TLV encoding of the token later on will be replaced with CBOR, which takes care of the length of the data.\n\nDue this short time life cycle of this code I leave as it is now.",
+      "parentUuid": "44b3a6df_7300faa9",
+      "range": {
+        "startLine": 435,
+        "startChar": 32,
+        "endLine": 435,
+        "endChar": 65
+      },
+      "revId": "f3469d8a5d061e97f6fd361d5e8fa9c37dc0ffa1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
