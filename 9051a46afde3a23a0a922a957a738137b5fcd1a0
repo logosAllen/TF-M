@@ -46,6 +46,30 @@
       "revId": "9051a46afde3a23a0a922a957a738137b5fcd1a0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9953b05c_baeaa944",
+        "filename": "ConfigCoreTest.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-01-29T07:16:01Z",
+      "side": 0,
+      "message": "Some of the coretest testcases access peripherals, that are not present on the MUSCA_A and Musca_B1. \n\nYes, checking for the configuration from the platform makefiles could work.\n\nHmm, looking at your changes, it occured to me that there is a REFERENCE_PLATFORM flag set for the MPS2 based targets. Based on this change https://review.trustedfirmware.org/#/c/trusted-firmware-m/+/30/ this flag had been introduced exactly for this reason: to exclude core tests from the platforms that are not supporting it. \n\nSo probably checking that the config and this REFERENCE_PLATFORM flag are compatible, in CommonConfig.cmake would be a more scalable solution.",
+      "parentUuid": "a69b6aad_7c9c40b3",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 78
+      },
+      "revId": "9051a46afde3a23a0a922a957a738137b5fcd1a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
