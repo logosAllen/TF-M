@@ -22,6 +22,30 @@
       "revId": "9051a46afde3a23a0a922a957a738137b5fcd1a0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a69b6aad_7c9c40b3",
+        "filename": "ConfigCoreTest.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000015
+      },
+      "writtenOn": "2019-01-29T02:06:18Z",
+      "side": 0,
+      "message": "Do you know why the MUSCA_A and B1 platform don\u0027t support the Coretest? \nIf the two platforms don\u0027t support the Coretest, I think we can do the check at the platform makefile. Do you agree?",
+      "parentUuid": "8657db50_5b15ff34",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 78
+      },
+      "revId": "9051a46afde3a23a0a922a957a738137b5fcd1a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
