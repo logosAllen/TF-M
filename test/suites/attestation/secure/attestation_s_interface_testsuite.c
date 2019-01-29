@@ -55,7 +55,7 @@ static struct test_t attestation_interface_tests[] = {
  *
  * \return Returns 0 on success. Otherwise, 1.
  */
-#if !defined(TFM_LVL) || (TFM_LVL == 1)
+#if (!defined(TFM_LVL) || (TFM_LVL == 1)) && defined(BL2)
 /* FixMe: This offset should be calculated per device */
 #define USUAL_S_NS_ALIAS_OFFSET 0x10000000u
 static uint32_t attest_get_s_ns_sha256(uint8_t **hash)
@@ -143,7 +143,7 @@ static void tfm_attest_test_1001(struct test_result_t *ret)
         return;
     }
 
-#if !defined(TFM_LVL) || (TFM_LVL == 1)
+#if (!defined(TFM_LVL) || (TFM_LVL == 1)) && defined(BL2)
     uint8_t *hash_from_image;
     uint32_t res;
 
