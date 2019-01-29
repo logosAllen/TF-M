@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "24bd75ed_a9d15d66",
+        "filename": "bl2/include/boot_record.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-29T13:26:10Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "b8ecd282_a2d92fd0",
+      "range": {
+        "startLine": 74,
+        "startChar": 21,
+        "endLine": 75,
+        "endChar": 22
+      },
+      "revId": "b883f08f1dae422fcac3debf6c50a34db947a15d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "211aee56_dbbf7726",
         "filename": "bl2/src/boot_record.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-01-24T14:53:23Z",
       "side": 1,
       "message": "please align",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 6
+      },
+      "revId": "b883f08f1dae422fcac3debf6c50a34db947a15d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5124b246_889da87d",
+        "filename": "bl2/src/boot_record.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-29T13:26:10Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "211aee56_dbbf7726",
       "range": {
         "startLine": 43,
         "startChar": 4,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "022125ed_57afd827",
+        "filename": "bl2/src/boot_record.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-29T13:26:10Z",
+      "side": 1,
+      "message": "No, fixed",
+      "parentUuid": "43a7dbc9_6aa9d079",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 1
+      },
+      "revId": "b883f08f1dae422fcac3debf6c50a34db947a15d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "036dac52_3f2b4274",
         "filename": "bl2/src/boot_record.c",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2019-01-24T14:53:23Z",
       "side": 1,
       "message": "sw_module is used now",
+      "range": {
+        "startLine": 197,
+        "startChar": 4,
+        "endLine": 197,
+        "endChar": 20
+      },
+      "revId": "b883f08f1dae422fcac3debf6c50a34db947a15d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f024534a_acda7aec",
+        "filename": "bl2/src/boot_record.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-29T13:26:10Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "036dac52_3f2b4274",
       "range": {
         "startLine": 197,
         "startChar": 4,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "cc217182_b457b001",
+        "filename": "bl2/src/boot_record.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-29T13:26:10Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "a2a48f4b_dba3cc08",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 6
+      },
+      "revId": "b883f08f1dae422fcac3debf6c50a34db947a15d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "025a6200_d030ce43",
         "filename": "bl2/src/boot_record.c",
         "patchSetId": 1
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "0f8a2022_10f19dcf",
+        "filename": "bl2/src/boot_record.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-29T13:26:10Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "025a6200_d030ce43",
+      "range": {
+        "startLine": 240,
+        "startChar": 4,
+        "endLine": 240,
+        "endChar": 77
+      },
+      "revId": "b883f08f1dae422fcac3debf6c50a34db947a15d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a9b2ab0_a3494bf1",
         "filename": "bl2/src/boot_record.c",
         "patchSetId": 1
@@ -151,6 +295,30 @@
       "writtenOn": "2019-01-24T14:53:23Z",
       "side": 1,
       "message": "Please align these rows.",
+      "range": {
+        "startLine": 318,
+        "startChar": 21,
+        "endLine": 319,
+        "endChar": 22
+      },
+      "revId": "b883f08f1dae422fcac3debf6c50a34db947a15d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16feb827_f7787104",
+        "filename": "bl2/src/boot_record.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-29T13:26:10Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "8a9b2ab0_a3494bf1",
       "range": {
         "startLine": 318,
         "startChar": 21,
