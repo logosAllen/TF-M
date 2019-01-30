@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff94eaff_fd933af9",
+        "filename": "app/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-01-30T15:07:46Z",
+      "side": 1,
+      "message": "target_link_libraries() will add the needed dependency to the library target and thus this line is not needed.",
+      "revId": "94bbfd7a534ac277dae0b7000b1b029ae6e6b9ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed629b3c_a88ce136",
+        "filename": "app/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-01-30T15:07:46Z",
+      "side": 1,
+      "message": "I think this variable is not needed.",
+      "revId": "94bbfd7a534ac277dae0b7000b1b029ae6e6b9ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcbed760_159e7103",
+        "filename": "app/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-01-30T15:07:46Z",
+      "side": 1,
+      "message": "Why is the exact location of the build directory needed to be specified?",
+      "range": {
+        "startLine": 265,
+        "startChar": 29,
+        "endLine": 265,
+        "endChar": 62
+      },
+      "revId": "94bbfd7a534ac277dae0b7000b1b029ae6e6b9ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e222bbde_d6a179d4",
+        "filename": "app/main_ns.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-01-30T15:07:46Z",
+      "side": 1,
+      "message": "Why? Is this target specific?",
+      "range": {
+        "startLine": 83,
+        "startChar": 3,
+        "endLine": 83,
+        "endChar": 29
+      },
+      "revId": "94bbfd7a534ac277dae0b7000b1b029ae6e6b9ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70d0bd0d_9c9d7ff8",
+        "filename": "app/main_ns.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-01-30T15:07:46Z",
+      "side": 1,
+      "message": "If the aim is to define 3KiB I would write it as:\n....[(3u * 1024u) / (sizeof(uint64_t))]",
+      "range": {
+        "startLine": 85,
+        "startChar": 31,
+        "endLine": 85,
+        "endChar": 36
+      },
+      "revId": "94bbfd7a534ac277dae0b7000b1b029ae6e6b9ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d05f30e5_241464b0",
+        "filename": "test/suites/qcbor/non_secure/qcbor_ns_testsuite.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-01-30T15:07:46Z",
+      "side": 1,
+      "message": "I miss a generic description how the QCBOR test suite is configured and why this configuration is used.\nAlso I miss a description about options like enabling output for all cases, or why and how to select the \"dedicated\" test cases.\nMaybe a",
+      "revId": "94bbfd7a534ac277dae0b7000b1b029ae6e6b9ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46e37af3_54e8d691",
+        "filename": "test/suites/qcbor/non_secure/qcbor_ns_testsuite.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-01-30T15:07:46Z",
+      "side": 1,
+      "message": "Sorry for me this comment says nothing. What does mean \"dedicated\"? Why these test cases were selected? Etc...",
+      "revId": "94bbfd7a534ac277dae0b7000b1b029ae6e6b9ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
