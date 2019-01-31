@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "257c8254_c5b39ef2",
+        "filename": "interface/include/tfm_crypto_veneers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-01-31T16:56:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9d47b66_934050b8",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 58
+      },
+      "revId": "db9de7badec9f752381520d588d91ff11c9f4335",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ccb3d08d_8ac19a2c",
         "filename": "secure_fw/services/crypto/crypto_mac.c",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a83c2274_cb3d7872",
+        "filename": "secure_fw/services/crypto/crypto_mac.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-01-31T16:56:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccb3d08d_8ac19a2c",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 10
+      },
+      "revId": "db9de7badec9f752381520d588d91ff11c9f4335",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bac31f22_528c326b",
         "filename": "secure_fw/services/crypto/crypto_mac.c",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2019-01-31T14:02:57Z",
       "side": 1,
       "message": "According to the coding guide lines, it needs to be as follows:\n\nswitch (alg) {",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 5
+      },
+      "revId": "db9de7badec9f752381520d588d91ff11c9f4335",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "655cdcbe_a11cb05c",
+        "filename": "secure_fw/services/crypto/crypto_mac.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-01-31T16:56:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bac31f22_528c326b",
       "range": {
         "startLine": 25,
         "startChar": 0,
