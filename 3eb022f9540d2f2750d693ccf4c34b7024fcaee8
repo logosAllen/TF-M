@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "207447b5_e705cddc",
+        "filename": "interface/include/psa_crypto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-01-31T11:02:44Z",
+      "side": 1,
+      "message": "The end mark of this comment should be in the line below. The same applies to other comments introduced/modified by this patch.",
+      "range": {
+        "startLine": 23,
+        "startChar": 49,
+        "endLine": 23,
+        "endChar": 52
+      },
+      "revId": "3eb022f9540d2f2750d693ccf4c34b7024fcaee8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4b47147_fa78e7ea",
+        "filename": "interface/include/psa_crypto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-01-31T11:02:44Z",
+      "side": 1,
+      "message": "exta * is not needed.",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 3
+      },
+      "revId": "3eb022f9540d2f2750d693ccf4c34b7024fcaee8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c98613c_847ac282",
+        "filename": "interface/include/psa_crypto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-01-31T11:02:44Z",
+      "side": 1,
+      "message": "Why is this documented for this parameter only?",
+      "range": {
+        "startLine": 1039,
+        "startChar": 9,
+        "endLine": 1039,
+        "endChar": 13
+      },
+      "revId": "3eb022f9540d2f2750d693ccf4c34b7024fcaee8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f58d8a2a_9bc4ecf8",
+        "filename": "interface/include/psa_crypto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-01-31T11:02:44Z",
+      "side": 1,
+      "message": "mising [in]? \n\n\\param[in] key\n\nThe same issue is in other function in this file.",
+      "range": {
+        "startLine": 1101,
+        "startChar": 4,
+        "endLine": 1101,
+        "endChar": 14
+      },
+      "revId": "3eb022f9540d2f2750d693ccf4c34b7024fcaee8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd442284_d77b8fb5",
+        "filename": "interface/include/psa_crypto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1911,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-01-31T11:02:44Z",
+      "side": 1,
+      "message": "This line is bigger than 80 characters.",
+      "range": {
+        "startLine": 1911,
+        "startChar": 76,
+        "endLine": 1911,
+        "endChar": 81
+      },
+      "revId": "3eb022f9540d2f2750d693ccf4c34b7024fcaee8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e301a3ca_d7e5c382",
+        "filename": "interface/include/psa_crypto.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1960,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-01-31T11:02:44Z",
+      "side": 1,
+      "message": "This line is bigger than 80 characters.",
+      "range": {
+        "startLine": 1960,
+        "startChar": 75,
+        "endLine": 1960,
+        "endChar": 81
+      },
+      "revId": "3eb022f9540d2f2750d693ccf4c34b7024fcaee8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "12228431_d7bb0308",
+        "filename": "interface/include/psa_crypto_extra.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-01-31T11:02:44Z",
+      "side": 1,
+      "message": "Why is better to keep this \"empty\" file rather than remove it ?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "3eb022f9540d2f2750d693ccf4c34b7024fcaee8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a09650cd_3b989198",
+        "filename": "interface/include/psa_crypto_sizes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-01-31T11:02:44Z",
+      "side": 1,
+      "message": "The end mark of this comment should go in the next line. The same applies to other comments in this file.",
+      "range": {
+        "startLine": 53,
+        "startChar": 70,
+        "endLine": 53,
+        "endChar": 73
+      },
+      "revId": "3eb022f9540d2f2750d693ccf4c34b7024fcaee8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c0ed05f4_23865225",
+        "filename": "interface/include/psa_crypto_sizes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-01-31T11:02:44Z",
+      "side": 1,
+      "message": "This line is bigger than 80 characters",
+      "range": {
+        "startLine": 111,
+        "startChar": 77,
+        "endLine": 111,
+        "endChar": 81
+      },
+      "revId": "3eb022f9540d2f2750d693ccf4c34b7024fcaee8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed88b75c_d8ae060f",
+        "filename": "interface/include/psa_crypto_sizes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-01-31T11:02:44Z",
+      "side": 1,
+      "message": "This line is bigger than 80 characters",
+      "range": {
+        "startLine": 189,
+        "startChar": 77,
+        "endLine": 189,
+        "endChar": 81
+      },
+      "revId": "3eb022f9540d2f2750d693ccf4c34b7024fcaee8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c036e5e9_bd33b7b8",
+        "filename": "interface/include/psa_crypto_struct.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-01-31T11:02:44Z",
+      "side": 1,
+      "message": "Missing stdint.h and psa_crypto.h includes based on the types used in this file. \nThe files (.h/.c) self-contained, according to the coding guide.",
+      "revId": "3eb022f9540d2f2750d693ccf4c34b7024fcaee8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
