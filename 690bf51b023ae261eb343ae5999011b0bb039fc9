@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f744c000_48d06255",
+        "filename": "app/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-01-31T14:39:57Z",
+      "side": 1,
+      "message": "I think we may as well add initial_attestation at the same time, as we will want it soon",
+      "range": {
+        "startLine": 195,
+        "startChar": 1,
+        "endLine": 195,
+        "endChar": 8
+      },
+      "revId": "690bf51b023ae261eb343ae5999011b0bb039fc9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af099eaa_adff8d7f",
+        "filename": "app/psa_api_test.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-01-31T14:39:57Z",
+      "side": 1,
+      "message": "Needs an extern C block here",
+      "revId": "690bf51b023ae261eb343ae5999011b0bb039fc9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
