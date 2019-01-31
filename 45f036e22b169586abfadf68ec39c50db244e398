@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5bf33f97_eea7b604",
+        "filename": "secure_fw/services/crypto/crypto_engine.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-01-31T16:54:10Z",
+      "side": 1,
+      "message": "This comment is assessed in a previous review. This is to make sure that the switch-case construct is used when adding more errors. In fact, in a later patch, one error is added here for example so the switch-case is used anyway eventually.",
+      "parentUuid": "e189230a_e9633325",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 5
+      },
+      "revId": "45f036e22b169586abfadf68ec39c50db244e398",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27db2cd6_332ed334",
         "filename": "secure_fw/services/crypto/crypto_engine.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-01-31T14:06:50Z",
       "side": 1,
       "message": "This line is bigger than 80 characters.",
+      "range": {
+        "startLine": 369,
+        "startChar": 64,
+        "endLine": 369,
+        "endChar": 81
+      },
+      "revId": "45f036e22b169586abfadf68ec39c50db244e398",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cea1e841_4a3f29ff",
+        "filename": "secure_fw/services/crypto/crypto_engine.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-01-31T16:54:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27db2cd6_332ed334",
       "range": {
         "startLine": 369,
         "startChar": 64,
