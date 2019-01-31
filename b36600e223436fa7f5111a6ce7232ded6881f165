@@ -22,6 +22,30 @@
       "revId": "b36600e223436fa7f5111a6ce7232ded6881f165",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "453340b0_2dcac8f7",
+        "filename": "app/main_ns.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-01-31T20:44:18Z",
+      "side": 1,
+      "message": "No, there shouldn\u0027t be any drawback. In this case we have created a new thread, psa_api_test, while you\u0027re using the existing one, test_app. This is put in #ifdef because we don\u0027t have any build configuration that need to use both threads at the same time.",
+      "parentUuid": "7d35ffaa_185f72c2",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 23
+      },
+      "revId": "b36600e223436fa7f5111a6ce7232ded6881f165",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
