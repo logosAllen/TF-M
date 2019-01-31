@@ -1,0 +1,1408 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8839600_2c311c4a",
+        "filename": "secure_fw/services/initial_attestation/README.md",
+        "patchSetId": 14
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "This file could go to the t_cose subfolder, it seems to fit there better.",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 9
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0184159e_918bd50b",
+        "filename": "secure_fw/services/initial_attestation/README.md",
+        "patchSetId": 14
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "80 chararacter",
+      "range": {
+        "startLine": 5,
+        "startChar": 75,
+        "endLine": 5,
+        "endChar": 84
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a503885_812bdc8c",
+        "filename": "secure_fw/services/initial_attestation/README.md",
+        "patchSetId": 14
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "80 chararacter",
+      "range": {
+        "startLine": 12,
+        "startChar": 74,
+        "endLine": 12,
+        "endChar": 83
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8c77fcd3_08e6de7c",
+        "filename": "secure_fw/services/initial_attestation/README.md",
+        "patchSetId": 14
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": ":)",
+      "range": {
+        "startLine": 68,
+        "startChar": 3,
+        "endLine": 68,
+        "endChar": 11
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9682cf24_dc6dd016",
+        "filename": "secure_fw/services/initial_attestation/attest_token.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "unnecessary empty line",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c559793b_dd90b266",
+        "filename": "secure_fw/services/initial_attestation/attest_token.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "Does it needed?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 3
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ef0161f_65128fa5",
+        "filename": "secure_fw/services/initial_attestation/attest_token.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "Pls use block comment style: \n/*\n *\n */",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 4
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0e96ad2_6c2511a5",
+        "filename": "secure_fw/services/initial_attestation/attest_token.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "pls finalize",
+      "range": {
+        "startLine": 66,
+        "startChar": 10,
+        "endLine": 66,
+        "endChar": 15
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d168060_ef329a45",
+        "filename": "secure_fw/services/initial_attestation/attest_token.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "Does it needed?",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 6
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4da413a1_325893f4",
+        "filename": "secure_fw/services/initial_attestation/attest_token.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "use simple line comment style\n/* */",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 3
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c5c4afd_fb147927",
+        "filename": "secure_fw/services/initial_attestation/attest_token.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "Block comment:\n/*\n *\n */",
+      "range": {
+        "startLine": 102,
+        "startChar": 7,
+        "endLine": 103,
+        "endChar": 8
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abb011de_066543fc",
+        "filename": "secure_fw/services/initial_attestation/attest_token.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "use simple line comment style in all similar occurance\n/* */",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 3
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "87e9910f_ba7ee8ae",
+        "filename": "secure_fw/services/initial_attestation/attest_token.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "Pls use block comment style in all similar occurance",
+      "range": {
+        "startLine": 195,
+        "startChar": 5,
+        "endLine": 197,
+        "endChar": 7
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b18abf07_22a0d6d9",
+        "filename": "secure_fw/services/initial_attestation/attest_token.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "capital letter: _H__",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 26
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f575dbe5_86867ea1",
+        "filename": "secure_fw/services/initial_attestation/attest_token.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "unnecessary empty line",
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b3d07a1_6f96ab74",
+        "filename": "secure_fw/services/initial_attestation/attest_token.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "unnecessary empty lines",
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d894a78b_f8e7e25d",
+        "filename": "secure_fw/services/initial_attestation/attest_token.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "unnecessary empty lines",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 0
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6342566c_960ecf35",
+        "filename": "secure_fw/services/initial_attestation/attest_token.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "capital letter: _H__",
+      "range": {
+        "startLine": 212,
+        "startChar": 7,
+        "endLine": 212,
+        "endChar": 31
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc86ade5_3db870db",
+        "filename": "secure_fw/services/initial_attestation/eat_attest_defines.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "I think we can remove this file. Defines are present in attestaion_core.c and used only there.\nOr we can move those defines here.",
+      "range": {
+        "startLine": 2,
+        "startChar": 15,
+        "endLine": 3,
+        "endChar": 2
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8580e39_eb1af6f0",
+        "filename": "secure_fw/services/initial_attestation/t_cose/inc/t_cose_common.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "Does it needed?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 3
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5df70383_4b932cbb",
+        "filename": "secure_fw/services/initial_attestation/t_cose/inc/t_cose_common.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "pls finalize.\n\nDo we indeed need all these internal errors? Can we shrink down the list?",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 6
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dbf9be72_a834c54e",
+        "filename": "secure_fw/services/initial_attestation/t_cose/inc/t_cose_common.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "unnecessary empty lines, there are other occurrence as well",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 0
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b34a720_c43fa277",
+        "filename": "secure_fw/services/initial_attestation/t_cose/inc/t_cose_common.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "block comment\n/*\n *\n */",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 15
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b7193b6_7589bd0f",
+        "filename": "secure_fw/services/initial_attestation/t_cose/inc/t_cose_sign1.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "unnecessary empty lines, there are other occurrence as well",
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e239f2a_0494fd3b",
+        "filename": "secure_fw/services/initial_attestation/t_cose/inc/t_cose_sign1.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "pls finalize",
+      "range": {
+        "startLine": 47,
+        "startChar": 23,
+        "endLine": 47,
+        "endChar": 30
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ecef0318_2bba1226",
+        "filename": "secure_fw/services/initial_attestation/t_cose/inc/t_cose_sign1.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "include stdbool.h to have self-contained files",
+      "range": {
+        "startLine": 80,
+        "startChar": 36,
+        "endLine": 80,
+        "endChar": 40
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e576923b_d6be831b",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_crypto.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "Because this is the header file which expose the API which must be ported, therefore please document all function in doxygen style.",
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e478eaa_3ad48fe2",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_crypto.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "Does it needed?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 3
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a87fa03a_393df195",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_crypto.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "block comment",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 3
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ded7436_7869a4b1",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_crypto.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "How to report error? t_cose_crypto_hahs does not contain any error field.",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 5
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c695a8d_19d0e1a8",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_defines.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "Block comment",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 3
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e0505114_6790b060",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_defines.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "unnecessary empty lines, several occurrence in this file",
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71628f83_a0a41d6b",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_defines.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "Block comment",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 3
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "721a62c1_7f5e222f",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "missing asterisk",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 4,
+        "endChar": 6
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2630a462_1494ec5c",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "Does it needed?",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 3
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bc28013_d86ea85c",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "Pls add doxygen style documentation to the functions in this file.",
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3eea6284_eb7af412",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_util.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "copy paste?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 19
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "670f04f9_b9e194f9",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_util.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "Does it needed?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 3
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db000f66_caa14016",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_util.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "Pls. document functions in the file in doxygen style.",
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46ae4d33_f138f5d5",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_util.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "Block comment",
+      "range": {
+        "startLine": 141,
+        "startChar": 5,
+        "endLine": 147,
+        "endChar": 7
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe7c1d51_33e935dc",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_util.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "copy paste?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 19
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "160862b3_1cb38fba",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_util.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "capital letters __T_COSE_UTIL_H__",
+      "range": {
+        "startLine": 14,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 21
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c35f18ad_f7a63dae",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_util.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "Pls add doxygen style documentation to these functions",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 54
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5695d397_ce798c70",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_util.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "capital letters",
+      "range": {
+        "startLine": 29,
+        "startChar": 7,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2cab7769_082ea3c0",
+        "filename": "secure_fw/services/initial_attestation/useful_buf.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "Does it needed?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 3
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e0da7304_bd4a40ff",
+        "filename": "test/suites/attestation/non_secure/t_cose/inc/t_cose_common.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "It would better to move the t_cose folder in the sttestation test root:\ntest/suites/attestation/t_cose\n\nand also move the other files to here:\ntest/suites/attestation\n\nTest cases will be executed on secure and non-secure side as well.",
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab0e94b8_a66ddd06",
+        "filename": "test/suites/attestation/non_secure/t_cose/inc/t_cose_common.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "same comments then same file in t_cose folder",
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "62285912_3593a08a",
+        "filename": "test/suites/attestation/non_secure/t_cose/inc/t_cose_sign1_verify.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "copy paste",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 2
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1d4855bf_981d811e",
+        "filename": "test/suites/attestation/non_secure/t_cose/inc/t_cose_sign1_verify.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "Does it needed?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 3
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f653019_311e3a8f",
+        "filename": "test/suites/attestation/non_secure/t_cose/inc/t_cose_sign1_verify.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "pls documnet in doxygen stlye",
+      "range": {
+        "startLine": 31,
+        "startChar": 18,
+        "endLine": 31,
+        "endChar": 37
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d865c98_964cb611",
+        "filename": "test/suites/attestation/non_secure/t_cose/src/t_cose_crypto.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "same comments then same file in t_cose folder",
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "723d7b59_45489e7f",
+        "filename": "test/suites/attestation/non_secure/t_cose/src/t_cose_defines.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "same comments then same file in t_cose folder",
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9437105e_cc6ca1cb",
+        "filename": "test/suites/attestation/non_secure/t_cose/src/t_cose_sign1_verify.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "copy paste",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 2
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "789f6760_45aabcd4",
+        "filename": "test/suites/attestation/non_secure/t_cose/src/t_cose_sign1_verify.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "include stdbool.h and stdint.h to have self-contained files",
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b26be25_02999125",
+        "filename": "test/suites/attestation/non_secure/t_cose/src/t_cose_sign1_verify.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "Does it needed?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 1
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "912511e0_94f263e2",
+        "filename": "test/suites/attestation/non_secure/t_cose/src/t_cose_sign1_verify.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "pls. document the functions in this file in doxygen style",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 33
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f775939_6f8e7ce2",
+        "filename": "test/suites/attestation/non_secure/t_cose/src/t_cose_sign1_verify.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "unnecessary empty lines",
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fef23072_75bcac38",
+        "filename": "test/suites/attestation/non_secure/t_cose/src/t_cose_sign1_verify.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "/* */",
+      "range": {
+        "startLine": 209,
+        "startChar": 8,
+        "endLine": 209,
+        "endChar": 11
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cdeb73c_1b4913c6",
+        "filename": "test/suites/attestation/non_secure/t_cose/src/t_cose_util.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "same comments then same file in t_cose folder",
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91b06fdb_f4ac4791",
+        "filename": "test/suites/attestation/non_secure/t_cose/src/t_cose_util.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "same comments then same file in t_cose folder",
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d296adca_83d91be8",
+        "filename": "test/suites/attestation/non_secure/token_main.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "I think this file is not needed",
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1093e17d_18eb1cfe",
+        "filename": "test/suites/attestation/non_secure/token_main.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "I think this file is not needed",
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a831b9d_bab5f4af",
+        "filename": "test/suites/attestation/non_secure/token_test.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "pls check this change, would be better to call the PSA API:\nhttps://review.trustedfirmware.org/#/c/trusted-firmware-m/+/531/",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 21
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "242631c8_3c430c50",
+        "filename": "test/suites/attestation/non_secure/token_test.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "pls create it according to the key values in arm range.\nnonce: -75008",
+      "range": {
+        "startLine": 55,
+        "startChar": 22,
+        "endLine": 55,
+        "endChar": 48
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc5b0c52_774d50af",
+        "filename": "test/suites/attestation/non_secure/token_test.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "Please add a description what the test cases are meant for.",
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6c45fcac_68bc486d",
+        "filename": "test/suites/attestation/non_secure/useful_buf.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:34:38Z",
+      "side": 1,
+      "message": "same comments then same file",
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
