@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3c0117f_3158d5a5",
+        "filename": "test/suites/qcbor/non_secure/qcbor_ns_testsuite.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-01-31T12:18:59Z",
+      "side": 1,
+      "message": "Typo. Probably \"two types\"?",
+      "range": {
+        "startLine": 15,
+        "startChar": 13,
+        "endLine": 15,
+        "endChar": 20
+      },
+      "revId": "eb69a79fb1aeba3c943bd0fd6914fb1ce9ef2af6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38a45ca0_c5bb21a9",
+        "filename": "test/suites/qcbor/non_secure/qcbor_ns_testsuite.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-01-31T12:18:59Z",
+      "side": 1,
+      "message": "Suggest adding: This configuration disables all tests with a long execution time to speed up development.",
+      "revId": "eb69a79fb1aeba3c943bd0fd6914fb1ce9ef2af6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
