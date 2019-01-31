@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d1bdce0d_38d4a2d2",
+        "filename": "secure_fw/services/initial_attestation/attestation_crypto_stub.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:36:59Z",
+      "side": 1,
+      "message": "Added",
+      "parentUuid": "f2cbf6bd_98387a7f",
+      "range": {
+        "startLine": 14,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 7
+      },
+      "revId": "30eb4eb0a0b11254db78cefba1465e90299d277b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c2f0337_400f0fc9",
         "filename": "secure_fw/services/initial_attestation/attestation_crypto_stub.c",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5dc3b51a_eb556284",
+        "filename": "secure_fw/services/initial_attestation/attestation_crypto_stub.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:36:59Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "7c2f0337_400f0fc9",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 4
+      },
+      "revId": "30eb4eb0a0b11254db78cefba1465e90299d277b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62b27302_31f4d1a8",
         "filename": "secure_fw/services/initial_attestation/attestation_crypto_stub.c",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2019-01-31T17:12:47Z",
       "side": 1,
       "message": "Not needed",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 4
+      },
+      "revId": "30eb4eb0a0b11254db78cefba1465e90299d277b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4331e085_c2c4d1e2",
+        "filename": "secure_fw/services/initial_attestation/attestation_crypto_stub.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-01-31T21:36:59Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "62b27302_31f4d1a8",
       "range": {
         "startLine": 78,
         "startChar": 0,
