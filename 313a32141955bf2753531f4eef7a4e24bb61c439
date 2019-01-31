@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "db6b0698_e3cb93f1",
+        "filename": "test/suites/crypto/non_secure/crypto_ns_interface_testsuite.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-01-31T21:18:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d4c84b3_615e3e94",
+      "range": {
+        "startLine": 396,
+        "startChar": 15,
+        "endLine": 396,
+        "endChar": 23
+      },
+      "revId": "313a32141955bf2753531f4eef7a4e24bb61c439",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60883e9d_3037a9b1",
         "filename": "test/suites/crypto/non_secure/crypto_ns_interface_testsuite.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-01-31T14:08:55Z",
       "side": 1,
       "message": "We should use the TF-M abstracted version instead the stdlib one.",
+      "range": {
+        "startLine": 409,
+        "startChar": 4,
+        "endLine": 409,
+        "endChar": 10
+      },
+      "revId": "313a32141955bf2753531f4eef7a4e24bb61c439",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "695ab893_81750b79",
+        "filename": "test/suites/crypto/non_secure/crypto_ns_interface_testsuite.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-01-31T21:18:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60883e9d_3037a9b1",
       "range": {
         "startLine": 409,
         "startChar": 4,
