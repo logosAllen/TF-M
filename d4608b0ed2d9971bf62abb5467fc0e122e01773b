@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22d069d7_92f96fed",
+        "filename": "interface/include/tfm_crypto_veneers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-01-31T14:19:01Z",
+      "side": 1,
+      "message": "This line is bigger than 80 characters",
+      "range": {
+        "startLine": 360,
+        "startChar": 65,
+        "endLine": 360,
+        "endChar": 84
+      },
+      "revId": "d4608b0ed2d9971bf62abb5467fc0e122e01773b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "559217a5_fca6973e",
+        "filename": "secure_fw/services/crypto/crypto_engine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-01-31T14:19:01Z",
+      "side": 1,
+      "message": "The list of input and output parameters in incorrect.",
+      "range": {
+        "startLine": 309,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 54
+      },
+      "revId": "d4608b0ed2d9971bf62abb5467fc0e122e01773b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90185ce9_dffa64c4",
+        "filename": "secure_fw/services/crypto/crypto_engine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-01-31T14:19:01Z",
+      "side": 1,
+      "message": "The list of input and output parameters in incorrect.",
+      "range": {
+        "startLine": 330,
+        "startChar": 0,
+        "endLine": 331,
+        "endChar": 54
+      },
+      "revId": "d4608b0ed2d9971bf62abb5467fc0e122e01773b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b068fa2e_e4afb93b",
+        "filename": "secure_fw/services/crypto/crypto_wrappers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-01-31T14:19:01Z",
+      "side": 1,
+      "message": "Lines are bigger than 80 characters.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 81
+      },
+      "revId": "d4608b0ed2d9971bf62abb5467fc0e122e01773b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e522548f_f1241ebb",
+        "filename": "secure_fw/services/crypto/crypto_wrappers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-01-31T14:19:01Z",
+      "side": 1,
+      "message": "Lines are bigger than 80 characters.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 80
+      },
+      "revId": "d4608b0ed2d9971bf62abb5467fc0e122e01773b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e77aa2e3_1f501a5e",
+        "filename": "test/suites/crypto/non_secure/crypto_ns_interface_testsuite.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-01-31T14:19:01Z",
+      "side": 1,
+      "message": "This can be optimized as follows:\n\nif (status \u003d\u003d PSA_ERROR_NOT_SUPPORTED) {\n    TEST_FAIL(\"Algorithm NOT SUPPORTED by the implementation\");\n} else {\n    TEST_FAIL(\"Error performing AEAD decryption\");\n}\n\ngoto destroy_key_aead;",
+      "range": {
+        "startLine": 860,
+        "startChar": 0,
+        "endLine": 866,
+        "endChar": 30
+      },
+      "revId": "d4608b0ed2d9971bf62abb5467fc0e122e01773b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
