@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "af71c261_263b299f",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-01-31T21:16:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2884f679_9659356e",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 24
+      },
+      "revId": "f534ee773cbf6483b815009e1e1579fdaa908993",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c1df0c8_b4307bfb",
         "filename": "interface/src/tfm_crypto_api.c",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1b0fe090_21708b71",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-01-31T21:16:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c1df0c8_b4307bfb",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 27
+      },
+      "revId": "f534ee773cbf6483b815009e1e1579fdaa908993",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b3915a7_bfbac65a",
         "filename": "interface/src/tfm_crypto_api.c",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2019-01-31T14:36:50Z",
       "side": 1,
       "message": "Should the return value be checked in this case? Which alg value is returned in case of error? I think the alg value has to be set by default to a known value in case of error.",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 11
+      },
+      "revId": "f534ee773cbf6483b815009e1e1579fdaa908993",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6c08c91e_fa9bb920",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-01-31T21:16:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b3915a7_bfbac65a",
       "range": {
         "startLine": 129,
         "startChar": 4,
