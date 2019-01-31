@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39408326_a690c861",
+        "filename": "interface/include/tfm_crypto_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-01-31T14:47:04Z",
+      "side": 1,
+      "message": "This line is bigger than 80 characters.",
+      "range": {
+        "startLine": 89,
+        "startChar": 63,
+        "endLine": 89,
+        "endChar": 82
+      },
+      "revId": "3844c301e478d6088952cbde600d87ed8d78224b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0db540d5_5d62dc31",
+        "filename": "platform/ext/common/tfm_mbedtls_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-01-31T14:47:04Z",
+      "side": 1,
+      "message": "2019?",
+      "range": {
+        "startLine": 10,
+        "startChar": 23,
+        "endLine": 10,
+        "endChar": 27
+      },
+      "revId": "3844c301e478d6088952cbde600d87ed8d78224b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
