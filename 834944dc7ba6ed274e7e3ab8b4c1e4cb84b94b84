@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f738461c_e29cb357",
+        "filename": "secure_fw/services/secure_storage/CMakeLists.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-02-01T16:38:08Z",
+      "side": 1,
+      "message": "Why is this commented out instead of being removed?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 58
+      },
+      "revId": "834944dc7ba6ed274e7e3ab8b4c1e4cb84b94b84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae980b0a_582d2adc",
+        "filename": "secure_fw/services/secure_storage/CMakeLists.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-02-01T16:38:08Z",
+      "side": 1,
+      "message": "Same comment",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 6
+      },
+      "revId": "834944dc7ba6ed274e7e3ab8b4c1e4cb84b94b84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69f472f5_6d7801cb",
+        "filename": "secure_fw/services/secure_storage/CMakeLists.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-02-01T16:38:08Z",
+      "side": 1,
+      "message": "Same comment",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 61
+      },
+      "revId": "834944dc7ba6ed274e7e3ab8b4c1e4cb84b94b84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "661f34f2_4537fb53",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_secure_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-02-01T16:38:08Z",
+      "side": 1,
+      "message": "Why passing a pointer instead of returning the value that we need to return, directly?",
+      "range": {
+        "startLine": 86,
+        "startChar": 10,
+        "endLine": 86,
+        "endChar": 36
+      },
+      "revId": "834944dc7ba6ed274e7e3ab8b4c1e4cb84b94b84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
