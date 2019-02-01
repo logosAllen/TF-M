@@ -119,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "347c7044_ec85e538",
+        "filename": "platform/include/tfm_plat_crypto_keys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-01T00:46:04Z",
+      "side": 1,
+      "message": "The good new is that psa/crypto.h is also based on http://www.secg.org/sec1-v2.pdf so no one has to do any math to rearrange the bytes of the x, y and private key.\n\nIt seems you can store either a public key or a key pair in a key handle. You can\u0027t just store a private key. That means you are always storing the public key when you store the private key. I am basing this on what I see in crypto_values.h and other things in the header files.\n\nI assume that psa_export_key() only outputs private keys for EC key pairs. If it where to output both the private key and the public key, it would have to use some ASN.1 formatting because it can only output one blob. Also, some of the comments would not be correct.  This is not very clear from the documentation and should be confirmed. Maybe an issue should be filed in GitHub for clarification.\n\nAssuming psa_export_key() only outputs the private key, it seems it can be used directly at the priv_key parameter for this structure as it seems like it will be in the right format.\n\nThen, separately, psa_export_pub_key() is called to get the public key. It is a blob that contains the x and y and has to be parsed. This seems pretty easy as it is pretty much a concatenation of the byte 0x04, the x and the y.\n\nWhat is even more confusing is that there is only one psa_import_pub_key() function, not the two that export has: psa_export_key() and psa_export_pub_key(). \n\nFor the record, RFC 3279 and 5480 define the ASN.1 format of an EC public key. RFC 5915 defines the ASN.1 format for an EC private key (which may contain a public key). They all references http://www.secg.org/sec1-v2.pdf.",
+      "parentUuid": "390222a8_fb355c65",
+      "revId": "01ed02ccec6e4c345e70cfc13fc2d54c2e1dac2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c32ac728_cd54bd35",
         "filename": "platform/include/tfm_plat_crypto_keys.h",
         "patchSetId": 2
@@ -189,6 +207,24 @@
     },
     {
       "key": {
+        "uuid": "0e3b4783_6506e017",
+        "filename": "platform/include/tfm_plat_crypto_keys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-01T00:46:04Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "cc807c6d_edf8bfcf",
+      "revId": "01ed02ccec6e4c345e70cfc13fc2d54c2e1dac2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "687148ed_5ff11706",
         "filename": "platform/include/tfm_plat_crypto_keys.h",
         "patchSetId": 2
@@ -253,6 +289,24 @@
       "side": 1,
       "message": "OK.  In our reference implementation the pub key x and y will be available.\n\nLater on we can handle that case when only priv key is available",
       "parentUuid": "d5bd91dd_9da5f55f",
+      "revId": "01ed02ccec6e4c345e70cfc13fc2d54c2e1dac2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15708d7c_5e5b95fd",
+        "filename": "platform/include/tfm_plat_crypto_keys.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-01T00:46:04Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "70eb1a08_b2d20f90",
       "revId": "01ed02ccec6e4c345e70cfc13fc2d54c2e1dac2e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
