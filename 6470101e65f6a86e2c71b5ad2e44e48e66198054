@@ -22,6 +22,30 @@
       "revId": "6470101e65f6a86e2c71b5ad2e44e48e66198054",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c4427b7_c502d383",
+        "filename": "secure_fw/services/secure_storage/tfm_protected_storage.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-02-01T11:13:52Z",
+      "side": 1,
+      "message": "This function is used to expose to the client (NS or S) the current PSA PS functions supported by SST. The function body will not change, but the value will change as soon as SST supports the extended PSA PS APIs.\nThis SST service functions implements psa_ps_get_support function define in\nhttps://review.trustedfirmware.org/#/c/trusted-firmware-m/+/564/2/interface/include/psa_protected_storage.h@225\n\nI\u0027ll add a comment to clarify it.",
+      "parentUuid": "685a63c8_826d6752",
+      "range": {
+        "startLine": 206,
+        "startChar": 4,
+        "endLine": 206,
+        "endChar": 23
+      },
+      "revId": "6470101e65f6a86e2c71b5ad2e44e48e66198054",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
