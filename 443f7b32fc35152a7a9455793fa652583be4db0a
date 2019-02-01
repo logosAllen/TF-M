@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "583dbcf2_477e2270",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-01T16:50:55Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "ea05f203_7e3387c5",
+      "revId": "443f7b32fc35152a7a9455793fa652583be4db0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcea917b_a1c91121",
         "filename": "secure_fw/CMakeLists.txt",
         "patchSetId": 7
@@ -30,6 +48,30 @@
       "writtenOn": "2019-02-01T15:16:14Z",
       "side": 1,
       "message": "If a project A depends on a library, then projects depending on A will also depend on it. And this is automatically handled by cmake, so there is no need to add tfm_qcbor here.",
+      "range": {
+        "startLine": 164,
+        "startChar": 83,
+        "endLine": 164,
+        "endChar": 103
+      },
+      "revId": "443f7b32fc35152a7a9455793fa652583be4db0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73392280_1b7ab271",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-01T16:50:55Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "fcea917b_a1c91121",
       "range": {
         "startLine": 164,
         "startChar": 83,
