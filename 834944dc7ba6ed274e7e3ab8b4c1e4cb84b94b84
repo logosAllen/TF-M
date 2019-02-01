@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0006afb1_ed2a96c7",
+        "filename": "secure_fw/services/secure_storage/CMakeLists.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-02-01T17:22:46Z",
+      "side": 1,
+      "message": "The alignment work is split in 2 patches. This first patch does not update the commented SST files. So, in order to compile the TF-M code, those files are skipped. In the second patch, which updates those SST files, those comments are removed. Please, see below the link to the 2nd patch.\nhttps://review.trustedfirmware.org/#/c/trusted-firmware-m/+/566/2/secure_fw/services/secure_storage/CMakeLists.inc",
+      "parentUuid": "f738461c_e29cb357",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 58
+      },
+      "revId": "834944dc7ba6ed274e7e3ab8b4c1e4cb84b94b84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae980b0a_582d2adc",
         "filename": "secure_fw/services/secure_storage/CMakeLists.inc",
         "patchSetId": 2
