@@ -22,6 +22,30 @@
       "revId": "a704013a2730d96444a04acf5aceefbd65efe301",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9b12a6e_7aaf3142",
+        "filename": "platform/include/tfm_attest_hal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-01T16:46:46Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "ddc7933b_9455e15a",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "a704013a2730d96444a04acf5aceefbd65efe301",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
