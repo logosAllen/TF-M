@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9460f62_61b1f263",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-02-01T18:57:18Z",
+      "side": 1,
+      "message": "entries",
+      "range": {
+        "startLine": 56,
+        "startChar": 41,
+        "endLine": 56,
+        "endChar": 46
+      },
+      "revId": "533c27bee052da6d79c3e8a9ef4168e0519a73a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c67dc6e5_148b3c33",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-02-01T18:57:18Z",
+      "side": 1,
+      "message": "belong",
+      "range": {
+        "startLine": 57,
+        "startChar": 29,
+        "endLine": 57,
+        "endChar": 36
+      },
+      "revId": "533c27bee052da6d79c3e8a9ef4168e0519a73a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ccde72f_da68bcf4",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-02-01T18:57:18Z",
+      "side": 1,
+      "message": "This assumes byte-sized pointer arithmetic, so best to have tlv_end as a uint8_t *. Would also avoid the cast. Same applies to tlv_curr",
+      "range": {
+        "startLine": 89,
+        "startChar": 26,
+        "endLine": 89,
+        "endChar": 63
+      },
+      "revId": "533c27bee052da6d79c3e8a9ef4168e0519a73a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ebf35a2_a3897fe9",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-02-01T18:57:18Z",
+      "side": 1,
+      "message": "this could be combined into line 97 instead of assigning twice",
+      "range": {
+        "startLine": 95,
+        "startChar": 6,
+        "endLine": 95,
+        "endChar": 41
+      },
+      "revId": "533c27bee052da6d79c3e8a9ef4168e0519a73a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
