@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "947d13c3_e7b64dcd",
+        "filename": "platform/ext/target/musca_b1/dummy_crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-01T11:10:22Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "66c73825_6f2aa430",
+      "revId": "0bcf3ab78abd65559bb97e91bcb50865f3781417",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43b692ee_74181a6a",
         "filename": "platform/ext/target/musca_b1/dummy_crypto_keys.c",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2019-02-01T00:46:04Z",
       "side": 1,
       "message": "Why not just memcpy()?",
+      "revId": "0bcf3ab78abd65559bb97e91bcb50865f3781417",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82375007_3f87c90c",
+        "filename": "platform/ext/target/musca_b1/dummy_crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-01T11:10:22Z",
+      "side": 1,
+      "message": "Please check this commit:\nhttps://review.trustedfirmware.org/#/c/trusted-firmware-m/+/375/\n\nWe just avoid to rely on C lib where we can. I aware that QCBOR and t_cose use it, but it was accepted at the beginning.",
+      "parentUuid": "43b692ee_74181a6a",
       "revId": "0bcf3ab78abd65559bb97e91bcb50865f3781417",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
