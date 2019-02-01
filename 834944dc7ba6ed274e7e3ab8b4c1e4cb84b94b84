@@ -115,6 +115,30 @@
       "revId": "834944dc7ba6ed274e7e3ab8b4c1e4cb84b94b84",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb51e7c9_9d1a421d",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_secure_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-02-01T17:09:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afd9d783_20cc6763",
+      "range": {
+        "startLine": 86,
+        "startChar": 10,
+        "endLine": 86,
+        "endChar": 36
+      },
+      "revId": "834944dc7ba6ed274e7e3ab8b4c1e4cb84b94b84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
