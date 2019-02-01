@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a8d77bc_05b2ad28",
+        "filename": "bl2/include/tfm_boot_status.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-02-01T17:34:05Z",
+      "side": 1,
+      "message": "Please could you add a comment saying something along the lines of \"The structure of tlv_type\". When I first read this I thought it was a header containing lots of different entries",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 3
+      },
+      "revId": "ff1c750cdd8521da1f5b59fcaf9dda29bc5f6afe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40f7ef06_263556ec",
+        "filename": "bl2/include/tfm_boot_status.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-02-01T17:34:05Z",
+      "side": 1,
+      "message": "Best to put brackets around macro parameters to avoid operator precedence issues. Same comment applies to others in this file",
+      "range": {
+        "startLine": 127,
+        "startChar": 11,
+        "endLine": 127,
+        "endChar": 16
+      },
+      "revId": "ff1c750cdd8521da1f5b59fcaf9dda29bc5f6afe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
