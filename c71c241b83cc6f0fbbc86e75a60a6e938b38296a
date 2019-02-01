@@ -22,6 +22,30 @@
       "revId": "c71c241b83cc6f0fbbc86e75a60a6e938b38296a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8ac165f_b8054eb6",
+        "filename": "test/suites/crypto/non_secure/crypto_ns_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-02-01T16:52:34Z",
+      "side": 1,
+      "message": "This test suite is NS, so the TF-M versions aren\u0027t available",
+      "parentUuid": "305623f8_157e72b0",
+      "range": {
+        "startLine": 408,
+        "startChar": 4,
+        "endLine": 408,
+        "endChar": 10
+      },
+      "revId": "c71c241b83cc6f0fbbc86e75a60a6e938b38296a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
