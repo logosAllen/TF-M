@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "685a63c8_826d6752",
+        "filename": "secure_fw/services/secure_storage/tfm_protected_storage.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-02-01T11:04:30Z",
+      "side": 1,
+      "message": "A comment here would help understand why we need an entire function just to set this pointer to 0, if there\u0027s more work to be done here, etc",
+      "range": {
+        "startLine": 206,
+        "startChar": 4,
+        "endLine": 206,
+        "endChar": 23
+      },
+      "revId": "6470101e65f6a86e2c71b5ad2e44e48e66198054",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
