@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ed0b6f57_8ef5fdc6",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-04T22:31:09Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "2d827141_ac059fd1",
+      "range": {
+        "startLine": 203,
+        "startChar": 3,
+        "endLine": 208,
+        "endChar": 33
+      },
+      "revId": "11b06b416339ccedb0d136feb87e6436064e4ee9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "48980e78_8994a451",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 8
@@ -36,6 +60,30 @@
       "writtenOn": "2019-02-04T17:41:17Z",
       "side": 1,
       "message": "could be simplified to `if (found !\u003d 1) { break; }` and then `return found` on line 243",
+      "range": {
+        "startLine": 230,
+        "startChar": 8,
+        "endLine": 234,
+        "endChar": 9
+      },
+      "revId": "11b06b416339ccedb0d136feb87e6436064e4ee9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e76c5cab_1f966f3c",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-04T22:31:09Z",
+      "side": 1,
+      "message": "Indeed. Fixed",
+      "parentUuid": "48980e78_8994a451",
       "range": {
         "startLine": 230,
         "startChar": 8,
