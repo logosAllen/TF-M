@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eed500d9_9efbd999",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-04T10:54:02Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "b9460f62_61b1f263",
+      "range": {
+        "startLine": 56,
+        "startChar": 41,
+        "endLine": 56,
+        "endChar": 46
+      },
+      "revId": "533c27bee052da6d79c3e8a9ef4168e0519a73a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c67dc6e5_148b3c33",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 9
@@ -36,6 +60,30 @@
       "writtenOn": "2019-02-01T18:57:18Z",
       "side": 1,
       "message": "belong",
+      "range": {
+        "startLine": 57,
+        "startChar": 29,
+        "endLine": 57,
+        "endChar": 36
+      },
+      "revId": "533c27bee052da6d79c3e8a9ef4168e0519a73a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01773c12_f17403da",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-04T10:54:02Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "c67dc6e5_148b3c33",
       "range": {
         "startLine": 57,
         "startChar": 29,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "617502c6_0708f57c",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-04T10:54:02Z",
+      "side": 1,
+      "message": "fixed, tl_end, tlv_curr was changed to uint8_t *",
+      "parentUuid": "dcff3f1b_484df761",
+      "range": {
+        "startLine": 76,
+        "startChar": 40,
+        "endLine": 76,
+        "endChar": 58
+      },
+      "revId": "533c27bee052da6d79c3e8a9ef4168e0519a73a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ccde72f_da68bcf4",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 9
@@ -105,6 +177,30 @@
       "writtenOn": "2019-02-01T18:57:18Z",
       "side": 1,
       "message": "This assumes byte-sized pointer arithmetic, so best to have tlv_end as a uint8_t *. Would also avoid the cast. Same applies to tlv_curr",
+      "range": {
+        "startLine": 89,
+        "startChar": 26,
+        "endLine": 89,
+        "endChar": 63
+      },
+      "revId": "533c27bee052da6d79c3e8a9ef4168e0519a73a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aa71f37_220a0397",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-04T10:54:02Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "3ccde72f_da68bcf4",
       "range": {
         "startLine": 89,
         "startChar": 26,
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "2c73caaa_bcdb12e2",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-04T10:54:02Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "7ebf35a2_a3897fe9",
+      "range": {
+        "startLine": 95,
+        "startChar": 6,
+        "endLine": 95,
+        "endChar": 41
+      },
+      "revId": "533c27bee052da6d79c3e8a9ef4168e0519a73a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "11e93c0c_b35f74a3",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 9
@@ -163,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "d6aee009_0c128d87",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-04T10:54:02Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "11e93c0c_b35f74a3",
+      "range": {
+        "startLine": 256,
+        "startChar": 16,
+        "endLine": 256,
+        "endChar": 21
+      },
+      "revId": "533c27bee052da6d79c3e8a9ef4168e0519a73a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b7c3cac9_ecefacee",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 9
@@ -174,6 +318,30 @@
       "writtenOn": "2019-02-01T22:18:22Z",
       "side": 1,
       "message": "Same here as while (found \u003d\u003d 1);",
+      "range": {
+        "startLine": 284,
+        "startChar": 17,
+        "endLine": 284,
+        "endChar": 23
+      },
+      "revId": "533c27bee052da6d79c3e8a9ef4168e0519a73a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92e92b1b_ac2e227f",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-04T10:54:02Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "b7c3cac9_ecefacee",
       "range": {
         "startLine": 284,
         "startChar": 17,
