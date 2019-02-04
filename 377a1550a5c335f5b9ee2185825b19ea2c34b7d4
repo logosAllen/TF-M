@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "be2f7a19_3bb13bc0",
+        "filename": "secure_fw/services/crypto/crypto_alloc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-02-04T13:30:28Z",
+      "side": 1,
+      "message": "Agreed. I think it would be better to push this change in a separate patch as this one is not directly related to fix this issue. But I will raise a new ticket and push a separate patch for this improvement.",
+      "parentUuid": "59586a0a_ea184a53",
+      "range": {
+        "startLine": 122,
+        "startChar": 22,
+        "endLine": 122,
+        "endChar": 49
+      },
+      "revId": "377a1550a5c335f5b9ee2185825b19ea2c34b7d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "798cd03e_0f8e08d4",
         "filename": "secure_fw/services/crypto/crypto_cipher.c",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2019-02-04T12:38:15Z",
       "side": 1,
       "message": "since operation pointer is passed from the NSPE, there is no guarantee about alignment of the pointer. If the operation pointer is not aligned to structure size, the pointer dereferencing would result in \u0027misaligned access fault\u0027.",
+      "range": {
+        "startLine": 219,
+        "startChar": 38,
+        "endLine": 219,
+        "endChar": 47
+      },
+      "revId": "377a1550a5c335f5b9ee2185825b19ea2c34b7d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1a07bef_cbb3fdef",
+        "filename": "secure_fw/services/crypto/crypto_cipher.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-02-04T13:30:28Z",
+      "side": 1,
+      "message": "The operation pointer points to a struct. As per the C standard, the alignment of the structure is imposed by the highest requirement in the fields of the struct. In this particular case, the struct has a single field \"handle\", which is uint32_t requiring 4-byte alignment, hence the compiler will always align the structures to a 4-byte boundaries. As a result I don\u0027t think there can be cases where the pointer here dereferenced is not aligned to 4-bytes boundaries. A check on the alignment of this pointer would be redundant.",
+      "parentUuid": "798cd03e_0f8e08d4",
       "range": {
         "startLine": 219,
         "startChar": 38,
