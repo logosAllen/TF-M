@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93f169be_58b04d60",
+        "filename": "test/suites/sst/CMakeLists.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-02-04T14:24:07Z",
+      "side": 1,
+      "message": "this line could be combined with line 30",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 98
+      },
+      "revId": "951c914f8ed27bd0d387818acbb1291f4d988045",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca250ad0_5c182249",
+        "filename": "test/suites/sst/non_secure/sst_ns_tests.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-02-04T14:24:07Z",
+      "side": 1,
+      "message": "I think this should be deleted too",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 73
+      },
+      "revId": "951c914f8ed27bd0d387818acbb1291f4d988045",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
