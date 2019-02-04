@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6be414b5_c5a8b35f",
+        "filename": "test/suites/sst/secure/sst_rollback_protection_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-02-04T14:17:07Z",
+      "side": 1,
+      "message": "should be READ_DATA, applies to others in the file too",
+      "range": {
+        "startLine": 116,
+        "startChar": 33,
+        "endLine": 116,
+        "endChar": 44
+      },
+      "revId": "c93aef30568047949fced362d97f96dd4ffe454e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
