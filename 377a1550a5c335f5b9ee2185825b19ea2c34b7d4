@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "8fbacfc4_2a790495",
+        "filename": "secure_fw/services/crypto/crypto_alloc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2019-02-04T15:33:04Z",
+      "side": 1,
+      "message": "Okay",
+      "parentUuid": "be2f7a19_3bb13bc0",
+      "range": {
+        "startLine": 122,
+        "startChar": 22,
+        "endLine": 122,
+        "endChar": 49
+      },
+      "revId": "377a1550a5c335f5b9ee2185825b19ea2c34b7d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "798cd03e_0f8e08d4",
         "filename": "secure_fw/services/crypto/crypto_cipher.c",
         "patchSetId": 4
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "On the other hand, if you\u0027re considering this under the point of view of a possible denial of service attack where the value of the pointer gets hijacked before being sent to the S world, I agree that this would result in a denial of service attack causing a fault. I will address this in a separate patch though as it\u0027s not strictly related to this change.",
       "parentUuid": "d1a07bef_cbb3fdef",
+      "range": {
+        "startLine": 219,
+        "startChar": 38,
+        "endLine": 219,
+        "endChar": 47
+      },
+      "revId": "377a1550a5c335f5b9ee2185825b19ea2c34b7d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bf2c844_2570098e",
+        "filename": "secure_fw/services/crypto/crypto_cipher.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2019-02-04T15:33:04Z",
+      "side": 1,
+      "message": "Yes, I am talking about scenario where NSPE maliciously (or accidentally) passes on a pointer that is not aligned to struct\u0027s alignment requirement.\n\nOkay to handle in another patch.",
+      "parentUuid": "86a06542_1eefe095",
       "range": {
         "startLine": 219,
         "startChar": 38,
