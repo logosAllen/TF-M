@@ -141,10 +141,12 @@ __attribute__((naked)) void SVC_Handler(void)
 #error "Unsupported ARM Architecture."
 #endif
 
-/* Include the definitions of the privileged IRQ handlers, and the declarations
- * of the unprivileged handlers.
+/* Include the definitions of the privileged IRQ handlers in case of library
+ * model
  */
+#ifndef TFM_PSA_API
 #include "tfm_secure_irq_handlers.inc"
+#endif
 
 uint32_t SVCHandler_main(uint32_t *svc_args, uint32_t lr, uint32_t *msp)
 {
