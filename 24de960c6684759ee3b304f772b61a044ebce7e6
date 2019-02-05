@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a9e5a3a_75b32f5e",
+        "filename": "interface/include/tfm_crypto_defs.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-02-05T18:42:13Z",
+      "side": 1,
+      "message": "Please remove this line from here and use the TFM_CRYPTO_MAX_KEY_LENGTH inside the crypto_key.c module",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 38
+      },
+      "revId": "24de960c6684759ee3b304f772b61a044ebce7e6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fe04a4e_fdcd8486",
+        "filename": "secure_fw/services/initial_attestation/attestation_key.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-02-05T18:42:13Z",
+      "side": 1,
+      "message": "When this function performs the registration of the key to the Crypto service? During TFM boot up? The main problem that I see here is that registering a key with a key slot permanently, may interfere in other scenarios, for example during the PSA API Compliance tests for Crypto.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 47
+      },
+      "revId": "24de960c6684759ee3b304f772b61a044ebce7e6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
