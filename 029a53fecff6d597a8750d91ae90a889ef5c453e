@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9b075e02_543bbf25",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-05T15:46:11Z",
+      "side": 1,
+      "message": "ok, replaced.",
+      "parentUuid": "6988e2c6_15d4017b",
+      "range": {
+        "startLine": 19,
+        "startChar": 39,
+        "endLine": 20,
+        "endChar": 56
+      },
+      "revId": "029a53fecff6d597a8750d91ae90a889ef5c453e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "166d5bf9_62e154c4",
         "filename": "docs/user_guides/services/tfm_attestation_integration_guide.md",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-02-05T08:50:30Z",
       "side": 1,
       "message": "Should it be  \"Optional, recommended claim.\" ?",
+      "range": {
+        "startLine": 69,
+        "startChar": 27,
+        "endLine": 69,
+        "endChar": 44
+      },
+      "revId": "029a53fecff6d597a8750d91ae90a889ef5c453e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8ee8f55_f37a3440",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-05T15:46:11Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "166d5bf9_62e154c4",
       "range": {
         "startLine": 69,
         "startChar": 27,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e1b28d00_dea831cc",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-05T15:46:11Z",
+      "side": 1,
+      "message": "added.",
+      "parentUuid": "75634bc3_78394e94",
+      "range": {
+        "startLine": 118,
+        "startChar": 19,
+        "endLine": 118,
+        "endChar": 40
+      },
+      "revId": "029a53fecff6d597a8750d91ae90a889ef5c453e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "258a465d_2856ce78",
         "filename": "docs/user_guides/services/tfm_attestation_integration_guide.md",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2019-02-05T08:50:30Z",
       "side": 1,
       "message": "Implements the secure API layer to allow other services in the secure domain to request functionalities from the Attestation service using the PSA API interface",
+      "range": {
+        "startLine": 140,
+        "startChar": 35,
+        "endLine": 141,
+        "endChar": 43
+      },
+      "revId": "029a53fecff6d597a8750d91ae90a889ef5c453e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87312c95_a4736a11",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-05T15:46:11Z",
+      "side": 1,
+      "message": "replaced",
+      "parentUuid": "258a465d_2856ce78",
       "range": {
         "startLine": 140,
         "startChar": 35,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "543fd9e2_8634a5f3",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-05T15:46:11Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "6b9c54f6_64cd2ffe",
+      "range": {
+        "startLine": 181,
+        "startChar": 27,
+        "endLine": 181,
+        "endChar": 37
+      },
+      "revId": "029a53fecff6d597a8750d91ae90a889ef5c453e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6ea8382d_4783a5ad",
         "filename": "docs/user_guides/services/tfm_attestation_integration_guide.md",
         "patchSetId": 1
@@ -128,6 +248,30 @@
       "writtenOn": "2019-02-05T08:50:30Z",
       "side": 1,
       "message": "System integrators?",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 19
+      },
+      "revId": "029a53fecff6d597a8750d91ae90a889ef5c453e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ba442a3_69c0ae3e",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-05T15:46:11Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "6ea8382d_4783a5ad",
       "range": {
         "startLine": 188,
         "startChar": 0,
@@ -186,6 +330,54 @@
     },
     {
       "key": {
+        "uuid": "18604be4_558bd5a1",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-05T15:46:11Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "89f5e867_767fa0fb",
+      "range": {
+        "startLine": 249,
+        "startChar": 17,
+        "endLine": 249,
+        "endChar": 27
+      },
+      "revId": "029a53fecff6d597a8750d91ae90a889ef5c453e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0324ec2_7bba4413",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-05T15:46:11Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "b6021cc7_2fa1fb05",
+      "range": {
+        "startLine": 249,
+        "startChar": 76,
+        "endLine": 249,
+        "endChar": 79
+      },
+      "revId": "029a53fecff6d597a8750d91ae90a889ef5c453e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "14738781_fc3b4b10",
         "filename": "docs/user_guides/services/tfm_attestation_integration_guide.md",
         "patchSetId": 1
@@ -197,6 +389,30 @@
       "writtenOn": "2019-02-05T08:50:30Z",
       "side": 1,
       "message": "of measuring",
+      "range": {
+        "startLine": 266,
+        "startChar": 8,
+        "endLine": 266,
+        "endChar": 18
+      },
+      "revId": "029a53fecff6d597a8750d91ae90a889ef5c453e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4eff872a_14b73536",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-05T15:46:11Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "14738781_fc3b4b10",
       "range": {
         "startLine": 266,
         "startChar": 8,
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "55e14d49_5ae63692",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-05T15:46:11Z",
+      "side": 1,
+      "message": "Replaced to_\n\"calculates the hash value of firmware images\"",
+      "parentUuid": "c866afcb_3b06d650",
+      "range": {
+        "startLine": 266,
+        "startChar": 52,
+        "endLine": 267,
+        "endChar": 6
+      },
+      "revId": "029a53fecff6d597a8750d91ae90a889ef5c453e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "75437f92_dab9b9e9",
         "filename": "docs/user_guides/services/tfm_attestation_integration_guide.md",
         "patchSetId": 1
@@ -243,6 +483,30 @@
       "writtenOn": "2019-02-05T08:50:30Z",
       "side": 1,
       "message": "do they really need to store also the public part?",
+      "range": {
+        "startLine": 329,
+        "startChar": 16,
+        "endLine": 329,
+        "endChar": 46
+      },
+      "revId": "029a53fecff6d597a8750d91ae90a889ef5c453e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a3a3cbc_f3d99aab",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-05T15:46:11Z",
+      "side": 1,
+      "message": "According to he COSE standard the key id is created based on the public key. The key id used to look up the the public key on the verification server to verify the signature.",
+      "parentUuid": "75437f92_dab9b9e9",
       "range": {
         "startLine": 329,
         "startChar": 16,
@@ -278,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "f5bc0a17_925d3f4a",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-05T15:46:11Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "f5d8274a_f2cae052",
+      "range": {
+        "startLine": 337,
+        "startChar": 8,
+        "endLine": 337,
+        "endChar": 27
+      },
+      "revId": "029a53fecff6d597a8750d91ae90a889ef5c453e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4dd1a04c_f62937f1",
         "filename": "docs/user_guides/services/tfm_attestation_integration_guide.md",
         "patchSetId": 1
@@ -301,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "54d38238_20782b9e",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-05T15:46:11Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "4dd1a04c_f62937f1",
+      "range": {
+        "startLine": 338,
+        "startChar": 3,
+        "endLine": 338,
+        "endChar": 11
+      },
+      "revId": "029a53fecff6d597a8750d91ae90a889ef5c453e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ec0d2d4d_2eb58fb8",
         "filename": "docs/user_guides/services/tfm_attestation_integration_guide.md",
         "patchSetId": 1
@@ -312,6 +624,30 @@
       "writtenOn": "2019-02-05T08:50:30Z",
       "side": 1,
       "message": "Better to omit as the attestaion service is not directly using the crypto library so this detail is not needed",
+      "range": {
+        "startLine": 339,
+        "startChar": 8,
+        "endLine": 339,
+        "endChar": 26
+      },
+      "revId": "029a53fecff6d597a8750d91ae90a889ef5c453e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f38b5fcb_a9e6eb4b",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-05T15:46:11Z",
+      "side": 1,
+      "message": "Currently it is using the hash functions and later will use also the psa_asymmetric_sign().",
+      "parentUuid": "ec0d2d4d_2eb58fb8",
       "range": {
         "startLine": 339,
         "startChar": 8,
