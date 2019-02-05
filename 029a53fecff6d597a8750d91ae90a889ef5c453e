@@ -657,6 +657,30 @@
       "revId": "029a53fecff6d597a8750d91ae90a889ef5c453e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b73c6fa_03168df5",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-02-05T18:31:16Z",
+      "side": 1,
+      "message": "Yes, what I mean is that the detail of which crypto SW library is used internally by the Crypto service doesn\u0027t really matter here as the attestation service interface directly with the service itself. If we keep this kind of detail here, if we change the mbedtls library used in the Crypto service we will have to update this place here as well, even if it\u0027s out of context.",
+      "parentUuid": "f38b5fcb_a9e6eb4b",
+      "range": {
+        "startLine": 339,
+        "startChar": 8,
+        "endLine": 339,
+        "endChar": 26
+      },
+      "revId": "029a53fecff6d597a8750d91ae90a889ef5c453e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
