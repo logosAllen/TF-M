@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b5926ad_d68b5623",
+        "filename": "test/suites/attestation/non_secure/token_test.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-02-05T16:12:30Z",
+      "side": 1,
+      "message": "Does it make sense to fill these quantities even if the value of res shows a failure?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 38
+      },
+      "revId": "b666c542ff9fc5ad2f908860399387558f67c8c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "782fb92d_ea02af55",
+        "filename": "test/suites/attestation/non_secure/token_test.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-02-05T16:12:30Z",
+      "side": 1,
+      "message": "Can you specify which is the format of this specification? It\u0027s difficult for me to understand it otherwise",
+      "range": {
+        "startLine": 53,
+        "startChar": 3,
+        "endLine": 53,
+        "endChar": 51
+      },
+      "revId": "b666c542ff9fc5ad2f908860399387558f67c8c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "268e978c_d3d4154b",
+        "filename": "test/suites/attestation/non_secure/token_test.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-02-05T16:12:30Z",
+      "side": 1,
+      "message": "Remove commented lines and goto labels",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 60
+      },
+      "revId": "b666c542ff9fc5ad2f908860399387558f67c8c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "624b4f60_8b978615",
+        "filename": "test/suites/attestation/non_secure/token_test.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-02-05T16:12:30Z",
+      "side": 1,
+      "message": "The labels are quite confusing, please remove them especially as they seem to be just a temporary hack used during testing",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 51
+      },
+      "revId": "b666c542ff9fc5ad2f908860399387558f67c8c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce0e2878_329602e0",
+        "filename": "test/suites/attestation/non_secure/token_test.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-02-05T16:12:30Z",
+      "side": 1,
+      "message": "Commented printf\u0027s seem to be just debug tools, shouldn\u0027t be merged",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 60
+      },
+      "revId": "b666c542ff9fc5ad2f908860399387558f67c8c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a87bf17_5eeee3e7",
+        "filename": "test/suites/attestation/non_secure/token_test.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-02-05T16:12:30Z",
+      "side": 1,
+      "message": "Commented printf and goto label...",
+      "range": {
+        "startLine": 305,
+        "startChar": 0,
+        "endLine": 306,
+        "endChar": 51
+      },
+      "revId": "b666c542ff9fc5ad2f908860399387558f67c8c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
