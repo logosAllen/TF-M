@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "076521ae_fa4cff11",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-06T21:14:58Z",
+      "side": 1,
+      "message": "No, just accidentally, sorry..\n\nI put it back.",
+      "parentUuid": "a6c09eff_47452d7d",
+      "range": {
+        "startLine": 222,
+        "startChar": 1,
+        "endLine": 223,
+        "endChar": 20
+      },
+      "revId": "11b06b416339ccedb0d136feb87e6436064e4ee9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "48980e78_8994a451",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 8
