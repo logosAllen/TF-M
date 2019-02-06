@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2018, Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2019, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -175,7 +175,7 @@ uint32_t tfm_spm_partition_get_rw_limit(uint32_t partition_idx);
 /**
  * \brief Save stack pointer for partition in database
  *
- * \param[in] partition_idx  Partition index
+ * \param[in] partition_id   Partition id
  * \param[in] stack_ptr      Stack pointer to be stored
  *
  * \note This function doesn't check if partition_idx is valid.
@@ -217,13 +217,13 @@ uint32_t tfm_spm_partition_get_running_partition_idx(void);
 /**
  * \brief Save stack pointer and link register for partition in database
  *
- * \param[in] partition_idx  Partition index
+ * \param[in] partition_id  Partition ID
  * \param[in] stack_ptr      Stack pointer to be stored
  * \param[in] lr             Link register to be stored
  *
  * \note This function doesn't check if partition_idx is valid.
  */
-void tfm_spm_partition_store_context(uint32_t partition_idx,
+void tfm_spm_partition_store_context(uint32_t partition_id,
         uint32_t stack_ptr, uint32_t lr);
 
 /**
@@ -240,13 +240,13 @@ uint32_t tfm_spm_partition_get_partition_id(uint32_t partition_idx);
 /**
  * \brief Set the current state of a partition
  *
- * \param[in] partition_idx  Partition index
+ * \param[in] partition_id  Partition index
  * \param[in] state          The state to be set
  *
- * \note This function doesn't check if partition_idx is valid.
- * \note The \ref state has to have the value set of \ref spm_part_state_t.
+ * \note This function doesn't check if partition_id is valid.
+ * \note The state has to have the value set of \ref spm_part_state_t.
  */
-void tfm_spm_partition_set_state(uint32_t partition_idx, uint32_t state);
+void tfm_spm_partition_set_state(uint32_t partition_id, uint32_t state);
 
 /**
  * \brief Set the caller partition index for a given partition
