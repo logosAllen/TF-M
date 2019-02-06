@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15de8731_2df7f254",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-06T04:58:34Z",
+      "side": 1,
+      "message": "These should be in a separate .h file so the test code can use them too.",
+      "revId": "74cf9baccaec9f10716637e58144fc74cee90326",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2f4c8fc7_b613ffc7",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-06T04:58:34Z",
+      "side": 1,
+      "message": "Probably should not name this variable \"me\" as this is not part of the attest_token implementation.\n\nSame in the rest of the file.",
+      "revId": "74cf9baccaec9f10716637e58144fc74cee90326",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "299e8024_220b94b3",
+        "filename": "test/suites/attestation/attest_crypto.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-06T04:58:34Z",
+      "side": 1,
+      "message": "This needs to check for data_to_hash being NULL and do nothing when it is. It gets called this way when computing the size of the token.\n\n(I have an implementation that does this that I will push soon)",
+      "revId": "74cf9baccaec9f10716637e58144fc74cee90326",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d53e9de_d7e66f8f",
+        "filename": "test/suites/attestation/attest_crypto.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-06T04:58:34Z",
+      "side": 1,
+      "message": "This needs to store the error returned from psa_hash_update() I hash_ctx so it can be reported in finish().\n\n(I have an implementation that does this that I will push soon)",
+      "revId": "74cf9baccaec9f10716637e58144fc74cee90326",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
