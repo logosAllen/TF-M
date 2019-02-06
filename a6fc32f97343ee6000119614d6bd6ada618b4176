@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "478f1f4f_208e614b",
+        "filename": "platform/ext/target/musca_b1/dummy_crypto_keys.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-06T21:37:59Z",
+      "side": 1,
+      "message": "Looks like it works fine, but why not memcpy()?",
+      "revId": "a6fc32f97343ee6000119614d6bd6ada618b4176",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
