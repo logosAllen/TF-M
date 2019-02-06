@@ -46,6 +46,30 @@
       "revId": "94eaea4a3289ba2d8558d36d1d8990010b5f9a98",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dbb64981_e6d0d2f1",
+        "filename": "secure_fw/services/initial_attestation/attestation_tfm.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-02-06T13:41:12Z",
+      "side": 1,
+      "message": "Ok, Thanks",
+      "parentUuid": "64e71b6a_0eaf263f",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 11
+      },
+      "revId": "94eaea4a3289ba2d8558d36d1d8990010b5f9a98",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
