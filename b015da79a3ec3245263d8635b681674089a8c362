@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3f2bf94_8516acc0",
+        "filename": "secure_fw/services/initial_attestation/attestation_key.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-06T21:49:00Z",
+      "side": 1,
+      "message": "Looks like it works fine, but would do something different.\n\nSince cose curves registered with IANA are open-ended and likely to expand, I wouldn\u0027t use an enum. \n\nThis function probably should be in the t_cose_crypto adaptation layer since it is adapting COSE IDs to PSA IDs.\n\nNot sure where P_521, P_384 and such are defined. I have them in t_cose_defines.h  which has most of the constants defined by COSE. The one I push soon will have comments too.",
+      "revId": "b015da79a3ec3245263d8635b681674089a8c362",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
