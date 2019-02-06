@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2019, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -19,7 +19,7 @@
  *
  * \param[in] partition_id    The ID of the partition
  *
- * \return \ref INVALID_PARTITION_IDX if the provided ID is invalid. The index
+ * \return \ref INVALID_PARTITION_ID if the provided ID is invalid. The index
  *         of the partition otherwise.
  */
 uint32_t get_partition_idx(uint32_t partition_id);
