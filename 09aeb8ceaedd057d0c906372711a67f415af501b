@@ -22,6 +22,75 @@
       "revId": "09aeb8ceaedd057d0c906372711a67f415af501b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41158b7c_dd59ab82",
+        "filename": "secure_fw/spm/spm_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-02-07T10:06:43Z",
+      "side": 1,
+      "message": "Please, align description.",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 55
+      },
+      "revId": "09aeb8ceaedd057d0c906372711a67f415af501b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8532a0e8_28141947",
+        "filename": "secure_fw/spm/spm_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-02-07T10:06:43Z",
+      "side": 1,
+      "message": "Please, align description.",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 244,
+        "endChar": 48
+      },
+      "revId": "09aeb8ceaedd057d0c906372711a67f415af501b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aba2a13_2e611e88",
+        "filename": "test/test_services/tfm_core_test_2/tfm_ss_core_test_2.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-02-07T10:06:43Z",
+      "side": 1,
+      "message": "This change is no related to the documentation. Please, create a different patch for it.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 28
+      },
+      "revId": "09aeb8ceaedd057d0c906372711a67f415af501b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
