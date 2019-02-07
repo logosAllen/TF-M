@@ -277,6 +277,53 @@
     },
     {
       "key": {
+        "uuid": "c003dfbb_5f53f395",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2019-02-07T16:41:56Z",
+      "side": 1,
+      "message": "useful_buf_c -- if it is to be used in generic TFM code, this should have namespace prepended.",
+      "range": {
+        "startLine": 192,
+        "startChar": 37,
+        "endLine": 192,
+        "endChar": 49
+      },
+      "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f4a39831_5003d74e",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2019-02-07T16:41:56Z",
+      "side": 1,
+      "message": "compiler will be able to do the same optimization for \u0027pass by reference\u0027 as well for code within same compilation unit. Also, from the code readability point of view, only difference would be reading \u0027-\u003e\u0027 instead of \u0027.\u0027.\n\nThe concern for me is changing the programming paradigm for generic tfm attestation service code from the rest of the tfm code.\nEven if cbor/cose libraries use a slightly different programming paradigm, the service code should still stick to the programming model for the rest of the tf-m.",
+      "parentUuid": "e6e0d422_ebd45d18",
+      "range": {
+        "startLine": 192,
+        "startChar": 30,
+        "endLine": 192,
+        "endChar": 61
+      },
+      "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c0a4576_541b29e2",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 15
@@ -324,6 +371,24 @@
       "side": 1,
       "message": "Current design relies on to receive boot data in TLV encoded and translates that to CBOR. This was done to avoid to have a CBOR encoder in bootloader. This might later will change anyway if SUIT manifest format will be implemented. Currently TLV encoder is better choice because smaller than CBOR encoder.\n\nIndeed boot status can be generated at compile time in CBOR format but then bootloader must check that on-the-fly (boot time) calculated hash is equal what is in the build time created CBOR object. This would require at least a tiny CBOR parsing functionality in the boot loader. In runtime the CBOR encoder library is needed anyway, because the token contains dynamic data, such as challenge object and signature. The TLV to CBOR translation layer could be prevented with build time created boot status data, but I\u0027m unsure whether in total can be code size spared due to extra tiny CBOR parsing in boot loader.",
       "parentUuid": "0c0a4576_541b29e2",
+      "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7dc914d5_2472bd6d",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2019-02-07T16:41:56Z",
+      "side": 1,
+      "message": "For the systems TFM is targetted, 1K is big enough number to go through the rigour of optimization :)\n\nI would agree if we are talking about variable number of claims/tokens with unknown sizes. for most of the systems we want to target in TF-M there would be just two tokens, IAT and vendor defined.\nWith known token numbers with know claim indexes/sizes and know signature algo/size, why wouldn\u0027t it be possible to generate structure definitions at compile time matching the cbor and cose standards?",
+      "parentUuid": "6344d782_5cef62e0",
       "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
