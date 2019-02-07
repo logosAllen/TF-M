@@ -108,6 +108,8 @@
  * Note: Further documentation of these definitions can be found in the
  * TF-M SST Integration Guide.
  */
+#define SST_FLASH_DEV_NAME Driver_FLASH0
+
 /* In this target the CMSIS driver requires only the offset from the base
  * address instead of the full memory address.
  */
