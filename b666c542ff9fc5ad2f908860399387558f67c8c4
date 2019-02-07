@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "914e7975_1569fd2b",
+        "filename": "test/suites/attestation/non_secure/token_test.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-02-07T15:35:04Z",
+      "side": 1,
+      "message": "So you mean that in every case (success or failure og get_token or get_token_size, these two quantities are always valid?",
+      "parentUuid": "cbe8747b_97435a0e",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 38
+      },
+      "revId": "b666c542ff9fc5ad2f908860399387558f67c8c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "782fb92d_ea02af55",
         "filename": "test/suites/attestation/non_secure/token_test.c",
         "patchSetId": 12
