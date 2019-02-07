@@ -63,6 +63,30 @@
       "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14dc06b3_5a06a6d5",
+        "filename": "test/suites/attestation/attest_crypto.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-02-07T10:10:42Z",
+      "side": 1,
+      "message": "Ah ok, so I assume there will be a new patch set which will add a flag in hash_ctx that you will populate with the error code returned by psa_hash_update()",
+      "parentUuid": "da65b10f_3d440ef6",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
