@@ -324,6 +324,30 @@
     },
     {
       "key": {
+        "uuid": "2d115f3c_1fda0ff6",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-07T17:11:02Z",
+      "side": 1,
+      "message": "I think of this in comparison to the usual passing of a pointer and length for every buffer and binary data value. Code readability is improved because the number of parameters passed is cut in half. Probably the compiler creates the same object code for the struct passed by value as the pointer and length passed by value.\n\nQCBOR and the useful_buf / UsefulBuf utilities use pass by value a lot. The structure is often a return value too. \n\nAgree it is a bit of a change in coding style, but I like the ability to treat a binary buffer / value single variable just like you do an integer or a NULL-terminated string. The readability is more than just \".\" vs \"-\u003e\".  In some code the structs are passed by value and in others they are passed by reference and the reason for doing that really is because of what the code does. When they are passed by value that really is the intent just like it would be for an integer value. \n\nI really hope there is not some requirement to rewrite t_cose and the attestation code to pass by reference. I would fine that disruptive to the project and schedule.",
+      "parentUuid": "f4a39831_5003d74e",
+      "range": {
+        "startLine": 192,
+        "startChar": 30,
+        "endLine": 192,
+        "endChar": 61
+      },
+      "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c0a4576_541b29e2",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 15
@@ -389,6 +413,24 @@
       "side": 1,
       "message": "For the systems TFM is targetted, 1K is big enough number to go through the rigour of optimization :)\n\nI would agree if we are talking about variable number of claims/tokens with unknown sizes. for most of the systems we want to target in TF-M there would be just two tokens, IAT and vendor defined.\nWith known token numbers with know claim indexes/sizes and know signature algo/size, why wouldn\u0027t it be possible to generate structure definitions at compile time matching the cbor and cose standards?",
       "parentUuid": "6344d782_5cef62e0",
+      "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc978f36_7cbb88c2",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-07T17:11:02Z",
+      "side": 1,
+      "message": "There has been a lot of rigor to get to CBOR down to 1K.\n\nAlso, there has been some cleverness to make the COSE implementation work on single buffer. The COSE implementation is highly optimized for this use case. \n\nThere are dynamic parts to the attestation token such as the boot seed and the challenge/nonce so you still need to construct much of it dynamically. \n\nAll that said, I do have ideas for further optimization, but it would drastic, very specific to this use case, and have to be an extension to my contract.",
+      "parentUuid": "7dc914d5_2472bd6d",
       "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
