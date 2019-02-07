@@ -45,6 +45,30 @@
       "revId": "326b65832b9a0e53b65d57acd06cb543274cd4c2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "937c5108_35765546",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-07T16:11:20Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "d856ff02_595f52ee",
+      "range": {
+        "startLine": 83,
+        "startChar": 19,
+        "endLine": 86,
+        "endChar": 42
+      },
+      "revId": "326b65832b9a0e53b65d57acd06cb543274cd4c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
