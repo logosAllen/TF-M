@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22ead43c_7b70e0bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2019-02-07T11:28:26Z",
+      "side": 1,
+      "message": "this is unnecessary.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 8
+      },
+      "revId": "326b65832b9a0e53b65d57acd06cb543274cd4c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d856ff02_595f52ee",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2019-02-07T11:28:26Z",
+      "side": 1,
+      "message": "the challenge must also be non-predictable, otherwise it opens an attack vector where man in the middle can get multiple tokens generated and replay then whenever server makes a request.",
+      "range": {
+        "startLine": 83,
+        "startChar": 19,
+        "endLine": 86,
+        "endChar": 42
+      },
+      "revId": "326b65832b9a0e53b65d57acd06cb543274cd4c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
