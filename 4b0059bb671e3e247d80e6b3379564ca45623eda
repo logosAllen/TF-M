@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a124311_295d3543",
+        "filename": "secure_fw/services/initial_attestation/attest_crypto.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-07T06:27:01Z",
+      "side": 1,
+      "message": "This looks like it works fine, but I would do it slightly different. I\u0027d put\n    x_coord-\u003eptr \u003d buf_to_hold_x_coord.ptr;\n    x_coord-\u003elen \u003d attest_key.pubx_key_size;\n\nright here rather than just before the end. \n\nSimilar with the y coordinate.",
+      "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
