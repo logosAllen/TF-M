@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "8410bea5_f345ce20",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2019-02-07T12:16:49Z",
+      "side": 1,
+      "message": "API version change should normally be a separate patch. Is there a tight coupling between this change and API version change?",
+      "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5dacc1d6_7c0ce5f7",
+        "filename": "secure_fw/services/initial_attestation/attest_crypto.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2019-02-07T12:16:49Z",
+      "side": 1,
+      "message": "in the final solution the key wouldn\u0027t be visible to service and it would only have a reference. need a FIXME here explaining that.",
+      "range": {
+        "startLine": 86,
+        "startChar": 15,
+        "endLine": 86,
+        "endChar": 46
+      },
+      "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a124311_295d3543",
         "filename": "secure_fw/services/initial_attestation/attest_crypto.c",
         "patchSetId": 15
@@ -13,6 +53,109 @@
       "writtenOn": "2019-02-07T06:27:01Z",
       "side": 1,
       "message": "This looks like it works fine, but I would do it slightly different. I\u0027d put\n    x_coord-\u003eptr \u003d buf_to_hold_x_coord.ptr;\n    x_coord-\u003elen \u003d attest_key.pubx_key_size;\n\nright here rather than just before the end. \n\nSimilar with the y coordinate.",
+      "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42a12e1c_eac05967",
+        "filename": "secure_fw/services/initial_attestation/attest_eat_defines.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2019-02-07T12:16:49Z",
+      "side": 1,
+      "message": "would have been better as a separate patch.\n\nQuestion: should we append namespace to these definitions or are they better off as is?",
+      "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a62294d_8a2ddfb0",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2019-02-07T12:16:49Z",
+      "side": 1,
+      "message": "should use a namespace to avoid future compilation issues.",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 14
+      },
+      "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b1d8cd2_0c5d104a",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2019-02-07T12:16:49Z",
+      "side": 1,
+      "message": "can this be part of the tfm_utils instead?",
+      "range": {
+        "startLine": 96,
+        "startChar": 22,
+        "endLine": 96,
+        "endChar": 30
+      },
+      "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1fa1ee8_1b48a722",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2019-02-07T12:16:49Z",
+      "side": 1,
+      "message": "is there a reason why we want to pass the struct by value?",
+      "range": {
+        "startLine": 192,
+        "startChar": 30,
+        "endLine": 192,
+        "endChar": 61
+      },
+      "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c0a4576_541b29e2",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2019-02-07T12:16:49Z",
+      "side": 1,
+      "message": "for a specific SW build for a constrained device, the cbor structure can be statically generated at the compile time, and it doesn\u0027t need a full library in the runtime. Need a fixme to explain that and a phabricator ticket to log the required activity.",
       "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
