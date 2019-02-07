@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "852df565_b540807e",
+        "filename": "interface/include/tfm_crypto_veneers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-02-07T08:41:08Z",
+      "side": 1,
+      "message": "I saw this was modified in some other doxygen comment part of this patch, so I think this should be as well \"\\ref enum tfm_crypto_err_t\". applies to several other occurrences of this in this patch.",
+      "range": {
+        "startLine": 247,
+        "startChar": 46,
+        "endLine": 247,
+        "endChar": 62
+      },
+      "revId": "09aeb8ceaedd057d0c906372711a67f415af501b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
