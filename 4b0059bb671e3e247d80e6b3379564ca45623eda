@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "51bee546_dd87b483",
+        "filename": "interface/include/psa_initial_attestation_api.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-07T16:12:22Z",
+      "side": 1,
+      "message": "No tight coupling to this change.  We agreed with Nicholas \u0026 Prasanth to change the version to 0.9 when the header was uploaded to the official PSA API GitHub repo. I did the same here to be compliant.",
+      "parentUuid": "8410bea5_f345ce20",
+      "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5dacc1d6_7c0ce5f7",
         "filename": "secure_fw/services/initial_attestation/attest_crypto.c",
         "patchSetId": 15
@@ -76,6 +94,24 @@
     },
     {
       "key": {
+        "uuid": "161b0c41_8fe6e059",
+        "filename": "secure_fw/services/initial_attestation/attest_eat_defines.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-07T16:12:22Z",
+      "side": 1,
+      "message": "The size of this change set is quite big so modifying it requires some effort. I would avoid to creating one more commit \n\nI think the defines without namespace is quite specific so collision has low probability. Defines in current format are reusable in other project without modification. Adding TFM_ would cause more ambiguity than clarity.",
+      "parentUuid": "42a12e1c_eac05967",
+      "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a62294d_8a2ddfb0",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 15
@@ -99,6 +135,30 @@
     },
     {
       "key": {
+        "uuid": "16e36b27_bb8af208",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-07T16:12:22Z",
+      "side": 1,
+      "message": "Added prefix:\nEAT_SW_COMPONENT_",
+      "parentUuid": "0a62294d_8a2ddfb0",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 14
+      },
+      "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b1d8cd2_0c5d104a",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 15
@@ -110,6 +170,30 @@
       "writtenOn": "2019-02-07T12:16:49Z",
       "side": 1,
       "message": "can this be part of the tfm_utils instead?",
+      "range": {
+        "startLine": 96,
+        "startChar": 22,
+        "endLine": 96,
+        "endChar": 30
+      },
+      "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80ef7db7_2077a247",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-07T16:12:22Z",
+      "side": 1,
+      "message": "Currently there is no tfm_utils. It would be good to have but should be in separate task to create it.",
+      "parentUuid": "5b1d8cd2_0c5d104a",
       "range": {
         "startLine": 96,
         "startChar": 22,
@@ -169,6 +253,30 @@
     },
     {
       "key": {
+        "uuid": "1402fe92_c7a4ca1f",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-07T16:12:22Z",
+      "side": 1,
+      "message": "common pattern in qcbor and t_cose library to pass useful_buf and useful_buf_c by value. This structure is small so not heavy from memory usage point of view.",
+      "parentUuid": "c1fa1ee8_1b48a722",
+      "range": {
+        "startLine": 192,
+        "startChar": 30,
+        "endLine": 192,
+        "endChar": 61
+      },
+      "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c0a4576_541b29e2",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 15
@@ -197,6 +305,24 @@
       "writtenOn": "2019-02-07T15:48:16Z",
       "side": 1,
       "message": "The CBOR encoder is still needed for t_cose and other things. It is not very large (about 1KB). \n\nMaybe you have other reasons for statically generating the data, but it won\u0027t eliminate the encoder.",
+      "parentUuid": "0c0a4576_541b29e2",
+      "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f4ac18e9_e03d8c53",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-07T16:12:22Z",
+      "side": 1,
+      "message": "Current design relies on to receive boot data in TLV encoded and translates that to CBOR. This was done to avoid to have a CBOR encoder in bootloader. This might later will change anyway if SUIT manifest format will be implemented. Currently TLV encoder is better choice because smaller than CBOR encoder.\n\nIndeed boot status can be generated at compile time in CBOR format but then bootloader must check that on-the-fly (boot time) calculated hash is equal what is in the build time created CBOR object. This would require at least a tiny CBOR parsing functionality in the boot loader. In runtime the CBOR encoder library is needed anyway, because the token contains dynamic data, such as challenge object and signature. The TLV to CBOR translation layer could be prevented with build time created boot status data, but I\u0027m unsure whether in total can be code size spared due to extra tiny CBOR parsing in boot loader.",
       "parentUuid": "0c0a4576_541b29e2",
       "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
