@@ -16,6 +16,29 @@
       "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5abca04_d68fc857",
+        "filename": "test/suites/attestation/attest_crypto.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-02-07T09:50:17Z",
+      "side": 1,
+      "message": "This operation can fail... probably you want to take this into account? What will happen to the rest of your flow in case of failure?",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
