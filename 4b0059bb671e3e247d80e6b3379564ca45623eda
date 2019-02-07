@@ -145,6 +145,30 @@
     },
     {
       "key": {
+        "uuid": "e6e0d422_ebd45d18",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-07T15:48:16Z",
+      "side": 1,
+      "message": "Yes!\n\nQCBOR and t_cose use a discipline for handling binary data and buffers where a pointer and length are always carried together. There is a small library for comparing, copying... based on this. The idea is to do very little ad hoc pointer math. Details are in UsefulBuf.h\n\nIf you look at the object code generated with -Os it turns out not to matter much in the object code.  It doesn\u0027t really make it bigger. \n\nIt also make the code more readable (IMO).",
+      "parentUuid": "c1fa1ee8_1b48a722",
+      "range": {
+        "startLine": 192,
+        "startChar": 30,
+        "endLine": 192,
+        "endChar": 61
+      },
+      "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c0a4576_541b29e2",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 15
@@ -156,6 +180,24 @@
       "writtenOn": "2019-02-07T12:16:49Z",
       "side": 1,
       "message": "for a specific SW build for a constrained device, the cbor structure can be statically generated at the compile time, and it doesn\u0027t need a full library in the runtime. Need a fixme to explain that and a phabricator ticket to log the required activity.",
+      "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6344d782_5cef62e0",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-07T15:48:16Z",
+      "side": 1,
+      "message": "The CBOR encoder is still needed for t_cose and other things. It is not very large (about 1KB). \n\nMaybe you have other reasons for statically generating the data, but it won\u0027t eliminate the encoder.",
+      "parentUuid": "0c0a4576_541b29e2",
       "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
