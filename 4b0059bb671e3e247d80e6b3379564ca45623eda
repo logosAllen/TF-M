@@ -372,6 +372,30 @@
     },
     {
       "key": {
+        "uuid": "68576f5c_10905ba3",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2019-02-08T15:24:10Z",
+      "side": 1,
+      "message": "\"If we want to make a case for changing the coding style of the whole TF-M project, that is __very__ welcome and appreciated, but it will need to be outside scope of this project.\"\nSorry, I meant outside the scope of this patch.",
+      "parentUuid": "416517d6_db1b2114",
+      "range": {
+        "startLine": 192,
+        "startChar": 30,
+        "endLine": 192,
+        "endChar": 61
+      },
+      "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c0a4576_541b29e2",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 15
