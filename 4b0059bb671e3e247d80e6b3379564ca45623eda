@@ -348,6 +348,30 @@
     },
     {
       "key": {
+        "uuid": "416517d6_db1b2114",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2019-02-08T15:16:18Z",
+      "side": 1,
+      "message": "The attestation service is part of the generic TF-M codebase, so as a maintainer I would expect it to follow the coding guidelines of the TF-M project. The cbor/cose libraries can be treated as external contribution and are allowed to have deviations, (as is the case with bootloader).\n\nTF-M being a open source permissive license code, it is possible that OEMs replace the cbor/cose implementations with their own implementation, or offload it to a Secure Enclave, in which case it becomes hard to justify different coding style for a part of generic service code.\n\nThis is not a requirement to rewrite the cose code, but to only rework the service code to align with the rest of the TFM source base.\n\nIf we want to make a case for changing the coding style of the whole TF-M project, that is __very__ welcome and appreciated, but it will need to be outside scope of this project.",
+      "parentUuid": "2d115f3c_1fda0ff6",
+      "range": {
+        "startLine": 192,
+        "startChar": 30,
+        "endLine": 192,
+        "endChar": 61
+      },
+      "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c0a4576_541b29e2",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 15
@@ -431,6 +455,24 @@
       "side": 1,
       "message": "There has been a lot of rigor to get to CBOR down to 1K.\n\nAlso, there has been some cleverness to make the COSE implementation work on single buffer. The COSE implementation is highly optimized for this use case. \n\nThere are dynamic parts to the attestation token such as the boot seed and the challenge/nonce so you still need to construct much of it dynamically. \n\nAll that said, I do have ideas for further optimization, but it would drastic, very specific to this use case, and have to be an extension to my contract.",
       "parentUuid": "7dc914d5_2472bd6d",
+      "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53ef438e_9271b24c",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2019-02-08T15:16:18Z",
+      "side": 1,
+      "message": "This is not a comment on efficiency of cbor/cose library implementation, but an argument to see if some of computation and code can be pushed to compile time in the attestation service. For constrained devices, a vendor who owns the end point in the cloud as well as the device, the size of challenge and boot seed will be known at the compile time.\n\nAlso, comment was not do this optimization now but to make a note in the code and ticket tracking system. By making this visible in the code and ticket tracking system we make it obvious and can potentially trigger external contributions as well.",
+      "parentUuid": "fc978f36_7cbb88c2",
       "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
