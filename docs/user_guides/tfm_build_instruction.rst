@@ -71,6 +71,8 @@ Regression Tests for the AN521 target platform
     cmake -G"Unix Makefiles" -DPROJ_CONFIG=`cygpath -am ../configs/ConfigRegression.cmake` -DTARGET_PLATFORM=AN521 -DCOMPILER=ARMCLANG ../
     cmake --build ./ -- install
 
+.. _ref_build_psa_api_tests:
+
 Build for PSA API compliance tests
 ==================================
 The build system provides the support for linking with prebuilt PSA API
