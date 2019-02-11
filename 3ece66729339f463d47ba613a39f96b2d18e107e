@@ -186,6 +186,29 @@
     },
     {
       "key": {
+        "uuid": "785467da_f7ad923e",
+        "filename": "secure_fw/services/dir_services.dox",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-02-11T12:17:54Z",
+      "side": 1,
+      "message": "if one wants to be more specific, they could write:\n\"the templates in this directory, and partition manifest files\"",
+      "range": {
+        "startLine": 16,
+        "startChar": 15,
+        "endLine": 16,
+        "endChar": 39
+      },
+      "revId": "3ece66729339f463d47ba613a39f96b2d18e107e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "003ccb48_d2e8895e",
         "filename": "secure_fw/services/secure_storage/dir_secure_storage.dox",
         "patchSetId": 1
@@ -225,6 +248,52 @@
         "startChar": 17,
         "endLine": 2,
         "endChar": 21
+      },
+      "revId": "3ece66729339f463d47ba613a39f96b2d18e107e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "726afe95_3dd32373",
+        "filename": "secure_fw/spm/dir_spm.dox",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-02-11T12:17:54Z",
+      "side": 1,
+      "message": "SPM is not a service (at least not in the sense as for example Attestation is). I think this word should be deleted.",
+      "range": {
+        "startLine": 13,
+        "startChar": 51,
+        "endLine": 13,
+        "endChar": 59
+      },
+      "revId": "3ece66729339f463d47ba613a39f96b2d18e107e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3ecd90b_28d88df6",
+        "filename": "secure_fw/spm/dir_spm.dox",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-02-11T12:17:54Z",
+      "side": 1,
+      "message": "SPM",
+      "range": {
+        "startLine": 14,
+        "startChar": 59,
+        "endLine": 14,
+        "endChar": 63
       },
       "revId": "3ece66729339f463d47ba613a39f96b2d18e107e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
