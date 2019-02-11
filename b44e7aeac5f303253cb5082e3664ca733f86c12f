@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "45de33b1_d47b7bec",
+        "filename": "cmake/Common/BuildDoxygenDoc.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-02-11T12:05:55Z",
+      "side": 1,
+      "message": "tabs and spaces are mixing in this comment block",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 2
+      },
+      "revId": "b44e7aeac5f303253cb5082e3664ca733f86c12f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d0d2dbd_f41df069",
         "filename": "cmake/Common/BuildDoxygenDoc.cmake",
         "patchSetId": 1
@@ -156,6 +179,52 @@
         "startChar": 76,
         "endLine": 145,
         "endChar": 77
+      },
+      "revId": "b44e7aeac5f303253cb5082e3664ca733f86c12f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd846cbf_7973bf38",
+        "filename": "docs/user_guides/tfm_sw_requirement.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-02-11T12:05:55Z",
+      "side": 1,
+      "message": "space have to be added to be recognised as a heading",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 2
+      },
+      "revId": "b44e7aeac5f303253cb5082e3664ca733f86c12f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4894bbfb_d5388c69",
+        "filename": "docs/user_guides/tfm_sw_requirement.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-02-11T12:05:55Z",
+      "side": 1,
+      "message": "space needed",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 2
       },
       "revId": "b44e7aeac5f303253cb5082e3664ca733f86c12f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
