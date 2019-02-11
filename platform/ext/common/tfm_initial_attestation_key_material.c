@@ -32,14 +32,14 @@
  */
 
 /* Type of the EC curve which the key belongs to */
-TFM_LINK_SET_OBJECT_IN_PARTITION_SECTION("TFM_SP_INITIAL_ATTESTATION")
+TFM_LINK_SET_RO_IN_PARTITION_SECTION("TFM_SP_INITIAL_ATTESTATION")
 const enum ecc_curve_t initial_attestation_curve_type = P_256;
 
 /* Initial attestation private key in raw format, without any encoding.
  * It belongs to the ECDSA P-256 curve.
  * It MUST present on the device-
  */
-TFM_LINK_SET_OBJECT_IN_PARTITION_SECTION("TFM_SP_INITIAL_ATTESTATION")
+TFM_LINK_SET_RO_IN_PARTITION_SECTION("TFM_SP_INITIAL_ATTESTATION")
 const uint8_t initial_attestation_private_key[] =
 {
     0xC7, 0x46, 0x70, 0xBC, 0xB7, 0xE8, 0x5B, 0x38,
@@ -48,7 +48,7 @@ const uint8_t initial_attestation_private_key[] =
     0x5E, 0x48, 0x0C, 0xBD, 0xBC, 0xB5, 0x54, 0xC2
 };
 
-TFM_LINK_SET_OBJECT_IN_PARTITION_SECTION("TFM_SP_INITIAL_ATTESTATION")
+TFM_LINK_SET_RO_IN_PARTITION_SECTION("TFM_SP_INITIAL_ATTESTATION")
 const uint32_t initial_attestation_private_key_size =
         sizeof(initial_attestation_private_key);
 
@@ -57,7 +57,7 @@ const uint32_t initial_attestation_private_key_size =
  * It belongs to the ECDSA P-256 curve.
  * It MIGHT be present on the device.
  */
-TFM_LINK_SET_OBJECT_IN_PARTITION_SECTION("TFM_SP_INITIAL_ATTESTATION")
+TFM_LINK_SET_RO_IN_PARTITION_SECTION("TFM_SP_INITIAL_ATTESTATION")
 const uint8_t initial_attestation_public_x_key[] =
 {
     0xDC, 0xF0, 0xD0, 0xF4, 0xBC, 0xD5, 0xE2, 0x6A,
@@ -66,7 +66,7 @@ const uint8_t initial_attestation_public_x_key[] =
     0x68, 0x9E, 0x77, 0xCD, 0x60, 0x45, 0x2E, 0x75,
 };
 
-TFM_LINK_SET_OBJECT_IN_PARTITION_SECTION("TFM_SP_INITIAL_ATTESTATION")
+TFM_LINK_SET_RO_IN_PARTITION_SECTION("TFM_SP_INITIAL_ATTESTATION")
 const uint32_t initial_attestation_public_x_key_size =
         sizeof(initial_attestation_public_x_key);
 
@@ -75,7 +75,7 @@ const uint32_t initial_attestation_public_x_key_size =
  * It belongs to the ECDSA P-256 curve.
  * It MIGHT be present on the device.
  */
-TFM_LINK_SET_OBJECT_IN_PARTITION_SECTION("TFM_SP_INITIAL_ATTESTATION")
+TFM_LINK_SET_RO_IN_PARTITION_SECTION("TFM_SP_INITIAL_ATTESTATION")
 const uint8_t initial_attestation_public_y_key[] =
 {
     0x8C, 0xBA, 0xDB, 0x5F, 0xE9, 0xF8, 0x9A, 0x71,
@@ -84,12 +84,12 @@ const uint8_t initial_attestation_public_y_key[] =
     0x2A, 0x4C, 0x1C, 0x26, 0xEE, 0x1E, 0xD7, 0xCF,
 };
 
-TFM_LINK_SET_OBJECT_IN_PARTITION_SECTION("TFM_SP_INITIAL_ATTESTATION")
+TFM_LINK_SET_RO_IN_PARTITION_SECTION("TFM_SP_INITIAL_ATTESTATION")
 const uint32_t initial_attestation_public_y_key_size =
         sizeof(initial_attestation_public_y_key);
 
 /* Hash (SHA256) of initial attestation public key */
-TFM_LINK_SET_OBJECT_IN_PARTITION_SECTION("TFM_SP_INITIAL_ATTESTATION")
+TFM_LINK_SET_RO_IN_PARTITION_SECTION("TFM_SP_INITIAL_ATTESTATION")
 const uint8_t initial_attestation_raw_public_key_hash[] =
 {
     0xf4, 0x0c, 0x8f, 0xbf, 0x12, 0xdb, 0x78, 0x2a,
@@ -98,6 +98,6 @@ const uint8_t initial_attestation_raw_public_key_hash[] =
     0x9f, 0xe7, 0xd8, 0x7a, 0x88, 0xcb, 0x26, 0xd0,
 };
 
-TFM_LINK_SET_OBJECT_IN_PARTITION_SECTION("TFM_SP_INITIAL_ATTESTATION")
+TFM_LINK_SET_RO_IN_PARTITION_SECTION("TFM_SP_INITIAL_ATTESTATION")
 const uint32_t initial_attestation_raw_public_key_hash_size =
         sizeof(initial_attestation_raw_public_key_hash);
