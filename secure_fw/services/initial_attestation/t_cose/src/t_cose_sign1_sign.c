@@ -99,7 +99,7 @@ Done:
     2 + /* 2 bytes to encode key type */ \
     2 + /* 2 bytes to encode curve */ \
     2 * /* the X and Y coordinates at 32 bytes each */ \
-        (T_COSE_CRYPTO_P256_COORD_SIZE + 1 + 2)
+        (T_COSE_CRYPTO_EC_P256_COORD_SIZE + 1 + 2)
 
 
 /**
@@ -251,7 +251,7 @@ static inline enum t_cose_err_t get_keyid(int32_t key_select,
      */
     enum t_cose_err_t           return_value;
     USEFUL_BUF_MAKE_STACK_UB(   buffer_for_cose_key,
-                                    T_COSE_CRYPTO_EC_P256_COORD_SIZE);
+                                    MAX_ENCODED_COSE_KEY_SIZE);
     struct useful_buf_c         cose_key;
 
     /* Doing the COSE encoding and the hashing in separate functions
