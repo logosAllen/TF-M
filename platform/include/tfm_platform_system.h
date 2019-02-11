@@ -25,7 +25,7 @@ extern "C" {
  *
  * \details Requests a system reset to reset the MCU.
  */
-TFM_LINK_SET_OBJECT_IN_PARTITION_SECTION("TFM_SP_PLATFORM")
+TFM_LINK_SET_RO_IN_PARTITION_SECTION("TFM_SP_PLATFORM")
 void tfm_platform_hal_system_reset(void);
 
 /*!
@@ -40,7 +40,7 @@ void tfm_platform_hal_system_reset(void);
  *
  * \return Returns values as specified by the \ref tfm_plat_err_t
  */
-TFM_LINK_SET_OBJECT_IN_PARTITION_SECTION("TFM_SP_PLATFORM")
+TFM_LINK_SET_RO_IN_PARTITION_SECTION("TFM_SP_PLATFORM")
 enum tfm_plat_err_t
 tfm_platform_hal_pin_service(const psa_invec  *in_vec,  uint32_t num_invec,
                              const psa_outvec *out_vec, uint32_t num_outvec);

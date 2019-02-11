@@ -328,6 +328,7 @@ SECTIONS
         {% endfor %}
     {% endif %}
         . = ALIGN(32);
+        *({{manifest.manifest.name}}_ATTR_RW)
     } > RAM AT> FLASH
     Image$${{manifest.manifest.name}}_DATA$$RW$$Base = ADDR(.{{manifest.manifest.name}}_DATA);
     Image$${{manifest.manifest.name}}_DATA$$RW$$Limit = ADDR(.{{manifest.manifest.name}}_DATA) + SIZEOF(.{{manifest.manifest.name}}_DATA);
@@ -346,6 +347,7 @@ SECTIONS
         {{pattern}}(COMMON)
         {% endfor %}
     {% endif %}
+        *({{manifest.manifest.name}}_ATTR_ZI)
         . = ALIGN(32);
     } > RAM
     Image$${{manifest.manifest.name}}_DATA$$ZI$$Base = ADDR(.{{manifest.manifest.name}}_BSS);
