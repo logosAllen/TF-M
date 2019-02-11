@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "149269e4_9cf24fe6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-11T17:31:05Z",
+      "side": 1,
+      "message": "pls use Attest: xx_yy max 50 characters\n\u003cempty line\u003e\nSome detailed descriptor max 72 character",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 45
+      },
+      "revId": "4bf95c2e1e56d7102a405a1ab4a6aa2d064c4db7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8839600_2c311c4a",
         "filename": "secure_fw/services/initial_attestation/README.md",
         "patchSetId": 14
