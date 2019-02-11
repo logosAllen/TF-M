@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46b3d70d_1ecfc036",
+        "filename": "secure_fw/services/initial_attestation/attest_eat_defines.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-11T06:35:18Z",
+      "side": 1,
+      "message": "What is NO_SW_COMPONENTS?  \n\nIf it is the number of SW components, that is not necessary. CBOR will take care of that.",
+      "revId": "60872bf2c475a00ef00568d5cd3c0b208bae8bd1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "edcd9ed5_efe19580",
+        "filename": "secure_fw/services/initial_attestation/attest_eat_defines.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-11T06:35:18Z",
+      "side": 1,
+      "message": "CBOR labels are signed values. These should not have the \"u\"",
+      "revId": "60872bf2c475a00ef00568d5cd3c0b208bae8bd1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
