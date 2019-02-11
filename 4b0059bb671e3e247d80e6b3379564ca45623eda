@@ -396,6 +396,30 @@
     },
     {
       "key": {
+        "uuid": "af204035_c118ace6",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-11T06:35:18Z",
+      "side": 1,
+      "message": "To be clear, there\u0027s no intent to sneak some style change in here. I reviewed the coding guidelines before I signed the contract. I was very clear that QCBOR didn\u0027t fit all of them, that it would affect the code that calls QCBOR, all before I signed the contract. The coding guidelines also do not say anything against passing structures by value, but I understand it is not the most common way of doing things.\n\nSo it seems we need to choose between these two now:\n1) Leave the code as is. Have the discussion about whether it is OK. If it is not OK, we make the change. Maybe the discussion takes a few weeks.\n2) Change the code to use const pointers now. Have the discussion whether it is OK. If it is OK we then make the change back. \n\nIf you want to take choice 2), it will be around Thursday before I can make those changes. \n\nMy preference is choice 1), but that may not be with your wish Ashutosh. I know there is a deadline that complicates this further.",
+      "parentUuid": "68576f5c_10905ba3",
+      "range": {
+        "startLine": 192,
+        "startChar": 30,
+        "endLine": 192,
+        "endChar": 61
+      },
+      "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c0a4576_541b29e2",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 15
