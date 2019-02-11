@@ -496,6 +496,7 @@ SECTIONS
     {
         *tfm_storage*:*(.data*)
         . = ALIGN(32);
+        *(TFM_SP_STORAGE_ATTR_RW)
     } > RAM AT> FLASH
     Image$$TFM_SP_STORAGE_DATA$$RW$$Base = ADDR(.TFM_SP_STORAGE_DATA);
     Image$$TFM_SP_STORAGE_DATA$$RW$$Limit = ADDR(.TFM_SP_STORAGE_DATA) + SIZEOF(.TFM_SP_STORAGE_DATA);
@@ -504,6 +505,7 @@ SECTIONS
     {
         *tfm_storage*:*(.bss*)
         *tfm_storage*:*(COMMON)
+        *(TFM_SP_STORAGE_ATTR_ZI)
         . = ALIGN(32);
     } > RAM
     Image$$TFM_SP_STORAGE_DATA$$ZI$$Base = ADDR(.TFM_SP_STORAGE_BSS);
@@ -520,6 +522,7 @@ SECTIONS
     {
         *tfm_audit*:*(.data*)
         . = ALIGN(32);
+        *(TFM_SP_AUDIT_LOG_ATTR_RW)
     } > RAM AT> FLASH
     Image$$TFM_SP_AUDIT_LOG_DATA$$RW$$Base = ADDR(.TFM_SP_AUDIT_LOG_DATA);
     Image$$TFM_SP_AUDIT_LOG_DATA$$RW$$Limit = ADDR(.TFM_SP_AUDIT_LOG_DATA) + SIZEOF(.TFM_SP_AUDIT_LOG_DATA);
@@ -528,6 +531,7 @@ SECTIONS
     {
         *tfm_audit*:*(.bss*)
         *tfm_audit*:*(COMMON)
+        *(TFM_SP_AUDIT_LOG_ATTR_ZI)
         . = ALIGN(32);
     } > RAM
     Image$$TFM_SP_AUDIT_LOG_DATA$$ZI$$Base = ADDR(.TFM_SP_AUDIT_LOG_BSS);
@@ -544,6 +548,7 @@ SECTIONS
     {
         *tfm_crypto*:*(.data*)
         . = ALIGN(32);
+        *(TFM_SP_CRYPTO_ATTR_RW)
     } > RAM AT> FLASH
     Image$$TFM_SP_CRYPTO_DATA$$RW$$Base = ADDR(.TFM_SP_CRYPTO_DATA);
     Image$$TFM_SP_CRYPTO_DATA$$RW$$Limit = ADDR(.TFM_SP_CRYPTO_DATA) + SIZEOF(.TFM_SP_CRYPTO_DATA);
@@ -552,6 +557,7 @@ SECTIONS
     {
         *tfm_crypto*:*(.bss*)
         *tfm_crypto*:*(COMMON)
+        *(TFM_SP_CRYPTO_ATTR_ZI)
         . = ALIGN(32);
     } > RAM
     Image$$TFM_SP_CRYPTO_DATA$$ZI$$Base = ADDR(.TFM_SP_CRYPTO_BSS);
@@ -568,6 +574,7 @@ SECTIONS
     {
         *tfm_platform*:*(.data*)
         . = ALIGN(32);
+        *(TFM_SP_PLATFORM_ATTR_RW)
     } > RAM AT> FLASH
     Image$$TFM_SP_PLATFORM_DATA$$RW$$Base = ADDR(.TFM_SP_PLATFORM_DATA);
     Image$$TFM_SP_PLATFORM_DATA$$RW$$Limit = ADDR(.TFM_SP_PLATFORM_DATA) + SIZEOF(.TFM_SP_PLATFORM_DATA);
@@ -576,6 +583,7 @@ SECTIONS
     {
         *tfm_platform*:*(.bss*)
         *tfm_platform*:*(COMMON)
+        *(TFM_SP_PLATFORM_ATTR_ZI)
         . = ALIGN(32);
     } > RAM
     Image$$TFM_SP_PLATFORM_DATA$$ZI$$Base = ADDR(.TFM_SP_PLATFORM_BSS);
@@ -592,6 +600,7 @@ SECTIONS
     {
         *tfm_attest*:*(.data*)
         . = ALIGN(32);
+        *(TFM_SP_INITIAL_ATTESTATION_ATTR_RW)
     } > RAM AT> FLASH
     Image$$TFM_SP_INITIAL_ATTESTATION_DATA$$RW$$Base = ADDR(.TFM_SP_INITIAL_ATTESTATION_DATA);
     Image$$TFM_SP_INITIAL_ATTESTATION_DATA$$RW$$Limit = ADDR(.TFM_SP_INITIAL_ATTESTATION_DATA) + SIZEOF(.TFM_SP_INITIAL_ATTESTATION_DATA);
@@ -600,6 +609,7 @@ SECTIONS
     {
         *tfm_attest*:*(.bss*)
         *tfm_attest*:*(COMMON)
+        *(TFM_SP_INITIAL_ATTESTATION_ATTR_ZI)
         . = ALIGN(32);
     } > RAM
     Image$$TFM_SP_INITIAL_ATTESTATION_DATA$$ZI$$Base = ADDR(.TFM_SP_INITIAL_ATTESTATION_BSS);
@@ -617,6 +627,7 @@ SECTIONS
     {
         *tfm_ss_core_test.*(.data*)
         . = ALIGN(32);
+        *(TFM_SP_CORE_TEST_ATTR_RW)
     } > RAM AT> FLASH
     Image$$TFM_SP_CORE_TEST_DATA$$RW$$Base = ADDR(.TFM_SP_CORE_TEST_DATA);
     Image$$TFM_SP_CORE_TEST_DATA$$RW$$Limit = ADDR(.TFM_SP_CORE_TEST_DATA) + SIZEOF(.TFM_SP_CORE_TEST_DATA);
@@ -625,6 +636,7 @@ SECTIONS
     {
         *tfm_ss_core_test.*(.bss*)
         *tfm_ss_core_test.*(COMMON)
+        *(TFM_SP_CORE_TEST_ATTR_ZI)
         . = ALIGN(32);
     } > RAM
     Image$$TFM_SP_CORE_TEST_DATA$$ZI$$Base = ADDR(.TFM_SP_CORE_TEST_BSS);
@@ -643,6 +655,7 @@ SECTIONS
     {
         *tfm_ss_core_test_2.*(.data*)
         . = ALIGN(32);
+        *(TFM_SP_CORE_TEST_2_ATTR_RW)
     } > RAM AT> FLASH
     Image$$TFM_SP_CORE_TEST_2_DATA$$RW$$Base = ADDR(.TFM_SP_CORE_TEST_2_DATA);
     Image$$TFM_SP_CORE_TEST_2_DATA$$RW$$Limit = ADDR(.TFM_SP_CORE_TEST_2_DATA) + SIZEOF(.TFM_SP_CORE_TEST_2_DATA);
@@ -651,6 +664,7 @@ SECTIONS
     {
         *tfm_ss_core_test_2.*(.bss*)
         *tfm_ss_core_test_2.*(COMMON)
+        *(TFM_SP_CORE_TEST_2_ATTR_ZI)
         . = ALIGN(32);
     } > RAM
     Image$$TFM_SP_CORE_TEST_2_DATA$$ZI$$Base = ADDR(.TFM_SP_CORE_TEST_2_BSS);
@@ -676,6 +690,7 @@ SECTIONS
         *secure_suites.*(.data*)
         *attestation_s_interface_testsuite.*(.data*)
         . = ALIGN(32);
+        *(TFM_SP_SECURE_TEST_PARTITION_ATTR_RW)
     } > RAM AT> FLASH
     Image$$TFM_SP_SECURE_TEST_PARTITION_DATA$$RW$$Base = ADDR(.TFM_SP_SECURE_TEST_PARTITION_DATA);
     Image$$TFM_SP_SECURE_TEST_PARTITION_DATA$$RW$$Limit = ADDR(.TFM_SP_SECURE_TEST_PARTITION_DATA) + SIZEOF(.TFM_SP_SECURE_TEST_PARTITION_DATA);
@@ -698,6 +713,7 @@ SECTIONS
         *secure_suites.*(COMMON)
         *attestation_s_interface_testsuite.*(.bss*)
         *attestation_s_interface_testsuite.*(COMMON)
+        *(TFM_SP_SECURE_TEST_PARTITION_ATTR_ZI)
         . = ALIGN(32);
     } > RAM
     Image$$TFM_SP_SECURE_TEST_PARTITION_DATA$$ZI$$Base = ADDR(.TFM_SP_SECURE_TEST_PARTITION_BSS);
@@ -716,6 +732,7 @@ SECTIONS
     {
         *ipc_service_test*:*(.data*)
         . = ALIGN(32);
+        *(TFM_SP_IPC_SERVICE_TEST_ATTR_RW)
     } > RAM AT> FLASH
     Image$$TFM_SP_IPC_SERVICE_TEST_DATA$$RW$$Base = ADDR(.TFM_SP_IPC_SERVICE_TEST_DATA);
     Image$$TFM_SP_IPC_SERVICE_TEST_DATA$$RW$$Limit = ADDR(.TFM_SP_IPC_SERVICE_TEST_DATA) + SIZEOF(.TFM_SP_IPC_SERVICE_TEST_DATA);
@@ -724,6 +741,7 @@ SECTIONS
     {
         *ipc_service_test*:*(.bss*)
         *ipc_service_test*:*(COMMON)
+        *(TFM_SP_IPC_SERVICE_TEST_ATTR_ZI)
         . = ALIGN(32);
     } > RAM
     Image$$TFM_SP_IPC_SERVICE_TEST_DATA$$ZI$$Base = ADDR(.TFM_SP_IPC_SERVICE_TEST_BSS);
@@ -742,6 +760,7 @@ SECTIONS
     {
         *ipc_client_test*:*(.data*)
         . = ALIGN(32);
+        *(TFM_SP_IPC_CLIENT_TEST_ATTR_RW)
     } > RAM AT> FLASH
     Image$$TFM_SP_IPC_CLIENT_TEST_DATA$$RW$$Base = ADDR(.TFM_SP_IPC_CLIENT_TEST_DATA);
     Image$$TFM_SP_IPC_CLIENT_TEST_DATA$$RW$$Limit = ADDR(.TFM_SP_IPC_CLIENT_TEST_DATA) + SIZEOF(.TFM_SP_IPC_CLIENT_TEST_DATA);
@@ -750,6 +769,7 @@ SECTIONS
     {
         *ipc_client_test*:*(.bss*)
         *ipc_client_test*:*(COMMON)
+        *(TFM_SP_IPC_CLIENT_TEST_ATTR_ZI)
         . = ALIGN(32);
     } > RAM
     Image$$TFM_SP_IPC_CLIENT_TEST_DATA$$ZI$$Base = ADDR(.TFM_SP_IPC_CLIENT_TEST_BSS);
