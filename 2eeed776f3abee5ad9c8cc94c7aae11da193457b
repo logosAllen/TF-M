@@ -1,0 +1,555 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12c9847f_1fab95d4",
+        "filename": "secure_fw/services/initial_attestation/README.md",
+        "patchSetId": 26
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-11T17:31:05Z",
+      "side": 1,
+      "message": "this file is currently unused, so I suggest to remove or rephrase this paragraph.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 21
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd87f9d4_f7639feb",
+        "filename": "secure_fw/services/initial_attestation/attest_token.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-11T17:31:05Z",
+      "side": 1,
+      "message": "attest_token also should be the part of the main commit, for this reason could you finalise the documentation in this file.",
+      "range": {
+        "startLine": 2,
+        "startChar": 2,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "299075c0_7fdafa5e",
+        "filename": "secure_fw/services/initial_attestation/attest_token.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-11T17:31:05Z",
+      "side": 1,
+      "message": "attest_token also should be the part of the main commit, for this reason could you finalise the documentation in this file.",
+      "range": {
+        "startLine": 62,
+        "startChar": 5,
+        "endLine": 62,
+        "endChar": 10
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01adbcb0_c76e15ed",
+        "filename": "secure_fw/services/initial_attestation/eat_attest_defines.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-11T17:31:05Z",
+      "side": 1,
+      "message": "Unused file should be removed from commit.",
+      "range": {
+        "startLine": 2,
+        "startChar": 3,
+        "endLine": 2,
+        "endChar": 23
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2973628f_ef8eade4",
+        "filename": "secure_fw/services/initial_attestation/t_cose/inc/t_cose_common.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-11T17:31:05Z",
+      "side": 1,
+      "message": "pls. use block comment style\n/*\n *\n */",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 3
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd3609a6_ab6fb423",
+        "filename": "secure_fw/services/initial_attestation/t_cose/inc/t_cose_sign1_sign.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-11T17:31:05Z",
+      "side": 1,
+      "message": "pls replace with space",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 6
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77506c2c_ead29444",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_crypto.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-11T17:31:05Z",
+      "side": 1,
+      "message": "would be better to move this file to t_cose/inc because other file are including it outside of t_cose:\nattest_token_decode.c\nattest_crypto.c",
+      "range": {
+        "startLine": 2,
+        "startChar": 2,
+        "endLine": 2,
+        "endChar": 18
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bd1b3d7_af15f13f",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_crypto.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-11T17:31:05Z",
+      "side": 1,
+      "message": "I\u0027m unsure whether this is the right term to use, because actually IAT will be signed with the private part of the asymmetric key pair.",
+      "range": {
+        "startLine": 94,
+        "startChar": 10,
+        "endLine": 94,
+        "endChar": 37
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aee8c4fe_00b41b45",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1_sign.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-11T17:31:05Z",
+      "side": 1,
+      "message": "Should it be T_COSE_CRYPTO_EC_P256_COORD_SIZE?",
+      "range": {
+        "startLine": 102,
+        "startChar": 9,
+        "endLine": 102,
+        "endChar": 38
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d7007bb_fdfd08a0",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1_sign.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-11T17:31:05Z",
+      "side": 1,
+      "message": "Should it be MAX_ENCODED_COSE_KEY_SIZE?",
+      "range": {
+        "startLine": 254,
+        "startChar": 36,
+        "endLine": 254,
+        "endChar": 68
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f517526_28a694d3",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1_sign.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-11T17:31:05Z",
+      "side": 1,
+      "message": "pls use block comment style in this function as well",
+      "range": {
+        "startLine": 358,
+        "startChar": 5,
+        "endLine": 362,
+        "endChar": 7
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cf23c075_8e244cb4",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_util.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-11T17:31:05Z",
+      "side": 1,
+      "message": "It seems that this file is not aligned with: \n./test/suites/attestation/non_secure/t_cose/src/t_cose_util.c",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 2
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "12de0290_aafdd38d",
+        "filename": "test/suites/attestation/non_secure/attest_token_decode.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-11T17:31:05Z",
+      "side": 1,
+      "message": "pls move to a separate commit, i.e: \"Attest: Add token parsing...\"",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "07b36f89_141102be",
+        "filename": "test/suites/attestation/non_secure/attest_token_decode.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-11T17:31:05Z",
+      "side": 1,
+      "message": "pls move to a separate commit, i.e: \"Attest: Add token parsing...\"",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ce0f148_e97aeaf3",
+        "filename": "test/suites/attestation/non_secure/t_cose/inc/t_cose_sign1_verify.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-11T17:31:05Z",
+      "side": 1,
+      "message": "pls. use block comment style\n/*\n *\n */",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 3
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd761e4a_52f951b4",
+        "filename": "test/suites/attestation/non_secure/t_cose/src/cbor_util.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-11T17:31:05Z",
+      "side": 1,
+      "message": "pls move to a separate commit, i.e: \"Attest: Add token parsing...\"",
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80828c28_982dfb14",
+        "filename": "test/suites/attestation/non_secure/t_cose/src/cbor_util.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-11T17:31:05Z",
+      "side": 1,
+      "message": "pls move to a separate commit, i.e: \"Attest: Add token parsing...\"\n\nmight can go to t_cose/inc folder because it is used outside of t_code:\nattest_token_decode.c",
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8cb94c67_c165a906",
+        "filename": "test/suites/attestation/non_secure/t_cose/src/t_cose_sign1_verify.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-11T17:31:05Z",
+      "side": 1,
+      "message": "pls move to a separate commit, i.e: \"Attest: Add token parsing...\"",
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b2ddd98_9e78219a",
+        "filename": "test/suites/attestation/non_secure/token_main.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-11T17:31:05Z",
+      "side": 1,
+      "message": "unused file should be removed",
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f4ea1994_23b0afe9",
+        "filename": "test/suites/attestation/non_secure/token_main.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-11T17:31:05Z",
+      "side": 1,
+      "message": "Unused file should be removed",
+      "range": {
+        "startLine": 2,
+        "startChar": 2,
+        "endLine": 2,
+        "endChar": 15
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "942130ea_55bb022e",
+        "filename": "test/suites/attestation/non_secure/token_test.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-11T17:31:05Z",
+      "side": 1,
+      "message": "Does it useful at all?",
+      "range": {
+        "startLine": 182,
+        "startChar": 2,
+        "endLine": 182,
+        "endChar": 18
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c69112df_734f6f40",
+        "filename": "test/suites/attestation/non_secure/token_test.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-11T17:31:05Z",
+      "side": 1,
+      "message": "pls move to a separate commit, i.e: \"Attest: Add token parsing...\"",
+      "range": {
+        "startLine": 200,
+        "startChar": 4,
+        "endLine": 200,
+        "endChar": 25
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe182036_4c6642a6",
+        "filename": "test/suites/attestation/non_secure/token_test.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-11T17:31:05Z",
+      "side": 1,
+      "message": "pls move to a separate commit, i.e: \"Attest: Add token parsing...\"",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 1
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f41af58_cc61afe7",
+        "filename": "test/suites/attestation/non_secure/token_test.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-11T17:31:05Z",
+      "side": 1,
+      "message": "pls move to a separate commit, i.e: \"Attest: Add token parsing...\"",
+      "range": {
+        "startLine": 271,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 17
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bc56e05_b6546de2",
+        "filename": "test/suites/attestation/non_secure/token_test.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-11T17:31:05Z",
+      "side": 1,
+      "message": "pls. limit the scope of the the test cases to the following in the main commit: \nminimal_test()\nminimal_get_size_test",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
