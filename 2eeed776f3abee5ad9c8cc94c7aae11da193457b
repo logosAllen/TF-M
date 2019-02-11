@@ -301,6 +301,29 @@
     },
     {
       "key": {
+        "uuid": "66337820_fb52d9b7",
+        "filename": "test/suites/attestation/non_secure/attest_token_decode.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-11T17:37:43Z",
+      "side": 1,
+      "message": "GNUARM throw this warning:\n\nattest_token_decode.c:46:5: error: \u0027memset\u0027 used with constant zero length parameter; this could be due to transposed parameters [-Werror\u003dmemset-transposed-args]\n     memset(me, sizeof(struct attest_token_decode_context), 0);",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 62
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07b36f89_141102be",
         "filename": "test/suites/attestation/non_secure/attest_token_decode.h",
         "patchSetId": 26
