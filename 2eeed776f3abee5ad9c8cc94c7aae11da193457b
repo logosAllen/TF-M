@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "da7fd4a8_50809e7d",
+        "filename": "secure_fw/services/initial_attestation/README.md",
+        "patchSetId": 26
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-12T03:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12c9847f_1fab95d4",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 21
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd87f9d4_f7639feb",
         "filename": "secure_fw/services/initial_attestation/attest_token.c",
         "patchSetId": 26
@@ -36,6 +60,30 @@
       "writtenOn": "2019-02-11T17:31:05Z",
       "side": 1,
       "message": "attest_token also should be the part of the main commit, for this reason could you finalise the documentation in this file.",
+      "range": {
+        "startLine": 2,
+        "startChar": 2,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a18cf1b9_8c9038e6",
+        "filename": "secure_fw/services/initial_attestation/attest_token.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-12T03:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd87f9d4_f7639feb",
       "range": {
         "startLine": 2,
         "startChar": 2,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f04f0609_903275b8",
+        "filename": "secure_fw/services/initial_attestation/attest_token.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-12T03:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "299075c0_7fdafa5e",
+      "range": {
+        "startLine": 62,
+        "startChar": 5,
+        "endLine": 62,
+        "endChar": 10
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01adbcb0_c76e15ed",
         "filename": "secure_fw/services/initial_attestation/eat_attest_defines.h",
         "patchSetId": 26
@@ -82,6 +154,30 @@
       "writtenOn": "2019-02-11T17:31:05Z",
       "side": 1,
       "message": "Unused file should be removed from commit.",
+      "range": {
+        "startLine": 2,
+        "startChar": 3,
+        "endLine": 2,
+        "endChar": 23
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ce16692_da6cb102",
+        "filename": "secure_fw/services/initial_attestation/eat_attest_defines.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-12T03:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01adbcb0_c76e15ed",
       "range": {
         "startLine": 2,
         "startChar": 3,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "14b78efa_4a5a0f98",
+        "filename": "secure_fw/services/initial_attestation/t_cose/inc/t_cose_common.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-12T03:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2973628f_ef8eade4",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 3
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd3609a6_ab6fb423",
         "filename": "secure_fw/services/initial_attestation/t_cose/inc/t_cose_sign1_sign.h",
         "patchSetId": 26
@@ -128,6 +248,30 @@
       "writtenOn": "2019-02-11T17:31:05Z",
       "side": 1,
       "message": "pls replace with space",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 6
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee549b16_d2efa33f",
+        "filename": "secure_fw/services/initial_attestation/t_cose/inc/t_cose_sign1_sign.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-12T03:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd3609a6_ab6fb423",
       "range": {
         "startLine": 63,
         "startChar": 0,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "f1b2df5a_33da168c",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_crypto.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-12T03:37:46Z",
+      "side": 1,
+      "message": "I don\u0027t really consider it part of the public interface for t_cose. attest_token_decode.c doesn\u0027t use it. I envision having t_cose_crypto_psa.c, t_cose_crypto_openssl.c, t_cose_crypto_libtom.c as adaptation layers for various crypto libraries as part of the t_cose/src.\n\nAt least that was my thinking...",
+      "parentUuid": "77506c2c_ead29444",
+      "range": {
+        "startLine": 2,
+        "startChar": 2,
+        "endLine": 2,
+        "endChar": 18
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bd1b3d7_af15f13f",
         "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_crypto.h",
         "patchSetId": 26
@@ -174,6 +342,30 @@
       "writtenOn": "2019-02-11T17:31:05Z",
       "side": 1,
       "message": "I\u0027m unsure whether this is the right term to use, because actually IAT will be signed with the private part of the asymmetric key pair.",
+      "range": {
+        "startLine": 94,
+        "startChar": 10,
+        "endLine": 94,
+        "endChar": 37
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bfc7966e_0d35a367",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_crypto.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-12T03:37:46Z",
+      "side": 1,
+      "message": "Yes, a bit confusing, but it is used in this sense: https://en.wikipedia.org/wiki/Public-key_cryptography",
+      "parentUuid": "5bd1b3d7_af15f13f",
       "range": {
         "startLine": 94,
         "startChar": 10,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "70f23651_15c02b93",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1_sign.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-12T03:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aee8c4fe_00b41b45",
+      "range": {
+        "startLine": 102,
+        "startChar": 9,
+        "endLine": 102,
+        "endChar": 38
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d7007bb_fdfd08a0",
         "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1_sign.c",
         "patchSetId": 26
@@ -220,6 +436,30 @@
       "writtenOn": "2019-02-11T17:31:05Z",
       "side": 1,
       "message": "Should it be MAX_ENCODED_COSE_KEY_SIZE?",
+      "range": {
+        "startLine": 254,
+        "startChar": 36,
+        "endLine": 254,
+        "endChar": 68
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c9e448f1_9be9bcdd",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1_sign.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-12T03:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d7007bb_fdfd08a0",
       "range": {
         "startLine": 254,
         "startChar": 36,
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "98fd7334_59d27049",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_sign1_sign.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-12T03:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f517526_28a694d3",
+      "range": {
+        "startLine": 358,
+        "startChar": 5,
+        "endLine": 362,
+        "endChar": 7
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf23c075_8e244cb4",
         "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_util.c",
         "patchSetId": 26
@@ -266,6 +530,30 @@
       "writtenOn": "2019-02-11T17:31:05Z",
       "side": 1,
       "message": "It seems that this file is not aligned with: \n./test/suites/attestation/non_secure/t_cose/src/t_cose_util.c",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 2
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4851cac2_3b2ee3df",
+        "filename": "secure_fw/services/initial_attestation/t_cose/src/t_cose_util.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-12T03:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf23c075_8e244cb4",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -370,6 +658,30 @@
     },
     {
       "key": {
+        "uuid": "76758467_b579a16d",
+        "filename": "test/suites/attestation/non_secure/t_cose/inc/t_cose_sign1_verify.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-12T03:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ce0f148_e97aeaf3",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 3
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd761e4a_52f951b4",
         "filename": "test/suites/attestation/non_secure/t_cose/src/cbor_util.c",
         "patchSetId": 26
@@ -438,6 +750,24 @@
     },
     {
       "key": {
+        "uuid": "a54ea42a_fd06737c",
+        "filename": "test/suites/attestation/non_secure/token_main.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-12T03:37:46Z",
+      "side": 1,
+      "message": "This is used by the test code.",
+      "parentUuid": "1b2ddd98_9e78219a",
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4ea1994_23b0afe9",
         "filename": "test/suites/attestation/non_secure/token_main.h",
         "patchSetId": 26
@@ -449,6 +779,30 @@
       "writtenOn": "2019-02-11T17:31:05Z",
       "side": 1,
       "message": "Unused file should be removed",
+      "range": {
+        "startLine": 2,
+        "startChar": 2,
+        "endLine": 2,
+        "endChar": 15
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9155c4cf_7b465fa9",
+        "filename": "test/suites/attestation/non_secure/token_main.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-12T03:37:46Z",
+      "side": 1,
+      "message": "This is used for the test code.",
+      "parentUuid": "f4ea1994_23b0afe9",
       "range": {
         "startLine": 2,
         "startChar": 2,
@@ -564,6 +918,30 @@
       "writtenOn": "2019-02-11T17:31:05Z",
       "side": 1,
       "message": "pls. limit the scope of the the test cases to the following in the main commit: \nminimal_test()\nminimal_get_size_test",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "2eeed776f3abee5ad9c8cc94c7aae11da193457b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3cede6e8_4ee1e13c",
+        "filename": "test/suites/attestation/non_secure/token_test.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-12T03:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bc56e05_b6546de2",
       "range": {
         "startLine": 42,
         "startChar": 0,
