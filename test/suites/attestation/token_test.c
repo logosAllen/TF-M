@@ -11,6 +11,7 @@
 #include "token_test.h"
 #include "useful_buf.h"
 #include "psa_initial_attestation_api.h"
+#include "attest_token.h"
 
 /**
  * \file token_test.c
