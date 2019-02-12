@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d341acf6_3604c042",
+        "filename": "lib/t_cose/src/t_cose_sign1_sign.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-12T17:21:17Z",
+      "side": 1,
+      "message": "Should be T_COSE_CRYPTO_EC_P256_COORD_SIZE?",
+      "range": {
+        "startLine": 102,
+        "startChar": 9,
+        "endLine": 102,
+        "endChar": 38
+      },
+      "revId": "dc25b2129fcd90b4641e02b17e4884d3f30edc87",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8cf29973_2ccce9d2",
+        "filename": "lib/t_cose/src/t_cose_sign1_sign.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-12T17:21:17Z",
+      "side": 1,
+      "message": "Should be MAX_ENCODED_COSE_KEY_SIZE?",
+      "range": {
+        "startLine": 254,
+        "startChar": 36,
+        "endLine": 254,
+        "endChar": 68
+      },
+      "revId": "dc25b2129fcd90b4641e02b17e4884d3f30edc87",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2db8c4a1_db29ccf4",
+        "filename": "secure_fw/services/initial_attestation/attest_token.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-12T17:21:17Z",
+      "side": 1,
+      "message": "Pls change the interfaces in this file to accept struct passed by reference instead of value:\nattest_token_start()\nattest_token_add_xxx()",
+      "range": {
+        "startLine": 2,
+        "startChar": 3,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "dc25b2129fcd90b4641e02b17e4884d3f30edc87",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2354d576_91efe6c3",
+        "filename": "secure_fw/services/initial_attestation/attest_token.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-12T17:21:17Z",
+      "side": 1,
+      "message": "some tabs remains accidentally, pls replace these",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 1
+      },
+      "revId": "dc25b2129fcd90b4641e02b17e4884d3f30edc87",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ff65bd6_06230b2f",
+        "filename": "test/suites/attestation/token_test.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-12T17:21:17Z",
+      "side": 1,
+      "message": "pls merge my small fix",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 21
+      },
+      "revId": "dc25b2129fcd90b4641e02b17e4884d3f30edc87",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ef49bd6_35d59dd2",
+        "filename": "test/suites/attestation/token_test.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-12T17:21:17Z",
+      "side": 1,
+      "message": "pls check only a range and not exact size",
+      "range": {
+        "startLine": 193,
+        "startChar": 30,
+        "endLine": 193,
+        "endChar": 65
+      },
+      "revId": "dc25b2129fcd90b4641e02b17e4884d3f30edc87",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
