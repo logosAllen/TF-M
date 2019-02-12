@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b9730283_f7e96e54",
+        "filename": "interface/src/tfm_sst_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-02-12T17:52:43Z",
+      "side": 1,
+      "message": "I agree. I think it would be cleaner to use a macro in this case.",
+      "parentUuid": "d4bfe380_d4db34c0",
+      "range": {
+        "startLine": 24,
+        "startChar": 22,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "56231ceb900407712a08ef389ba517b449780876",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a4064521_98e7a038",
         "filename": "secure_fw/services/secure_storage/tfm_protected_storage.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-02-12T14:34:49Z",
       "side": 1,
       "message": "I think this can be simplified to \"if (p_data \u003d\u003d NULL)\". NULL is always an invalid argument to this API so the simpler check makes sense, even if we know that NULL and data_length!\u003d0 will have already been blocked by SPM",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 46
+      },
+      "revId": "56231ceb900407712a08ef389ba517b449780876",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c71eaaf_68d77f39",
+        "filename": "secure_fw/services/secure_storage/tfm_protected_storage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-02-12T17:52:43Z",
+      "side": 1,
+      "message": "I agree. Removed.",
+      "parentUuid": "a4064521_98e7a038",
       "range": {
         "startLine": 58,
         "startChar": 8,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0633f50d_526bb75a",
+        "filename": "secure_fw/services/secure_storage/tfm_protected_storage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-02-12T17:52:43Z",
+      "side": 1,
+      "message": "Yes, it is. Removed.",
+      "parentUuid": "9c9c6881_d20e76ff",
+      "range": {
+        "startLine": 116,
+        "startChar": 8,
+        "endLine": 116,
+        "endChar": 22
+      },
+      "revId": "56231ceb900407712a08ef389ba517b449780876",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb235f67_9f76c2c5",
         "filename": "secure_fw/services/secure_storage/tfm_protected_storage.h",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "486bc6c3_b02f13b8",
+        "filename": "secure_fw/services/secure_storage/tfm_protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-02-12T17:52:43Z",
+      "side": 1,
+      "message": "I agree. Updated.",
+      "parentUuid": "cb235f67_9f76c2c5",
+      "range": {
+        "startLine": 66,
+        "startChar": 31,
+        "endLine": 66,
+        "endChar": 54
+      },
+      "revId": "56231ceb900407712a08ef389ba517b449780876",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e43473a0_24b6822d",
         "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
         "patchSetId": 1
@@ -105,6 +201,24 @@
       "writtenOn": "2019-02-12T14:34:49Z",
       "side": 1,
       "message": "there\u0027s an extra newline here",
+      "revId": "56231ceb900407712a08ef389ba517b449780876",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e42ef742_68791af9",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-02-12T17:52:43Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "e43473a0_24b6822d",
       "revId": "56231ceb900407712a08ef389ba517b449780876",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -180,6 +294,30 @@
     },
     {
       "key": {
+        "uuid": "2d5892ef_6a76af7f",
+        "filename": "test/suites/sst/non_secure/psa_ps_ns_interface_testsuite.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-02-12T17:52:43Z",
+      "side": 1,
+      "message": "I think the suggested test case is out of the scope of this patch, and it can be added in a different patch for the non-secure and secure test suites.",
+      "parentUuid": "985fef47_358d82c0",
+      "range": {
+        "startLine": 266,
+        "startChar": 3,
+        "endLine": 267,
+        "endChar": 46
+      },
+      "revId": "56231ceb900407712a08ef389ba517b449780876",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ec70127b_09f7b53a",
         "filename": "test/suites/sst/non_secure/psa_ps_ns_interface_testsuite.c",
         "patchSetId": 1
@@ -191,6 +329,30 @@
       "writtenOn": "2019-02-12T14:34:49Z",
       "side": 1,
       "message": "I think this should be the only case that has to be removed, the rest in this test are still valid",
+      "range": {
+        "startLine": 620,
+        "startChar": 0,
+        "endLine": 627,
+        "endChar": 5
+      },
+      "revId": "56231ceb900407712a08ef389ba517b449780876",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37057634_c23a22e4",
+        "filename": "test/suites/sst/non_secure/psa_ps_ns_interface_testsuite.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-02-12T17:52:43Z",
+      "side": 1,
+      "message": "I agree. Updated.",
+      "parentUuid": "ec70127b_09f7b53a",
       "range": {
         "startLine": 620,
         "startChar": 0,
