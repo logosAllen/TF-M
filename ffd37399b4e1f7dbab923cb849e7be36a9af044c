@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd870862_76b9b7d5",
+        "filename": "interface/src/tfm_sst_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-02-13T07:46:34Z",
+      "side": 1,
+      "message": "This is just a suggestion, so feel free to ignore, but I find the following way to express this a bit easier to read:\n\n    psa_invec in_vec[] \u003d {\n        { \u0026uid, sizeof(uid) },\n        { p_data, data_length },\n        { \u0026create_flags, sizeof(create_flags) }\n    };\n    psa_outvec out_vec[] \u003d {\n        { \u0026err, sizeof(err) }\n    };\n\n(The same for the other functions)",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 34
+      },
+      "revId": "ffd37399b4e1f7dbab923cb849e7be36a9af044c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d991f522_5dfcbb27",
+        "filename": "interface/src/tfm_sst_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-02-13T07:46:34Z",
+      "side": 1,
+      "message": "It seems that the return value of the secure function is not considered at all in the return value of this function. Shouldn\u0027t this condition be something like:\n\nif (status !\u003d PSA_SUCCESS || err !\u003d TFM_SST_ERR_SUCCESS) {\n    return PSA_PS_ERROR_OPERATION_FAILED;\n}\n\n(the same for the other functions)",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "ffd37399b4e1f7dbab923cb849e7be36a9af044c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b8ff274_3ad2624c",
+        "filename": "test/suites/sst/non_secure/psa_ps_ns_interface_testsuite.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-02-13T07:46:34Z",
+      "side": 1,
+      "message": "I would suggest using \n\n#if 0\n#endif\n\nfor the whole content of the function instead of commenting out blocks one by one, as this way it is more easy to switch back once it becomes necessary",
+      "range": {
+        "startLine": 278,
+        "startChar": 4,
+        "endLine": 278,
+        "endChar": 6
+      },
+      "revId": "ffd37399b4e1f7dbab923cb849e7be36a9af044c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
