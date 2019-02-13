@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5d32a5d0_e8584a95",
+        "filename": "interface/src/tfm_sst_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-02-13T14:18:29Z",
+      "side": 1,
+      "message": "I agree. Updated the code.",
+      "parentUuid": "fd870862_76b9b7d5",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 34
+      },
+      "revId": "ffd37399b4e1f7dbab923cb849e7be36a9af044c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d991f522_5dfcbb27",
         "filename": "interface/src/tfm_sst_api.c",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "848a6141_e430fb32",
+        "filename": "interface/src/tfm_sst_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-02-13T14:18:29Z",
+      "side": 1,
+      "message": "The service return value is considered in the line 44. The TFM_SST_PSA_RETURN macro translates the error in the correct PS error.",
+      "parentUuid": "d991f522_5dfcbb27",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "ffd37399b4e1f7dbab923cb849e7be36a9af044c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76ffee64_120b180d",
         "filename": "secure_fw/services/secure_storage/tfm_protected_storage.c",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2019-02-13T10:06:36Z",
       "side": 1,
       "message": "still one of these left",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 29
+      },
+      "revId": "ffd37399b4e1f7dbab923cb849e7be36a9af044c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa00ef55_88e2b72c",
+        "filename": "secure_fw/services/secure_storage/tfm_protected_storage.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-02-13T14:18:29Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "76ffee64_120b180d",
       "range": {
         "startLine": 58,
         "startChar": 8,
