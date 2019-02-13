@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "bf39c8f9_c06acb30",
+        "filename": "secure_fw/services/crypto/crypto_alloc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-02-13T17:42:05Z",
+      "side": 1,
+      "message": "Thanks for the explanation. I realised that there are two related but different things going on:\n- Some of our platforms may fault on unaligned accesses.\n- The C standard places alignment requirements on types, which can go beyond just the cases that would cause a fault on a particular platform (especially for structs). Dereferencing a pointer that doesn\u0027t meet those alignment requirements is undefined behaviour.\n\nWe don\u0027t want the NS caller to be able to cause undefined behaviour in the secure service, so I think that adding this check makes sense. I\u0027d still like to see a more general solution, but as you say it isn\u0027t so straightforward as the framework doesn\u0027t have access to the relevant C type information.\n\nLet\u0027s go ahead with this fix and see if we come up with something more general later.",
+      "parentUuid": "779ca56d_26d59b39",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 5
+      },
+      "revId": "da36602089cd67ed9a9708dc922359dd2b3771ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7e7400d5_1ee13b4c",
         "filename": "secure_fw/services/crypto/crypto_alloc.c",
         "patchSetId": 1
