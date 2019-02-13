@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "779ca56d_26d59b39",
+        "filename": "secure_fw/services/crypto/crypto_alloc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-02-13T14:41:34Z",
+      "side": 1,
+      "message": "Yes, this particular check originates from this comment from Ashu: https://review.trustedfirmware.org/c/trusted-firmware-m/+/553/4/secure_fw/services/crypto/crypto_cipher.c#219\n\nI agree with you that the whole project has anyway a lot of other occurrences where pointers from NSPE are dereferenced without checking for alignment. For Armv8-m cores, the Cortex-M23 will generate an Hard Fault when performing unaligned accesses, while the Cortex-M33 can support unaligned access for some instructions (http://infocenter.arm.com/help/index.jsp?topic\u003d/com.arm.doc.100235_0003_00_en/jds1485977091086.html). In general anyway, it would be good to configure the core to trap for unaligned access (This would be in the scope of platform configuration). \n\nIn the scope of the TF-M Crypto service though, this should be the only case of dereferencing of a struct pointer. I also agree that probably sanitization of pointer alignment should be done by the framework itself and not demanded to the service. But in the particular case of dereferencing a pointer to a struct, I don\u0027t see a way to deduct the requirement of the alignment from the type itself, so I don\u0027t think any straightforward solution is in sight at the moment. That is why I decided to accept the review comment and put this check here.\n\nOf course, I am open to discuss this, so I\u0027d proceed with this only if we can come to agree with this reasoning.",
+      "parentUuid": "1c3c81ad_608a9e82",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 5
+      },
+      "revId": "da36602089cd67ed9a9708dc922359dd2b3771ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7e7400d5_1ee13b4c",
         "filename": "secure_fw/services/crypto/crypto_alloc.c",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "da36602089cd67ed9a9708dc922359dd2b3771ac",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad0a069f_d2fce688",
+        "filename": "secure_fw/services/crypto/crypto_alloc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-02-13T14:41:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e7400d5_1ee13b4c",
+      "range": {
+        "startLine": 202,
+        "startChar": 13,
+        "endLine": 202,
+        "endChar": 14
+      },
+      "revId": "da36602089cd67ed9a9708dc922359dd2b3771ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7e9327f4_1287c0c5",
+        "filename": "secure_fw/services/crypto/crypto_alloc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-02-13T14:41:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19f93d86_7a618fbc",
+      "range": {
+        "startLine": 206,
+        "startChar": 9,
+        "endLine": 206,
+        "endChar": 41
+      },
+      "revId": "da36602089cd67ed9a9708dc922359dd2b3771ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43fa9a90_d5177fa3",
         "filename": "secure_fw/services/crypto/crypto_mac.c",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "da36602089cd67ed9a9708dc922359dd2b3771ac",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af26f082_f97acd42",
+        "filename": "secure_fw/services/crypto/crypto_mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-02-13T14:41:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43fa9a90_d5177fa3",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 29
+      },
+      "revId": "da36602089cd67ed9a9708dc922359dd2b3771ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "696ac9b6_f265688c",
+        "filename": "secure_fw/services/crypto/crypto_mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-02-13T14:41:34Z",
+      "side": 1,
+      "message": "You\u0027re right, Done.",
+      "parentUuid": "8bd0a0fb_384d963c",
+      "range": {
+        "startLine": 389,
+        "startChar": 8,
+        "endLine": 389,
+        "endChar": 26
+      },
+      "revId": "da36602089cd67ed9a9708dc922359dd2b3771ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7be6ef33_ea9c3a1c",
         "filename": "secure_fw/services/crypto/crypto_mac.c",
         "patchSetId": 1
@@ -128,6 +248,30 @@
       "writtenOn": "2019-02-13T10:51:11Z",
       "side": 1,
       "message": "The operation still needs to be released here when tfm_crypto_mac_finish() is not successful",
+      "range": {
+        "startLine": 520,
+        "startChar": 8,
+        "endLine": 520,
+        "endChar": 40
+      },
+      "revId": "da36602089cd67ed9a9708dc922359dd2b3771ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af5f953a_acc5539e",
+        "filename": "secure_fw/services/crypto/crypto_mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-02-13T14:41:34Z",
+      "side": 1,
+      "message": "You\u0027re right, I have amended the tfm_crypto_mac_finish() to make sure every possible path releases the operation before returning.",
+      "parentUuid": "7be6ef33_ea9c3a1c",
       "range": {
         "startLine": 520,
         "startChar": 8,
