@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97a709b2_27416920",
+        "filename": "secure_fw/services/crypto/crypto_mac.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-02-13T17:42:05Z",
+      "side": 1,
+      "message": "with the latest change to tfm_crypto_mac_finish() this one can be removed",
+      "range": {
+        "startLine": 473,
+        "startChar": 0,
+        "endLine": 474,
+        "endChar": 58
+      },
+      "revId": "6183b19d3783b3efcafd8dcffe0c0bc5b24dbcc9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
