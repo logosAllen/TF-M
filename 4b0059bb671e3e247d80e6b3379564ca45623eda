@@ -420,6 +420,30 @@
     },
     {
       "key": {
+        "uuid": "363f8be7_c96a4dd5",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-13T14:09:39Z",
+      "side": 1,
+      "message": "In PS20 the scope of passing structures by reference was narrowed down to the entry point of the QCBOR library.",
+      "parentUuid": "af204035_c118ace6",
+      "range": {
+        "startLine": 192,
+        "startChar": 30,
+        "endLine": 192,
+        "endChar": 61
+      },
+      "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c0a4576_541b29e2",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 15
@@ -521,6 +545,24 @@
       "side": 1,
       "message": "This is not a comment on efficiency of cbor/cose library implementation, but an argument to see if some of computation and code can be pushed to compile time in the attestation service. For constrained devices, a vendor who owns the end point in the cloud as well as the device, the size of challenge and boot seed will be known at the compile time.\n\nAlso, comment was not do this optimization now but to make a note in the code and ticket tracking system. By making this visible in the code and ticket tracking system we make it obvious and can potentially trigger external contributions as well.",
       "parentUuid": "fc978f36_7cbb88c2",
+      "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e74dc132_b3ca68b3",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-13T14:09:39Z",
+      "side": 1,
+      "message": "I opened a ticket to track this issue:\nhttps://developer.trustedfirmware.org/T248",
+      "parentUuid": "53ef438e_9271b24c",
       "revId": "4b0059bb671e3e247d80e6b3379564ca45623eda",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
