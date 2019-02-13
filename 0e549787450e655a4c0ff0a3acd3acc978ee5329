@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b46b4b92_a54bc517",
+        "filename": "lib/ext/qcbor/inc/UsefulBuf.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-02-13T14:59:44Z",
+      "side": 1,
+      "message": "useful_buf is not at all specific to CBOR. It can be used to implement an ASN.1 decoder, or anything at all that deals with binary data. It should not be named \"qcbor_useful_buf\". That would be a misdirection and confusing for parts of the code where it is not used to hold CBOR\n\nThe \"useful_\" part is intended as a name space.  We can make the name space more specific with one of these (or suggest one of your own).\n   q_useful_buf\n   veryuseful_buf\n   useful_bin_buf\n   very_useful_buf\n   \nIf this structure\u0027s name is changed all the functions and macros in useful_buf.h should change to be consistent. \n\nThis change will affect 100 lines of code.\n\nI\u0027d rather not make this change, but will if you really want. It just should not be to \"qcbor_useful_buf\". My preference would be \"q_useful_buf\" because it is shortest.",
+      "parentUuid": "5061c0af_fe41affe",
+      "range": {
+        "startLine": 149,
+        "startChar": 15,
+        "endLine": 149,
+        "endChar": 27
+      },
+      "revId": "0e549787450e655a4c0ff0a3acd3acc978ee5329",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6768835_ca6d15e8",
         "filename": "lib/ext/qcbor/inc/UsefulBuf.h",
         "patchSetId": 25
