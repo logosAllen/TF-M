@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "0a5ee785_ace82e2f",
+        "filename": "lib/ext/qcbor/inc/UsefulBuf.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-14T17:00:53Z",
+      "side": 1,
+      "message": "Please create a separate commit with renaming of useful_ to q_useful_.\nhttps://developer.trustedfirmware.org/T250",
+      "parentUuid": "b46b4b92_a54bc517",
+      "range": {
+        "startLine": 149,
+        "startChar": 15,
+        "endLine": 149,
+        "endChar": 27
+      },
+      "revId": "0e549787450e655a4c0ff0a3acd3acc978ee5329",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6768835_ca6d15e8",
         "filename": "lib/ext/qcbor/inc/UsefulBuf.h",
         "patchSetId": 25
