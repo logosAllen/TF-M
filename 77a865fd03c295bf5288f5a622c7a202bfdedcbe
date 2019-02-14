@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5dbcb06c_ddb747db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000016
+      },
+      "writtenOn": "2019-02-14T11:53:37Z",
+      "side": 1,
+      "message": "I think the description might be better if it starts with \n\"This patch adds support ...\" rather than \"With this patch we ...\"\n\nIs it only required to add mbedtls_ccm_star_auth_decrypt and mbedtls_ccm_star_encrypt_and_tag to enable support for Mbed TLS 2.16.0?\n\nIf that is the case, I think the description might be clearer with a description like:\n\"This patch adds support for building Mbed TLS 2.16.0 by adding mbedtls_ccm_star_auth_decrypt and mbedtls_ccm_star_encrypt_and_tag functions in the Mbed TLS global symbols header file of each service\"",
+      "revId": "77a865fd03c295bf5288f5a622c7a202bfdedcbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
