@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a44d03b5_340d2cc6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-02-15T14:18:09Z",
+      "side": 1,
+      "message": "Mbed TLS",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 26
+      },
+      "revId": "690ed11ce9f3de62cd43d8ffc5fb0e6fedeb3d29",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ef17f26_7129c8e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-02-15T14:18:09Z",
+      "side": 1,
+      "message": "Mbed TLS",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 11
+      },
+      "revId": "690ed11ce9f3de62cd43d8ffc5fb0e6fedeb3d29",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6d18045_d8edcfd4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-02-15T14:18:09Z",
+      "side": 1,
+      "message": "Better to reword to:\n\"The Mbed TLS library symbols are part of tfm_audit.a even if they are not used at the moment. This patch disables the building of Mbed TLS to save build time and to reduce the size of the tfm_audit.a static library.\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 16
+      },
+      "revId": "690ed11ce9f3de62cd43d8ffc5fb0e6fedeb3d29",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
