@@ -54,9 +54,9 @@ void tfm_event_signal(struct tfm_event_ctx *pevt)
     }
 }
 
-void tfm_event_owner_retval(struct tfm_event_ctx *pmtx, uint32_t retval)
+void tfm_event_owner_retval(struct tfm_event_ctx *pevt, uint32_t retval)
 {
-    TFM_ASSERT(pmtx && pmtx->magic == EVENT_MAGIC);
+    TFM_ASSERT(pevt && pevt->magic == EVENT_MAGIC);
 
-    pmtx->retval = retval;
+    pevt->retval = retval;
 }

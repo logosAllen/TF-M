@@ -680,7 +680,7 @@ static void update_caller_outvec_len(struct tfm_msg_body_t *msg)
      * FixeMe: abstract these part into dedicated functions to avoid
      * accessing thread context in psa layer
      */
-    TFM_ASSERT(msg->ack_mtx.owner->status == THRD_STAT_BLOCK);
+    TFM_ASSERT(msg->ack_evt.owner->status == THRD_STAT_BLOCK);
 
     while (msg->msg.out_size[i] != 0) {
         TFM_ASSERT(msg->caller_outvec[i].base == msg->outvec[i].base);
@@ -798,10 +798,10 @@ static void tfm_svcall_psa_reply(uint32_t *args)
     }
 
     /* Save return value for blocked threads */
-    tfm_event_owner_retval(&msg->ack_mtx, ret);
+    tfm_event_owner_retval(&msg->ack_evt, ret);
 
     /* Wake waiting thread up */
-    tfm_event_signal(&msg->ack_mtx);
+    tfm_event_signal(&msg->ack_evt);
 
     /* Message should not be unsed anymore */
     tfm_spm_free_msg(msg);
