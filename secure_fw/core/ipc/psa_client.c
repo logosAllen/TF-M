@@ -10,6 +10,7 @@
 #include "tfm_svc.h"
 #include "psa_client.h"
 
+__attribute__((section("SFN")))
 __attribute__((naked))
 uint32_t psa_framework_version(void)
 {
@@ -18,6 +19,7 @@ uint32_t psa_framework_version(void)
           : : "I" (TFM_SVC_PSA_FRAMEWORK_VERSION));
 }
 
+__attribute__((section("SFN")))
 __attribute__((naked))
 uint32_t psa_version(uint32_t sid)
 {
@@ -26,6 +28,7 @@ uint32_t psa_version(uint32_t sid)
           : : "I" (TFM_SVC_PSA_VERSION));
 }
 
+__attribute__((section("SFN")))
 __attribute__((naked))
 psa_handle_t psa_connect(uint32_t sid, uint32_t minor_version)
 {
@@ -34,6 +37,7 @@ psa_handle_t psa_connect(uint32_t sid, uint32_t minor_version)
           : : "I" (TFM_SVC_PSA_CONNECT));
 }
 
+__attribute__((section("SFN")))
 __attribute__((naked))
 psa_status_t psa_call(psa_handle_t handle,
                       const psa_invec *in_vec,
@@ -46,6 +50,7 @@ psa_status_t psa_call(psa_handle_t handle,
           : : "I" (TFM_SVC_PSA_CALL));
 }
 
+__attribute__((section("SFN")))
 __attribute__((naked))
 void psa_close(psa_handle_t handle)
 {
