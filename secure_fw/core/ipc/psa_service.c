@@ -11,6 +11,7 @@
 #include "psa_client.h"
 #include "psa_service.h"
 
+__attribute__((section("SFN")))
 __attribute__((naked))
 psa_signal_t psa_wait(psa_signal_t signal_mask, uint32_t timeout)
 
@@ -20,6 +21,7 @@ psa_signal_t psa_wait(psa_signal_t signal_mask, uint32_t timeout)
           : : "I" (TFM_SVC_PSA_WAIT));
 }
 
+__attribute__((section("SFN")))
 __attribute__((naked))
 psa_status_t psa_get(psa_signal_t signal, psa_msg_t *msg)
 {
@@ -28,6 +30,7 @@ psa_status_t psa_get(psa_signal_t signal, psa_msg_t *msg)
           : : "I" (TFM_SVC_PSA_GET));
 }
 
+__attribute__((section("SFN")))
 __attribute__((naked))
 void psa_set_rhandle(psa_handle_t msg_handle, void *rhandle)
 {
@@ -36,6 +39,7 @@ void psa_set_rhandle(psa_handle_t msg_handle, void *rhandle)
           : : "I" (TFM_SVC_PSA_SET_RHANDLE));
 }
 
+__attribute__((section("SFN")))
 __attribute__((naked))
 size_t psa_read(psa_handle_t msg_handle, uint32_t invec_idx,
                 void *buffer, size_t num_bytes)
@@ -46,6 +50,7 @@ size_t psa_read(psa_handle_t msg_handle, uint32_t invec_idx,
           : : "I" (TFM_SVC_PSA_READ));
 }
 
+__attribute__((section("SFN")))
 __attribute__((naked))
 size_t psa_skip(psa_handle_t msg_handle, uint32_t invec_idx, size_t num_bytes)
 {
@@ -54,6 +59,7 @@ size_t psa_skip(psa_handle_t msg_handle, uint32_t invec_idx, size_t num_bytes)
           : : "I" (TFM_SVC_PSA_SKIP));
 }
 
+__attribute__((section("SFN")))
 __attribute__((naked))
 void psa_write(psa_handle_t msg_handle, uint32_t outvec_idx,
                const void *buffer, size_t num_bytes)
@@ -63,6 +69,7 @@ void psa_write(psa_handle_t msg_handle, uint32_t outvec_idx,
           : : "I" (TFM_SVC_PSA_WRITE));
 }
 
+__attribute__((section("SFN")))
 __attribute__((naked))
 void psa_reply(psa_handle_t msg_handle, psa_status_t retval)
 {
@@ -71,6 +78,7 @@ void psa_reply(psa_handle_t msg_handle, psa_status_t retval)
           : : "I" (TFM_SVC_PSA_REPLY));
 }
 
+__attribute__((section("SFN")))
 __attribute__((naked))
 void psa_notify(int32_t partition_id)
 {
@@ -79,6 +87,7 @@ void psa_notify(int32_t partition_id)
           : : "I" (TFM_SVC_PSA_NOTIFY));
 }
 
+__attribute__((section("SFN")))
 __attribute__((naked))
 void psa_clear(void)
 {
@@ -87,6 +96,7 @@ void psa_clear(void)
           : : "I" (TFM_SVC_PSA_CLEAR));
 }
 
+__attribute__((section("SFN")))
 __attribute__((naked))
 void psa_eoi(psa_signal_t irq_signal)
 {
