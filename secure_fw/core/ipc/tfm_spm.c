@@ -346,7 +346,7 @@ struct tfm_msg_body_t *tfm_spm_create_msg(struct tfm_spm_service_t *service,
     /* Clear message buffer before using it */
     tfm_memset(msg, 0, sizeof(struct tfm_msg_body_t));
 
-    tfm_event_init(&msg->ack_mtx, EVENT_STAT_WAITED);
+    tfm_event_init(&msg->ack_evt, EVENT_STAT_WAITED);
     msg->magic = TFM_MSG_MAGIC;
     msg->service = service;
     msg->handle = handle;
@@ -411,7 +411,7 @@ int32_t tfm_spm_send_event(struct tfm_spm_service_t *service,
     /* Wake waiting thread up */
     tfm_event_signal(&service->partition->signal_event);
 
-    tfm_event_wait(&msg->ack_mtx);
+    tfm_event_wait(&msg->ack_evt);
 
     return IPC_SUCCESS;
 }
