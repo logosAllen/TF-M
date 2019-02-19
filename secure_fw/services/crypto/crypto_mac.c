@@ -5,6 +5,7 @@
  *
  */
 
+#include "crypto_utils.h"
 #include "secure_fw/core/tfm_memory_utils.h"
 #include "tfm_crypto_defs.h"
 
@@ -13,7 +14,6 @@
 #include "tfm_crypto_struct.h"
 
 #include "tfm_crypto_api.h"
-#include "crypto_utils.h"
 
 /**
  * \def CRYPTO_HMAC_MAX_KEY_LENGTH
@@ -27,7 +27,7 @@
 
 static void mac_zeroize(void *data, size_t size)
 {
-    tfm_memset(data, 0, size);
+    (void)tfm_memset(data, 0, size);
 }
 
 static size_t get_hash_block_size(psa_algorithm_t alg)
@@ -205,7 +205,7 @@ static enum tfm_crypto_err_t tfm_crypto_mac_setup(psa_mac_operation_t *operation
                                       operation->handle,
                                       (void **)&ctx);
     if (err != TFM_CRYPTO_ERR_PSA_SUCCESS) {
-        /* Release the operation context */
+        /* Release the operation context, ignore if it fails. */
         (void)tfm_crypto_operation_release(&(operation->handle));
         return err;
     }
@@ -225,7 +225,7 @@ static enum tfm_crypto_err_t tfm_crypto_mac_setup(psa_mac_operation_t *operation
     if (PSA_ALG_IS_HMAC(alg)) {
         err = tfm_crypto_hmac_setup(ctx, key, alg);
         if (err != TFM_CRYPTO_ERR_PSA_SUCCESS) {
-            /* Release the operation context */
+            /* Release the operation context, ignore if it fails. */
             (void)tfm_crypto_operation_release(&(operation->handle));
             return err;
         }
@@ -233,7 +233,7 @@ static enum tfm_crypto_err_t tfm_crypto_mac_setup(psa_mac_operation_t *operation
         ctx->key_set = 1;
     } else {
         /* Other MAC types constructions are not supported */
-        /* Release the operation context */
+        /* Release the operation context, ignore if it fails. */
         (void)tfm_crypto_operation_release(&(operation->handle));
         return TFM_CRYPTO_ERR_PSA_ERROR_NOT_SUPPORTED;
     }
