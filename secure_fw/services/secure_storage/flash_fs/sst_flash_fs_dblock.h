@@ -61,10 +61,10 @@ enum tfm_sst_err_t sst_flash_fs_dblock_cp_data_to_scratch(uint32_t lblock,
  * \return Returns error code as specified in \ref tfm_sst_err_t
  */
 enum tfm_sst_err_t sst_flash_fs_dblock_read_file(
-                                              struct sst_file_meta_t *file_meta,
-                                              uint32_t offset,
-                                              uint32_t size,
-                                              uint8_t *buf);
+                                        const struct sst_file_meta_t *file_meta,
+                                        uint32_t offset,
+                                        uint32_t size,
+                                        uint8_t *buf);
 
 /**
  * \brief Writes scratch data block content with requested data
