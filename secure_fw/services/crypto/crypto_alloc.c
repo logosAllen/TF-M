@@ -69,7 +69,7 @@ static void memset_operation_context(uint32_t index)
 enum tfm_crypto_err_t tfm_crypto_init_alloc(void)
 {
     /* Clear the contents of the local contexts */
-    tfm_memset(operation, 0, sizeof(operation));
+    (void)tfm_memset(operation, 0, sizeof(operation));
     return TFM_CRYPTO_ERR_PSA_SUCCESS;
 }
 

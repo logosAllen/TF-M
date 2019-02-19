@@ -46,9 +46,9 @@ struct psa_cipher_update_output {
  *
  */
 enum tfm_crypto_err_t tfm_crypto_cipher_update_wrapper(
-                                              psa_cipher_operation_t *operation,
-                                        struct psa_cipher_update_input *input_s,
-                                     struct psa_cipher_update_output *output_s);
+                               psa_cipher_operation_t *operation,
+                               const struct psa_cipher_update_input *input_s,
+                               const struct psa_cipher_update_output *output_s);
 
 /*!
  * \struct psa_aead_encrypt_input
@@ -119,8 +119,8 @@ struct psa_aead_decrypt_output {
  *
  */
 enum tfm_crypto_err_t tfm_crypto_aead_encrypt_wrapper(
-                                        struct psa_aead_encrypt_input *input_s,
-                                     struct psa_aead_encrypt_output *output_s);
+                                const struct psa_aead_encrypt_input *input_s,
+                                const struct psa_aead_encrypt_output *output_s);
 /*!
  * \brief This function is a TF-M compatible wrapper for the
  *        \ref tfm_crypto_aead_decrypt implemented in the Crypto service
@@ -132,8 +132,8 @@ enum tfm_crypto_err_t tfm_crypto_aead_encrypt_wrapper(
  *
  */
 enum tfm_crypto_err_t tfm_crypto_aead_decrypt_wrapper(
-                                        struct psa_aead_decrypt_input *input_s,
-                                     struct psa_aead_decrypt_output *output_s);
+                                const struct psa_aead_decrypt_input *input_s,
+                                const struct psa_aead_decrypt_output *output_s);
 #ifdef __cplusplus
 }
 #endif
