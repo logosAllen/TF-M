@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0e20ddb_8c3607e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-02-19T14:29:35Z",
+      "side": 1,
+      "message": "OPERATION_FAILED",
+      "range": {
+        "startLine": 10,
+        "startChar": 12,
+        "endLine": 10,
+        "endChar": 27
+      },
+      "revId": "ee42988041c3e08a78aca79046bdd13ad7f3a0a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e0402f1_e45f7507",
+        "filename": "secure_fw/services/secure_storage/tfm_protected_storage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-02-19T14:29:35Z",
+      "side": 1,
+      "message": "Should this be the PSA error name instead? As that is what psa_ps_remove returns",
+      "range": {
+        "startLine": 204,
+        "startChar": 7,
+        "endLine": 204,
+        "endChar": 30
+      },
+      "revId": "ee42988041c3e08a78aca79046bdd13ad7f3a0a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92395f79_570131b3",
+        "filename": "secure_fw/services/secure_storage/tfm_protected_storage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-02-19T14:29:35Z",
+      "side": 1,
+      "message": "typo: lower case \u0027t\u0027",
+      "range": {
+        "startLine": 205,
+        "startChar": 26,
+        "endLine": 205,
+        "endChar": 27
+      },
+      "revId": "ee42988041c3e08a78aca79046bdd13ad7f3a0a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
