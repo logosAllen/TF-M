@@ -29,6 +29,10 @@
 /* Enable NS exceptions by setting NS PRIMASK to 0 */
 #define TFM_NS_EXC_ENABLE()    __TZ_set_PRIMASK_NS(0)
 
+/* Value for conversion results */
+#define CONV_SUCCESS 0U
+#define CONV_ERR 1U
+
 struct tfm_exc_stack_t {
     uint32_t R0;
     uint32_t R1;
@@ -101,6 +105,31 @@ __STATIC_INLINE void __set_CONTROL_SPSEL(int32_t SPSEL)
     ctrl.b.SPSEL = SPSEL;
     __set_CONTROL(ctrl.w);
     __asm("ISB");
+}
+
+/**
+ * \brief Convert a int32_t to a size_t, if possible.
+ *
+ * \param[out] res  Conversion result
+ * \param[int] in   Number to convert
+ *
+ * \return CONV_SUCCESS if the conversion was possible, CONV_ERR if not
+ *
+ * \note res will not be changed if the conversion is not possible and the
+ *       function returns CONV_ERR. The value pointed by res should only be used
+ *       if the function returns CONV_SUCCESS.
+ */
+static inline uint32_t int32_to_size(int32_t in, size_t *res) {
+    if (res == NULL) {
+        return CONV_ERR;
+    }
+    if (in >= 0 && (uint32_t)in <= SIZE_MAX) {
+        *res = (size_t)in;
+    } else {
+        return CONV_ERR;
+    }
+
+    return CONV_SUCCESS;
 }
 
 #endif /* __SECURE_UTILITIES_H__ */
