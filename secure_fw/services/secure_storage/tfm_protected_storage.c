@@ -33,7 +33,10 @@ enum tfm_sst_err_t tfm_sst_init(void)
         /* Remove all data in the SST memory area and create a valid SST flash
          * layout in that area.
          */
-        sst_system_wipe_all();
+        err = sst_system_wipe_all();
+        if (err != TFM_SST_ERR_SUCCESS) {
+            return err;
+        }
 
         /* Attempt to initialise again */
         err = sst_system_prepare();
