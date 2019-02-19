@@ -97,7 +97,7 @@ __STATIC_INLINE uint32_t __get_active_exc_num(void)
 }
 
 __attribute__ ((always_inline))
-__STATIC_INLINE void __set_CONTROL_SPSEL(int32_t SPSEL)
+__STATIC_INLINE void __set_CONTROL_SPSEL(uint32_t SPSEL)
 {
     CONTROL_Type ctrl;
 
@@ -123,6 +123,12 @@ static inline uint32_t int32_to_size(int32_t in, size_t *res) {
     if (res == NULL) {
         return CONV_ERR;
     }
+    /*
+     * Check conditions for which the conversion is safe.
+     * If 'in' is positive, the cast to unsigned is safe. As SIZE_MAX is
+     * unsigned, a type promotion will happen on the second inequality to
+     * perform it in the bigger type.
+     */
     if (in >= 0 && (uint32_t)in <= SIZE_MAX) {
         *res = (size_t)in;
     } else {

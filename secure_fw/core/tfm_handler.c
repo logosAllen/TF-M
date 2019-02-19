@@ -10,7 +10,6 @@
 
 #include "cmsis.h"
 #include "secure_utilities.h"
-#include "arm_acle.h"
 #include "tfm_svc.h"
 #include "tfm_secure_api.h"
 #include "region_defs.h"
@@ -21,7 +20,7 @@
 /* This SVC handler is called when a secure partition requests access to a
  * buffer area
  */
-extern int32_t tfm_core_set_buffer_area_handler(const uint32_t args[]);
+extern void tfm_core_set_buffer_area_handler(const uint32_t args[]);
 
 struct tfm_fault_context_s {
     uint32_t R0;
@@ -60,9 +59,9 @@ void SecureFault_Handler(void)
 
     /* Only save the context if sp is valid */
     if ((sp >=  S_DATA_START &&
-         sp <=  S_DATA_LIMIT - sizeof(tfm_fault_context) + 1) ||
+         sp <=  (S_DATA_LIMIT - sizeof(tfm_fault_context)) + 1) ||
         (sp >= NS_DATA_START &&
-         sp <= NS_DATA_LIMIT - sizeof(tfm_fault_context) + 1)) {
+         sp <= (NS_DATA_LIMIT - sizeof(tfm_fault_context)) + 1)) {
         tfm_memcpy(&tfm_fault_context,
                    (const void *)sp,
                    sizeof(tfm_fault_context));
