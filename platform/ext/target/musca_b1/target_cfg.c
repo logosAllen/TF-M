@@ -68,6 +68,7 @@ const struct memory_region_limits memory_regions = {
 
 /* Import MPC driver */
 extern ARM_DRIVER_MPC Driver_CODE_SRAM_MPC, Driver_QSPI_MPC;
+extern ARM_DRIVER_MPC Driver_EFLASH0_MPC, Driver_EFLASH1_MPC;
 extern ARM_DRIVER_MPC Driver_ISRAM0_MPC, Driver_ISRAM1_MPC;
 extern ARM_DRIVER_MPC Driver_ISRAM2_MPC, Driver_ISRAM3_MPC;
 
@@ -291,14 +292,14 @@ void mpc_init_cfg(void)
     ARM_DRIVER_MPC* mpc_data_region2 = &Driver_ISRAM2_MPC;
     ARM_DRIVER_MPC* mpc_data_region3 = &Driver_ISRAM3_MPC;
 
-    Driver_QSPI_MPC.Initialize();
-    Driver_QSPI_MPC.ConfigRegion(memory_regions.non_secure_partition_base,
+    Driver_EFLASH0_MPC.Initialize();
+    Driver_EFLASH0_MPC.ConfigRegion(memory_regions.non_secure_partition_base,
                                  memory_regions.non_secure_partition_limit,
                                  ARM_MPC_ATTR_NONSECURE);
 
 #ifdef BL2
     /* Secondary image region */
-    Driver_QSPI_MPC.ConfigRegion(memory_regions.secondary_partition_base,
+    Driver_EFLASH0_MPC.ConfigRegion(memory_regions.secondary_partition_base,
                                  memory_regions.secondary_partition_limit,
                                  ARM_MPC_ATTR_NONSECURE);
 #endif /* BL2 */
@@ -324,7 +325,7 @@ void mpc_init_cfg(void)
                                    ARM_MPC_ATTR_NONSECURE);
 
     /* Lock down the MPC configuration */
-    Driver_QSPI_MPC.LockDown();
+    Driver_EFLASH0_MPC.LockDown();
     mpc_data_region0->LockDown();
     mpc_data_region1->LockDown();
     mpc_data_region2->LockDown();
@@ -376,12 +377,9 @@ void ppc_init_cfg(void)
                                     ARM_PPC_PRIV_ONLY);
 
     /* Grant non-secure access for APB peripherals on EXP0,
-     * except QSPI controller and MPCs */
+     * except eFlash controller and MPCs */
     Driver_APB_PPCEXP0.Initialize();
-    Driver_APB_PPCEXP0.ConfigPeriph(MUSCA_B1_EFLASH0_CTRL_APB_PPC_POS,
-                                    ARM_PPC_NONSECURE_ONLY,
-                                    ARM_PPC_PRIV_ONLY);
-    Driver_APB_PPCEXP0.ConfigPeriph(MUSCA_B1_EFLASH1_CTRL_APB_PPC_POS,
+    Driver_APB_PPCEXP0.ConfigPeriph(MUSCA_B1_QSPI_APB_PPC_POS,
                                     ARM_PPC_NONSECURE_ONLY,
                                     ARM_PPC_PRIV_ONLY);
     Driver_APB_PPCEXP0.ConfigPeriph(MUSCA_B1_CI_MHU0_S_APB_PPC_POS,
