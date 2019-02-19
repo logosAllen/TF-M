@@ -5,6 +5,7 @@
  *
  */
 
+#include "crypto_utils.h"
 #include "secure_fw/core/tfm_memory_utils.h"
 #include "tfm_crypto_defs.h"
 
@@ -13,7 +14,6 @@
 #include "tfm_crypto_struct.h"
 
 #include "tfm_crypto_api.h"
-#include "crypto_utils.h"
 
 /**
  * \def UNUSED_VAR
@@ -34,7 +34,7 @@
 
 static void mac_zeroize(void *data, size_t size)
 {
-    tfm_memset(data, 0, size);
+    (void)tfm_memset(data, 0, size);
 }
 
 static size_t get_hash_block_size(psa_algorithm_t alg)
