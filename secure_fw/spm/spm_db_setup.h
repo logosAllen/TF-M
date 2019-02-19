@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2019, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -11,19 +11,6 @@
 #include <stdint.h>
 #include "spm_db.h"
 
-/**
- * \brief Get the index of a partition.
- *
- * Gets the index of a partition in the partition db based on the partition ID
- * provided as a parameter.
- *
- * \param[in] partition_id    The ID of the partition
- *
- * \return \ref INVALID_PARTITION_IDX if the provided ID is invalid. The index
- *         of the partition otherwise.
- */
-uint32_t get_partition_idx(uint32_t partition_id);
-
 struct spm_partition_db_t {
     uint32_t is_init;
     uint32_t partition_count;
@@ -34,7 +21,7 @@ struct spm_partition_db_t {
 #define PARTITION_INIT_STATIC_DATA(data, partition, flags) \
     do {                                                   \
         data.partition_id    = partition##_ID;             \
-        data.partition_flags = flags;                      \
+        data.partition_flags = (flags);                    \
     } while (0)
 
 #if TFM_LVL == 1
@@ -91,29 +78,30 @@ struct spm_partition_db_t {
         if (g_spm_partition_db.partition_count >= SPM_MAX_PARTITIONS) {      \
             return SPM_ERR_INVALID_CONFIG;                                   \
         }                                                                    \
-        part_ptr = &(g_spm_partition_db.partitions[                          \
+        part_ptr = &(g_spm_partition_db.partitions[                           \
             g_spm_partition_db.partition_count]);                            \
-        PARTITION_INIT_STATIC_DATA(part_ptr->static_data, partition, flags); \
+        PARTITION_INIT_STATIC_DATA(part_ptr->static_data, partition,         \
+                                   flags);                                   \
         PARTITION_INIT_RUNTIME_DATA(part_ptr->runtime_data, partition);      \
         PARTITION_INIT_MEMORY_DATA(part_ptr->memory_data, partition);        \
         ++g_spm_partition_db.partition_count;                                \
     } while (0)
 
-#define PARTITION_ADD_INIT_FUNC(partition, init_func)                 \
-    do {                                                              \
-        extern int32_t init_func(void);                               \
-        uint32_t partition_idx = get_partition_idx(partition##_ID);   \
-        struct spm_partition_desc_t *part_ptr =                       \
-            &(g_spm_partition_db.partitions[partition_idx]);          \
-        part_ptr->static_data.partition_init = init_func;             \
+#define PARTITION_ADD_INIT_FUNC(partition, init_func)                     \
+    do {                                                                  \
+        extern int32_t init_func(void);                                   \
+        uint32_t partition_idx = get_partition_idx(partition##_ID);       \
+        struct spm_partition_desc_t *part_ptr =                           \
+            &(g_spm_partition_db.partitions[partition_idx]);              \
+        part_ptr->static_data.partition_init = init_func;                 \
     } while (0)
 
-#define PARTITION_ADD_PERIPHERAL(partition, peripheral)               \
-    do {                                                               \
-        uint32_t partition_idx = get_partition_idx(partition##_ID);    \
-        struct spm_partition_desc_t *part_ptr =                        \
-            &(g_spm_partition_db.partitions[partition_idx]);           \
-        part_ptr->platform_data = peripheral;                          \
+#define PARTITION_ADD_PERIPHERAL(partition, peripheral)                    \
+    do {                                                                   \
+        uint32_t partition_idx = get_partition_idx(partition##_ID);        \
+        struct spm_partition_desc_t *part_ptr =                            \
+            &(g_spm_partition_db.partitions[partition_idx]);               \
+        part_ptr->platform_data = peripheral;                              \
     } while (0)
 
 #endif /* __SPM_DB_SETUP_H__ */
