@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "090c9877_df8fdb39",
+        "filename": "secure_fw/core/tfm_boot_data.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-02-19T17:41:39Z",
+      "side": 1,
+      "message": "Will this one always be correctly aligned?",
+      "range": {
+        "startLine": 100,
+        "startChar": 8,
+        "endLine": 100,
+        "endChar": 57
+      },
+      "revId": "5246b55a9cf1cf925f536ae2bb48ddf834804bab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3361bb7f_626179bc",
+        "filename": "secure_fw/core/tfm_boot_data.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-02-19T17:41:39Z",
+      "side": 1,
+      "message": "I think there should be a comment here giving the reason why it is necessary to make a copy instead of accessing through the pointer. Applies to other places where no copy was done previously",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 110,
+        "endChar": 18
+      },
+      "revId": "5246b55a9cf1cf925f536ae2bb48ddf834804bab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bf5042d_ef5be2fe",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-02-19T17:41:39Z",
+      "side": 1,
+      "message": "`boot_status` is cast to a `struct shared_data_tlv_header *` on line 152 so it needs to meet the alignment requirements of `struct shared_data_tlv_header` even if it is not in device memory.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 3
+      },
+      "revId": "5246b55a9cf1cf925f536ae2bb48ddf834804bab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92c48629_3e897cbc",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-02-19T17:41:39Z",
+      "side": 1,
+      "message": "could directly copy to `value` here",
+      "range": {
+        "startLine": 115,
+        "startChar": 19,
+        "endLine": 115,
+        "endChar": 26
+      },
+      "revId": "5246b55a9cf1cf925f536ae2bb48ddf834804bab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
