@@ -144,6 +144,8 @@ SECTIONS
         *dummy_device_id.o(.rodata*)
         *device_definition.o(.text*)
         *device_definition.o(.rodata*)
+        *plat_test.o(.text*)
+        *plat_test.o(.rodata*)
         *(SFN)
         *libgcc*:*(.text*)
         *libgcc*:*(.rodata*)

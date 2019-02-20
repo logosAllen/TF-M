@@ -65,6 +65,7 @@ LR_CODE S_CODE_START {
         dummy_boot_seed.o (+RO)
         dummy_device_id.o (+RO)
         device_definition.o (+RO)
+        plat_test.o (+RO)
         *(SFN)
         *armlib*
     }
