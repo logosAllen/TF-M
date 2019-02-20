@@ -211,6 +211,8 @@ SECTIONS
         *dummy_device_id.o(.rodata*)
         *platform_retarget_dev.o(.text*)
         *platform_retarget_dev.o(.rodata*)
+        *plat_test.o(.text*)
+        *plat_test.o(.rodata*)
         *(SFN)
         *libgcc*:*(.text*)
         *libgcc*:*(.rodata*)
