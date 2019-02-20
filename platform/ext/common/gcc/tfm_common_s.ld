@@ -230,6 +230,8 @@ SECTIONS
         *platform_retarget_dev.o(.rodata*)
         *device_definition.o(.text*)
         *device_definition.o(.rodata*)
+        *plat_test.o(.text*)
+        *plat_test.o(.rodata*)
         *(SFN)
         *libgcc*:*(.text*)
         *libgcc*:*(.rodata*)
@@ -495,6 +497,7 @@ SECTIONS
         */dummy_device_id.o(.data*)
         */platform_retarget_dev.o(.data*)
         */device_definition.o(.data*)
+        */plat_test.o(.data*)
         . = ALIGN(32);
     } > RAM AT> FLASH
     Image$$TFM_UNPRIV_DATA$$RW$$Base = ADDR(.TFM_UNPRIV_DATA);
@@ -509,6 +512,7 @@ SECTIONS
         */dummy_nv_counters.o(.bss*)
         */dummy_boot_seed.o(.bss*)
         */dummy_device_id.o(.bss*)
+        */plat_test.o(.bss*)
         */tfm_spm_services.o(COMMON)
         */platform_retarget_dev.o(COMMON)
         */device_definition.o(COMMON)
@@ -516,6 +520,7 @@ SECTIONS
         */dummy_nv_counters.o(COMMON)
         */dummy_boot_seed.o(COMMON)
         */dummy_device_id.o(COMMON)
+        */plat_test.o(COMMON)
         . = ALIGN(32);
     } > RAM AT> RAM
     Image$$TFM_UNPRIV_DATA$$ZI$$Base = ADDR(.TFM_UNPRIV_BSS);
