@@ -22,6 +22,30 @@
       "revId": "e6c33e9a3d1e1d7f30d997e574c3c7ae203375e5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb16ae80_bf1372e1",
+        "filename": "secure_fw/core/tfm_boot_data.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-20T13:36:36Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "d5079fd0_8c4ea94c",
+      "range": {
+        "startLine": 100,
+        "startChar": 54,
+        "endLine": 100,
+        "endChar": 61
+      },
+      "revId": "e6c33e9a3d1e1d7f30d997e574c3c7ae203375e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
