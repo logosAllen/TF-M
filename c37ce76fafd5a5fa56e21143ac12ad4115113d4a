@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c539a86b_4a0b9d5d",
+        "filename": "secure_fw/core/tfm_memory_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-02-20T14:40:54Z",
+      "side": 1,
+      "message": "Should this be size_t as well?",
+      "range": {
+        "startLine": 24,
+        "startChar": 45,
+        "endLine": 24,
+        "endChar": 58
+      },
+      "revId": "c37ce76fafd5a5fa56e21143ac12ad4115113d4a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
