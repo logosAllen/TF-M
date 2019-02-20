@@ -37,6 +37,7 @@ LR_CODE S_CODE_START {
         dummy_device_id.o (+RO)
         platform_retarget_dev.o (+RO)
         device_definition.o (+RO)
+        plat_test.o (+RO)
         *(SFN)
         *armlib*
     }
@@ -151,6 +152,7 @@ LR_CODE S_CODE_START {
         dummy_device_id.o (+RW +ZI)
         platform_retarget_dev.o (+RW +ZI)
         device_definition.o (+RW +ZI)
+        plat_test.o (+RW +ZI)
     }
 
 #if !defined(TFM_PSA_API)
