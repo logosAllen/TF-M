@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2019, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -17,6 +17,7 @@ struct tfm_spm_partition_platform_data_t;
 extern struct tfm_spm_partition_platform_data_t tfm_peripheral_std_uart;
 
 #define TFM_PERIPHERAL_STD_UART     (&tfm_peripheral_std_uart)
+#define TFM_PERIPHERAL_FPGA_IO      (0)
 
 #ifdef __cplusplus
 }
