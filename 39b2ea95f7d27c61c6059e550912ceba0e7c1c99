@@ -46,6 +46,30 @@
       "revId": "39b2ea95f7d27c61c6059e550912ceba0e7c1c99",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61cafa49_44d577a8",
+        "filename": "secure_fw/core/tfm_memory_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-02-21T13:02:36Z",
+      "side": 1,
+      "message": "Ok, I understand that we might want to reduce cmsis_compiler.h dependencies so better to avoid the usage of \"__STATIC_INLINE\". Although, if this effort has the scope of the whole secure codebase, better to keep in mind that also other parts of the code needs to be aligned to this requireent.\n\nRegarding __attribute__((always_inline)), this in particular makes sure that even if compilation options such as -fno-inline are passed for any reason (e.g. a debug build in a particular debug session), these functions get inlined anyway. If we have a strict requirement on making this function \"inline\", I strongly believe that we should enforce this requirement even when -fno-inline is used, i.e. keeping the attribute here. This would also align behaviour regardless of different -Olevels used in different builds.",
+      "parentUuid": "741df9cc_761caf33",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 13
+      },
+      "revId": "39b2ea95f7d27c61c6059e550912ceba0e7c1c99",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
