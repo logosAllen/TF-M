@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f831cbf8_296bfc38",
+        "filename": "secure_fw/core/tfm_memory_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-21T16:26:08Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "59121d49_fcf16913",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 5
+      },
+      "revId": "5ebac18c1f6066290d891e5f2729948850724530",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c58d69e5_1e0daced",
         "filename": "secure_fw/core/tfm_memory_utils.h",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-02-21T15:28:52Z",
       "side": 1,
       "message": "memcmp returns \"int\". I think we should use the same signature as the standard library",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 7
+      },
+      "revId": "5ebac18c1f6066290d891e5f2729948850724530",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f8296a0_4eb698e3",
+        "filename": "secure_fw/core/tfm_memory_utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-21T16:26:08Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "c58d69e5_1e0daced",
       "range": {
         "startLine": 30,
         "startChar": 0,
