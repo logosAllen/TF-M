@@ -22,6 +22,30 @@
       "revId": "39b2ea95f7d27c61c6059e550912ceba0e7c1c99",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "741df9cc_761caf33",
+        "filename": "secure_fw/core/tfm_memory_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-21T12:26:52Z",
+      "side": 1,
+      "message": "Yes, that is true. It was used in secure_util.h previously.\n\nI removed the \"__attribute__ ((always_inline)) __STATIC_INLINE\" macro, because I want to reduce the number of dependencies of this header file on other headers, like \"cmsis_compiler.h\"\n\nI did this because I know that there are project(mbed) who integrating  attestation service is source code level. Which means that they have an import script which copies the relevant files from TF-M repo to mbed repo.\n\nI think this might be a relevant usecase for others as well, so I tried to decrease the dependencies.\n\nI checked that armclang inline this function only if optimisation level as at least 02.\n\nI can revert back to always_inline if we think that is the right way.",
+      "parentUuid": "e4abc608_9a08547d",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 13
+      },
+      "revId": "39b2ea95f7d27c61c6059e550912ceba0e7c1c99",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
