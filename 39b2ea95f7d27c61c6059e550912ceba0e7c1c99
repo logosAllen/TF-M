@@ -70,6 +70,30 @@
       "revId": "39b2ea95f7d27c61c6059e550912ceba0e7c1c99",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11dd6341_d86f1456",
+        "filename": "secure_fw/core/tfm_memory_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-21T13:53:49Z",
+      "side": 1,
+      "message": "As far as I know we have no strong requirement to inline these function. \nTo keep the code base in sync I put back the \u0027always_inline\u0027 macros.",
+      "parentUuid": "61cafa49_44d577a8",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 13
+      },
+      "revId": "39b2ea95f7d27c61c6059e550912ceba0e7c1c99",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
