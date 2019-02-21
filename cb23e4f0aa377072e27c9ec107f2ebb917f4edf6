@@ -16,6 +16,24 @@
       "revId": "cb23e4f0aa377072e27c9ec107f2ebb917f4edf6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3cb23a06_9e1c06a5",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-02-21T10:06:39Z",
+      "side": 1,
+      "message": "Thanks for pointing out.\nI reverted back the code to the original way to ensure 4 bytes alignment to be sync within the same file.\n\nHowever __attribute__ is might not the best choice because it is a non-standrad gcc extension.\n\nI\u0027m planning to replace these in a separate commit and turn into standard C.",
+      "parentUuid": "31d74ae2_01748f02",
+      "revId": "cb23e4f0aa377072e27c9ec107f2ebb917f4edf6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
