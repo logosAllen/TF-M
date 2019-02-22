@@ -34,10 +34,10 @@ FILE __stdout;
 
 static void uart_putc(unsigned char c)
 {
-    int32_t ret = ARM_DRIVER_OK;
-
-    ret = TFM_DRIVER_STDIO.Send(&c, 1);
-    ASSERT_HIGH(ret);
+//    int32_t ret = ARM_DRIVER_OK;
+//
+//    ret = TFM_DRIVER_STDIO.Send(&c, 1);
+//    ASSERT_HIGH(ret);
 }
 
 /* Redirects printf to TFM_DRIVER_STDIO in case of ARMCLANG*/
@@ -69,18 +69,18 @@ int _write(int fd, char *str, int len)
 
 void stdio_init(void)
 {
-    int32_t ret = ARM_DRIVER_OK;
-    ret = TFM_DRIVER_STDIO.Initialize(NULL);
-    ASSERT_HIGH(ret);
-
-    ret = TFM_DRIVER_STDIO.Control(ARM_USART_MODE_ASYNCHRONOUS, 115200);
-    ASSERT_HIGH(ret);
+//    int32_t ret = ARM_DRIVER_OK;
+//    ret = TFM_DRIVER_STDIO.Initialize(NULL);
+//    ASSERT_HIGH(ret);
+//
+//    ret = TFM_DRIVER_STDIO.Control(ARM_USART_MODE_ASYNCHRONOUS, 115200);
+//    ASSERT_HIGH(ret);
 }
 
 void stdio_uninit(void)
 {
-    int32_t ret = ARM_DRIVER_OK;
-    ret = TFM_DRIVER_STDIO.Uninitialize();
-    ASSERT_HIGH(ret);
+//    int32_t ret = ARM_DRIVER_OK;
+//    ret = TFM_DRIVER_STDIO.Uninitialize();
+//    ASSERT_HIGH(ret);
 }
 
