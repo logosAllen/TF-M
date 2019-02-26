@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13b7684d_7d2d257d",
+        "filename": "BuildMbedtls.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-02-26T09:31:54Z",
+      "side": 1,
+      "message": "I am a bit worried about this fix, as enforcing the host system to be unix might have unexpected side-effects.\nAs a test I was generating the makefiles with this fix, and by adding a return to the start of link_to_source() in mbedtls/CMakeLists.txt and I could not find significant differences. Still this behavior is environment specific and may not work on some systems. The best would be if you could add some mbedtls version check code to this file, and make the fix mbedtls version specific. \n\nAs a minimum please move this to prepend line line 72 as:\n#Workaround for https://github.com/ARMmbed/mbedtls/issues/1496\nCMAKE_ARGS -DCMAKE_HOST_UNIX:bool\u003dtrue\n\nBut as I mentioned I would prefer this to be included into an if(${MBEDTLS_VERSION} VERSION_GREATER \"2.7.0\")\nendif()\nsection.",
+      "range": {
+        "startLine": 73,
+        "startChar": 94,
+        "endLine": 73,
+        "endChar": 114
+      },
+      "revId": "c695a3dd5fd069d5a50192c325e53862df758edf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
