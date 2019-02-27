@@ -46,6 +46,30 @@
       "revId": "c695a3dd5fd069d5a50192c325e53862df758edf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6604499_2aa6a4d1",
+        "filename": "BuildMbedtls.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-02-27T07:37:04Z",
+      "side": 1,
+      "message": "I would doing it like:\n  1. read mbedtls version.h into a variable\n  2. use regex to extract the version number\n  3. is if( xxx VERSION_YYY xxx) to limit fix scope.\n\nExample:\n\nfunction(get_mbedtls_version)\n\tfile(READ \"${MBEDTLS_SOURCE_DIR}/include/mbedtls/version.h\"\n\t\tMBEDTLS_VER_FILE)\n\tstring(REGEX REPLACE \".*#define[ ]+MBEDTLS_VERSION_STRING[^\\\"]+\\\"+([0-9.]+)\\\".*\" \"\\\\1\" _MBEDTLS_VER ${MBEDTLS_VER_FILE})\n\tmessage(WARNING \"MBEDTLS_VERSION is ${MBEDTLS_VER}\")\n\tset(MBEDTLS_VERSION ${_MBEDTLS_VER} PARENT_SCOPE)\nendfunction()\n\nget_mbedtls_version()\n\nif(MBEDTLS_VERSION VERSION_GREATER \"2.7.0\")\n\tmessage(WARNIGN buu)\nendif()",
+      "parentUuid": "1c8e56f2_ef73aaa2",
+      "range": {
+        "startLine": 73,
+        "startChar": 94,
+        "endLine": 73,
+        "endChar": 114
+      },
+      "revId": "c695a3dd5fd069d5a50192c325e53862df758edf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
