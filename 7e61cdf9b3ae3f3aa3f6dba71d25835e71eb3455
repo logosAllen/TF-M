@@ -209,6 +209,54 @@
     },
     {
       "key": {
+        "uuid": "f90aa494_9ebd733c",
+        "filename": "docs/user_guides/tfm_sw_requirement.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-02-27T07:15:50Z",
+      "side": 1,
+      "message": "This was the original state an I wanted to avoid the risk of breaking the dependency by modifying the version number.\nI think any version of SRecord shall be ok, and the reason for the difference is the available version in the Ubuntu used by the original developer.\nI would like to avoid extensive testing and keep these versions as is. We can fix them later if needed.",
+      "parentUuid": "8d11d91f_39075e0c",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 15
+      },
+      "revId": "7e61cdf9b3ae3f3aa3f6dba71d25835e71eb3455",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc46b253_c4307c2e",
+        "filename": "docs/user_guides/tfm_sw_requirement.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-02-27T07:15:50Z",
+      "side": 1,
+      "message": "I am not familiar with the Musca-A or Musca-B port of TF-M. Does the Musca-B port use SRecord? \nAlso other documentation seems to follow the same policy of not separating Musca-A1 and Musca-B specific information. I.e. see line 199 of tfm_user_guide.md.\nEither this is not an issue or this is a bigger fix. I suggest investigating this later, and if needed make a fix in another PR.",
+      "parentUuid": "50022a93_1672115d",
+      "range": {
+        "startLine": 40,
+        "startChar": 21,
+        "endLine": 40,
+        "endChar": 26
+      },
+      "revId": "7e61cdf9b3ae3f3aa3f6dba71d25835e71eb3455",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0854f006_53eeb800",
         "filename": "docs/user_guides/tfm_sw_requirement.md",
         "patchSetId": 3
@@ -252,6 +300,29 @@
       "revId": "7e61cdf9b3ae3f3aa3f6dba71d25835e71eb3455",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b093198_1e557c7a",
+        "filename": "docs/user_guides/tfm_sw_requirement.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-02-27T07:15:50Z",
+      "side": 1,
+      "message": "For consistency I am going to fix this to \"DS-5\".",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 5
+      },
+      "revId": "7e61cdf9b3ae3f3aa3f6dba71d25835e71eb3455",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -347,6 +418,29 @@
     },
     {
       "key": {
+        "uuid": "a422487e_78b8a246",
+        "filename": "docs/user_guides/tfm_sw_requirement.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-02-27T07:15:50Z",
+      "side": 1,
+      "message": "i am going to fix this to be consistent with next line.",
+      "range": {
+        "startLine": 97,
+        "startChar": 26,
+        "endLine": 97,
+        "endChar": 35
+      },
+      "revId": "7e61cdf9b3ae3f3aa3f6dba71d25835e71eb3455",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "535ef394_7cd24b04",
         "filename": "docs/user_guides/tfm_sw_requirement.md",
         "patchSetId": 3
@@ -358,6 +452,30 @@
       "writtenOn": "2019-02-26T20:20:14Z",
       "side": 1,
       "message": "C",
+      "range": {
+        "startLine": 98,
+        "startChar": 25,
+        "endLine": 98,
+        "endChar": 26
+      },
+      "revId": "7e61cdf9b3ae3f3aa3f6dba71d25835e71eb3455",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97b0f2e2_3ce57df9",
+        "filename": "docs/user_guides/tfm_sw_requirement.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-02-27T07:15:50Z",
+      "side": 1,
+      "message": "Windows FS is case insensitive. I would prefer to keep this as is.",
+      "parentUuid": "535ef394_7cd24b04",
       "range": {
         "startLine": 98,
         "startChar": 25,
