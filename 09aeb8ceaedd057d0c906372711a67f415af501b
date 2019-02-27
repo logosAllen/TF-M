@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eb0402c5_219d4247",
+        "filename": "interface/include/tfm_crypto_veneers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-02-27T11:49:10Z",
+      "side": 1,
+      "message": "I checked the html output and the \\ref works as intended in this current form (no enum is needed).",
+      "parentUuid": "852df565_b540807e",
+      "range": {
+        "startLine": 247,
+        "startChar": 46,
+        "endLine": 247,
+        "endChar": 62
+      },
+      "revId": "09aeb8ceaedd057d0c906372711a67f415af501b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9989ee9c_bd368a74",
         "filename": "secure_fw/spm/spm_api.h",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-02-11T11:08:42Z",
       "side": 1,
       "message": "This function expects an index, so the comment was OK, and the name of the parameter should be fixed",
+      "range": {
+        "startLine": 183,
+        "startChar": 42,
+        "endLine": 183,
+        "endChar": 54
+      },
+      "revId": "09aeb8ceaedd057d0c906372711a67f415af501b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "334ece3b_e0242cac",
+        "filename": "secure_fw/spm/spm_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-02-27T11:49:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9989ee9c_bd368a74",
       "range": {
         "startLine": 183,
         "startChar": 42,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e0b421b4_4d570183",
+        "filename": "secure_fw/spm/spm_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-02-27T11:49:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59229d59_41c0d34f",
+      "range": {
+        "startLine": 220,
+        "startChar": 28,
+        "endLine": 220,
+        "endChar": 40
+      },
+      "revId": "09aeb8ceaedd057d0c906372711a67f415af501b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41158b7c_dd59ab82",
         "filename": "secure_fw/spm/spm_api.h",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2019-02-07T10:06:43Z",
       "side": 1,
       "message": "Please, align description.",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 55
+      },
+      "revId": "09aeb8ceaedd057d0c906372711a67f415af501b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10c6a730_4935e9b8",
+        "filename": "secure_fw/spm/spm_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-02-27T11:49:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41158b7c_dd59ab82",
       "range": {
         "startLine": 220,
         "startChar": 0,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "ef8957c9_1ae6b259",
+        "filename": "secure_fw/spm/spm_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-02-27T11:49:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8532a0e8_28141947",
+      "range": {
+        "startLine": 243,
+        "startChar": 0,
+        "endLine": 244,
+        "endChar": 48
+      },
+      "revId": "09aeb8ceaedd057d0c906372711a67f415af501b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89895dd4_ac1cdf0e",
         "filename": "secure_fw/spm/spm_api.h",
         "patchSetId": 1
@@ -128,6 +248,30 @@
       "writtenOn": "2019-02-11T11:08:42Z",
       "side": 1,
       "message": "This function expect partition idx, so the comment was OK, but the name in the signature is not.\n\nhttps://review.trustedfirmware.org/#/c/trusted-firmware-m/+/600/1/secure_fw/spm/spm_api.c@274",
+      "range": {
+        "startLine": 249,
+        "startChar": 42,
+        "endLine": 249,
+        "endChar": 54
+      },
+      "revId": "09aeb8ceaedd057d0c906372711a67f415af501b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "820c7552_35172324",
+        "filename": "secure_fw/spm/spm_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-02-27T11:49:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89895dd4_ac1cdf0e",
       "range": {
         "startLine": 249,
         "startChar": 42,
@@ -174,6 +318,30 @@
       "writtenOn": "2019-02-07T10:06:43Z",
       "side": 1,
       "message": "This change is no related to the documentation. Please, create a different patch for it.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 28
+      },
+      "revId": "09aeb8ceaedd057d0c906372711a67f415af501b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c762315d_e4ed93ff",
+        "filename": "test/test_services/tfm_core_test_2/tfm_ss_core_test_2.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-02-27T11:49:10Z",
+      "side": 1,
+      "message": "Sort of it is as the documented list of parameters is invalid for the original version. I agree that this problem shall trigger compilation failure also.",
+      "parentUuid": "3aba2a13_2e611e88",
       "range": {
         "startLine": 77,
         "startChar": 0,
