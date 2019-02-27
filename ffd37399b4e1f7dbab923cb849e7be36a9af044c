@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "385b3169_a16d3c35",
+        "filename": "interface/src/tfm_sst_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-02-27T06:58:34Z",
+      "side": 1,
+      "message": "Oh, right. I didn\u0027t notice that",
+      "parentUuid": "848a6141_e430fb32",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "ffd37399b4e1f7dbab923cb849e7be36a9af044c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76ffee64_120b180d",
         "filename": "secure_fw/services/secure_storage/tfm_protected_storage.c",
         "patchSetId": 2
