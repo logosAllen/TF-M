@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2198f089_152ed4c0",
+        "filename": "cmake/Common/BuildDoxygenDoc.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-02-27T08:44:19Z",
+      "side": 1,
+      "message": "As discussed in email this is ok.",
+      "parentUuid": "11056ead_da7b30d0",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 25
+      },
+      "revId": "b44e7aeac5f303253cb5082e3664ca733f86c12f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45de33b1_d47b7bec",
         "filename": "cmake/Common/BuildDoxygenDoc.cmake",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-02-11T12:05:55Z",
       "side": 1,
       "message": "tabs and spaces are mixing in this comment block",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 2
+      },
+      "revId": "b44e7aeac5f303253cb5082e3664ca733f86c12f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3537620_f08b090d",
+        "filename": "cmake/Common/BuildDoxygenDoc.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-02-27T08:44:19Z",
+      "side": 1,
+      "message": "Fixed everywhere in this file.",
+      "parentUuid": "45de33b1_d47b7bec",
       "range": {
         "startLine": 16,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "96138a5d_38af78c4",
+        "filename": "cmake/Common/BuildDoxygenDoc.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-02-27T08:44:19Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "5d0d2dbd_f41df069",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 12
+      },
+      "revId": "b44e7aeac5f303253cb5082e3664ca733f86c12f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31107797_9dfaf0a6",
         "filename": "cmake/Common/BuildDoxygenDoc.cmake",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2019-02-07T10:36:44Z",
       "side": 1,
       "message": "Emit a message to help users.",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 12
+      },
+      "revId": "b44e7aeac5f303253cb5082e3664ca733f86c12f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3cc4d96f_fc85171c",
+        "filename": "cmake/Common/BuildDoxygenDoc.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-02-27T08:44:19Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "31107797_9dfaf0a6",
       "range": {
         "startLine": 42,
         "startChar": 2,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "acf5980c_94588023",
+        "filename": "cmake/Common/BuildDoxygenDoc.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-02-27T08:44:19Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "9dc33d2a_b4bd2b5d",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 18
+      },
+      "revId": "b44e7aeac5f303253cb5082e3664ca733f86c12f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b251ef9d_e5ec2f76",
         "filename": "cmake/FindPlantUML.cmake",
         "patchSetId": 1
@@ -128,6 +248,30 @@
       "writtenOn": "2019-02-07T10:36:44Z",
       "side": 1,
       "message": "Why 2018?",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 25
+      },
+      "revId": "b44e7aeac5f303253cb5082e3664ca733f86c12f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75f009d3_e639b574",
+        "filename": "cmake/FindPlantUML.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-02-27T08:44:19Z",
+      "side": 1,
+      "message": "As discussed in email this is ok.",
+      "parentUuid": "b251ef9d_e5ec2f76",
       "range": {
         "startLine": 2,
         "startChar": 16,
@@ -186,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "9d593104_e2d8fe1d",
+        "filename": "docs/user_guides/tfm_build_instruction.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-02-27T08:44:19Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "027b2165_66509a27",
+      "range": {
+        "startLine": 145,
+        "startChar": 76,
+        "endLine": 145,
+        "endChar": 77
+      },
+      "revId": "b44e7aeac5f303253cb5082e3664ca733f86c12f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd846cbf_7973bf38",
         "filename": "docs/user_guides/tfm_sw_requirement.md",
         "patchSetId": 1
@@ -209,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "97b49fb5_db0b4b18",
+        "filename": "docs/user_guides/tfm_sw_requirement.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-02-27T08:44:19Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "bd846cbf_7973bf38",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 2
+      },
+      "revId": "b44e7aeac5f303253cb5082e3664ca733f86c12f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4894bbfb_d5388c69",
         "filename": "docs/user_guides/tfm_sw_requirement.md",
         "patchSetId": 1
@@ -220,6 +412,30 @@
       "writtenOn": "2019-02-11T12:05:55Z",
       "side": 1,
       "message": "space needed",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 2
+      },
+      "revId": "b44e7aeac5f303253cb5082e3664ca733f86c12f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9df947fb_47bbaf0a",
+        "filename": "docs/user_guides/tfm_sw_requirement.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-02-27T08:44:19Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "4894bbfb_d5388c69",
       "range": {
         "startLine": 116,
         "startChar": 0,
