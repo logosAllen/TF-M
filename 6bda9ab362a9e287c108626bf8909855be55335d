@@ -45,6 +45,30 @@
       "revId": "6bda9ab362a9e287c108626bf8909855be55335d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f943c2b0_b1bd54f4",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-02-28T16:05:25Z",
+      "side": 1,
+      "message": "I went with the attribute because I thought it conveyed the intention of the code more clearly. sst_key is really a byte-array, just one that we want to be aligned on a word boundary. It also avoids the casts when calling sst_crypto_getkey() and sst_crypto_setkey() (or the Mbed TLS functions if the SST interfaces are changed).\n\nIt is a compiler extension, but it\u0027s supported by GCC, Clang and newer versions of IAR. There are already instances of this same attribute in other services too.",
+      "parentUuid": "2e94c788_88794eb6",
+      "range": {
+        "startLine": 296,
+        "startChar": 11,
+        "endLine": 296,
+        "endChar": 18
+      },
+      "revId": "6bda9ab362a9e287c108626bf8909855be55335d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
