@@ -9,14 +9,28 @@
  */
 
 #include "token_test.h"
-#include "useful_buf.h"
+#include "q_useful_buf.h"
 #include "psa_initial_attestation_api.h"
 #include "attest_token.h"
+#include "attest_token_decode.h"
+#include "token_test_values.h"
 
 /**
  * \file token_test.c
  *
- * \brief Entry points for very basic attestation token tests.
+ * \brief Implementation for attestation token tests.
+ *
+ * This uses \c attest_token_decode for the main full
+ * test case. That in turn uses t_cose_sign1_verify.
+ * These implementations of token decoding and COSE
+ * sig verification are still considered test
+ * code even though they are getting close to
+ * real implementations that could be used for
+ * other than test.
+ *
+ * Most of the code here is for comparing the
+ * values in the token to expected good
+ * values.
  */
 
 
@@ -34,18 +48,18 @@
  *
  */
 int token_main_alt(uint32_t option_flags,
-                   struct useful_buf_c nonce,
-                   struct useful_buf buffer,
-                   struct useful_buf_c *completed_token)
+                   struct q_useful_buf_c nonce,
+                   struct q_useful_buf buffer,
+                   struct q_useful_buf_c *completed_token)
 {
     uint32_t completed_token_len;
 
     /* 68 = 64 + 4, the max expected nonce and 4 for the options */
-    USEFUL_BUF_MAKE_STACK_UB(nonce2_storage, 68);
-    struct useful_buf_c nonce2;
+    Q_USEFUL_BUF_MAKE_STACK_UB(nonce2_storage, 68);
+    struct q_useful_buf_c nonce2;
     int return_value;
 
-    nonce2 = useful_buf_copy(nonce2_storage, nonce);
+    nonce2 = q_useful_buf_copy(nonce2_storage, nonce);
     /* Now for the hack... */
     memcpy((uint8_t *)nonce2.ptr + nonce2.len, (uint8_t *) &option_flags, 4);
     nonce2.len += 4;
@@ -56,11 +70,10 @@ int token_main_alt(uint32_t option_flags,
                                                 buffer.ptr,
                                                 &completed_token_len);
 
-    *completed_token = (struct useful_buf_c) {buffer.ptr, completed_token_len};
+    *completed_token = (struct q_useful_buf_c){buffer.ptr, completed_token_len};
 
     return return_value;
 }
-
 
 
 /** A fake hard coded nonce for testing. */
@@ -74,32 +87,31 @@ static const uint8_t nonce_bytes[] = {
 
 /**
  * This is the expected output for the minimal test. It is the result
- * of creating a token with \ref TOKEN_OPT_SHORT_CIRCUIT_SIGN and
- * \ref TOKEN_OPT_OMIT_CLAIMS set. The nonce is the above constant string
- * nonce_bytes[].  The token output is completely deterministic.
+ * of creating a token with \ref TOKEN_OPT_SHORT_CIRCUIT_SIGN and \ref
+ * TOKEN_OPT_OMIT_CLAIMS set. The nonce is the above constant string
+ * \ref nonce_bytes.  The token output is completely deterministic.
  *
  * The implementation of TOKEN_OPT_SHORT_CIRCUIT_SIGN always uses the
  * kid
  * EF954B4BD9BDF670D0336082F5EF152AF8F35B6A6C00EFA6A9A71F49517E18C6.
  *
- * 18(
- *   [
- *       h'A10126', // protected headers
- *       { // unprotected headers
- *           4: h'EF954B4BD9BDF670D0336082F5EF152AF8F35B6A6C00EFA6A9
- *                A71F49517E18C6'
- *       },
- *       h'A13A000124FF5820010203040506070801020304050607080102030405
- *         0607080102030405060708',
- *       h'BD0990E025C671BF0FEB35D8908AF9E4F36706D04044BEB7325C2C
- *         A2753E4263BD0990E025C671BF0FEB35D8908AF9E4F36706D04044
- *         BEB7325C2CA2753E4263'
- *   ]
- * )
+ *     18(
+ *       [
+ *           h'A10126', // protected headers
+ *           { // unprotected headers
+ *               4: h'EF954B4BD9BDF670D0336082F5EF152AF8F35B6A6C00EFA6A9
+ *                    A71F49517E18C6'
+ *           },
+ *           h'A13A000124FF5820010203040506070801020304050607080102030405
+ *             0607080102030405060708',
+ *           h'BD0990E025C671BF0FEB35D8908AF9E4F36706D04044BEB7325C2C
+ *             A2753E4263BD0990E025C671BF0FEB35D8908AF9E4F36706D04044
+ *             BEB7325C2CA2753E4263'
+ *       ]
+ *     )
  *
  * The above is in CBOR Diagnostic notation. See RFC 8152.
  */
-
 static const uint8_t expected_minimal_token_bytes[] = {
     0xD2, 0x84, 0x43, 0xA1, 0x01, 0x26, 0xA1, 0x04,
     0x58, 0x20, 0xEF, 0x95, 0x4B, 0x4B, 0xD9, 0xBD,
@@ -123,22 +135,21 @@ static const uint8_t expected_minimal_token_bytes[] = {
 };
 
 
-
 /*
  * Public function. See token_test.h
  */
 int minimal_test()
 {
     int return_value = 0;
-    USEFUL_BUF_MAKE_STACK_UB(token_storage,
+    Q_USEFUL_BUF_MAKE_STACK_UB(token_storage,
                              sizeof(expected_minimal_token_bytes));
-    struct useful_buf_c completed_token;
-    struct useful_buf_c expected_token;
+    struct q_useful_buf_c completed_token;
+    struct q_useful_buf_c expected_token;
 
     return_value =
         token_main_alt(TOKEN_OPT_SHORT_CIRCUIT_SIGN |
                            TOKEN_OPT_OMIT_CLAIMS,
-                       USEFUL_BUF_FROM_BYTE_ARRAY_LITERAL(nonce_bytes),
+                       Q_USEFUL_BUF_FROM_BYTE_ARRAY_LITERAL(nonce_bytes),
                        token_storage,
                        &completed_token);
     if(return_value) {
@@ -146,9 +157,9 @@ int minimal_test()
     }
 
     expected_token =
-        USEFUL_BUF_FROM_BYTE_ARRAY_LITERAL(expected_minimal_token_bytes);
+        Q_USEFUL_BUF_FROM_BYTE_ARRAY_LITERAL(expected_minimal_token_bytes);
 
-    if(useful_buf_compare(completed_token,expected_token)) {
+    if(q_useful_buf_compare(completed_token, expected_token)) {
        return_value = -3;
     }
 
@@ -158,20 +169,20 @@ Done:
 
 
 /*
- * Public function. token_test.h
+ * Public function. See token_test.h
  */
 int minimal_get_size_test()
 {
-    int                 return_value;
-    uint32_t            length;
-    struct useful_buf_c expected_token;
-    struct useful_buf_c nonce;
+    int                   return_value;
+    uint32_t              length;
+    struct q_useful_buf_c expected_token;
+    struct q_useful_buf_c nonce;
 
     return_value = 0;
 
-    nonce = USEFUL_BUF_FROM_BYTE_ARRAY_LITERAL(nonce_bytes);
+    nonce = Q_USEFUL_BUF_FROM_BYTE_ARRAY_LITERAL(nonce_bytes);
     expected_token =
-        USEFUL_BUF_FROM_BYTE_ARRAY_LITERAL(expected_minimal_token_bytes);
+        Q_USEFUL_BUF_FROM_BYTE_ARRAY_LITERAL(expected_minimal_token_bytes);
 
 
     return_value = psa_initial_attest_get_token_size((uint32_t)nonce.len,
@@ -190,4 +201,554 @@ int minimal_get_size_test()
     }
 
     return return_value;
+}
+
+
+/*
+ * Public function. See token_test.h
+ */
+int buffer_too_small_test()
+{
+    int return_value = 0;
+    Q_USEFUL_BUF_MAKE_STACK_UB(token_storage, 100); /* too small on purpose */
+    struct q_useful_buf_c completed_token;
+    struct q_useful_buf_c nonce;
+
+
+    nonce = Q_USEFUL_BUF_FROM_BYTE_ARRAY_LITERAL(nonce_bytes);
+
+    return_value = token_main_alt(TOKEN_OPT_SHORT_CIRCUIT_SIGN,
+                                  nonce,
+                                  token_storage,
+                                  &completed_token);
+
+    if(return_value != ATTEST_TOKEN_ERR_TOO_SMALL) {
+        return_value = -1;
+    } else {
+        return_value = 0;
+    }
+
+    return return_value;
+}
+
+
+/**
+ * \brief Check the simple IAT claims against compiled-in known values
+ *
+ * \param[in] simple_claims Pointer to claims structure to check
+ *
+ * \return 0 means success. Any other value indicates failure. Since
+ *           this is just test code there is no formal definition or
+ *           documentation of the detailed values on the assumption
+ *           that source code for the test is available.
+ *
+ * The compiled values come from token_test_values.h. They can be
+ * #defined as \c NULL, \c NULL_Q_USEFUL_BUF_C or \c MAX_INT32 to disabled
+ * checking for the presence and value of the claim.
+ *
+ * See \ref attest_token_iat_simple_t for the claims that are checked. All
+ * claims in that structure are checked.
+ */
+static int check_simple_claims(
+                    const struct attest_token_iat_simple_t *simple_claims)
+{
+    int return_value;
+
+    return_value = 0;
+
+    /* Use a temp variable to make lines less than 80 columns below. */
+    struct q_useful_buf_c tmp;
+
+    /* -- check value of the nonce claim -- */
+    tmp = TOKEN_TEST_VALUE_NONCE;
+    if(!q_useful_buf_c_is_null(tmp)) {
+        if(!IS_ITEM_FLAG_SET(NONCE_FLAG,
+                            simple_claims->item_flags)) {
+            return_value = -50;
+            goto Done;
+        }
+        if(q_useful_buf_compare(simple_claims->nonce, tmp)) {
+            return_value = -51;
+            goto Done;
+        }
+    }
+
+    /* -- check value of the UEID claim -- */
+    tmp = TOKEN_TEST_VALUE_UEID;
+    if(!q_useful_buf_c_is_null(tmp)) {
+        if(!IS_ITEM_FLAG_SET(UEID_FLAG, simple_claims->item_flags)) {
+            return_value = -52;
+            goto Done;
+        }
+        if(q_useful_buf_compare(simple_claims->ueid, tmp)) {
+            return_value = -53;
+            goto Done;
+        }
+    }
+
+    /* -- check value of the boot seed claim -- */
+    tmp = TOKEN_TEST_VALUE_BOOT_SEED;
+    if(!q_useful_buf_c_is_null(tmp)) {
+        if(!IS_ITEM_FLAG_SET(BOOT_SEED_FLAG, simple_claims->item_flags)) {
+            return_value = -54;
+            goto Done;
+        }
+        if(q_useful_buf_compare(simple_claims->boot_seed, tmp)) {
+            return_value = -55;
+            goto Done;
+        }
+    }
+
+    /* -- check value of the hw_version claim -- */
+    if(TOKEN_TEST_VALUE_HW_VERSION != NULL) {
+        if(!IS_ITEM_FLAG_SET(HW_VERSION_FLAG, simple_claims->item_flags)) {
+            return_value = -56;
+            goto Done;
+        }
+        tmp = Q_USEFUL_BUF_FROM_SZ_LITERAL(TOKEN_TEST_VALUE_HW_VERSION);
+        if(q_useful_buf_compare(simple_claims->hw_version, tmp)) {
+            return_value = -57;
+            goto Done;
+        }
+    }
+
+    /* -- check value of the implementation ID -- */
+    tmp = TOKEN_TEST_VALUE_IMPLEMENTATION_ID;
+    if(!q_useful_buf_c_is_null(tmp)) {
+        if(!IS_ITEM_FLAG_SET(IMPLEMENTATION_ID_FLAG,simple_claims->item_flags)){
+            return_value = -58;
+            goto Done;
+        }
+        if(q_useful_buf_compare(simple_claims->implementation_id, tmp)) {
+            return_value = -59;
+            goto Done;
+        }
+    }
+
+    /* -- check value of the security lifecycle claim -- */
+    if(TOKEN_TEST_VALUE_SECURITY_LIFECYCLE != INT32_MAX) {
+        if(!IS_ITEM_FLAG_SET(SECURITY_LIFECYCLE_FLAG,
+                            simple_claims->item_flags)) {
+            return_value = -60;
+            goto Done;
+        }
+        if(simple_claims->security_lifecycle !=
+           TOKEN_TEST_VALUE_SECURITY_LIFECYCLE) {
+            return_value = -61;
+            goto Done;
+        }
+    }
+
+    /* -- check value of the client_id claim -- */
+    if(TOKEN_TEST_VALUE_CLIENT_ID != INT32_MAX) {
+        if(!IS_ITEM_FLAG_SET(CLIENT_ID_FLAG,
+                            simple_claims->item_flags)) {
+            return_value = -62;
+            goto Done;
+        }
+        if(simple_claims->client_id !=
+           TOKEN_TEST_VALUE_CLIENT_ID) {
+            return_value = -63;
+            goto Done;
+        }
+    }
+
+    /* -- check value of the profile_definition claim -- */
+    if(TOKEN_TEST_VALUE_PROFILE_DEFINITION != NULL) {
+        if(!IS_ITEM_FLAG_SET(PROFILE_DEFINITION_FLAG,
+                            simple_claims->item_flags)) {
+            return_value = -64;
+            goto Done;
+        }
+        tmp = Q_USEFUL_BUF_FROM_SZ_LITERAL(
+                                    TOKEN_TEST_VALUE_PROFILE_DEFINITION);
+        if(q_useful_buf_compare(simple_claims->profile_definition, tmp)) {
+            return_value = -65;
+            goto Done;
+        }
+    }
+
+    /* -- check value of the origination claim -- */
+    if(TOKEN_TEST_VALUE_ORIGINATION != NULL) {
+        if(!IS_ITEM_FLAG_SET(ORIGINATION_FLAG, simple_claims->item_flags)) {
+            return_value = -66;
+            goto Done;
+        }
+        tmp = Q_USEFUL_BUF_FROM_SZ_LITERAL(TOKEN_TEST_VALUE_ORIGINATION);
+        if(q_useful_buf_compare(simple_claims->origination, tmp)) {
+            return_value = -67;
+            goto Done;
+        }
+    }
+
+Done:
+    return return_value;
+}
+
+
+/**
+ * \brief Check a SW component claims against compiled-in known values.
+ *
+ * \param[in] sw_component Pointer to SW component claims structure to check.
+ *
+ * \return 0 means success. Any other value indicates failure. Since
+ *         this is just test code there is no formal definition or
+ *         documentation of the detailed values on the assumption
+ *         that source code for the test is available.
+ *
+ * The compiled values come from token_test_values.h. They can be
+ * #defined as \c NULL, \c NULL_Q_USEFUL_BUF_C or \c MAX_INT32 to
+ * disabled checking for the presence and value of the claim.
+ *
+ * See \ref attest_token_sw_component_t for the claims that are checked. All
+ * claims in that structure are checked.
+ *
+ * This checks for the "first" SW component. See check_sw_component_2().
+ */
+static int check_sw_component_1(
+                    const struct attest_token_sw_component_t *sw_component)
+{
+    int return_value;
+
+    /* Use a temp variable to make lines less than 80 columns below. */
+    struct q_useful_buf_c tmp;
+
+    return_value = 0;
+
+    /* -- Check first type -- */
+    if(TOKEN_TEST_VALUE_SWC1_TYPE != NULL) {
+        if(!IS_ITEM_FLAG_SET(SW_TYPE_FLAG, sw_component->item_flags)) {
+            return_value = -100;
+            goto Done;
+        }
+        tmp = Q_USEFUL_BUF_FROM_SZ_LITERAL(TOKEN_TEST_VALUE_SWC1_TYPE);
+        if(q_useful_buf_compare(sw_component->type, tmp)) {
+            return_value = -101;
+            goto Done;
+        }
+    }
+
+    /* -- Check first measurement -- */
+    tmp = TOKEN_TEST_VALUE_SWC1_MEASUREMENT;
+    if(!q_useful_buf_c_is_null(tmp)) {
+        if(!IS_ITEM_FLAG_SET(SW_MEASURMENT_FLAG, sw_component->item_flags)) {
+            return_value = -102;
+            goto Done;
+        }
+        if(q_useful_buf_compare(sw_component->measurement, tmp)) {
+            return_value = -103;
+            goto Done;
+        }
+    }
+
+    /* -- Check first epoch -- */
+    if(TOKEN_TEST_VALUE_SWC1_EPOCH != INT32_MAX) {
+        if(!IS_ITEM_FLAG_SET(SW_EPOCH_FLAG, sw_component->item_flags)) {
+            return_value = -104;
+            goto Done;
+        }
+        if(sw_component->epoch != TOKEN_TEST_VALUE_SWC1_EPOCH) {
+            return_value = -105;
+            goto Done;
+        }
+    }
+
+    /* -- Check first version -- */
+    if(TOKEN_TEST_VALUE_SWC1_VERSION != NULL) {
+        if(!IS_ITEM_FLAG_SET(SW_VERSION_FLAG, sw_component->item_flags)) {
+            return_value = -106;
+            goto Done;
+        }
+        tmp = Q_USEFUL_BUF_FROM_SZ_LITERAL(TOKEN_TEST_VALUE_SWC1_VERSION);
+        if(q_useful_buf_compare(sw_component->version, tmp)) {
+            return_value = -107;
+            goto Done;
+        }
+    }
+
+    /* -- Check first signer ID -- */
+    tmp = TOKEN_TEST_VALUE_SWC1_SIGNER_ID;
+    if(!q_useful_buf_c_is_null(tmp)) {
+        if(!IS_ITEM_FLAG_SET(SW_SIGNER_ID_FLAG, sw_component->item_flags)) {
+            return_value = -108;
+            goto Done;
+        }
+        if(q_useful_buf_compare(sw_component->signer_id, tmp)) {
+            return_value = -109;
+            goto Done;
+        }
+    }
+
+    /* -- Check first measurement description -- */
+    if(TOKEN_TEST_VALUE_SWC1_MEASUREMENT_DESC != NULL) {
+        if(!IS_ITEM_FLAG_SET(SW_MEASUREMENT_DESC_FLAG,
+                            sw_component->item_flags)) {
+            return_value = -110;
+            goto Done;
+        }
+        tmp = Q_USEFUL_BUF_FROM_SZ_LITERAL(
+                                    TOKEN_TEST_VALUE_SWC1_MEASUREMENT_DESC);
+        if(q_useful_buf_compare(sw_component->measurement_desc, tmp)) {
+            return_value = -111;
+            goto Done;
+        }
+    }
+
+ Done:
+    return return_value;
+}
+
+
+/**
+ * \brief Check a SW component claims against compiled-in known values.
+ *
+ * \param[in] sw_component Pointer to SW component claims structure to check.
+ *
+ * \return 0 means success. Any other value indicates failure. Since
+ *         this is just test code there is no formal definition or
+ *         documentation of the detailed values on the assumption
+ *         that source code for the test is available.
+ *
+ * The compiled values come from token_test_values.h. They can be
+ * #defined as \c NULL, \c NULL_Q_USEFUL_BUF_C or \c MAX_INT32 to disabled
+ * checking for the presence and value of the claim.
+ *
+ * See \ref attest_token_sw_component_t for the claims that are checked. All
+ * claims in that structure are checked.
+ *
+ * This checks for the "second" SW component. See check_sw_component_1().
+ */
+static int check_sw_component_2(
+                    const struct attest_token_sw_component_t *sw_component)
+{
+    int return_value;
+    /* Use a temp variable to make lines less than 80 columns below. */
+    struct q_useful_buf_c tmp;
+
+    return_value = 0;
+
+    /* -- Check second type -- */
+    if(TOKEN_TEST_VALUE_SWC2_TYPE != NULL) {
+        if(!IS_ITEM_FLAG_SET(SW_TYPE_FLAG, sw_component->item_flags)) {
+            return_value = -201;
+            goto Done;
+        }
+        tmp = Q_USEFUL_BUF_FROM_SZ_LITERAL(TOKEN_TEST_VALUE_SWC2_TYPE);
+        if(q_useful_buf_compare(sw_component->type, tmp)) {
+            return_value = -202;
+            goto Done;
+        }
+    }
+
+    /* -- Check second measurement -- */
+    tmp = TOKEN_TEST_VALUE_SWC2_MEASUREMENT;
+    if(!q_useful_buf_c_is_null(tmp)) {
+        if(!IS_ITEM_FLAG_SET(SW_MEASURMENT_FLAG, sw_component->item_flags)) {
+            return_value = -203;
+            goto Done;
+        }
+        if(q_useful_buf_compare(sw_component->measurement, tmp)) {
+            return_value = -204;
+            goto Done;
+        }
+    }
+
+    /* -- Check second epoch -- */
+    if(TOKEN_TEST_VALUE_SWC2_EPOCH != INT32_MAX) {
+        if(!IS_ITEM_FLAG_SET(SW_EPOCH_FLAG, sw_component->item_flags)) {
+            return_value = -205;
+            goto Done;
+        }
+        if(sw_component->epoch != TOKEN_TEST_VALUE_SWC2_EPOCH) {
+            return_value = -206;
+            goto Done;
+        }
+    }
+
+    /* -- Check second version -- */
+    if(TOKEN_TEST_VALUE_SWC2_VERSION != NULL) {
+        if(!IS_ITEM_FLAG_SET(SW_VERSION_FLAG, sw_component->item_flags)) {
+            return_value = -207;
+            goto Done;
+        }
+        tmp = Q_USEFUL_BUF_FROM_SZ_LITERAL(TOKEN_TEST_VALUE_SWC2_VERSION);
+        if(q_useful_buf_compare(sw_component->version, tmp)) {
+            return_value = -208;
+            goto Done;
+        }
+    }
+
+    /* -- Check second signer ID -- */
+    tmp = TOKEN_TEST_VALUE_SWC2_SIGNER_ID;
+    if(!q_useful_buf_c_is_null(tmp)) {
+        if(!IS_ITEM_FLAG_SET(SW_SIGNER_ID_FLAG, sw_component->item_flags)) {
+            return_value = -209;
+            goto Done;
+        }
+        if(q_useful_buf_compare(sw_component->signer_id, tmp)) {
+            return_value = -210;
+            goto Done;
+        }
+
+        /* -- Check second measurement description -- */
+        if(TOKEN_TEST_VALUE_SWC2_MEASUREMENT_DESC != NULL) {
+            if(!IS_ITEM_FLAG_SET(SW_MEASUREMENT_DESC_FLAG,
+                                sw_component->item_flags)) {
+                return_value = -211;
+                goto Done;
+            }
+            tmp = Q_USEFUL_BUF_FROM_SZ_LITERAL(
+                                        TOKEN_TEST_VALUE_SWC2_MEASUREMENT_DESC);
+            if(q_useful_buf_compare(sw_component->measurement_desc, tmp)) {
+                return_value = -212;
+                goto Done;
+            }
+        }
+    }
+
+Done:
+    return return_value;
+}
+
+
+/**
+ * Modes for decode_test_internal()
+ */
+enum decode_test_mode_t {
+    /** See documentation for decode_test_short_circuit_sig() */
+    SHORT_CIRCUIT_SIGN,
+    /** See documentation for decode_test_normal_sig() */
+    NORMAL_SIGN
+};
+
+/**
+ * \brief Run the main decode test
+ *
+ * \param[in] mode Selects test modes
+ *
+ * \return 0 for success, test failure code otherwise.
+ *
+ * See decode_test_normal_sig() and decode_test_short_circuit_sig().
+ */
+static int decode_test_internal(enum decode_test_mode_t mode)
+{
+    int                                 return_value;
+    Q_USEFUL_BUF_MAKE_STACK_UB(         token_storage, 800);
+    struct q_useful_buf_c               completed_token;
+    struct attest_token_decode_context  token_decode;
+    struct attest_token_iat_simple_t    simple_claims;
+    struct attest_token_sw_component_t  sw_component;
+    uint32_t                            num_sw_components;
+    struct q_useful_buf_c               tmp;
+    uint32_t                            token_encode_options;
+    uint32_t                            token_decode_options;
+
+    switch(mode) {
+        case SHORT_CIRCUIT_SIGN:
+            token_encode_options = TOKEN_OPT_SHORT_CIRCUIT_SIGN;
+            token_decode_options = TOKEN_OPT_SHORT_CIRCUIT_SIGN;
+            break;
+
+        case NORMAL_SIGN:
+            token_encode_options = 0;
+            token_decode_options = 0;
+            break;
+
+        default:
+            return_value = -1000;
+            goto Done;
+    }
+
+    /* -- Make a token with all the claims -- */
+    tmp = Q_USEFUL_BUF_FROM_BYTE_ARRAY_LITERAL(nonce_bytes);
+    return_value = token_main_alt(token_encode_options,
+                                  tmp,
+                                  token_storage,
+                                  &completed_token);
+    if(return_value) {
+        goto Done;
+    }
+
+    /* -- Initialize and validate the signature on the token -- */
+    attest_token_decode_init(&token_decode, token_decode_options);
+    return_value = attest_token_decode_validate_token(&token_decode,
+                                                      completed_token);
+    if(return_value) {
+        goto Done;
+    }
+
+    /* -- Get the all simple claims at once and check them -- */
+    return_value = attest_token_decode_get_iat_simple(&token_decode,
+                                                      &simple_claims);
+
+    return_value = check_simple_claims(&simple_claims);
+    if(return_value) {
+        goto Done;
+    }
+
+    /* -- SW components -- */
+    if(TOKEN_TEST_VALUE_NUM_SWC != INT32_MAX) {
+        /* -- Configured to check for SW components, so do that -- */
+
+        /* -- Get num SW components -- */
+        return_value = attest_token_get_num_sw_components(&token_decode,
+                                                          &num_sw_components);
+        if(return_value) {
+            goto Done;
+        }
+        if(num_sw_components != TOKEN_TEST_VALUE_NUM_SWC) {
+            return_value = -5;
+            goto Done;
+        }
+
+        /* -- Get the first SW component and check it -- */
+        return_value = attest_token_get_sw_component(&token_decode,
+                                                     0,
+                                                     &sw_component);
+        if(return_value) {
+            goto Done;
+        }
+
+        return_value = check_sw_component_1(&sw_component);
+        if(return_value) {
+            goto Done;
+        }
+
+        if(num_sw_components >= 2) {
+            /* -- Get the second SW component and check it -- */
+            return_value = attest_token_get_sw_component(&token_decode,
+                                                         1,
+                                                         &sw_component);
+            if(return_value) {
+                goto Done;
+            }
+
+            return_value = check_sw_component_2(&sw_component);
+            if(return_value) {
+                goto Done;
+            }
+        }
+    }
+    return_value = 0;
+
+Done:
+    return return_value;
+}
+
+
+/*
+ * Public function. See token_test.h
+ */
+int decode_test_short_circuit_sig(void)
+{
+    return decode_test_internal(SHORT_CIRCUIT_SIGN);
+}
+
+
+/*
+ * Public function. See token_test.h
+ */
+int decode_test_normal_sig(void)
+{
+    return decode_test_internal(NORMAL_SIGN);
 }

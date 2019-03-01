@@ -81,8 +81,13 @@ enum attest_token_err_t {
     /** Verification key is not found or of wrong type. */
     ATTEST_TOKEN_ERR_VERIFICATION_KEY,
     /** */
-    ATTEST_TOKEN_ERR_NO_VALID_TOKEN
-};
+    ATTEST_TOKEN_ERR_NO_VALID_TOKEN,
+    /** Data item with label wasn't found. */
+    ATTEST_TOKEN_ERR_NOT_FOUND,
+    /** No token was given or validated */
+    ATTEST_TOKEN_ERR_NO_TOKEN,
+    /** SW Compoments absence not correctly indicated. */
+    ATTEST_TOKEN_ERR_SW_COMPONENTS_MISSING};
 
 
 
