@@ -8,7 +8,7 @@
  * See BSD-3-Clause license in README.md
  */
 
-#include "attest_token.h"
+#include "attest_token_encode.h"
 #include "qcbor.h"
 #include "t_cose_sign1_sign.h"
 
@@ -77,11 +77,12 @@ static enum attest_token_err_t t_cose_err_to_attest_err(enum t_cose_err_t err)
 /*
  Public function. See attest_token.h
  */
-enum attest_token_err_t attest_token_start(struct attest_token_ctx *me,
-                                           uint32_t opt_flags,
-                                           int32_t key_select,
-                                           int32_t cose_alg_id,
-                                           const struct q_useful_buf *out_buf)
+enum attest_token_err_t
+attest_token_encode_start(struct attest_token_encode_ctx *me,
+                          uint32_t opt_flags,
+                          int32_t key_select,
+                          int32_t cose_alg_id,
+                          const struct q_useful_buf *out_buf)
 {
     /* approximate stack usage on 32-bit machine: 4 bytes */
     enum t_cose_err_t cose_return_value;
@@ -124,7 +125,8 @@ Done:
 /*
  Public function. See attest_token.h
  */
-QCBOREncodeContext *attest_token_borrow_cbor_cntxt(struct attest_token_ctx *me)
+QCBOREncodeContext *
+attest_token_encode_borrow_cbor_cntxt(struct attest_token_encode_ctx *me)
 {
     return &(me->cbor_enc_ctx);
 }
@@ -133,9 +135,9 @@ QCBOREncodeContext *attest_token_borrow_cbor_cntxt(struct attest_token_ctx *me)
 /*
  Public function. See attest_token.h
  */
-void attest_token_add_integer(struct attest_token_ctx *me,
-                              int32_t label,
-                              int64_t Value)
+void attest_token_encode_add_integer(struct attest_token_encode_ctx *me,
+                                     int32_t label,
+                                     int64_t Value)
 {
     QCBOREncode_AddInt64ToMapN(&(me->cbor_enc_ctx), label, Value);
 }
@@ -144,9 +146,9 @@ void attest_token_add_integer(struct attest_token_ctx *me,
 /*
  Public function. See attest_token.h
  */
-void attest_token_add_bstr(struct attest_token_ctx *me,
-                           int32_t label,
-                           const struct q_useful_buf_c *bstr)
+void attest_token_encode_add_bstr(struct attest_token_encode_ctx *me,
+                                  int32_t label,
+                                  const struct q_useful_buf_c *bstr)
 {
     QCBOREncode_AddBytesToMapN(&(me->cbor_enc_ctx),
                                label,
@@ -157,9 +159,9 @@ void attest_token_add_bstr(struct attest_token_ctx *me,
 /*
  Public function. See attest_token.h
  */
-void attest_token_add_tstr(struct attest_token_ctx *me,
-                           int32_t label,
-                           const struct q_useful_buf_c *tstr)
+void attest_token_encode_add_tstr(struct attest_token_encode_ctx *me,
+                                 int32_t label,
+                                 const struct q_useful_buf_c *tstr)
 {
     QCBOREncode_AddTextToMapN(&(me->cbor_enc_ctx), label, *tstr);
 }
@@ -168,7 +170,7 @@ void attest_token_add_tstr(struct attest_token_ctx *me,
 /*
  See attest_token.h
  */
-void attest_token_add_encoded(struct attest_token_ctx *me,
+void attest_token_encode_add_cbor(struct attest_token_encode_ctx *me,
                               int32_t label,
                               const struct q_useful_buf_c *encoded)
 {
@@ -180,7 +182,7 @@ void attest_token_add_encoded(struct attest_token_ctx *me,
  Public function. See attest_token.h
  */
 enum attest_token_err_t
-attest_token_finish(struct attest_token_ctx *me,
+attest_token_encode_finish(struct attest_token_encode_ctx *me,
                     struct q_useful_buf_c *completed_token)
 {
     /* approximate stack usage on 32-bit machine: 4 + 4 + 8 + 8 = 24 */
