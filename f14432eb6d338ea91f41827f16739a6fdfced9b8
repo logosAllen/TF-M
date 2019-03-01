@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29f4dd2a_b1f40cd2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-01T15:53:31Z",
+      "side": 1,
+      "message": "Musca-B1",
+      "range": {
+        "startLine": 7,
+        "startChar": 34,
+        "endLine": 7,
+        "endChar": 42
+      },
+      "revId": "f14432eb6d338ea91f41827f16739a6fdfced9b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fc4018d_f090ffec",
+        "filename": "platform/ext/target/musca_b1/CMSIS_Driver/Driver_MPC.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-01T15:53:31Z",
+      "side": 1,
+      "message": "there\u0027s a double space here, same for eflash1",
+      "range": {
+        "startLine": 1322,
+        "startChar": 19,
+        "endLine": 1322,
+        "endChar": 21
+      },
+      "revId": "f14432eb6d338ea91f41827f16739a6fdfced9b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "536c6214_c81d4be4",
+        "filename": "platform/ext/target/musca_b1/CMSIS_Driver/Driver_MPC.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-01T15:53:31Z",
+      "side": 1,
+      "message": "more than 80 chars, same for eflash1",
+      "range": {
+        "startLine": 1322,
+        "startChar": 69,
+        "endLine": 1322,
+        "endChar": 99
+      },
+      "revId": "f14432eb6d338ea91f41827f16739a6fdfced9b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3332fc36_bc9c7ddd",
+        "filename": "platform/ext/target/musca_b1/CMSIS_Driver/Driver_MPC.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1371,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-01T15:53:31Z",
+      "side": 1,
+      "message": "please align the parameter list, same for eflash1",
+      "range": {
+        "startLine": 1371,
+        "startChar": 41,
+        "endLine": 1371,
+        "endChar": 57
+      },
+      "revId": "f14432eb6d338ea91f41827f16739a6fdfced9b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e9b2aec_8751d4c1",
+        "filename": "platform/ext/target/musca_b1/CMSIS_Driver/Driver_MPC.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1383,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-01T15:53:31Z",
+      "side": 1,
+      "message": "please align the parameters, same for eflash1",
+      "range": {
+        "startLine": 1383,
+        "startChar": 38,
+        "endLine": 1383,
+        "endChar": 54
+      },
+      "revId": "f14432eb6d338ea91f41827f16739a6fdfced9b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27b5d838_1f35d66a",
+        "filename": "platform/ext/target/musca_b1/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-01T15:53:31Z",
+      "side": 1,
+      "message": "please align this with the `FLASH_AREA_BL2_OFFSET`, similar comment for other two offset defines",
+      "range": {
+        "startLine": 68,
+        "startChar": 46,
+        "endLine": 68,
+        "endChar": 65
+      },
+      "revId": "f14432eb6d338ea91f41827f16739a6fdfced9b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "119c612f_ec38cd76",
+        "filename": "platform/ext/target/musca_b1/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-01T15:53:31Z",
+      "side": 1,
+      "message": "please align with the parameter above",
+      "range": {
+        "startLine": 297,
+        "startChar": 33,
+        "endLine": 297,
+        "endChar": 74
+      },
+      "revId": "f14432eb6d338ea91f41827f16739a6fdfced9b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "987c486a_6d67f10b",
+        "filename": "platform/ext/target/musca_b1/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-01T15:53:31Z",
+      "side": 1,
+      "message": "please align with the parameter above",
+      "range": {
+        "startLine": 303,
+        "startChar": 33,
+        "endLine": 303,
+        "endChar": 73
+      },
+      "revId": "f14432eb6d338ea91f41827f16739a6fdfced9b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "237ee784_5c6561e7",
+        "filename": "platform/ext/target/musca_b1/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-01T15:53:31Z",
+      "side": 1,
+      "message": "The \"*/\" should be on a new line",
+      "range": {
+        "startLine": 380,
+        "startChar": 41,
+        "endLine": 380,
+        "endChar": 43
+      },
+      "revId": "f14432eb6d338ea91f41827f16739a6fdfced9b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "257b2fff_9f0d1425",
+        "filename": "platform/ext/target/musca_b1/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-01T15:53:31Z",
+      "side": 1,
+      "message": "We\u0027re configuring the QSPI controller registers for NS access here, but as the QSPI\u0027s MPC is not configured for NS, it will not be possible to directly access the QSPI storage through the memory mapped range. Is that what we want?",
+      "range": {
+        "startLine": 382,
+        "startChar": 36,
+        "endLine": 382,
+        "endChar": 61
+      },
+      "revId": "f14432eb6d338ea91f41827f16739a6fdfced9b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
