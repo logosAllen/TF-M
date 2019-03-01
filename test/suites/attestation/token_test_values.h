@@ -1,0 +1,178 @@
+/*
+ * token_test_values.h
+ *
+ * Copyright (c) 2019, Laurence Lundblade. All rights reserved.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ *
+ * See BSD-3-Clause license in README.md
+ */
+
+#ifndef __TOKEN_TEST_VALUES_H__
+#define __TOKEN_TEST_VALUES_H__
+
+/*
+ * This is a bunch of made up values for hard-coded
+ * test cases for attestation tokens.
+ *
+ * Individual tests can be skipped as follows.
+ *  #define text strings as NULL
+ *  #define binary strings as {0x00}
+ *  #define the integer value as INT32_MAX
+ *
+ * (It is assumed that the expected value for
+ *  any test will never be any of these)
+ */
+
+
+
+/**
+ * Returns 1 if the test is enabled, 0 if not.
+ * This checks to see if the const static
+ * byte strings passed is of length 1
+ * with the one byte it contains as 0x00
+ */
+#define ENABLED_BYTE_STRING_TEST(x) \
+    q_useful_buf_compare(\
+        Q_USEFUL_BUF_FROM_BYTE_ARRAY_LITERAL(x),\
+        (struct q_useful_buf_c){(uint8_t []){0x00}, 1}\
+    )
+
+
+
+/* A 32 byte mostly random value. Binary. */
+#define TOKEN_TEST_VALUE_NONCE \
+    { \
+        0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, \
+        0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, \
+        0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, \
+        0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08  \
+    }
+
+
+/* A 32 byte mostly random value. Binary. */
+#define TOKEN_TEST_VALUE_UEID \
+    { \
+        0x21, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, \
+        0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, \
+        0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, \
+        0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08  \
+    }
+
+
+/* A 32 byte mostly random value. Binary. */
+#define TOKEN_TEST_VALUE_BOOT_SEED \
+    { \
+        0x31, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, \
+        0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, \
+        0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, \
+        0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08  \
+    }
+
+
+/* A text string mostly in EAN 13 format */
+#define TOKEN_TEST_VALUE_HW_VERSION "4 003994 155486"
+
+
+/* A 32 byte mostly random value. Binary. */
+#define TOKEN_TEST_VALUE_IMPLEMENTATION_ID \
+    { \
+        0x41, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, \
+        0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, \
+        0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, \
+        0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08  \
+    }
+
+
+/* An integer (can be positive or negative */
+#define TOKEN_TEST_VALUE_CLIENT_ID  589
+
+
+/* A small unsigned integer */
+#define TOKEN_TEST_VALUE_SECURITY_LIFECYCLE  4
+
+
+/* Text string naming the profile definition */
+#define TOKEN_TEST_VALUE_PROFILE_DEFINITION  "psa_tfm-profile-1.md"
+
+
+/* Text string with verification URL or similar */
+#define TOKEN_TEST_VALUE_ORIGINATION  "https://verification.attestationtoken.com"
+
+
+
+
+
+/* Define this as either 1 or 2 depending on how many
+ SW components are to be checked. The test code supports
+ checking either 1 or 2, but not 3. If set to 1 then
+ only xxx_SWC1_xxx values are checked for. If set
+ to 2, then both xxx_SWC1_xxx and xxx_SWC2_xxx are
+ checked.
+ */
+#define TOKEN_TEST_VALUE_NUM_SWC 2
+
+/* Text string */
+#define TOKEN_TEST_VALUE_SWC1_TYPE "type library"
+
+/* A 32 byte mostly random value. Binary. */
+#define TOKEN_TEST_VALUE_SWC1_MEASUREMENT \
+    { \
+        0x51, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, \
+        0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, \
+        0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, \
+        0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08  \
+    }
+
+/* Small unsigned integer */
+#define TOKEN_TEST_VALUE_SWC1_EPOCH 2
+
+/* Text string */
+#define TOKEN_TEST_VALUE_SWC1_VERSION "v1.2.4.8"
+
+/* A 32 byte mostly random value. Binary. */
+#define TOKEN_TEST_VALUE_SWC1_SIGNER_ID \
+    { \
+        0x61, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, \
+        0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, \
+        0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, \
+        0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08  \
+    }
+
+/* Text string */
+#define TOKEN_TEST_VALUE_SWC1_MEASUREMENT_DESC "execute-in-place-rom"
+
+
+
+/* Text string */
+#define TOKEN_TEST_VALUE_SWC2_TYPE "type service"
+
+/* A 32 byte mostly random value. Binary. */
+#define TOKEN_TEST_VALUE_SWC2_MEASUREMENT \
+    { \
+        0x71, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, \
+        0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, \
+        0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, \
+        0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08  \
+    }
+
+/* Small unsigned integer */
+#define TOKEN_TEST_VALUE_SWC2_EPOCH 4
+
+/* Text string */
+#define TOKEN_TEST_VALUE_SWC2_VERSION "v3.9.27"
+
+/* A 32 byte mostly random value. Binary. */
+#define TOKEN_TEST_VALUE_SWC2_SIGNER_ID \
+    { \
+        0x81, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, \
+        0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, \
+        0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, \
+        0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08  \
+    }
+
+/* Text string */
+#define TOKEN_TEST_VALUE_SWC2_MEASUREMENT_DESC "dynamically-loaded"
+
+
+#endif /* __TOKEN_TEST_VALUES_H__ */
