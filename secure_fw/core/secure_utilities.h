@@ -58,4 +58,6 @@ struct tfm_exc_stack_t {
 
 int32_t tfm_bitcount(uint32_t n);
 
+int32_t tfm_is_one_bit_set(uint32_t n);
+
 #endif /* __SECURE_UTILITIES_H__ */
