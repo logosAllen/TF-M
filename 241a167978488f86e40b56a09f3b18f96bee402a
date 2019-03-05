@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "db494da0_bd0c77d8",
+        "filename": "docs/user_guides/tfm_sw_requirement.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-03-05T08:36:44Z",
+      "side": 1,
+      "message": "Sorry it might be my English. I think this chapter pretty much matches how we handle this kind of work. It defines what official build support means, and gives an impression to the user what he might expect.\nCan you please help me to reword it to sound more formal but still keeping the above \"values\"?",
+      "parentUuid": "c4ca40d6_363ae083",
+      "range": {
+        "startLine": 5,
+        "startChar": 45,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "241a167978488f86e40b56a09f3b18f96bee402a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "42856181_c6b79599",
         "filename": "docs/user_guides/tfm_sw_requirement.md",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-02-27T19:26:49Z",
       "side": 1,
       "message": "one space of indentation too much",
+      "range": {
+        "startLine": 45,
+        "startChar": 5,
+        "endLine": 45,
+        "endChar": 6
+      },
+      "revId": "241a167978488f86e40b56a09f3b18f96bee402a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cedb7e9f_68a2de02",
+        "filename": "docs/user_guides/tfm_sw_requirement.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-03-05T08:36:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42856181_c6b79599",
       "range": {
         "startLine": 45,
         "startChar": 5,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0e84fc3e_dab547b8",
+        "filename": "docs/user_guides/tfm_sw_requirement.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-03-05T08:36:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85b9385d_a2b8c588",
+      "range": {
+        "startLine": 65,
+        "startChar": 17,
+        "endLine": 65,
+        "endChar": 22
+      },
+      "revId": "241a167978488f86e40b56a09f3b18f96bee402a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c0d5489b_95885faf",
         "filename": "docs/user_guides/tfm_sw_requirement.md",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2019-02-27T19:26:49Z",
       "side": 1,
       "message": "GNU make",
+      "range": {
+        "startLine": 75,
+        "startChar": 27,
+        "endLine": 75,
+        "endChar": 34
+      },
+      "revId": "241a167978488f86e40b56a09f3b18f96bee402a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "087c45af_3b6255a9",
+        "filename": "docs/user_guides/tfm_sw_requirement.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-03-05T08:36:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0d5489b_95885faf",
       "range": {
         "startLine": 75,
         "startChar": 27,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "6f8f86ba_9cba7766",
+        "filename": "docs/user_guides/tfm_sw_requirement.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-03-05T08:36:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f8b83be_288e62e9",
+      "range": {
+        "startLine": 76,
+        "startChar": 8,
+        "endLine": 76,
+        "endChar": 15
+      },
+      "revId": "241a167978488f86e40b56a09f3b18f96bee402a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b0ba08ba_24114c95",
         "filename": "docs/user_guides/tfm_sw_requirement.md",
         "patchSetId": 2
@@ -128,6 +248,30 @@
       "writtenOn": "2019-02-27T19:26:49Z",
       "side": 1,
       "message": "OSes",
+      "range": {
+        "startLine": 83,
+        "startChar": 39,
+        "endLine": 83,
+        "endChar": 43
+      },
+      "revId": "241a167978488f86e40b56a09f3b18f96bee402a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c3004f3_fb60f729",
+        "filename": "docs/user_guides/tfm_sw_requirement.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-03-05T08:36:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0ba08ba_24114c95",
       "range": {
         "startLine": 83,
         "startChar": 39,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "7631cffc_166fa444",
+        "filename": "docs/user_guides/tfm_sw_requirement.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-03-05T08:36:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa2b6bdc_a9cac2b2",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 140,
+        "endChar": 5
+      },
+      "revId": "241a167978488f86e40b56a09f3b18f96bee402a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6268f2af_d027b27a",
         "filename": "docs/user_guides/tfm_sw_requirement.md",
         "patchSetId": 2
@@ -174,6 +342,30 @@
       "writtenOn": "2019-02-27T19:26:49Z",
       "side": 1,
       "message": "C",
+      "range": {
+        "startLine": 148,
+        "startChar": 25,
+        "endLine": 148,
+        "endChar": 26
+      },
+      "revId": "241a167978488f86e40b56a09f3b18f96bee402a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac025fd6_9d83149d",
+        "filename": "docs/user_guides/tfm_sw_requirement.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-03-05T08:36:44Z",
+      "side": 1,
+      "message": "Windows FS is case insensitive, but anyways I fixed it.",
+      "parentUuid": "6268f2af_d027b27a",
       "range": {
         "startLine": 148,
         "startChar": 25,
