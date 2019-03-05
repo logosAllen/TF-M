@@ -146,6 +146,8 @@ SECTIONS
         *device_definition.o(.rodata*)
         *plat_test.o(.text*)
         *plat_test.o(.rodata*)
+        *timer_cmsdk_drv.o(.text*)
+        *timer_cmsdk_drv.o(.rodata*)
         *(SFN)
         *libgcc*:*(.text*)
         *libgcc*:*(.rodata*)
