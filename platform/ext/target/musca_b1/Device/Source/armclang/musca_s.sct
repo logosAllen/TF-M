@@ -66,6 +66,7 @@ LR_CODE S_CODE_START {
         dummy_device_id.o (+RO)
         platform_retarget_dev.o (+RO)
         plat_test.o (+RO)
+        timer_cmsdk_drv.o (+RO)
         *(SFN)
         *armlib*
     }
