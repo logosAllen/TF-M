@@ -130,6 +130,11 @@ SECTIONS
         LONG (ADDR(.TFM_SP_IPC_CLIENT_TEST_DATA))
         LONG (SIZEOF(.TFM_SP_IPC_CLIENT_TEST_DATA))
 #endif /* TFM_PSA_API */
+#ifdef TFM_PARTITION_TEST_CORE
+        LONG (LOADADDR(.TFM_IRQ_TEST_1_DATA))
+        LONG (ADDR(.TFM_IRQ_TEST_1_DATA))
+        LONG (SIZEOF(.TFM_IRQ_TEST_1_DATA))
+#endif /* TFM_PARTITION_TEST_CORE */
         __copy_table_end__ = .;
     } > FLASH
 
@@ -190,6 +195,12 @@ SECTIONS
         LONG (ADDR(.TFM_SP_IPC_CLIENT_TEST_STACK))
         LONG (SIZEOF(.TFM_SP_IPC_CLIENT_TEST_STACK))
 #endif /* TFM_PSA_API */
+#ifdef TFM_PARTITION_TEST_CORE
+        LONG (ADDR(.TFM_IRQ_TEST_1_BSS))
+        LONG (SIZEOF(.TFM_IRQ_TEST_1_BSS))
+        LONG (ADDR(.TFM_IRQ_TEST_1_STACK))
+        LONG (SIZEOF(.TFM_IRQ_TEST_1_STACK))
+#endif /* TFM_PARTITION_TEST_CORE */
         LONG (ADDR(.TFM_UNPRIV_SCRATCH))
         LONG (SIZEOF(.TFM_UNPRIV_SCRATCH))
         __zero_table_end__ = .;
@@ -367,6 +378,20 @@ SECTIONS
     Image$$TFM_SP_IPC_CLIENT_TEST$$Limit = ADDR(.TFM_SP_IPC_CLIENT_TEST) + SIZEOF(.TFM_SP_IPC_CLIENT_TEST);
 
 #endif /* TFM_PSA_API */
+#ifdef TFM_PARTITION_TEST_CORE
+    .TFM_IRQ_TEST_1 : ALIGN(32)
+    {
+        *tfm_irq_test_service_1.*(.text*)
+        *tfm_irq_test_service_1.*(.rodata*)
+        *(TFM_IRQ_TEST_1_ATTR_FN)
+        . = ALIGN(32);
+    } > FLASH
+    Image$$TFM_IRQ_TEST_1$$RO$$Base = ADDR(.TFM_IRQ_TEST_1);
+    Image$$TFM_IRQ_TEST_1$$RO$$Limit = ADDR(.TFM_IRQ_TEST_1) + SIZEOF(.TFM_IRQ_TEST_1);
+    Image$$TFM_IRQ_TEST_1$$Base = ADDR(.TFM_IRQ_TEST_1);
+    Image$$TFM_IRQ_TEST_1$$Limit = ADDR(.TFM_IRQ_TEST_1) + SIZEOF(.TFM_IRQ_TEST_1);
+
+#endif /* TFM_PARTITION_TEST_CORE */
 
     .ARM.extab :
     {
@@ -787,6 +812,34 @@ SECTIONS
     Image$$TFM_SP_IPC_CLIENT_TEST_STACK$$ZI$$Limit = ADDR(.TFM_SP_IPC_CLIENT_TEST_STACK) + SIZEOF(.TFM_SP_IPC_CLIENT_TEST_STACK);
 
 #endif /* TFM_PSA_API */
+#ifdef TFM_PARTITION_TEST_CORE
+    .TFM_IRQ_TEST_1_DATA : ALIGN(32)
+    {
+        *tfm_irq_test_service_1.*(.data*)
+        . = ALIGN(32);
+        *(TFM_IRQ_TEST_1_ATTR_RW)
+    } > RAM AT> FLASH
+    Image$$TFM_IRQ_TEST_1_DATA$$RW$$Base = ADDR(.TFM_IRQ_TEST_1_DATA);
+    Image$$TFM_IRQ_TEST_1_DATA$$RW$$Limit = ADDR(.TFM_IRQ_TEST_1_DATA) + SIZEOF(.TFM_IRQ_TEST_1_DATA);
+
+    .TFM_IRQ_TEST_1_BSS : ALIGN(32)
+    {
+        *tfm_irq_test_service_1.*(.bss*)
+        *tfm_irq_test_service_1.*(COMMON)
+        *(TFM_IRQ_TEST_1_ATTR_ZI)
+        . = ALIGN(32);
+    } > RAM
+    Image$$TFM_IRQ_TEST_1_DATA$$ZI$$Base = ADDR(.TFM_IRQ_TEST_1_BSS);
+    Image$$TFM_IRQ_TEST_1_DATA$$ZI$$Limit = ADDR(.TFM_IRQ_TEST_1_BSS) + SIZEOF(.TFM_IRQ_TEST_1_BSS);
+
+    .TFM_IRQ_TEST_1_STACK : ALIGN(128)
+    {
+        . += 0x0400;
+    } > RAM
+    Image$$TFM_IRQ_TEST_1_STACK$$ZI$$Base = ADDR(.TFM_IRQ_TEST_1_STACK);
+    Image$$TFM_IRQ_TEST_1_STACK$$ZI$$Limit = ADDR(.TFM_IRQ_TEST_1_STACK) + SIZEOF(.TFM_IRQ_TEST_1_STACK);
+
+#endif /* TFM_PARTITION_TEST_CORE */
 
     .TFM_SP_SECURE_TEST_PARTITION_DATA : ALIGN(32)
     {
