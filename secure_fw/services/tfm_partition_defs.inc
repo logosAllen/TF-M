@@ -126,6 +126,18 @@
 #define LAST_PARTITION_ID TFM_SP_IPC_CLIENT_TEST_ID
 #endif /* TFM_PSA_API */
 
-#define TFM_MAX_USER_PARTITIONS (10)
+#ifdef TFM_PARTITION_TEST_CORE
+#define TFM_IRQ_TEST_1_ID (0x0000010B)
+#if TFM_IRQ_TEST_1_ID <= LAST_PARTITION_ID
+#error "invalid partition ID 0x0000010B for partition TFM_IRQ_TEST_1" \
+       "The id of a partition must be greater or equal to TFM_SP_BASE and the partitions" \
+       "have to be in tools/tfm_manifest_list.yaml in increaling order based on their" \
+       "partition id"
+#endif
+#undef LAST_PARTITION_ID
+#define LAST_PARTITION_ID TFM_IRQ_TEST_1_ID
+#endif /* TFM_PARTITION_TEST_CORE */
+
+#define TFM_MAX_USER_PARTITIONS (11)
 
 #endif /* __TFM_PARTITION_DEFS_INC__ */
