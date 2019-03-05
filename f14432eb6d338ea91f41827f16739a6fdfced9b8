@@ -71,6 +71,54 @@
     },
     {
       "key": {
+        "uuid": "2d02150b_55c98e49",
+        "filename": "platform/ext/target/musca_b1/CMSIS_Driver/Driver_MPC.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-03-05T02:27:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fc4018d_f090ffec",
+      "range": {
+        "startLine": 1322,
+        "startChar": 19,
+        "endLine": 1322,
+        "endChar": 21
+      },
+      "revId": "f14432eb6d338ea91f41827f16739a6fdfced9b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4d6a782_7b92d263",
+        "filename": "platform/ext/target/musca_b1/CMSIS_Driver/Driver_MPC.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-03-05T02:27:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "536c6214_c81d4be4",
+      "range": {
+        "startLine": 1322,
+        "startChar": 69,
+        "endLine": 1322,
+        "endChar": 99
+      },
+      "revId": "f14432eb6d338ea91f41827f16739a6fdfced9b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3332fc36_bc9c7ddd",
         "filename": "platform/ext/target/musca_b1/CMSIS_Driver/Driver_MPC.c",
         "patchSetId": 1
@@ -91,6 +139,30 @@
       "revId": "f14432eb6d338ea91f41827f16739a6fdfced9b8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e9aea8f_b89e11f6",
+        "filename": "platform/ext/target/musca_b1/CMSIS_Driver/Driver_MPC.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1371,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-03-05T02:27:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3332fc36_bc9c7ddd",
+      "range": {
+        "startLine": 1371,
+        "startChar": 41,
+        "endLine": 1371,
+        "endChar": 57
+      },
+      "revId": "f14432eb6d338ea91f41827f16739a6fdfced9b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "1b178dfc_9b99d4f7",
+        "filename": "platform/ext/target/musca_b1/CMSIS_Driver/Driver_MPC.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1383,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-03-05T02:27:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e9b2aec_8751d4c1",
+      "range": {
+        "startLine": 1383,
+        "startChar": 38,
+        "endLine": 1383,
+        "endChar": 54
+      },
+      "revId": "f14432eb6d338ea91f41827f16739a6fdfced9b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27b5d838_1f35d66a",
         "filename": "platform/ext/target/musca_b1/partition/flash_layout.h",
         "patchSetId": 1
@@ -137,6 +233,30 @@
       "revId": "f14432eb6d338ea91f41827f16739a6fdfced9b8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07110626_a414486b",
+        "filename": "platform/ext/target/musca_b1/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-03-05T02:27:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27b5d838_1f35d66a",
+      "range": {
+        "startLine": 68,
+        "startChar": 46,
+        "endLine": 68,
+        "endChar": 65
+      },
+      "revId": "f14432eb6d338ea91f41827f16739a6fdfced9b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "c7cbc99d_32d50e0c",
+        "filename": "platform/ext/target/musca_b1/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-03-05T02:27:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "119c612f_ec38cd76",
+      "range": {
+        "startLine": 297,
+        "startChar": 33,
+        "endLine": 297,
+        "endChar": 74
+      },
+      "revId": "f14432eb6d338ea91f41827f16739a6fdfced9b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "987c486a_6d67f10b",
         "filename": "platform/ext/target/musca_b1/target_cfg.c",
         "patchSetId": 1
@@ -183,6 +327,30 @@
       "revId": "f14432eb6d338ea91f41827f16739a6fdfced9b8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f44e5769_ca5fcaec",
+        "filename": "platform/ext/target/musca_b1/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-03-05T02:27:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "987c486a_6d67f10b",
+      "range": {
+        "startLine": 303,
+        "startChar": 33,
+        "endLine": 303,
+        "endChar": 73
+      },
+      "revId": "f14432eb6d338ea91f41827f16739a6fdfced9b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "84e45d1f_b8dfebce",
+        "filename": "platform/ext/target/musca_b1/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-03-05T02:27:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "237ee784_5c6561e7",
+      "range": {
+        "startLine": 380,
+        "startChar": 41,
+        "endLine": 380,
+        "endChar": 43
+      },
+      "revId": "f14432eb6d338ea91f41827f16739a6fdfced9b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "257b2fff_9f0d1425",
         "filename": "platform/ext/target/musca_b1/target_cfg.c",
         "patchSetId": 1
@@ -229,6 +421,30 @@
       "revId": "f14432eb6d338ea91f41827f16739a6fdfced9b8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dca112d_37074222",
+        "filename": "platform/ext/target/musca_b1/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-03-05T02:27:39Z",
+      "side": 1,
+      "message": "No, Configuring the QSPI register for NS access alone does not make sense, so remove it.",
+      "parentUuid": "257b2fff_9f0d1425",
+      "range": {
+        "startLine": 382,
+        "startChar": 36,
+        "endLine": 382,
+        "endChar": 61
+      },
+      "revId": "f14432eb6d338ea91f41827f16739a6fdfced9b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
