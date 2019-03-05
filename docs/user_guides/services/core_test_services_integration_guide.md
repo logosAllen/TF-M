@@ -26,6 +26,7 @@ For certain test cases the core test services rely on platform functionality.
 The required features are:
 * Access to LEDs, to check peripheral access.
 * Get a button state that can be pressed by the user
+* Access to a timer that is able to interrupt the core running TF-M.
 
 The functionality that have to be implemented by the platform is described in
 `platform/include/tfm_plat_test.h`. For details see the documentation of the
