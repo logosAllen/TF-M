@@ -31,6 +31,7 @@ extern "C" {
 #define CORE_TEST_ID_SPM_REQUEST          1014
 #define CORE_TEST_ID_IOVEC_SANITIZATION   1015
 #define CORE_TEST_ID_OUTVEC_WRITE         1016
+#define CORE_TEST_ID_SECURE_IRQ           1017
 #define CORE_TEST_ID_BLOCK                2001
 
 #define SPM_CORE_TEST_SID_INIT_SUCCESS                 0x00002100
@@ -64,10 +65,33 @@ extern "C" {
 #define SPM_CORE_TEST_2_SID_CHECK_CALLER_CLIENT_ID     0x00002201
 #define SPM_CORE_TEST_2_SID_GET_EVERY_SECOND_BYTE      0x00002202
 #define SPM_CORE_TEST_2_SID_INVERT                     0x00002203
+#define SPM_CORE_TEST_2_SID_PREPARE_TEST_SCENARIO      0x00002204
+#define SPM_CORE_TEST_2_SID_EXECUTE_TEST_SCENARIO      0x00002205
 #define SPM_CORE_TEST_2_MIN_VER_SLAVE_SERVICE              0x0001
 #define SPM_CORE_TEST_2_MIN_VER_CHECK_CALLER_CLIENT_ID     0x0001
 #define SPM_CORE_TEST_2_MIN_VER_GET_EVERY_SECOND_BYTE      0x0001
 #define SPM_CORE_TEST_2_MIN_VER_INVERT                     0x0001
+#define SPM_CORE_TEST_2_MIN_VER_PREPARE_TEST_SCENARIO      0x0001
+#define SPM_CORE_TEST_2_MIN_VER_EXECUTE_TEST_SCENARIO      0x0001
+
+#define SPM_CORE_IRQ_TEST_1_SID_PREPARE_TEST_SCENARIO  0x00002300
+#define SPM_CORE_IRQ_TEST_1_SID_EXECUTE_TEST_SCENARIO  0x00002301
+#define SPM_CORE_IRQ_TEST_1_MIN_VER_PREPARE_TEST_SCENARIO  0x0001
+#define SPM_CORE_IRQ_TEST_1_MIN_VER_EXECUTE_TEST_SCENARIO  0x0001
+
+enum irq_test_scenario_t {
+    IRQ_TEST_SCENARIO_NONE,
+    IRQ_TEST_SCENARIO_1,
+    IRQ_TEST_SCENARIO_2,
+    IRQ_TEST_SCENARIO_3,
+};
+
+extern uint8_t *tfm_scratch_area;
+extern int32_t tfm_scratch_area_size;
+
+struct irq_test_execution_data_t {
+    volatile int32_t timer0_triggered;
+};
 
 /* Use lower 16 bits in return value for error code, upper 16 for line number
  * in test service
