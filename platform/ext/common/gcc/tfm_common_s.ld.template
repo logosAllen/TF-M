@@ -141,6 +141,8 @@ SECTIONS
         *plat_test.o(.rodata*)
         *timer_cmsdk.o(.text*)
         *timer_cmsdk.o(.rodata*)
+        *timer_cmsdk_drv.o(.text*)
+        *timer_cmsdk_drv.o(.rodata*)
         *(SFN)
         *libgcc*:*(.text*)
         *libgcc*:*(.rodata*)
