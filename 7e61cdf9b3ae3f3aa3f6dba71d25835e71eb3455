@@ -485,6 +485,30 @@
       "revId": "7e61cdf9b3ae3f3aa3f6dba71d25835e71eb3455",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d401591_58e42a4e",
+        "filename": "docs/user_guides/tfm_sw_requirement.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-03-05T09:02:20Z",
+      "side": 1,
+      "message": "It\u0027s case insensitive, but historically in Windows drive letter are upper case. Anyway, we can leave it lowercase if the purpose is to be aligned with /cygdrive/c/",
+      "parentUuid": "97b0f2e2_3ce57df9",
+      "range": {
+        "startLine": 98,
+        "startChar": 25,
+        "endLine": 98,
+        "endChar": 26
+      },
+      "revId": "7e61cdf9b3ae3f3aa3f6dba71d25835e71eb3455",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
