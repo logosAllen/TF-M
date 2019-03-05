@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35021959_cdcd3710",
+        "filename": "platform/ext/target/mps2/an519/armclang/mps2_an519_s.sct.template",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-03-05T05:38:08Z",
+      "side": 1,
+      "message": "Hi Mate,\n\nJust a little confused about the year of the copyright.\n\nFrom this patch, it seems that this file is new created. But I know that this is the template to generate the scatter file, just change to the jinja format.",
+      "range": {
+        "startLine": 4,
+        "startChar": 17,
+        "endLine": 4,
+        "endChar": 26
+      },
+      "revId": "f897d412ec0afc1f8491578c97eb00b5e3ca5b17",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
