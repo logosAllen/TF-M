@@ -22,6 +22,30 @@
       "revId": "f897d412ec0afc1f8491578c97eb00b5e3ca5b17",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fbd9d2d_ba29b400",
+        "filename": "platform/ext/target/mps2/an519/armclang/mps2_an519_s.sct.template",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-05T09:20:41Z",
+      "side": 1,
+      "message": "Hi Summer,\nThe template file is a direct derivative of the sct file that it generates. So while the file itself is new, the most of the content was already published with the above copyright date, and that\u0027s why I kept it.",
+      "parentUuid": "35021959_cdcd3710",
+      "range": {
+        "startLine": 4,
+        "startChar": 17,
+        "endLine": 4,
+        "endChar": 26
+      },
+      "revId": "f897d412ec0afc1f8491578c97eb00b5e3ca5b17",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
