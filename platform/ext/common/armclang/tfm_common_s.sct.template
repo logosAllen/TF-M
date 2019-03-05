@@ -39,6 +39,7 @@ LR_CODE S_CODE_START {
         device_definition.o (+RO)
         plat_test.o (+RO)
         timer_cmsdk.o (+RO)
+        timer_cmsdk_drv.o (+RO)
         *(SFN)
         *armlib*
     }
