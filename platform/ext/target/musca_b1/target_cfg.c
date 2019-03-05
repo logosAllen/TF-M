@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018 Arm Limited
+ * Copyright (c) 2018-2019 Arm Limited
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,6 +18,7 @@
 #include "target_cfg.h"
 #include "Driver_MPC.h"
 #include "platform_retarget_dev.h"
+#include "system_cmsdk_musca.h"
 #include "region_defs.h"
 #include "tfm_secure_api.h"
 
@@ -100,6 +101,13 @@ struct tfm_spm_partition_platform_data_t tfm_peripheral_std_uart = {
         MUSCA_B1_UART1_NS_BASE + 0xFFF,
         PPC_SP_DO_NOT_CONFIGURE,
         -1
+};
+
+struct tfm_spm_partition_platform_data_t tfm_peripheral_timer0 = {
+        MUSCA_B1_CMSDK_TIMER0_S_BASE,
+        MUSCA_B1_CMSDK_TIMER1_S_BASE - 1,
+        PPC_SP_APB_PPC0,
+        CMSDK_TIMER0_APB_PPC_POS
 };
 
 void enable_fault_handlers(void)
