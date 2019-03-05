@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2b6a321_7cb1aac5",
+        "filename": "platform/ext/target/musca_b1/CMSIS_Driver/Driver_MPC.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-03-05T02:39:48Z",
+      "side": 1,
+      "message": "Missed a new line here.",
+      "revId": "72d2b4d7604fb630c9d51d421d5f097849bad7a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3af0d627_2cd49d5c",
+        "filename": "platform/ext/target/musca_b1/target_cfg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-03-05T02:39:48Z",
+      "side": 1,
+      "message": "This one is missed, should use PPC driver too.",
+      "range": {
+        "startLine": 227,
+        "startChar": 4,
+        "endLine": 227,
+        "endChar": 55
+      },
+      "revId": "72d2b4d7604fb630c9d51d421d5f097849bad7a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
