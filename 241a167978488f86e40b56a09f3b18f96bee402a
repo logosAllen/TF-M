@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "7102f31f_15c1bbdf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-03-05T10:46:21Z",
+      "side": 1,
+      "message": "Please avoid un-needed blanks and empty lines in the commit message as this reduces readability.",
+      "range": {
+        "startLine": 10,
+        "startChar": 44,
+        "endLine": 12,
+        "endChar": 71
+      },
+      "revId": "241a167978488f86e40b56a09f3b18f96bee402a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c4ca40d6_363ae083",
         "filename": "docs/user_guides/tfm_sw_requirement.md",
         "patchSetId": 2
