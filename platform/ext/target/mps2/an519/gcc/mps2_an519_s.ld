@@ -213,6 +213,8 @@ SECTIONS
         *platform_retarget_dev.o(.rodata*)
         *plat_test.o(.text*)
         *plat_test.o(.rodata*)
+        *timer_cmsdk.o(.text*)
+        *timer_cmsdk.o(.rodata*)
         *(SFN)
         *libgcc*:*(.text*)
         *libgcc*:*(.rodata*)
