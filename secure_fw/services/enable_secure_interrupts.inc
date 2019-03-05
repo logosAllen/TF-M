@@ -7,3 +7,7 @@
 
 /*********** WARNING: This is an auto-generated file. Do not edit! ***********/
 
+#ifdef TFM_PARTITION_TEST_CORE
+tfm_spm_hal_enable_irq(3);
+#endif /* TFM_PARTITION_TEST_CORE */
+
