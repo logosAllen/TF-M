@@ -12,9 +12,25 @@
 /* Definitions of the signals of the IRQs */
 struct tfm_irq_signal_data_t tfm_irq_signals [] =
 {
+#ifdef TFM_PARTITION_TEST_CORE
+    { 0x0000010B, SPM_CORE_IRQ_TEST_1_SIGNAL_TIMER_0_IRQ, 3 },
+#endif /* TFM_PARTITION_TEST_CORE */
 };
 
 const size_t tfm_irq_signals_count = sizeof(tfm_irq_signals) /
                                      sizeof(*tfm_irq_signals);
 
 /* Definitions of privileged IRQ handlers */
+#ifdef TFM_PARTITION_TEST_CORE
+void TIMER0_Handler(void)
+{
+    __disable_irq();
+    /* It is OK to call tfm_irq_handler directly from here, as we are already
+     * in handler mode, and we will not be pre-empted as we disabled interrupts
+     */
+    tfm_irq_handler(0x0000010B, SPM_CORE_IRQ_TEST_1_SIGNAL_TIMER_0_IRQ, 3);
+    __enable_irq();
+}
+
+#endif /* TFM_PARTITION_TEST_CORE */
+
