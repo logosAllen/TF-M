@@ -39,4 +39,46 @@ void tfm_plat_test_set_led_status(uint32_t status);
  */
 uint32_t tfm_plat_test_get_userled_mask(void);
 
+/**
+ * \brief Initialise timer used for the tests
+ */
+void tfm_plat_test_timer_init(void);
+
+/**
+ * \brief Check whether the timer for the test is initialised
+ *
+ * \return Returns whether the timer for the test is initialised
+ */
+int32_t tfm_plat_test_timer_is_initialized(void);
+
+/**
+ * \brief Enable timer used for the tests
+ */
+void tfm_plat_test_timer_enable(void);
+
+/**
+ * \brief Disable timer used for the tests
+ */
+void tfm_plat_test_timer_disable(void);
+
+/**
+ * \brief Set reload value for the timer used for the tests
+ */
+void tfm_plat_test_timer_set_reload_value(void);
+
+/**
+ * \brief Enable interrupt for the timer used for the tests
+ */
+void tfm_plat_test_timer_enable_interrupt(void);
+
+/**
+ * \brief Disable interrupt for the timer used for the tests
+ */
+void tfm_plat_test_timer_disable_interrupt(void);
+
+/**
+ * \brief Clear interrupt for the timer used for the tests
+ */
+void test_plat_timer_clear_interrupt(void);
+
 #endif /* __TFM_PLAT_TEST_H__ */

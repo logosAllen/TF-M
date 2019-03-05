@@ -5,11 +5,14 @@
  *
  */
 
+#include "timer_cmsdk_drv.h"
 #include "platform/include/tfm_plat_defs.h"
 #include "tfm_plat_test.h"
+#include "device_definition.h"
 
 #define USERLED_MASK                (0x3)
 #define BTN_WAIT_INIT_COUNTER_VALUE (10000u)
+#define TIMER_RELOAD_VALUE          (16*1024*1024)
 
 /**
  * \brief Store the state of the mocked LED
@@ -59,3 +62,42 @@ uint32_t tfm_plat_test_get_userled_mask(void)
     return USERLED_MASK;
 }
 
+void tfm_plat_test_timer_init(void)
+{
+    timer_cmsdk_init(&CMSDK_TIMER0_DEV_S);
+}
+
+int32_t tfm_plat_test_timer_is_initialized(void)
+{
+    return timer_cmsdk_is_initialized(&CMSDK_TIMER0_DEV_S);
+}
+
+void tfm_plat_test_timer_enable(void)
+{
+    timer_cmsdk_enable(&CMSDK_TIMER0_DEV_S);
+}
+
+void tfm_plat_test_timer_disable(void)
+{
+    timer_cmsdk_disable(&CMSDK_TIMER0_DEV_S);
+}
+
+void tfm_plat_test_timer_set_reload_value(void)
+{
+    timer_cmsdk_set_reload_value(&CMSDK_TIMER0_DEV_S, TIMER_RELOAD_VALUE);
+}
+
+void tfm_plat_test_timer_enable_interrupt(void)
+{
+    timer_cmsdk_enable_interrupt(&CMSDK_TIMER0_DEV_S);
+}
+
+void tfm_plat_test_timer_disable_interrupt(void)
+{
+    timer_cmsdk_disable_interrupt(&CMSDK_TIMER0_DEV_S);
+}
+
+void test_plat_timer_clear_interrupt(void)
+{
+    timer_cmsdk_clear_interrupt(&CMSDK_TIMER0_DEV_S);
+}
