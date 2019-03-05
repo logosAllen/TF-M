@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8df9d795_6d0784f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-03-05T11:43:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7102f31f_15c1bbdf",
+      "range": {
+        "startLine": 10,
+        "startChar": 44,
+        "endLine": 12,
+        "endChar": 71
+      },
+      "revId": "241a167978488f86e40b56a09f3b18f96bee402a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c4ca40d6_363ae083",
         "filename": "docs/user_guides/tfm_sw_requirement.md",
         "patchSetId": 2
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "I would go for something like this: \"TF-M officially supports a limited set of build environments and setups. In this context, official support means that the environments listed below are actively used by team members and active developers hence users should be able to recreate the same configurations by following the instructions described below. In case of problems, the TF-M tean provides support only for these environments, but building in other environments can still be possible.\"",
       "parentUuid": "db494da0_bd0c77d8",
+      "range": {
+        "startLine": 5,
+        "startChar": 45,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "241a167978488f86e40b56a09f3b18f96bee402a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20614ee3_0736bba8",
+        "filename": "docs/user_guides/tfm_sw_requirement.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-03-05T11:43:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a990d2fa_e3fcf23a",
       "range": {
         "startLine": 5,
         "startChar": 45,
