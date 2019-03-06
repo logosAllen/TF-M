@@ -39,6 +39,24 @@
       "revId": "348990bb4cc344f269d95a291134de049e6dee08",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33f78e6f_d4fdc20b",
+        "filename": "interface/include/tfm_veneers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-03-06T19:00:23Z",
+      "side": 1,
+      "message": "I can confirm this is correct. The long list is due to the fact that when the feature-ipc branch was forked, the TF-M Crypto API\u0027s didn\u0027t have some API which were developed later. I think I have forgot to regenerate this script in the mainline so these new APIs appear in this merge commit. I could fix this in the mainline as a separate patch or we can just go ahead and merge this (which I think will be quicker, hence it has my personal preference).",
+      "parentUuid": "28422412_835a28f3",
+      "revId": "348990bb4cc344f269d95a291134de049e6dee08",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
