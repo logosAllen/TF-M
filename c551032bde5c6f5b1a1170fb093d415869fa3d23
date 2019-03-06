@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f971214c_9e818a56",
+        "filename": "lib/ext/qcbor/util/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-03-06T20:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d48ac088_f51e443a",
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45494882_1c7e0c13",
         "filename": "secure_fw/services/initial_attestation/attest_token_common.h",
         "patchSetId": 3
@@ -30,6 +48,30 @@
       "writtenOn": "2019-03-06T16:03:58Z",
       "side": 1,
       "message": "attest_token_common.h",
+      "range": {
+        "startLine": 2,
+        "startChar": 3,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8167af8_7385daaa",
+        "filename": "secure_fw/services/initial_attestation/attest_token_common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-03-06T20:41:12Z",
+      "side": 1,
+      "message": "reverted to old name to make this commit and next one both work independently",
+      "parentUuid": "45494882_1c7e0c13",
       "range": {
         "startLine": 2,
         "startChar": 3,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "9a8752be_36be30c3",
+        "filename": "secure_fw/services/initial_attestation/attest_token_common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-03-06T20:41:12Z",
+      "side": 1,
+      "message": "reverted to old name to make this commit and next one both work independently",
+      "parentUuid": "c87a1942_8196945f",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 26
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9f21dc2_0a20b7ee",
         "filename": "secure_fw/services/initial_attestation/attest_token_common.h",
         "patchSetId": 3
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "e9fa24cd_63716d55",
+        "filename": "secure_fw/services/initial_attestation/attest_token_common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-03-06T20:41:12Z",
+      "side": 1,
+      "message": "reverted to old name to make this commit and next one both work independently",
+      "parentUuid": "c9f21dc2_0a20b7ee",
+      "range": {
+        "startLine": 24,
+        "startChar": 9,
+        "endLine": 24,
+        "endChar": 23
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9edcc5f_ca4299e7",
         "filename": "secure_fw/services/initial_attestation/attest_token_common.h",
         "patchSetId": 3
@@ -99,6 +189,30 @@
       "writtenOn": "2019-03-06T16:03:58Z",
       "side": 1,
       "message": "missing",
+      "range": {
+        "startLine": 83,
+        "startChar": 5,
+        "endLine": 83,
+        "endChar": 10
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46dec7bc_ec89e53f",
+        "filename": "secure_fw/services/initial_attestation/attest_token_common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-03-06T20:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9edcc5f_ca4299e7",
       "range": {
         "startLine": 83,
         "startChar": 5,
@@ -145,6 +259,30 @@
       "writtenOn": "2019-03-06T16:03:58Z",
       "side": 1,
       "message": "__ATTEST_TOKEN_COMMON_H__",
+      "range": {
+        "startLine": 115,
+        "startChar": 10,
+        "endLine": 115,
+        "endChar": 28
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d2ec3e96_65d99977",
+        "filename": "secure_fw/services/initial_attestation/attest_token_common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-03-06T20:41:12Z",
+      "side": 1,
+      "message": "reverted to old name to make this commit and next one both work independently",
+      "parentUuid": "eae6714a_91806c2c",
       "range": {
         "startLine": 115,
         "startChar": 10,
@@ -249,6 +387,30 @@
     },
     {
       "key": {
+        "uuid": "c9ea47f1_df7ca4e1",
+        "filename": "test/suites/attestation/attest_token_decode.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-03-06T20:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31d2b0f1_3b3cf487",
+      "range": {
+        "startLine": 55,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 61
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e70c23dc_28a38251",
         "filename": "test/suites/attestation/attest_token_test.c",
         "patchSetId": 3
@@ -260,6 +422,30 @@
       "writtenOn": "2019-03-06T16:37:49Z",
       "side": 1,
       "message": "cppcheck raise this warning in all case where value defined as sting\n\n\"String literal compared with variable \u0027NULL\u0027. Did you intend to use strcmp() instead?\"",
+      "range": {
+        "startLine": 333,
+        "startChar": 11,
+        "endLine": 333,
+        "endChar": 46
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a6eeecf7_e9044850",
+        "filename": "test/suites/attestation/attest_token_test.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-03-06T20:41:12Z",
+      "side": 1,
+      "message": "There\u0027s nothing wrong with the code. The static analyzer is unhappy because\nit thinks it might be a coding error. The preprocessor is being used\nin a slightly unusual (but legal way). I changed it to use a temporary \nvariable in hopes that it will quiet cppcheck. That also helps with\na warning when it is NULL.  I will also install cppcheck at some \npoint and run it myself, but might have not gotten to that yet.",
+      "parentUuid": "e70c23dc_28a38251",
       "range": {
         "startLine": 333,
         "startChar": 11,
@@ -295,6 +481,30 @@
     },
     {
       "key": {
+        "uuid": "ab0d8810_d253e9ab",
+        "filename": "test/suites/attestation/attest_token_test.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-03-06T20:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c23c2e1_8cfadff4",
+      "range": {
+        "startLine": 517,
+        "startChar": 11,
+        "endLine": 517,
+        "endChar": 38
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4926cf87_3426eaa9",
         "filename": "test/suites/attestation/attest_token_test.c",
         "patchSetId": 3
@@ -306,6 +516,30 @@
       "writtenOn": "2019-03-06T16:03:58Z",
       "side": 1,
       "message": "should be TOKEN_TEST_REQUIRE_SWC1_EPOCH",
+      "range": {
+        "startLine": 672,
+        "startChar": 11,
+        "endLine": 672,
+        "endChar": 38
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ce77a57_e3f2dec7",
+        "filename": "test/suites/attestation/attest_token_test.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-03-06T20:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4926cf87_3426eaa9",
       "range": {
         "startLine": 672,
         "startChar": 11,
@@ -341,6 +575,30 @@
     },
     {
       "key": {
+        "uuid": "d823ef32_b13d9781",
+        "filename": "test/suites/attestation/attest_token_test.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-03-06T20:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "426d9a29_47f4aed2",
+      "range": {
+        "startLine": 822,
+        "startChar": 3,
+        "endLine": 822,
+        "endChar": 16
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96240d87_8d5abe1f",
         "filename": "test/suites/attestation/attest_token_test.c",
         "patchSetId": 3
@@ -352,6 +610,30 @@
       "writtenOn": "2019-03-06T16:03:58Z",
       "side": 1,
       "message": "It is allowed if token does not contains any SW component. If this the case then not needed to proceed with SW component validation:\n\nif (num_sw_components \u003d\u003d 0) {\n    goto Done;\n}",
+      "range": {
+        "startLine": 839,
+        "startChar": 0,
+        "endLine": 840,
+        "endChar": 59
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b589ccc_5c37e7a2",
+        "filename": "test/suites/attestation/attest_token_test.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-03-06T20:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96240d87_8d5abe1f",
       "range": {
         "startLine": 839,
         "startChar": 0,
@@ -387,6 +669,30 @@
     },
     {
       "key": {
+        "uuid": "d9a1b0c3_e047195c",
+        "filename": "test/suites/attestation/attest_token_test.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-03-06T20:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5123555d_ff6ac510",
+      "range": {
+        "startLine": 2,
+        "startChar": 3,
+        "endLine": 2,
+        "endChar": 13
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5e63323_728ad70d",
         "filename": "test/suites/attestation/attest_token_test.h",
         "patchSetId": 3
@@ -398,6 +704,30 @@
       "writtenOn": "2019-03-06T16:03:58Z",
       "side": 1,
       "message": "__ATTEST_TOKEN_TEST_H__",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 24
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5328410_ebbc0158",
+        "filename": "test/suites/attestation/attest_token_test.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-03-06T20:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5e63323_728ad70d",
       "range": {
         "startLine": 11,
         "startChar": 8,
@@ -433,6 +763,30 @@
     },
     {
       "key": {
+        "uuid": "ebc32f96_9886fa0f",
+        "filename": "test/suites/attestation/attest_token_test.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-03-06T20:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "953d7f11_fa73f45d",
+      "range": {
+        "startLine": 21,
+        "startChar": 9,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95d9b03d_dbc416e0",
         "filename": "test/suites/attestation/attest_token_test_values.h",
         "patchSetId": 3
@@ -456,6 +810,30 @@
     },
     {
       "key": {
+        "uuid": "f210c638_0c33caf0",
+        "filename": "test/suites/attestation/attest_token_test_values.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-03-06T20:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95d9b03d_dbc416e0",
+      "range": {
+        "startLine": 2,
+        "startChar": 3,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb337514_721ee45c",
         "filename": "test/suites/attestation/attest_token_test_values.h",
         "patchSetId": 3
@@ -467,6 +845,30 @@
       "writtenOn": "2019-03-06T16:03:58Z",
       "side": 1,
       "message": "attest_token_test_values.h",
+      "range": {
+        "startLine": 15,
+        "startChar": 9,
+        "endLine": 15,
+        "endChar": 28
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3a23da9_110688d1",
+        "filename": "test/suites/attestation/attest_token_test_values.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-03-06T20:41:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb337514_721ee45c",
       "range": {
         "startLine": 15,
         "startChar": 9,
