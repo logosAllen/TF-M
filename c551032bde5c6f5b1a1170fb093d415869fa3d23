@@ -249,6 +249,29 @@
     },
     {
       "key": {
+        "uuid": "e70c23dc_28a38251",
+        "filename": "test/suites/attestation/attest_token_test.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-03-06T16:37:49Z",
+      "side": 1,
+      "message": "cppcheck raise this warning in all case where value defined as sting\n\n\"String literal compared with variable \u0027NULL\u0027. Did you intend to use strcmp() instead?\"",
+      "range": {
+        "startLine": 333,
+        "startChar": 11,
+        "endLine": 333,
+        "endChar": 46
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c23c2e1_8cfadff4",
         "filename": "test/suites/attestation/attest_token_test.c",
         "patchSetId": 3
@@ -288,6 +311,29 @@
         "startChar": 11,
         "endLine": 672,
         "endChar": 38
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "426d9a29_47f4aed2",
+        "filename": "test/suites/attestation/attest_token_test.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-03-06T16:37:49Z",
+      "side": 1,
+      "message": "Should not be checked before calling next function? Cause cppcheck warning.",
+      "range": {
+        "startLine": 822,
+        "startChar": 3,
+        "endLine": 822,
+        "endChar": 16
       },
       "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
