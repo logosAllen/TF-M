@@ -1,0 +1,435 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d48ac088_f51e443a",
+        "filename": "lib/ext/qcbor/util/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-03-06T16:03:58Z",
+      "side": 1,
+      "message": "Missing copyright\n\n### Copyright for this README\n\nCopyright (c) 2019, Laurence Lundblade.",
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45494882_1c7e0c13",
+        "filename": "secure_fw/services/initial_attestation/attest_token_common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-03-06T16:03:58Z",
+      "side": 1,
+      "message": "attest_token_common.h",
+      "range": {
+        "startLine": 2,
+        "startChar": 3,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c87a1942_8196945f",
+        "filename": "secure_fw/services/initial_attestation/attest_token_common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-03-06T16:03:58Z",
+      "side": 1,
+      "message": "__ATTEST_TOKEN_COMMON_H__",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 26
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c9f21dc2_0a20b7ee",
+        "filename": "secure_fw/services/initial_attestation/attest_token_common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-03-06T16:03:58Z",
+      "side": 1,
+      "message": "attest_token_common.h",
+      "range": {
+        "startLine": 24,
+        "startChar": 9,
+        "endLine": 24,
+        "endChar": 23
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9edcc5f_ca4299e7",
+        "filename": "secure_fw/services/initial_attestation/attest_token_common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-03-06T16:03:58Z",
+      "side": 1,
+      "message": "missing",
+      "range": {
+        "startLine": 83,
+        "startChar": 5,
+        "endLine": 83,
+        "endChar": 10
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "633f2e20_e287e81c",
+        "filename": "secure_fw/services/initial_attestation/attest_token_common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-03-06T16:03:58Z",
+      "side": 1,
+      "message": "Components",
+      "range": {
+        "startLine": 89,
+        "startChar": 11,
+        "endLine": 89,
+        "endChar": 21
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eae6714a_91806c2c",
+        "filename": "secure_fw/services/initial_attestation/attest_token_common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-03-06T16:03:58Z",
+      "side": 1,
+      "message": "__ATTEST_TOKEN_COMMON_H__",
+      "range": {
+        "startLine": 115,
+        "startChar": 10,
+        "endLine": 115,
+        "endChar": 28
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d284d10d_09d3b50f",
+        "filename": "secure_fw/services/initial_attestation/attest_token_encode.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-03-06T16:03:58Z",
+      "side": 1,
+      "message": "attest_token_encode.c",
+      "range": {
+        "startLine": 2,
+        "startChar": 3,
+        "endLine": 2,
+        "endChar": 16
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb81dd37_ea7bb3cb",
+        "filename": "secure_fw/services/initial_attestation/attest_token_encode.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-03-06T16:03:58Z",
+      "side": 1,
+      "message": "attest_token_encode.c",
+      "range": {
+        "startLine": 17,
+        "startChar": 9,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1da86d5a_8e41f1ae",
+        "filename": "secure_fw/services/initial_attestation/attest_token_encode.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-03-06T16:03:58Z",
+      "side": 1,
+      "message": "strange whitespace character .",
+      "range": {
+        "startLine": 32,
+        "startChar": 20,
+        "endLine": 32,
+        "endChar": 38
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31d2b0f1_3b3cf487",
+        "filename": "test/suites/attestation/attest_token_decode.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-03-06T16:03:58Z",
+      "side": 1,
+      "message": "parameter order is faulty:\nvoid * memset ( void * ptr, int value, size_t num );",
+      "range": {
+        "startLine": 55,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 61
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c23c2e1_8cfadff4",
+        "filename": "test/suites/attestation/attest_token_test.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-03-06T16:03:58Z",
+      "side": 1,
+      "message": "should be TOKEN_TEST_REQUIRE_SWC1_EPOCH",
+      "range": {
+        "startLine": 517,
+        "startChar": 11,
+        "endLine": 517,
+        "endChar": 38
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4926cf87_3426eaa9",
+        "filename": "test/suites/attestation/attest_token_test.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-03-06T16:03:58Z",
+      "side": 1,
+      "message": "should be TOKEN_TEST_REQUIRE_SWC1_EPOCH",
+      "range": {
+        "startLine": 672,
+        "startChar": 11,
+        "endLine": 672,
+        "endChar": 38
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96240d87_8d5abe1f",
+        "filename": "test/suites/attestation/attest_token_test.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-03-06T16:03:58Z",
+      "side": 1,
+      "message": "It is allowed if token does not contains any SW component. If this the case then not needed to proceed with SW component validation:\n\nif (num_sw_components \u003d\u003d 0) {\n    goto Done;\n}",
+      "range": {
+        "startLine": 839,
+        "startChar": 0,
+        "endLine": 840,
+        "endChar": 59
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5123555d_ff6ac510",
+        "filename": "test/suites/attestation/attest_token_test.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-03-06T16:03:58Z",
+      "side": 1,
+      "message": "attest_token_test.h",
+      "range": {
+        "startLine": 2,
+        "startChar": 3,
+        "endLine": 2,
+        "endChar": 13
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5e63323_728ad70d",
+        "filename": "test/suites/attestation/attest_token_test.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-03-06T16:03:58Z",
+      "side": 1,
+      "message": "__ATTEST_TOKEN_TEST_H__",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 24
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "953d7f11_fa73f45d",
+        "filename": "test/suites/attestation/attest_token_test.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-03-06T16:03:58Z",
+      "side": 1,
+      "message": "attest_token_test.h",
+      "range": {
+        "startLine": 21,
+        "startChar": 9,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95d9b03d_dbc416e0",
+        "filename": "test/suites/attestation/attest_token_test_values.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-03-06T16:03:58Z",
+      "side": 1,
+      "message": "attest_token_test_values.h",
+      "range": {
+        "startLine": 2,
+        "startChar": 3,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb337514_721ee45c",
+        "filename": "test/suites/attestation/attest_token_test_values.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-03-06T16:03:58Z",
+      "side": 1,
+      "message": "attest_token_test_values.h",
+      "range": {
+        "startLine": 15,
+        "startChar": 9,
+        "endLine": 15,
+        "endChar": 28
+      },
+      "revId": "c551032bde5c6f5b1a1170fb093d415869fa3d23",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
