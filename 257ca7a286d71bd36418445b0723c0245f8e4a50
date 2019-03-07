@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "55bb966d_975158d4",
+        "filename": "secure_fw/core/ipc/include/tfm_spm_signal_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-07T14:43:48Z",
+      "side": 1,
+      "message": "I moved this to a file called tfm_irq_list.h (the best name I could come up with).\nPlease note, that the new file is not in core/ipc/include, but in core, as in later commits the library model will also use this file. (When the library model secure IRQ handling gets aligned with the design proposal)",
+      "parentUuid": "e77dd86c_6c5a06b3",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 42
+      },
+      "revId": "257ca7a286d71bd36418445b0723c0245f8e4a50",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fae1e07c_7889ce9b",
         "filename": "secure_fw/core/ipc/tfm_svcalls.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-03-07T02:44:18Z",
       "side": 1,
       "message": "This is an internal function, the name can change to as notfiy_with_signal.",
+      "range": {
+        "startLine": 812,
+        "startChar": 12,
+        "endLine": 812,
+        "endChar": 45
+      },
+      "revId": "257ca7a286d71bd36418445b0723c0245f8e4a50",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b42e2339_230dc55f",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-07T14:43:48Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "fae1e07c_7889ce9b",
       "range": {
         "startLine": 812,
         "startChar": 12,
@@ -82,6 +130,54 @@
       "writtenOn": "2019-03-07T02:44:18Z",
       "side": 1,
       "message": "Align with above.",
+      "range": {
+        "startLine": 879,
+        "startChar": 21,
+        "endLine": 879,
+        "endChar": 28
+      },
+      "revId": "257ca7a286d71bd36418445b0723c0245f8e4a50",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7efa20f6_3f26d7a5",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-07T14:43:48Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "5344442c_2270ef59",
+      "range": {
+        "startLine": 879,
+        "startChar": 45,
+        "endLine": 879,
+        "endChar": 47
+      },
+      "revId": "257ca7a286d71bd36418445b0723c0245f8e4a50",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dcad6478_879fc77a",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-07T14:43:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2229e53_9911f493",
       "range": {
         "startLine": 879,
         "startChar": 21,
