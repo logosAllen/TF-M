@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e77dd86c_6c5a06b3",
+        "filename": "secure_fw/core/ipc/include/tfm_spm_signal_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-03-07T02:44:18Z",
+      "side": 1,
+      "message": "This header file is only used to include the signal definition for each SP. I think you can add a new header file for irq.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 42
+      },
+      "revId": "257ca7a286d71bd36418445b0723c0245f8e4a50",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fae1e07c_7889ce9b",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-03-07T02:44:18Z",
+      "side": 1,
+      "message": "This is an internal function, the name can change to as notfiy_with_signal.",
+      "range": {
+        "startLine": 812,
+        "startChar": 12,
+        "endLine": 812,
+        "endChar": 45
+      },
+      "revId": "257ca7a286d71bd36418445b0723c0245f8e4a50",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5344442c_2270ef59",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-03-07T02:44:18Z",
+      "side": 1,
+      "message": "It should be put into a new line.",
+      "range": {
+        "startLine": 879,
+        "startChar": 45,
+        "endLine": 879,
+        "endChar": 47
+      },
+      "revId": "257ca7a286d71bd36418445b0723c0245f8e4a50",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d2229e53_9911f493",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-03-07T02:44:18Z",
+      "side": 1,
+      "message": "Align with above.",
+      "range": {
+        "startLine": 879,
+        "startChar": 21,
+        "endLine": 879,
+        "endChar": 28
+      },
+      "revId": "257ca7a286d71bd36418445b0723c0245f8e4a50",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
