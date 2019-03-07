@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c127e3cf_64be60b0",
+        "filename": "interface/include/crypto_psa_wrappers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-03-07T08:00:38Z",
+      "side": 1,
+      "message": "May looks better if align to left. Same as below.",
+      "range": {
+        "startLine": 49,
+        "startChar": 31,
+        "endLine": 49,
+        "endChar": 46
+      },
+      "revId": "1b5ca3bd1566d631f759d19a1787e258daa83ad2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e032e26b_e17f80df",
+        "filename": "secure_fw/services/crypto/crypto_cipher.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-03-07T08:00:38Z",
+      "side": 1,
+      "message": "Usually this kind of \"release\" or \"free\" functions does not have return value. You can decide if you want to change it.",
+      "range": {
+        "startLine": 127,
+        "startChar": 14,
+        "endLine": 127,
+        "endChar": 42
+      },
+      "revId": "1b5ca3bd1566d631f759d19a1787e258daa83ad2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef8074b8_d1c46108",
+        "filename": "secure_fw/services/crypto/crypto_key.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-03-07T08:00:38Z",
+      "side": 1,
+      "message": "\"key\" is not used either.",
+      "revId": "1b5ca3bd1566d631f759d19a1787e258daa83ad2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5607ce74_530dd383",
+        "filename": "secure_fw/services/crypto/crypto_wrappers.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-03-07T08:00:38Z",
+      "side": 1,
+      "message": "Align left if possible.",
+      "range": {
+        "startLine": 23,
+        "startChar": 32,
+        "endLine": 23,
+        "endChar": 34
+      },
+      "revId": "1b5ca3bd1566d631f759d19a1787e258daa83ad2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
