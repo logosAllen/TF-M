@@ -120,7 +120,7 @@ enum attest_token_err_t {
  *
  * This is roughly 148 + 8 + 32 = 188 bytes
  */
-struct attest_token_ctx {
+struct attest_token_encode_ctx {
     /* Private data structure */
     QCBOREncodeContext      cbor_enc_ctx;
     uint32_t                opt_flags;
@@ -134,7 +134,7 @@ struct attest_token_ctx {
  *
  * \param[in] me          The token creation context to be initialized.
  * \param[in] opt_flags   Flags to select different custom options,
-                          for example \ref TOKEN_OPT_OMIT_CLAIMS.
+ *                        for example \ref TOKEN_OPT_OMIT_CLAIMS.
  * \param[in] key_select  Selects which attestation key to sign with.
  * \param[in] cose_alg_id The algorithm to sign with. The IDs are
  *                        defined in [COSE (RFC 8152)]
@@ -159,11 +159,11 @@ struct attest_token_ctx {
  * is taken into account.
  */
 enum attest_token_err_t
-attest_token_start(struct attest_token_ctx *me,
-                   uint32_t opt_flags,
-                   int32_t key_select,
-                   int32_t cose_alg_id,
-                   const struct q_useful_buf *out_buffer);
+attest_token_encode_start(struct attest_token_encode_ctx *me,
+                          uint32_t opt_flags,
+                          int32_t key_select,
+                          int32_t cose_alg_id,
+                          const struct q_useful_buf *out_buffer);
 
 
 
@@ -181,7 +181,8 @@ attest_token_start(struct attest_token_ctx *me,
  * close before calling any other \c attest_token methods.  \c
  * QCBOREncode_Finish() should not be closed on this context.
  */
-QCBOREncodeContext *attest_token_borrow_cbor_cntxt(struct attest_token_ctx *me);
+QCBOREncodeContext *
+attest_token_encode_borrow_cbor_cntxt(struct attest_token_encode_ctx *me);
 
 /**
  * \brief Add a 64-bit signed integer claim
@@ -190,9 +191,9 @@ QCBOREncodeContext *attest_token_borrow_cbor_cntxt(struct attest_token_ctx *me);
  * \param[in] label  Integer label for claim.
  * \param[in] value  The integer claim data.
  */
-void attest_token_add_integer(struct attest_token_ctx *me,
-                              int32_t label,
-                              int64_t value);
+void attest_token_encode_add_integer(struct attest_token_encode_ctx *me,
+                                     int32_t label,
+                                     int64_t value);
 
 /**
  * \brief Add a binary string claim
@@ -201,9 +202,9 @@ void attest_token_add_integer(struct attest_token_ctx *me,
  * \param[in] label  Integer label for claim.
  * \param[in] value  The binary claim data.
  */
-void attest_token_add_bstr(struct attest_token_ctx *me,
-                           int32_t label,
-                           const struct q_useful_buf_c *value);
+void attest_token_encode_add_bstr(struct attest_token_encode_ctx *me,
+                                  int32_t label,
+                                  const struct q_useful_buf_c *value);
 
 /**
  * \brief Add a text string claim
@@ -212,9 +213,9 @@ void attest_token_add_bstr(struct attest_token_ctx *me,
  * \param[in] label  Integer label for claim.
  * \param[in] value  The text claim data.
  */
-void attest_token_add_tstr(struct attest_token_ctx *me,
-                           int32_t label,
-                           const struct q_useful_buf_c *value);
+void attest_token_encode_add_tstr(struct attest_token_encode_ctx *me,
+                                  int32_t label,
+                                  const struct q_useful_buf_c *value);
 
 /**
  * \brief Add some already-encoded CBOR to payload
@@ -227,9 +228,9 @@ void attest_token_add_tstr(struct attest_token_ctx *me,
  * type. It cannot be a partial map or array. It can be nested maps
  * and arrays, but they must all be complete.
  */
-void attest_token_add_encoded(struct attest_token_ctx *me,
-                              int32_t label,
-                              const struct q_useful_buf_c *encoded);
+void attest_token_encode_add_cbor(struct attest_token_encode_ctx *me,
+                                  int32_t label,
+                                  const struct q_useful_buf_c *encoded);
 
 
 /**
@@ -245,8 +246,9 @@ void attest_token_add_encoded(struct attest_token_ctx *me,
  * formatting of the token is completed.
  */
 enum attest_token_err_t
-attest_token_finish(struct attest_token_ctx *me,
-                    struct q_useful_buf_c *completed_token);
+attest_token_encode_finish(struct attest_token_encode_ctx *me,
+                           struct q_useful_buf_c *completed_token);
+    
 
 #ifdef __cplusplus
 }
