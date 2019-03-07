@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5df74f65_44c71944",
+        "filename": "lib/t_cose/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-03-07T14:27:07Z",
+      "side": 1,
+      "message": "Gyorgy to check if this is acceptable with embedded_project_start() and embedded_project_end().",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 24
+      },
+      "revId": "61d83a703e239816869f5ea758ba2c1ba44dde72",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08145bd4_c7672420",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-03-07T14:27:07Z",
+      "side": 1,
+      "message": "Why not just use return cose_ret ?",
+      "range": {
+        "startLine": 82,
+        "startChar": 8,
+        "endLine": 82,
+        "endChar": 19
+      },
+      "revId": "61d83a703e239816869f5ea758ba2c1ba44dde72",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d84e9d38_671cfb55",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-03-07T14:27:07Z",
+      "side": 1,
+      "message": "Not needed if the goto is removed",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 6
+      },
+      "revId": "61d83a703e239816869f5ea758ba2c1ba44dde72",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "214f0cc5_4f84001e",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-03-07T14:27:07Z",
+      "side": 1,
+      "message": "return cose_ret",
+      "range": {
+        "startLine": 154,
+        "startChar": 8,
+        "endLine": 154,
+        "endChar": 18
+      },
+      "revId": "61d83a703e239816869f5ea758ba2c1ba44dde72",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8f1cde4_11b61688",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-03-07T14:27:07Z",
+      "side": 1,
+      "message": "not needed if goto is replaced by return cose_ret. I understand that goto can be useful when there is some common clean up code for error conditions, but in this file, there isn\u0027t any so goto is not really needed.",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 6
+      },
+      "revId": "61d83a703e239816869f5ea758ba2c1ba44dde72",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02837802_0e744c59",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_sign.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-03-07T14:27:07Z",
+      "side": 1,
+      "message": "return cose_ret",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 19
+      },
+      "revId": "61d83a703e239816869f5ea758ba2c1ba44dde72",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f9cd2df_a5ce209e",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_sign.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-03-07T14:27:07Z",
+      "side": 1,
+      "message": "not needed as in previous files",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 19
+      },
+      "revId": "61d83a703e239816869f5ea758ba2c1ba44dde72",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b59fbc8_7b3bf662",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_verify.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-03-07T14:27:07Z",
+      "side": 1,
+      "message": "This can be moved to t_cose_crypto.h and it can be used in other modules which are currently using (void)\u003cname\u003e;",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 18
+      },
+      "revId": "61d83a703e239816869f5ea758ba2c1ba44dde72",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
