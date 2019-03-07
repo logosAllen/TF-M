@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1db3e70b_6c38ea40",
+        "filename": "ConfigCoreIPC.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-03-07T02:13:06Z",
+      "side": 1,
+      "message": "Do you forget to change back to false?",
+      "range": {
+        "startLine": 30,
+        "startChar": 15,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "89b77d58841a7f17004876e683829e9640d0d37c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc2f326f_9039591a",
+        "filename": "test/suites/core/non_secure/core_ns_positive_testsuite.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-03-07T02:13:06Z",
+      "side": 1,
+      "message": "Why move here. I see they only be used in the below function.",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 80
+      },
+      "revId": "89b77d58841a7f17004876e683829e9640d0d37c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcd36c07_9a54f208",
+        "filename": "test/test_services/tfm_core_test/manifest.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-03-07T02:13:06Z",
+      "side": 1,
+      "message": "I think it should be aligned with the above which same with the example in PSA FF.\n{\n  XXX\n},",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 31
+      },
+      "revId": "89b77d58841a7f17004876e683829e9640d0d37c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "49859a6e_4d602986",
+        "filename": "test/test_services/tfm_core_test/tfm_ss_core_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-03-07T02:13:06Z",
+      "side": 1,
+      "message": "It will be better to add one line between two functions.",
+      "range": {
+        "startLine": 602,
+        "startChar": 0,
+        "endLine": 603,
+        "endChar": 75
+      },
+      "revId": "89b77d58841a7f17004876e683829e9640d0d37c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e0668651_c97fb450",
+        "filename": "test/test_services/tfm_core_test_2/manifest.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-03-07T02:13:06Z",
+      "side": 1,
+      "message": "Two more blanks are needed here.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 4
+      },
+      "revId": "89b77d58841a7f17004876e683829e9640d0d37c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
