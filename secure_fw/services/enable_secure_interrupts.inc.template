@@ -13,7 +13,13 @@
 #ifdef {{manifest.attr.conditional}}
         {% endif %}
         {% for handler in manifest.manifest.irqs %}
+            {% if handler.line_num %}
 tfm_spm_hal_enable_irq({{handler.line_num}});
+            {% elif handler.line_name %}
+tfm_spm_hal_enable_irq({{handler.line_name}});
+            {% else %}
+#error "Neither line_num nor line_name is provided for 'irqs' in partition {{manifest.manifest.name}}"
+            {% endif %}
         {% endfor %}
         {% if manifest.attr.conditional %}
 #endif /* {{manifest.attr.conditional}} */
