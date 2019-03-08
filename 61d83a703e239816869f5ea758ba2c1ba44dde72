@@ -279,6 +279,30 @@
       "revId": "61d83a703e239816869f5ea758ba2c1ba44dde72",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b023a24a_419c94b2",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_verify.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-03-08T10:21:12Z",
+      "side": 1,
+      "message": "Apologies, please ignore this reply. I saw you have fixed the missing macro\u0027s in other files with PS2.",
+      "parentUuid": "455d1e21_87ede237",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 18
+      },
+      "revId": "61d83a703e239816869f5ea758ba2c1ba44dde72",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
