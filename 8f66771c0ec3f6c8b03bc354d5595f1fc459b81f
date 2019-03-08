@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b320b96f_f5fc87dc",
+        "filename": "platform/ext/target/mps2/an519/plat_test.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-08T08:25:50Z",
+      "side": 1,
+      "message": "No problem. I should have done it. I missed the fact that this file is file is there for every platform.",
+      "parentUuid": "9a00bb9b_59a5458e",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 20
+      },
+      "revId": "8f66771c0ec3f6c8b03bc354d5595f1fc459b81f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0311d78_21a85e7d",
         "filename": "platform/ext/target/mps2/an519/plat_test.c",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2019-03-07T15:24:23Z",
       "side": 1,
       "message": "Same",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 20
+      },
+      "revId": "8f66771c0ec3f6c8b03bc354d5595f1fc459b81f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e2b6f3b_0d4759b7",
+        "filename": "platform/ext/target/mps2/an519/plat_test.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-08T08:25:50Z",
+      "side": 1,
+      "message": "Fixed this too",
+      "parentUuid": "c0311d78_21a85e7d",
       "range": {
         "startLine": 33,
         "startChar": 4,
