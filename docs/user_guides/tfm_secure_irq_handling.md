@@ -29,7 +29,7 @@ See the following example:
       "tfm_irq_priority": 96,
     },
     {
-      "line_num": "4",
+      "line_name": "TFM_IRQ_LINE_TIMER_1",
       "signal": "TIMER_1"
       "tfm_irq_name": "TIMER1_Handler",
       "tfm_irq_priority": 64,
@@ -47,6 +47,9 @@ the list `irqs` has multiple elements in it.
 
 An IRQ handler is defined by the following nodes:
 * `line_num`: The number of the IRQ.
+* `line_name`: The name of the IRQ line. With the name of the IRQ line there
+  must be defined a macro in `tfm_peripherals_def.h` which is substituted to the
+  IRQ line num.
 * `signal` The name of the signal for this IRQ
 * `tfm_irq_name`: The name of the privileged IRQ handler. This must be the same
   name that is set in the secure startup assembly file for this IRQ.
@@ -55,10 +58,14 @@ An IRQ handler is defined by the following nodes:
   this value might be dropped based on the number of priority bits implemented
   in the platform.
 
+*Note:* `signal`, `tfm_irq_name` and `tfm_irq_priority` are mandatory.
+Specifying the IRQ line is also mandatory, so exactly one of `line_num` and
+`line_name` must be defined.
+
 If an IRQ handler is registered, TF-M will:
-* Set the IRQ with number `line_num` to target secure state
-* Set the priority of IRQ with number `line_num` to `tfm_irq_priority`
-* Enable the IRQ with number `line_num`
+* Set the IRQ with number `line_num` or `line_name` to target secure state
+* Set the priority of IRQ with number `line_num` or `line_name` to
+  `tfm_irq_priority`
 * Define a function with the name `tfm_irq_name`. This function will be put in
   the vector table by the linker (as the handlers in the startup assembly are
   defined as weak symbols). The code generated for this function will forward

@@ -13,8 +13,15 @@
 #ifdef {{manifest.attr.conditional}}
         {% endif %}
         {% for handler in manifest.manifest.irqs %}
+            {% if handler.line_num %}
 tfm_spm_hal_set_secure_irq_priority({{handler.line_num}}, {{handler.tfm_irq_priority}});
 tfm_spm_hal_set_irq_target_state_secure({{handler.line_num}});
+            {% elif handler.line_name %}
+tfm_spm_hal_set_secure_irq_priority({{handler.line_name}}, {{handler.tfm_irq_priority}});
+tfm_spm_hal_set_irq_target_state_secure({{handler.line_name}});
+            {% else %}
+#error "Neither line_num nor line_name is provided for 'irqs' in partition {{manifest.manifest.name}}"
+            {% endif %}
         {% endfor %}
         {% if manifest.attr.conditional %}
 #endif /* {{manifest.attr.conditional}} */
