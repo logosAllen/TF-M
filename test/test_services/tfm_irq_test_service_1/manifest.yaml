@@ -41,7 +41,8 @@
   ],
   "irqs": [
     {
-      "line_num": "3",
+      "line_name": "TFM_IRQ_LINE_TIMER_0",
+#      "line_num": "3",
       "signal": "SPM_CORE_IRQ_TEST_1_SIGNAL_TIMER_0_IRQ",
       "tfm_irq_name": "TIMER0_Handler",
       "tfm_irq_priority": 64,

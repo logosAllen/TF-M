@@ -8,6 +8,8 @@
 #ifndef __TFM_PERIPHERALS_DEF_H__
 #define __TFM_PERIPHERALS_DEF_H__
 
+#define TFM_IRQ_LINE_TIMER_0    (3)
+
 struct tfm_spm_partition_platform_data_t;
 
 extern struct tfm_spm_partition_platform_data_t tfm_peripheral_std_uart;

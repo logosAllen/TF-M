@@ -18,7 +18,13 @@ struct tfm_irq_signal_data_t tfm_irq_signals [] =
 #ifdef {{manifest.attr.conditional}}
         {% endif %}
         {% for handler in manifest.manifest.irqs %}
+                {% if handler.line_num %}
     { {{manifest.manifest.id}}, {{handler.signal}}, {{handler.line_num}} },
+                {% elif handler.line_name %}
+    { {{manifest.manifest.id}}, {{handler.signal}}, {{handler.line_name}} },
+                {% else %}
+#error "Neither line_num nor line_name is provided for 'irqs' in partition {{manifest.manifest.name}}"
+                {% endif %}
         {% endfor %}
         {% if manifest.attr.conditional %}
 #endif /* {{manifest.attr.conditional}} */
@@ -43,7 +49,13 @@ void {{handler.tfm_irq_name}}(void)
     /* It is OK to call tfm_irq_handler directly from here, as we are already
      * in handler mode, and we will not be pre-empted as we disabled interrupts
      */
+            {% if handler.line_num %}
     tfm_irq_handler({{manifest.manifest.id}}, {{handler.signal}}, {{handler.line_num}});
+            {% elif handler.line_name %}
+    tfm_irq_handler({{manifest.manifest.id}}, {{handler.signal}}, {{handler.line_name}});
+            {% else %}
+#error "Neither line_num nor line_name is provided for 'irqs' in partition {{manifest.manifest.name}}"
+            {% endif %}
     __enable_irq();
 }
 

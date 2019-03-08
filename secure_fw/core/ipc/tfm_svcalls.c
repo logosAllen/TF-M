@@ -24,6 +24,7 @@
 #include "tfm_api.h"
 #include "tfm_secure_api.h"
 #include "tfm_memory_utils.h"
+#include "tfm_peripherals_def.h"
 
 #define PSA_TIMEOUT_MASK        PSA_BLOCK
 
