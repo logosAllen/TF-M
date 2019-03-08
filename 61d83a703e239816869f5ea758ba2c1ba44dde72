@@ -255,6 +255,30 @@
       "revId": "61d83a703e239816869f5ea758ba2c1ba44dde72",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "455d1e21_87ede237",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_verify.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-03-08T10:18:16Z",
+      "side": 1,
+      "message": "Ok, but why are you not defining the same macro in the other C files which need to mark unused variables? Code in the same patch should be consistent, in my view.",
+      "parentUuid": "1b882cca_bb4d8696",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 18
+      },
+      "revId": "61d83a703e239816869f5ea758ba2c1ba44dde72",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
