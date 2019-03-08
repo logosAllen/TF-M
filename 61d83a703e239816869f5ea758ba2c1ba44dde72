@@ -231,6 +231,30 @@
       "revId": "61d83a703e239816869f5ea758ba2c1ba44dde72",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b882cca_bb4d8696",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_verify.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-03-08T09:25:04Z",
+      "side": 1,
+      "message": "I put the same macro to t_cose_psa_crypto_sign.c as well to has the same pattern.\nBut do not move the macro to the proposed header, because I expect that these functions will be soon implemented properly and then the macro can be entirely removed. I think better to keep it here and not pollute the header, it might would be forgotten to delete from there.",
+      "parentUuid": "5b59fbc8_7b3bf662",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 18
+      },
+      "revId": "61d83a703e239816869f5ea758ba2c1ba44dde72",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
