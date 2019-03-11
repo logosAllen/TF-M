@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fcbd403c_1a9a7b44",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-11T13:26:19Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "82398ff3_c871b6aa",
+      "range": {
+        "startLine": 323,
+        "startChar": 19,
+        "endLine": 323,
+        "endChar": 22
+      },
+      "revId": "ee703c1d90bb88aba9e3212237db123661c9c429",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd4e308d_4464b10f",
         "filename": "secure_fw/core/tfm_secure_api.c",
         "patchSetId": 11
@@ -36,6 +60,30 @@
       "writtenOn": "2019-03-11T09:46:40Z",
       "side": 1,
       "message": "looks like this would fit on the previous line",
+      "range": {
+        "startLine": 417,
+        "startChar": 57,
+        "endLine": 417,
+        "endChar": 80
+      },
+      "revId": "ee703c1d90bb88aba9e3212237db123661c9c429",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c0b5a6c_8f9b3da1",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-11T13:26:19Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "fd4e308d_4464b10f",
       "range": {
         "startLine": 417,
         "startChar": 57,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4d7f5ae3_5ed45fe3",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-11T13:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f3b1752_99de1f7c",
+      "range": {
+        "startLine": 421,
+        "startChar": 44,
+        "endLine": 421,
+        "endChar": 45
+      },
+      "revId": "ee703c1d90bb88aba9e3212237db123661c9c429",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "184e0f37_c709a21d",
         "filename": "secure_fw/core/tfm_secure_api.c",
         "patchSetId": 11
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "babe98d5_46b59858",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-11T13:26:19Z",
+      "side": 1,
+      "message": "You are probably right. Changed",
+      "parentUuid": "184e0f37_c709a21d",
+      "range": {
+        "startLine": 423,
+        "startChar": 14,
+        "endLine": 423,
+        "endChar": 22
+      },
+      "revId": "ee703c1d90bb88aba9e3212237db123661c9c429",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "83615d3a_62605ed6",
         "filename": "secure_fw/core/tfm_secure_api.c",
         "patchSetId": 11
@@ -105,6 +201,30 @@
       "writtenOn": "2019-03-11T09:46:40Z",
       "side": 1,
       "message": "Could use an indent. I think it would make sense to format the level 1 and 2/3 versions of this line the same way",
+      "range": {
+        "startLine": 428,
+        "startChar": 4,
+        "endLine": 429,
+        "endChar": 33
+      },
+      "revId": "ee703c1d90bb88aba9e3212237db123661c9c429",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b84caabb_b68708f2",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-11T13:26:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83615d3a_62605ed6",
       "range": {
         "startLine": 428,
         "startChar": 4,
