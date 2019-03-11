@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "af7c04f3_8195ea0d",
+        "filename": "test/suites/core/non_secure/core_ns_positive_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-11T13:25:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05703cb7_a7f53d3a",
+      "revId": "4a8d40b382210870d5cc3f22c6e619cc495a4a69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5dd20bc4_32b5b7ee",
         "filename": "test/test_services/tfm_core_test/core_test_defs.h",
         "patchSetId": 3
@@ -30,6 +48,30 @@
       "writtenOn": "2019-03-11T07:00:42Z",
       "side": 1,
       "message": "Currently, we put \"SID\" and \"MIN_VER\" at the end of the macro.\nI think it is better to align.",
+      "range": {
+        "startLine": 36,
+        "startChar": 22,
+        "endLine": 36,
+        "endChar": 25
+      },
+      "revId": "4a8d40b382210870d5cc3f22c6e619cc495a4a69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58000b3a_88013d4a",
+        "filename": "test/test_services/tfm_core_test/core_test_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-11T13:25:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dd20bc4_32b5b7ee",
       "range": {
         "startLine": 36,
         "startChar": 22,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "45190526_6002c696",
+        "filename": "test/test_services/tfm_core_test/tfm_ss_core_test.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-11T13:25:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6d2d8ac_1c6e28c1",
+      "range": {
+        "startLine": 242,
+        "startChar": 34,
+        "endLine": 242,
+        "endChar": 46
+      },
+      "revId": "4a8d40b382210870d5cc3f22c6e619cc495a4a69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a051df35_6a3ababa",
         "filename": "test/test_services/tfm_core_test/tfm_ss_core_test_signal.h",
         "patchSetId": 3
@@ -76,6 +142,30 @@
       "writtenOn": "2019-03-11T07:00:42Z",
       "side": 1,
       "message": "It is better to put the \"SIGNAL\" at the end of the macro.",
+      "range": {
+        "startLine": 14,
+        "startChar": 22,
+        "endLine": 14,
+        "endChar": 28
+      },
+      "revId": "4a8d40b382210870d5cc3f22c6e619cc495a4a69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83f74ab4_03d03c0d",
+        "filename": "test/test_services/tfm_core_test/tfm_ss_core_test_signal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-11T13:25:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a051df35_6a3ababa",
       "range": {
         "startLine": 14,
         "startChar": 22,
@@ -105,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "00ce482c_fd99583e",
+        "filename": "test/test_services/tfm_core_test_2/tfm_ss_core_test_2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-11T13:25:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "744a01b1_bd619508",
+      "revId": "4a8d40b382210870d5cc3f22c6e619cc495a4a69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e16e0f08_fbe26c59",
         "filename": "test/test_services/tfm_core_test_2/tfm_ss_core_test_2_signal.h",
         "patchSetId": 3
@@ -116,6 +224,30 @@
       "writtenOn": "2019-03-11T07:00:42Z",
       "side": 1,
       "message": "It is better to put \"SIGNAL\" at the end of the macro.",
+      "range": {
+        "startLine": 14,
+        "startChar": 24,
+        "endLine": 14,
+        "endChar": 30
+      },
+      "revId": "4a8d40b382210870d5cc3f22c6e619cc495a4a69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b558d2d2_75234fdf",
+        "filename": "test/test_services/tfm_core_test_2/tfm_ss_core_test_2_signal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-11T13:25:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e16e0f08_fbe26c59",
       "range": {
         "startLine": 14,
         "startChar": 24,
