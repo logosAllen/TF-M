@@ -22,6 +22,30 @@
       "revId": "7547c4704733b834db1f704329ff2b310ab77046",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "17eebc73_0f47198f",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-11T13:26:55Z",
+      "side": 1,
+      "message": "It turns out that the newline isn\u0027t actually necessary anymore. Fixed",
+      "parentUuid": "a563bd96_30784050",
+      "range": {
+        "startLine": 814,
+        "startChar": 31,
+        "endLine": 814,
+        "endChar": 46
+      },
+      "revId": "7547c4704733b834db1f704329ff2b310ab77046",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
