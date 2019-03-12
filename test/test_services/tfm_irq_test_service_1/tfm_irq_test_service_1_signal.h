@@ -14,8 +14,8 @@
 #define SPM_CORE_IRQ_TEST_1_PREPARE_TEST_SCENARIO_SIGNAL    (1U << (4  + 4))
 #define SPM_CORE_IRQ_TEST_1_EXECUTE_TEST_SCENARIO_SIGNAL    (1U << (5  + 4))
 
-#define SPM_CORE_IRQ_TEST_1_SIGNAL_TIMER_0_IRQ              (1U << (27 + 4))
-
 #endif /* TFM_PSA_API */
+
+#define SPM_CORE_IRQ_TEST_1_SIGNAL_TIMER_0_IRQ              (1U << (27 + 4))
 
 #endif /* __TFM_IRQ_TEST_1_SERVICE_SIGNAL_H__ */
