@@ -12,23 +12,23 @@
 /* Message struct to collect parameter from client */
 struct tfm_msg_body_t {
     int32_t magic;
-    struct tfm_spm_service_t *service; /* RoT service pointer           */
-    psa_handle_t handle;            /* Connected Service handle         */
-    struct tfm_event_ctx ack_mtx;   /* Event for ack reponse            */
-    psa_msg_t msg;                  /* PSA message body                 */
-    psa_invec invec[PSA_MAX_IOVEC]; /* Put in/out vectors in msg body   */
+    struct tfm_spm_service_t *service; /* RoT service pointer              */
+    psa_handle_t handle;               /* Connected Service handle         */
+    struct tfm_condition_t ack_cond;   /* Event for ack reponse            */
+    psa_msg_t msg;                     /* PSA message body                 */
+    psa_invec invec[PSA_MAX_IOVEC];    /* Put in/out vectors in msg body   */
     psa_outvec outvec[PSA_MAX_IOVEC];
-    psa_outvec *caller_outvec;      /*
-                                     * Save caller outvec pointer for
-                                     * write length update
-                                     */
-    struct tfm_msg_body_t *next;    /* List operators                   */
+    psa_outvec *caller_outvec;         /*
+                                        * Save caller outvec pointer for
+                                        * write length update
+                                        */
+    struct tfm_msg_body_t *next;       /* List operators                   */
 };
 
 struct tfm_msg_queue_t {
-    struct tfm_msg_body_t *head;    /* Queue head                       */
-    struct tfm_msg_body_t *tail;    /* Queue tail                       */
-    uint32_t size;                  /* Number of the queue member       */
+    struct tfm_msg_body_t *head;       /* Queue head                       */
+    struct tfm_msg_body_t *tail;       /* Queue tail                       */
+    uint32_t size;                     /* Number of the queue member       */
 };
 
 /**
