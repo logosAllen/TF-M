@@ -7,6 +7,17 @@
 
 /*********** WARNING: This is an auto-generated file. Do not edit! ***********/
 
+/* Definitions of the signals of the IRQs */
+struct tfm_irq_signal_data_t tfm_irq_signals [] =
+{
+#ifdef TFM_PARTITION_TEST_CORE
+    { 0x0000010B, SPM_CORE_IRQ_TEST_1_SIGNAL_TIMER_0_IRQ, TFM_IRQ_LINE_TIMER_0, 64},
+#endif /* TFM_PARTITION_TEST_CORE */
+};
+
+const size_t tfm_irq_signals_count = sizeof(tfm_irq_signals) /
+                                     sizeof(*tfm_irq_signals);
+
 extern void priv_irq_handler_main(uint32_t partition_id,
                                   uint32_t unpriv_handler);
 
