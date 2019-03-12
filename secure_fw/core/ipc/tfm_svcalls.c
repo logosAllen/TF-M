@@ -26,8 +26,6 @@
 #include "tfm_memory_utils.h"
 #include "tfm_peripherals_def.h"
 
-#define PSA_TIMEOUT_MASK        PSA_BLOCK
-
 /************************* SVC handler for PSA Client APIs *******************/
 
 uint32_t tfm_svcall_psa_framework_version(void)
@@ -944,6 +942,12 @@ static int32_t get_irq_line_for_signal(int32_t partition_id,
     return IPC_ERROR_GENERIC;
 }
 
+/* FIXME: tfm_svcall_psa_eoi, tfm_core_enable_irq_handler and
+ * tfm_core_disable_irq_handler function has an implementation in
+ * tfm_secure_api.c for the library model.
+ * The two implementations should be merged as part of restructuring common code
+ * among library and IPC model.
+ */
 /**
  * \brief SVC handler for \ref psa_eoi.
  *
@@ -992,6 +996,61 @@ static void tfm_svcall_psa_eoi(uint32_t *args)
     tfm_spm_hal_clear_pending_irq(irq_line);
     tfm_spm_hal_enable_irq(irq_line);
 }
+
+void tfm_core_enable_irq_handler(uint32_t *svc_args)
+{
+    struct tfm_exc_stack_t *svc_ctx = (struct tfm_exc_stack_t *)svc_args;
+    psa_signal_t irq_signal = svc_ctx->R0;
+    int32_t irq_line;
+    int32_t ret;
+    struct tfm_spm_ipc_partition_t *partition = NULL;
+
+    /* It is a fatal error if passed signal indicates more than one signals. */
+    if (tfm_bitcount(irq_signal) != 1) {
+        tfm_panic();
+    }
+
+    partition = tfm_spm_get_running_partition();
+    if (!partition) {
+        tfm_panic();
+    }
+
+    ret = get_irq_line_for_signal(partition->id, irq_signal, &irq_line);
+    /* It is a fatal error if passed signal is not an interrupt signal. */
+    if (ret != IPC_SUCCESS) {
+        tfm_panic();
+    }
+
+    tfm_spm_hal_enable_irq(irq_line);
+}
+
+void tfm_core_disable_irq_handler(uint32_t *svc_args)
+{
+    struct tfm_exc_stack_t *svc_ctx = (struct tfm_exc_stack_t *)svc_args;
+    psa_signal_t irq_signal = svc_ctx->R0;
+    int32_t irq_line;
+    int32_t ret;
+    struct tfm_spm_ipc_partition_t *partition = NULL;
+
+    /* It is a fatal error if passed signal indicates more than one signals. */
+    if (tfm_bitcount(irq_signal) != 1) {
+        tfm_panic();
+    }
+
+    partition = tfm_spm_get_running_partition();
+    if (!partition) {
+        tfm_panic();
+    }
+
+    ret = get_irq_line_for_signal(partition->id, irq_signal, &irq_line);
+    /* It is a fatal error if passed signal is not an interrupt signal. */
+    if (ret != IPC_SUCCESS) {
+        tfm_panic();
+    }
+
+    tfm_spm_hal_disable_irq(irq_line);
+}
+
 
 int32_t SVC_Handler_IPC(tfm_svc_number_t svc_num, uint32_t *ctx, uint32_t lr)
 {
