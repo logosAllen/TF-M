@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f89e065_f43b2f8b",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-03-12T15:24:22Z",
+      "side": 1,
+      "message": "This smells for me!\nt_cose_crypto_hash holds an uint8_t array while t_cose_psa_crypto_hash starts with psa_status_t which is int32_t.\nThis is compiler specific, but most compilers will use the first member to set the structure alignment, and thus the t_cose_crypto_xxx struct will have 1 byte and the t_cose_psa_xxx 4 bytes alignment. Thus casting to the psa structure is unsafe.\nSee for example line 93 of t_cose_psa_crypto_hash.c. In one call path, the structure is allocated in create_tbs_hash() from the stack by the compiler. Depending on the circumstances this might fail i.e. on an M23 core.",
+      "range": {
+        "startLine": 22,
+        "startChar": 7,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63bf4d8b_4eff30f3",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-03-12T15:24:22Z",
+      "side": 1,
+      "message": "This tries to be a compile time assert then. For a proper implementation see: https://stackoverflow.com/questions/807244/c-compiler-asserts-how-to-implement or http://www.pixelbeat.org/programming/gcc/static_assert.html\n\nUsing a function for this is compiler and optimization level dependent. I mean the code will work as expected, but if it is really done compile time or run time depends on many factors.\n\nAlso compile-time assert shall be a generic feature and not module specific. Thus the implementation shall go into a shared header. as such I suggest addressing this in another patch-set.",
+      "range": {
+        "startLine": 33,
+        "startChar": 20,
+        "endLine": 34,
+        "endChar": 48
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b07d6acf_cfdfe54e",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-03-12T15:24:22Z",
+      "side": 1,
+      "message": "By the C standard this is a function with undefined number of integer arguments.\nPlease add void.",
+      "range": {
+        "startLine": 36,
+        "startChar": 48,
+        "endLine": 36,
+        "endChar": 50
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50651db7_2dd76a60",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-03-12T15:24:22Z",
+      "side": 1,
+      "message": "So the code behavior is different when there is a failure. As a result all callers shall be prepared to handle this error case gracefully. Since the caller will not know if this check is eliminated or not, this adds some unused code for the good case and thus increases code size and execution time.\nA proper compile time assert would solve the issue as mentioned above.",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 5
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a8ea8c8_d0dbcca1",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-03-12T15:24:22Z",
+      "side": 1,
+      "message": "This might be my bad English, but where does this computing actually happen?",
+      "range": {
+        "startLine": 131,
+        "startChar": 45,
+        "endLine": 131,
+        "endChar": 77
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7df85ead_5634608e",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_sign.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-03-12T15:24:22Z",
+      "side": 1,
+      "message": "This is quite an amount to be allocated from the stack. If this code is not re-entrant, you could add static.",
+      "range": {
+        "startLine": 79,
+        "startChar": 21,
+        "endLine": 79,
+        "endChar": 39
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "388ba28a_276f6589",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_sign.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-03-12T15:24:22Z",
+      "side": 1,
+      "message": "Why not use UsefulBuf_CopyPtr()",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 14
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9737ba24_2a3138e2",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_sign.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-03-12T15:24:22Z",
+      "side": 1,
+      "message": "Why not UsefulBuf_CopyPtr()?",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 14
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
