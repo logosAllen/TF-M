@@ -17,6 +17,9 @@
 #include "secure_fw/spm/spm_api.h"
 #include "region_defs.h"
 #include "tfm_api.h"
+#include "platform/include/tfm_spm_hal.h"
+#include "tfm_irq_list.h"
+#include "psa_service.h"
 
 #define EXC_RETURN_SECURE_FUNCTION 0xFFFFFFFD
 #define EXC_RETURN_SECURE_HANDLER  0xFFFFFFF1
@@ -37,6 +40,23 @@ REGION_DECLARE(Image$$, TFM_UNPRIV_SCRATCH, $$ZI$$Limit);
 REGION_DECLARE(Image$$, TFM_SECURE_STACK, $$ZI$$Base);
 REGION_DECLARE(Image$$, TFM_SECURE_STACK, $$ZI$$Limit);
 #endif
+
+int32_t tfm_bitcount(uint32_t n)
+{
+    int32_t count = 0;
+    uint8_t tmp;
+
+    while (n) {
+        tmp = n & 0xFF;
+        while (tmp) {
+            count += tmp & 0x1;
+            tmp >>= 1;
+        }
+        n >>= 8;
+    }
+
+    return count;
+}
 
 /* This is the "Big Lock" on the secure side, to guarantee single entry
  * to SPE
@@ -633,16 +653,20 @@ static int32_t tfm_start_partition(struct tfm_sfn_req_s *desc_ptr,
     return TFM_SUCCESS;
 }
 
-#if TFM_LVL != 1
 static int32_t tfm_start_partition_for_irq_handling(
-                                                uint32_t handler_partition_id,
-                                                sfn_t unpriv_handler,
                                                 uint32_t excReturn,
                                                 struct tfm_exc_stack_t *svc_ctx)
 {
+    uint32_t handler_partition_id = svc_ctx->R0;
+    sfn_t unpriv_handler = (sfn_t)svc_ctx->R1;
+    uint32_t irq_signal = svc_ctx->R2;
+    uint32_t irq_line = svc_ctx->R3;
     int32_t res;
     uint32_t psp = __get_PSP();
-    uint32_t handler_partition_psp, handler_partition_psplim;
+#if (TFM_LVL != 1)
+    uint32_t handler_partition_psplim;
+#endif
+    uint32_t handler_partition_psp;
     enum spm_part_state_t handler_partition_state;
     uint32_t interrupted_partition_idx =
             tfm_spm_partition_get_running_partition_idx();
@@ -659,15 +683,26 @@ static int32_t tfm_start_partition_for_irq_handling(
         return res;
     }
 
+    /* set mask for the partition */
+    tfm_spm_partition_set_signal_mask(
+                                   handler_partition_idx,
+                                   handler_part_data->signal_mask | irq_signal);
+
+    tfm_spm_hal_disable_irq(irq_line);
+
     /* save the current context of the interrupted partition */
     tfm_spm_partition_push_interrupted_ctx(interrupted_partition_idx);
 
+#if (TFM_LVL != 1)
     /* Save the psp as it was when the interrupt happened */
     tfm_spm_partition_set_stack(interrupted_partition_idx, psp);
 
     handler_partition_psp = handler_part_data->stack_ptr;
     handler_partition_psplim =
             tfm_spm_partition_get_stack_bottom(handler_partition_idx);
+#else /* TFM_LVL != 1 */
+    handler_partition_psp = psp;
+#endif /* TFM_LVL != 1 */
 
     /* save the current context of the handler partition */
     tfm_spm_partition_push_handler_ctx(handler_partition_idx);
@@ -676,7 +711,7 @@ static int32_t tfm_start_partition_for_irq_handling(
     tfm_spm_partition_set_caller_partition_idx(handler_partition_idx,
                                                interrupted_partition_idx);
 
-#if (TFM_LVL != 2)
+#if (TFM_LVL != 1 && TFM_LVL != 2)
     /* Dynamic partitioning is only done is TFM level 3 */
     tfm_spm_partition_sandbox_deconfig(interrupted_partition_idx);
 
@@ -685,13 +720,14 @@ static int32_t tfm_start_partition_for_irq_handling(
         ERROR_MSG("Failed to configure sandbox for partition!");
         tfm_secure_api_error_handler();
     }
-#endif
+#endif /* TFM_LVL != 1 && TFM_LVL != 2 */
 
     psp = (uint32_t)prepare_partition_irq_ctx(svc_ctx, unpriv_handler,
                                               (int32_t *)handler_partition_psp);
     __set_PSP(psp);
+#if (TFM_LVL != 1)
     __set_PSPLIM(handler_partition_psplim);
-
+#endif /* TFM_LVL != 1 */
     tfm_spm_partition_set_state(interrupted_partition_idx,
                                 SPM_PARTITION_STATE_SUSPENDED);
     tfm_spm_partition_set_state(handler_partition_idx,
@@ -699,7 +735,6 @@ static int32_t tfm_start_partition_for_irq_handling(
 
     return TFM_SUCCESS;
 }
-#endif
 
 static int32_t tfm_return_from_partition(uint32_t *excReturn)
 {
@@ -840,17 +875,18 @@ static int32_t tfm_return_from_partition(uint32_t *excReturn)
     return TFM_SUCCESS;
 }
 
-#if TFM_LVL != 1
 static int32_t tfm_return_from_partition_irq_handling(uint32_t *excReturn)
 {
     uint32_t handler_partition_idx =
             tfm_spm_partition_get_running_partition_idx();
     const struct spm_partition_runtime_data_t *handler_part_data;
+#if TFM_LVL != 1
     const struct spm_partition_runtime_data_t *interrupted_part_data;
+    uint32_t interrupted_partition_psplim;
+#endif /* TFM_LVL != 1 */
     uint32_t interrupted_partition_idx;
     uint32_t psp = __get_PSP();
     struct tfm_exc_stack_t *svc_ctx = (struct tfm_exc_stack_t *)psp;
-    uint32_t interrupted_partition_psplim;
 
     if (handler_partition_idx == SPM_INVALID_PARTITION_IDX) {
         return TFM_SECURE_UNLOCK_FAILED;
@@ -864,6 +900,7 @@ static int32_t tfm_return_from_partition_irq_handling(uint32_t *excReturn)
         return TFM_SECURE_UNLOCK_FAILED;
     }
 
+#if TFM_LVL != 1
     interrupted_part_data = tfm_spm_partition_get_runtime_data(
             interrupted_partition_idx);
 
@@ -888,19 +925,28 @@ static int32_t tfm_return_from_partition_irq_handling(uint32_t *excReturn)
     }
 
     psp = interrupted_part_data->stack_ptr;
+#else /* TFM_LVL != 1 */
+    /* For level 1, modify PSP, so that the SVC stack frame disappears,
+     * and return to the privileged handler using the stack frame still on the
+     * MSP stack.
+     */
+    *excReturn = svc_ctx->RetAddr;
+    psp += sizeof(struct tfm_exc_stack_t);
+#endif /* TFM_LVL != 1 */
 
     tfm_spm_partition_pop_handler_ctx(handler_partition_idx);
     tfm_spm_partition_pop_interrupted_ctx(interrupted_partition_idx);
 
+#if TFM_LVL != 1
     interrupted_partition_psplim =
         tfm_spm_partition_get_stack_bottom(interrupted_partition_idx);
 
-    __set_PSP(psp);
     __set_PSPLIM(interrupted_partition_psplim);
+#endif /* TFM_LVL != 1 */
+    __set_PSP(psp);
 
     return TFM_SUCCESS;
 }
-#endif
 
 void tfm_secure_api_error_handler(void)
 {
@@ -1372,17 +1418,6 @@ uint32_t tfm_core_depriv_return_handler(uint32_t *irq_svc_args, uint32_t lr)
         tfm_secure_api_error_handler();
     }
 
-#if TFM_LVL == 1
-    /* For level 1, modify PSP, so that the SVC stack frame disappears,
-     * and return to the privileged handler using the stack frame still on the
-     * MSP stack.
-     */
-    uint32_t psp = __get_PSP();
-
-    irq_svc_ctx->RetAddr = ((struct tfm_exc_stack_t *)psp)->RetAddr;
-    psp += sizeof(struct tfm_exc_stack_t);
-    __set_PSP(psp);
-#else
     int32_t res;
 
     res = tfm_return_from_partition_irq_handling(&lr);
@@ -1395,7 +1430,6 @@ uint32_t tfm_core_depriv_return_handler(uint32_t *irq_svc_args, uint32_t lr)
     }
 
     irq_svc_ctx->RetAddr = lr;
-#endif
 
     return EXC_RETURN_SECURE_HANDLER;
 }
@@ -1406,8 +1440,7 @@ uint32_t tfm_core_depriv_return_handler(uint32_t *irq_svc_args, uint32_t lr)
 uint32_t tfm_core_depriv_req_handler(uint32_t *svc_args, uint32_t excReturn)
 {
     struct tfm_exc_stack_t *svc_ctx = (struct tfm_exc_stack_t *)svc_args;
-    uint32_t partition_id = svc_ctx->R0;
-    sfn_t unpriv_handler = (sfn_t)svc_ctx->R1;
+
     int32_t res;
 
     if (excReturn & EXC_RETURN_STACK_PROCESS) {
@@ -1416,34 +1449,11 @@ uint32_t tfm_core_depriv_req_handler(uint32_t *svc_args, uint32_t excReturn)
         tfm_secure_api_error_handler();
     }
 
-#if TFM_LVL == 1
-    {
-        int32_t *psp = (int32_t *)__get_PSP();
-        uint32_t partition_idx = get_partition_idx(partition_id);
-        const struct spm_partition_runtime_data_t *curr_part_data =
-                              tfm_spm_partition_get_runtime_data(partition_idx);
-        /* Create a stack frame on PS, and consume it by returning 0xFFFFFFFD */
-
-        res = check_irq_partition_state(curr_part_data->partition_state);
-        if (res != TFM_SUCCESS) {
-            /* FixMe: consider possible fault scenarios */
-            return excReturn;
-        }
-
-        psp = prepare_partition_irq_ctx(svc_ctx, unpriv_handler, psp);
-
-        __set_PSP((uint32_t)psp);
+    res = tfm_start_partition_for_irq_handling(excReturn, svc_ctx);
+    if (res != TFM_SUCCESS) {
+        /* FixMe: consider possible fault scenarios */
+        return excReturn;
     }
-#else
-    {
-        res = tfm_start_partition_for_irq_handling(partition_id, unpriv_handler,
-                                                   excReturn, svc_ctx);
-        if (res != TFM_SUCCESS) {
-            /* FixMe: consider possible fault scenarios */
-            return excReturn;
-        }
-    }
-#endif
     return EXC_RETURN_SECURE_FUNCTION;
 }
 
@@ -1500,3 +1510,154 @@ void tfm_core_set_buffer_area_handler(uint32_t *args)
 
     return;
 }
+
+#ifndef TFM_PSA_API
+
+/* FIXME: get_irq_line_for_signal is also implemented in the ipc folder. */
+/**
+ * \brief Return the IRQ line number associated with a signal
+ *
+ * \param[in]      Partition_id the ID of the partition in which we look for the
+ *                 signal
+ * \param[in]      The signal we do the query for
+ *
+ * \retval >=0     The IRQ line number associated with a signal in the partition
+ * \retval <0      error
+ */
+static int32_t get_irq_line_for_signal(int32_t partition_id,
+                                       psa_signal_t signal)
+{
+    size_t i;
+
+    for (i = 0; i < tfm_irq_signals_count; ++i) {
+        if (tfm_irq_signals[i].partition_id == partition_id &&
+            tfm_irq_signals[i].signal_value == signal) {
+            return tfm_irq_signals[i].irq_line;
+        }
+    }
+    return -1;
+}
+
+/* FIXME: tfm_core_psa_eoi, tfm_core_enable_irq_handler and
+ * tfm_core_disable_irq_handler function has an implementation in
+ * tfm_svcalls.c for the IPC model.
+ * The two implementations should be merged as part of restructuring common code
+ * among library and IPC model.
+ */
+void tfm_core_enable_irq_handler(uint32_t *svc_args)
+{
+    struct tfm_exc_stack_t *svc_ctx = (struct tfm_exc_stack_t *)svc_args;
+    psa_signal_t irq_signal = svc_ctx->R0;
+    uint32_t running_partition_idx =
+                      tfm_spm_partition_get_running_partition_idx();
+    uint32_t running_partition_id =
+                      tfm_spm_partition_get_partition_id(running_partition_idx);
+    int32_t irq_line;
+
+    /* Only a single signal is allowed */
+    if (tfm_bitcount(irq_signal) != 1) {
+        /* FixMe: error severity TBD */
+        tfm_secure_api_error_handler();
+    }
+
+    irq_line = get_irq_line_for_signal(running_partition_id, irq_signal);
+
+    if (irq_line < 0) {
+        /* FixMe: error severity TBD */
+        tfm_secure_api_error_handler();
+    }
+
+    tfm_spm_hal_enable_irq(irq_line);
+}
+
+void tfm_core_disable_irq_handler(uint32_t *svc_args)
+{
+    struct tfm_exc_stack_t *svc_ctx = (struct tfm_exc_stack_t *)svc_args;
+    psa_signal_t irq_signal = svc_ctx->R0;
+    uint32_t running_partition_idx =
+                      tfm_spm_partition_get_running_partition_idx();
+    uint32_t running_partition_id =
+                      tfm_spm_partition_get_partition_id(running_partition_idx);
+    int32_t irq_line;
+
+    /* Only a single signal is allowed */
+    if (tfm_bitcount(irq_signal) != 1) {
+        /* FixMe: error severity TBD */
+        tfm_secure_api_error_handler();
+    }
+
+    irq_line = get_irq_line_for_signal(running_partition_id, irq_signal);
+
+    if (irq_line < 0) {
+        /* FixMe: error severity TBD */
+        tfm_secure_api_error_handler();
+    }
+
+    tfm_spm_hal_disable_irq(irq_line);
+}
+
+void tfm_core_psa_wait(uint32_t *svc_args)
+{
+    /* Look for partition that is ready for run */
+    struct tfm_exc_stack_t *svc_ctx = (struct tfm_exc_stack_t *)svc_args;
+    uint32_t running_partition_idx;
+    const struct spm_partition_runtime_data_t *curr_part_data;
+
+    psa_signal_t signal_mask = svc_ctx->R0;
+    uint32_t timeout = svc_ctx->R1;
+
+    /*
+     * Timeout[30:0] are reserved for future use.
+     * SPM must ignore the value of RES.
+     */
+    timeout &= PSA_TIMEOUT_MASK;
+
+    running_partition_idx = tfm_spm_partition_get_running_partition_idx();
+    curr_part_data = tfm_spm_partition_get_runtime_data(running_partition_idx);
+
+    if (timeout == PSA_BLOCK) {
+        /* FIXME: Scheduling is not available in library model, and busy wait is
+         * also not possible as this code is running in SVC context, and it
+         * cannot be pre-empted by interrupts. So do nothing here for now
+         */
+        (void) signal_mask;
+    }
+
+    svc_ctx->R0 = curr_part_data->signal_mask;
+}
+
+void tfm_core_psa_eoi(uint32_t *svc_args)
+{
+    struct tfm_exc_stack_t *svc_ctx = (struct tfm_exc_stack_t *)svc_args;
+    psa_signal_t irq_signal =  svc_ctx->R0;
+    uint32_t signal_mask;
+    uint32_t running_partition_idx;
+    uint32_t running_partition_id;
+    const struct spm_partition_runtime_data_t *curr_part_data;
+    int32_t irq_line;
+
+    running_partition_idx = tfm_spm_partition_get_running_partition_idx();
+    running_partition_id =
+                      tfm_spm_partition_get_partition_id(running_partition_idx);
+    curr_part_data = tfm_spm_partition_get_runtime_data(running_partition_idx);
+
+    /* Only a single signal is allowed */
+    if (tfm_bitcount(irq_signal) != 1) {
+        tfm_secure_api_error_handler();
+    }
+
+    irq_line = get_irq_line_for_signal(running_partition_id, irq_signal);
+
+    if (irq_line < 0) {
+        /* FixMe: error severity TBD */
+        tfm_secure_api_error_handler();
+    }
+
+    tfm_spm_hal_clear_pending_irq(irq_line);
+    tfm_spm_hal_enable_irq(irq_line);
+
+    signal_mask = curr_part_data->signal_mask & ~irq_signal;
+    tfm_spm_partition_set_signal_mask(running_partition_idx, signal_mask);
+}
+
+#endif /* TFM_PSA_API */
