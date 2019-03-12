@@ -85,16 +85,6 @@
         "name": "Secure IRQ handlers for PSA API",
         "short_name": "tfm_secure_irq_handlers_ipc",
         "output": "secure_fw/core/ipc/tfm_secure_irq_handlers_ipc.inc"
-    },
-    {
-        "name": "Secure IRQ setup commands",
-        "short_name": "tfm_secure_irq_setup_commands",
-        "output": "secure_fw/services/setup_secure_interrupts.inc"
-    },
-    {
-        "name": "Secure IRQ enable commands",
-        "short_name": "tfm_secure_irq_enable_commands",
-        "output": "secure_fw/services/enable_secure_interrupts.inc"
     }
   ]
 }

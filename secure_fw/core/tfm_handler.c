@@ -16,6 +16,9 @@
 #include "tfm_api.h"
 #include "tfm_internal.h"
 #include "tfm_memory_utils.h"
+#include "ipc/include/tfm_spm_signal_defs.h"
+#include "tfm_peripherals_def.h"
+#include "tfm_irq_list.h"
 #ifdef TFM_PSA_API
 #include <stdbool.h>
 #include "tfm_svcalls.h"
