@@ -11,11 +11,12 @@
 #include "tfm_internal.h"
 #include "tfm_api.h"
 #include "platform/include/tfm_spm_hal.h"
-#include "tfm_peripherals_def.h"
 #include "uart_stdout.h"
 #include "secure_utilities.h"
 #include "secure_fw/spm/spm_api.h"
 #include "secure_fw/include/tfm_spm_services_api.h"
+#include "ipc/include/tfm_spm_signal_defs.h"
+#include "tfm_irq_list.h"
 #ifdef TFM_PSA_API
 #include "psa_client.h"
 #include "psa_service.h"
@@ -78,6 +79,8 @@ void configure_ns_code(void)
 
 int32_t tfm_core_init(void)
 {
+    size_t i;
+
     /* Enables fault handlers */
     enable_fault_handlers();
 
@@ -106,11 +109,18 @@ int32_t tfm_core_init(void)
      * secure peripherals
      */
     nvic_interrupt_target_state_cfg();
-    #include "secure_fw/services/setup_secure_interrupts.inc"
 
-    /* Enable secure peripherals interrupts */
+    for (i = 0; i < tfm_irq_signals_count; ++i) {
+        tfm_spm_hal_set_secure_irq_priority(tfm_irq_signals[i].irq_line,
+                                            tfm_irq_signals[i].irq_priority);
+        tfm_spm_hal_set_irq_target_state_secure(tfm_irq_signals[i].irq_line);
+    }
+
     nvic_interrupt_enable();
-    #include "secure_fw/services/enable_secure_interrupts.inc"
+
+    for (i = 0; i < tfm_irq_signals_count; ++i) {
+        tfm_spm_hal_enable_irq(tfm_irq_signals[i].irq_line);
+    }
 
     tfm_scratch_area =
         (uint8_t *)&REGION_NAME(Image$$, TFM_UNPRIV_SCRATCH, $$ZI$$Base);
