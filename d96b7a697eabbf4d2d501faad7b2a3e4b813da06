@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "d37dd25b_b6aa4ca3",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-03-12T17:31:34Z",
+      "side": 1,
+      "message": "The guaranteed way to fix this is to allocate a local instance of struct t_cose_psa_crypto_hash and memcpy() into it from  struct t_cose_crypto_hash *. This has to be done in _start(), _update() and _finish(). The optimizer will probably turn the memcpy() in to a few instructions. \n\nYou have to memcpy() it back in _update(), but not in _start() or _finish().\n\nIt seems like this could also work to force alignment, but I haven\u0027t found any corroborating comments on stack overflow yet.\n    struct t_cose_crypto_hash {\n        /* Can\u0027t put the actual size here without creating dependecy on\n         * actual hash implementation, so this is a fairly large and\n         * accommodating size.\n         */\n        uint64_t bytes[8];\n    };\n\n\nI\u0027m trying to accommodate both styles of hash start/update/finish implementations here. In one style the context is just a handle/pointer and there is some allocation done internally in the hash implementation. PSA uses this style. In the other the context is all the memory needed to do the hashing and it fits on the stack. Most open source hash implementations are this style. This is kind of at the edge of what C can do.",
+      "parentUuid": "c6a1a8c8_8ae29960",
+      "range": {
+        "startLine": 22,
+        "startChar": 7,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63bf4d8b_4eff30f3",
         "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
         "patchSetId": 3
@@ -60,6 +84,30 @@
       "writtenOn": "2019-03-12T15:24:22Z",
       "side": 1,
       "message": "This tries to be a compile time assert then. For a proper implementation see: https://stackoverflow.com/questions/807244/c-compiler-asserts-how-to-implement or http://www.pixelbeat.org/programming/gcc/static_assert.html\n\nUsing a function for this is compiler and optimization level dependent. I mean the code will work as expected, but if it is really done compile time or run time depends on many factors.\n\nAlso compile-time assert shall be a generic feature and not module specific. Thus the implementation shall go into a shared header. as such I suggest addressing this in another patch-set.",
+      "range": {
+        "startLine": 33,
+        "startChar": 20,
+        "endLine": 34,
+        "endChar": 48
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0bd513a_6c481222",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-03-12T17:31:34Z",
+      "side": 1,
+      "message": "Well, that\u0027s very clever. Trick the compiler into telling the result of sizeof() at compile time using a divide by zero.\n\nPersonally, I can go either way. \n\nSince LLVM showed up and gave GCC competition, optimization has got better (so people tell me) and everyone uses on of these two,\nso optimization can be counted on. Also this error is only going to show up during debugging and it won\u0027t be that hard to find. \n\nAgreed that the clever assert is clever and useful too.",
+      "parentUuid": "63bf4d8b_4eff30f3",
       "range": {
         "startLine": 33,
         "startChar": 20,
@@ -118,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "52367817_8b0e9519",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-03-12T17:31:34Z",
+      "side": 1,
+      "message": "T_COSE_ERR_HASH_GENERAL_FAIL is what check_hash_sizes() returns on error and is the same as what is returned below for the other size check so there is no extra code for the caller.   All of this is going to get resolved during integration and bring up so it\u0027s probably not a burden. \n\nThat said, the clever assert is clever :-)",
+      "parentUuid": "50651db7_2dd76a60",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 5
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a8ea8c8_d0dbcca1",
         "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
         "patchSetId": 3
@@ -129,6 +201,30 @@
       "writtenOn": "2019-03-12T15:24:22Z",
       "side": 1,
       "message": "This might be my bad English, but where does this computing actually happen?",
+      "range": {
+        "startLine": 131,
+        "startChar": 45,
+        "endLine": 131,
+        "endChar": 77
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95534188_933f374a",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-03-12T17:31:34Z",
+      "side": 1,
+      "message": "The awkward English is correct, but this is better:\n/* No data was passed in to be hashed indicating the mode of use is\n * the computation of the size of hash. This mode is hashing is used\n * by t_cose when it is requested to compute the size of the signed\n * data it might compute, which is in turn used to compute the\n * size of a would be token. When computing the size, the size\n * like this, there is nothing to do in update()\n */",
+      "parentUuid": "9a8ea8c8_d0dbcca1",
       "range": {
         "startLine": 131,
         "startChar": 45,
@@ -187,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "fdd04e17_4f87d583",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_sign.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-03-12T17:31:34Z",
+      "side": 1,
+      "message": "Yes, this is a possibility. Replace from /* Check buffer size... */ above to \u003d attest_key.pubx_key_size; below with this one line. Also replace the lines at the end of the function x_coord-\u003eptr \u003d buf_to_hold_x_coord.ptr and x_coord-\u003elen \u003d buf_to_hold_x_coord.len; \n\nSee next comment...\n\n*x_coord \u003d q_useful_buf_copy_ptr(buf_to_hold_x_coord,\n                                 attest_key.pubx_key_key, \n                                 attest_key.pubx_key_size);",
+      "parentUuid": "388ba28a_276f6589",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 14
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9737ba24_2a3138e2",
         "filename": "lib/t_cose/src/t_cose_psa_crypto_sign.c",
         "patchSetId": 3
@@ -198,6 +318,30 @@
       "writtenOn": "2019-03-12T15:24:22Z",
       "side": 1,
       "message": "Why not UsefulBuf_CopyPtr()?",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 14
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d483eee7_8b03f456",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_sign.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-03-12T17:31:34Z",
+      "side": 1,
+      "message": "Do same for y as for x. \n\nAlso need:\n\nif(q_useful_buf_c_is_null(*x_coord) || q_useful_buf_c_is_null(*y_coord)) {\n    return T_COSE_ERR_KEY_BUFFER_SIZE;\n}",
+      "parentUuid": "9737ba24_2a3138e2",
       "range": {
         "startLine": 115,
         "startChar": 4,
