@@ -125,6 +125,8 @@ void SPM_CORE_IRQ_TEST_1_SIGNAL_TIMER_0_IRQ_isr(void)
 
     current_execution_data->timer0_triggered = 1;
 
+    psa_eoi(SPM_CORE_IRQ_TEST_1_SIGNAL_TIMER_0_IRQ);
+
     __asm("DSB");
 }
 
@@ -302,6 +304,7 @@ static void spm_irq_test_1_execute_test_scenario_ipc(psa_signal_t signal)
 
 int32_t tfm_irq_test_1_init(void)
 {
+    tfm_enable_irq(SPM_CORE_IRQ_TEST_1_SIGNAL_TIMER_0_IRQ);
 #ifdef TFM_PSA_API
     psa_signal_t signals = 0;
 

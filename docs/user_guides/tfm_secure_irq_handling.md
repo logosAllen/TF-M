@@ -72,6 +72,11 @@ If an IRQ handler is registered, TF-M will:
   the call to the function with the name manifest['irqs'][idx].signal post-fixed
   with "_isr".
 
+TF-M configures the interrupt lines to be disabled by default. Interrupts for a
+service can be enabled by the secure service by calling
+`void tfm_enable_irq(psa_signal_t irq_signal)`. The function can be called in
+the service init function.
+
 The signature of the IRQ handler in the partition must be the following:
 ``` C
 void partition_irq_handler(void);

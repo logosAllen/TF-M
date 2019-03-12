@@ -13,6 +13,7 @@
 #include "secure_utilities.h"
 #include "tfm_core.h"
 #include "tfm_api.h"
+#include "psa_service.h"
 
 /*!
  * \def __tfm_secure_gateway_attributes__
@@ -89,6 +90,9 @@ int32_t tfm_core_sfn_request(struct tfm_sfn_req_s *desc_ptr);
 void priv_irq_handler(uint32_t partition_id, uint32_t unpriv_handler);
 
 int32_t tfm_core_sfn_request_thread_mode(struct tfm_sfn_req_s *desc_ptr);
+
+void tfm_enable_irq(psa_signal_t irq_signal);
+void tfm_disable_irq(psa_signal_t irq_signal);
 
 #define TFM_CORE_IOVEC_SFN_REQUEST(id, fn, a, b, c, d) \
         return tfm_core_partition_request(id, fn, TFM_SFN_API_IOVEC, \
