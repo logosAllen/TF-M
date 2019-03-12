@@ -56,22 +56,55 @@ struct spm_partition_db_t {
     } while (0)
 #endif
 
-
-#if TFM_LVL == 1
-#define PARTITION_INIT_RUNTIME_DATA(data, partition)            \
-    do {                                                        \
-        data.partition_state      = SPM_PARTITION_STATE_UNINIT; \
-    } while (0)
-#else
-#define PARTITION_INIT_RUNTIME_DATA(data, partition)                \
-    do {                                                            \
+/* A stack frame is pushed when the execution in the partition is interrupted,
+ * and when a handler in the partition interrupts another service. So the
+ * maximal stack usage can happen in the following situation:
+ * Consider secure partition 'A'. 'A' is running, and then it is interrupted by
+ * an other partition. Then the lowest priority interrupt of 'A' is triggered.
+ * Then before the handler returns, the partition is interrupted by another
+ * partition's handler. Then before the running handler returns, the second
+ * highest interrupt of 'A' is triggered. This can go until the highest priority
+ * interrupt of 'A' is triggered, and then this last handler is interrupted. At
+ * this point the context stack looks like this:
+ *
+ * +------------+
+ * | [intr_ctx] |
+ * | [hndl_ctx] |
+ * | .          |
+ * | .          |
+ * | .          |
+ * | [intr_ctx] |
+ * | [hndl_ctx] |
+ * | [intr_ctx] |
+ * +------------+
+ * Legend:
+ *   [intr_ctx]: Frame pushed when the partition is interrupted
+ *   [hndl_ctx]: Frame pushed when the partition is handling an interrupt
+ *
+ * So the max stack size can be calculated as a function of the IRQ count of
+ * 'A':
+ * max_stack_size = intr_ctx_size + (IRQ_CNT * (intr_ctx_size + hndl_ctx))
+ */
+#define DECLARE_CONTEXT_STACK(partition)                            \
         static uint32_t ctx_stack_ptr_##partition[                  \
             (sizeof(struct interrupted_ctx_stack_frame_t) +         \
                 (TFM_PARTITION_##partition##_IRQ_COUNT) * (         \
                     sizeof(struct interrupted_ctx_stack_frame_t) +  \
                     sizeof(struct handler_ctx_stack_frame_t)        \
-            )) / sizeof(uint32_t)                                   \
-        ];                                                          \
+            )) / sizeof(uint32_t)]
+
+#if TFM_LVL == 1
+#define PARTITION_INIT_RUNTIME_DATA(data, partition)                \
+    do {                                                            \
+        DECLARE_CONTEXT_STACK(partition);                           \
+        data.partition_state      = SPM_PARTITION_STATE_UNINIT;     \
+        data.ctx_stack = ctx_stack_ptr_##partition;                 \
+        data.ctx_stack_ptr = data.ctx_stack;                        \
+    } while (0)
+#else
+#define PARTITION_INIT_RUNTIME_DATA(data, partition)                \
+    do {                                                            \
+        DECLARE_CONTEXT_STACK(partition);                           \
         data.partition_state      = SPM_PARTITION_STATE_UNINIT;     \
         /* The top of the stack is reserved for the iovec        */ \
         /* parameters of the service called. That's why in       */ \

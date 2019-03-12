@@ -207,7 +207,20 @@ uint32_t SVCHandler_main(uint32_t *svc_args, uint32_t lr, uint32_t *msp)
     case TFM_SVC_DEPRIV_RET:
         lr = tfm_core_depriv_return_handler(msp, lr);
         break;
-#ifdef TFM_PSA_API
+    case TFM_SVC_ENABLE_IRQ:
+        tfm_core_enable_irq_handler(svc_args);
+        break;
+    case TFM_SVC_DISABLE_IRQ:
+        tfm_core_disable_irq_handler(svc_args);
+        break;
+#ifndef TFM_PSA_API
+    case TFM_SVC_PSA_WAIT:
+        tfm_core_psa_wait(svc_args);
+        break;
+    case TFM_SVC_PSA_EOI:
+        tfm_core_psa_eoi(svc_args);
+        break;
+#else
     case TFM_SVC_PSA_FRAMEWORK_VERSION:
     case TFM_SVC_PSA_VERSION:
     case TFM_SVC_PSA_CONNECT:

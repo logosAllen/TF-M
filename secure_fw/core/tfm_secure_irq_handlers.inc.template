@@ -35,7 +35,9 @@ const size_t tfm_irq_signals_count = sizeof(tfm_irq_signals) /
                                      sizeof(*tfm_irq_signals);
 
 extern void priv_irq_handler_main(uint32_t partition_id,
-                                  uint32_t unpriv_handler);
+                                  uint32_t unpriv_handler,
+                                  uint32_t irq_signal,
+                                  uint32_t irq_line);
 
 /* Forward declarations of unpriv IRQ handlers*/
 {% for manifest in manifests %}
@@ -62,7 +64,13 @@ extern void {{handler.signal}}_isr(void);
         {% for handler in manifest.manifest.irqs %}
 void {{handler.tfm_irq_name}}(void)
 {
-    priv_irq_handler_main({{manifest.manifest.id}}, (uint32_t){{handler.signal}}_isr);
+            {% if handler.line_num %}
+    priv_irq_handler_main({{manifest.manifest.id}}, (uint32_t){{handler.signal}}_isr, {{handler.signal}}, {{handler.line_num}});
+            {% elif handler.line_name %}
+    priv_irq_handler_main({{manifest.manifest.id}}, (uint32_t){{handler.signal}}_isr, {{handler.signal}}, {{handler.line_name}});
+            {% else %}
+#error "Neither line_num nor line_name is provided for 'irqs' in partition {{manifest.manifest.name}}"
+            {% endif %}
 }
 
         {% endfor %}

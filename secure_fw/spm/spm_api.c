@@ -31,7 +31,9 @@ typedef enum {
  * uint32_t[] array
  */
 struct interrupted_ctx_stack_frame_t {
+#if TFM_LVL != 1
     uint32_t stack_ptr;
+#endif
     uint32_t partition_state;
 };
 
@@ -262,6 +264,7 @@ void tfm_spm_partition_set_stack(uint32_t partition_idx, uint32_t stack_ptr)
     g_spm_partition_db.partitions[partition_idx].
             runtime_data.stack_ptr = stack_ptr;
 }
+#endif
 
 void tfm_spm_partition_push_interrupted_ctx(uint32_t partition_idx)
 {
@@ -272,8 +275,9 @@ void tfm_spm_partition_push_interrupted_ctx(uint32_t partition_idx)
             runtime_data->ctx_stack_ptr;
 
     stack_frame->partition_state = runtime_data->partition_state;
+#if TFM_LVL != 1
     stack_frame->stack_ptr = runtime_data->stack_ptr;
-
+#endif
     runtime_data->ctx_stack_ptr +=
             sizeof(struct interrupted_ctx_stack_frame_t) / sizeof(uint32_t);
 
@@ -291,9 +295,10 @@ void tfm_spm_partition_pop_interrupted_ctx(uint32_t partition_idx)
                    runtime_data->ctx_stack_ptr;
     tfm_spm_partition_set_state(partition_idx, stack_frame->partition_state);
     stack_frame->partition_state = 0;
+#if TFM_LVL != 1
     tfm_spm_partition_set_stack(partition_idx, stack_frame->stack_ptr);
     stack_frame->stack_ptr = 0;
-
+#endif
 }
 
 void tfm_spm_partition_push_handler_ctx(uint32_t partition_idx)
@@ -330,7 +335,6 @@ void tfm_spm_partition_pop_handler_ctx(uint32_t partition_idx)
     stack_frame->caller_partition_idx = 0;
 
 }
-#endif
 
 void tfm_spm_partition_store_context(uint32_t partition_idx,
         uint32_t stack_ptr, uint32_t lr)
@@ -374,6 +378,13 @@ void tfm_spm_partition_set_caller_partition_idx(uint32_t partition_idx,
 {
     g_spm_partition_db.partitions[partition_idx].runtime_data.
             caller_partition_idx = caller_partition_idx;
+}
+
+void tfm_spm_partition_set_signal_mask(uint32_t partition_idx,
+                                       uint32_t signal_mask)
+{
+    g_spm_partition_db.partitions[partition_idx].runtime_data.
+            signal_mask = signal_mask;
 }
 
 void tfm_spm_partition_set_caller_client_id(uint32_t partition_idx,
