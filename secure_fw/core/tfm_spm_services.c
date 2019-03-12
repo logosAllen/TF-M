@@ -11,6 +11,7 @@
 #include "tfm_secure_api.h"
 #include "tfm_internal.h"
 #include "secure_fw/include/tfm_spm_services_api.h"
+#include "psa_service.h"
 
 uint8_t *tfm_scratch_area;
 int32_t tfm_scratch_area_size;
@@ -101,7 +102,9 @@ __attribute__((naked)) int32_t tfm_core_sfn_request(
 
 #if defined(__ARM_ARCH_8M_MAIN__)
 __attribute__((naked)) void priv_irq_handler_main(uint32_t partition_id,
-                                                  uint32_t unpriv_handler)
+                                                  uint32_t unpriv_handler,
+                                                  uint32_t irq_signal,
+                                                  uint32_t irq_line)
 {
     __ASM(
           /* Save the callee saved registers*/
@@ -131,7 +134,9 @@ __attribute__((naked)) void priv_irq_handler_main(uint32_t partition_id,
 }
 #elif defined(__ARM_ARCH_8M_BASE__)
 __attribute__((naked)) void priv_irq_handler_main(uint32_t partition_id,
-                                                  uint32_t unpriv_handler)
+                                                  uint32_t unpriv_handler,
+                                                  uint32_t irq_signal,
+                                                  uint32_t irq_line)
 {
     __ASM(
           /* Save the callee saved registers*/
@@ -241,3 +246,53 @@ int32_t tfm_core_get_boot_data(uint8_t major_type, void *ptr, uint32_t len)
         "BX     lr\n"
         : : "I" (TFM_SVC_GET_BOOT_DATA));
 }
+
+__attribute__((naked))
+void tfm_enable_irq(psa_signal_t irq_signal)
+{
+    __ASM("SVC %0\n"
+          "BX LR\n"
+          : : "I" (TFM_SVC_ENABLE_IRQ));
+}
+
+__attribute__((naked))
+void tfm_disable_irq(psa_signal_t irq_signal)
+{
+    __ASM("SVC %0\n"
+          "BX LR\n"
+          : : "I" (TFM_SVC_DISABLE_IRQ));
+}
+
+#ifndef TFM_PSA_API
+
+__attribute__((naked))
+static psa_signal_t psa_wait_internal(psa_signal_t signal_mask,
+                                      uint32_t timeout)
+{
+    __ASM("SVC %0\n"
+          "BX LR\n"
+          : : "I" (TFM_SVC_PSA_WAIT));
+}
+
+psa_signal_t psa_wait(psa_signal_t signal_mask, uint32_t timeout)
+{
+    /* FIXME: By using the 'WFI' instruction this function blocks until an
+     * interrupt happens. It is necessary to do this as the current
+     * implementation of tfm_core_psa_wait contains a busy wait, and because the
+     * wait runs with the priority of the SVC, so it cannot be interrupted.
+     * As a result this function returns after any interrupt is triggered, and
+     * not only in case the interrupt for the passed signal_mask is triggered.
+     */
+    __WFI();
+    return psa_wait_internal(signal_mask, timeout);
+}
+
+__attribute__((naked))
+void psa_eoi(psa_signal_t irq_signal)
+{
+    __ASM("SVC %0\n"
+          "BX LR\n"
+          : : "I" (TFM_SVC_PSA_EOI));
+}
+
+#endif

@@ -118,10 +118,6 @@ int32_t tfm_core_init(void)
 
     nvic_interrupt_enable();
 
-    for (i = 0; i < tfm_core_irq_signals_count; ++i) {
-        tfm_spm_hal_enable_irq(tfm_core_irq_signals[i].irq_line);
-    }
-
     tfm_scratch_area =
         (uint8_t *)&REGION_NAME(Image$$, TFM_UNPRIV_SCRATCH, $$ZI$$Base);
     tfm_scratch_area_size =
