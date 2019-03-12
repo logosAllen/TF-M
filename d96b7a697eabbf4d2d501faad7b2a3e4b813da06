@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "de19a86d_a9851660",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-03-12T18:05:10Z",
+      "side": 1,
+      "message": "The best fix would be to do a refactor. The content of t_cose_crypto_hash is configuration specific, and depends on the crypto implementation used. Thus the content of this structure shall be defined in a configuration header which is part of the implementation and thus being implementation specific. Then no casting/conversion is needed at all. This is ok as long as two crypto implementations do not have to be compatible. Bus as far as I can see there is a 1:1 mapping currently and thus we will not have two cypto implementations being used in parallel.\n\nFor now I suggest aligning the pointer before the cast. This will make the start address of the casted t_cose_psa_crypto_hash point inside of the memory area of t_cose_crypto_hash. This is ok, since the t_cose_crypto_hash size is much larger than the size of t_cose_psa_crypto_hash, so the solution is safe (but ugly). Also the content of the t_cose_crypto_hash is only used by this module, and the code can be consistent with itself. \nIn addition please create a ticket so we can do the refactor later.",
+      "parentUuid": "d37dd25b_b6aa4ca3",
+      "range": {
+        "startLine": 22,
+        "startChar": 7,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63bf4d8b_4eff30f3",
         "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
         "patchSetId": 3
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "Well, that\u0027s very clever. Trick the compiler into telling the result of sizeof() at compile time using a divide by zero.\n\nPersonally, I can go either way. \n\nSince LLVM showed up and gave GCC competition, optimization has got better (so people tell me) and everyone uses on of these two,\nso optimization can be counted on. Also this error is only going to show up during debugging and it won\u0027t be that hard to find. \n\nAgreed that the clever assert is clever and useful too.",
       "parentUuid": "63bf4d8b_4eff30f3",
+      "range": {
+        "startLine": 33,
+        "startChar": 20,
+        "endLine": 34,
+        "endChar": 48
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35fbf054_2c44caa5",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-03-12T18:05:10Z",
+      "side": 1,
+      "message": "\"and everyone uses on of these two, ...\"\nThis is a false assumption. There are many players on the embedded compiler market, and portability is a real issue.",
+      "parentUuid": "f0bd513a_6c481222",
       "range": {
         "startLine": 33,
         "startChar": 20,
@@ -178,6 +226,30 @@
       "side": 1,
       "message": "T_COSE_ERR_HASH_GENERAL_FAIL is what check_hash_sizes() returns on error and is the same as what is returned below for the other size check so there is no extra code for the caller.   All of this is going to get resolved during integration and bring up so it\u0027s probably not a burden. \n\nThat said, the clever assert is clever :-)",
       "parentUuid": "50651db7_2dd76a60",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 5
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98634386_fe32d86c",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-03-12T18:05:10Z",
+      "side": 1,
+      "message": "Yes, I know the issue is \"theoretical\" as we don\u0027t have proper error handling anyways, and also due to the reason you mentioned. I am not saying the code is misbehaving. My points are:\n - making code which works different based on non standard compiler behavior is not good. This could be both a safety and a security risk, but definitely would make getting a certification harder.\n - having to download the app to a board and to run it to detect a compile time problem is not nice. The earlier we fail the better for the developer.\n\nThat said, we are on the same page, compile time assert is what we need :)\n\nBut: I think compile time assert shall be a \"generic\" tf-m feature, and is a bit out-of-scope for this change. I suggest postponing the fix, and adding a ticket to be addressed in the future.",
+      "parentUuid": "52367817_8b0e9519",
       "range": {
         "startLine": 77,
         "startChar": 4,
