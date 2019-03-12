@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c6a1a8c8_8ae29960",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-03-12T16:46:19Z",
+      "side": 1,
+      "message": "I agree that the two structures will end up requiring a different alignment so a casting towards the type which has a more strict align requirement is unsafe. Addtionally, please note each non bit-field member of a structure object is aligned in an implementation defined manner appropriate to its type (standard 6.7.2.1). So compilers will align the struct not to the alignment of the first field, but to the strictest requirement (i.e. the largest) of all the fields in the struct.\nThis could be fixed through compiler directives to force alignment when allocating objects, but note that in case the structure contents are changed, those directive will have to be updated as well so the code will be somewhat fragile.",
+      "parentUuid": "4f89e065_f43b2f8b",
+      "range": {
+        "startLine": 22,
+        "startChar": 7,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63bf4d8b_4eff30f3",
         "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
         "patchSetId": 3
