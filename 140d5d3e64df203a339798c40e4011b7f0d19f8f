@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "defcae68_cf9cd146",
+        "filename": "interface/include/audit_wrappers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-03-12T13:16:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed9320c9_946e51a2",
+      "range": {
+        "startLine": 56,
+        "startChar": 29,
+        "endLine": 56,
+        "endChar": 32
+      },
+      "revId": "140d5d3e64df203a339798c40e4011b7f0d19f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c25570d7_a21f2072",
         "filename": "secure_fw/services/audit_logging/audit_wrappers.c",
         "patchSetId": 1
@@ -93,6 +117,30 @@
       "revId": "140d5d3e64df203a339798c40e4011b7f0d19f8f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0a5ce67_54bde27b",
+        "filename": "secure_fw/services/audit_logging/audit_wrappers.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-03-12T13:16:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d71b006f_7525c8c8",
+      "range": {
+        "startLine": 19,
+        "startChar": 30,
+        "endLine": 19,
+        "endChar": 32
+      },
+      "revId": "140d5d3e64df203a339798c40e4011b7f0d19f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
