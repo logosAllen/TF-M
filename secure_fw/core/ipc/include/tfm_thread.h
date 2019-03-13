@@ -17,7 +17,7 @@
 #define THRD_STAT_DETACH          3
 #define THRD_STAT_INVALID         4
 
-/* Security attribute - default as security */
+/* Security attribute - default as secure */
 #define THRD_ATTR_SECURE_OFFSET   16
 #define THRD_ATTR_SECURE          (0)
 #define THRD_ATTR_NON_SECURE      (1 << THRD_ATTR_SECURE_OFFSET)
@@ -35,17 +35,17 @@
 /* Thread entry function type */
 typedef void *(*tfm_thrd_func_t)(void *);
 
-/* Thread context */
-struct tfm_thrd_ctx {
-    tfm_thrd_func_t pfn;          /* entry function      */
-    void            *param;       /* entry parameter     */
-    uint8_t         *sp_base;     /* stack bottom        */
-    uint8_t         *sp_top;      /* stack top           */
-    uint32_t        prior;        /* priority            */
-    uint32_t        status;       /* status              */
+/* Thread type */
+struct tfm_thrd_t {
+    tfm_thrd_func_t pfn;           /* entry function      */
+    void            *param;        /* entry parameter     */
+    uint8_t         *sp_btm;       /* stack bottom        */
+    uint8_t         *sp_top;       /* stack top           */
+    uint32_t        prior;         /* priority            */
+    uint32_t        status;        /* status              */
 
-    struct tfm_state_context state_ctx; /* State context */
-    struct tfm_thrd_ctx *next;    /* next thread in list */
+    struct tfm_thrd_context_t ctx; /* thread context      */
+    struct tfm_thrd_t *next;       /* next thread in list */
 };
 
 /*
@@ -55,16 +55,16 @@ struct tfm_thrd_ctx {
  *  pth         -    pointer of caller provided thread context
  *  pfn         -    thread entry function
  *  param       -    thread entry function parameter
- *  sp_base     -    stack pointer base (higher address)
+ *  sp_btm      -    stack pointer bottom (start of SP and higher address)
  *  sp_top      -    stack pointer top (lower address)
  *
  * Notes :
  *  Thread contex rely on caller allocated memory; initialize members in
  *  context. This function does not insert thread into schedulable list.
  */
-void tfm_thrd_init(struct tfm_thrd_ctx *pth,
+void tfm_thrd_init(struct tfm_thrd_t *pth,
                    tfm_thrd_func_t pfn, void *param,
-                   uint8_t *sp_base, uint8_t *sp_top);
+                   uint8_t *sp_btm, uint8_t *sp_top);
 
 /* Set thread priority.
  *
@@ -76,7 +76,7 @@ void tfm_thrd_init(struct tfm_thrd_ctx *pth,
  *  Set thread priority. Priority is set to THRD_PRIOR_MEDIUM in
  *  tfm_thrd_init().
  */
-void __STATIC_INLINE tfm_thrd_priority(struct tfm_thrd_ctx *pth,
+void __STATIC_INLINE tfm_thrd_priority(struct tfm_thrd_t *pth,
                                        uint32_t prior)
 {
     pth->prior &= ~THRD_PRIOR_MASK;
@@ -93,7 +93,7 @@ void __STATIC_INLINE tfm_thrd_priority(struct tfm_thrd_ctx *pth,
  * Notes
  *  Reuse prior of thread context to shift down non-secure thread priority.
  */
-void __STATIC_INLINE tfm_thrd_secure(struct tfm_thrd_ctx *pth,
+void __STATIC_INLINE tfm_thrd_secure(struct tfm_thrd_t *pth,
                                      uint32_t attr_secure)
 {
     pth->prior &= ~THRD_ATTR_NON_SECURE;
@@ -113,7 +113,7 @@ void __STATIC_INLINE tfm_thrd_secure(struct tfm_thrd_ctx *pth,
  * Notes :
  *  Thread status is not changed if invalid status value inputed.
  */
-void tfm_thrd_set_status(struct tfm_thrd_ctx *pth, uint32_t new_status);
+void tfm_thrd_set_status(struct tfm_thrd_t *pth, uint32_t new_status);
 
 /*
  * Get thread status.
@@ -124,7 +124,7 @@ void tfm_thrd_set_status(struct tfm_thrd_ctx *pth, uint32_t new_status);
  * Return :
  *  Status of thread
  */
-uint32_t __STATIC_INLINE tfm_thrd_get_status(struct tfm_thrd_ctx *pth)
+uint32_t __STATIC_INLINE tfm_thrd_get_status(struct tfm_thrd_t *pth)
 {
     return pth->status;
 }
@@ -140,10 +140,10 @@ uint32_t __STATIC_INLINE tfm_thrd_get_status(struct tfm_thrd_ctx *pth)
  *  This API is useful for blocked syscall blocking thread. Syscall
  *  could set its return value to the caller before caller goes.
  */
-void __STATIC_INLINE tfm_thrd_set_retval(struct tfm_thrd_ctx *pth,
+void __STATIC_INLINE tfm_thrd_set_retval(struct tfm_thrd_t *pth,
                                          uint32_t retval)
 {
-    TFM_STATE_RET_VAL(&pth->state_ctx) = retval;
+    TFM_STATE_RET_VAL(&(pth->ctx)) = retval;
 }
 
 /*
@@ -159,7 +159,7 @@ void __STATIC_INLINE tfm_thrd_set_retval(struct tfm_thrd_ctx *pth,
  *  This function validates thread info. It returns error if thread info
  *  is not correct. Thread is avaliable after successful tfm_thrd_start().
  */
-uint32_t tfm_thrd_start(struct tfm_thrd_ctx *pth);
+uint32_t tfm_thrd_start(struct tfm_thrd_t *pth);
 
 /*
  * Get current running thread.
@@ -167,7 +167,7 @@ uint32_t tfm_thrd_start(struct tfm_thrd_ctx *pth);
  * Return :
  *  Current running thread context pointer.
  */
-struct tfm_thrd_ctx *tfm_thrd_curr_thread(void);
+struct tfm_thrd_t *tfm_thrd_curr_thread(void);
 
 /*
  * Get next running thread in list.
@@ -175,7 +175,7 @@ struct tfm_thrd_ctx *tfm_thrd_curr_thread(void);
  * Return :
  *  Pointer of next thread to be run.
  */
-struct tfm_thrd_ctx *tfm_thrd_next_thread(void);
+struct tfm_thrd_t *tfm_thrd_next_thread(void);
 
 /*
  * Activate a scheduling action after exception.
@@ -196,9 +196,9 @@ void tfm_thrd_activate_schedule(void);
  * Notes :
  *  This function could be called multiple times before scheduling.
  */
-void tfm_thrd_context_switch(struct tfm_state_context_ext *ctxb,
-                             struct tfm_thrd_ctx *prev,
-                             struct tfm_thrd_ctx *next);
+void tfm_thrd_context_switch(struct tfm_thrd_context_t *pctx,
+                             struct tfm_thrd_t *curr,
+                             struct tfm_thrd_t *next);
 
 /*
  * Exit current running thread.
@@ -218,6 +218,6 @@ void tfm_thrd_do_exit(void);
  *  This is a staging API. Scheduler should be called in SPM finally and
  *  this function will be obsoleted later.
  */
-void tfm_pendsv_do_schedule(struct tfm_state_context_ext *ctxb);
+void tfm_pendsv_do_schedule(struct tfm_thrd_context_t *pctx);
 
 #endif
