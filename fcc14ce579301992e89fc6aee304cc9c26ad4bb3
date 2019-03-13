@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c9347938_ae5769d6",
+        "filename": "platform/ext/target/mps2/an519/armclang/mps2_an519_s.sct",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-13T15:18:37Z",
+      "side": 1,
+      "message": "I moved the files to the unpriv section in the previous commit",
+      "parentUuid": "cab53b5a_cef5c380",
+      "range": {
+        "startLine": 145,
+        "startChar": 8,
+        "endLine": 145,
+        "endChar": 28
+      },
+      "revId": "fcc14ce579301992e89fc6aee304cc9c26ad4bb3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "834a268f_ebdfdcd8",
         "filename": "test/CMakeLists.txt",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1fc25162_45bea2a2",
+        "filename": "test/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-13T15:18:37Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "834a268f_ebdfdcd8",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 38
+      },
+      "revId": "fcc14ce579301992e89fc6aee304cc9c26ad4bb3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed713793_27ad9b01",
         "filename": "test/test_services/tfm_core_test_2/tfm_ss_core_test_2.c",
         "patchSetId": 5
@@ -59,6 +107,30 @@
       "writtenOn": "2019-03-11T14:23:13Z",
       "side": 1,
       "message": "Parenteses around this would help readability. This applies to other places in this file.",
+      "range": {
+        "startLine": 226,
+        "startChar": 8,
+        "endLine": 226,
+        "endChar": 19
+      },
+      "revId": "fcc14ce579301992e89fc6aee304cc9c26ad4bb3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "168dfe3e_3d765b18",
+        "filename": "test/test_services/tfm_core_test_2/tfm_ss_core_test_2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-13T15:18:37Z",
+      "side": 1,
+      "message": "I added parentheses",
+      "parentUuid": "ed713793_27ad9b01",
       "range": {
         "startLine": 226,
         "startChar": 8,
@@ -105,6 +177,54 @@
       "writtenOn": "2019-03-11T14:23:13Z",
       "side": 1,
       "message": "also here and in other parts of this file",
+      "range": {
+        "startLine": 92,
+        "startChar": 23,
+        "endLine": 92,
+        "endChar": 35
+      },
+      "revId": "fcc14ce579301992e89fc6aee304cc9c26ad4bb3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89a3406e_2c6ac594",
+        "filename": "test/test_services/tfm_irq_test_service_1/tfm_irq_test_service_1.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-13T15:18:37Z",
+      "side": 1,
+      "message": "Added parentheses",
+      "parentUuid": "f63ace6e_5191ced7",
+      "range": {
+        "startLine": 92,
+        "startChar": 8,
+        "endLine": 92,
+        "endChar": 19
+      },
+      "revId": "fcc14ce579301992e89fc6aee304cc9c26ad4bb3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc31bfa1_97f73d41",
+        "filename": "test/test_services/tfm_irq_test_service_1/tfm_irq_test_service_1.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-13T15:18:37Z",
+      "side": 1,
+      "message": "Added parentheses",
+      "parentUuid": "57775e87_ccb905ef",
       "range": {
         "startLine": 92,
         "startChar": 23,
