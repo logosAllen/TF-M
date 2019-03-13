@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "3d9ce8f7_c3dce286",
+        "filename": "docs/user_guides/tfm_secure_irq_handling.md",
+        "patchSetId": 13
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-03-13T14:24:21Z",
+      "side": 1,
+      "message": "I think \"ARMv8-M\" is correct.",
+      "parentUuid": "359e4338_b9cac281",
+      "range": {
+        "startLine": 3,
+        "startChar": 4,
+        "endLine": 3,
+        "endChar": 7
+      },
+      "revId": "d820e1f62b665b8889d0d1422fff21a62d3464bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "da92ab5e_3cfe39fc",
         "filename": "docs/user_guides/tfm_secure_irq_handling.md",
         "patchSetId": 13
@@ -183,6 +207,121 @@
       "revId": "d820e1f62b665b8889d0d1422fff21a62d3464bb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cecaa2b4_e15378dd",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-03-13T14:24:21Z",
+      "side": 1,
+      "message": "These rows could be aligned as above.",
+      "range": {
+        "startLine": 185,
+        "startChar": 20,
+        "endLine": 185,
+        "endChar": 21
+      },
+      "revId": "d820e1f62b665b8889d0d1422fff21a62d3464bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30e5430a_f5a52498",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-03-13T14:24:21Z",
+      "side": 1,
+      "message": "None-Secure",
+      "range": {
+        "startLine": 188,
+        "startChar": 51,
+        "endLine": 188,
+        "endChar": 61
+      },
+      "revId": "d820e1f62b665b8889d0d1422fff21a62d3464bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00ba9596_49b6113d",
+        "filename": "secure_fw/core/tfm_internal.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-03-13T14:24:21Z",
+      "side": 1,
+      "message": "too much space",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 4
+      },
+      "revId": "d820e1f62b665b8889d0d1422fff21a62d3464bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a553f45_802b83ad",
+        "filename": "secure_fw/core/tfm_internal.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-03-13T14:24:21Z",
+      "side": 1,
+      "message": "deprivileged",
+      "range": {
+        "startLine": 101,
+        "startChar": 18,
+        "endLine": 101,
+        "endChar": 29
+      },
+      "revId": "d820e1f62b665b8889d0d1422fff21a62d3464bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9dbd74b_c92d7fd3",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-03-13T14:24:21Z",
+      "side": 1,
+      "message": "\"\\return A pointer..\" or \"\\return a pointer..\"\nmight be better.",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 115,
+        "endChar": 20
+      },
+      "revId": "d820e1f62b665b8889d0d1422fff21a62d3464bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
