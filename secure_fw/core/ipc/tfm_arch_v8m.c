@@ -32,34 +32,34 @@ static void exit_zone(void)
     tfm_thrd_do_exit();
 }
 
-void tfm_initialize_context(struct tfm_state_context *ctx,
-                            uint32_t r0, uint32_t ra,
-                            uint32_t sp, uint32_t sp_limit)
+void tfm_init_thrd_context(struct tfm_thrd_context_t *ctx,
+                           uint32_t r0, uint32_t ra,
+                           uint32_t sp, uint32_t sp_limit)
 {
     /*
      * For security consideration, set unused registers into ZERO;
      * and only necessary registers are set here.
      */
-    struct tfm_state_context_base *p_ctxa =
-                            (struct tfm_state_context_base *)sp;
+    struct tfm_state_context_t *p_stat_ctx =
+                            (struct tfm_state_context_t *)sp;
 
     /*
      * Shift back SP to leave space for holding base context
      * since thread is kicked off through exception return.
      */
-    p_ctxa--;
+    p_stat_ctx--;
 
     /* Basic context is considerate at thread start.*/
-    tfm_memset(p_ctxa, 0, sizeof(*p_ctxa));
-    p_ctxa->r0 = r0;
-    p_ctxa->ra = ra;
-    p_ctxa->ra_lr = (uint32_t)exit_zone;
-    p_ctxa->xpsr = XPSR_T32;
+    tfm_memset(p_stat_ctx, 0, sizeof(*p_stat_ctx));
+    p_stat_ctx->r0 = r0;
+    p_stat_ctx->ra = ra;
+    p_stat_ctx->ra_lr = (uint32_t)exit_zone;
+    p_stat_ctx->xpsr = XPSR_T32;
 
     tfm_memset(ctx, 0, sizeof(*ctx));
-    ctx->ctxb.sp = (uint32_t)p_ctxa;
-    ctx->ctxb.sp_limit = sp_limit;
-    ctx->ctxb.lr = LR_UNPRIVILEGED;
+    ctx->sp = (uint32_t)p_stat_ctx;
+    ctx->sp_limit = sp_limit;
+    ctx->exc_ret = EXC_RETURN_UNPRIV;
 }
 
 /*

@@ -416,7 +416,7 @@ int32_t tfm_spm_send_event(struct tfm_spm_service_t *service,
 /* SPM extend functions */
 uint32_t tfm_spm_partition_get_running_partition_id_ext(void)
 {
-    struct tfm_thrd_ctx *pth = tfm_thrd_curr_thread();
+    struct tfm_thrd_t *pth = tfm_thrd_curr_thread();
     struct spm_partition_desc_t *partition;
 
     partition = TFM_GET_CONTAINER_PTR(pth, struct spm_partition_desc_t,
@@ -424,7 +424,7 @@ uint32_t tfm_spm_partition_get_running_partition_id_ext(void)
     return partition->static_data.partition_id;
 }
 
-static struct tfm_thrd_ctx *
+static struct tfm_thrd_t *
 tfm_spm_partition_get_thread_info_ext(uint32_t partition_idx)
 {
     return &g_spm_partition_db.partitions[partition_idx].sp_thrd;
@@ -549,7 +549,7 @@ void tfm_spm_init(void)
     uint32_t i, num;
     struct tfm_spm_ipc_partition_t *partition;
     struct tfm_spm_service_t *service;
-    struct tfm_thrd_ctx *pth;
+    struct tfm_thrd_t *pth;
 
     tfm_pool_init(conn_handle_pool,
                   POOL_BUFFER_SIZE(conn_handle_pool),
