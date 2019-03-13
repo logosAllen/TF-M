@@ -12,16 +12,16 @@
 #include "tfm_memory_utils.h"
 
 /* Force ZERO in case ZI(bss) clear is missing */
-static struct tfm_thrd_ctx *p_thrd_head = NULL;
-static struct tfm_thrd_ctx *p_runn_head = NULL;
-static struct tfm_thrd_ctx *p_curr_thrd = NULL;
+static struct tfm_thrd_t *p_thrd_head = NULL;
+static struct tfm_thrd_t *p_runn_head = NULL;
+static struct tfm_thrd_t *p_curr_thrd = NULL;
 
 /* Define Macro to fetch global to support future expansion (PERCPU e.g.) */
 #define LIST_HEAD   p_thrd_head
 #define RUNN_HEAD   p_runn_head
 #define CURR_THRD   p_curr_thrd
 
-static struct tfm_thrd_ctx *find_next_running_thread(struct tfm_thrd_ctx *pth)
+static struct tfm_thrd_t *find_next_running_thread(struct tfm_thrd_t *pth)
 {
     while (pth && pth->status != THRD_STAT_RUNNING) {
         pth = pth->next;
@@ -31,7 +31,7 @@ static struct tfm_thrd_ctx *find_next_running_thread(struct tfm_thrd_ctx *pth)
 }
 
 /* To get next running thread for scheduler */
-struct tfm_thrd_ctx *tfm_thrd_next_thread(void)
+struct tfm_thrd_t *tfm_thrd_next_thread(void)
 {
     /*
      * First RUNNING thread has highest priority since threads are sorted with
@@ -41,20 +41,20 @@ struct tfm_thrd_ctx *tfm_thrd_next_thread(void)
 }
 
 /* To get current thread for caller */
-struct tfm_thrd_ctx *tfm_thrd_curr_thread()
+struct tfm_thrd_t *tfm_thrd_curr_thread()
 {
     return CURR_THRD;
 }
 
 /* Insert a new thread into list by descending priority (Highest at head) */
-static void insert_by_prior(struct tfm_thrd_ctx **head,
-                            struct tfm_thrd_ctx *node)
+static void insert_by_prior(struct tfm_thrd_t **head,
+                            struct tfm_thrd_t *node)
 {
     if (*head == NULL || (node->prior <= (*head)->prior)) {
         node->next = *head;
         *head = node;
     } else {
-        struct tfm_thrd_ctx *iter = *head;
+        struct tfm_thrd_t *iter = *head;
 
         while (iter->next && (node->prior > iter->next->prior)) {
             iter = iter->next;
@@ -68,8 +68,8 @@ static void insert_by_prior(struct tfm_thrd_ctx **head,
  * Set first running thread as head to reduce enumerate
  * depth while searching for a first running thread.
  */
-static void update_running_head(struct tfm_thrd_ctx **runn,
-                                struct tfm_thrd_ctx *node)
+static void update_running_head(struct tfm_thrd_t **runn,
+                                struct tfm_thrd_t *node)
 {
     if ((node->status == THRD_STAT_RUNNING) &&
         (*runn == NULL || (node->prior < (*runn)->prior))) {
@@ -80,32 +80,32 @@ static void update_running_head(struct tfm_thrd_ctx **runn,
 }
 
 /* Set context members only. No validation here */
-void tfm_thrd_init(struct tfm_thrd_ctx *pth,
+void tfm_thrd_init(struct tfm_thrd_t *pth,
                    tfm_thrd_func_t pfn, void *param,
-                   uint8_t *sp_base, uint8_t *sp_top)
+                   uint8_t *sp_btm, uint8_t *sp_top)
 {
     pth->prior = THRD_PRIOR_MEDIUM;
     pth->status = THRD_STAT_CREATING;
     pth->pfn = pfn;
     pth->param = param;
-    pth->sp_base = sp_base;
+    pth->sp_btm = sp_btm;
     pth->sp_top = sp_top;
 }
 
-uint32_t tfm_thrd_start(struct tfm_thrd_ctx *pth)
+uint32_t tfm_thrd_start(struct tfm_thrd_t *pth)
 {
     /* Validate parameters before really start */
     if ((pth->status != THRD_STAT_CREATING) ||
         (pth->pfn == NULL)                  ||
-        (pth->sp_base == NULL)              ||
+        (pth->sp_btm == NULL)              ||
         (pth->sp_top == NULL)) {
         return THRD_ERR_INVALID_PARAM;
     }
 
     /* Thread management runs in handler mode; set context for thread mode. */
-    tfm_initialize_context(&pth->state_ctx,
-                           (uint32_t)pth->param, (uint32_t)pth->pfn,
-                           (uint32_t)pth->sp_base, (uint32_t)pth->sp_top);
+    tfm_init_thrd_context(&pth->ctx,
+                         (uint32_t)pth->param, (uint32_t)pth->pfn,
+                         (uint32_t)pth->sp_btm, (uint32_t)pth->sp_top);
 
     /* Insert a new thread with priority */
     insert_by_prior(&LIST_HEAD, pth);
@@ -116,7 +116,7 @@ uint32_t tfm_thrd_start(struct tfm_thrd_ctx *pth)
     return THRD_SUCCESS;
 }
 
-void tfm_thrd_set_status(struct tfm_thrd_ctx *pth, uint32_t new_status)
+void tfm_thrd_set_status(struct tfm_thrd_t *pth, uint32_t new_status)
 {
     TFM_ASSERT(pth != NULL && new_status < THRD_STAT_INVALID);
 
@@ -134,8 +134,8 @@ void tfm_thrd_set_status(struct tfm_thrd_ctx *pth, uint32_t new_status)
  */
 #define DUMMY_IDLE_TAG       0xDEEDDEED
 static uint8_t idle_stack[32] __attribute__((aligned(8)));
-static struct tfm_thrd_ctx idle_thread;
-static struct tfm_thrd_ctx *init_idle_thread(struct tfm_thrd_ctx *pth)
+static struct tfm_thrd_t idle_thread;
+static struct tfm_thrd_t *init_idle_thread(struct tfm_thrd_t *pth)
 {
     /*
      * IDLE thread is a thread with the lowest priority.
@@ -170,14 +170,14 @@ void tfm_thrd_do_exit(void)
     tfm_trigger_pendsv();
 }
 
-void tfm_thrd_context_switch(struct tfm_state_context_ext *ctxb,
-                             struct tfm_thrd_ctx *prev,
-                             struct tfm_thrd_ctx *next)
+void tfm_thrd_context_switch(struct tfm_thrd_context_t *pctx,
+                             struct tfm_thrd_t *curr,
+                             struct tfm_thrd_t *next)
 {
     /* Update latest context into the current thread context */
-    tfm_memcpy(&prev->state_ctx.ctxb, ctxb, sizeof(*ctxb));
+    tfm_memcpy(&curr->ctx, pctx, sizeof(*pctx));
     /* Update background context with next thread's context */
-    tfm_memcpy(ctxb, &next->state_ctx.ctxb, sizeof(next->state_ctx.ctxb));
+    tfm_memcpy(pctx, &next->ctx, sizeof(next->ctx));
     /* Set current thread indicator with next thread */
     CURR_THRD = next;
 }
@@ -187,12 +187,12 @@ void tfm_thrd_context_switch(struct tfm_state_context_ext *ctxb,
  * isolation level 1. More jobs (sandboxing e.g.) need to be done while
  * scheduling in other isolation levels.
  */
-void tfm_pendsv_do_schedule(struct tfm_state_context_ext *ctxb)
+void tfm_pendsv_do_schedule(struct tfm_thrd_context_t *pctx)
 {
-    struct tfm_thrd_ctx *pth = tfm_thrd_next_thread();
+    struct tfm_thrd_t *pth = tfm_thrd_next_thread();
 
     /* Swith context if another thread ready to run */
     if (pth && pth != CURR_THRD) {
-        tfm_thrd_context_switch(ctxb, CURR_THRD, pth);
+        tfm_thrd_context_switch(pctx, CURR_THRD, pth);
     }
 }

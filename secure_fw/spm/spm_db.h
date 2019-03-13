@@ -63,7 +63,7 @@ struct spm_partition_desc_t {
     struct tfm_spm_partition_memory_data_t memory_data;
 #endif
 #ifdef TFM_PSA_API
-    struct tfm_thrd_ctx sp_thrd;
+    struct tfm_thrd_t sp_thrd;
     /*
      * FixMe: Hard code stack is not aligned with the definition in the
      * manifest. It will use the partition stacks in the linker scripts/sct
