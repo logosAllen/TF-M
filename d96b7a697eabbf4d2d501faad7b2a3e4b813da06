@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "3efd0fc0_e9e4fc1a",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-03-13T16:33:46Z",
+      "side": 1,
+      "message": "I have an idea for a refactor that should be easy and solve it well. Rather than t_cose_crypto_hash being 128 bytes, it\u0027s this:\n\n    struct t_cose_crypto_hash {\n        union {\n            void *hash_context;\n            uint64_t hash_handle;\n        };\n        uint32_t status;\n    };\n\nThe fields in the structure are usable by the platform-specific implementation as they see fit. This will accommodate hash implementations that use a handle or context pointer. It will not accommodate hash functions that want to put the whole context inside t_cose_crypto_hash. Those types of implementation will just have to modify t_cose_crypto.h with a #include of the platform structure and modify t_cose_crypto_hash to include the structure. \n\nUnfortunately PSA hash is a bit odd in that it is really just a handle that could easily fit into the uint64_t hash_handle, but it is defined as a structure, so it probably needs to take the route of modifying t_cose_crypto.h.\n\nI will probably make this change in a new patch set as it is pretty simple.",
+      "parentUuid": "a7cac3f8_3964e000",
+      "range": {
+        "startLine": 22,
+        "startChar": 7,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63bf4d8b_4eff30f3",
         "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
         "patchSetId": 3
