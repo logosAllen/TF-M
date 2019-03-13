@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "7726e88a_aa08a171",
+        "filename": "docs/user_guides/tfm_secure_irq_handling.md",
+        "patchSetId": 13
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-13T15:32:01Z",
+      "side": 1,
+      "message": "Armv8-M seems to be the way to write it. See for example https://developer.arm.com/products/architecture/cpu-architecture/m-profile/docs/ddi0553/ai/armv8-m-architecture-reference-manual",
+      "parentUuid": "3d9ce8f7_c3dce286",
+      "range": {
+        "startLine": 3,
+        "startChar": 4,
+        "endLine": 3,
+        "endChar": 7
+      },
+      "revId": "d820e1f62b665b8889d0d1422fff21a62d3464bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "da92ab5e_3cfe39fc",
         "filename": "docs/user_guides/tfm_secure_irq_handling.md",
         "patchSetId": 13
@@ -425,6 +449,30 @@
     },
     {
       "key": {
+        "uuid": "61c92952_c253696e",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-13T15:32:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cecaa2b4_e15378dd",
+      "range": {
+        "startLine": 185,
+        "startChar": 20,
+        "endLine": 185,
+        "endChar": 21
+      },
+      "revId": "d820e1f62b665b8889d0d1422fff21a62d3464bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30e5430a_f5a52498",
         "filename": "platform/include/tfm_spm_hal.h",
         "patchSetId": 13
@@ -436,6 +484,30 @@
       "writtenOn": "2019-03-13T14:24:21Z",
       "side": 1,
       "message": "None-Secure",
+      "range": {
+        "startLine": 188,
+        "startChar": 51,
+        "endLine": 188,
+        "endChar": 61
+      },
+      "revId": "d820e1f62b665b8889d0d1422fff21a62d3464bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bbbbf3e_43b8e762",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-13T15:32:01Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "30e5430a_f5a52498",
       "range": {
         "startLine": 188,
         "startChar": 51,
@@ -494,6 +566,54 @@
     },
     {
       "key": {
+        "uuid": "e888e57d_532dc0ed",
+        "filename": "secure_fw/core/tfm_internal.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-13T15:32:01Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "3a553f45_802b83ad",
+      "range": {
+        "startLine": 101,
+        "startChar": 18,
+        "endLine": 101,
+        "endChar": 29
+      },
+      "revId": "d820e1f62b665b8889d0d1422fff21a62d3464bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9ea5d008_6849609d",
+        "filename": "secure_fw/core/tfm_internal.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-13T15:32:01Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "00ba9596_49b6113d",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 4
+      },
+      "revId": "d820e1f62b665b8889d0d1422fff21a62d3464bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9dbd74b_c92d7fd3",
         "filename": "secure_fw/core/tfm_secure_api.c",
         "patchSetId": 13
@@ -505,6 +625,30 @@
       "writtenOn": "2019-03-13T14:24:21Z",
       "side": 1,
       "message": "\"\\return A pointer..\" or \"\\return a pointer..\"\nmight be better.",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 115,
+        "endChar": 20
+      },
+      "revId": "d820e1f62b665b8889d0d1422fff21a62d3464bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "496d21fc_9f4ca824",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-13T15:32:01Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "f9dbd74b_c92d7fd3",
       "range": {
         "startLine": 115,
         "startChar": 3,
