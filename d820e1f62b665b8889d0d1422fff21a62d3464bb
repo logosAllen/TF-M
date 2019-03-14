@@ -285,6 +285,30 @@
     },
     {
       "key": {
+        "uuid": "beb7c35e_027c393d",
+        "filename": "docs/user_guides/tfm_secure_irq_handling.md",
+        "patchSetId": 13
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-14T14:52:24Z",
+      "side": 1,
+      "message": "Sounds good",
+      "parentUuid": "7a363efb_e72d1857",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 21
+      },
+      "revId": "d820e1f62b665b8889d0d1422fff21a62d3464bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "75c8bc70_58afa281",
         "filename": "docs/user_guides/tfm_secure_irq_handling.md",
         "patchSetId": 13
@@ -367,6 +391,30 @@
       "side": 1,
       "message": "The reason I haven\u0027t used NVIC_SetPriority here is that it requires the priority value to be mapped to the range allowed by  the number of priority bits implemented by the target. In contrast to this the tfm_spm_hal_set_secure_irq_priority function receives a value in the range of 0-255. When I created this patch, I thought that it is a good idea to reimplement NVIC_SetPriority in a way that it expects byte ranged priority.\n\nHowever you are right, this is very difficult to read, so I change this to quantize the priority and then call NVIC_SetPriority.",
       "parentUuid": "57eb5421_65de8de7",
+      "range": {
+        "startLine": 329,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 6
+      },
+      "revId": "d820e1f62b665b8889d0d1422fff21a62d3464bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "979c0bb6_3bab04e0",
+        "filename": "platform/ext/target/mps2/an519/spm_hal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-14T14:52:24Z",
+      "side": 1,
+      "message": "Ah thanks for the explanation. Now I realise that the old version was quite clever, but it is much easier to understand at first glance now.",
+      "parentUuid": "716fb526_f1871c22",
       "range": {
         "startLine": 329,
         "startChar": 0,
