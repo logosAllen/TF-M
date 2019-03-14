@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48c4edc2_ce47c3f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-03-14T06:15:56Z",
+      "side": 1,
+      "message": "Please add more information in the commit.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 0
+      },
+      "revId": "dd9f447e4d7721ecc691f6cb290afd1446646c35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "29da5ddc_284e6bf3",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-03-14T06:15:56Z",
+      "side": 1,
+      "message": "So, as this describes, it is impossible that the IRQ line number is 0xf0000000. But in theory, I think there is no limit to define a line number to 0xf0000000.\nOr, you can mention the max value for IRQ number in design spec.",
+      "range": {
+        "startLine": 920,
+        "startChar": 0,
+        "endLine": 921,
+        "endChar": 24
+      },
+      "revId": "dd9f447e4d7721ecc691f6cb290afd1446646c35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
