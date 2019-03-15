@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "450cde9e_de54ef9c",
+        "filename": "secure_fw/core/ipc/include/tfm_svcalls.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-03-15T07:23:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ea3d039_6706cc86",
+      "range": {
+        "startLine": 61,
+        "startChar": 32,
+        "endLine": 61,
+        "endChar": 58
+      },
+      "revId": "e88ef54c00beb074e848e85b4b14c2ffa9476709",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16c7ebfa_a9decbfd",
         "filename": "secure_fw/core/ipc/tfm_svcalls.c",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "06de5294_8613bd43",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-03-15T07:23:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16c7ebfa_a9decbfd",
+      "range": {
+        "startLine": 127,
+        "startChar": 11,
+        "endLine": 131,
+        "endChar": 28
+      },
+      "revId": "e88ef54c00beb074e848e85b4b14c2ffa9476709",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c994a8df_81dde657",
         "filename": "secure_fw/core/ipc/tfm_svcalls.c",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2019-03-14T15:30:37Z",
       "side": 1,
       "message": "This index is only valid if the value of the FPCCR_S.TS bit is 0. In case FPCCR_S.TS is 1 the stack frame will be even bigger, to hold the Additional FP context. so out_num will be available at args[42] (If I\u0027m doing my math properly).\nI would suggest to add a check for that too",
+      "range": {
+        "startLine": 136,
+        "startChar": 35,
+        "endLine": 136,
+        "endChar": 37
+      },
+      "revId": "e88ef54c00beb074e848e85b4b14c2ffa9476709",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56a2bf5d_4c9dfeb1",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-03-15T07:23:02Z",
+      "side": 1,
+      "message": "Yes, I check it. You are right!",
+      "parentUuid": "c994a8df_81dde657",
       "range": {
         "startLine": 136,
         "startChar": 35,
