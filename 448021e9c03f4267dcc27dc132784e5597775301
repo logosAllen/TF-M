@@ -22,6 +22,30 @@
       "revId": "448021e9c03f4267dcc27dc132784e5597775301",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8d4fd24_a95361f7",
+        "filename": "test/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-03-18T11:02:21Z",
+      "side": 1,
+      "message": "I got linking failure without it.",
+      "parentUuid": "b78c247d_dfe233b1",
+      "range": {
+        "startLine": 66,
+        "startChar": 99,
+        "endLine": 66,
+        "endChar": 127
+      },
+      "revId": "448021e9c03f4267dcc27dc132784e5597775301",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
