@@ -6,6 +6,7 @@
  */
 
 #include <stdio.h>
+#include <stdbool.h>
 #include "region_defs.h"
 #include "tfm_core.h"
 #include "tfm_internal.h"
@@ -22,6 +23,7 @@
 #include "tfm_wait.h"
 #include "tfm_message_queue.h"
 #include "tfm_spm.h"
+#include "tfm_utils.h"
 #endif
 
 /*
@@ -180,9 +182,6 @@ int main(void)
     tfm_spm_partition_set_state(TFM_SP_CORE_ID, SPM_PARTITION_STATE_CLOSED);
     tfm_spm_partition_set_state(TFM_SP_NON_SECURE_ID,
                                 SPM_PARTITION_STATE_RUNNING);
-#else
-        tfm_spm_init();
-#endif
 
     /* Prioritise secure exceptions to avoid NS being able to pre-empt secure
      * SVC or SecureFault
@@ -195,4 +194,12 @@ int main(void)
 #endif
 
     jump_to_ns_code();
+#else
+    /* Prioritise secure exceptions to avoid NS being able to pre-empt secure
+     * SVC or SecureFault
+     */
+    tfm_core_set_secure_exception_priorities();
+
+    tfm_spm_init();
+#endif
 }
