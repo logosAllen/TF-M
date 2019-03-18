@@ -145,6 +145,30 @@
     },
     {
       "key": {
+        "uuid": "224cd8fa_321f5933",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-03-18T11:02:05Z",
+      "side": 1,
+      "message": "Could you upload this refactor in a new patch set to this change?",
+      "parentUuid": "3efd0fc0_e9e4fc1a",
+      "range": {
+        "startLine": 22,
+        "startChar": 7,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63bf4d8b_4eff30f3",
         "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
         "patchSetId": 3
@@ -263,6 +287,30 @@
     },
     {
       "key": {
+        "uuid": "faf0e831_aeab5414",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-03-18T11:02:05Z",
+      "side": 1,
+      "message": "Fixed in next PS.",
+      "parentUuid": "b07d6acf_cfdfe54e",
+      "range": {
+        "startLine": 36,
+        "startChar": 48,
+        "endLine": 36,
+        "endChar": 50
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50651db7_2dd76a60",
         "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
         "patchSetId": 3
@@ -334,6 +382,30 @@
     },
     {
       "key": {
+        "uuid": "82b68ccc_3ec3928b",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-03-18T11:02:05Z",
+      "side": 1,
+      "message": "I created a ticket to track the issue:\nhttps://developer.trustedfirmware.org/T282",
+      "parentUuid": "98634386_fe32d86c",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 5
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a8ea8c8_d0dbcca1",
         "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
         "patchSetId": 3
@@ -381,6 +453,30 @@
     },
     {
       "key": {
+        "uuid": "9bb1143a_6c27996d",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-03-18T11:02:05Z",
+      "side": 1,
+      "message": "I updated the comment with Laurence suggestion. Fixed in next PS",
+      "parentUuid": "95534188_933f374a",
+      "range": {
+        "startLine": 131,
+        "startChar": 45,
+        "endLine": 131,
+        "endChar": 77
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7df85ead_5634608e",
         "filename": "lib/t_cose/src/t_cose_psa_crypto_sign.c",
         "patchSetId": 3
@@ -392,6 +488,30 @@
       "writtenOn": "2019-03-12T15:24:22Z",
       "side": 1,
       "message": "This is quite an amount to be allocated from the stack. If this code is not re-entrant, you could add static.",
+      "range": {
+        "startLine": 79,
+        "startChar": 21,
+        "endLine": 79,
+        "endChar": 39
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f230d620_3f82fbc6",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_sign.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-03-18T11:02:05Z",
+      "side": 1,
+      "message": "Isn\u0027t better to allocate it on the stack than increase the data section of the secure code? Either way the final memory usage is the same amount.",
+      "parentUuid": "7df85ead_5634608e",
       "range": {
         "startLine": 79,
         "startChar": 21,
@@ -451,6 +571,30 @@
     },
     {
       "key": {
+        "uuid": "bd67a6ee_c7533891",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_sign.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-03-18T11:02:05Z",
+      "side": 1,
+      "message": "Both way could work, I would leave as it is.",
+      "parentUuid": "fdd04e17_4f87d583",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 14
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9737ba24_2a3138e2",
         "filename": "lib/t_cose/src/t_cose_psa_crypto_sign.c",
         "patchSetId": 3
@@ -486,6 +630,30 @@
       "side": 1,
       "message": "Do same for y as for x. \n\nAlso need:\n\nif(q_useful_buf_c_is_null(*x_coord) || q_useful_buf_c_is_null(*y_coord)) {\n    return T_COSE_ERR_KEY_BUFFER_SIZE;\n}",
       "parentUuid": "9737ba24_2a3138e2",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 14
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9039716e_cd835ac5",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_sign.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-03-18T11:02:05Z",
+      "side": 1,
+      "message": "Both way could work, I would leave as it is.",
+      "parentUuid": "d483eee7_8b03f456",
       "range": {
         "startLine": 115,
         "startChar": 4,
