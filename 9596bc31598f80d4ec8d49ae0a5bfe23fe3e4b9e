@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "50a101bb_24678dad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-03-18T19:05:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9fbe395_0ef2f6ab",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 27
+      },
+      "revId": "9596bc31598f80d4ec8d49ae0a5bfe23fe3e4b9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5cf01c50_ab32b407",
         "filename": "lib/ext/qcbor/inc/q_useful_buf.h",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "9f8dd2a9_3b3dc80b",
+        "filename": "lib/ext/qcbor/inc/q_useful_buf.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-03-18T19:05:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cf01c50_ab32b407",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 4
+      },
+      "revId": "9596bc31598f80d4ec8d49ae0a5bfe23fe3e4b9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8178ff09_da35e9a1",
         "filename": "test/suites/attestation/attest_token_test.c",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2019-03-11T16:46:19Z",
       "side": 1,
       "message": "80 char",
+      "range": {
+        "startLine": 285,
+        "startChar": 68,
+        "endLine": 285,
+        "endChar": 84
+      },
+      "revId": "9596bc31598f80d4ec8d49ae0a5bfe23fe3e4b9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "006bfd2c_ee7ffe45",
+        "filename": "test/suites/attestation/attest_token_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2019-03-18T19:05:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8178ff09_da35e9a1",
       "range": {
         "startLine": 285,
         "startChar": 68,
