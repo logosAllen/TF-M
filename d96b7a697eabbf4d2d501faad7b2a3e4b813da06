@@ -217,6 +217,30 @@
     },
     {
       "key": {
+        "uuid": "87f50a8d_861c146d",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-03-19T20:30:20Z",
+      "side": 1,
+      "message": "Ok.",
+      "parentUuid": "5c0616f3_f21729d0",
+      "range": {
+        "startLine": 22,
+        "startChar": 7,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63bf4d8b_4eff30f3",
         "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
         "patchSetId": 3
@@ -454,6 +478,30 @@
     },
     {
       "key": {
+        "uuid": "8700e2df_34524af7",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-03-19T20:30:20Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "82b68ccc_3ec3928b",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 5
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a8ea8c8_d0dbcca1",
         "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
         "patchSetId": 3
@@ -560,6 +608,30 @@
       "side": 1,
       "message": "Isn\u0027t better to allocate it on the stack than increase the data section of the secure code? Either way the final memory usage is the same amount.",
       "parentUuid": "7df85ead_5634608e",
+      "range": {
+        "startLine": 79,
+        "startChar": 21,
+        "endLine": 79,
+        "endChar": 39
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4564be84_5c9c133a",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_sign.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-03-19T20:30:20Z",
+      "side": 1,
+      "message": "Well if there is an RTOS then usually each task has it\u0027t own stack and thus this amount may be multiplyed. Also calculating stack usage is much more difficult. If you run out of data space, you get a linker error. If you run out of stack, you get a crash and possibly hours of debugging.",
+      "parentUuid": "f230d620_3f82fbc6",
       "range": {
         "startLine": 79,
         "startChar": 21,
@@ -726,6 +798,30 @@
       "side": 1,
       "message": "Both way could work, I would leave as it is.",
       "parentUuid": "d483eee7_8b03f456",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 14
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa77c75f_7b43136e",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_sign.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-03-19T20:30:20Z",
+      "side": 1,
+      "message": "This is like duplicating functionality to manipulate class member variable with non class member function where a class member function exists for the same purpose. Unfortunately C does not have language elements for enforcing such things.\nOf course the code behaves correctly this way, but this is not nice.",
+      "parentUuid": "9039716e_cd835ac5",
       "range": {
         "startLine": 115,
         "startChar": 4,
