@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7f6836aa_d3be9947",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-03-19T04:42:57Z",
+      "side": 1,
+      "message": "The \"service-\u003epartition-\u003esignals\" and \"service-\u003epartition-\u003esignal_mask\" are at same level, so in theory they should be:\n\n   \u0026service-\u003epartition-\u003esignal_event,\n    servcie-\u003epartition-\u003esignals \u0026\n    service-\u003epartition-\u003esignal_mask\n\nBut these three words has same starting \u0027service-\u003e....\u0027, this alignment looks like they are at same level but actually not. In this case we shift last two item with more TABs.",
+      "parentUuid": "6dd6a1e8_7d29d842",
+      "range": {
+        "startLine": 408,
+        "startChar": 18,
+        "endLine": 408,
+        "endChar": 23
+      },
+      "revId": "d26a276a02623d4b6a0da73401b774652af811f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81f9e198_f388bd78",
         "filename": "secure_fw/core/ipc/tfm_wait.c",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5b59f742_381bf8cb",
+        "filename": "secure_fw/core/ipc/tfm_wait.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-03-19T04:42:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "81f9e198_f388bd78",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 21
+      },
+      "revId": "d26a276a02623d4b6a0da73401b774652af811f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "686f3168_abc4586c",
         "filename": "secure_fw/core/ipc/tfm_wait.c",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2019-03-18T06:22:42Z",
       "side": 1,
       "message": "It should be unused anymore, please remove it.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 25
+      },
+      "revId": "d26a276a02623d4b6a0da73401b774652af811f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ac1b26d3_5805c152",
+        "filename": "secure_fw/core/ipc/tfm_wait.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-03-19T04:42:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "686f3168_abc4586c",
       "range": {
         "startLine": 9,
         "startChar": 0,
