@@ -22,6 +22,8 @@ enum tfm_nv_counter_t {
     PLAT_NV_COUNTER_0 = 0,
     PLAT_NV_COUNTER_1,
     PLAT_NV_COUNTER_2,
+    PLAT_NV_COUNTER_3,
+    PLAT_NV_COUNTER_MAX
 };
 
 #ifdef __cplusplus
