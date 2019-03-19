@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55e2ba4c_cbe9abd0",
+        "filename": "lib/t_cose/src/t_cose_crypto.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-03-19T09:18:06Z",
+      "side": 1,
+      "message": "A possible way to remove the need to modify this file could be to include a header file with a standard name. Something like \"t_cose_crypto_config.h\". Then either the complete t_cose_crypto_hash type could be defined in that header, or if it is needed to be enforced to be a struct, then a macro can be used to define the structure body. This file would look like:\nstruct t_cose_crypto_hash {\n  T_COSE_CRYPTO_HASH_BODY\n};\n\nAnd in the config header:\n#define T_COSE_CRYPTO_HASH_BODY union { \\\n        void    *ptr; \\\n        uint64_t handle; \\\n    } context; \\\n    int64_t status\nor \n\n#include \"sha256.h\"\n#define T_COSE_CRYPTO_HASH_BODY SHA256_CTX context\n\nThen the build system can control with proper include path configuration which implementation specific header is used. Also this could handle future conflicts between different crypto implementations needing different hash context.",
+      "range": {
+        "startLine": 320,
+        "startChar": 23,
+        "endLine": 322,
+        "endChar": 37
+      },
+      "revId": "7781e26182668df06bed6fc0c04b238297f85336",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6077470_007401d0",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-03-19T09:18:06Z",
+      "side": 1,
+      "message": "There are some white-space issues. Please fix them.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 4
+      },
+      "revId": "7781e26182668df06bed6fc0c04b238297f85336",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
