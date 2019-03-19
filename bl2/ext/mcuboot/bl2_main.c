@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2012-2014 Wind River Systems, Inc.
- * Copyright (c) 2017-2018 Arm Limited.
+ * Copyright (c) 2017-2019 Arm Limited.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -85,6 +85,9 @@ static void do_boot(struct boot_rsp *rsp)
 
     stdio_uninit();
 
+    /* Set Main Stack Pointer Limit register to default value. */
+    __set_MSPLIM(0);
+
     __set_MSP(vt->msp);
     __DSB();
     __ISB();
@@ -96,6 +99,11 @@ int main(void)
 {
     struct boot_rsp rsp;
     int rc;
+
+    extern uint32_t Image$$ARM_LIB_STACK$$ZI$$Base;
+    uint32_t msp_stack_bottom = (uint32_t)&Image$$ARM_LIB_STACK$$ZI$$Base;
+
+    __set_MSPLIM(msp_stack_bottom);
 
     stdio_init();
 
