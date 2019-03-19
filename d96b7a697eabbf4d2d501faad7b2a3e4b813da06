@@ -193,6 +193,30 @@
     },
     {
       "key": {
+        "uuid": "5c0616f3_f21729d0",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-03-19T09:31:55Z",
+      "side": 1,
+      "message": "The fix of this issue is handled out of scope of this change:\nhttps://developer.trustedfirmware.org/T285\n\nRefactor of crypto_hash layer is addressed in a new change:\nhttps://review.trustedfirmware.org/#/c/trusted-firmware-m/+/722/",
+      "parentUuid": "9663d3e3_dff7fdb4",
+      "range": {
+        "startLine": 22,
+        "startChar": 7,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63bf4d8b_4eff30f3",
         "filename": "lib/t_cose/src/t_cose_psa_crypto_hash.c",
         "patchSetId": 3
