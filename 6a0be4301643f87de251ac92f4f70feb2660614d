@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94c75e17_70f3a004",
+        "filename": "platform/ext/target/musca_b1/tfm_platform_system.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-19T14:29:15Z",
+      "side": 1,
+      "message": "Shouldn\u0027t interrupts be disabled before doing this?",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 31
+      },
+      "revId": "6a0be4301643f87de251ac92f4f70feb2660614d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
