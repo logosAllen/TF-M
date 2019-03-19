@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2019, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -22,6 +22,7 @@ enum tfm_nv_counter_t {
     TFM_SST_NV_COUNTER_1 = 0,
     TFM_SST_NV_COUNTER_2,
     TFM_SST_NV_COUNTER_3,
+    TFM_BOOT_NV_COUNTER_1,
 };
 
 #ifdef __cplusplus
