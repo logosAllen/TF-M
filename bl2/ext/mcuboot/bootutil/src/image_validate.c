@@ -33,6 +33,7 @@
 #include "bootutil/image.h"
 #include "bootutil/sha256.h"
 #include "bootutil/sign_key.h"
+#include "security_cnt.h"
 
 #ifdef MCUBOOT_SIGN_RSA
 #include "mbedtls/rsa.h"
@@ -324,5 +325,124 @@ bootutil_img_validate(struct image_header *hdr, const struct flash_area *fap,
     }
 #endif
 
+    return 0;
+}
+
+/**
+ * Reads the value of an image's security counter.
+ *
+ * @param hdr           Pointer to the image header structure.
+ * @param fap           Pointer to a description structure of the image's
+ *                      flash area.
+ * @param security_cnt  Pointer to store the security counter value.
+ *
+ * @return              0 on success; nonzero on failure.
+ */
+int32_t
+bootutil_get_img_security_cnt(struct image_header *hdr,
+                              const struct flash_area *fap,
+                              uint32_t *img_security_cnt)
+{
+    struct image_tlv_info info;
+    struct image_tlv tlv;
+    uint32_t off;
+    uint32_t end;
+    uint32_t found = 0;
+    int32_t rc;
+
+    /* The TLVs come after the image. */
+    off = hdr->ih_hdr_size + hdr->ih_img_size;
+
+    /* The TLV area always starts with an image_tlv_info structure. */
+    rc = flash_area_read(fap, off, &info, sizeof(info));
+    if (rc != 0) {
+        return BOOT_EFLASH;
+    }
+
+    if (info.it_magic != IMAGE_TLV_INFO_MAGIC) {
+        return -1;
+    }
+
+    /* The security counter TLV is in the protected part of the TLV area. */
+    if (hdr->ih_protect_tlv_size != 0) {
+        end = off + (uint32_t)hdr->ih_protect_tlv_size;
+        off += sizeof(info);
+
+        /* Traverse through the protected TLV area to find the
+         * security counter TLV.
+         */
+        for (; off < end; off += sizeof(tlv) + tlv.it_len) {
+            rc = flash_area_read(fap, off, &tlv, sizeof(tlv));
+            if (rc != 0) {
+                return BOOT_EFLASH;
+            }
+
+            if (tlv.it_type == IMAGE_TLV_SEC_CNT) {
+
+                if (tlv.it_len != sizeof(*img_security_cnt)) {
+                    /* Security counter is not valid. */
+                    break;
+                }
+
+                rc = flash_area_read(fap, off + sizeof(tlv),
+                                     img_security_cnt, tlv.it_len);
+                if (rc != 0) {
+                    return BOOT_EFLASH;
+                }
+
+                /* Security counter has been found. */
+                found = 1;
+                break;
+            }
+        }
+
+        rc = (found) ? 0 : -1;
+    } else {
+        rc = -1;
+    }
+
+    return rc;
+}
+
+/**
+ * Verifies the image's security counter.  It reads the image's security counter
+ * value and compares it against the stored security counter. The verification
+ * is successful if its value is equal or greater than the stored one.
+ *
+ * @param hdr           Pointer to the image header structure.
+ * @param fap           Pointer to a description structure of the image's
+ *                      flash area.
+ *
+ * @return              0 on success; nonzero on failure.
+ */
+int32_t
+bootutil_verify_img_security_cnt(struct image_header *hdr,
+                                 const struct flash_area *fap)
+{
+    uint32_t img_security_cnt;
+    uint32_t security_cnt;
+    int32_t rc;
+
+    rc = security_counter_init();
+    if (rc != 0) {
+        return rc;
+    }
+
+    rc = bootutil_get_img_security_cnt(hdr, fap, &img_security_cnt);
+    if (rc != 0) {
+        return rc;
+    }
+
+    rc = security_counter_get(&security_cnt);
+    if (rc != 0) {
+        return rc;
+    }
+
+    if (img_security_cnt < security_cnt) {
+        /* The image's security counter is not accepted. */
+        return -1;
+    }
+
+    /* The image's security counter has been successfully verified. */
     return 0;
 }

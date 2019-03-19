@@ -41,6 +41,7 @@
 #include "bootutil_priv.h"
 #include "bl2/include/tfm_boot_status.h"
 #include "bl2/include/boot_record.h"
+#include "security_cnt.h"
 
 #define BOOT_LOG_LEVEL BOOT_LOG_LEVEL_INFO
 #include "bootutil/bootutil_log.h"
@@ -260,8 +261,8 @@ boot_read_sectors(void)
     return 0;
 }
 
-/*
- * Validate image hash/signature in a slot.
+/**
+ * Validate image hash/signature and security counter in a slot.
  */
 static int
 boot_image_check(struct image_header *hdr, const struct flash_area *fap)
@@ -272,6 +273,11 @@ boot_image_check(struct image_header *hdr, const struct flash_area *fap)
                               NULL, 0, NULL)) {
         return BOOT_EBADIMAGE;
     }
+
+    if (bootutil_verify_img_security_cnt(hdr, fap)) {
+        return BOOT_EBADIMAGE;
+    }
+
     return 0;
 }
 
@@ -306,8 +312,8 @@ boot_validate_slot(int slot)
         return -1;
     }
 
-    if ((hdr->ih_magic != IMAGE_MAGIC ||
-        boot_image_check(hdr, fap) != 0)) {
+    if ((hdr->ih_magic != IMAGE_MAGIC) ||
+        (boot_image_check(hdr, fap) != 0)) {
         if (slot != 0) {
             rc = flash_area_erase(fap, 0, fap->fa_size);
             if(rc != 0) {
@@ -327,6 +333,46 @@ boot_validate_slot(int slot)
 
     /* Image in slot 1 is valid. */
     return 0;
+}
+
+/**
+ * Updates the security counter with the image's security counter value which
+ * resides in the given slot.  Reads the security counter value of the image
+ * and updates the security counter if its value is less than the image's.
+ *
+ * @param slot      Slot number of the image.
+ *
+ * @return          0 on success; nonzero on failure.
+ */
+static int
+boot_update_security_counter(int slot)
+{
+    const struct flash_area *fap;
+    struct image_header *hdr;
+    uint32_t img_security_cnt;
+    int rc;
+
+    rc = flash_area_open(flash_area_id_from_image_slot(slot), &fap);
+    if (rc != 0) {
+        rc = BOOT_EFLASH;
+        goto done;
+    }
+
+    hdr = boot_img_hdr(&boot_data, slot);
+
+    rc = bootutil_get_img_security_cnt(hdr, fap, &img_security_cnt);
+    if (rc != 0) {
+        goto done;
+    }
+
+    rc = security_counter_update(img_security_cnt);
+    if (rc != 0) {
+        goto done;
+    }
+
+done:
+    flash_area_close(fap);
+    return rc;
 }
 
 #if !defined(MCUBOOT_NO_SWAP) && !defined(MCUBOOT_OVERWRITE_ONLY)
@@ -1459,6 +1505,26 @@ boot_go(struct boot_rsp *rsp)
     }
 #endif /* MCUBOOT_VALIDATE_SLOT0 */
 
+    /* Update the security counter with the new image's security
+     * counter value if an image upgrade has happened. The counter must not
+     * be updated if the swap type is BOOT_SWAP_TYPE_TEST to avoid the
+     * prevention of a revert. In case of BOOT_SWAP_TYPE_TEST the security
+     * counter must be updated at runtime after the image has marked
+     * itself as "OK".
+     *
+     * When an overwrite-based image upgrade has happened the security counter
+     * must be updated after the successful validation of the new image.
+     */
+#ifndef MCUBOOT_OVERWRITE_ONLY
+    if (swap_type == BOOT_SWAP_TYPE_PERM) {
+#else
+    if ((swap_type != BOOT_SWAP_TYPE_NONE) &&
+        (swap_type != BOOT_SWAP_TYPE_FAIL)) {
+#endif
+        rc = boot_update_security_counter(0);
+        assert(rc == 0);
+    }
+
     /* Always boot from the primary slot. */
     rsp->br_flash_dev_id = boot_img_fa_device_id(&boot_data, 0);
     rsp->br_image_off = boot_img_slot_off(&boot_data, 0);
@@ -1746,6 +1812,12 @@ boot_go(struct boot_rsp *rsp)
         /* The slot variable now refers to the newest image's slot in flash */
         newest_image_header = boot_img_hdr(&boot_data, slot);
 
+        /* Update the security counter with the newest image's security
+         * counter value.
+         */
+        rc = boot_update_security_counter(slot);
+        assert(rc == 0);
+
         #ifdef MCUBOOT_RAM_LOADING
         if (newest_image_header->ih_flags & IMAGE_F_RAM_LOAD) {
             /* Copy image to the load address from where it
@@ -1788,6 +1860,7 @@ boot_go(struct boot_rsp *rsp)
     } else {
         /* No candidate image available */
         rc = BOOT_EBADIMAGE;
+        goto out;
     }
 
     /* Save boot status to shared memory area */
