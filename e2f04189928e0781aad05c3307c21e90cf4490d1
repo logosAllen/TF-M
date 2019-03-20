@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4787547c_0c74d80b",
+        "filename": "docs/user_guides/tfm_secure_boot.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-03-20T02:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ffa98fb_79ba82e7",
+      "range": {
+        "startLine": 365,
+        "startChar": 15,
+        "endLine": 365,
+        "endChar": 19
+      },
+      "revId": "e2f04189928e0781aad05c3307c21e90cf4490d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca28553b_ae62d842",
         "filename": "docs/user_guides/tfm_user_guide.md",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "e2f04189928e0781aad05c3307c21e90cf4490d1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c850400f_5f7f6d19",
+        "filename": "docs/user_guides/tfm_user_guide.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-03-20T02:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca28553b_ae62d842",
+      "range": {
+        "startLine": 284,
+        "startChar": 15,
+        "endLine": 284,
+        "endChar": 26
+      },
+      "revId": "e2f04189928e0781aad05c3307c21e90cf4490d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
