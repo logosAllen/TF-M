@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2019, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -39,3 +39,18 @@ enum tfm_platform_err_t platform_sp_system_reset(void)
 
     return TFM_PLATFORM_ERR_SUCCESS;
 }
+
+enum tfm_platform_err_t
+platform_sp_pin_service(const psa_invec  *in_vec,  uint32_t num_invec,
+                        psa_outvec *out_vec, uint32_t num_outvec)
+{
+    /* Check if SPM allows the service */
+    if (tfm_spm_request_reset_vote() != 0) {
+        return TFM_PLATFORM_ERR_SYSTEM_ERROR;
+    }
+
+    tfm_platform_hal_pin_service(in_vec, num_invec, out_vec, num_outvec);
+
+    return TFM_PLATFORM_ERR_SUCCESS;
+}
+
