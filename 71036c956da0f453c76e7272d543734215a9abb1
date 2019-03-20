@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "754339b8_635282ab",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-20T13:03:21Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "beb5f023_1d344811",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 33
+      },
+      "revId": "71036c956da0f453c76e7272d543734215a9abb1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "438bac4d_7136343c",
         "filename": "secure_fw/core/tfm_secure_api.c",
         "patchSetId": 16
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "571de1cb_dd20fbef",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-20T13:03:21Z",
+      "side": 1,
+      "message": "You are right, I rephrased it",
+      "parentUuid": "438bac4d_7136343c",
+      "range": {
+        "startLine": 125,
+        "startChar": 30,
+        "endLine": 125,
+        "endChar": 36
+      },
+      "revId": "71036c956da0f453c76e7272d543734215a9abb1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3df19486_8400eb7a",
         "filename": "secure_fw/core/tfm_secure_api.c",
         "patchSetId": 16
@@ -59,6 +107,30 @@
       "writtenOn": "2019-03-19T07:40:28Z",
       "side": 1,
       "message": "\"start address\" would perhaps be a more generic term",
+      "range": {
+        "startLine": 127,
+        "startChar": 12,
+        "endLine": 127,
+        "endChar": 15
+      },
+      "revId": "71036c956da0f453c76e7272d543734215a9abb1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6013ef66_02a0c991",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-20T13:03:21Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "3df19486_8400eb7a",
       "range": {
         "startLine": 127,
         "startChar": 12,
