@@ -214,6 +214,7 @@ static psa_status_t spm_core_test_2_prepare_test_scenario_internal(
     case IRQ_TEST_SCENARIO_1:
     case IRQ_TEST_SCENARIO_2:
     case IRQ_TEST_SCENARIO_3:
+    case IRQ_TEST_SCENARIO_4:
         /* No action is necessary*/
         break;
     default:
@@ -261,6 +262,7 @@ static psa_status_t spm_core_test_2_execute_test_scenario_internal(
         }
         break;
     case IRQ_TEST_SCENARIO_3:
+    case IRQ_TEST_SCENARIO_4:
         /* No action is necessary*/
         break;
     default:
