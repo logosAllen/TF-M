@@ -567,3 +567,37 @@ void tfm_spm_init(void)
     /* All thread inited.... trigger scheduler */
     tfm_thrd_activate_schedule();
 }
+
+void tfm_pendsv_do_schedule(struct tfm_state_context_ext *ctxb)
+{
+#if TFM_LVL == 2
+    CONTROL_Type ctrl;
+    struct spm_partition_desc_t *p_next_partition, *p_curr_partition;
+#endif
+    struct tfm_thrd_ctx *pth_next = tfm_thrd_next_thread();
+    struct tfm_thrd_ctx *pth_curr = tfm_thrd_curr_thread();
+
+    if (pth_curr != pth_next) {
+#if TFM_LVL == 2
+        p_next_partition = TFM_GET_CONTAINER_PTR(pth_next,
+                                                 struct spm_partition_desc_t,
+                                                 sp_thrd);
+        p_curr_partition = TFM_GET_CONTAINER_PTR(pth_curr,
+                                                 struct spm_partition_desc_t,
+                                                 sp_thrd);
+
+        ctrl.w = __get_CONTROL();
+
+        if (p_next_partition->static_data.partition_flags &
+            SPM_PART_FLAG_PSA_ROT) {
+            ctrl.b.nPRIV = 0;
+        } else {
+            ctrl.b.nPRIV = 1;
+        }
+        __set_CONTROL(ctrl.w);
+        __DSB();
+        __ISB();
+#endif
+        tfm_thrd_context_switch(ctxb, pth_curr, pth_next);
+    }
+}
