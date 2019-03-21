@@ -37,6 +37,7 @@ uint32_t spm_irq_test_1_prepare_test_scenario_internal(
     case IRQ_TEST_SCENARIO_1:
     case IRQ_TEST_SCENARIO_2:
     case IRQ_TEST_SCENARIO_3:
+    case IRQ_TEST_SCENARIO_4:
         if (!tfm_plat_test_timer_is_initialized()) {
             tfm_plat_test_timer_init();
         }
@@ -57,6 +58,7 @@ uint32_t spm_irq_test_1_execute_test_scenario(
 {
     enum irq_test_scenario_t irq_test_scenario =
             (enum irq_test_scenario_t) *(uint32_t *)in_vec[0].base;
+    psa_signal_t signals = 0;
 
     if (irq_test_scenario != current_scenario) {
         return CORE_TEST_ERRNO_INVALID_PARAMETER;
@@ -77,6 +79,19 @@ uint32_t spm_irq_test_1_execute_test_scenario(
             /* Wait for the timer to be triggered */
             ;
         }
+        break;
+    case IRQ_TEST_SCENARIO_4:
+        if (current_execution_data->timer0_triggered) {
+            return CORE_TEST_ERRNO_TEST_FAULT;
+        }
+        while ((signals & SPM_CORE_IRQ_TEST_1_SIGNAL_TIMER_0_IRQ) == 0) {
+            signals = psa_wait(SPM_CORE_IRQ_TEST_1_SIGNAL_TIMER_0_IRQ,
+                               PSA_BLOCK);
+        }
+        if (!current_execution_data->timer0_triggered) {
+            return CORE_TEST_ERRNO_TEST_FAULT;
+        }
+        psa_eoi(SPM_CORE_IRQ_TEST_1_SIGNAL_TIMER_0_IRQ);
         break;
     default:
         return CORE_TEST_ERRNO_INVALID_PARAMETER;
@@ -125,7 +140,26 @@ void SPM_CORE_IRQ_TEST_1_SIGNAL_TIMER_0_IRQ_isr(void)
 
     current_execution_data->timer0_triggered = 1;
 
-    psa_eoi(SPM_CORE_IRQ_TEST_1_SIGNAL_TIMER_0_IRQ);
+    switch (current_scenario) {
+    case IRQ_TEST_SCENARIO_NONE:
+        while (1) {
+            /* This should never happen */;
+        }
+        break;
+    case IRQ_TEST_SCENARIO_1:
+    case IRQ_TEST_SCENARIO_2:
+    case IRQ_TEST_SCENARIO_3:
+        psa_eoi(SPM_CORE_IRQ_TEST_1_SIGNAL_TIMER_0_IRQ);
+        break;
+    case IRQ_TEST_SCENARIO_4:
+        /* nothing to do*/
+        break;
+    default:
+        while (1) {
+            /* This should never happen */;
+        }
+        break;
+    }
 
     __asm("DSB");
 }
@@ -177,7 +211,7 @@ void TIMER_0_isr_ipc(void)
         break;
     case IRQ_TEST_SCENARIO_1:
     case IRQ_TEST_SCENARIO_2:
-        /* nothing to do*/
+        psa_eoi(SPM_CORE_IRQ_TEST_1_SIGNAL_TIMER_0_IRQ);
         break;
     case IRQ_TEST_SCENARIO_3:
         /* execute_msg_handle have to be valid at this point */
@@ -189,15 +223,16 @@ void TIMER_0_isr_ipc(void)
         /* reply to the execute message, to unblock NS side */
         psa_reply(execute_msg_handle, CORE_TEST_ERRNO_SUCCESS);
         execute_msg_handle = -1;
+        psa_eoi(SPM_CORE_IRQ_TEST_1_SIGNAL_TIMER_0_IRQ);
         break;
+    case IRQ_TEST_SCENARIO_4:
+        /* nothing to do*/
     default:
         while (1) {
             /* This should never happen */;
         }
         break;
     }
-
-    psa_eoi(SPM_CORE_IRQ_TEST_1_SIGNAL_TIMER_0_IRQ);
 }
 
 static psa_status_t spm_irq_test_1_wrap_prepare_test_scenario(psa_msg_t *msg)
@@ -245,6 +280,7 @@ static void spm_irq_test_1_execute_test_scenario_ipc_call(psa_msg_t *msg)
         return;
     case IRQ_TEST_SCENARIO_1:
     case IRQ_TEST_SCENARIO_2:
+    case IRQ_TEST_SCENARIO_4:
         /* nothing to do, return success */
         psa_reply(msg->handle, CORE_TEST_ERRNO_SUCCESS);
         return;

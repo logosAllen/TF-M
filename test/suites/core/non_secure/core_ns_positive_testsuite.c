@@ -444,6 +444,7 @@ static int32_t execute_test_scenario_ns(
         break;
     case IRQ_TEST_SCENARIO_2:
     case IRQ_TEST_SCENARIO_3:
+    case IRQ_TEST_SCENARIO_4:
         /* nothing to be done here */
         break;
     default:
@@ -537,6 +538,12 @@ static void tfm_core_test_secure_irq(struct test_result_t *ret)
     err = tfm_core_test_secure_irq_scenario(IRQ_TEST_SCENARIO_3);
     if (err != CORE_TEST_ERRNO_SUCCESS) {
         TEST_FAIL("Failed to execute IRQ test scenario 3.");
+        return;
+    }
+
+    err = tfm_core_test_secure_irq_scenario(IRQ_TEST_SCENARIO_4);
+    if (err != CORE_TEST_ERRNO_SUCCESS) {
+        TEST_FAIL("Failed to execute IRQ test scenario 4.");
         return;
     }
 
