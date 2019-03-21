@@ -46,11 +46,14 @@ without actually executing the action expected by the test.
 ## IRQ handling tests
 
 The IRQ handling test currently tests the following scenarios:
-* NS code execution is interrupted by a secure IRQ (IRQ_TEST_SCENARIO_1)
+* NS code execution is interrupted by a secure IRQ (`IRQ_TEST_SCENARIO_1`)
 * S code execution is interrupted by a secure IRQ, The handler is not the
-  interrupted service (IRQ_TEST_SCENARIO_2)
+  interrupted service (`IRQ_TEST_SCENARIO_2`)
 * S code execution is interrupted by a secure IRQ, The handler is the
-  interrupted service (IRQ_TEST_SCENARIO_3)
+  interrupted service (`IRQ_TEST_SCENARIO_3`)
+* S code waits for an interrupt (calling `psa_wait()`), the handler is in
+  the service that is waiting, `psa_eoi()` is called after `psa_wait()` returns
+  (`IRQ_TEST_SCENARIO_4`)
 
 The following test services participate in the test execution:
 * TFM_IRQ_TEST_1 has the role of the interrupted partition with the IRQ handler

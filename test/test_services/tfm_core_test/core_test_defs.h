@@ -84,6 +84,7 @@ enum irq_test_scenario_t {
     IRQ_TEST_SCENARIO_1,
     IRQ_TEST_SCENARIO_2,
     IRQ_TEST_SCENARIO_3,
+    IRQ_TEST_SCENARIO_4,
 };
 
 extern uint8_t *tfm_scratch_area;
