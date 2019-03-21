@@ -252,10 +252,10 @@ available in `platform/ext/readme.md` along with other platform information.
 ### TF-M NV Counter Interface
 To have a platform independent way to access the NV counters, TF-M defines a
 platform NV counter interface. For API specification, please check:
-`platform/include/tfm_plat_crypto_keys.h`
+`platform/include/tfm_plat_nv_counters.h`
 
 The system integrators **may** implement this interface based on the target
-capabilities and set the **SST_ROLLBACK_PROTECTION** flag to compile in
+capabilities and set the `SST_ROLLBACK_PROTECTION` flag to compile in
 the rollback protection code.
 
 ### Secret Platform Unique Key
@@ -310,7 +310,7 @@ Mbed TLS library.
 ### SST Service Features Flags
 
 SST service defines a set of flags that can be used to compile in/out certain
-SST service features. The **CommonConfig.cmake** file sets the default values
+SST service features. The `CommonConfig.cmake` file sets the default values
 of those flags. However, those flags values can be overwritten by setting them
 in `platform/ext/<TARGET_NAME>.cmake` based on the target capabilities or needs.
 The list of SST services flags are:
@@ -340,6 +340,11 @@ The list of SST services flags are:
    by default in the regression tests, if it is not defined by the platform.
    The SST regression tests reduce the life of the flash memory as they
    write/erase multiple times in the memory.
+ - `SST_TEST_NV_COUNTERS`: this flag enables the virtual implementation of the
+   SST NV counters interface that emulates NV counters in RAM. It also enables
+   the SST rollback protection test suite, which uses the virtual NV counters
+   to test different rollback scenarios without wearing out the hardware NV
+   counters.
 
 --------------
 
