@@ -571,8 +571,8 @@ void tfm_spm_init(void)
 void tfm_pendsv_do_schedule(struct tfm_state_context_ext *ctxb)
 {
 #if TFM_LVL == 2
-    CONTROL_Type ctrl;
-    struct spm_partition_desc_t *p_next_partition, *p_curr_partition;
+    struct spm_partition_desc_t *p_next_partition;
+    int32_t privileged_mode;
 #endif
     struct tfm_thrd_ctx *pth_next = tfm_thrd_next_thread();
     struct tfm_thrd_ctx *pth_curr = tfm_thrd_curr_thread();
@@ -582,21 +582,15 @@ void tfm_pendsv_do_schedule(struct tfm_state_context_ext *ctxb)
         p_next_partition = TFM_GET_CONTAINER_PTR(pth_next,
                                                  struct spm_partition_desc_t,
                                                  sp_thrd);
-        p_curr_partition = TFM_GET_CONTAINER_PTR(pth_curr,
-                                                 struct spm_partition_desc_t,
-                                                 sp_thrd);
-
-        ctrl.w = __get_CONTROL();
 
         if (p_next_partition->static_data.partition_flags &
             SPM_PART_FLAG_PSA_ROT) {
-            ctrl.b.nPRIV = 0;
+            privileged_mode = TFM_PARTITION_PRIVILEGED_MODE;
         } else {
-            ctrl.b.nPRIV = 1;
+            privileged_mode = TFM_PARTITION_UNPRIVILEGED_MODE;
         }
-        __set_CONTROL(ctrl.w);
-        __DSB();
-        __ISB();
+
+        tfm_spm_partition_change_privilege(privileged_mode);
 #endif
         tfm_thrd_context_switch(ctxb, pth_curr, pth_next);
     }
