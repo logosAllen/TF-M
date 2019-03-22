@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f04e0ee5_a41d2c30",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-22T11:18:19Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "7177799926cac387e7077fb2536d7bd05650a9ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2967402d_5fcc97dc",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -22,6 +45,448 @@
       "revId": "7177799926cac387e7077fb2536d7bd05650a9ce",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00192ba3_8de32fc6",
+        "filename": "interface/include/tfm_platform_api.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-22T11:18:19Z",
+      "side": 1,
+      "message": "why not a single uint64_t?",
+      "range": {
+        "startLine": 65,
+        "startChar": 49,
+        "endLine": 66,
+        "endChar": 50
+      },
+      "revId": "7177799926cac387e7077fb2536d7bd05650a9ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afc504f5_10129466",
+        "filename": "interface/include/tfm_platform_api.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-22T11:18:19Z",
+      "side": 1,
+      "message": "needs a couple more spaces indent",
+      "range": {
+        "startLine": 83,
+        "startChar": 29,
+        "endLine": 83,
+        "endChar": 30
+      },
+      "revId": "7177799926cac387e7077fb2536d7bd05650a9ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a63b037_32fd8fa2",
+        "filename": "interface/include/tfm_platform_api.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-22T11:18:19Z",
+      "side": 1,
+      "message": "needs an extra space",
+      "range": {
+        "startLine": 97,
+        "startChar": 24,
+        "endLine": 97,
+        "endChar": 25
+      },
+      "revId": "7177799926cac387e7077fb2536d7bd05650a9ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e189430b_b9bf095f",
+        "filename": "interface/include/tfm_platform_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-22T11:18:19Z",
+      "side": 1,
+      "message": "Just a suggestion, svc makes me think of supervisor call. Perhaps it would be better to adjust the naming to avoid any confusion?",
+      "range": {
+        "startLine": 23,
+        "startChar": 13,
+        "endLine": 23,
+        "endChar": 16
+      },
+      "revId": "7177799926cac387e7077fb2536d7bd05650a9ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f5ccc07_215a740e",
+        "filename": "interface/src/tfm_platform_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-22T11:18:19Z",
+      "side": 1,
+      "message": "one too many newlines here",
+      "revId": "7177799926cac387e7077fb2536d7bd05650a9ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3753298c_69cb794b",
+        "filename": "interface/src/tfm_platform_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-22T11:18:19Z",
+      "side": 1,
+      "message": "This name is a bit confusing. Perhaps \"service_args\" or \"args\" instead",
+      "range": {
+        "startLine": 32,
+        "startChar": 34,
+        "endLine": 32,
+        "endChar": 39
+      },
+      "revId": "7177799926cac387e7077fb2536d7bd05650a9ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8757f166_58a92067",
+        "filename": "interface/src/tfm_platform_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-22T11:18:19Z",
+      "side": 1,
+      "message": "SPM will check this for you, no need to check it here",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 5
+      },
+      "revId": "7177799926cac387e7077fb2536d7bd05650a9ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c510fc98_3ea15997",
+        "filename": "interface/src/tfm_platform_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-22T11:18:19Z",
+      "side": 1,
+      "message": "SPM will check this for you, no need to check it here",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 0
+      },
+      "revId": "7177799926cac387e7077fb2536d7bd05650a9ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e10666b9_a26b2dd7",
+        "filename": "interface/src/tfm_platform_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-22T11:18:19Z",
+      "side": 1,
+      "message": "Bit inconsistent with using the type name here, but the variable name on line 78. Would suggest using the variable name for both, as it will stay correct if the type changes",
+      "range": {
+        "startLine": 75,
+        "startChar": 24,
+        "endLine": 75,
+        "endChar": 53
+      },
+      "revId": "7177799926cac387e7077fb2536d7bd05650a9ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4d2e52d_96d615f1",
+        "filename": "interface/src/tfm_platform_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-22T11:18:19Z",
+      "side": 1,
+      "message": "SPM will check this for you, no need to check it here",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 5
+      },
+      "revId": "7177799926cac387e7077fb2536d7bd05650a9ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc384edb_3cd058bc",
+        "filename": "interface/src/tfm_platform_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-22T11:18:19Z",
+      "side": 1,
+      "message": "one too many newlines here",
+      "revId": "7177799926cac387e7077fb2536d7bd05650a9ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7da882b_720a1faf",
+        "filename": "platform/ext/target/musca_a/tfm_platform_system.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-22T11:18:19Z",
+      "side": 1,
+      "message": "I think these includes were added by mistake",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "7177799926cac387e7077fb2536d7bd05650a9ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29434c09_8ea404a8",
+        "filename": "platform/ext/target/musca_b1/tfm_platform_system.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-22T11:18:19Z",
+      "side": 1,
+      "message": "With the uniform secure functions, the SPM will have already done these checks before calling the partition, so no need to do them here",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 77
+      },
+      "revId": "7177799926cac387e7077fb2536d7bd05650a9ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "076e2a91_2631a475",
+        "filename": "platform/ext/target/musca_b1/tfm_platform_system.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-22T11:18:19Z",
+      "side": 1,
+      "message": "In fact, this can be const too because the contents of psa_outvec (base and len) are not modified, only the thing that base points to",
+      "range": {
+        "startLine": 60,
+        "startChar": 29,
+        "endLine": 60,
+        "endChar": 48
+      },
+      "revId": "7177799926cac387e7077fb2536d7bd05650a9ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b50ba1f3_a5b40ef0",
+        "filename": "platform/ext/target/musca_b1/tfm_platform_system.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-22T11:18:19Z",
+      "side": 1,
+      "message": "Seems like there is most of a more complex design here (with the packing of args into a struct and iterating over the iovecs) that would allow multiple pin services to be requested in one call. But then the client API doesn\u0027t provide any way to actually request more than one service at a time. Is that something planned for the future?",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 35
+      },
+      "revId": "7177799926cac387e7077fb2536d7bd05650a9ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a50bcc1_8c4e206c",
+        "filename": "platform/include/tfm_platform_system.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-22T11:18:19Z",
+      "side": 1,
+      "message": "not used in this file",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 20
+      },
+      "revId": "7177799926cac387e7077fb2536d7bd05650a9ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37620c6c_ac2630f4",
+        "filename": "secure_fw/services/platform/platform_sp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-22T11:18:19Z",
+      "side": 1,
+      "message": "I\u0027m not sure if it makes sense to use the reset vote here, as we aren\u0027t resetting. But then I\u0027m not fully aware of the original design goals for this, so would like Mate to check this",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 36
+      },
+      "revId": "7177799926cac387e7077fb2536d7bd05650a9ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "281cf4d3_4b925569",
+        "filename": "secure_fw/services/platform/platform_sp.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-22T11:18:19Z",
+      "side": 1,
+      "message": "one too many newlines here",
+      "revId": "7177799926cac387e7077fb2536d7bd05650a9ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d388ce4_82c6db56",
+        "filename": "secure_fw/services/platform/tfm_platform_secure_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-22T11:18:19Z",
+      "side": 1,
+      "message": "Please check the comments from the NS version too, as they should apply here",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "7177799926cac387e7077fb2536d7bd05650a9ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd3c8591_2db040c4",
+        "filename": "secure_fw/services/platform/tfm_platform_secure_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-22T11:18:19Z",
+      "side": 1,
+      "message": "Can skip this and put result directly in the out_vec (as done in the NS version)",
+      "range": {
+        "startLine": 42,
+        "startChar": 28,
+        "endLine": 42,
+        "endChar": 34
+      },
+      "revId": "7177799926cac387e7077fb2536d7bd05650a9ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
