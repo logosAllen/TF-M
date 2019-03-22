@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "36de6625_23e09a05",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-22T16:50:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d723e0d6_ea7fb0b2",
+      "range": {
+        "startLine": 258,
+        "startChar": 20,
+        "endLine": 258,
+        "endChar": 35
+      },
+      "revId": "ae7ebb257ff8a605785a8f1f0729d219004a4588",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9d152ad_fe02f3ea",
         "filename": "secure_fw/services/secure_storage/CMakeLists.inc",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2019-03-22T16:06:43Z",
       "side": 1,
       "message": "I think that maybe it would be good to explain why this flag should always be set for tests. Do not add if you think it is obvious :)",
+      "revId": "ae7ebb257ff8a605785a8f1f0729d219004a4588",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7515ab05_356140a9",
+        "filename": "secure_fw/services/secure_storage/CMakeLists.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-03-22T16:50:44Z",
+      "side": 1,
+      "message": "Expanded the description in the integration guide a bit to explain why the tests need the test nv counters",
+      "parentUuid": "a9d152ad_fe02f3ea",
       "revId": "ae7ebb257ff8a605785a8f1f0729d219004a4588",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
