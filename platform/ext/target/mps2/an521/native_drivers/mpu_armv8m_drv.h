@@ -43,6 +43,13 @@ enum mpu_armv8m_attr_shared_t {
     MPU_ARMV8M_SH_INNER
 };
 
+enum mpu_armv8m_attr_mair_t {
+    MPU_ARMV8M_MAIR_DEVICE = 0x04,
+    MPU_ARMV8M_MAIR_CODE = 0xAA,
+    MPU_ARMV8M_MAIR_DATA = 0xFF
+};
+
+
 struct mpu_armv8m_region_cfg_t {
     uint32_t region_nr;
     uint32_t region_base;
@@ -50,6 +57,7 @@ struct mpu_armv8m_region_cfg_t {
     enum mpu_armv8m_attr_exec_t     attr_exec;
     enum mpu_armv8m_attr_access_t   attr_access;
     enum mpu_armv8m_attr_shared_t   attr_sh;
+    enum mpu_armv8m_attr_mair_t     attr_mair;
 };
 
 struct mpu_armv8m_region_cfg_raw_t {
