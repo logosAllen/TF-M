@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fedabac0_ce9a6070",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-25T15:24:05Z",
+      "side": 1,
+      "message": "Just had a look at this function in another review\nI found some cosmetical issues:\nhttps://review.trustedfirmware.org/#/c/trusted-firmware-m/+/718/2/secure_fw/services/initial_attestation/attestation_core.c",
+      "range": {
+        "startLine": 844,
+        "startChar": 12,
+        "endLine": 844,
+        "endChar": 35
+      },
+      "revId": "4d2e7ab8e88205a25dc6f191887ebb33b2b8fbfd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
