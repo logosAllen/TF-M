@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42111067_cdb5789b",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-25T15:19:06Z",
+      "side": 1,
+      "message": "Asterisk is missing",
+      "range": {
+        "startLine": 840,
+        "startChar": 1,
+        "endLine": 840,
+        "endChar": 2
+      },
+      "revId": "a1e45eca58628d3ae2321f3d388d62f7cadc4a97",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "554cce32_ad59f9e9",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-25T15:19:06Z",
+      "side": 1,
+      "message": "Extra linebreak not necessary",
+      "revId": "a1e45eca58628d3ae2321f3d388d62f7cadc4a97",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60d7ab71_472dc695",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-25T15:19:06Z",
+      "side": 1,
+      "message": "Most often end refers to the first byte after the buffer (((uint8_t *)challenge-\u003eptr) + challenge-\u003elen)\n\nIf challenge_end would be calculated this way, then (challenge_data \u003c challenge_end) could be used in the loop below.",
+      "range": {
+        "startLine": 855,
+        "startChar": 8,
+        "endLine": 855,
+        "endChar": 21
+      },
+      "revId": "a1e45eca58628d3ae2321f3d388d62f7cadc4a97",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
