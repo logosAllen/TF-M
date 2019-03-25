@@ -205,8 +205,8 @@ static int32_t has_access_to_region(const void *p, size_t s, uint32_t flags)
  *
  * \return 1 if the partition has access to the memory range, 0 otherwise.
  */
-static int32_t has_read_access_to_region(const void *p, size_t s,
-                                         int32_t ns_caller)
+int32_t tfm_core_has_read_access_to_region(const void *p, size_t s,
+                                           int32_t ns_caller)
 {
     uint32_t flags = CMSE_MPU_UNPRIV|CMSE_MPU_READ;
 
@@ -229,7 +229,8 @@ static int32_t has_read_access_to_region(const void *p, size_t s,
  *
  * \return 1 if the partition has access to the memory range, 0 otherwise.
  */
-static int32_t has_write_access_to_region(void *p, size_t s, int32_t ns_caller)
+int32_t tfm_core_has_write_access_to_region(void *p, size_t s,
+                                            int32_t ns_caller)
 {
     uint32_t flags = CMSE_MPU_UNPRIV|CMSE_MPU_READWRITE;
 
@@ -268,8 +269,9 @@ static int32_t tfm_core_check_sfn_parameters(struct tfm_sfn_req_s *desc_ptr)
      */
     if (in_len > 0) {
         if ((in_vec == NULL) ||
-            (has_write_access_to_region(in_vec, sizeof(psa_invec)*in_len,
-                                      desc_ptr->ns_caller) != 1)) {
+            (tfm_core_has_write_access_to_region(in_vec,
+                                                 sizeof(psa_invec)*in_len,
+                                                 desc_ptr->ns_caller) != 1)) {
             return TFM_ERROR_INVALID_PARAMETER;
         }
     } else {
@@ -279,8 +281,9 @@ static int32_t tfm_core_check_sfn_parameters(struct tfm_sfn_req_s *desc_ptr)
     }
     if (out_len > 0) {
         if ((out_vec == NULL) ||
-            (has_write_access_to_region(out_vec, sizeof(psa_outvec)*out_len,
-                                      desc_ptr->ns_caller) != 1)) {
+            (tfm_core_has_write_access_to_region(out_vec,
+                                                 sizeof(psa_outvec)*out_len,
+                                                 desc_ptr->ns_caller) != 1)) {
             return TFM_ERROR_INVALID_PARAMETER;
         }
     } else {
@@ -295,8 +298,9 @@ static int32_t tfm_core_check_sfn_parameters(struct tfm_sfn_req_s *desc_ptr)
     for (i = 0; i < in_len; ++i) {
         if (in_vec[i].len > 0) {
             if ((in_vec[i].base == NULL) ||
-                (has_read_access_to_region(in_vec[i].base, in_vec[i].len,
-                                          desc_ptr->ns_caller) != 1)) {
+                (tfm_core_has_read_access_to_region(in_vec[i].base,
+                                                  in_vec[i].len,
+                                                  desc_ptr->ns_caller) != 1)) {
                 return TFM_ERROR_INVALID_PARAMETER;
             }
         }
@@ -304,8 +308,9 @@ static int32_t tfm_core_check_sfn_parameters(struct tfm_sfn_req_s *desc_ptr)
     for (i = 0; i < out_len; ++i) {
         if (out_vec[i].len > 0) {
             if ((out_vec[i].base == NULL) ||
-                (has_write_access_to_region(out_vec[i].base, out_vec[i].len,
-                                           desc_ptr->ns_caller) != 1)) {
+                (tfm_core_has_write_access_to_region(out_vec[i].base,
+                                                  out_vec[i].len,
+                                                  desc_ptr->ns_caller) != 1)) {
                 return TFM_ERROR_INVALID_PARAMETER;
             }
         }
