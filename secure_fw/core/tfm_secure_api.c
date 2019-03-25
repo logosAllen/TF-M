@@ -205,8 +205,7 @@ static int32_t has_access_to_region(const void *p, size_t s, uint32_t flags)
  *
  * \return 1 if the partition has access to the memory range, 0 otherwise.
  */
-static int32_t has_read_access_to_region(const void *p, size_t s,
-                                         int32_t ns_caller)
+int32_t has_read_access_to_region(const void *p, size_t s, int32_t ns_caller)
 {
     uint32_t flags = CMSE_MPU_UNPRIV|CMSE_MPU_READ;
 
@@ -229,7 +228,7 @@ static int32_t has_read_access_to_region(const void *p, size_t s,
  *
  * \return 1 if the partition has access to the memory range, 0 otherwise.
  */
-static int32_t has_write_access_to_region(void *p, size_t s, int32_t ns_caller)
+int32_t has_write_access_to_region(void *p, size_t s, int32_t ns_caller)
 {
     uint32_t flags = CMSE_MPU_UNPRIV|CMSE_MPU_READWRITE;
 

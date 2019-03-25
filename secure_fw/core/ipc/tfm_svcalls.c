@@ -148,12 +148,16 @@ psa_status_t tfm_svcall_psa_call(uint32_t *args, int32_t ns_caller, uint32_t lr)
          * FixMe: From non-secure caller, vec and len are composed into a new
          * struct parameter. Need to extract them.
          */
+        /*
+         * It is a fatal error if the memory reference for buffer is invalid or
+         * not readable.
+         */
         if (tfm_memory_check((void *)args[1], sizeof(uint32_t),
-            ns_caller) != IPC_SUCCESS) {
+            ns_caller, TFM_MEMORY_ACCESS_RO) != IPC_SUCCESS) {
             tfm_panic();
         }
         if (tfm_memory_check((void *)args[2], sizeof(uint32_t),
-            ns_caller) != IPC_SUCCESS) {
+            ns_caller, TFM_MEMORY_ACCESS_RO) != IPC_SUCCESS) {
             tfm_panic();
         }
 
@@ -175,13 +179,20 @@ psa_status_t tfm_svcall_psa_call(uint32_t *args, int32_t ns_caller, uint32_t lr)
         tfm_panic();
     }
 
-    /* It is a fatal error if an invalid memory reference was provide. */
+    /*
+     * It is a fatal error if the memory reference for buffer is invalid or
+     * not readable.
+     */
     if (tfm_memory_check((void *)inptr, in_num * sizeof(psa_invec),
-        ns_caller) != IPC_SUCCESS) {
+        ns_caller, TFM_MEMORY_ACCESS_RO) != IPC_SUCCESS) {
         tfm_panic();
     }
+    /*
+     * It is a fatal error if the memory reference for buffer is invalid or
+     * not writable.
+     */
     if (tfm_memory_check((void *)outptr, out_num * sizeof(psa_outvec),
-        ns_caller) != IPC_SUCCESS) {
+        ns_caller, TFM_MEMORY_ACCESS_RW) != IPC_SUCCESS) {
         tfm_panic();
     }
 
@@ -194,17 +205,18 @@ psa_status_t tfm_svcall_psa_call(uint32_t *args, int32_t ns_caller, uint32_t lr)
 
     /*
      * It is a fatal error if an invalid payload memory reference
-     * was provided.
+     * was provided or have no read access to the input buffer or have no
+     * read/write access to the output buffer.
      */
     for (i = 0; i < in_num; i++) {
         if (tfm_memory_check((void *)invecs[i].base, invecs[i].len,
-            ns_caller) != IPC_SUCCESS) {
+            ns_caller, TFM_MEMORY_ACCESS_RO) != IPC_SUCCESS) {
             tfm_panic();
         }
     }
     for (i = 0; i < out_num; i++) {
         if (tfm_memory_check(outvecs[i].base, outvecs[i].len,
-            ns_caller) != IPC_SUCCESS) {
+            ns_caller, TFM_MEMORY_ACCESS_RW) != IPC_SUCCESS) {
             tfm_panic();
         }
     }
@@ -361,10 +373,10 @@ static psa_status_t tfm_svcall_psa_get(uint32_t *args)
 
     /*
      * It is a fatal error if the input msg pointer is not a valid memory
-     * reference.
+     * reference or not writable.
      */
     if (tfm_memory_check((void *)msg, sizeof(psa_msg_t),
-        false) != IPC_SUCCESS) {
+        false, TFM_MEMORY_ACCESS_RW) != IPC_SUCCESS) {
         tfm_panic();
     }
 
@@ -518,10 +530,10 @@ static size_t tfm_svcall_psa_read(uint32_t *args)
 
     /*
      * It is a fatal error if the memory reference for buffer is invalid or
-     * not writable
+     * not writable.
      */
-    /* FixMe: write permission check to be added */
-    if (tfm_memory_check(buffer, num_bytes, false) != IPC_SUCCESS) {
+    if (tfm_memory_check(buffer, num_bytes, false,
+        TFM_MEMORY_ACCESS_RW) != IPC_SUCCESS) {
         tfm_panic();
     }
 
@@ -671,8 +683,12 @@ static void tfm_svcall_psa_write(uint32_t *args)
         tfm_panic();
     }
 
-    /* It is a fatal error if the memory reference for buffer is valid */
-    if (tfm_memory_check(buffer, num_bytes, false) != IPC_SUCCESS) {
+    /*
+     * It is a fatal error if the memory reference for buffer is invalid or
+     * not readable.
+     */
+    if (tfm_memory_check(buffer, num_bytes, false,
+        TFM_MEMORY_ACCESS_RO) != IPC_SUCCESS) {
         tfm_panic();
     }
 
