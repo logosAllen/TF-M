@@ -56,6 +56,8 @@ enum mpu_armv8m_error_t mpu_armv8m_region_enable(
     uint32_t ctrl_before;
     uint32_t base_cfg;
     uint32_t limit_cfg;
+    uint32_t mair_attr;
+    uint32_t region_idx;
 
     /*FIXME : Add complete error checking*/
     if ((region_cfg->region_base & ~MPU_RBAR_ADDR_Msk) != 0) {
@@ -80,6 +82,23 @@ enum mpu_armv8m_error_t mpu_armv8m_region_enable(
 
     /*This 0s the lower bits of base address but they are treated as 1 */
     limit_cfg = (region_cfg->region_limit-1) & MPU_RLAR_LIMIT_Msk;
+
+    /* MAIR setting */
+    if (region_cfg->region_nr < 4) {
+        mair_attr = mpu->MAIR0;
+        region_idx = region_cfg->region_nr * 8;
+        mair_attr &= 0xFF << region_idx;
+        mair_attr |= (region_cfg->attr_mair) << region_idx;
+        mpu->MAIR0 |= mair_attr;
+    } else if (region_cfg->region_nr < 8) {
+        mair_attr = mpu->MAIR1;
+        region_idx = (region_cfg->region_nr - 4) * 8;
+        mair_attr &= 0xFF << region_idx;
+        mair_attr |= (region_cfg->attr_mair) << region_idx;
+        mpu->MAIR1 |= mair_attr;
+    } else {
+        return MPU_ARMV8M_ERROR;
+    }
 
     /*FIXME: Enable the memory attr setting */
     limit_cfg |= MPU_RLAR_EN_Msk;
