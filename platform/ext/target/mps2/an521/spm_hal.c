@@ -74,6 +74,7 @@ static enum spm_err_t tfm_spm_mpu_init(void)
     region_cfg.attr_access = MPU_ARMV8M_AP_RO_PRIV_UNPRIV;
     region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
     region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_OK;
+    region_cfg.attr_mair = MPU_ARMV8M_MAIR_CODE;
     if (mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg) != MPU_ARMV8M_OK) {
         return SPM_ERR_INVALID_CONFIG;
     }
@@ -87,6 +88,7 @@ static enum spm_err_t tfm_spm_mpu_init(void)
     region_cfg.attr_access = MPU_ARMV8M_AP_RO_PRIV_UNPRIV;
     region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
     region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_OK;
+    region_cfg.attr_mair = MPU_ARMV8M_MAIR_CODE;
     if (mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg) != MPU_ARMV8M_OK) {
         return SPM_ERR_INVALID_CONFIG;
     }
@@ -100,6 +102,7 @@ static enum spm_err_t tfm_spm_mpu_init(void)
     region_cfg.attr_access = MPU_ARMV8M_AP_RO_PRIV_UNPRIV;
     region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
     region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;
+    region_cfg.attr_mair = MPU_ARMV8M_MAIR_DATA;
     if (mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg) != MPU_ARMV8M_OK) {
         return SPM_ERR_INVALID_CONFIG;
     }
@@ -111,6 +114,7 @@ static enum spm_err_t tfm_spm_mpu_init(void)
     region_cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_UNPRIV;
     region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
     region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;
+    region_cfg.attr_mair = MPU_ARMV8M_MAIR_DATA;
     if (mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg) != MPU_ARMV8M_OK) {
         return SPM_ERR_INVALID_CONFIG;
     }
@@ -142,6 +146,7 @@ enum spm_err_t tfm_spm_hal_partition_sandbox_config(
         region_cfg.attr_access = MPU_ARMV8M_AP_RO_PRIV_UNPRIV;
         region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
         region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_OK;
+        region_cfg.attr_mair = MPU_ARMV8M_MAIR_CODE;
 
         if (mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg)
             != MPU_ARMV8M_OK) {
@@ -156,6 +161,7 @@ enum spm_err_t tfm_spm_hal_partition_sandbox_config(
     region_cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_UNPRIV;
     region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
     region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;
+    region_cfg.attr_mair = MPU_ARMV8M_MAIR_DATA;
 
     if (mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg) != MPU_ARMV8M_OK) {
         return SPM_ERR_INVALID_CONFIG;
@@ -169,6 +175,7 @@ enum spm_err_t tfm_spm_hal_partition_sandbox_config(
         region_cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_UNPRIV;
         region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
         region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;
+        region_cfg.attr_mair = MPU_ARMV8M_MAIR_DEVICE;
         if (mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg)
             != MPU_ARMV8M_OK) {
             return SPM_ERR_INVALID_CONFIG;
@@ -232,6 +239,7 @@ enum spm_err_t tfm_spm_hal_set_share_region(
         region_cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_UNPRIV;
         region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
         region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;
+        region_cfg.attr_mair = MPU_ARMV8M_MAIR_DATA;
         switch (share) {
         case TFM_BUFFER_SHARE_SCRATCH:
             /* Use scratch area for SP-to-SP data sharing */
