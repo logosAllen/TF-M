@@ -21,6 +21,21 @@ enum mpu_armv8m_error_t mpu_armv8m_enable(struct mpu_armv8m_dev_t *dev,
 
     MPU_Type *mpu = (MPU_Type *)dev->base;
 
+    /*
+     *Set 3 pre-defined MAIR_ATTR for memory. The attributes
+     *come from default memory map. Need to be refined later.
+     */
+
+    /* MAIR0_0: Peripheral, Device-nGnRE */
+    mpu->MAIR0 &= ~MPU_MAIR0_Attr0_Msk;
+    mpu->MAIR0 |= 0x04 << MPU_MAIR0_Attr0_Pos;
+    /*  MAIR0_1: Code, WT RA. Same attr for Outer and Inner. */
+    mpu->MAIR0 &= ~MPU_MAIR0_Attr1_Msk;
+    mpu->MAIR0 |= 0xAA << MPU_MAIR0_Attr1_Pos;
+    /*  MAIR0_2: SRAM, WBWA RA. Same attr for Outer and Inner. */
+    mpu->MAIR0 &= ~MPU_MAIR0_Attr2_Msk;
+    mpu->MAIR0 |= 0xFF << MPU_MAIR0_Attr2_Pos;
+
     mpu->CTRL =
             (privdef_en ? MPU_CTRL_PRIVDEFENA_Msk : 0) |
             (hfnmi_en   ? MPU_CTRL_HFNMIENA_Msk   : 0);
@@ -81,7 +96,9 @@ enum mpu_armv8m_error_t mpu_armv8m_region_enable(
     /*This 0s the lower bits of base address but they are treated as 1 */
     limit_cfg = (region_cfg->region_limit-1) & MPU_RLAR_LIMIT_Msk;
 
-    /*FIXME: Enable the memory attr setting */
+    limit_cfg &= ~MPU_RLAR_AttrIndx_Msk;
+    limit_cfg |= region_cfg->region_attridx << MPU_RLAR_AttrIndx_Pos;
+
     limit_cfg |= MPU_RLAR_EN_Msk;
 
     mpu->RLAR = limit_cfg;
