@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "09bf6640_ec95a34a",
+        "filename": "platform/ext/target/musca_b1/target_cfg.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-03-26T02:20:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7964a4c_4f314933",
+      "range": {
+        "startLine": 70,
+        "startChar": 44,
+        "endLine": 70,
+        "endChar": 59
+      },
+      "revId": "ce895c747e2b67c844c1f0da924af6446e839176",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa9615df_320dd3f9",
         "filename": "platform/ext/target/musca_b1/target_cfg.c",
         "patchSetId": 8
@@ -36,6 +60,30 @@
       "writtenOn": "2019-03-25T11:13:49Z",
       "side": 1,
       "message": "Shouls interrupt be enabled for Driver_EFLASH0_MPC?",
+      "range": {
+        "startLine": 215,
+        "startChar": 4,
+        "endLine": 215,
+        "endChar": 38
+      },
+      "revId": "ce895c747e2b67c844c1f0da924af6446e839176",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46d35727_02cdc8fb",
+        "filename": "platform/ext/target/musca_b1/target_cfg.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-03-26T02:20:40Z",
+      "side": 1,
+      "message": "Yes! Good Catch.\nUpdated.",
+      "parentUuid": "fa9615df_320dd3f9",
       "range": {
         "startLine": 215,
         "startChar": 4,
