@@ -10,14 +10,41 @@
 #include "psa_client.h"
 #include "test/framework/test_framework_helpers.h"
 
-#define IPC_TEST_SERVICE1_SID        (0x1000)
-#define IPC_TEST_SERVICE1_MIN_VER    (0x0001)
+/*Define the SID in manifest. */
+#define IPC_SID_INIT_BASIC_TEST                                   (0x00001100)
+#define IPC_SID_INIT_PSA_ACCESS_APP_MEM_TEST                      (0x00001101)
+#define IPC_SID_INIT_PSA_ACCESS_APP_READ_ONLY_MEM_TEST            (0x00001102)
+#define IPC_SID_INIT_APP_ACCESS_PSA_MEM_TEST                      (0x00001103)
+#define IPC_SID_INIT_MEM_CHECK_TEST                               (0x00001104)
+#define IPC_SID_BASIC                                             (0x00001000)
+
+/*Define the MIN_VER in manifest. */
+#define IPC_INIT_BASIC_TEST_MIN_VER                           (0x0001)
+#define IPC_INIT_PSA_ACCESS_APP_MEM_TEST_MIN_VER              (0x0001)
+#define IPC_INIT_PSA_ACCESS_APP_READONLY_MEM_TEST_MIN_VER     (0x0001)
+#define IPC_INIT_APP_ACCESS_PSA_MEM_TEST_MIN_VER              (0x0001)
+#define IPC_INIT_MEM_CHECK_TEST_MIN_VER                       (0x0001)
+#define IPC_BASIC_MIN_VER                                     (0x0001)
 
 /* List of tests */
 static void tfm_ipc_test_1001(struct test_result_t *ret);
 static void tfm_ipc_test_1002(struct test_result_t *ret);
 static void tfm_ipc_test_1003(struct test_result_t *ret);
 static void tfm_ipc_test_1004(struct test_result_t *ret);
+static void tfm_ipc_test_1005(struct test_result_t *ret);
+static void tfm_ipc_test_1006(struct test_result_t *ret);
+
+#ifdef TFM_IPC_ISOLATION_2_TEST_READ_ONLY_MEM
+static void tfm_ipc_test_1007(struct test_result_t *ret);
+#endif
+
+#ifdef TFM_IPC_ISOLATION_2_APP_ACCESS_PSA_MEM
+static void tfm_ipc_test_1008(struct test_result_t *ret);
+#endif
+
+#ifdef TFM_IPC_ISOLATION_2_MEM_CHECK
+static void tfm_ipc_test_1009(struct test_result_t *ret);
+#endif
 
 static struct test_t ipc_veneers_tests[] = {
     {&tfm_ipc_test_1001, "TFM_IPC_TEST_1001",
@@ -27,7 +54,23 @@ static struct test_t ipc_veneers_tests[] = {
     {&tfm_ipc_test_1003, "TFM_IPC_TEST_1003",
      "Connect to a RoT Service", {0} },
     {&tfm_ipc_test_1004, "TFM_IPC_TEST_1004",
-     "Call a RoT Service", {0} }
+     "Call a RoT Service", {0} },
+    {&tfm_ipc_test_1005, "TFM_IPC_TEST_1005",
+     "Call INIT_BASIC_TEST service", {0} },
+    {&tfm_ipc_test_1006, "TFM_IPC_TEST_1006",
+     "Call IPC_SID_INIT_PSA_ACCESS_APP_MEM_TEST service", {0} },
+#ifdef TFM_IPC_ISOLATION_2_TEST_READ_ONLY_MEM
+    {&tfm_ipc_test_1007, "TFM_IPC_TEST_1007",
+     "Call IPC_SID_INIT_PSA_ACCESS_APP_READ_ONLY_MEM_TEST service", {0} },
+#endif
+#ifdef TFM_IPC_ISOLATION_2_APP_ACCESS_PSA_MEM
+    {&tfm_ipc_test_1008, "TFM_IPC_TEST_1008",
+     "Call IPC_SID_INIT_APP_ACCESS_PSA_MEM_TEST service", {0} },
+#endif
+#ifdef TFM_IPC_ISOLATION_2_MEM_CHECK
+    {&tfm_ipc_test_1009, "TFM_IPC_TEST_1009",
+     "Call IPC_SID_INIT_APP_MEM_CHECK_TEST service", {0} },
+#endif
 };
 
 void register_testsuite_ns_ipc_interface(struct test_suite_t *p_test_suite)
@@ -67,7 +110,7 @@ static void tfm_ipc_test_1002(struct test_result_t *ret)
 {
     uint32_t version;
 
-    version = psa_version(IPC_TEST_SERVICE1_SID);
+    version = psa_version(IPC_SID_BASIC);
     if (version == PSA_VERSION_NONE) {
         TEST_FAIL("RoT Service is not implemented or caller is not authorized" \
                   "to access it!\r\n");
@@ -86,7 +129,7 @@ static void tfm_ipc_test_1003(struct test_result_t *ret)
 {
     psa_handle_t handle;
 
-    handle = psa_connect(IPC_TEST_SERVICE1_SID, IPC_TEST_SERVICE1_MIN_VER);
+    handle = psa_connect(IPC_SID_BASIC, IPC_BASIC_MIN_VER);
     if (handle > 0) {
         TEST_LOG("Connect success!\r\n");
     } else {
@@ -113,9 +156,9 @@ static void tfm_ipc_test_1004(struct test_result_t *ret)
     psa_status_t status;
     uint32_t min_version;
 
-    min_version = psa_version(IPC_TEST_SERVICE1_SID);
+    min_version = psa_version(IPC_SID_BASIC);
     TEST_LOG("TFM service support minor version is %d.\r\n", min_version);
-    handle = psa_connect(IPC_TEST_SERVICE1_SID, IPC_TEST_SERVICE1_MIN_VER);
+    handle = psa_connect(IPC_SID_BASIC, IPC_BASIC_MIN_VER);
     status = psa_call(handle, invecs, 2, outvecs, 2);
     if (status >= 0) {
         TEST_LOG("psa_call is successful!\r\n");
@@ -126,8 +169,189 @@ static void tfm_ipc_test_1004(struct test_result_t *ret)
         TEST_FAIL("psa_call is failed!\r\n");
         return;
     }
+
     TEST_LOG("outvec1 is: %s\r\n", outvecs[0].base);
     TEST_LOG("outvec2 is: %s\r\n", outvecs[1].base);
     psa_close(handle);
     ret->val = TEST_PASSED;
 }
+
+/**
+ * \brief Call IPC_SID_INIT_BASIC_TEST RoT Service to run the IPC basic test.
+ */
+static void tfm_ipc_test_1005(struct test_result_t *ret)
+{
+    psa_handle_t handle;
+    psa_status_t status;
+    int test_result;
+    struct psa_outvec outvecs[1] = {{&test_result, sizeof(test_result)}};
+
+    handle = psa_connect(IPC_SID_INIT_BASIC_TEST,
+                         IPC_INIT_BASIC_TEST_MIN_VER);
+    if (handle > 0) {
+        TEST_LOG("Connect success!");
+    } else {
+        TEST_LOG("The RoT Service has refused the connection!");
+    }
+
+    status = psa_call(handle, NULL, 0, outvecs, 1);
+    if (status >= 0) {
+        TEST_LOG("Call success!");
+        if (test_result > 0) {
+            ret->val = TEST_PASSED;
+        } else {
+            ret->val = TEST_FAILED;
+        }
+    } else {
+        TEST_LOG("Call failed!");
+        ret->val = TEST_FAILED;
+    }
+
+    psa_close(handle);
+}
+
+/**
+ * \brief Call IPC_SID_INIT_PSA_ACCESS_APP_MEM_TEST RoT Service
+ *  to run the IPC PSA access APP mem test.
+ */
+static void tfm_ipc_test_1006(struct test_result_t *ret)
+{
+    psa_handle_t handle;
+    psa_status_t status;
+    int test_result;
+    struct psa_outvec outvecs[1] = {{&test_result, sizeof(test_result)}};
+
+    handle = psa_connect(IPC_SID_INIT_PSA_ACCESS_APP_MEM_TEST,
+                         IPC_INIT_PSA_ACCESS_APP_MEM_TEST_MIN_VER);
+    if (handle > 0) {
+        TEST_LOG("Connect success!");
+    } else {
+        TEST_LOG("The RoT Service has refused the connection!");
+    }
+
+    status = psa_call(handle, NULL, 0, outvecs, 1);
+    if (status >= 0) {
+        TEST_LOG("Call success!");
+        if (test_result > 0) {
+            ret->val = TEST_PASSED;
+        } else {
+            ret->val = TEST_FAILED;
+        }
+    } else {
+        TEST_LOG("Call failed!");
+        ret->val = TEST_FAILED;
+    }
+
+    psa_close(handle);
+}
+
+#ifdef TFM_IPC_ISOLATION_2_TEST_READ_ONLY_MEM
+/**
+ * \brief Call IPC_SID_INIT_PSA_ACCESS_APP_READ_ONLY_MEM_TEST RoT Service
+ *  to run the IPC PSA access APP readonly mem test.
+ */
+static void tfm_ipc_test_1007(struct test_result_t *ret)
+{
+    psa_handle_t handle;
+    psa_status_t status;
+    int test_result;
+    struct psa_outvec outvecs[1] = {{&test_result, sizeof(test_result)}};
+
+    handle = psa_connect(IPC_SID_INIT_PSA_ACCESS_APP_READ_ONLY_MEM_TEST,
+                         IPC_INIT_PSA_ACCESS_APP_READONLY_MEM_TEST_MIN_VER);
+    if (handle > 0) {
+        TEST_LOG("Connect success!");
+    } else {
+        TEST_LOG("The RoT Service has refused the connection!");
+    }
+
+    status = psa_call(handle, NULL, 0, outvecs, 1);
+    if (status >= 0) {
+        TEST_LOG("Call success!");
+        if (test_result > 0) {
+            ret->val = TEST_PASSED;
+        } else {
+            ret->val = TEST_FAILED;
+        }
+    } else {
+        TEST_LOG("Call failed!");
+        ret->val = TEST_FAILED;
+    }
+
+    psa_close(handle);
+}
+#endif
+
+#ifdef TFM_IPC_ISOLATION_2_APP_ACCESS_PSA_MEM
+/**
+ * \brief Call IPC_SID_INIT_APP_ACCESS_PSA_MEM_TEST RoT Service
+ *  to run the IPC APP access PSA mem test.
+ */
+static void tfm_ipc_test_1008(struct test_result_t *ret)
+{
+    psa_handle_t handle;
+    psa_status_t status;
+    int test_result;
+    struct psa_outvec outvecs[1] = {{&test_result, sizeof(test_result)}};
+
+    handle = psa_connect(IPC_SID_INIT_APP_ACCESS_PSA_MEM_TEST,
+                         IPC_INIT_APP_ACCESS_PSA_MEM_TEST_MIN_VER);
+    if (handle > 0) {
+        TEST_LOG("Connect success!");
+    } else {
+        TEST_LOG("The RoT Service has refused the connection!");
+    }
+
+    status = psa_call(handle, NULL, 0, outvecs, 1);
+    if (status >= 0) {
+        TEST_LOG("Call success!");
+        if (test_result > 0) {
+            ret->val = TEST_PASSED;
+        } else {
+            ret->val = TEST_FAILED;
+        }
+    } else {
+        TEST_LOG("Call failed!");
+        ret->val = TEST_FAILED;
+    }
+
+    psa_close(handle);
+}
+#endif
+
+#ifdef TFM_IPC_ISOLATION_2_MEM_CHECK
+/**
+ * \brief Call IPC_SID_INIT_MEM_CHECK_TEST RoT Service
+ *  to run the IPC mem check test.
+ */
+static void tfm_ipc_test_1009(struct test_result_t *ret)
+{
+    psa_handle_t handle;
+    psa_status_t status;
+    int test_result;
+    struct psa_outvec outvecs[1] = {{&test_result, sizeof(test_result)}};
+
+    handle = psa_connect(IPC_SID_INIT_MEM_CHECK_TEST,
+                         IPC_INIT_MEM_CHECK_TEST_MIN_VER);
+    if (handle > 0) {
+        TEST_LOG("Connect success!");
+    } else {
+        TEST_LOG("The RoT Service has refused the connection!");
+    }
+
+    status = psa_call(handle, NULL, 0, outvecs, 1);
+    if (status >= 0) {
+        TEST_LOG("Call success!");
+        if (test_result > 0) {
+            ret->val = TEST_PASSED;
+        } else {
+            ret->val = TEST_FAILED;
+        }
+    } else {
+        TEST_LOG("Call failed!");
+        ret->val = TEST_FAILED;
+    }
+
+    psa_close(handle);
+}
+#endif

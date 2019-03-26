@@ -10,12 +10,54 @@
   "type": "APPLICATION-ROT",
   "priority": "NORMAL",
   "id": "0x00000006",
-  "entry_point": "ipc_client_init",
+  "entry_point": "ipc_client_test_main",
   "stack_size": "0x1000",
   "heap_size": "0",
   "secure_functions": [
   ],
   "tfm_partition_ipc": true,
+  "services" : [
+    {
+      "name": "IPC_SID_INIT_BASIC_TEST",
+      "sid": "0x00001100",
+      "signal": "IPC_INIT_BASIC_TEST_SIGNAL",
+      "non_secure_clients": "true",
+      "minor_version": 1,
+      "minor_policy": "STRICT"
+    },
+    {
+      "name": "IPC_SID_INIT_PSA_ACCESS_APP_MEM_TEST",
+      "sid": "0x00001101",
+      "signal": "IPC_INIT_PSA_ACCESS_APP_MEM_TEST_SIGNAL",
+      "non_secure_clients": "true",
+      "minor_version": 1,
+      "minor_policy": "STRICT"
+    },
+    {
+      "name": "IPC_SID_INIT_PSA_ACCESS_APP_READ_ONLY_MEM_TEST",
+      "sid": "0x00001102",
+      "signal": "IPC_INIT_PSA_ACCESS_APP_READ_ONLY_MEM_TEST_SIGNAL",
+      "non_secure_clients": "true",
+      "minor_version": 1,
+      "minor_policy": "STRICT"
+    },
+    {
+      "name": "IPC_SID_INIT_APP_ACCESS_PSA_MEM_TEST",
+      "sid": "0x00001103",
+      "signal": "IPC_INIT_APP_ACCESS_PSA_MEM_TEST_SIGNAL",
+      "non_secure_clients": "true",
+      "minor_version": 1,
+      "minor_policy": "STRICT"
+    },
+    {
+      "name": "IPC_SID_INIT_MEM_CHECK_TEST",
+      "sid": "0x00001104",
+      "signal": "IPC_INIT_MEM_CHECK_TEST_SIGNAL",
+      "non_secure_clients": "true",
+      "minor_version": 1,
+      "minor_policy": "STRICT"
+    },
+  ],
   "source_files": [
     "ipc_client_test.c",
   ],
