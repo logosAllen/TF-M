@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a252ffab_029c7630",
+        "filename": "platform/ext/target/mps2/an521/native_drivers/mpu_armv8m_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-26T16:13:56Z",
+      "side": 1,
+      "message": "this is more like offset, if I\u0027m right\n\nI would suggest the name \u0027attr_offset\u0027 or something similar",
+      "range": {
+        "startLine": 89,
+        "startChar": 15,
+        "endLine": 89,
+        "endChar": 18
+      },
+      "revId": "218445f21cc335b1bc49547a6eadfe803fa72c6f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f897da40_1611832f",
+        "filename": "platform/ext/target/mps2/an521/native_drivers/mpu_armv8m_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-26T16:13:56Z",
+      "side": 1,
+      "message": "This clears all the bits in mair_attr except in the mask. Should this be \n\n    mair_attr \u0026\u003d ~(0xFF \u003c\u003c region_idx);\n\ninstead?",
+      "range": {
+        "startLine": 90,
+        "startChar": 21,
+        "endLine": 90,
+        "endChar": 39
+      },
+      "revId": "218445f21cc335b1bc49547a6eadfe803fa72c6f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83960f83_d48a3aad",
+        "filename": "platform/ext/target/mps2/an521/native_drivers/mpu_armv8m_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-26T16:13:56Z",
+      "side": 1,
+      "message": "To be sure, this could be masked with 0xff before usage, or even better, check that \n\n  (region_cfg-\u003eattr_mair \u0026 (~((uint32_t)0xff)) \u003d\u003d 0) \n\nor something similar, and return error if not",
+      "range": {
+        "startLine": 91,
+        "startChar": 22,
+        "endLine": 91,
+        "endChar": 43
+      },
+      "revId": "218445f21cc335b1bc49547a6eadfe803fa72c6f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c30eeca9_0fc23099",
+        "filename": "platform/ext/target/mps2/an521/native_drivers/mpu_armv8m_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-26T16:13:56Z",
+      "side": 1,
+      "message": "Same as above",
+      "range": {
+        "startLine": 95,
+        "startChar": 15,
+        "endLine": 95,
+        "endChar": 18
+      },
+      "revId": "218445f21cc335b1bc49547a6eadfe803fa72c6f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfdace78_4870def3",
+        "filename": "platform/ext/target/mps2/an521/native_drivers/mpu_armv8m_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-26T16:13:56Z",
+      "side": 1,
+      "message": "Same as above",
+      "range": {
+        "startLine": 96,
+        "startChar": 21,
+        "endLine": 96,
+        "endChar": 39
+      },
+      "revId": "218445f21cc335b1bc49547a6eadfe803fa72c6f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
