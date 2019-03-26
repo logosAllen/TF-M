@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "836f56bc_415da777",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-03-26T02:14:25Z",
+      "side": 1,
+      "message": "need align with int32_t.",
+      "range": {
+        "startLine": 931,
+        "startChar": 39,
+        "endLine": 931,
+        "endChar": 40
+      },
+      "revId": "2c4de6faf1547bf452353c87d38d2b13c27ce5aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
