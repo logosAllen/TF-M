@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "55b2b9c1_cf74e6ea",
+        "filename": "secure_fw/core/ipc/include/tfm_arch_v8m.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-03-26T10:15:21Z",
+      "side": 1,
+      "message": "This context is not a state context in the specification but based on implementation. So remove mentioning \u0027state context\u0027.",
+      "parentUuid": "006f6ef1_3b4e9cec",
+      "range": {
+        "startLine": 27,
+        "startChar": 7,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "b7f3cb6b8209ed08f9c5205d20d81487e653eca2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01fa01a6_5fe3172c",
         "filename": "secure_fw/core/ipc/include/tfm_thread.h",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-03-26T09:56:51Z",
       "side": 1,
       "message": "There is one confusion about it with \u0027tfm_thrd_context_t\u0027, for they are both commented as thread context.",
+      "range": {
+        "startLine": 38,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 17
+      },
+      "revId": "b7f3cb6b8209ed08f9c5205d20d81487e653eca2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3e1ebf6_c459fd7d",
+        "filename": "secure_fw/core/ipc/include/tfm_thread.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-03-26T10:15:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "01fa01a6_5fe3172c",
       "range": {
         "startLine": 38,
         "startChar": 3,
