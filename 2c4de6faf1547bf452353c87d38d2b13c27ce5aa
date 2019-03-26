@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c427602d_c7129002",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-26T14:06:41Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "836f56bc_415da777",
+      "range": {
+        "startLine": 931,
+        "startChar": 39,
+        "endLine": 931,
+        "endChar": 40
+      },
+      "revId": "2c4de6faf1547bf452353c87d38d2b13c27ce5aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87a10c89_5b16319e",
         "filename": "secure_fw/core/ipc/tfm_svcalls.c",
         "patchSetId": 9
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "62755ed6_53db300a",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-26T14:06:41Z",
+      "side": 1,
+      "message": "The PSA Firmware Framework specification seems not to provide any mechanism for the SP to clear pending interrupts, so it looked like a good idea, to do it here.",
+      "parentUuid": "87a10c89_5b16319e",
+      "range": {
+        "startLine": 991,
+        "startChar": 4,
+        "endLine": 991,
+        "endChar": 33
+      },
+      "revId": "2c4de6faf1547bf452353c87d38d2b13c27ce5aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e4045bc7_b9024ef1",
         "filename": "secure_fw/core/tfm_irq_list.h",
         "patchSetId": 9
@@ -59,6 +107,30 @@
       "writtenOn": "2019-03-26T03:38:00Z",
       "side": 1,
       "message": "Minor:\nNext time let\u0027s follow tfm_\u003cmodule\u003e_xxxxx as the naming style so that we could keep code looks aligned.",
+      "range": {
+        "startLine": 19,
+        "startChar": 14,
+        "endLine": 19,
+        "endChar": 35
+      },
+      "revId": "2c4de6faf1547bf452353c87d38d2b13c27ce5aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4abba4e_6ec76e4c",
+        "filename": "secure_fw/core/tfm_irq_list.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-26T14:06:41Z",
+      "side": 1,
+      "message": "Renamed the type and the variable",
+      "parentUuid": "e4045bc7_b9024ef1",
       "range": {
         "startLine": 19,
         "startChar": 14,
