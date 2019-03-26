@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "006f6ef1_3b4e9cec",
+        "filename": "secure_fw/core/ipc/include/tfm_arch_v8m.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-03-26T09:56:51Z",
+      "side": 1,
+      "message": "I cannot get the idea of why you change to it. Could you put more comment about why you do this?",
+      "range": {
+        "startLine": 27,
+        "startChar": 7,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "b7f3cb6b8209ed08f9c5205d20d81487e653eca2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01fa01a6_5fe3172c",
+        "filename": "secure_fw/core/ipc/include/tfm_thread.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-03-26T09:56:51Z",
+      "side": 1,
+      "message": "There is one confusion about it with \u0027tfm_thrd_context_t\u0027, for they are both commented as thread context.",
+      "range": {
+        "startLine": 38,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 17
+      },
+      "revId": "b7f3cb6b8209ed08f9c5205d20d81487e653eca2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f714130_1b4b5fef",
+        "filename": "secure_fw/core/ipc/include/tfm_thread.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-03-26T09:56:51Z",
+      "side": 1,
+      "message": "bottom",
+      "range": {
+        "startLine": 58,
+        "startChar": 35,
+        "endLine": 58,
+        "endChar": 39
+      },
+      "revId": "b7f3cb6b8209ed08f9c5205d20d81487e653eca2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
