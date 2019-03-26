@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1afebd36_8e02d4ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-26T14:08:51Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "56f3d471_17d23ca7",
+      "range": {
+        "startLine": 13,
+        "startChar": 14,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "ca50fb4ef3b7b3f36682c43dad90e319de918d65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9dacdca8_47211957",
         "filename": "test/test_services/tfm_irq_test_service_1/manifest.yaml",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2019-03-26T11:47:59Z",
       "side": 1,
       "message": "Is the comment meant to stay here? Maybe if TFM_IRQ_LINE_TIMER_0 value is changed it will have to be updated as well.",
+      "revId": "ca50fb4ef3b7b3f36682c43dad90e319de918d65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5173b4a_304bcd4b",
+        "filename": "test/test_services/tfm_irq_test_service_1/manifest.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-26T14:08:51Z",
+      "side": 1,
+      "message": "You are right, I removed it",
+      "parentUuid": "9dacdca8_47211957",
       "revId": "ca50fb4ef3b7b3f36682c43dad90e319de918d65",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
