@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f139ec2_349d6c33",
+        "filename": "platform/ext/target/mps2/an521/native_drivers/mpu_armv8m_drv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-27T08:16:18Z",
+      "side": 1,
+      "message": "This means \u0027Device-nGnRE\u0027, so early write acknowledgement is enabled. \n\nI\u0027m not sure about this, but can this have security implications? For example an entity (e.g. secure service) tries an illegal operation on the device memory, the write gets acknowledged, and the execution continues, and an other entity becomes active. Then the slave side security controller detects the illegal operation, and triggers an imprecise fault. In that case, the misbehaving entity cannot be properly identified. Is this a valid scenario?",
+      "range": {
+        "startLine": 47,
+        "startChar": 29,
+        "endLine": 47,
+        "endChar": 33
+      },
+      "revId": "5f3f822c370ebc69b5159d88c28b6f638eb5bb76",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85e91ba4_94b905b0",
+        "filename": "platform/ext/target/mps2/an521/native_drivers/mpu_armv8m_drv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-27T08:16:18Z",
+      "side": 1,
+      "message": "Please add some comments why are these values have been chosen",
+      "range": {
+        "startLine": 48,
+        "startChar": 27,
+        "endLine": 48,
+        "endChar": 31
+      },
+      "revId": "5f3f822c370ebc69b5159d88c28b6f638eb5bb76",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
