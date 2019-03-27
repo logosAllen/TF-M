@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a725fdd7_ef54c002",
+        "filename": "interface/include/tfm_platform_defs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000044
+      },
+      "writtenOn": "2019-03-27T15:22:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96048ca2_1f08c63e",
+      "range": {
+        "startLine": 38,
+        "startChar": 34,
+        "endLine": 38,
+        "endChar": 62
+      },
+      "revId": "97894e9d5b01bbc5e2e5feea720ea66445d718c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae4a8a1d_d986b96c",
         "filename": "interface/include/tfm_platform_defs.h",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2019-03-26T13:35:35Z",
       "side": 1,
       "message": "comment update",
+      "range": {
+        "startLine": 42,
+        "startChar": 37,
+        "endLine": 42,
+        "endChar": 68
+      },
+      "revId": "97894e9d5b01bbc5e2e5feea720ea66445d718c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c9ffc041_ea70e448",
+        "filename": "interface/include/tfm_platform_defs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000044
+      },
+      "writtenOn": "2019-03-27T15:22:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae4a8a1d_d986b96c",
       "range": {
         "startLine": 42,
         "startChar": 37,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "690c6618_2bc1fbb0",
+        "filename": "interface/include/tfm_platform_defs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000044
+      },
+      "writtenOn": "2019-03-27T15:22:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7607c54_d6a47b5b",
+      "range": {
+        "startLine": 47,
+        "startChar": 35,
+        "endLine": 47,
+        "endChar": 64
+      },
+      "revId": "97894e9d5b01bbc5e2e5feea720ea66445d718c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf017507_a0e0ea70",
         "filename": "platform/ext/target/musca_b1/tfm_platform_system.c",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2019-03-27T08:37:36Z",
       "side": 1,
       "message": "It could be checked whether in_vec-\u003elen and out_vec-\u003elen is set to the expected values",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 73,
+        "endChar": 43
+      },
+      "revId": "97894e9d5b01bbc5e2e5feea720ea66445d718c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2aff6ff8_8a02cc00",
+        "filename": "platform/ext/target/musca_b1/tfm_platform_system.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000044
+      },
+      "writtenOn": "2019-03-27T15:22:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf017507_a0e0ea70",
       "range": {
         "startLine": 72,
         "startChar": 8,
