@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0c40a58_e7ac6996",
+        "filename": "platform/ext/target/musca_a/Device/Include/platform_base_address.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-03-27T20:42:59Z",
+      "side": 1,
+      "message": "In the commit https://review.trustedfirmware.org/#/c/trusted-firmware-m/+/724/ all the files had been uniformly set to use \\n line endings. please align with this file",
+      "revId": "bfccc285f3f9fe2feb1c0d1f8144279d6c35d5a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
