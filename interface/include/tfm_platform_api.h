@@ -94,6 +94,59 @@ tfm_platform_set_pin_mode(uint64_t pin_mask, uint32_t pin_mode,
                           uint32_t *result);
 
 
+/**
+ * \brief Initializes GPIO port
+ *
+ * \param[out] result       Return error value
+ *
+ * \return Returns values as specified by the \ref tfm_platform_err_t
+ */
+enum tfm_platform_err_t tfm_platform_gpio_init(uint32_t *result);
+
+/**
+ * \brief Configures pin
+ *
+ * \param[in] pin_num         Pin number for pin access
+ * \param[in] direction       Input or output \ref gpio_cmsdk_direction_t
+ * \param[in] altfunc_flags   Alternate function \ref gpio_cmsdk_altfunc_t
+ * \param[out] result         Return error value
+ *
+ * \return Returns values as specified by the \ref tfm_platform_err_t
+ */
+enum tfm_platform_err_t
+tfm_platform_gpio_pin_config(uint32_t pin_num, uint32_t direction,
+                             uint32_t altfunc_flags, uint32_t *result);
+
+/**
+ * \brief  Sets state of the output pin
+ *
+ * \param[in] pin_num    Pin number for pin access
+ * \param[in] value      Value(s) to set
+ * \param[out] result    Return error value
+ *
+ * \return Returns values as specified by the \ref tfm_platform_err_t
+ *
+ * \note GPIO data output register is a read-modify-write register,
+ *       so before writing a value on a GPIO pin it is required to disable
+ *       the interrupts to prevent concurrency problems.
+ */
+enum tfm_platform_err_t
+tfm_platform_gpio_pin_write(uint32_t pin_num, uint32_t value, uint32_t *result);
+
+/**
+ * \brief Reads the pin status
+ *
+ * \param[in]  pin_num    Pin number for pin access
+ * \param[out] data       Bit value read from the IO pin
+ *
+ * \param[out] result    Return error value
+ *
+ * \return Returns values as specified by the \ref tfm_platform_err_t
+ */
+enum tfm_platform_err_t
+tfm_platform_gpio_pin_read(uint32_t pin_num, uint32_t* data, uint32_t *result);
+
+
 #ifdef __cplusplus
 }
 #endif

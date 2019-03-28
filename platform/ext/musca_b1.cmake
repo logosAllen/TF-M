@@ -79,7 +79,8 @@ if (NOT DEFINED BUILD_NATIVE_DRIVERS)
     message(FATAL_ERROR "Configuration variable BUILD_NATIVE_DRIVERS (true|false) is undefined!")
 elseif (BUILD_NATIVE_DRIVERS)
     list(APPEND ALL_SRC_C "${PLATFORM_DIR}/target/musca_b1/Native_Driver/uart_pl011_drv.c"
-                          "${PLATFORM_DIR}/target/musca_b1/Native_Driver/musca_b1_scc_drv.c")
+                          "${PLATFORM_DIR}/target/musca_b1/Native_Driver/musca_b1_scc_drv.c"
+                          "${PLATFORM_DIR}/target/musca_b1/Native_Driver/gpio_cmsdk_drv.c")
 
     list(APPEND ALL_SRC_C_S "${PLATFORM_DIR}/target/musca_b1/Native_Driver/mpc_sie200_drv.c"
                             "${PLATFORM_DIR}/target/musca_b1/Native_Driver/ppc_sse200_drv.c")

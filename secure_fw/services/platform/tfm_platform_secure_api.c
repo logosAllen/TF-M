@@ -116,3 +116,118 @@ tfm_platform_set_pin_mode(uint64_t pin_mask, uint32_t pin_mode,
     return TFM_PLATFORM_ERR_SUCCESS;
 }
 
+__attribute__((section("SFN")))
+enum tfm_platform_err_t
+tfm_platform_gpio_init(uint32_t *result)
+{
+    psa_status_t ret;
+    psa_invec in_vec;
+    psa_outvec out_vec;
+    struct tfm_gpio_service_args_t args;
+    struct tfm_gpio_service_out_t out;
+
+    args.type = TFM_GPIO_SERVICE_TYPE_INIT;
+
+    in_vec.base = (const void *)&args;
+    in_vec.len = sizeof(args);
+
+    out_vec.base = (void *)&out;
+    out_vec.len = sizeof(out);
+
+    ret = tfm_platform_sp_pin_service_veneer(&in_vec, 1, &out_vec, 1);
+
+    if (ret != PSA_SUCCESS) {
+        return TFM_PLATFORM_ERR_SYSTEM_ERROR;
+    }
+    *result = out.u.result_only.result;
+    return TFM_PLATFORM_ERR_SUCCESS;
+}
+
+__attribute__((section("SFN")))
+enum tfm_platform_err_t
+tfm_platform_gpio_pin_config(uint32_t pin_num, uint32_t direction,
+                             uint32_t altfunc_flags, uint32_t *result)
+{
+    psa_status_t ret;
+    psa_invec in_vec;
+    psa_outvec out_vec;
+    struct tfm_gpio_service_args_t args;
+    struct tfm_gpio_service_out_t out;
+
+    args.type = TFM_GPIO_SERVICE_TYPE_PIN_CONFIG;
+    args.u.pin_config.pin_num = pin_num;
+    args.u.pin_config.direction = direction;
+    args.u.pin_config.altfunc_flags = altfunc_flags;
+
+    in_vec.base = (const void *)&args;
+    in_vec.len = sizeof(args);
+
+    out_vec.base = (void *)&out;
+    out_vec.len = sizeof(out);
+
+    ret = tfm_platform_sp_gpio_service_veneer(&in_vec, 1, &out_vec, 1);
+
+    if (ret != PSA_SUCCESS) {
+        return TFM_PLATFORM_ERR_SYSTEM_ERROR;
+    }
+    *result = out.u.result_only.result;
+    return TFM_PLATFORM_ERR_SUCCESS;
+}
+
+__attribute__((section("SFN")))
+enum tfm_platform_err_t
+tfm_platform_gpio_pin_write(uint32_t pin_num, uint32_t value, uint32_t *result)
+{
+    psa_status_t ret;
+    psa_invec in_vec;
+    psa_outvec out_vec;
+    struct tfm_gpio_service_args_t args;
+    struct tfm_gpio_service_out_t out;
+
+    args.type = TFM_GPIO_SERVICE_TYPE_PIN_WRITE;
+    args.u.pin_write.pin_num = pin_num;
+    args.u.pin_write.value = value;
+
+    in_vec.base = (const void *)&args;
+    in_vec.len = sizeof(args);
+
+    out_vec.base = (void *)&out;
+    out_vec.len = sizeof(out);
+
+    ret = tfm_platform_sp_gpio_service_veneer(&in_vec, 1, &out_vec, 1);
+
+    if (ret != PSA_SUCCESS) {
+        return TFM_PLATFORM_ERR_SYSTEM_ERROR;
+    }
+    *result = out.u.result_only.result;
+    return TFM_PLATFORM_ERR_SUCCESS;
+}
+
+__attribute__((section("SFN")))
+enum tfm_platform_err_t
+tfm_platform_gpio_pin_read(uint32_t pin_num, uint32_t* data, uint32_t *result)
+{
+    psa_status_t ret;
+    psa_invec in_vec;
+    psa_outvec out_vec;
+    struct tfm_gpio_service_args_t args;
+    struct tfm_gpio_service_out_t out;
+
+    args.type = TFM_GPIO_SERVICE_TYPE_PIN_READ;
+    args.u.pin_read.pin_num = pin_num;
+
+    in_vec.base = (const void *)&args;
+    in_vec.len = sizeof(args);
+
+    out_vec.base = (void *)&out;
+    out_vec.len = sizeof(out);
+
+    ret = tfm_platform_sp_gpio_service_veneer(&in_vec, 1, &out_vec, 1);
+
+    if (ret != PSA_SUCCESS) {
+        return TFM_PLATFORM_ERR_SYSTEM_ERROR;
+    }
+    *result = out.u.pin_read.result;
+    *data = out.u.pin_read.data;
+    return TFM_PLATFORM_ERR_SUCCESS;
+}

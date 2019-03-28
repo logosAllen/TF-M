@@ -51,6 +51,11 @@ check  `platform/ext/target/<SPECIFIC_TARGET_FOLDER>/tfm_platform_system.c`
 
 The API **must** be implemented by the system integrators for their targets.
 
+## Platform GPIO service
+
+This service is designed to perform non-IRQ related secure GPIO services
+of the platform (e.g pin config, read, write, etc).
+
 ## Platform pin service
 
 This service is designed to perform secure pin services of the platform

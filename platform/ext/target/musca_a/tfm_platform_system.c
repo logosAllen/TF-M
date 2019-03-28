@@ -28,3 +28,14 @@ tfm_platform_hal_pin_service(const psa_invec  *in_vec,  uint32_t num_invec,
     return TFM_PLAT_ERR_SUCCESS;
 }
 
+enum tfm_plat_err_t
+tfm_platform_hal_gpio_service(const psa_invec  *in_vec,  uint32_t num_invec,
+                              const psa_outvec *out_vec, uint32_t num_outvec)
+{
+    (void)in_vec;
+    (void)num_invec;
+    (void)out_vec;
+    (void)num_outvec;
+    /* FIXME: This functionality will be implemented later for Musca A. */
+    return TFM_PLAT_ERR_SUCCESS;
+}
