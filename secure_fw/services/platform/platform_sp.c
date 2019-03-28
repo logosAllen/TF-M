@@ -51,3 +51,12 @@ platform_sp_pin_service(const psa_invec  *in_vec,  uint32_t num_invec,
                                                  TFM_PLATFORM_ERR_SYSTEM_ERROR);
 }
 
+enum tfm_platform_err_t
+platform_sp_gpio_service(const psa_invec  *in_vec,  uint32_t num_invec,
+                         const psa_outvec *out_vec, uint32_t num_outvec)
+{
+    enum tfm_plat_err_t ret = tfm_platform_hal_gpio_service(in_vec, num_invec,
+                                                           out_vec, num_outvec);
+    return ((ret == TFM_PLAT_ERR_SUCCESS) ? TFM_PLATFORM_ERR_SUCCESS :
+                                                 TFM_PLATFORM_ERR_SYSTEM_ERROR);
+}
