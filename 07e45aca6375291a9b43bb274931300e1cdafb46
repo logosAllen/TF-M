@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "65399ce6_4527c43f",
+        "filename": "interface/include/tfm_crypto_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-03-29T16:07:53Z",
+      "side": 1,
+      "message": "Right, done.",
+      "parentUuid": "1f3ba592_d55b4e8f",
+      "range": {
+        "startLine": 41,
+        "startChar": 37,
+        "endLine": 41,
+        "endChar": 39
+      },
+      "revId": "07e45aca6375291a9b43bb274931300e1cdafb46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9793dc67_5b1c2228",
         "filename": "interface/src/tfm_crypto_api.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-03-29T10:52:23Z",
       "side": 1,
       "message": "Maybe the cast to NULL can be replaced by 0 here? Same for other places",
+      "range": {
+        "startLine": 26,
+        "startChar": 18,
+        "endLine": 26,
+        "endChar": 22
+      },
+      "revId": "07e45aca6375291a9b43bb274931300e1cdafb46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61d74f39_3f6d7093",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-03-29T16:07:53Z",
+      "side": 1,
+      "message": "I prefer to keep the cast to NULL explicit as this shows that the parameter should be a psa_outvec pointer. If I substitute that with a 0, it won\u0027t be clear unless the reader goes and check the prototype of the tfm_\u003csfn_name\u003e_veneer. This keeps also the three macro\u0027s consistent at first sight",
+      "parentUuid": "9793dc67_5b1c2228",
       "range": {
         "startLine": 26,
         "startChar": 18,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f72c88e3_60179cfd",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-03-29T16:07:53Z",
+      "side": 1,
+      "message": "This is a good point. For the time being they are private to this service so in this change I would keep them here. But we can take an additional action and make them shared between services as they will use similar interfaces.",
+      "parentUuid": "7ac6a421_d43ccba5",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 77
+      },
+      "revId": "07e45aca6375291a9b43bb274931300e1cdafb46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "691feca8_86b66763",
         "filename": "interface/src/tfm_crypto_api.c",
         "patchSetId": 1
@@ -88,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "583e15cc_7db9014e",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-03-29T16:07:53Z",
+      "side": 1,
+      "message": "Yes, I was actually thinking about the two alternatives, probably using the status \u003d MACRO( ) will make more clear the usage of the MACRO as well. Will change it.",
+      "parentUuid": "691feca8_86b66763",
+      "revId": "07e45aca6375291a9b43bb274931300e1cdafb46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f5c96829_b715e35c",
         "filename": "secure_fw/services/crypto/crypto_aead.c",
         "patchSetId": 1
@@ -99,6 +189,30 @@
       "writtenOn": "2019-03-29T10:52:23Z",
       "side": 1,
       "message": "Sorry if I did not understand this well, but are not those two lines redundant? It seems to me that type contains the same value than out_vec[0].base at this point. Same for bits.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 41
+      },
+      "revId": "07e45aca6375291a9b43bb274931300e1cdafb46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aba6dc39_f7da29ce",
+        "filename": "secure_fw/services/crypto/crypto_aead.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-03-29T16:07:53Z",
+      "side": 1,
+      "message": "You\u0027re correct, this is not needed. I am going to amend all the other occurrences where I explicitly reassign the outputs.",
+      "parentUuid": "f5c96829_b715e35c",
       "range": {
         "startLine": 45,
         "startChar": 0,
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "f5c08f77_c3588a40",
+        "filename": "secure_fw/services/crypto/crypto_aead.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-03-29T16:07:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5e345b9_59bcbdbe",
+      "range": {
+        "startLine": 72,
+        "startChar": 25,
+        "endLine": 73,
+        "endChar": 76
+      },
+      "revId": "07e45aca6375291a9b43bb274931300e1cdafb46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6ea79cc5_073c744a",
         "filename": "secure_fw/services/crypto/crypto_aead.c",
         "patchSetId": 1
@@ -145,6 +283,30 @@
       "writtenOn": "2019-03-29T10:52:23Z",
       "side": 1,
       "message": "Parenthesis might help",
+      "range": {
+        "startLine": 81,
+        "startChar": 26,
+        "endLine": 81,
+        "endChar": 64
+      },
+      "revId": "07e45aca6375291a9b43bb274931300e1cdafb46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f84f4404_d68a9542",
+        "filename": "secure_fw/services/crypto/crypto_aead.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-03-29T16:07:53Z",
+      "side": 1,
+      "message": "There is the - sizeof() at the line below, I don\u0027t think parentheses would help much here",
+      "parentUuid": "6ea79cc5_073c744a",
       "range": {
         "startLine": 81,
         "startChar": 26,
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "2b5c248b_2a961f26",
+        "filename": "secure_fw/services/crypto/crypto_aead.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-03-29T16:07:53Z",
+      "side": 1,
+      "message": "Thanks for double checking.",
+      "parentUuid": "87639d1b_c91fecd4",
+      "range": {
+        "startLine": 127,
+        "startChar": 32,
+        "endLine": 127,
+        "endChar": 51
+      },
+      "revId": "07e45aca6375291a9b43bb274931300e1cdafb46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d91e738a_1abe0a34",
         "filename": "secure_fw/services/crypto/crypto_alloc.c",
         "patchSetId": 1
@@ -191,6 +377,30 @@
       "writtenOn": "2019-03-29T10:52:23Z",
       "side": 1,
       "message": "Maybe it should be check if ctx is NULL or not at that point?",
+      "range": {
+        "startLine": 207,
+        "startChar": 4,
+        "endLine": 207,
+        "endChar": 16
+      },
+      "revId": "07e45aca6375291a9b43bb274931300e1cdafb46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "baa855de_99a5973c",
+        "filename": "secure_fw/services/crypto/crypto_alloc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-03-29T16:07:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d91e738a_1abe0a34",
       "range": {
         "startLine": 207,
         "startChar": 4,
@@ -226,6 +436,30 @@
     },
     {
       "key": {
+        "uuid": "660db31f_d5a115fc",
+        "filename": "secure_fw/services/crypto/crypto_cipher.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-03-29T16:07:53Z",
+      "side": 1,
+      "message": "I preferred to avoid using define as, like you just commented, the meaning of these values is self exaplanatory. Otherwise I would have just a list of defines of the form FUNC_NAME_IN_LEN and FUNC_NAME_OUT_LEN which wouldn\u0027t really help readability for the functions themselves. For this reason I think it\u0027s better to leave explicit numeric values instead of defines into this kind of checks (as these are the only places where they are checked/used anyway)",
+      "parentUuid": "1be67fc2_b5155451",
+      "range": {
+        "startLine": 268,
+        "startChar": 19,
+        "endLine": 268,
+        "endChar": 20
+      },
+      "revId": "07e45aca6375291a9b43bb274931300e1cdafb46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e23d7819_b94ea2aa",
         "filename": "secure_fw/services/crypto/crypto_hash.c",
         "patchSetId": 1
@@ -237,6 +471,30 @@
       "writtenOn": "2019-03-29T10:52:23Z",
       "side": 1,
       "message": "Should it be check if NULL?",
+      "range": {
+        "startLine": 198,
+        "startChar": 5,
+        "endLine": 198,
+        "endChar": 16
+      },
+      "revId": "07e45aca6375291a9b43bb274931300e1cdafb46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ec858c5_b9871026",
+        "filename": "secure_fw/services/crypto/crypto_hash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-03-29T16:07:53Z",
+      "side": 1,
+      "message": "This is a static function available in this module which is called by default with a non-null input parameter, so I think it\u0027s safe not to check if it\u0027s not-null.",
+      "parentUuid": "e23d7819_b94ea2aa",
       "range": {
         "startLine": 198,
         "startChar": 5,
@@ -266,6 +524,24 @@
     },
     {
       "key": {
+        "uuid": "cdd99707_d5fcfd40",
+        "filename": "secure_fw/services/crypto/crypto_mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-03-29T16:07:53Z",
+      "side": 1,
+      "message": "just doing as you suggested I think it\u0027s fair enough, done.",
+      "parentUuid": "164f5cf4_abaec435",
+      "revId": "07e45aca6375291a9b43bb274931300e1cdafb46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6949262f_97426011",
         "filename": "secure_fw/services/crypto/tfm_crypto_api.h",
         "patchSetId": 1
@@ -277,6 +553,24 @@
       "writtenOn": "2019-03-29T10:52:23Z",
       "side": 1,
       "message": "Could this be defined at a higher level if multiple services are going to use it?",
+      "revId": "07e45aca6375291a9b43bb274931300e1cdafb46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ae2f91c_14001959",
+        "filename": "secure_fw/services/crypto/tfm_crypto_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-03-29T16:07:53Z",
+      "side": 1,
+      "message": "Yes, this can be done. But for the moment I would like to keep it in the scope of this change only, and have a separate change to make it at higher level and eventually use it in other services that need to use UNIFORM_SIGNATUREs",
+      "parentUuid": "6949262f_97426011",
       "revId": "07e45aca6375291a9b43bb274931300e1cdafb46",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
