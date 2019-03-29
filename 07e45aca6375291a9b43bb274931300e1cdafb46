@@ -1,0 +1,285 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f3ba592_d55b4e8f",
+        "filename": "interface/include/tfm_crypto_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-03-29T10:52:23Z",
+      "side": 1,
+      "message": "Maybe 32U is better as this is an array length.",
+      "range": {
+        "startLine": 41,
+        "startChar": 37,
+        "endLine": 41,
+        "endChar": 39
+      },
+      "revId": "07e45aca6375291a9b43bb274931300e1cdafb46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9793dc67_5b1c2228",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-03-29T10:52:23Z",
+      "side": 1,
+      "message": "Maybe the cast to NULL can be replaced by 0 here? Same for other places",
+      "range": {
+        "startLine": 26,
+        "startChar": 18,
+        "endLine": 26,
+        "endChar": 22
+      },
+      "revId": "07e45aca6375291a9b43bb274931300e1cdafb46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ac6a421_d43ccba5",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-03-29T10:52:23Z",
+      "side": 1,
+      "message": "Are these #define unique to the crypto service? Maybe this code could be factorized amoung all the services that are using the uniform signature design.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 77
+      },
+      "revId": "07e45aca6375291a9b43bb274931300e1cdafb46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "691feca8_86b66763",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-03-29T10:52:23Z",
+      "side": 1,
+      "message": "status is needed even though it is not used because of how the define are done. Maybe the NS_LOCK_DISPATCH* defines can return the value of status directly and not assign it? Like this in the other functions it would be something like:\nstatus \u003d API_DISPATCH*\nand in the functions that ignore the return value it could be:\n(void)API_DISPATCH*\nAlso that comment would make more sense in that context :)",
+      "revId": "07e45aca6375291a9b43bb274931300e1cdafb46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5c96829_b715e35c",
+        "filename": "secure_fw/services/crypto/crypto_aead.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-03-29T10:52:23Z",
+      "side": 1,
+      "message": "Sorry if I did not understand this well, but are not those two lines redundant? It seems to me that type contains the same value than out_vec[0].base at this point. Same for bits.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 41
+      },
+      "revId": "07e45aca6375291a9b43bb274931300e1cdafb46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5e345b9_59bcbdbe",
+        "filename": "secure_fw/services/crypto/crypto_aead.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-03-29T10:52:23Z",
+      "side": 1,
+      "message": "Parenthesis around that as well might help to read :)",
+      "range": {
+        "startLine": 72,
+        "startChar": 25,
+        "endLine": 73,
+        "endChar": 76
+      },
+      "revId": "07e45aca6375291a9b43bb274931300e1cdafb46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ea79cc5_073c744a",
+        "filename": "secure_fw/services/crypto/crypto_aead.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-03-29T10:52:23Z",
+      "side": 1,
+      "message": "Parenthesis might help",
+      "range": {
+        "startLine": 81,
+        "startChar": 26,
+        "endLine": 81,
+        "endChar": 64
+      },
+      "revId": "07e45aca6375291a9b43bb274931300e1cdafb46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87639d1b_c91fecd4",
+        "filename": "secure_fw/services/crypto/crypto_aead.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-03-29T10:52:23Z",
+      "side": 1,
+      "message": "I was going to put a comment saying that this cast might not be safe if size_t is not on 32 bits. But I checked the Arm Procedure Call Standard which says that size_t are 32 bits length :)",
+      "range": {
+        "startLine": 127,
+        "startChar": 32,
+        "endLine": 127,
+        "endChar": 51
+      },
+      "revId": "07e45aca6375291a9b43bb274931300e1cdafb46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d91e738a_1abe0a34",
+        "filename": "secure_fw/services/crypto/crypto_alloc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-03-29T10:52:23Z",
+      "side": 1,
+      "message": "Maybe it should be check if ctx is NULL or not at that point?",
+      "range": {
+        "startLine": 207,
+        "startChar": 4,
+        "endLine": 207,
+        "endChar": 16
+      },
+      "revId": "07e45aca6375291a9b43bb274931300e1cdafb46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1be67fc2_b5155451",
+        "filename": "secure_fw/services/crypto/crypto_cipher.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-03-29T10:52:23Z",
+      "side": 1,
+      "message": "Maybe replacing these with #define might help to better understand what these values mean.\nEDIT: I realised that this function expects 2 arguments and returns 1 so it might be obvious what these values mean.\nMaybe no change is needed then, a define or just a comment. Do what you think is best :)",
+      "range": {
+        "startLine": 268,
+        "startChar": 19,
+        "endLine": 268,
+        "endChar": 20
+      },
+      "revId": "07e45aca6375291a9b43bb274931300e1cdafb46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e23d7819_b94ea2aa",
+        "filename": "secure_fw/services/crypto/crypto_hash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-03-29T10:52:23Z",
+      "side": 1,
+      "message": "Should it be check if NULL?",
+      "range": {
+        "startLine": 198,
+        "startChar": 5,
+        "endLine": 198,
+        "endChar": 16
+      },
+      "revId": "07e45aca6375291a9b43bb274931300e1cdafb46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "164f5cf4_abaec435",
+        "filename": "secure_fw/services/crypto/crypto_mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-03-29T10:52:23Z",
+      "side": 1,
+      "message": "Maybe it could just be:\nreturn tfm_crypto_operation_release(TFM_CRYPTO_MAC_OPERATION, operation);\nBut maybe you also want to leave space if this function is completed later.",
+      "revId": "07e45aca6375291a9b43bb274931300e1cdafb46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6949262f_97426011",
+        "filename": "secure_fw/services/crypto/tfm_crypto_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-03-29T10:52:23Z",
+      "side": 1,
+      "message": "Could this be defined at a higher level if multiple services are going to use it?",
+      "revId": "07e45aca6375291a9b43bb274931300e1cdafb46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
