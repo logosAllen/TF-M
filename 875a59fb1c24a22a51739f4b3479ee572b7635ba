@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86d517db_6d8ded70",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-03-29T16:34:53Z",
+      "side": 1,
+      "message": "Thanks for the change! One small point: do you prefer to keep the status variable in the functions where it is not used (in case the function is changed later) or could it just be (void)API_DISPATCH_NO_INVEC(tfm_crypto_key_policy_init); and not declare status? Same wherever there is a comment saying that the error is ignored.",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 13
+      },
+      "revId": "875a59fb1c24a22a51739f4b3479ee572b7635ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
