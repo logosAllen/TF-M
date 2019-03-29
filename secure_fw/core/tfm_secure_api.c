@@ -199,15 +199,23 @@ static int32_t has_access_to_region(const void *p, size_t s, uint32_t flags)
  * This function assumes, that the current MPU configuration is set for the
  * partition to be checked.
  *
- * \param[in] p          The start address of the range to check
- * \param[in] s          The size of the range to check
- * \param[in] ns_caller  Whether the current partition is a non-secure one
+ * \param[in] p                The start address of the range to check
+ * \param[in] s                The size of the range to check
+ * \param[in] ns_caller        Whether the current partition is a non-secure one
+ * \param[in] privileged_mode  Privileged mode or unprivileged mode:
+ *                             \ref TFM_PARTITION_UNPRIVILEGED_MODE
+ *                             \ref TFM_PARTITION_PRIVILEGED_MODE
  *
  * \return 1 if the partition has access to the memory range, 0 otherwise.
  */
-int32_t has_read_access_to_region(const void *p, size_t s, int32_t ns_caller)
+int32_t has_read_access_to_region(const void *p, size_t s, int32_t ns_caller,
+                                  int32_t privileged_mode)
 {
-    uint32_t flags = CMSE_MPU_UNPRIV|CMSE_MPU_READ;
+    uint32_t flags = CMSE_MPU_READ;
+
+    if (privileged_mode == TFM_PARTITION_UNPRIVILEGED_MODE) {
+        flags |= CMSE_MPU_UNPRIV;
+    }
 
     if (ns_caller) {
         flags |= CMSE_NONSECURE;
@@ -222,15 +230,23 @@ int32_t has_read_access_to_region(const void *p, size_t s, int32_t ns_caller)
  * This function assumes, that the current MPU configuration is set for the
  * partition to be checked.
  *
- * \param[in] p          The start address of the range to check
- * \param[in] s          The size of the range to check
- * \param[in] ns_caller  Whether the current partition is a non-secure one
+ * \param[in] p                The start address of the range to check
+ * \param[in] s                The size of the range to check
+ * \param[in] ns_caller        Whether the current partition is a non-secure one
+ * \param[in] privileged_mode  Privileged mode or unprivileged mode:
+ *                             \ref TFM_PARTITION_UNPRIVILEGED_MODE
+ *                             \ref TFM_PARTITION_PRIVILEGED_MODE
  *
  * \return 1 if the partition has access to the memory range, 0 otherwise.
  */
-int32_t has_write_access_to_region(void *p, size_t s, int32_t ns_caller)
+int32_t has_write_access_to_region(void *p, size_t s, int32_t ns_caller,
+                                   int32_t privileged_mode)
 {
-    uint32_t flags = CMSE_MPU_UNPRIV|CMSE_MPU_READWRITE;
+    uint32_t flags = CMSE_MPU_READWRITE;
+
+    if (privileged_mode == TFM_PARTITION_UNPRIVILEGED_MODE) {
+        flags |= CMSE_MPU_UNPRIV;
+    }
 
     if (ns_caller) {
         flags |= CMSE_NONSECURE;
@@ -268,7 +284,8 @@ static int32_t tfm_core_check_sfn_parameters(struct tfm_sfn_req_s *desc_ptr)
     if (in_len > 0) {
         if ((in_vec == NULL) ||
             (has_write_access_to_region(in_vec, sizeof(psa_invec)*in_len,
-                                      desc_ptr->ns_caller) != 1)) {
+                                      desc_ptr->ns_caller,
+                                      TFM_PARTITION_UNPRIVILEGED_MODE) != 1)) {
             return TFM_ERROR_INVALID_PARAMETER;
         }
     } else {
@@ -279,7 +296,8 @@ static int32_t tfm_core_check_sfn_parameters(struct tfm_sfn_req_s *desc_ptr)
     if (out_len > 0) {
         if ((out_vec == NULL) ||
             (has_write_access_to_region(out_vec, sizeof(psa_outvec)*out_len,
-                                      desc_ptr->ns_caller) != 1)) {
+                                      desc_ptr->ns_caller,
+                                      TFM_PARTITION_UNPRIVILEGED_MODE) != 1)) {
             return TFM_ERROR_INVALID_PARAMETER;
         }
     } else {
@@ -295,7 +313,8 @@ static int32_t tfm_core_check_sfn_parameters(struct tfm_sfn_req_s *desc_ptr)
         if (in_vec[i].len > 0) {
             if ((in_vec[i].base == NULL) ||
                 (has_read_access_to_region(in_vec[i].base, in_vec[i].len,
-                                          desc_ptr->ns_caller) != 1)) {
+                                       desc_ptr->ns_caller,
+                                       TFM_PARTITION_UNPRIVILEGED_MODE) != 1)) {
                 return TFM_ERROR_INVALID_PARAMETER;
             }
         }
@@ -304,7 +323,8 @@ static int32_t tfm_core_check_sfn_parameters(struct tfm_sfn_req_s *desc_ptr)
         if (out_vec[i].len > 0) {
             if ((out_vec[i].base == NULL) ||
                 (has_write_access_to_region(out_vec[i].base, out_vec[i].len,
-                                           desc_ptr->ns_caller) != 1)) {
+                                       desc_ptr->ns_caller,
+                                       TFM_PARTITION_UNPRIVILEGED_MODE) != 1)) {
                 return TFM_ERROR_INVALID_PARAMETER;
             }
         }

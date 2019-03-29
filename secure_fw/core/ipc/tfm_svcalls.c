@@ -21,6 +21,7 @@
 #include "tfm_api.h"
 #include "tfm_secure_api.h"
 #include "tfm_memory_utils.h"
+#include "spm_api.h"
 
 #define PSA_TIMEOUT_MASK        PSA_BLOCK
 
@@ -116,9 +117,18 @@ psa_status_t tfm_svcall_psa_call(uint32_t *args, int32_t ns_caller, uint32_t lr)
     struct tfm_spm_service_t *service;
     struct tfm_msg_body_t *msg;
     int i;
+    struct tfm_spm_ipc_partition_t *partition = NULL;
+    int32_t privileged_mode;
 
     TFM_ASSERT(args != NULL);
     handle = (psa_handle_t)args[0];
+
+    partition = tfm_spm_get_running_partition();
+    if (!partition) {
+        tfm_panic();
+    }
+    privileged_mode = tfm_spm_partition_get_privileged_mode(partition->index);
+
     if (!ns_caller) {
         inptr = (psa_invec *)args[1];
         in_num = (size_t)args[2];
@@ -153,11 +163,11 @@ psa_status_t tfm_svcall_psa_call(uint32_t *args, int32_t ns_caller, uint32_t lr)
          * not readable.
          */
         if (tfm_memory_check((void *)args[1], sizeof(uint32_t),
-            ns_caller, TFM_MEMORY_ACCESS_RO) != IPC_SUCCESS) {
+            ns_caller, TFM_MEMORY_ACCESS_RO, privileged_mode) != IPC_SUCCESS) {
             tfm_panic();
         }
         if (tfm_memory_check((void *)args[2], sizeof(uint32_t),
-            ns_caller, TFM_MEMORY_ACCESS_RO) != IPC_SUCCESS) {
+            ns_caller, TFM_MEMORY_ACCESS_RO, privileged_mode) != IPC_SUCCESS) {
             tfm_panic();
         }
 
@@ -184,7 +194,7 @@ psa_status_t tfm_svcall_psa_call(uint32_t *args, int32_t ns_caller, uint32_t lr)
      * not readable.
      */
     if (tfm_memory_check((void *)inptr, in_num * sizeof(psa_invec),
-        ns_caller, TFM_MEMORY_ACCESS_RO) != IPC_SUCCESS) {
+        ns_caller, TFM_MEMORY_ACCESS_RO, privileged_mode) != IPC_SUCCESS) {
         tfm_panic();
     }
     /*
@@ -192,7 +202,7 @@ psa_status_t tfm_svcall_psa_call(uint32_t *args, int32_t ns_caller, uint32_t lr)
      * not writable.
      */
     if (tfm_memory_check((void *)outptr, out_num * sizeof(psa_outvec),
-        ns_caller, TFM_MEMORY_ACCESS_RW) != IPC_SUCCESS) {
+        ns_caller, TFM_MEMORY_ACCESS_RW, privileged_mode) != IPC_SUCCESS) {
         tfm_panic();
     }
 
@@ -210,13 +220,13 @@ psa_status_t tfm_svcall_psa_call(uint32_t *args, int32_t ns_caller, uint32_t lr)
      */
     for (i = 0; i < in_num; i++) {
         if (tfm_memory_check((void *)invecs[i].base, invecs[i].len,
-            ns_caller, TFM_MEMORY_ACCESS_RO) != IPC_SUCCESS) {
+            ns_caller, TFM_MEMORY_ACCESS_RO, privileged_mode) != IPC_SUCCESS) {
             tfm_panic();
         }
     }
     for (i = 0; i < out_num; i++) {
         if (tfm_memory_check(outvecs[i].base, outvecs[i].len,
-            ns_caller, TFM_MEMORY_ACCESS_RW) != IPC_SUCCESS) {
+            ns_caller, TFM_MEMORY_ACCESS_RW, privileged_mode) != IPC_SUCCESS) {
             tfm_panic();
         }
     }
@@ -358,6 +368,7 @@ static psa_status_t tfm_svcall_psa_get(uint32_t *args)
     struct tfm_spm_service_t *service = NULL;
     struct tfm_msg_body_t *tmp_msg = NULL;
     struct tfm_spm_ipc_partition_t *partition = NULL;
+    int32_t privileged_mode;
 
     TFM_ASSERT(args != NULL);
     signal = (psa_signal_t)args[0];
@@ -371,17 +382,18 @@ static psa_status_t tfm_svcall_psa_get(uint32_t *args)
         tfm_panic();
     }
 
+    partition = tfm_spm_get_running_partition();
+    if (!partition) {
+        tfm_panic();
+    }
+    privileged_mode = tfm_spm_partition_get_privileged_mode(partition->index);
+
     /*
      * It is a fatal error if the input msg pointer is not a valid memory
      * reference or not writable.
      */
     if (tfm_memory_check((void *)msg, sizeof(psa_msg_t),
-        false, TFM_MEMORY_ACCESS_RW) != IPC_SUCCESS) {
-        tfm_panic();
-    }
-
-    partition = tfm_spm_get_running_partition();
-    if (!partition) {
+        false, TFM_MEMORY_ACCESS_RW, privileged_mode) != IPC_SUCCESS) {
         tfm_panic();
     }
 
@@ -494,6 +506,8 @@ static size_t tfm_svcall_psa_read(uint32_t *args)
     size_t num_bytes;
     size_t bytes;
     struct tfm_msg_body_t *msg = NULL;
+    int32_t privileged_mode;
+    uint32_t partition_idx;
 
     TFM_ASSERT(args != NULL);
     msg_handle = (psa_handle_t)args[0];
@@ -506,6 +520,9 @@ static size_t tfm_svcall_psa_read(uint32_t *args)
     if (!msg) {
         tfm_panic();
     }
+
+    partition_idx = msg->service->partition->index;
+    privileged_mode = tfm_spm_partition_get_privileged_mode(partition_idx);
 
     /*
      * It is a fatal error if message handle does not refer to a PSA_IPC_CALL
@@ -533,7 +550,7 @@ static size_t tfm_svcall_psa_read(uint32_t *args)
      * not writable.
      */
     if (tfm_memory_check(buffer, num_bytes, false,
-        TFM_MEMORY_ACCESS_RW) != IPC_SUCCESS) {
+        TFM_MEMORY_ACCESS_RW, privileged_mode) != IPC_SUCCESS) {
         tfm_panic();
     }
 
@@ -645,6 +662,8 @@ static void tfm_svcall_psa_write(uint32_t *args)
     void *buffer = NULL;
     size_t num_bytes;
     struct tfm_msg_body_t *msg = NULL;
+    int32_t privileged_mode;
+    uint32_t partition_idx;
 
     TFM_ASSERT(args != NULL);
     msg_handle = (psa_handle_t)args[0];
@@ -657,6 +676,9 @@ static void tfm_svcall_psa_write(uint32_t *args)
     if (!msg) {
         tfm_panic();
     }
+
+    partition_idx = msg->service->partition->index;
+    privileged_mode = tfm_spm_partition_get_privileged_mode(partition_idx);
 
     /*
      * It is a fatal error if message handle does not refer to a PSA_IPC_CALL
@@ -688,7 +710,7 @@ static void tfm_svcall_psa_write(uint32_t *args)
      * not readable.
      */
     if (tfm_memory_check(buffer, num_bytes, false,
-        TFM_MEMORY_ACCESS_RO) != IPC_SUCCESS) {
+        TFM_MEMORY_ACCESS_RO, privileged_mode) != IPC_SUCCESS) {
         tfm_panic();
     }
 
