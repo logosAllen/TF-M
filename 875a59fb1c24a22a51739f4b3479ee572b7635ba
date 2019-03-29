@@ -22,6 +22,30 @@
       "revId": "875a59fb1c24a22a51739f4b3479ee572b7635ba",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e448eebd_6dde0b64",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-03-29T22:06:51Z",
+      "side": 1,
+      "message": "I think this is a problem of the Crypto API. The API assumes that it will never possible for this particular functions to fail, while in general this won\u0027t be true inside our framework (in case, for example, of a PSA_CONNECTION_REFUSED). But as there is no action doable to signal to the caller that there was an error as we have to comply to the specification, I prefer to declare status and ignore its value returned here. Having status declared can help debugging such cases.",
+      "parentUuid": "86d517db_6d8ded70",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 13
+      },
+      "revId": "875a59fb1c24a22a51739f4b3479ee572b7635ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
