@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "301ed0a7_ed12e4ec",
+        "filename": "platform/ext/target/mps2/an521/spm_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-04-01T09:04:52Z",
+      "side": 1,
+      "message": "This region should also be accessed by level 2.",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 125,
+        "endChar": 5
+      },
+      "revId": "ddd43ef585c9ea4b285ff5cbe021126736208474",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6c777bf6_ad5f9741",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-04-01T09:04:52Z",
+      "side": 1,
+      "message": "/*\n * Prioritise",
+      "range": {
+        "startLine": 197,
+        "startChar": 5,
+        "endLine": 198,
+        "endChar": 7
+      },
+      "revId": "ddd43ef585c9ea4b285ff5cbe021126736208474",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c24f40a_f75da6d6",
+        "filename": "secure_fw/core/tfm_nspm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-04-01T09:04:52Z",
+      "side": 1,
+      "message": "add \\return for this function.",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 3
+      },
+      "revId": "ddd43ef585c9ea4b285ff5cbe021126736208474",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
