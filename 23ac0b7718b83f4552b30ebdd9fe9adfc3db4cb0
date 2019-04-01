@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f592a5a_61b11e9a",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-04-01T14:37:19Z",
+      "side": 1,
+      "message": "Maybe that could be replaced with a C library function, like memcmp? As it takes only 1 parameter for the length, to that parameter could be passed MIN(s1, s2), MIN being defined here. Feel free to ignore if you think that\u0027s overengineering :P\nmemcmp might also check for alignment and be maybe faster doing comparisons on words when possible.",
+      "revId": "23ac0b7718b83f4552b30ebdd9fe9adfc3db4cb0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23cee74c_db8fc603",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-04-01T14:37:19Z",
+      "side": 1,
+      "message": "memcmp could be used here as well",
+      "revId": "23ac0b7718b83f4552b30ebdd9fe9adfc3db4cb0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
