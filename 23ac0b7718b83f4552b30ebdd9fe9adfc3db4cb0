@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b15413ef_13e56982",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-04-01T15:18:18Z",
+      "side": 1,
+      "message": "Good point, I will switch to use memcmp or tfm_memcmp based on either being on the NS or S test suite",
+      "parentUuid": "8f592a5a_61b11e9a",
+      "revId": "23ac0b7718b83f4552b30ebdd9fe9adfc3db4cb0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "23cee74c_db8fc603",
         "filename": "test/suites/crypto/crypto_tests_common.c",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2019-04-01T14:37:19Z",
       "side": 1,
       "message": "memcmp could be used here as well",
+      "revId": "23ac0b7718b83f4552b30ebdd9fe9adfc3db4cb0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "026a6a71_85cb0176",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-04-01T15:18:18Z",
+      "side": 1,
+      "message": "Right, will change.",
+      "parentUuid": "23cee74c_db8fc603",
       "revId": "23ac0b7718b83f4552b30ebdd9fe9adfc3db4cb0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
