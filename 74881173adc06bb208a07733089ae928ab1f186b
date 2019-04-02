@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c9dfdd7a_098ed94f",
+        "filename": "interface/src/tfm_sst_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-04-02T14:21:55Z",
+      "side": 1,
+      "message": "Wouldn\u0027t be better if the psa_client.h header provided a macro to check if an handle is valid? Something like if (!PSA_HANDLE_IS_VALID(handle)) {...}",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 19
+      },
+      "revId": "74881173adc06bb208a07733089ae928ab1f186b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b8ba139_bd66a0e3",
         "filename": "secure_fw/services/secure_storage/tfm_sst_signal.h",
         "patchSetId": 3
