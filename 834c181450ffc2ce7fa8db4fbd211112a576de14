@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b0afab3_fc74f018",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-02T03:26:57Z",
+      "side": 1,
+      "message": "I think it will be clearer to add a comment why only check the read-only access here. It could change like this:\nRead parameters from the argument. It is a fatal error if the memory reference for the argument is invalid or not readable.",
+      "range": {
+        "startLine": 152,
+        "startChar": 11,
+        "endLine": 153,
+        "endChar": 24
+      },
+      "revId": "834c181450ffc2ce7fa8db4fbd211112a576de14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "977598d9_6081dad2",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-02T03:26:57Z",
+      "side": 1,
+      "message": "As the same reason, I think it will be clearer like this:\nRead caller invecs and outvecs from the wrap input vector. It is a fatal error if the memory reference for the wrap input vector is invalid or not readable.",
+      "range": {
+        "startLine": 183,
+        "startChar": 7,
+        "endLine": 184,
+        "endChar": 20
+      },
+      "revId": "834c181450ffc2ce7fa8db4fbd211112a576de14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60d00235_1d8ec88b",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-02T03:26:57Z",
+      "side": 1,
+      "message": "Remove it.",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 7
+      },
+      "revId": "834c181450ffc2ce7fa8db4fbd211112a576de14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ef3af149_0f3af348",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-02T03:26:57Z",
+      "side": 1,
+      "message": "TFM_MEMORY_ACCESS_RO is enough.",
+      "range": {
+        "startLine": 195,
+        "startChar": 19,
+        "endLine": 195,
+        "endChar": 39
+      },
+      "revId": "834c181450ffc2ce7fa8db4fbd211112a576de14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d945dcb_64566e15",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-02T03:26:57Z",
+      "side": 1,
+      "message": "For caller input vector, it is a fatal error if the provided payload memory reference was invalid or not readable.",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 7
+      },
+      "revId": "834c181450ffc2ce7fa8db4fbd211112a576de14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dfab4af4_be6c298d",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-02T03:26:57Z",
+      "side": 1,
+      "message": "Add a comment for output vector like this:\nFor caller output vector, it is a fatal error if the provided payload memory reference was invalid or not read-write.",
+      "range": {
+        "startLine": 217,
+        "startChar": 4,
+        "endLine": 217,
+        "endChar": 35
+      },
+      "revId": "834c181450ffc2ce7fa8db4fbd211112a576de14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
