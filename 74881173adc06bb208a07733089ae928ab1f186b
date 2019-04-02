@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "9c9be257_be356595",
+        "filename": "interface/src/tfm_sst_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-04-02T14:31:04Z",
+      "side": 1,
+      "message": "In case of failure, is not mandatory to call the psa_close(handle) before returning error? I couldn\u0027t find an answer for the wikipage description of these API\u0027s.",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 45
+      },
+      "revId": "74881173adc06bb208a07733089ae928ab1f186b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b8ba139_bd66a0e3",
         "filename": "secure_fw/services/secure_storage/tfm_sst_signal.h",
         "patchSetId": 3
