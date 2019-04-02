@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b4dd841b_3dc14c55",
+        "filename": "ConfigCoreIPCTfmLevel2.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-02T05:36:26Z",
+      "side": 1,
+      "message": "Yes, good suggestion. I think it will be useful for the user to know which platform the isolation level 2 had supported now.",
+      "parentUuid": "4a6cf30f_8556e23d",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 81
+      },
+      "revId": "6ff29f289e44e0fe3385dea56cdcd38c16d8a7d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9a7b595_6e499610",
         "filename": "ConfigCoreIPCTfmLevel2.cmake",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-04-01T06:38:43Z",
       "side": 1,
       "message": "1, 2, 3",
+      "range": {
+        "startLine": 33,
+        "startChar": 24,
+        "endLine": 33,
+        "endChar": 28
+      },
+      "revId": "6ff29f289e44e0fe3385dea56cdcd38c16d8a7d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f192fca8_4d7b9fc7",
+        "filename": "ConfigCoreIPCTfmLevel2.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-02T05:36:26Z",
+      "side": 1,
+      "message": "This mean 1 to 3, include 2.\nThis is aligned with others configure file, so I will keep it like this.",
+      "parentUuid": "c9a7b595_6e499610",
       "range": {
         "startLine": 33,
         "startChar": 24,
