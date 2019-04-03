@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7dfb8943_d1f3e49e",
+        "filename": "secure_fw/core/tfm_secure_irq_handlers.inc",
+        "patchSetId": 21
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-04-03T14:31:24Z",
+      "side": 1,
+      "message": "this compile-time constant could be a #define",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 72
+      },
+      "revId": "38a7043c00deff7989e0715781273f5eed187211",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82cca89f_24778583",
+        "filename": "secure_fw/spm/spm_db_setup.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-04-03T14:31:24Z",
+      "side": 1,
+      "message": "second lowest?",
+      "range": {
+        "startLine": 65,
+        "startChar": 69,
+        "endLine": 66,
+        "endChar": 10
+      },
+      "revId": "38a7043c00deff7989e0715781273f5eed187211",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
