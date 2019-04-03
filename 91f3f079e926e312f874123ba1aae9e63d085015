@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b620228a_64d5a436",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-04-03T19:17:34Z",
+      "side": 1,
+      "message": "As the functions are not static anymore, the documentation should go to the header file",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 3
+      },
+      "revId": "91f3f079e926e312f874123ba1aae9e63d085015",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
