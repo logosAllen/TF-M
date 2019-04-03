@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b80b374_e149b94b",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-04-03T06:04:00Z",
+      "side": 1,
+      "message": "RO or RW? I think we don\u0027t need to write data into outptr, but the outptr[0\n].buf.",
+      "range": {
+        "startLine": 199,
+        "startChar": 19,
+        "endLine": 199,
+        "endChar": 39
+      },
+      "revId": "3acf7b5018137233abd67c45a97aed3d5fca1f4d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc280872_a90a7e34",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-04-03T06:04:00Z",
+      "side": 1,
+      "message": "This is not your problem but this flag should be set depends on caller SP attribute (PSA RoT has priveleged accessing while APP RoT needs UNPRIV).",
+      "range": {
+        "startLine": 235,
+        "startChar": 21,
+        "endLine": 235,
+        "endChar": 36
+      },
+      "revId": "3acf7b5018137233abd67c45a97aed3d5fca1f4d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
