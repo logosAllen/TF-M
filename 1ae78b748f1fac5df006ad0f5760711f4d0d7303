@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c58780b_9abb6604",
+        "filename": "secure_fw/services/secure_storage/flash_fs/sst_flash_fs_mblock.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-04-03T17:21:50Z",
+      "side": 1,
+      "message": "there\u0027s an extra space here",
+      "range": {
+        "startLine": 43,
+        "startChar": 7,
+        "endLine": 43,
+        "endChar": 8
+      },
+      "revId": "1ae78b748f1fac5df006ad0f5760711f4d0d7303",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1075092_5d98a99c",
+        "filename": "secure_fw/services/secure_storage/flash_fs/sst_flash_fs_mblock.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-04-03T17:21:50Z",
+      "side": 1,
+      "message": "I think the same attribute should be applied to `struct sst_metadata_block_header_t` in sst_flash_fs_mblock.c",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 75
+      },
+      "revId": "1ae78b748f1fac5df006ad0f5760711f4d0d7303",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5564fffe_7ba9b32a",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-04-03T17:21:50Z",
+      "side": 1,
+      "message": "This struct does not get written to the file system on its own (only the whole object table is written), so I do not think the attribute needs to be added here",
+      "range": {
+        "startLine": 30,
+        "startChar": 7,
+        "endLine": 30,
+        "endChar": 81
+      },
+      "revId": "1ae78b748f1fac5df006ad0f5760711f4d0d7303",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "045db4aa_06ff8c06",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-04-03T17:21:50Z",
+      "side": 1,
+      "message": "This explicit padding can be removed now",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 59
+      },
+      "revId": "1ae78b748f1fac5df006ad0f5760711f4d0d7303",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2b8e2e6_ff0d03b6",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-04-03T17:21:50Z",
+      "side": 1,
+      "message": "I double-checked and this struct is never written to the file system. I think the attribute and padding here was an existing mistake, so you should be able to just remove this with no ill-effects.",
+      "range": {
+        "startLine": 122,
+        "startChar": 7,
+        "endLine": 122,
+        "endChar": 59
+      },
+      "revId": "1ae78b748f1fac5df006ad0f5760711f4d0d7303",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc489306_aa1af7e5",
+        "filename": "secure_fw/services/secure_storage/sst_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-04-03T17:21:50Z",
+      "side": 1,
+      "message": "Please can you also update docs/user_guides/services/tfm_sst_integration_guide.md (line 232) with the new supported value",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 74
+      },
+      "revId": "1ae78b748f1fac5df006ad0f5760711f4d0d7303",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
