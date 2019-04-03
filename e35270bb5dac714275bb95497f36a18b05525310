@@ -166,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "afa5a43f_8204987f",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 1522,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-04-03T14:31:24Z",
+      "side": 1,
+      "message": "I think this comment got missed",
+      "parentUuid": "fef1e261_0a6416c8",
+      "range": {
+        "startLine": 1520,
+        "startChar": 2,
+        "endLine": 1522,
+        "endChar": 29
+      },
+      "revId": "e35270bb5dac714275bb95497f36a18b05525310",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ef4bc38_c3659f1a",
         "filename": "secure_fw/spm/spm_api.h",
         "patchSetId": 20
