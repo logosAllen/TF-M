@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f3d6f947_93ff0745",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-04-03T15:51:24Z",
+      "side": 1,
+      "message": "I think this comment got missed",
+      "parentUuid": "f04e0ee5_a41d2c30",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "7177799926cac387e7077fb2536d7bd05650a9ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2967402d_5fcc97dc",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -623,6 +647,30 @@
       "side": 1,
       "message": "The idea is that TF-M SPM should check, whether the calling partition has access to the buffers it is passing to the secure function in the iovecs. If all the checks pass, it should configure the sandbox for the callee partition, so that it has access to the buffers in the iovecs. This way the secure service can be sure that the parameters passed to it are OK to use, and no further checks are needed on them.\n\nHowever in the current implementation in case of TFM_LVL\u003d\u003d3 Liblary model The SPM cannot configure the sandbox in all the cases as described above. If the buffers in the iovecs are on the stack, or in the RW or ZI memory of the caller partition, the callee partition will not be able to access the buffers. As the plan is to remove this limitation from TF-M, only the access check of the caller is done by the SPM.\n\nSo in the current implementation doing the memory actually makes the service more robust.",
       "parentUuid": "29434c09_8ea404a8",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 77
+      },
+      "revId": "7177799926cac387e7077fb2536d7bd05650a9ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d81cddc1_853d6c9b",
+        "filename": "platform/ext/target/musca_b1/tfm_platform_system.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-04-03T15:51:24Z",
+      "side": 1,
+      "message": "Thanks for the clarification Mate, I wasn\u0027t aware of this detail",
+      "parentUuid": "cef2d253_653119ac",
       "range": {
         "startLine": 29,
         "startChar": 8,
