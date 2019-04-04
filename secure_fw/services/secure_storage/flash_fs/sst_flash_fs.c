@@ -94,6 +94,13 @@ psa_ps_status_t sst_flash_fs_file_create(uint32_t fid,
         return PSA_PS_ERROR_INVALID_ARGUMENT;
     }
 
+#if defined(SST_ENCRYPTION) && (SST_FLASH_PROGRAM_UNIT!=1)
+    /* As GET_ALIGNED_FLASH_BYTES is called twice
+	 * to align  IV ,and header + payload
+     */
+    max_size +=SST_FLASH_PROGRAM_UNIT;
+#endif
+
     /* Try to reserve an file based on the input parameters */
     err = sst_flash_fs_mblock_reserve_file(fid, max_size, &idx,
                                            &file_meta, &block_meta);
