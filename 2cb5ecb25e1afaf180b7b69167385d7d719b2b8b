@@ -22,6 +22,30 @@
       "revId": "2cb5ecb25e1afaf180b7b69167385d7d719b2b8b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a431847f_e9e686c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-04-04T11:02:36Z",
+      "side": 1,
+      "message": "Hmm yes, I think I haven\u0027t got the documentation for this flag quite right.\n\nThe idea was:\n- When running the SST rollback test suite, the flag MUST be enabled. This test suite relies on extra functions provided by the virtual counters to simulate different rollback scenarios, so will not build successfully without them. (And even if it did, it would burn-out the HW counters very quickly.)\n- When running the rest of the SST test suites, the flag SHOULD be enabled, because these tests would quickly burn-out HW counters. But these tests could be run with HW counters, maybe just once to verify the HW counters work as expected before release.\n\nSo the solution was to have the flag automatically enabled for the Regression build, but make it possible to override to OFF, in which case the rollback test suite will not be built and the rest of the SST tests will run using the HW counters.\n\nI think this implementation does properly do the above (let me know if you think otherwise!), just the docs are not detailed enough.\n\nI hadn\u0027t considered the debug use case, but it is valid too. I think it makes sense to add documentation that this flag can also be manually enabled for debugging.\n\nI will push a new patch set with a better commit message and documentation.",
+      "parentUuid": "1b1c0ede_a67329c7",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 35
+      },
+      "revId": "2cb5ecb25e1afaf180b7b69167385d7d719b2b8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
