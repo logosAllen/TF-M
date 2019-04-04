@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b1c0ede_a67329c7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-04-04T08:57:02Z",
+      "side": 1,
+      "message": "For me this text says this feature can be controlled by the user and that this is a generic configuration option.\nReading the code and the .md file I have the impression this flag is mandatory for testing and shall not be used otherwise. \n\nSo my question based on the above:\nDo you think we need to reword this message something like (better working may be needed):\n\"protect hardware NV counters by adding support for automatically disabling usage of hardware NV counters for testing to avoid \"burn-out\" of HW counters.\"?\n\nIn addition the header as is will not help developers reading the short log to understand what this change does. I.e. something like \"Protect HW counters during rollback testing.\"?\n\nAlso when we are at the topic, this change will protect the NV counters from our tests, but not during debugging. What do you think, shall we add a debug mode for NV counters? I expect this to use the same virtual implementation used here. Also the build setting controlling it could be the same. This means we have another use case. Use case 1 implemented here is protect from our tests, use case 2 would be to protect in \"debug mode\".\nOf course we can address the second use case in another PR, but as the settings seem to overlap, extending the scope of this PR could also be the right solution. Can you pls. discuss this with tech leads?\nNote: the current implementation allows manual control, and thus allows the second use case, so maybe the only thing missing is documentation.",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 35
+      },
+      "revId": "2cb5ecb25e1afaf180b7b69167385d7d719b2b8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
