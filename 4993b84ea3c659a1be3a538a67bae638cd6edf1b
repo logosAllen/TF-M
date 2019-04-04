@@ -22,6 +22,30 @@
       "revId": "4993b84ea3c659a1be3a538a67bae638cd6edf1b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d73031de_352279e5",
+        "filename": "bl2/ext/mcuboot/bootutil/src/loader.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-04-04T09:44:39Z",
+      "side": 1,
+      "message": "Unfortunately MCUBoot has no documented coding (style) guide.\nI can only agree with your suggestion. However I would prefer not to incorporate such changes into this patch. The source of this patch is clearly stated in the commit messages, therefore I would leave the code unmodified.",
+      "parentUuid": "afbf1fde_62a1062b",
+      "range": {
+        "startLine": 281,
+        "startChar": 26,
+        "endLine": 281,
+        "endChar": 33
+      },
+      "revId": "4993b84ea3c659a1be3a538a67bae638cd6edf1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
