@@ -94,6 +94,7 @@ psa_ps_status_t sst_flash_fs_file_create(uint32_t fid,
         return PSA_PS_ERROR_INVALID_ARGUMENT;
     }
 
+
     /* Try to reserve an file based on the input parameters */
     err = sst_flash_fs_mblock_reserve_file(fid, max_size, &idx,
                                            &file_meta, &block_meta);
