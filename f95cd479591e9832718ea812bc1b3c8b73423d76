@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d79981a7_83c36d4c",
+        "filename": "secure_fw/services/secure_storage/flash_fs/sst_flash_fs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-04-05T15:58:39Z",
+      "side": 1,
+      "message": "I think it would be better to place this code in sst_encrypted_object.c in sst_encrypted_object_write(), so that sst_flash_fs_file_create() is called with the correct max_size in the first place.\n\nI do plan to remove the double padding being added to encrypted objects, so lets add a FIXME comment to this code to note that it is a workaround for GET_ALIGNED_FLASH_BYTES being called twice.",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 6
+      },
+      "revId": "f95cd479591e9832718ea812bc1b3c8b73423d76",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
