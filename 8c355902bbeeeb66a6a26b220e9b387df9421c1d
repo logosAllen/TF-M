@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1215f724_32a090b6",
+        "filename": "secure_fw/services/secure_storage/manifest.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-04-05T10:06:54Z",
+      "side": 1,
+      "message": "I have thought about this point. I think that conceptually, we shouldn\u0027t treat each secure function as a separate service with its own SID. For analogy, take into example the Crypto service where there are more than ~30 secure functions. Considering each secure function as a separate service, would lead to an excessive number of services than allowed by the current setting of TF-M (through TFM_SPM_MAX_ROT_SERV_NUM define). For SST this is not a problem, but I am not sure this is correct conceptually. Better to ask Ken/Edison opinion on this point as well.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 5
+      },
+      "revId": "8c355902bbeeeb66a6a26b220e9b387df9421c1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
