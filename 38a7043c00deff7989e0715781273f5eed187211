@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "9fcb12f9_e2706d06",
+        "filename": "secure_fw/core/tfm_secure_irq_handlers.inc",
+        "patchSetId": 21
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-04-05T09:41:42Z",
+      "side": 1,
+      "message": "you\u0027re right, I missed the external linkage",
+      "parentUuid": "02e24977_49ee3977",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 72
+      },
+      "revId": "38a7043c00deff7989e0715781273f5eed187211",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "82cca89f_24778583",
         "filename": "secure_fw/spm/spm_db_setup.h",
         "patchSetId": 21
