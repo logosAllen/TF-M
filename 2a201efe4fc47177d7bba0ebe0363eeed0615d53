@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "408ec63f_a4fbc61a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-04-05T15:06:21Z",
+      "side": 1,
+      "message": "Please can you add a quick description of the changes made in this patch?",
+      "revId": "2a201efe4fc47177d7bba0ebe0363eeed0615d53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "069fbc88_82c81d8c",
+        "filename": "secure_fw/services/secure_storage/flash_fs/sst_flash_fs_mblock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-04-05T15:06:21Z",
+      "side": 1,
+      "message": "To stay within 80 chars, let\u0027s write it as\n\nstruct __attribute__((__aligned__(SST_FLASH_PROGRAM_UNIT)))\nsst_metadata_block_header_t {",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 89
+      },
+      "revId": "2a201efe4fc47177d7bba0ebe0363eeed0615d53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52f91942_374c9125",
+        "filename": "secure_fw/services/secure_storage/flash_fs/sst_flash_fs_mblock.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-04-05T15:06:21Z",
+      "side": 1,
+      "message": "this padding can be deleted now too",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 57
+      },
+      "revId": "2a201efe4fc47177d7bba0ebe0363eeed0615d53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1243cc51_ab46e0cd",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-04-05T15:06:21Z",
+      "side": 1,
+      "message": "Ah, my thinking here was that we should be able to remove the __attribute__((__packed__)) and `reserved` member too and just have it as a plain struct, as I don\u0027t think any special alignment is currently needed for this struct",
+      "range": {
+        "startLine": 119,
+        "startChar": 7,
+        "endLine": 119,
+        "endChar": 36
+      },
+      "revId": "2a201efe4fc47177d7bba0ebe0363eeed0615d53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
