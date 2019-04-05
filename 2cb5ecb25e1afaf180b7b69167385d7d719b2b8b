@@ -46,6 +46,30 @@
       "revId": "2cb5ecb25e1afaf180b7b69167385d7d719b2b8b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9caa4f2_3cfe966d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-04-05T14:15:24Z",
+      "side": 1,
+      "message": "Redrafted the documentation in this new patchset. Let me know if it is better or worse ;)\n\nI realised during testing that it won\u0027t be possible to enable the flag for the Default build, because the virtual implementation is part of the tests. I\u0027ve made a new task for that https://developer.trustedfirmware.org/T307 as I think it now goes outside the scope of this change.",
+      "parentUuid": "a431847f_e9e686c5",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 35
+      },
+      "revId": "2cb5ecb25e1afaf180b7b69167385d7d719b2b8b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
