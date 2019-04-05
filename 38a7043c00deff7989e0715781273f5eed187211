@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "02e24977_49ee3977",
+        "filename": "secure_fw/core/tfm_secure_irq_handlers.inc",
+        "patchSetId": 21
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-04-05T09:17:42Z",
+      "side": 1,
+      "message": "The problem is if I moved the \n\n  sizeof(tfm_core_irq_signals) / sizeof(*tfm_core_irq_signals);\n\nexpression to a macro in tfm_irq_list.h, I would get a compiler error because in tfm_irq_list.h the declaration of tfm_core_irq_signals doesn\u0027t specify the size of the array.",
+      "parentUuid": "7dfb8943_d1f3e49e",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 72
+      },
+      "revId": "38a7043c00deff7989e0715781273f5eed187211",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "82cca89f_24778583",
         "filename": "secure_fw/spm/spm_db_setup.h",
         "patchSetId": 21
@@ -36,6 +60,30 @@
       "writtenOn": "2019-04-03T14:31:24Z",
       "side": 1,
       "message": "second lowest?",
+      "range": {
+        "startLine": 65,
+        "startChar": 69,
+        "endLine": 66,
+        "endChar": 10
+      },
+      "revId": "38a7043c00deff7989e0715781273f5eed187211",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8db5d0cb_46503884",
+        "filename": "secure_fw/spm/spm_db_setup.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-04-05T09:17:42Z",
+      "side": 1,
+      "message": "That\u0027s right, fixed it",
+      "parentUuid": "82cca89f_24778583",
       "range": {
         "startLine": 65,
         "startChar": 69,
