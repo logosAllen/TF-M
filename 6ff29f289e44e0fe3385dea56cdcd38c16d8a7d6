@@ -117,6 +117,30 @@
       "revId": "6ff29f289e44e0fe3385dea56cdcd38c16d8a7d6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4a1c11b_70464000",
+        "filename": "ConfigCoreIPCTfmLevel2.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-08T02:21:04Z",
+      "side": 1,
+      "message": "There are 7 configure files related to it. So I suggest to keep it like this now to align with others. It needs a larger work to refine the configure file which will be done in the future.",
+      "parentUuid": "2ace291a_4bd78ca5",
+      "range": {
+        "startLine": 33,
+        "startChar": 24,
+        "endLine": 33,
+        "endChar": 28
+      },
+      "revId": "6ff29f289e44e0fe3385dea56cdcd38c16d8a7d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
