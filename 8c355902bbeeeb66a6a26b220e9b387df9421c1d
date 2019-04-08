@@ -22,6 +22,30 @@
       "revId": "8c355902bbeeeb66a6a26b220e9b387df9421c1d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8100505a_3c6cd841",
+        "filename": "secure_fw/services/secure_storage/manifest.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-04-08T01:35:22Z",
+      "side": 1,
+      "message": "Hi Antonio,\nWe need to check this with FF author to understand the definition of secure functions -- in my mind, secure functions should be limited or there will be things like you described. Crypto is a special case for secure firmware since it is a common service, so a general idea is implementing crypto in another way. Let create dedicated discussion in mailing list and I will mark this patch +2 since it looks reasonable for itself.",
+      "parentUuid": "1215f724_32a090b6",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 5
+      },
+      "revId": "8c355902bbeeeb66a6a26b220e9b387df9421c1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
