@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4df5a311_5c48f1cd",
+        "filename": "secure_fw/core/ipc/tfm_secure_irq_handlers_ipc.inc",
+        "patchSetId": 14
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-08T07:37:39Z",
+      "side": 1,
+      "message": "Could it be removed if there are not privileged IRQ handers? It may have some confused like this.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 44
+      },
+      "revId": "b342fba04304bb733f9c1fa57782932111380dd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f931cf5_c41ee2a9",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-08T07:37:39Z",
+      "side": 1,
+      "message": "Why put it here. Any special purpose? If not, I think we should move it to the header of this file.",
+      "range": {
+        "startLine": 896,
+        "startChar": 0,
+        "endLine": 896,
+        "endChar": 42
+      },
+      "revId": "b342fba04304bb733f9c1fa57782932111380dd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ec22e51_46ffdbb5",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-08T07:37:39Z",
+      "side": 1,
+      "message": "Please remove the more unused line.",
+      "range": {
+        "startLine": 1062,
+        "startChar": 0,
+        "endLine": 1062,
+        "endChar": 0
+      },
+      "revId": "b342fba04304bb733f9c1fa57782932111380dd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
