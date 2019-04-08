@@ -49,13 +49,13 @@
 /******** TFM_SP_SECURE_TEST_PARTITION ********/
 #endif /* TFM_PARTITION_TEST_SECURE_SERVICES */
 
-#ifdef TFM_PSA_API
+#ifdef CORE_TEST_IPC
 /******** TFM_SP_IPC_SERVICE_TEST ********/
 {"IPC_SID_BASIC", TFM_SP_IPC_SERVICE_TEST_ID, IPC_BASIC_SIGNAL, 0x00001000, true, 1, TFM_VERSION_POLICY_STRICT},
-#endif /* TFM_PSA_API */
+#endif /* CORE_TEST_IPC */
 
-#ifdef TFM_PSA_API
+#ifdef CORE_TEST_IPC
 /******** TFM_SP_IPC_CLIENT_TEST ********/
-#endif /* TFM_PSA_API */
+#endif /* CORE_TEST_IPC */
 
 #endif /* __TFM_SERVICE_LIST_INC__ */
