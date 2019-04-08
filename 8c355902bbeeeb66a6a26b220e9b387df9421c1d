@@ -70,6 +70,168 @@
       "revId": "8c355902bbeeeb66a6a26b220e9b387df9421c1d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e23e2275_42b1f42a",
+        "filename": "secure_fw/services/secure_storage/manifest.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-04-08T13:02:22Z",
+      "side": 1,
+      "message": "I think conceptually SST should be one \"service\". None of its secure functions provide a useful service in isolation, only once all put together do they make a secure storage service. The PSA Protected Storage APIs are defined as one unit too, with one API version and all visible to NS clients, so we don\u0027t need separate \"non_secure_clients\" and \"minor_version\" fields for each function.\n\nThat said, I am happy for this patch to get merged without this being changed. We can change it later when `psa_call()` is updated to avoid doing the rework twice.",
+      "parentUuid": "375ff667_ac89620e",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 5
+      },
+      "revId": "8c355902bbeeeb66a6a26b220e9b387df9421c1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5da3dc6_2a8da135",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-04-08T13:02:22Z",
+      "side": 1,
+      "message": "I think this include can be removed",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 18
+      },
+      "revId": "8c355902bbeeeb66a6a26b220e9b387df9421c1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af868943_99fc4bf9",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-04-08T13:02:22Z",
+      "side": 1,
+      "message": "Let\u0027s call this something like \"asset_data\". Doesn\u0027t make sense to have the \"p_\" prefix because it\u0027s an array rather than a pointer",
+      "range": {
+        "startLine": 232,
+        "startChar": 8,
+        "endLine": 232,
+        "endChar": 14
+      },
+      "revId": "8c355902bbeeeb66a6a26b220e9b387df9421c1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd90624f_55fb4265",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-04-08T13:02:22Z",
+      "side": 1,
+      "message": "static uint8_t",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 7
+      },
+      "revId": "8c355902bbeeeb66a6a26b220e9b387df9421c1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5f82cea_e84530b7",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-04-08T13:02:22Z",
+      "side": 1,
+      "message": "I think this can be \"const psa_msg_t *msg\" for all of these functions as msg is an input parameter and not modified",
+      "range": {
+        "startLine": 234,
+        "startChar": 36,
+        "endLine": 234,
+        "endChar": 50
+      },
+      "revId": "8c355902bbeeeb66a6a26b220e9b387df9421c1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51e81a28_f1279543",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-04-08T13:02:22Z",
+      "side": 1,
+      "message": "This check will always fail when \"in_size[1] \u003e SST_MAX_ASSET_SIZE\" is true, because \"psa_read()\" is called with SST_MAX_ASSET_SIZE in that case, rather than in_size[1]. The above code should be rewritten to something like:\n\n    if (in_size[1] \u003e SST_MAX_ASSET_SIZE) {\n        num \u003d psa_read(msg-\u003ehandle, 1, \u0026p_data, SST_MAX_ASSET_SIZE);\n        if (num !\u003d SST_MAX_ASSET_SIZE) {\n            return PSA_PS_ERROR_INVALID_ARGUMENT;\n        }\n\n    } else {\n        num \u003d psa_read(msg-\u003ehandle, 1, \u0026p_data, in_size[1]);\n        if (num !\u003d in_size[1]) {\n            return PSA_PS_ERROR_INVALID_ARGUMENT;\n        }\n    }",
+      "range": {
+        "startLine": 264,
+        "startChar": 8,
+        "endLine": 264,
+        "endChar": 25
+      },
+      "revId": "8c355902bbeeeb66a6a26b220e9b387df9421c1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ec706a9_bc59af02",
+        "filename": "test/suites/sst/secure/psa_ps_s_interface_testsuite.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-04-08T13:02:22Z",
+      "side": 1,
+      "message": "This will not work if SST_MAX_ASSET_SIZE is greater than 2048. Would suggest just skipping this test when TFM_PSA_API is true, we can improve the tests when the next version of the Protected Storage API comes",
+      "range": {
+        "startLine": 263,
+        "startChar": 30,
+        "endLine": 263,
+        "endChar": 34
+      },
+      "revId": "8c355902bbeeeb66a6a26b220e9b387df9421c1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
