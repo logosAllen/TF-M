@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f28a6391_21e9f045",
+        "filename": "secure_fw/core/ipc/tfm_secure_irq_handlers_ipc.inc",
+        "patchSetId": 14
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-04-08T19:45:40Z",
+      "side": 1,
+      "message": "I see 3 options to fix this:\n1. Remove this line completely. (should be done along with the comment a bit over this one)\n2. Add the remark \u0027(if any)\u0027\n3. edit the template to emit this comment only if any of the manifest.manifest.irqs list is not empty. \n\nI chose to go with 2. Is this acceptable?",
+      "parentUuid": "4df5a311_5c48f1cd",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 44
+      },
+      "revId": "b342fba04304bb733f9c1fa57782932111380dd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f931cf5_c41ee2a9",
         "filename": "secure_fw/core/ipc/tfm_svcalls.c",
         "patchSetId": 14
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "414b0e33_d6d4d576",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-04-08T19:45:40Z",
+      "side": 1,
+      "message": "The functions in this inc file use tfm_irq_handler above. \n\nMoved the include up, along with forward declaration for tfm_irq_handler",
+      "parentUuid": "5f931cf5_c41ee2a9",
+      "range": {
+        "startLine": 896,
+        "startChar": 0,
+        "endLine": 896,
+        "endChar": 42
+      },
+      "revId": "b342fba04304bb733f9c1fa57782932111380dd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ec22e51_46ffdbb5",
         "filename": "secure_fw/core/ipc/tfm_svcalls.c",
         "patchSetId": 14
@@ -59,6 +107,30 @@
       "writtenOn": "2019-04-08T07:37:39Z",
       "side": 1,
       "message": "Please remove the more unused line.",
+      "range": {
+        "startLine": 1062,
+        "startChar": 0,
+        "endLine": 1062,
+        "endChar": 0
+      },
+      "revId": "b342fba04304bb733f9c1fa57782932111380dd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66c820f2_98d2c03a",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-04-08T19:45:40Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "7ec22e51_46ffdbb5",
       "range": {
         "startLine": 1062,
         "startChar": 0,
