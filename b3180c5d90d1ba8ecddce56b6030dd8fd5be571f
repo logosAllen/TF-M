@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7a44ee6f_3a770b6c",
+        "filename": "platform/ext/target/mps2/an521/native_drivers/mpu_armv8m_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-04-09T07:36:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e3ea7d3b_8c8d12e7",
+      "range": {
+        "startLine": 31,
+        "startChar": 18,
+        "endLine": 31,
+        "endChar": 22
+      },
+      "revId": "b3180c5d90d1ba8ecddce56b6030dd8fd5be571f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6026b063_e49d7e1b",
         "filename": "platform/ext/target/mps2/an521/native_drivers/mpu_armv8m_drv.c",
         "patchSetId": 5
@@ -83,6 +107,30 @@
       "writtenOn": "2019-04-09T03:26:50Z",
       "side": 1,
       "message": "What about:\n    mpu-\u003eMAIR0 |\u003d (0xAA \u003c\u003c MPU_MAIR0_Attr1_Pos) \u0026 MPU_MAIR0_Attr1_Msk;",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 46
+      },
+      "revId": "b3180c5d90d1ba8ecddce56b6030dd8fd5be571f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebd83e0e_ac9cd2b5",
+        "filename": "platform/ext/target/mps2/an521/native_drivers/mpu_armv8m_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-04-09T07:36:23Z",
+      "side": 1,
+      "message": "We need to clear potential existing bits.",
+      "parentUuid": "6026b063_e49d7e1b",
       "range": {
         "startLine": 33,
         "startChar": 0,
