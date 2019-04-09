@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f4f4e63_f0c306d2",
+        "filename": "interface/src/tfm_sst_api.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-04-09T16:03:11Z",
+      "side": 1,
+      "message": "Just noticed this here. It\u0027s good to have, but it would be better if we keep a note and make sure that the framework headers themselves provide such a macro, as the service interface shouldn\u0027t make any assumption on the condition on which a psa_handle_t is valid (in this case when handle\u003e0, but other implementations might differ, for example restricting the range, etc. Probably a FixMe would be useful to remind of this here.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 53
+      },
+      "revId": "151ee88f93e7a900c357c3307a8a61201c733387",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
