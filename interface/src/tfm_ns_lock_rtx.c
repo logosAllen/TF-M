@@ -8,6 +8,7 @@
 #include <stdbool.h>
 
 #include "cmsis_os2.h"
+#include "rtx_os.h"
 
 #include "tfm_api.h"
 #include "tfm_ns_lock.h"
@@ -29,9 +30,12 @@ static struct ns_lock_state ns_lock = {.init=false, .id=NULL};
 /**
  * \brief Mutex properties, NS lock
  */
+static osRtxMutex_t ns_lock_mutex_obj;
 static const osMutexAttr_t ns_lock_attrib = {
     .name = "ns_lock",
-    .attr_bits = osMutexPrioInherit
+    .attr_bits = osMutexPrioInherit,
+    .cb_size = sizeof(osRtxMutex_t),
+    .cb_mem = &ns_lock_mutex_obj
 };
 
 /**
@@ -42,6 +46,7 @@ uint32_t tfm_ns_lock_dispatch(veneer_fn fn,
                               uint32_t arg2, uint32_t arg3)
 {
     uint32_t result;
+    osStatus_t status;
 
     /* Check the NS lock has been initialized */
     if (ns_lock.init == false) {
@@ -49,7 +54,10 @@ uint32_t tfm_ns_lock_dispatch(veneer_fn fn,
     }
 
     /* TFM request protected by NS lock */
-    osMutexAcquire(ns_lock.id,osWaitForever);
+    status = osMutexAcquire(ns_lock.id,osWaitForever);
+    if (status != osOK) {
+        return TFM_ERROR_GENERIC;
+    }
 
     result = fn(arg0, arg1, arg2, arg3);
 
@@ -65,6 +73,9 @@ uint32_t tfm_ns_lock_init()
 {
     if (ns_lock.init == false) {
         ns_lock.id = osMutexNew(&ns_lock_attrib);
+        if (ns_lock.id == NULL) {
+            return TFM_ERROR_GENERIC;
+        }
         ns_lock.init = true;
         return TFM_SUCCESS;
     }
