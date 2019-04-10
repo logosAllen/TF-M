@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15f960f5_d7ac495e",
+        "filename": "interface/include/tfm_platform_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-04-10T07:42:18Z",
+      "side": 1,
+      "message": "extra line",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 2
+      },
+      "revId": "89bf39ae4c2c5d68d9fd338d10759c321b12f44d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5896deff_b069ffd6",
+        "filename": "interface/include/tfm_platform_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-04-10T07:42:18Z",
+      "side": 1,
+      "message": "Should this be `int`?",
+      "range": {
+        "startLine": 64,
+        "startChar": 68,
+        "endLine": 64,
+        "endChar": 71
+      },
+      "revId": "89bf39ae4c2c5d68d9fd338d10759c321b12f44d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5821ca52_d92929b7",
+        "filename": "interface/src/tfm_platform_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-04-10T07:42:18Z",
+      "side": 1,
+      "message": "Could use arg here, just like for out",
+      "range": {
+        "startLine": 126,
+        "startChar": 24,
+        "endLine": 126,
+        "endChar": 54
+      },
+      "revId": "89bf39ae4c2c5d68d9fd338d10759c321b12f44d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "641d01f3_0a1759c4",
+        "filename": "interface/src/tfm_platform_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-04-10T07:42:18Z",
+      "side": 1,
+      "message": "like in init",
+      "range": {
+        "startLine": 205,
+        "startChar": 24,
+        "endLine": 205,
+        "endChar": 55
+      },
+      "revId": "89bf39ae4c2c5d68d9fd338d10759c321b12f44d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a784609a_7030e7a9",
+        "filename": "platform/ext/target/musca_b1/Native_Driver/gpio_cmsdk_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-04-10T07:42:18Z",
+      "side": 1,
+      "message": "mask is not sanity checked",
+      "range": {
+        "startLine": 131,
+        "startChar": 66,
+        "endLine": 131,
+        "endChar": 74
+      },
+      "revId": "89bf39ae4c2c5d68d9fd338d10759c321b12f44d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3087e8ef_246350e6",
+        "filename": "platform/ext/target/musca_b1/Native_Driver/gpio_cmsdk_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-04-10T07:42:18Z",
+      "side": 1,
+      "message": "can be const if [in] parameter? (in the other functions too)",
+      "range": {
+        "startLine": 86,
+        "startChar": 21,
+        "endLine": 86,
+        "endChar": 27
+      },
+      "revId": "89bf39ae4c2c5d68d9fd338d10759c321b12f44d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b2696b8_bcd8e5bb",
+        "filename": "platform/ext/target/musca_b1/Native_Driver/gpio_cmsdk_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-04-10T07:42:18Z",
+      "side": 1,
+      "message": "To me it is doesn\u0027t clear whose responsibility is to disable the interrupts.\n\neither \"the caller is required to disable interrupts...\"\nor \"this function disables interrupts...\"\n\nSame for other functions",
+      "range": {
+        "startLine": 148,
+        "startChar": 49,
+        "endLine": 149,
+        "endChar": 55
+      },
+      "revId": "89bf39ae4c2c5d68d9fd338d10759c321b12f44d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da679617_d66a6f82",
+        "filename": "platform/ext/target/musca_b1/Native_Driver/gpio_cmsdk_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-04-10T07:42:18Z",
+      "side": 1,
+      "message": "port?",
+      "range": {
+        "startLine": 218,
+        "startChar": 51,
+        "endLine": 218,
+        "endChar": 55
+      },
+      "revId": "89bf39ae4c2c5d68d9fd338d10759c321b12f44d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
