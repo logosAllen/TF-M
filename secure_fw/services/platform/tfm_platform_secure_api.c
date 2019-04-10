@@ -15,7 +15,7 @@ enum tfm_platform_err_t tfm_platform_system_reset(void)
 {
     return tfm_platform_veneer_system_reset();
 }
-
+#ifdef PLATFORM_PIN_MUX
 __attribute__((section("SFN")))
 enum tfm_platform_err_t
 tfm_platform_set_pin_alt_func(uint32_t alt_func, uint64_t pin_mask,
@@ -115,4 +115,4 @@ tfm_platform_set_pin_mode(uint64_t pin_mask, uint32_t pin_mode,
 
     return TFM_PLATFORM_ERR_SUCCESS;
 }
-
+#endif
