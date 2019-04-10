@@ -53,7 +53,9 @@ The API **must** be implemented by the system integrators for their targets.
 
 ## Platform pin service
 
-This service is designed to perform secure pin services of the platform
+This optional service is activated in board.cmake as follow:
+`set (PLATFORM_PIN_MUX On)`
+it is designed to perform secure pin services of the platform
 (e.g alternate function setting, pin mode setting, etc).
 The veneer implementation follows IOVEC API implementation, which allows
 the NS application to pack many pin service requests into one service call

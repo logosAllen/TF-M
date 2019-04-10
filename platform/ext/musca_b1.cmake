@@ -150,6 +150,8 @@ elseif (BUILD_CMSIS_DRIVERS)
     embedded_include_directories(PATH "${PLATFORM_DIR}/target/musca_b1/CMSIS_Driver" ABSOLUTE)
     embedded_include_directories(PATH "${PLATFORM_DIR}/driver" ABSOLUTE)
 endif()
+#this services is required for this platform
+set (PLATFORM_PIN_MUX On)
 
 if (NOT DEFINED BUILD_FLASH)
     message(FATAL_ERROR "Configuration variable BUILD_FLASH (true|false) is undefined!")

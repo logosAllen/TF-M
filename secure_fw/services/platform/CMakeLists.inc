@@ -30,11 +30,16 @@ if (ENABLE_PLATFORM_SERVICE)
 	if (NOT DEFINED TFM_ROOT_DIR)
 		message(FATAL_ERROR "Please set TFM_ROOT_DIR before including this file.")
 	endif()
-
+	if (NOT DEFINED PLATFORM_PIN_MUX)
+		set(PLATFORM_PIN_MUX Off)
+	endif()
+	message("- PLATFORM_PIN_MUX: " ${PLATFORM_PIN_MUX})
 	set (PLATFORM_SERVICE_C_SRC
 		"${PLATFORM_SERVICE_DIR}/platform_sp.c"
 		"${PLATFORM_SERVICE_DIR}/tfm_platform_secure_api.c")
-
+	if (PLATFORM_PIN_MUX)
+		set_property(SOURCE ${PLATFORM_SERVICE_C_SRC} APPEND PROPERTY COMPILE_DEFINITIONS PLATFORM_PIN_MUX)
+	endif()
 	#Append all our source files to global lists.
 	list(APPEND ALL_SRC_C ${PLATFORM_SERVICE_C_SRC})
 	unset(PLATFORM_SERVICE_C_SRC)
