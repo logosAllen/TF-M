@@ -141,6 +141,30 @@
       "revId": "151ee88f93e7a900c357c3307a8a61201c733387",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3857188c_93837138",
+        "filename": "interface/src/tfm_sst_api.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-04-10T18:35:14Z",
+      "side": 1,
+      "message": "I think it\u0027s fine to do \"\u003e (psa_handle_t) 0\", so that 0 is casted to the correct type. But I will leave you to decide how to proceed.",
+      "parentUuid": "ef801b31_5cd63ae6",
+      "range": {
+        "startLine": 15,
+        "startChar": 51,
+        "endLine": 15,
+        "endChar": 52
+      },
+      "revId": "151ee88f93e7a900c357c3307a8a61201c733387",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
