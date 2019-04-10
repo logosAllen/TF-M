@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8d5d4da5_c5fca76e",
+        "filename": "interface/include/tfm_platform_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2019-04-10T10:57:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15f960f5_d7ac495e",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 2
+      },
+      "revId": "89bf39ae4c2c5d68d9fd338d10759c321b12f44d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5896deff_b069ffd6",
         "filename": "interface/include/tfm_platform_defs.h",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-04-10T07:42:18Z",
       "side": 1,
       "message": "Should this be `int`?",
+      "range": {
+        "startLine": 64,
+        "startChar": 68,
+        "endLine": 64,
+        "endChar": 71
+      },
+      "revId": "89bf39ae4c2c5d68d9fd338d10759c321b12f44d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00016110_9b355510",
+        "filename": "interface/include/tfm_platform_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2019-04-10T10:57:48Z",
+      "side": 1,
+      "message": "It\u0027s the same as line 27, so if we need to fix that, these should be fixed together.",
+      "parentUuid": "5896deff_b069ffd6",
       "range": {
         "startLine": 64,
         "startChar": 68,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "218a5161_906d22f8",
+        "filename": "interface/src/tfm_platform_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2019-04-10T10:57:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5821ca52_d92929b7",
+      "range": {
+        "startLine": 126,
+        "startChar": 24,
+        "endLine": 126,
+        "endChar": 54
+      },
+      "revId": "89bf39ae4c2c5d68d9fd338d10759c321b12f44d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "641d01f3_0a1759c4",
         "filename": "interface/src/tfm_platform_api.c",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "4595f61b_28ff9292",
+        "filename": "interface/src/tfm_platform_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2019-04-10T10:57:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "641d01f3_0a1759c4",
+      "range": {
+        "startLine": 205,
+        "startChar": 24,
+        "endLine": 205,
+        "endChar": 55
+      },
+      "revId": "89bf39ae4c2c5d68d9fd338d10759c321b12f44d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a784609a_7030e7a9",
         "filename": "platform/ext/target/musca_b1/Native_Driver/gpio_cmsdk_drv.c",
         "patchSetId": 1
@@ -105,6 +201,30 @@
       "writtenOn": "2019-04-10T07:42:18Z",
       "side": 1,
       "message": "mask is not sanity checked",
+      "range": {
+        "startLine": 131,
+        "startChar": 66,
+        "endLine": 131,
+        "endChar": 74
+      },
+      "revId": "89bf39ae4c2c5d68d9fd338d10759c321b12f44d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2538c690_7e079968",
+        "filename": "platform/ext/target/musca_b1/Native_Driver/gpio_cmsdk_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2019-04-10T10:57:48Z",
+      "side": 1,
+      "message": "This driver has been imported from Musca-B1 1.0 Keil pack.",
+      "parentUuid": "a784609a_7030e7a9",
       "range": {
         "startLine": 131,
         "startChar": 66,
