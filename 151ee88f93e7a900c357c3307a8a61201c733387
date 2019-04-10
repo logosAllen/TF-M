@@ -69,6 +69,78 @@
       "revId": "151ee88f93e7a900c357c3307a8a61201c733387",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef801b31_5cd63ae6",
+        "filename": "interface/src/tfm_sst_api.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-04-10T06:38:17Z",
+      "side": 1,
+      "message": "In the PSA FF 1.0 bet0, it defines in the psa_connect() return section that:\n\u003e 0: A handle for the connection\nIt doesn\u0027t specify \"\u003e PSA_NULL_HANDLE\".\nAnd currently PSA_NULL_HANDLE equals to 0, but maybe it will change later.\nSo, I think we can keep it here and to see if we need to refine later.\nWhat\u0027s your opinion?",
+      "parentUuid": "95041397_35bdfe47",
+      "range": {
+        "startLine": 15,
+        "startChar": 51,
+        "endLine": 15,
+        "endChar": 52
+      },
+      "revId": "151ee88f93e7a900c357c3307a8a61201c733387",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3715e881_e4d1761b",
+        "filename": "interface/src/tfm_sst_api.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-04-10T06:38:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e10a813_a0ddcc74",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 53
+      },
+      "revId": "151ee88f93e7a900c357c3307a8a61201c733387",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6abf8f9d_023bf11a",
+        "filename": "interface/src/tfm_sst_api.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-04-10T06:38:17Z",
+      "side": 1,
+      "message": "Yeah, will add the FixMe here to clarify.",
+      "parentUuid": "3f4f4e63_f0c306d2",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 53
+      },
+      "revId": "151ee88f93e7a900c357c3307a8a61201c733387",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
