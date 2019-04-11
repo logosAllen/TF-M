@@ -566,6 +566,30 @@
     },
     {
       "key": {
+        "uuid": "a4fb2515_3e691c7f",
+        "filename": "secure_fw/services/platform/tfm_platform_secure_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-04-11T10:51:39Z",
+      "side": 1,
+      "message": "You\u0027re right, there\u0027s some confusing type-casting going on. But it\u0027s worth noting that 0 is always success and the other error values have been designed to never overlap -- enum tfm_status_e has TFM_PARTITION_SPECIFIC_ERROR_MIN as its last member (after TFM_ERROR_GENERIC), and then enum tfm_platform_err_t is defined so the first error value is offset by TFM_PARTITION_SPECIFIC_ERROR_MIN.\n\nNow that we have uniform SFNs, I guess it would make sense for all functions, including tfm_ns_lock_dispatch to move to using psa_status_t as their return type, but it hasn\u0027t happened quite yet",
+      "parentUuid": "0d55d8f0_b045fbe4",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 5
+      },
+      "revId": "51da0d00cc34cc5c478ffb151d4727460920157e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a7f7d37_0a29f81a",
         "filename": "secure_fw/services/platform/tfm_platform_secure_api.c",
         "patchSetId": 2
