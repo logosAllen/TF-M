@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4a20ec87_b1f7759e",
+        "filename": "docs/user_guides/services/tfm_platform_integration_guide.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2019-04-11T10:02:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fdecb4e_e8e4a43d",
+      "range": {
+        "startLine": 83,
+        "startChar": 15,
+        "endLine": 83,
+        "endChar": 19
+      },
+      "revId": "51da0d00cc34cc5c478ffb151d4727460920157e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4b9b5fc2_0c51256c",
         "filename": "interface/include/tfm_platform_api.h",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-04-10T13:24:12Z",
       "side": 1,
       "message": "My understanding was that it is platform-defined how these parameters are interpreted. If that\u0027s the case, then it doesn\u0027t make sense to reference the cmsdk type here because a different platform might use a different type",
+      "range": {
+        "startLine": 110,
+        "startChar": 46,
+        "endLine": 110,
+        "endChar": 73
+      },
+      "revId": "51da0d00cc34cc5c478ffb151d4727460920157e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dcc9ac9_574094a9",
+        "filename": "interface/include/tfm_platform_api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2019-04-11T10:02:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b9b5fc2_0c51256c",
       "range": {
         "startLine": 110,
         "startChar": 46,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "11c403ea_75598cdd",
+        "filename": "interface/include/tfm_platform_api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2019-04-11T10:02:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29ce0131_f5a84622",
+      "range": {
+        "startLine": 112,
+        "startChar": 14,
+        "endLine": 112,
+        "endChar": 15
+      },
+      "revId": "51da0d00cc34cc5c478ffb151d4727460920157e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d3f9f5ea_7179a7a8",
         "filename": "interface/include/tfm_platform_api.h",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2019-04-10T13:24:12Z",
       "side": 1,
       "message": "This seems like a platform-specific implementation detail too",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 56
+      },
+      "revId": "51da0d00cc34cc5c478ffb151d4727460920157e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13b8c070_01b94095",
+        "filename": "interface/include/tfm_platform_api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2019-04-11T10:02:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3f9f5ea_7179a7a8",
       "range": {
         "startLine": 129,
         "startChar": 0,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "f045ee85_650ab2cc",
+        "filename": "interface/include/tfm_platform_api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2019-04-11T10:02:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "450348d0_4352f8d8",
+      "range": {
+        "startLine": 141,
+        "startChar": 25,
+        "endLine": 141,
+        "endChar": 26
+      },
+      "revId": "51da0d00cc34cc5c478ffb151d4727460920157e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fed59f8d_1e0a751f",
         "filename": "interface/include/tfm_platform_api.h",
         "patchSetId": 2
@@ -128,6 +248,30 @@
       "writtenOn": "2019-04-10T13:24:12Z",
       "side": 1,
       "message": "pointer should be on the name instead of type",
+      "range": {
+        "startLine": 146,
+        "startChar": 53,
+        "endLine": 146,
+        "endChar": 54
+      },
+      "revId": "51da0d00cc34cc5c478ffb151d4727460920157e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a0fc8cb_8a4433b0",
+        "filename": "interface/include/tfm_platform_api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2019-04-11T10:02:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fed59f8d_1e0a751f",
       "range": {
         "startLine": 146,
         "startChar": 53,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "455fd263_bc467045",
+        "filename": "interface/src/tfm_platform_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2019-04-11T10:02:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e6066f3_6cb2084b",
+      "range": {
+        "startLine": 193,
+        "startChar": 53,
+        "endLine": 193,
+        "endChar": 54
+      },
+      "revId": "51da0d00cc34cc5c478ffb151d4727460920157e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f78ba69b_95c90ef5",
         "filename": "platform/ext/target/musca_b1/tfm_platform_system.c",
         "patchSetId": 2
@@ -174,6 +342,30 @@
       "writtenOn": "2019-04-10T13:24:12Z",
       "side": 1,
       "message": "num_invec and num_outvec are ignored",
+      "range": {
+        "startLine": 112,
+        "startChar": 66,
+        "endLine": 112,
+        "endChar": 75
+      },
+      "revId": "51da0d00cc34cc5c478ffb151d4727460920157e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad7e9d4b_7e5fbcab",
+        "filename": "platform/ext/target/musca_b1/tfm_platform_system.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2019-04-11T10:02:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f78ba69b_95c90ef5",
       "range": {
         "startLine": 112,
         "startChar": 66,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "6dfeeb5a_27cb1bbe",
+        "filename": "platform/ext/target/musca_b1/tfm_platform_system.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2019-04-11T10:02:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "356beae2_06327eed",
+      "range": {
+        "startLine": 125,
+        "startChar": 4,
+        "endLine": 125,
+        "endChar": 8
+      },
+      "revId": "51da0d00cc34cc5c478ffb151d4727460920157e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a74303b6_0a2a1e6b",
         "filename": "secure_fw/services/platform/platform_sp.h",
         "patchSetId": 2
@@ -220,6 +436,30 @@
       "writtenOn": "2019-04-10T13:24:12Z",
       "side": 1,
       "message": "GPIO",
+      "range": {
+        "startLine": 51,
+        "startChar": 47,
+        "endLine": 51,
+        "endChar": 50
+      },
+      "revId": "51da0d00cc34cc5c478ffb151d4727460920157e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db876921_87841206",
+        "filename": "secure_fw/services/platform/platform_sp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2019-04-11T10:02:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a74303b6_0a2a1e6b",
       "range": {
         "startLine": 51,
         "startChar": 47,
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "933efa43_d10c0988",
+        "filename": "secure_fw/services/platform/tfm_platform_secure_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2019-04-11T10:02:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b612d8ba_9d076c7b",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 40
+      },
+      "revId": "51da0d00cc34cc5c478ffb151d4727460920157e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "48bb5da3_15d46afe",
         "filename": "secure_fw/services/platform/tfm_platform_secure_api.c",
         "patchSetId": 2
@@ -278,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "0d55d8f0_b045fbe4",
+        "filename": "secure_fw/services/platform/tfm_platform_secure_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2019-04-11T10:02:26Z",
+      "side": 1,
+      "message": "I think there is some problem with this pattern accross services.\nPin service has been implemented by that pattern and for example SST service calls tfm_ns_lock_dispatch which can be return by TFM_ERROR_GENERIC, while this return value is checked against PSA_SUCCESS.\nDo I miss something or there is really a wider problem than this new GPIO service?",
+      "parentUuid": "48bb5da3_15d46afe",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 5
+      },
+      "revId": "51da0d00cc34cc5c478ffb151d4727460920157e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a7f7d37_0a29f81a",
         "filename": "secure_fw/services/platform/tfm_platform_secure_api.c",
         "patchSetId": 2
@@ -289,6 +577,30 @@
       "writtenOn": "2019-04-10T13:24:12Z",
       "side": 1,
       "message": "pointer on name",
+      "range": {
+        "startLine": 208,
+        "startChar": 53,
+        "endLine": 208,
+        "endChar": 54
+      },
+      "revId": "51da0d00cc34cc5c478ffb151d4727460920157e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d799733e_57f490f9",
+        "filename": "secure_fw/services/platform/tfm_platform_secure_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000033
+      },
+      "writtenOn": "2019-04-11T10:02:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a7f7d37_0a29f81a",
       "range": {
         "startLine": 208,
         "startChar": 53,
