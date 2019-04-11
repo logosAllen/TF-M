@@ -75,6 +75,13 @@ Welcome to TF-M's documentation!
 
     docs/design_documents/rejected/*
 
+.. toctree::
+    :maxdepth: 2
+    :caption: Tools
+    :glob:
+    :hidden:
+    tools/iat-verifier/*
+
 .. include:: readme.rst
 
 -----------
