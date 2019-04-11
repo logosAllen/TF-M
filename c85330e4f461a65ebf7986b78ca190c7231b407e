@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1fef256_2b28e399",
+        "filename": "platform/ext/target/mps2/an521/tfm_platform_system.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2019-04-11T11:55:28Z",
+      "side": 1,
+      "message": "Can we avoid these dummy functions, for the platform not requiring this service? as for pin mux see as example  https://review.trustedfirmware.org/c/trusted-firmware-m/+/854",
+      "revId": "c85330e4f461a65ebf7986b78ca190c7231b407e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
