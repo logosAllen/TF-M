@@ -44,6 +44,22 @@ enum tfm_platform_err_t
 platform_sp_pin_service(const psa_invec  *in_vec,  uint32_t num_invec,
                         const psa_outvec *out_vec, uint32_t num_outvec);
 
+/*!
+ * \brief Performs GPIO services of the platform
+ *
+ * \param[in]     in_vec     Pointer to in_vec array, which contains input
+ *                           arguments for the GPIO service
+ * \param[in]     num_invec  Number of elements in in_vec array
+ * \param[in,out] out_vec    Pointer out_vec array, which contains output data
+ *                           of the GPIO service
+ * \param[in]     num_outvec Number of elements in out_vec array
+ *
+ * \return Returns values as specified by the \ref tfm_platform_err_t
+ */
+enum tfm_platform_err_t
+platform_sp_gpio_service(const psa_invec  *in_vec,  uint32_t num_invec,
+                         const psa_outvec *out_vec, uint32_t num_outvec);
+
 #ifdef __cplusplus
 }
 #endif

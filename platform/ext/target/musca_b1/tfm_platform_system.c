@@ -108,3 +108,53 @@ tfm_platform_hal_pin_service(const psa_invec  *in_vec,  uint32_t num_invec,
     return TFM_PLAT_ERR_SUCCESS;
 }
 
+enum tfm_plat_err_t
+tfm_platform_hal_gpio_service(const psa_invec  *in_vec,  uint32_t num_invec,
+                              const psa_outvec *out_vec, uint32_t num_outvec)
+{
+    struct tfm_gpio_service_args_t *args;
+    struct tfm_gpio_service_out_t *out;
+
+    while (num_invec && num_outvec) {
+        if (memory_addr_check(in_vec, out_vec) == false) {
+            return TFM_PLAT_ERR_SYSTEM_ERR;
+        }
+
+        args = (struct tfm_gpio_service_args_t *)in_vec->base;
+        out = (struct tfm_gpio_service_out_t *)out_vec->base;
+        switch (args->type) {
+        case TFM_GPIO_SERVICE_TYPE_INIT:
+            gpio_cmsdk_init(&GPIO0_CMSDK_DEV_S);
+            out->u.result_only.result = GPIO_CMSDK_ERR_NONE;
+            break;
+        case TFM_GPIO_SERVICE_TYPE_PIN_CONFIG:
+            out->u.result_only.result =
+                    gpio_cmsdk_pin_config(&GPIO0_CMSDK_DEV_S,
+                            args->u.pin_config.pin_num,
+                            args->u.pin_config.direction,
+                            args->u.pin_config.altfunc_flags);
+            break;
+         case TFM_GPIO_SERVICE_TYPE_PIN_WRITE:
+             out->u.result_only.result =
+                     gpio_cmsdk_pin_write(&GPIO0_CMSDK_DEV_S,
+                             args->u.pin_write.pin_num,
+                             args->u.pin_write.value);
+             break;
+         case TFM_GPIO_SERVICE_TYPE_PIN_READ:
+             out->u.pin_read.result =
+                     gpio_cmsdk_pin_read(&GPIO0_CMSDK_DEV_S,
+                             args->u.pin_read.pin_num,
+                             &out->u.pin_read.data);
+             break;
+         default:
+             out->u.result_only.result = GPIO_CMSDK_ERR_INVALID_ARG;
+             break;
+        }
+
+        num_invec--;
+        num_outvec--;
+        in_vec++;
+        out_vec++;
+    }
+    return TFM_PLAT_ERR_SUCCESS;
+}
