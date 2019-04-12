@@ -50,51 +50,74 @@ LR_CODE S_CODE_START {
     }
 
     TFM_SP_STORAGE +0 ALIGN 32 {
-        *tfm_storage* (+RO)
+        sst_encrypted_object.* (+RO)
+        sst_object_system.* (+RO)
+        sst_object_table.* (+RO)
+        sst_utils.* (+RO)
+        tfm_protected_storage.* (+RO)
+        tfm_sst_req_mngr.* (+RO)
+        sst_crypto_interface.* (+RO)
+        sst_flash.* (+RO)
+        sst_flash_fs.* (+RO)
+        sst_flash_dblock.* (+RO)
+        sst_flash_mbock.* (+RO)
+        sst_nv_counters.* (+RO)
         *(TFM_SP_STORAGE_ATTR_FN)
     }
 
 #ifdef TFM_PARTITION_AUDIT_LOG
     TFM_SP_AUDIT_LOG +0 ALIGN 32 {
-        *tfm_audit* (+RO)
+        audit_core.* (+RO)
+        audit_wrappers.* (+RO)
         *(TFM_SP_AUDIT_LOG_ATTR_FN)
     }
 #endif /* TFM_PARTITION_AUDIT_LOG */
 
     TFM_SP_CRYPTO +0 ALIGN 32 {
-        *tfm_crypto* (+RO)
+        crypto_alloc.* (+RO)
+        crypto_cipher.* (+RO)
+        crypto_key.* (+RO)
+        crypto_init.* (+RO)
+        crypto_hash.* (+RO)
+        crypto_engine.* (+RO)
+        crypto_mac.* (+RO)
+        crypto_aead.* (+RO)
         *(TFM_SP_CRYPTO_ATTR_FN)
     }
 
 #ifdef TFM_PARTITION_PLATFORM
     TFM_SP_PLATFORM +0 ALIGN 32 {
-        *tfm_platform* (+RO)
+        platform_sp.* (+RO)
         *(TFM_SP_PLATFORM_ATTR_FN)
     }
 #endif /* TFM_PARTITION_PLATFORM */
 
     TFM_SP_INITIAL_ATTESTATION +0 ALIGN 32 {
-        *tfm_attest* (+RO)
+        attestation_core.* (+RO)
+        attestation_crypto_stub.* (+RO)
+        attestation_key.* (+RO)
+        attest_token.* (+RO)
+        tfm_attestation.* (+RO)
         *(TFM_SP_INITIAL_ATTESTATION_ATTR_FN)
     }
 
 #ifdef TFM_PARTITION_TEST_SECURE_SERVICES
     TFM_SP_SECURE_TEST_PARTITION +0 ALIGN 32 {
-        *tfm_secure_client_service.* (+RO)
-        *test_framework* (+RO)
-        *uart_stdout.* (+RO)
-        *Driver_USART.* (+RO)
-        *arm_uart_drv.* (+RO)
-        *uart_pl011_drv.* (+RO)
-        *secure_suites.* (+RO)
-        *attestation_s_interface_testsuite.* (+RO)
+        tfm_secure_client_service.* (+RO)
+        test_framework* (+RO)
+        uart_stdout.* (+RO)
+        Driver_USART.* (+RO)
+        arm_uart_drv.* (+RO)
+        uart_pl011_drv.* (+RO)
+        secure_suites.* (+RO)
+        attestation_s_interface_testsuite.* (+RO)
         *(TFM_SP_SECURE_TEST_PARTITION_ATTR_FN)
     }
 #endif /* TFM_PARTITION_TEST_SECURE_SERVICES */
 
 #ifdef TFM_PARTITION_TEST_CORE_IPC
     TFM_SP_IPC_SERVICE_TEST +0 ALIGN 32 {
-        *ipc_service_test.* (+RO)
+        ipc_service_test.* (+RO)
         *(TFM_SP_IPC_SERVICE_TEST_ATTR_FN)
     }
 #endif /* TFM_PARTITION_TEST_CORE_IPC */
@@ -116,21 +139,21 @@ LR_CODE S_CODE_START {
 
 #ifdef TFM_PARTITION_TEST_CORE
     TFM_SP_CORE_TEST +0 ALIGN 32 {
-        *tfm_ss_core_test.* (+RO)
+        tfm_ss_core_test.* (+RO)
         *(TFM_SP_CORE_TEST_ATTR_FN)
     }
 #endif /* TFM_PARTITION_TEST_CORE */
 
 #ifdef TFM_PARTITION_TEST_CORE
     TFM_SP_CORE_TEST_2 +0 ALIGN 32 {
-        *tfm_ss_core_test_2.* (+RO)
+        tfm_ss_core_test_2.* (+RO)
         *(TFM_SP_CORE_TEST_2_ATTR_FN)
     }
 #endif /* TFM_PARTITION_TEST_CORE */
 
 #ifdef TFM_PARTITION_TEST_CORE_IPC
     TFM_SP_IPC_CLIENT_TEST +0 ALIGN 32 {
-        *ipc_client_test.* (+RO)
+        tfm_ipc_client_test.* (+RO)
         *(TFM_SP_IPC_CLIENT_TEST_ATTR_FN)
     }
 #endif /* TFM_PARTITION_TEST_CORE_IPC */
@@ -190,7 +213,18 @@ LR_CODE S_CODE_START {
     }
 
     TFM_SP_STORAGE_DATA +0 ALIGN 32 {
-        *tfm_storage* (+RW +ZI)
+        sst_encrypted_object.* (+RW +ZI)
+        sst_object_system.* (+RW +ZI)
+        sst_object_table.* (+RW +ZI)
+        sst_utils.* (+RW +ZI)
+        tfm_protected_storage.* (+RW +ZI)
+        tfm_sst_req_mngr.* (+RW +ZI)
+        sst_crypto_interface.* (+RW +ZI)
+        sst_flash.* (+RW +ZI)
+        sst_flash_fs.* (+RW +ZI)
+        sst_flash_dblock.* (+RW +ZI)
+        sst_flash_mbock.* (+RW +ZI)
+        sst_nv_counters.* (+RW +ZI)
     }
 
 #if defined (TFM_PSA_API) || (TFM_LVL != 1)
@@ -200,7 +234,8 @@ LR_CODE S_CODE_START {
 
 #ifdef TFM_PARTITION_AUDIT_LOG
     TFM_SP_AUDIT_LOG_DATA +0 ALIGN 32 {
-        *tfm_audit* (+RW +ZI)
+        audit_core.* (+RW +ZI)
+        audit_wrappers.* (+RW +ZI)
     }
 
 #if defined (TFM_PSA_API)
@@ -213,7 +248,14 @@ LR_CODE S_CODE_START {
 #endif /* TFM_PARTITION_AUDIT_LOG */
 
     TFM_SP_CRYPTO_DATA +0 ALIGN 32 {
-        *tfm_crypto* (+RW +ZI)
+        crypto_alloc.* (+RW +ZI)
+        crypto_cipher.* (+RW +ZI)
+        crypto_key.* (+RW +ZI)
+        crypto_init.* (+RW +ZI)
+        crypto_hash.* (+RW +ZI)
+        crypto_engine.* (+RW +ZI)
+        crypto_mac.* (+RW +ZI)
+        crypto_aead.* (+RW +ZI)
     }
 
 #if defined (TFM_PSA_API) || (TFM_LVL != 1)
@@ -223,7 +265,7 @@ LR_CODE S_CODE_START {
 
 #ifdef TFM_PARTITION_PLATFORM
     TFM_SP_PLATFORM_DATA +0 ALIGN 32 {
-        *tfm_platform* (+RW +ZI)
+        platform_sp.* (+RW +ZI)
     }
 
 #if defined (TFM_PSA_API)
@@ -236,7 +278,11 @@ LR_CODE S_CODE_START {
 #endif /* TFM_PARTITION_PLATFORM */
 
     TFM_SP_INITIAL_ATTESTATION_DATA +0 ALIGN 32 {
-        *tfm_attest* (+RW +ZI)
+        attestation_core.* (+RW +ZI)
+        attestation_crypto_stub.* (+RW +ZI)
+        attestation_key.* (+RW +ZI)
+        attest_token.* (+RW +ZI)
+        tfm_attestation.* (+RW +ZI)
     }
 
 #if defined (TFM_PSA_API) || (TFM_LVL != 1)
@@ -246,14 +292,14 @@ LR_CODE S_CODE_START {
 
 #ifdef TFM_PARTITION_TEST_SECURE_SERVICES
     TFM_SP_SECURE_TEST_PARTITION_DATA +0 ALIGN 32 {
-        *tfm_secure_client_service.* (+RW +ZI)
-        *test_framework* (+RW +ZI)
-        *uart_stdout.* (+RW +ZI)
-        *Driver_USART.* (+RW +ZI)
-        *arm_uart_drv.* (+RW +ZI)
-        *uart_pl011_drv.* (+RW +ZI)
-        *secure_suites.* (+RW +ZI)
-        *attestation_s_interface_testsuite.* (+RW +ZI)
+        tfm_secure_client_service.* (+RW +ZI)
+        test_framework* (+RW +ZI)
+        uart_stdout.* (+RW +ZI)
+        Driver_USART.* (+RW +ZI)
+        arm_uart_drv.* (+RW +ZI)
+        uart_pl011_drv.* (+RW +ZI)
+        secure_suites.* (+RW +ZI)
+        attestation_s_interface_testsuite.* (+RW +ZI)
     }
 
 #if defined (TFM_PSA_API) || (TFM_LVL != 1)
@@ -264,7 +310,7 @@ LR_CODE S_CODE_START {
 
 #ifdef TFM_PARTITION_TEST_CORE_IPC
     TFM_SP_IPC_SERVICE_TEST_DATA +0 ALIGN 32 {
-        *ipc_service_test.* (+RW +ZI)
+        ipc_service_test.* (+RW +ZI)
     }
 
 #if defined (TFM_PSA_API) || (TFM_LVL != 1)
@@ -290,7 +336,7 @@ LR_CODE S_CODE_START {
 
 #ifdef TFM_PARTITION_TEST_CORE
     TFM_SP_CORE_TEST_DATA +0 ALIGN 32 {
-        *tfm_ss_core_test.* (+RW +ZI)
+        tfm_ss_core_test.* (+RW +ZI)
     }
 
 #if defined (TFM_PSA_API) || (TFM_LVL != 1)
@@ -301,7 +347,7 @@ LR_CODE S_CODE_START {
 
 #ifdef TFM_PARTITION_TEST_CORE
     TFM_SP_CORE_TEST_2_DATA +0 ALIGN 32 {
-        *tfm_ss_core_test_2.* (+RW +ZI)
+        tfm_ss_core_test_2.* (+RW +ZI)
     }
 
 #if defined (TFM_PSA_API) || (TFM_LVL != 1)
@@ -312,7 +358,7 @@ LR_CODE S_CODE_START {
 
 #ifdef TFM_PARTITION_TEST_CORE_IPC
     TFM_SP_IPC_CLIENT_TEST_DATA +0 ALIGN 32 {
-        *ipc_client_test.* (+RW +ZI)
+        tfm_ipc_client_test.* (+RW +ZI)
     }
 
 #if defined (TFM_PSA_API) || (TFM_LVL != 1)

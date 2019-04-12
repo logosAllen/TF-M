@@ -47,9 +47,9 @@
       "minor_policy": "strict"
     }
   ],
-  "tfm_linker_pattern": {
+  "linker_pattern": {
     "object_list": [
-      "*tfm_ss_core_test_2.*"
+      "tfm_ss_core_test_2.*"
     ]
   },
   "services": [

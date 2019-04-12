@@ -369,9 +369,16 @@
       "minor_policy": "STRICT"
     },
   ],
-  "tfm_linker_pattern": {
-    "library_list": [
-      "*tfm_crypto*"
+  "linker_pattern": {
+    "object_list": [
+      "crypto_alloc.*",
+      "crypto_cipher.*",
+      "crypto_key.*",
+      "crypto_init.*",
+      "crypto_hash.*",
+      "crypto_engine.*",
+      "crypto_mac.*",
+      "crypto_aead.*"
     ]
   }
 }

@@ -62,9 +62,10 @@
       "minor_policy": "strict"
     }
   ],
-  "tfm_linker_pattern": {
-    "library_list": [
-      "*tfm_audit*"
+  "linker_pattern": {
+    "object_list": [
+      "audit_core.*",
+      "audit_wrappers.*"
     ]
   }
 }

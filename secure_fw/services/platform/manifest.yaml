@@ -31,9 +31,9 @@
       "minor_policy": "strict"
      }
   ],
-  "tfm_linker_pattern": {
-    "library_list": [
-      "*tfm_platform*"
+  "linker_pattern": {
+    "object_list": [
+      "platform_sp.*"
     ]
   }
 }

@@ -31,9 +31,13 @@
       "minor_policy": "strict"
     }
   ],
-  "tfm_linker_pattern": {
-    "library_list": [
-      "*tfm_attest*"
+  "linker_pattern": {
+    "object_list": [
+      "attestation_core.*",
+      "attestation_crypto_stub.*",
+      "attestation_key.*",
+      "attest_token.*",
+      "tfm_attestation.*"
     ]
   },
   "services": [
