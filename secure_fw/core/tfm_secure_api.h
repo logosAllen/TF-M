@@ -77,7 +77,7 @@ extern int32_t tfm_core_validate_secure_caller(void);
 
 extern int32_t tfm_core_get_caller_client_id(int32_t *caller_client_id);
 
-extern int32_t tfm_core_memory_permission_check(const void *ptr,
+extern int32_t tfm_core_memory_permission_check(void *ptr,
                                                 uint32_t size,
                                                 int32_t access);
 
@@ -93,7 +93,7 @@ int32_t tfm_core_sfn_request_thread_mode(struct tfm_sfn_req_s *desc_ptr);
                 (int32_t)a, (int32_t)b, (int32_t)c, (int32_t)d)
 
 #define TFM_CORE_SFN_REQUEST(id, fn, a, b, c, d) \
-        return tfm_core_partition_request(id, fn, TFM_SFN_API_LEGACY, \
+        return tfm_core_partition_request(id, (void *)fn, TFM_SFN_API_LEGACY, \
                 (int32_t)a, (int32_t)b, (int32_t)c, (int32_t)d)
 
 __attribute__ ((always_inline)) __STATIC_INLINE
@@ -104,7 +104,7 @@ int32_t tfm_core_partition_request(uint32_t id, void *fn, int32_t iovec_api,
     struct tfm_sfn_req_s desc, *desc_ptr = &desc;
 
     desc.sp_id = id;
-    desc.sfn = fn;
+    desc.sfn = (sfn_t) fn;
     desc.args = args;
     desc.ns_caller = cmse_nonsecure_caller();
     desc.iovec_api = iovec_api;

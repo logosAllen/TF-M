@@ -39,8 +39,8 @@ const uint32_t boot_img_magic[] = {
     0x8079b62c,
 };
 
-const uint32_t BOOT_MAGIC_SZ = sizeof(boot_img_magic);
-const uint32_t BOOT_MAX_ALIGN = MAX_FLASH_ALIGN;
+#define BOOT_MAGIC_SZ sizeof(boot_img_magic)
+#define BOOT_MAX_ALIGN MAX_FLASH_ALIGN
 
 struct boot_swap_table {
     /** * For each field, a value of 0 means "any". */

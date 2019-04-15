@@ -56,6 +56,9 @@ static struct test_suite_t test_suites[] = {
 #endif
 #endif /* SERVICES_TEST_S */
 #endif /* TFM_LVL == 3 */
+#ifdef __ICCARM__
+    {0, 0, 0, 0},
+#endif
 };
 
 static void setup_integ_test(void)

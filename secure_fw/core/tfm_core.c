@@ -53,6 +53,12 @@ __asm("  .global __ARM_use_no_argv\n");
 #define REGION_NAME(a, b, c) REGION(a, b, c)
 #define REGION_DECLARE(a, b, c) extern uint32_t REGION_NAME(a, b, c)
 
+#if defined(__ICCARM__)
+#define Image$$TFM_UNPRIV_SCRATCH$$ZI$$Base  TFM_UNPRIV_SCRATCH$$Base
+#define Image$$TFM_UNPRIV_SCRATCH$$ZI$$Limit TFM_UNPRIV_SCRATCH$$Limit
+#define Image$$ARM_LIB_STACK$$ZI$$Base ARM_LIB_STACK$$Base
+#endif
+
 REGION_DECLARE(Image$$, TFM_UNPRIV_SCRATCH, $$ZI$$Base);
 REGION_DECLARE(Image$$, TFM_UNPRIV_SCRATCH, $$ZI$$Limit);
 
@@ -162,10 +168,15 @@ int main(void)
 
     tfm_spm_partition_set_state(TFM_SP_CORE_ID, SPM_PARTITION_STATE_RUNNING);
 
+#if defined (__ICCARM__)
+#pragma section="CSTACK"
+    __set_PSPLIM((uint32_t)__sfb("CSTACK"));
+#else
     extern uint32_t Image$$ARM_LIB_STACK$$ZI$$Base[];
     uint32_t psp_stack_bottom = (uint32_t)Image$$ARM_LIB_STACK$$ZI$$Base;
 
     __set_PSPLIM(psp_stack_bottom);
+#endif
 
     if (tfm_spm_partition_init() != SPM_ERR_OK) {
         /* Certain systems might refuse to boot altogether if partitions fail

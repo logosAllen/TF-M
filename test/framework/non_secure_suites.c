@@ -75,6 +75,9 @@ static struct test_suite_t test_suites[] = {
     /* Non-secure IPC test cases */
     {&register_testsuite_ns_ipc_interface, 0, 0, 0},
 #endif
+#ifdef __ICCARM__
+    {0, 0, 0, 0}
+#endif
 };
 
 void start_integ_test(void)

@@ -27,6 +27,17 @@
 /* Imports USART driver */
 extern ARM_DRIVER_USART TFM_DRIVER_STDIO;
 
+#if defined(__ICCARM__)
+#if defined(SERIAL)
+int putchar(int ch) {
+    /* Send byte to USART */
+    uart_putc(ch);
+
+    /* Return character written */
+    return ch;
+}
+#endif
+#else
 /* Struct FILE is implemented in stdio.h. Used to redirect printf to
  * TFM_DRIVER_STDIO
  */
@@ -39,6 +50,7 @@ static void uart_putc(unsigned char c)
     ret = TFM_DRIVER_STDIO.Send(&c, 1);
     ASSERT_HIGH(ret);
 }
+#endif
 
 /* Redirects printf to TFM_DRIVER_STDIO in case of ARMCLANG*/
 #if defined(__ARMCC_VERSION)

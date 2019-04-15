@@ -102,7 +102,7 @@ psa_status_t tfm_secure_client_service_sfn_run_tests(struct psa_invec *, size_t,
                                          size_t out_len) \
     { \
         TFM_CORE_IOVEC_SFN_REQUEST(partition_name##_ID, \
-                                   sfn_name, \
+                                   (void *)sfn_name,		      \
                                    in_vec, in_len, out_vec, out_len); \
     }
 

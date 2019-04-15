@@ -28,10 +28,22 @@
 #define REGION_NAME(a, b, c) REGION(a, b, c)
 #define REGION_DECLARE(a, b, c) extern uint32_t REGION_NAME(a, b, c)
 
+#if defined(__ICCARM__)
+#define Image$$TFM_UNPRIV_SCRATCH$$ZI$$Base TFM_UNPRIV_SCRATCH$$Base
+#define Image$$TFM_UNPRIV_SCRATCH$$ZI$$Limit TFM_UNPRIV_SCRATCH$$Limit
+#define Image$$ARM_LIB_STACK$$ZI$$Base ARM_LIB_STACK$$Base
+#endif
+
 REGION_DECLARE(Image$$, TFM_UNPRIV_SCRATCH, $$ZI$$Base);
 REGION_DECLARE(Image$$, TFM_UNPRIV_SCRATCH, $$ZI$$Limit);
 
 #if TFM_LVL == 1
+
+#if defined(__ICCARM__)
+#define Image$$TFM_SECURE_STACK$$ZI$$Base  TFM_SECURE_STACK$$Base
+#define Image$$TFM_SECURE_STACK$$ZI$$Limit TFM_SECURE_STACK$$Limit
+#endif
+
 REGION_DECLARE(Image$$, TFM_SECURE_STACK, $$ZI$$Base);
 REGION_DECLARE(Image$$, TFM_SECURE_STACK, $$ZI$$Limit);
 #endif
@@ -976,7 +988,7 @@ void tfm_core_memory_permission_check_handler(uint32_t *svc_args)
     }
 
     /* Check if partition access to address would fail */
-    rangeptr = cmse_check_address_range((void *)ptr, size, flags);
+    rangeptr = (void *) cmse_check_address_range((void *)ptr, size, flags);
 
     /* Get regions associated with address */
     cmse_address_info_t addr_info = cmse_TT((void *)ptr);

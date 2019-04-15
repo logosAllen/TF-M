@@ -57,6 +57,7 @@ extern void * const osRtxUserSVC[1+USER_SVC_COUNT];
  */
 };
 
+#ifndef __ICCARM__
 /* Struct FILE is implemented in stdio.h. Used to redirect printf to
  * NS_DRIVER_STDIO
  */
@@ -68,6 +69,7 @@ int fputc(int ch, FILE *f) {
     /* Return character written */
     return ch;
 }
+#endif
 /* redirects gcc printf to NS_DRIVER_STDIO */
 int _write(int fd, char * str, int len)
 {

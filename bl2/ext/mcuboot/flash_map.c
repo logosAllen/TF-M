@@ -18,6 +18,9 @@
  */
 
 #include <errno.h>
+#ifndef EINVAL
+#define EINVAL 22
+#endif
 #include <stdbool.h>
 
 #include "target.h"
