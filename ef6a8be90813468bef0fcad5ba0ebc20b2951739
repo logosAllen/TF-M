@@ -22,6 +22,30 @@
       "revId": "ef6a8be90813468bef0fcad5ba0ebc20b2951739",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6ed9acf_2d69aa11",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-04-15T07:58:37Z",
+      "side": 1,
+      "message": "change the order of the two patches.",
+      "parentUuid": "86aff048_8313ad29",
+      "range": {
+        "startLine": 583,
+        "startChar": 0,
+        "endLine": 599,
+        "endChar": 16
+      },
+      "revId": "ef6a8be90813468bef0fcad5ba0ebc20b2951739",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
