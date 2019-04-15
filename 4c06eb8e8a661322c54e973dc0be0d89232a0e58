@@ -46,6 +46,23 @@
       "revId": "4c06eb8e8a661322c54e973dc0be0d89232a0e58",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "beb4473e_c7f2ea10",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-04-15T02:49:10Z",
+      "side": 1,
+      "message": "Skip unprivileged thread mode setting unless TFM_LVL\u003d3\n\nThe explanation is unclear, I guess it should be:\nNS jumping belongs to NSPM thread now, which is already under unprivileged.",
+      "revId": "4c06eb8e8a661322c54e973dc0be0d89232a0e58",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
