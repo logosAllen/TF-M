@@ -763,6 +763,30 @@
     },
     {
       "key": {
+        "uuid": "b869bac4_5be091db",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_sign.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-15T07:51:12Z",
+      "side": 1,
+      "message": "Ok :) moved to q_useful_buf_copy_ptr()",
+      "parentUuid": "e7e98ed3_0d0f847f",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 14
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9737ba24_2a3138e2",
         "filename": "lib/t_cose/src/t_cose_psa_crypto_sign.c",
         "patchSetId": 3
@@ -846,6 +870,30 @@
       "side": 1,
       "message": "This is like duplicating functionality to manipulate class member variable with non class member function where a class member function exists for the same purpose. Unfortunately C does not have language elements for enforcing such things.\nOf course the code behaves correctly this way, but this is not nice.",
       "parentUuid": "9039716e_cd835ac5",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 14
+      },
+      "revId": "d96b7a697eabbf4d2d501faad7b2a3e4b813da06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25412dd4_3bf429d0",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_sign.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-15T07:51:12Z",
+      "side": 1,
+      "message": "Ok :) moved to q_useful_buf_copy_ptr()",
+      "parentUuid": "aa77c75f_7b43136e",
       "range": {
         "startLine": 115,
         "startChar": 4,
