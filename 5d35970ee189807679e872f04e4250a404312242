@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6c436c1_77ee5254",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-04-15T02:40:08Z",
+      "side": 1,
+      "message": "I think this debug should belongs to LOG_MSG and inside LOG_MSG. This task belongs to \u0027LOG LEVEL\u0027 so let\u0027s do it in another topic.",
+      "range": {
+        "startLine": 192,
+        "startChar": 1,
+        "endLine": 192,
+        "endChar": 7
+      },
+      "revId": "5d35970ee189807679e872f04e4250a404312242",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
