@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6af496ac_889e90f1",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-04-15T08:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d929dae_37753455",
+      "range": {
+        "startLine": 575,
+        "startChar": 12,
+        "endLine": 575,
+        "endChar": 27
+      },
+      "revId": "ae4b43c6d5bd788e3a771cf129e248bf75dd9943",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0d21f900_f4a43e04",
         "filename": "secure_fw/spm/spm_api.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-04-15T02:29:02Z",
       "side": 1,
       "message": "These two are unnecessary. nPRIV controls thread mode setting, and there are barriers while mode switching.",
+      "range": {
+        "startLine": 381,
+        "startChar": 0,
+        "endLine": 382,
+        "endChar": 12
+      },
+      "revId": "ae4b43c6d5bd788e3a771cf129e248bf75dd9943",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "872298c7_d34affbe",
+        "filename": "secure_fw/spm/spm_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-04-15T08:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d21f900_f4a43e04",
       "range": {
         "startLine": 381,
         "startChar": 0,
