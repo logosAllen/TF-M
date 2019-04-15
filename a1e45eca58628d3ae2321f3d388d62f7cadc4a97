@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "deeef224_bb19e697",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-15T07:51:22Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "42111067_cdb5789b",
+      "range": {
+        "startLine": 840,
+        "startChar": 1,
+        "endLine": 840,
+        "endChar": 2
+      },
+      "revId": "a1e45eca58628d3ae2321f3d388d62f7cadc4a97",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "554cce32_ad59f9e9",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 2
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "1987f66c_c8d023e2",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 842,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-15T07:51:22Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "554cce32_ad59f9e9",
+      "revId": "a1e45eca58628d3ae2321f3d388d62f7cadc4a97",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60d7ab71_472dc695",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 2
@@ -53,6 +95,30 @@
       "writtenOn": "2019-03-25T15:19:06Z",
       "side": 1,
       "message": "Most often end refers to the first byte after the buffer (((uint8_t *)challenge-\u003eptr) + challenge-\u003elen)\n\nIf challenge_end would be calculated this way, then (challenge_data \u003c challenge_end) could be used in the loop below.",
+      "range": {
+        "startLine": 855,
+        "startChar": 8,
+        "endLine": 855,
+        "endChar": 21
+      },
+      "revId": "a1e45eca58628d3ae2321f3d388d62f7cadc4a97",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85cf9841_f16aa67b",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-15T07:51:22Z",
+      "side": 1,
+      "message": "Ok, thanks for suggestion. I applied it.",
+      "parentUuid": "60d7ab71_472dc695",
       "range": {
         "startLine": 855,
         "startChar": 8,
