@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "9003aa09_ac8eb85e",
+        "filename": "platform/ext/target/mps2/an521/spm_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-04-16T06:45:16Z",
+      "side": 1,
+      "message": "the change is in later patch: https://review.trustedfirmware.org/#/c/trusted-firmware-m/+/771/",
+      "parentUuid": "8901b008_74cc8cdd",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 38
+      },
+      "revId": "b7fa697e6ed790c7a84cc0bc68071b617a8089cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc5a60d7_f1b275b0",
         "filename": "platform/ext/target/mps2/an521/spm_hal.c",
         "patchSetId": 2
