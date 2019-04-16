@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b948dbcc_6171f1a6",
+        "filename": "platform/ext/target/ref_twincpu/Device/Include/cmsis.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-04-16T20:35:54Z",
+      "side": 1,
+      "message": "\"MUSCA\" probably shouldn\u0027t be here (or in the comment below)",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "f6b6aa544a3038ae595a3677f58d179aa360c6f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "af050d99_ea1262df",
+        "filename": "platform/ext/target/ref_twincpu/Device/Include/platform_regs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-04-16T20:35:54Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this just be __PLATFORM_REGS_H__ ?\nPlease do a search through this patch for other references to \"Musca\"",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 32
+      },
+      "revId": "f6b6aa544a3038ae595a3677f58d179aa360c6f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5dd5431_0d5fc3ce",
+        "filename": "platform/ext/target/ref_twincpu/Device/Source/gcc/ref_twincpu_s.ld",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-04-16T20:35:54Z",
+      "side": 1,
+      "message": "If it\u0027s auto-generated, should it be committed?",
+      "range": {
+        "startLine": 20,
+        "startChar": 13,
+        "endLine": 20,
+        "endChar": 66
+      },
+      "revId": "f6b6aa544a3038ae595a3677f58d179aa360c6f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
