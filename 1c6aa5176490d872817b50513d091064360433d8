@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0292af0_55aaff34",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-04-16T18:33:14Z",
+      "side": 1,
+      "message": "Should probably say \"Cortex-M0+ and Cortex-M4\" here.",
+      "range": {
+        "startLine": 9,
+        "startChar": 24,
+        "endLine": 9,
+        "endChar": 43
+      },
+      "revId": "1c6aa5176490d872817b50513d091064360433d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b20ccc3_190ab680",
+        "filename": "cmake/Common/CompilerArmClang67.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-04-16T18:33:14Z",
+      "side": 1,
+      "message": "Is it a lot of work to also add support for compiler versions 6.3, 6.9, 6.10, and 6.11? Otherwise we should document that only compiler version 6.7 works for these architectures.",
+      "revId": "1c6aa5176490d872817b50513d091064360433d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
