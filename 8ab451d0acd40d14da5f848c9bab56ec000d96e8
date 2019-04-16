@@ -1,0 +1,648 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e41166fe_ac2fe803",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-16T13:37:18Z",
+      "side": 1,
+      "message": "Attest: Add IPC compatibility",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 62
+      },
+      "revId": "8ab451d0acd40d14da5f848c9bab56ec000d96e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f5667e58_69e2ec73",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-16T13:37:18Z",
+      "side": 1,
+      "message": "please indent these lines (without hyphen) to have better readability",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 16
+      },
+      "revId": "8ab451d0acd40d14da5f848c9bab56ec000d96e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "380c2f1b_1a7da354",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-16T13:37:18Z",
+      "side": 1,
+      "message": "Please remove these, issue is under investigation",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "8ab451d0acd40d14da5f848c9bab56ec000d96e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9478b1b_61458b7e",
+        "filename": "interface/include/tfm_attest_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-16T13:37:18Z",
+      "side": 1,
+      "message": "Missing license:\n\n/*\n * Copyright (c) 2019, Arm Limited. All rights reserved.\n *\n * SPDX-License-Identifier: BSD-3-Clause\n *\n */",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 29
+      },
+      "revId": "8ab451d0acd40d14da5f848c9bab56ec000d96e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73c914a4_3db941c4",
+        "filename": "interface/src/tfm_initial_attestation_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-16T13:37:18Z",
+      "side": 1,
+      "message": "Pls fix whitespace errors in this file",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 4
+      },
+      "revId": "8ab451d0acd40d14da5f848c9bab56ec000d96e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc8d04b4_72e44666",
+        "filename": "secure_fw/services/initial_attestation/CMakeLists.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-16T13:37:18Z",
+      "side": 1,
+      "message": "use tabs",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 7
+      },
+      "revId": "8ab451d0acd40d14da5f848c9bab56ec000d96e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6408ee8c_6fac4e64",
+        "filename": "secure_fw/services/initial_attestation/manifest.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-16T13:37:18Z",
+      "side": 1,
+      "message": "How these numbers was chosen?",
+      "range": {
+        "startLine": 51,
+        "startChar": 12,
+        "endLine": 51,
+        "endChar": 24
+      },
+      "revId": "8ab451d0acd40d14da5f848c9bab56ec000d96e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aad539ff_845f68bc",
+        "filename": "secure_fw/services/initial_attestation/psa_attestation_partition.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-16T13:37:18Z",
+      "side": 1,
+      "message": "This should be BSD 3:\n\n/*\n * Copyright (c) 2019, Arm Limited. All rights reserved.\n *\n * SPDX-License-Identifier: BSD-3-Clause\n *\n */",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 2
+      },
+      "revId": "8ab451d0acd40d14da5f848c9bab56ec000d96e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31cb8be4_d643600f",
+        "filename": "secure_fw/services/initial_attestation/psa_attestation_partition.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-16T13:37:18Z",
+      "side": 1,
+      "message": "/* */",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 3
+      },
+      "revId": "8ab451d0acd40d14da5f848c9bab56ec000d96e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73f1eb8a_509f43fb",
+        "filename": "secure_fw/services/initial_attestation/psa_attestation_partition.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-16T13:37:18Z",
+      "side": 1,
+      "message": "Does these really needed?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 19
+      },
+      "revId": "8ab451d0acd40d14da5f848c9bab56ec000d96e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8c7eb4bc_0fd54951",
+        "filename": "secure_fw/services/initial_attestation/psa_attestation_partition.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-16T13:37:18Z",
+      "side": 1,
+      "message": "duplicated",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 18
+      },
+      "revId": "8ab451d0acd40d14da5f848c9bab56ec000d96e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "522b7b32_e68cf5dc",
+        "filename": "secure_fw/services/initial_attestation/psa_attestation_partition.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-16T13:37:18Z",
+      "side": 1,
+      "message": "/* */",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "8ab451d0acd40d14da5f848c9bab56ec000d96e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2df25140_2a08e30a",
+        "filename": "secure_fw/services/initial_attestation/psa_attestation_partition.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-16T13:37:18Z",
+      "side": 1,
+      "message": "\"case\" should be aligned with \"switch\"",
+      "range": {
+        "startLine": 44,
+        "startChar": 8,
+        "endLine": 44,
+        "endChar": 12
+      },
+      "revId": "8ab451d0acd40d14da5f848c9bab56ec000d96e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2a89dbe_061a9d57",
+        "filename": "secure_fw/services/initial_attestation/psa_attestation_partition.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-16T13:37:18Z",
+      "side": 1,
+      "message": "Please move these to the beginning of the function and use static memory allocation:\nuint8_t challenge_buff[PSA_INITIAL_ATTEST_CHALLENGE_SIZE_64];\nuint8_t token_buff[PSA_INITIAL_ATTEST_TOKEN_SIZE_MAX];\n\nThis define currently does not exist: PSA_INITIAL_ATTEST_TOKEN_SIZE_MAX\n\nIt can be introduced per target platform, because the size of token it depends on the number of SW components.",
+      "range": {
+        "startLine": 49,
+        "startChar": 7,
+        "endLine": 51,
+        "endChar": 36
+      },
+      "revId": "8ab451d0acd40d14da5f848c9bab56ec000d96e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3510659_04dbf8c1",
+        "filename": "secure_fw/services/initial_attestation/psa_attestation_partition.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-16T13:37:18Z",
+      "side": 1,
+      "message": "free() seems unnecessary here, there is no dynamic memory allocation on the heap.",
+      "range": {
+        "startLine": 56,
+        "startChar": 16,
+        "endLine": 56,
+        "endChar": 37
+      },
+      "revId": "8ab451d0acd40d14da5f848c9bab56ec000d96e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56daf0d8_a16ccc5c",
+        "filename": "secure_fw/services/initial_attestation/psa_attestation_partition.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-16T13:37:18Z",
+      "side": 1,
+      "message": "return PSA_PS_ERROR_INVALID_ARGUMENT;",
+      "range": {
+        "startLine": 57,
+        "startChar": 16,
+        "endLine": 57,
+        "endChar": 28
+      },
+      "revId": "8ab451d0acd40d14da5f848c9bab56ec000d96e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "150f8fb3_12019cef",
+        "filename": "secure_fw/services/initial_attestation/psa_attestation_partition.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-16T13:37:18Z",
+      "side": 1,
+      "message": "Input parameters should be checked. You can find an example in this file:\nhttps://review.trustedfirmware.org/#/c/trusted-firmware-m/+/727/9/secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
+      "range": {
+        "startLine": 99,
+        "startChar": 51,
+        "endLine": 99,
+        "endChar": 65
+      },
+      "revId": "8ab451d0acd40d14da5f848c9bab56ec000d96e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f71d4f0_758c5c01",
+        "filename": "secure_fw/services/initial_attestation/psa_attestation_partition.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-16T13:37:18Z",
+      "side": 1,
+      "message": "return PSA_PS_ERROR_INVALID_ARGUMENT;",
+      "range": {
+        "startLine": 101,
+        "startChar": 16,
+        "endLine": 101,
+        "endChar": 27
+      },
+      "revId": "8ab451d0acd40d14da5f848c9bab56ec000d96e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "40eb1aae_6aa8004b",
+        "filename": "secure_fw/services/initial_attestation/psa_attestation_partition.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-16T13:37:18Z",
+      "side": 1,
+      "message": "whitespace",
+      "range": {
+        "startLine": 128,
+        "startChar": 24,
+        "endLine": 128,
+        "endChar": 28
+      },
+      "revId": "8ab451d0acd40d14da5f848c9bab56ec000d96e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6d28f14_1cc1e78f",
+        "filename": "secure_fw/services/initial_attestation/psa_attestation_partition.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-16T13:37:18Z",
+      "side": 1,
+      "message": "whitespace",
+      "range": {
+        "startLine": 140,
+        "startChar": 15,
+        "endLine": 140,
+        "endChar": 17
+      },
+      "revId": "8ab451d0acd40d14da5f848c9bab56ec000d96e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66050ccc_284b754f",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-16T13:37:18Z",
+      "side": 1,
+      "message": "not needed for IPC we can #ifdef out and use the pattern in line 106-107",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 24
+      },
+      "revId": "8ab451d0acd40d14da5f848c9bab56ec000d96e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89c7ca6f_d6352af5",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-16T13:37:18Z",
+      "side": 1,
+      "message": "pls use 4 space for indentation",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 8
+      },
+      "revId": "8ab451d0acd40d14da5f848c9bab56ec000d96e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f38c57e2_40874371",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-16T13:37:18Z",
+      "side": 1,
+      "message": "it is called \"status\" in the NS interface file. I think it is better",
+      "range": {
+        "startLine": 36,
+        "startChar": 21,
+        "endLine": 36,
+        "endChar": 29
+      },
+      "revId": "8ab451d0acd40d14da5f848c9bab56ec000d96e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ee0fd1a_2118e058",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-16T13:37:18Z",
+      "side": 1,
+      "message": "not needed for IPC we can #ifdef out and use the pattern in line 106-107",
+      "range": {
+        "startLine": 39,
+        "startChar": 3,
+        "endLine": 63,
+        "endChar": 34
+      },
+      "revId": "8ab451d0acd40d14da5f848c9bab56ec000d96e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4fbf9a5_e9b0af47",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-16T13:37:18Z",
+      "side": 1,
+      "message": "should be in previous line: \") {\"",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 5
+      },
+      "revId": "8ab451d0acd40d14da5f848c9bab56ec000d96e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30633751_98fd440a",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-16T13:37:18Z",
+      "side": 1,
+      "message": "\"status\" might better",
+      "range": {
+        "startLine": 104,
+        "startChar": 17,
+        "endLine": 104,
+        "endChar": 26
+      },
+      "revId": "8ab451d0acd40d14da5f848c9bab56ec000d96e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c131c870_94e2b181",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-16T13:37:18Z",
+      "side": 1,
+      "message": "should be in previous line: \") {\"",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 5
+      },
+      "revId": "8ab451d0acd40d14da5f848c9bab56ec000d96e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53ade058_a1a000b6",
+        "filename": "secure_fw/spm/spm_db.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-16T13:37:18Z",
+      "side": 1,
+      "message": "Please rebase to the top of the master then this should disappear.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 32
+      },
+      "revId": "8ab451d0acd40d14da5f848c9bab56ec000d96e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
