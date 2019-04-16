@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2019, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -60,12 +60,12 @@ int32_t tfm_core_ns_ipc_request(void *fn, int32_t arg1, int32_t arg2,
         /* FIXME: Proper error handling to be implemented */
         return TFM_ERROR_INVALID_EXC_MODE;
     } else {
-        __ASM("MOV r0, %1\n"
-              "SVC %2\n"
-              "MOV %0, r0\n"
-              : "=r" (res)
-              : "r" (desc_ptr), "I" (TFM_SVC_IPC_REQUEST)
-              : "r0");
+        __ASM volatile("MOV r0, %1\n"
+                       "SVC %2\n"
+                       "MOV %0, r0\n"
+                       : "=r" (res)
+                       : "r" (desc_ptr), "I" (TFM_SVC_IPC_REQUEST)
+                       : "r0");
         return res;
     }
 }
