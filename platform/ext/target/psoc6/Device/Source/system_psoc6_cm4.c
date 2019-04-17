@@ -28,7 +28,7 @@
 #include "cy_device_headers.h"
 #include "cy_syslib.h"
 #include "cy_wdt.h"
-
+#include "cycfg.h"
 #if !defined(CY_IPC_DEFAULT_CFG_DISABLE)
     #include "cy_ipc_sema.h"
     #include "cy_ipc_pipe.h"
@@ -165,6 +165,19 @@ uint32_t cy_delay32kMs    = CY_DELAY_MS_OVERFLOW_THRESHOLD *
 *******************************************************************************/
 void SystemInit(void)
 {
+#if defined (__VTOR_PRESENT) && (__VTOR_PRESENT == 1U)
+    extern uint32_t __Vectors;
+    SCB->VTOR = (uint32_t) &__Vectors;
+#endif
+
+    /*
+     * FIXME:
+     * Even if __FPU_USED is undefined or cleared, FP registers are still
+     * accessed inside armclang library. Not sure about why armclang doesn't
+     * care about the __FPU_USED.
+     */
+    SCB->CPACR |= SCB_CPACR_CP10_CP11_ENABLE;
+
     Cy_PDL_Init(CY_DEVICE_CFG);
 
 #ifdef __CM0P_PRESENT
