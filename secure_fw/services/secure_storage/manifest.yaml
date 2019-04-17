@@ -15,39 +15,39 @@
   "heap_size": "0",
   "secure_functions": [
     {
-      "sfid": "TFM_SST_SET_SFID",
+      "name": "TFM_SST_SET_SID",
       "signal": "TFM_SST_SET_REQ",
       "non_secure_clients": true,
       "minor_version": 1,
-      "minor_policy": "strict"
+      "minor_policy": "STRICT"
     },
     {
-      "sfid": "TFM_SST_GET_SFID",
+      "name": "TFM_SST_GET_SID",
       "signal": "TFM_SST_GET_REQ",
       "non_secure_clients": true,
       "minor_version": 1,
-      "minor_policy": "strict"
+      "minor_policy": "STRICT"
     },
     {
-      "sfid": "TFM_SST_GET_INFO_SFID",
+      "name": "TFM_SST_GET_INFO_SID",
       "signal": "TFM_SST_GET_INFO_REQ",
       "non_secure_clients": true,
       "minor_version": 1,
-      "minor_policy": "strict"
+      "minor_policy": "STRICT"
     },
     {
-      "sfid": "TFM_SST_REMOVE_SFID",
+      "name": "TFM_SST_REMOVE_SID",
       "signal": "TFM_SST_REMOVE_REQ",
       "non_secure_clients": true,
       "minor_version": 1,
-      "minor_policy": "strict"
+      "minor_policy": "STRICT"
     },
     {
-      "sfid": "TFM_SST_GET_SUPPORT_SFID",
+      "name": "TFM_SST_GET_SUPPORT_SID",
       "signal": "TFM_SST_GET_SUPPORT_REQ",
       "non_secure_clients": true,
       "minor_version": 1,
-      "minor_policy": "strict"
+      "minor_policy": "STRICT"
     }
   ],
   "services" : [{

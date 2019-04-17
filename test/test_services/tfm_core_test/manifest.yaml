@@ -21,25 +21,25 @@
   ],
   "secure_functions": [
     {
-      "sfid": "TFM_CORE_TEST_SFN_SFID",
+      "name": "TFM_CORE_TEST_SFN_SID",
       "signal": "SPM_CORE_TEST_SFN",
       "non_secure_clients": true,
       "minor_version": 1,
-      "minor_policy": "strict"
+      "minor_policy": "STRICT"
     },
     {
-      "sfid": "TFM_CORE_TEST_SFN_INIT_SUCCESS_SFID",
+      "name": "TFM_CORE_TEST_SFN_INIT_SUCCESS_SID",
       "signal": "SPM_CORE_TEST_SFN_INIT_SUCCESS",
       "non_secure_clients": true,
       "minor_version": 1,
-      "minor_policy": "strict"
+      "minor_policy": "STRICT"
     },
     {
-      "sfid": "TFM_CORE_TEST_SFN_DIRECT_RECURSION_SFID",
+      "name": "TFM_CORE_TEST_SFN_DIRECT_RECURSION_SID",
       "signal": "SPM_CORE_TEST_SFN_DIRECT_RECURSION",
       "non_secure_clients": true,
       "minor_version": 1,
-      "minor_policy": "strict"
+      "minor_policy": "STRICT"
     }
   ],
   "linker_pattern": {

@@ -21,11 +21,11 @@
   ],
   "secure_functions": [
     {
-      "sfid": "TFM_SECURE_CLIENT_SFN_RUN_TESTS_SFID",
+      "name": "TFM_SECURE_CLIENT_SFN_RUN_TESTS_SID",
       "signal": "TFM_SECURE_CLIENT_SERVICE_SFN_RUN_TESTS",
       "non_secure_clients": true,
       "minor_version": 1,
-      "minor_policy": "strict"
+      "minor_policy": "STRICT"
     },
   ],
   "services": [
