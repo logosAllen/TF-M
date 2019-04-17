@@ -10,7 +10,7 @@
 #include "psa_client.h"
 #include "test/framework/test_framework_helpers.h"
 
-#define IPC_TEST_SERVICE1_SID        (0x1000)
+#define IPC_TEST_SERVICE1_SID        (0x0000F060)
 #define IPC_TEST_SERVICE1_MIN_VER    (0x0001)
 
 /* List of tests */

@@ -51,7 +51,7 @@
   "services": [
     {
       "name": "SPM_CORE_TEST_2_SLAVE_SERVICE_SID",
-      "sid": "0x00002200",
+      "sid": "0x0000F020",
       "signal": "SPM_CORE_TEST_2_SLAVE_SERVICE_SIGNAL",
       "non_secure_clients": true,
       "minor_version": 1,
@@ -59,7 +59,7 @@
     },
     {
       "name": "SPM_CORE_TEST_2_CHECK_CALLER_CLIENT_ID_SID",
-      "sid": "0x00002201",
+      "sid": "0x0000F021",
       "signal": "SPM_CORE_TEST_2_CHECK_CALLER_CLIENT_ID_SIGNAL",
       "non_secure_clients": true,
       "minor_version": 1,
@@ -67,7 +67,7 @@
     },
     {
       "name": "SPM_CORE_TEST_2_GET_EVERY_SECOND_BYTE_SID",
-      "sid": "0x00002202",
+      "sid": "0x0000F022",
       "signal": "SPM_CORE_TEST_2_GET_EVERY_SECOND_BYTE_SIGNAL",
       "non_secure_clients": true,
       "minor_version": 1,
@@ -75,7 +75,7 @@
     },
     {
       "name": "SPM_CORE_TEST_2_INVERT_SID",
-      "sid": "0x00002203",
+      "sid": "0x0000F023",
       "signal": "SPM_CORE_TEST_2_INVERT_SIGNAL",
       "non_secure_clients": true,
       "minor_version": 1,
