@@ -15,18 +15,20 @@
   "heap_size": "0x0400",
   "secure_functions": [
     {
-      "sfid": "TFM_ATTEST_GET_TOKEN_SFID",
+      "name": "TFM_ATTEST_GET_TOKEN_SID",
       "signal": "INITIAL_ATTEST_GET_TOKEN",
+      "sid": "0x00000020",
       "non_secure_clients": true,
       "minor_version": 1,
-      "minor_policy": "strict"
+      "minor_policy": "STRICT"
     },
     {
-      "sfid": "TFM_ATTEST_GET_TOKEN_SIZE_SFID",
+      "name": "TFM_ATTEST_GET_TOKEN_SIZE_SID",
       "signal": "INITIAL_ATTEST_GET_TOKEN_SIZE",
+      "sid": "0x00000021",
       "non_secure_clients": true,
       "minor_version": 1,
-      "minor_policy": "strict"
+      "minor_policy": "STRICT"
     }
   ],
   "linker_pattern": {
