@@ -19,7 +19,7 @@
     "name": "IPC_SID_BASIC",
     "sid": "0x00001000",
     "signal": "IPC_BASIC_SIGNAL",
-    "non_secure_clients": "true",
+    "non_secure_clients": true,
     "minor_version": 1,
     "minor_policy": "STRICT"
    }
