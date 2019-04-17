@@ -51,10 +51,6 @@
     CY_NOINIT cy_stc_fault_frame_t cy_faultFrame;
 #endif /* (CY_ARM_FAULT_DEBUG == CY_ARM_FAULT_DEBUG_ENABLED) */
 
-#if defined(__ARMCC_VERSION)
-    static __ASM void Cy_SysLib_AsmInfiniteLoop(void) { b . };
-#endif  /* (__ARMCC_VERSION) */
-
 
 /*******************************************************************************
 * Function Name: Cy_SysLib_Delay
