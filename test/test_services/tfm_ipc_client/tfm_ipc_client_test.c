@@ -10,7 +10,7 @@
 #include "secure_utilities.h"
 
 /* These SID should be same with service manifest.*/
-#define IPC_TEST_SERVICE1_SID        (0x1000)
+#define IPC_TEST_SERVICE1_SID        (0x0000F060)
 #define IPC_TEST_SERVICE1_MIN_VER    (0x0001)
 
 int ipc_client_init(void)

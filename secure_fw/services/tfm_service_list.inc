@@ -15,7 +15,7 @@
         "TFM_SST_SET_SID",
         TFM_SP_STORAGE_ID,
         TFM_SST_SET_SIG,
-        0x00002000,
+        0x00000060,
         1,
         1,
         TFM_VERSION_POLICY_STRICT
@@ -24,7 +24,7 @@
         "TFM_SST_GET_SID",
         TFM_SP_STORAGE_ID,
         TFM_SST_GET_SIG,
-        0x00002001,
+        0x00000061,
         1,
         1,
         TFM_VERSION_POLICY_STRICT
@@ -33,7 +33,7 @@
         "TFM_SST_GET_INFO_SID",
         TFM_SP_STORAGE_ID,
         TFM_SST_GET_INFO_SIG,
-        0x00002002,
+        0x00000062,
         1,
         1,
         TFM_VERSION_POLICY_STRICT
@@ -42,7 +42,7 @@
         "TFM_SST_REMOVE_SID",
         TFM_SP_STORAGE_ID,
         TFM_SST_REMOVE_SIG,
-        0x00002003,
+        0x00000063,
         1,
         1,
         TFM_VERSION_POLICY_STRICT
@@ -51,7 +51,7 @@
         "TFM_SST_GET_SUPPORT_SID",
         TFM_SP_STORAGE_ID,
         TFM_SST_GET_SUPPORT_SIG,
-        0x00002004,
+        0x00000064,
         1,
         1,
         TFM_VERSION_POLICY_STRICT
@@ -96,7 +96,7 @@
         "SPM_CORE_TEST_INIT_SUCCESS_SID",
         TFM_SP_CORE_TEST_ID,
         SPM_CORE_TEST_INIT_SUCCESS_SIGNAL,
-        0x00002100,
+        0x0000F000,
         1,
         1,
         TFM_VERSION_POLICY_STRICT
@@ -105,7 +105,7 @@
         "SPM_CORE_TEST_DIRECT_RECURSION_SID",
         TFM_SP_CORE_TEST_ID,
         SPM_CORE_TEST_DIRECT_RECURSION_SIGNAL,
-        0x00002101,
+        0x0000F001,
         1,
         1,
         TFM_VERSION_POLICY_STRICT
@@ -114,7 +114,7 @@
         "SPM_CORE_TEST_MPU_ACCESS_SID",
         TFM_SP_CORE_TEST_ID,
         SPM_CORE_TEST_MPU_ACCESS_SIGNAL,
-        0x00002102,
+        0x0000F002,
         1,
         1,
         TFM_VERSION_POLICY_STRICT
@@ -123,7 +123,7 @@
         "SPM_CORE_TEST_MEMORY_PERMISSIONS_SID",
         TFM_SP_CORE_TEST_ID,
         SPM_CORE_TEST_MEMORY_PERMISSIONS_SIGNAL,
-        0x00002103,
+        0x0000F003,
         1,
         1,
         TFM_VERSION_POLICY_STRICT
@@ -132,7 +132,7 @@
         "SPM_CORE_TEST_SHARE_REDIRECTION_SID",
         TFM_SP_CORE_TEST_ID,
         SPM_CORE_TEST_SHARE_REDIRECTION_SIGNAL,
-        0x00002104,
+        0x0000F004,
         1,
         1,
         TFM_VERSION_POLICY_STRICT
@@ -141,7 +141,7 @@
         "SPM_CORE_TEST_SS_TO_SS_SID",
         TFM_SP_CORE_TEST_ID,
         SPM_CORE_TEST_SS_TO_SS_SIGNAL,
-        0x00002105,
+        0x0000F005,
         1,
         1,
         TFM_VERSION_POLICY_STRICT
@@ -150,7 +150,7 @@
         "SPM_CORE_TEST_SS_TO_SS_BUFFER_SID",
         TFM_SP_CORE_TEST_ID,
         SPM_CORE_TEST_SS_TO_SS_BUFFER_SIGNAL,
-        0x00002106,
+        0x0000F006,
         1,
         1,
         TFM_VERSION_POLICY_STRICT
@@ -159,7 +159,7 @@
         "SPM_CORE_TEST_OUTVEC_WRITE_SID",
         TFM_SP_CORE_TEST_ID,
         SPM_CORE_TEST_OUTVEC_WRITE_SIGNAL,
-        0x00002107,
+        0x0000F007,
         1,
         1,
         TFM_VERSION_POLICY_STRICT
@@ -168,7 +168,7 @@
         "SPM_CORE_TEST_PERIPHERAL_ACCESS_SID",
         TFM_SP_CORE_TEST_ID,
         SPM_CORE_TEST_PERIPHERAL_ACCESS_SIGNAL,
-        0x00002108,
+        0x0000F008,
         1,
         1,
         TFM_VERSION_POLICY_STRICT
@@ -177,7 +177,7 @@
         "SPM_CORE_TEST_GET_CALLER_CLIENT_ID_SID",
         TFM_SP_CORE_TEST_ID,
         SPM_CORE_TEST_GET_CALLER_CLIENT_ID_SIGNAL,
-        0x00002109,
+        0x0000F009,
         1,
         1,
         TFM_VERSION_POLICY_STRICT
@@ -186,7 +186,7 @@
         "SPM_CORE_TEST_SPM_REQUEST_SID",
         TFM_SP_CORE_TEST_ID,
         SPM_CORE_TEST_SPM_REQUEST_SIGNAL,
-        0x0000210A,
+        0x0000F00A,
         1,
         1,
         TFM_VERSION_POLICY_STRICT
@@ -195,7 +195,7 @@
         "SPM_CORE_TEST_BLOCK_SID",
         TFM_SP_CORE_TEST_ID,
         SPM_CORE_TEST_BLOCK_SIGNAL,
-        0x0000210B,
+        0x0000F00B,
         1,
         1,
         TFM_VERSION_POLICY_STRICT
@@ -204,7 +204,7 @@
         "SPM_CORE_TEST_NS_THREAD_SID",
         TFM_SP_CORE_TEST_ID,
         SPM_CORE_TEST_NS_THREAD_SIGNAL,
-        0x0000210C,
+        0x0000F00C,
         1,
         1,
         TFM_VERSION_POLICY_STRICT
@@ -217,7 +217,7 @@
         "SPM_CORE_TEST_2_SLAVE_SERVICE_SID",
         TFM_SP_CORE_TEST_2_ID,
         SPM_CORE_TEST_2_SLAVE_SERVICE_SIGNAL,
-        0x00002200,
+        0x0000F020,
         1,
         1,
         TFM_VERSION_POLICY_STRICT
@@ -226,7 +226,7 @@
         "SPM_CORE_TEST_2_CHECK_CALLER_CLIENT_ID_SID",
         TFM_SP_CORE_TEST_2_ID,
         SPM_CORE_TEST_2_CHECK_CALLER_CLIENT_ID_SIGNAL,
-        0x00002201,
+        0x0000F021,
         1,
         1,
         TFM_VERSION_POLICY_STRICT
@@ -235,7 +235,7 @@
         "SPM_CORE_TEST_2_GET_EVERY_SECOND_BYTE_SID",
         TFM_SP_CORE_TEST_2_ID,
         SPM_CORE_TEST_2_GET_EVERY_SECOND_BYTE_SIGNAL,
-        0x00002202,
+        0x0000F022,
         1,
         1,
         TFM_VERSION_POLICY_STRICT
@@ -244,7 +244,7 @@
         "SPM_CORE_TEST_2_INVERT_SID",
         TFM_SP_CORE_TEST_2_ID,
         SPM_CORE_TEST_2_INVERT_SIGNAL,
-        0x00002203,
+        0x0000F023,
         1,
         1,
         TFM_VERSION_POLICY_STRICT
@@ -270,7 +270,7 @@
         "IPC_SID_BASIC",
         TFM_SP_IPC_SERVICE_TEST_ID,
         IPC_BASIC_SIGNAL,
-        0x00001000,
+        0x0000F060,
         1,
         1,
         TFM_VERSION_POLICY_STRICT
