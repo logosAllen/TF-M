@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2b389de_22b4a548",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-04-18T08:10:26Z",
+      "side": 1,
+      "message": "please add one blank line to align with the upper section.",
+      "revId": "bf4f5398ad49c504f0a393591ddf5f2c4316a822",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8ce440e_eccbc2f4",
+        "filename": "test/test_services/tfm_ipc_client/tfm_ipc_client_test.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-04-18T08:10:26Z",
+      "side": 1,
+      "message": "/*\n * Define the MIN_VER. These MIN_VER should align with the value in manifest file.\n */\n\nalign with the comment you write before.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 37
+      },
+      "revId": "bf4f5398ad49c504f0a393591ddf5f2c4316a822",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "87db7b28_6978651b",
+        "filename": "test/test_services/tfm_ipc_client/tfm_ipc_client_test.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-04-18T08:10:26Z",
+      "side": 1,
+      "message": "please align the name. \n1. no \"SER\" in SID definitions.\n2. IPC_PSA_ACCESS_APP_READONLY_MEM_SER_MIN_VER change to IPC_PSA_ACCESS_APP_READ_ONLY_MEM_MIN_VER.  align \"READ_ONLY\"",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 34
+      },
+      "revId": "bf4f5398ad49c504f0a393591ddf5f2c4316a822",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6da34309_8337842d",
+        "filename": "test/test_services/tfm_ipc_client/tfm_ipc_client_test.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-04-18T08:10:26Z",
+      "side": 1,
+      "message": "over 80 columns.",
+      "range": {
+        "startLine": 269,
+        "startChar": 75,
+        "endLine": 269,
+        "endChar": 92
+      },
+      "revId": "bf4f5398ad49c504f0a393591ddf5f2c4316a822",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c97e593_646f1737",
+        "filename": "test/test_services/tfm_ipc_client/tfm_ipc_client_test.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-04-18T08:10:26Z",
+      "side": 1,
+      "message": "over 80 columns.",
+      "range": {
+        "startLine": 273,
+        "startChar": 76,
+        "endLine": 273,
+        "endChar": 101
+      },
+      "revId": "bf4f5398ad49c504f0a393591ddf5f2c4316a822",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "26616c7c_c8021a37",
+        "filename": "test/test_services/tfm_ipc_client/tfm_ipc_client_test.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-04-18T08:10:26Z",
+      "side": 1,
+      "message": "over 80 columns.",
+      "range": {
+        "startLine": 277,
+        "startChar": 72,
+        "endLine": 277,
+        "endChar": 89
+      },
+      "revId": "bf4f5398ad49c504f0a393591ddf5f2c4316a822",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cfd4748e_eac44476",
+        "filename": "test/test_services/tfm_ipc_client/tfm_ipc_client_test.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-04-18T08:10:26Z",
+      "side": 1,
+      "message": "add tfm_abort() in else condition.",
+      "revId": "bf4f5398ad49c504f0a393591ddf5f2c4316a822",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
