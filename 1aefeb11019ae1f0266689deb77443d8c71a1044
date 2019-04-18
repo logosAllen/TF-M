@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "230f3933_e9d6b25c",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-04-18T06:44:49Z",
+      "side": 1,
+      "message": "/*\n * xxx\n */\n\nhad better not use subjective word like \"we\", \"I\" in the comments.",
+      "range": {
+        "startLine": 193,
+        "startChar": 5,
+        "endLine": 195,
+        "endChar": 7
+      },
+      "revId": "1aefeb11019ae1f0266689deb77443d8c71a1044",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
