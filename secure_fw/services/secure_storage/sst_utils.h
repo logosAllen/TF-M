@@ -12,6 +12,7 @@
 
 #include "flash_layout.h"
 #include "psa_protected_storage.h"
+#include "secure_fw/core/tfm_memory_utils.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -84,28 +85,29 @@ psa_ps_status_t sst_utils_check_contained_in(uint32_t superset_size,
                                              uint32_t subset_offset,
                                              uint32_t subset_size);
 
-/* FIXME: following functions(memcpy and memset) will be provided
- * by core. This is only an interim abstraction. In the current
- * implementation the stdlib is linked and protected as part of the TFM core
- * and not available for services.
- */
 /**
  * \brief Memory copy function
  *
- * \param[out] dest  Destination position
- * \param[in]  src   Source position
- * \param[in]  size  Size of data to copy
+ * \param[out] dest  Destination pointer
+ * \param[in]  src   Source pointer
+ * \param[in]  num   Number of bytes to copy
  */
-void sst_utils_memcpy(void *dest, const void *src, uint32_t size);
+static inline void *sst_utils_memcpy(void *dest, const void *src, size_t num)
+{
+    return tfm_memcpy(dest, src, num);
+}
 
 /**
  * \brief Memory set function
  *
- * \param[out] dest     Destination position
- * \param[in]  pattern  Pattern value to set
- * \param[in]  size     Size of data to set
+ * \param[out] dest   Destination pointer
+ * \param[in]  value  Byte value to set
+ * \param[in]  num    Number of bytes to set
  */
-void sst_utils_memset(void *dest, const uint8_t pattern, uint32_t size);
+static inline void *sst_utils_memset(void *dest, int value, size_t num)
+{
+    return tfm_memset(dest, value, num);
+}
 
 /**
  * \brief Checks if the sst function caller is located in the secure or
