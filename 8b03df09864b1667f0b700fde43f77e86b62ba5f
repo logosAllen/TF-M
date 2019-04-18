@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ad707bf_0b9b6268",
+        "filename": "bl2/ext/mcuboot/bootutil/include/bootutil/image.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-18T12:43:05Z",
+      "side": 1,
+      "message": "Should not be public if called from bootutil_img_validate()",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 71
+      },
+      "revId": "8b03df09864b1667f0b700fde43f77e86b62ba5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7dad3fb6_f6e846c3",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-18T12:43:05Z",
+      "side": 1,
+      "message": "else if (tlv.it_type \u003d\u003d IMAGE_TLV_SEC_CNT) {\n    bootutil_verify_img_security_cnt(..)\n}",
+      "range": {
+        "startLine": 315,
+        "startChar": 8,
+        "endLine": 315,
+        "endChar": 9
+      },
+      "revId": "8b03df09864b1667f0b700fde43f77e86b62ba5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bfe47e4_136da4e8",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-18T12:43:05Z",
+      "side": 1,
+      "message": "I would call it from bootutil_img_validate().\n\nbootutil_verify_img_security_cnt(uint32_t img_security_cnt);",
+      "range": {
+        "startLine": 419,
+        "startChar": 0,
+        "endLine": 420,
+        "endChar": 62
+      },
+      "revId": "8b03df09864b1667f0b700fde43f77e86b62ba5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e2ed01e_e55b381e",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-18T12:43:05Z",
+      "side": 1,
+      "message": "Might better to call it from main()",
+      "range": {
+        "startLine": 426,
+        "startChar": 9,
+        "endLine": 426,
+        "endChar": 33
+      },
+      "revId": "8b03df09864b1667f0b700fde43f77e86b62ba5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b3367a3_4da3238a",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-18T12:43:05Z",
+      "side": 1,
+      "message": "This call can be replaced with a single input parameter if called from bootutil_img_validate()",
+      "range": {
+        "startLine": 431,
+        "startChar": 1,
+        "endLine": 434,
+        "endChar": 5
+      },
+      "revId": "8b03df09864b1667f0b700fde43f77e86b62ba5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b5f1d8c_71344d6a",
+        "filename": "bl2/ext/mcuboot/bootutil/src/loader.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-18T12:43:05Z",
+      "side": 1,
+      "message": "I think this can be included in the bootutil_img_validate(..) function.",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 5
+      },
+      "revId": "8b03df09864b1667f0b700fde43f77e86b62ba5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f6a3778_001a3286",
+        "filename": "bl2/ext/mcuboot/bootutil/src/loader.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1526,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-18T12:43:05Z",
+      "side": 1,
+      "message": "I think MCUBoot should be configured in overwrite-only mode, otherwise the security counter won\u0027t be updated.\n\nThis can go in a distinct change, pls. create a ticket as well.",
+      "range": {
+        "startLine": 1518,
+        "startChar": 0,
+        "endLine": 1526,
+        "endChar": 5
+      },
+      "revId": "8b03df09864b1667f0b700fde43f77e86b62ba5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3943a582_9a7f91fb",
+        "filename": "bl2/src/security_cnt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-18T12:43:05Z",
+      "side": 1,
+      "message": "Please add a prefix to all functions in this file:\nboot_nv_",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 29
+      },
+      "revId": "8b03df09864b1667f0b700fde43f77e86b62ba5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc4d0ab5_835444ff",
+        "filename": "bl2/src/security_cnt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-18T12:43:05Z",
+      "side": 1,
+      "message": "I think we should specify which counter to get. Later on might will be more than one security counter",
+      "range": {
+        "startLine": 25,
+        "startChar": 29,
+        "endLine": 25,
+        "endChar": 51
+      },
+      "revId": "8b03df09864b1667f0b700fde43f77e86b62ba5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6e5c537_8e80958f",
+        "filename": "bl2/src/security_cnt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-18T12:43:05Z",
+      "side": 1,
+      "message": "I think we should specify which counter to update. Later on might will be more than one security counter.",
+      "range": {
+        "startLine": 39,
+        "startChar": 32,
+        "endLine": 39,
+        "endChar": 58
+      },
+      "revId": "8b03df09864b1667f0b700fde43f77e86b62ba5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4afef986_27c5a2c0",
+        "filename": "bl2/src/security_cnt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-04-18T12:43:05Z",
+      "side": 1,
+      "message": "I propose to add a new API call to nv_counter interface:\ntfm_plat_set_nv_counter(..)\nor\ntfm_plat_write_nv_counter(..)\nto set the counter to a specified value, instead just increment. \n\nIt can take a lot of time and leads to early flash wear out to increment by one the nv_counter.\n\nFor the rollback protection use case it would fit better, because in this case it needs to set an explicit value, which can be much bigger than its previous value, if the security counter is derived from the image version:\n1.0.0 :   16842753\n2.0.0 :   33619969\n\nSuch an upgrade requires almost 17 million flash erase.",
+      "range": {
+        "startLine": 58,
+        "startChar": 14,
+        "endLine": 58,
+        "endChar": 43
+      },
+      "revId": "8b03df09864b1667f0b700fde43f77e86b62ba5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
