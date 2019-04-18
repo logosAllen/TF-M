@@ -310,6 +310,24 @@
       "revId": "bf4f5398ad49c504f0a393591ddf5f2c4316a822",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d3376a26_47cb5a27",
+        "filename": "test/test_services/tfm_ipc_client/tfm_ipc_client_test.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-04-18T08:42:17Z",
+      "side": 1,
+      "message": "tfm_abort() is a static function. I think tfm_panic() is more suitable.",
+      "parentUuid": "3de164ac_dfda0b62",
+      "revId": "bf4f5398ad49c504f0a393591ddf5f2c4316a822",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
