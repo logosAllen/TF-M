@@ -22,6 +22,30 @@
       "revId": "1aefeb11019ae1f0266689deb77443d8c71a1044",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e7fca44c_a2be3ab1",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-18T07:16:48Z",
+      "side": 1,
+      "message": "It is a legacy issue, will not fix it in this patch.",
+      "parentUuid": "230f3933_e9d6b25c",
+      "range": {
+        "startLine": 193,
+        "startChar": 5,
+        "endLine": 195,
+        "endChar": 7
+      },
+      "revId": "1aefeb11019ae1f0266689deb77443d8c71a1044",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
