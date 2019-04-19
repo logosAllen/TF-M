@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a7312e33_8fefaea8",
+        "filename": "secure_fw/core/ipc/include/tfm_spm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-04-19T02:39:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32345924_a2038e9b",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 7
+      },
+      "revId": "200ffe75231d0ebc466d74a590a0ff1ae3f994f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b0c4cc5_1a6f8b1c",
         "filename": "secure_fw/core/ipc/tfm_spm.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-04-18T07:20:46Z",
       "side": 1,
       "message": "No change in naming?",
+      "range": {
+        "startLine": 479,
+        "startChar": 50,
+        "endLine": 479,
+        "endChar": 65
+      },
+      "revId": "200ffe75231d0ebc466d74a590a0ff1ae3f994f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f065bdd9_bef407cb",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-04-19T02:39:09Z",
+      "side": 1,
+      "message": "will change to privileged.",
+      "parentUuid": "5b0c4cc5_1a6f8b1c",
       "range": {
         "startLine": 479,
         "startChar": 50,
