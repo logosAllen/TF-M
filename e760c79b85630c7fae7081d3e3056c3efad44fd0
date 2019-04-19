@@ -1,0 +1,556 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9170ea0b_ef5e3cc7",
+        "filename": "test/suites/ipc/non_secure/ipc_ns_interface_testsuite.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-19T09:24:52Z",
+      "side": 1,
+      "message": "Please align them with below.",
+      "range": {
+        "startLine": 14,
+        "startChar": 66,
+        "endLine": 19,
+        "endChar": 78
+      },
+      "revId": "e760c79b85630c7fae7081d3e3056c3efad44fd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60c92d17_3b92574e",
+        "filename": "test/suites/ipc/non_secure/ipc_ns_interface_testsuite.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-19T09:24:52Z",
+      "side": 1,
+      "message": "Do not use the macro directly here. Change it like this:\nCall PSA RoT access APP RoT memory test service\n\nPlease refine below as this too.",
+      "range": {
+        "startLine": 64,
+        "startChar": 11,
+        "endLine": 64,
+        "endChar": 47
+      },
+      "revId": "e760c79b85630c7fae7081d3e3056c3efad44fd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2f52a3fb_fe642082",
+        "filename": "test/suites/ipc/non_secure/ipc_ns_interface_testsuite.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-19T09:24:52Z",
+      "side": 1,
+      "message": "Connect failed, return back directly.",
+      "range": {
+        "startLine": 232,
+        "startChar": 8,
+        "endLine": 232,
+        "endChar": 64
+      },
+      "revId": "e760c79b85630c7fae7081d3e3056c3efad44fd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd7fff5b_bfe06188",
+        "filename": "test/suites/ipc/non_secure/ipc_ns_interface_testsuite.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-19T09:24:52Z",
+      "side": 1,
+      "message": "Add \"ret-\u003eval \u003d TEST_PASSED;\" before return.",
+      "range": {
+        "startLine": 248,
+        "startChar": 4,
+        "endLine": 248,
+        "endChar": 22
+      },
+      "revId": "e760c79b85630c7fae7081d3e3056c3efad44fd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "202cf31a_61737587",
+        "filename": "test/suites/ipc/non_secure/ipc_ns_interface_testsuite.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-19T09:24:52Z",
+      "side": 1,
+      "message": "Connect failed, return back directly.",
+      "range": {
+        "startLine": 268,
+        "startChar": 8,
+        "endLine": 268,
+        "endChar": 64
+      },
+      "revId": "e760c79b85630c7fae7081d3e3056c3efad44fd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e297230_dfec365d",
+        "filename": "test/suites/ipc/non_secure/ipc_ns_interface_testsuite.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-19T09:24:52Z",
+      "side": 1,
+      "message": "This test will cause system memory default. So if the psa_call return back, it indicates the test failed.\nSo, you can skip those. Just do this:\npsa_close(handle);\nret-\u003eval \u003d TEST_FAILED;\n\nPlease align to this for other test cases.",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 5
+      },
+      "revId": "e760c79b85630c7fae7081d3e3056c3efad44fd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcc191c0_48d34368",
+        "filename": "test/suites/ipc/non_secure/ipc_ns_interface_testsuite.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-19T09:24:52Z",
+      "side": 1,
+      "message": "Connect failed, return back directly.",
+      "range": {
+        "startLine": 305,
+        "startChar": 8,
+        "endLine": 305,
+        "endChar": 64
+      },
+      "revId": "e760c79b85630c7fae7081d3e3056c3efad44fd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "91dec7e8_f3e04d09",
+        "filename": "test/suites/ipc/non_secure/ipc_ns_interface_testsuite.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-19T09:24:52Z",
+      "side": 1,
+      "message": "Connect failed, return back directly.",
+      "range": {
+        "startLine": 342,
+        "startChar": 8,
+        "endLine": 342,
+        "endChar": 64
+      },
+      "revId": "e760c79b85630c7fae7081d3e3056c3efad44fd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7417712_aa8309d7",
+        "filename": "test/test_services/tfm_ipc_client/tfm_ipc_client_partition.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-19T09:24:52Z",
+      "side": 1,
+      "message": "The last \",\" is not needed.",
+      "range": {
+        "startLine": 59,
+        "startChar": 5,
+        "endLine": 59,
+        "endChar": 6
+      },
+      "revId": "e760c79b85630c7fae7081d3e3056c3efad44fd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bc9fa1e_323c7889",
+        "filename": "test/test_services/tfm_ipc_client/tfm_ipc_client_test.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-19T09:24:52Z",
+      "side": 1,
+      "message": "There is some confusion about the name. For there are two test partition: IPC client test partition and IPC service test partition. And there are some paired functions for the test. The macros name looks the same in those two partitions.\nSo I suggest rename them like this:\nFor IPC client test partition:\n#define IPC_CLIENT_TEST_SP_XXX\nand for IPC service test partition:\n#define IPC_SERVICE_TEST_SP_XXX",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "e760c79b85630c7fae7081d3e3056c3efad44fd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5d41de11_1535ee73",
+        "filename": "test/test_services/tfm_ipc_client/tfm_ipc_client_test.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-19T09:24:52Z",
+      "side": 1,
+      "message": "This message will be print out many times in every function call.\nThis message should just let the user know the IPC client is initializing. So, I suggest moving this type of message to the main function.",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 50
+      },
+      "revId": "e760c79b85630c7fae7081d3e3056c3efad44fd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8a5a300_fed6a3dd",
+        "filename": "test/test_services/tfm_ipc_client/tfm_ipc_client_test.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-19T09:24:52Z",
+      "side": 1,
+      "message": "Connect failed, return back directly.",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 61,
+        "endChar": 63
+      },
+      "revId": "e760c79b85630c7fae7081d3e3056c3efad44fd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8defe4fe_b714ee23",
+        "filename": "test/test_services/tfm_ipc_client/tfm_ipc_client_test.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-19T09:24:52Z",
+      "side": 1,
+      "message": "Connect failed, return back directly.",
+      "range": {
+        "startLine": 90,
+        "startChar": 8,
+        "endLine": 90,
+        "endChar": 63
+      },
+      "revId": "e760c79b85630c7fae7081d3e3056c3efad44fd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e4efb0b_3754898c",
+        "filename": "test/test_services/tfm_ipc_client/tfm_ipc_client_test.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-19T09:24:52Z",
+      "side": 1,
+      "message": "Connect failed, return back directly.",
+      "range": {
+        "startLine": 126,
+        "startChar": 7,
+        "endLine": 126,
+        "endChar": 63
+      },
+      "revId": "e760c79b85630c7fae7081d3e3056c3efad44fd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b60db95_fe24b356",
+        "filename": "test/test_services/tfm_ipc_client/tfm_ipc_client_test.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-19T09:24:52Z",
+      "side": 1,
+      "message": "Connect failed, return back directly.",
+      "range": {
+        "startLine": 157,
+        "startChar": 8,
+        "endLine": 157,
+        "endChar": 63
+      },
+      "revId": "e760c79b85630c7fae7081d3e3056c3efad44fd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "048ff0e9_9ebfd1b9",
+        "filename": "test/test_services/tfm_ipc_client/tfm_ipc_client_test.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-19T09:24:52Z",
+      "side": 1,
+      "message": "Connect failed, return back directly.",
+      "range": {
+        "startLine": 198,
+        "startChar": 8,
+        "endLine": 198,
+        "endChar": 63
+      },
+      "revId": "e760c79b85630c7fae7081d3e3056c3efad44fd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2895a1b8_fb4c2928",
+        "filename": "test/test_services/tfm_ipc_client/tfm_ipc_client_test.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-19T09:24:52Z",
+      "side": 1,
+      "message": "Please update the comment.",
+      "range": {
+        "startLine": 203,
+        "startChar": 5,
+        "endLine": 206,
+        "endChar": 11
+      },
+      "revId": "e760c79b85630c7fae7081d3e3056c3efad44fd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7fc9215_bf792b90",
+        "filename": "test/test_services/tfm_ipc_client/tfm_ipc_client_test.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-19T09:24:52Z",
+      "side": 1,
+      "message": "Does it need to update 4 out vectors? Looks like it just to write back the test result to test suits. Just one is enough.",
+      "range": {
+        "startLine": 244,
+        "startChar": 24,
+        "endLine": 244,
+        "endChar": 37
+      },
+      "revId": "e760c79b85630c7fae7081d3e3056c3efad44fd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e73f1dff_9d6a2a90",
+        "filename": "test/test_services/tfm_ipc_client/tfm_ipc_client_test.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-19T09:24:52Z",
+      "side": 1,
+      "message": "The \"signals\" may be more than one-bit set. So, you should not use it directly you want to check the special service is not be using.\nYou just need input the IPC_INIT_BASIC_TEST_SIGNAL is enough. Or you do not input this at all. You the defined signal directly in every service process function.",
+      "range": {
+        "startLine": 271,
+        "startChar": 43,
+        "endLine": 271,
+        "endChar": 50
+      },
+      "revId": "e760c79b85630c7fae7081d3e3056c3efad44fd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "49db35d2_512fde95",
+        "filename": "test/test_services/tfm_ipc_client/tfm_ipc_client_test.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-19T09:24:52Z",
+      "side": 1,
+      "message": "This function is only by TFM Core. Here, you should use tfm_abort() which is used for secure partition.",
+      "range": {
+        "startLine": 293,
+        "startChar": 12,
+        "endLine": 293,
+        "endChar": 24
+      },
+      "revId": "e760c79b85630c7fae7081d3e3056c3efad44fd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a7658c3_b9d8b871",
+        "filename": "test/test_services/tfm_ipc_service/tfm_ipc_service_partition.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-19T09:24:52Z",
+      "side": 1,
+      "message": "The last \",\" is not needed.",
+      "range": {
+        "startLine": 51,
+        "startChar": 5,
+        "endLine": 51,
+        "endChar": 6
+      },
+      "revId": "e760c79b85630c7fae7081d3e3056c3efad44fd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98afef48_ff2e20a9",
+        "filename": "test/test_services/tfm_ipc_service/tfm_ipc_service_test.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-19T09:24:52Z",
+      "side": 1,
+      "message": "The variable name is too long, what about test_data?\nAnd please include them by config macro.",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 34
+      },
+      "revId": "e760c79b85630c7fae7081d3e3056c3efad44fd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f028ed9_c25a9f6c",
+        "filename": "test/test_services/tfm_ipc_service/tfm_ipc_service_test.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-19T09:24:52Z",
+      "side": 1,
+      "message": "The test is designed by special purpose, so you should know the actual number of input vectors.",
+      "range": {
+        "startLine": 94,
+        "startChar": 24,
+        "endLine": 94,
+        "endChar": 37
+      },
+      "revId": "e760c79b85630c7fae7081d3e3056c3efad44fd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad113fe5_a63de587",
+        "filename": "test/test_services/tfm_ipc_service/tfm_ipc_service_test.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-19T09:24:52Z",
+      "side": 1,
+      "message": "Add tfm_abort() here, same for above functions.",
+      "range": {
+        "startLine": 214,
+        "startChar": 8,
+        "endLine": 214,
+        "endChar": 14
+      },
+      "revId": "e760c79b85630c7fae7081d3e3056c3efad44fd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
