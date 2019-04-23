@@ -311,12 +311,12 @@ void tfm_spm_init(void);
  * PendSV specified function.
  *
  * Parameters :
- *  ctxb        -    State context storage pointer
+ *  pctx        -    State context storage pointer
  *
  * Notes:
  *  This is a staging API. Scheduler should be called in SPM finally and
  *  this function will be obsoleted later.
  */
-void tfm_pendsv_do_schedule(struct tfm_state_context_ext *ctxb);
+void tfm_core_pendsv_do_schedule(struct tfm_callee_context_t *pctx);
 
 #endif
