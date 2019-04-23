@@ -41,6 +41,11 @@ static struct test_suite_t test_suites[] = {
 
     {&register_testsuite_ns_psa_ps_interface, 0, 0, 0},
 
+#ifndef TFM_PSA_API
+    /*
+     * FixMe: skip below test cases temporary since target service is not
+     * IPC compatible yet.
+     */
     /* Non-secure Audit Logging test cases */
     {&register_testsuite_ns_audit_interface, 0, 0, 0},
 
@@ -50,6 +55,7 @@ static struct test_suite_t test_suites[] = {
     /* Non-secure initial attestation service test cases */
     {&register_testsuite_ns_attestation_interface, 0, 0, 0},
 
+#endif
     /* Non-secure QCBOR library test cases */
     {&register_testsuite_ns_qcbor, 0, 0, 0},
 
