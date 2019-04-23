@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2966ea10_7a301a74",
+        "filename": "secure_fw/core/tfm_nspm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-23T05:55:09Z",
+      "side": 1,
+      "message": "It is because of that, this NSPM is not a real partition (without minifest configure), so this function cannot be put in its partition region. So, put it in \u0027SFN\u0027 region, so that the APP RoT can access it.",
+      "parentUuid": "0d393388_7cc4bdc1",
+      "range": {
+        "startLine": 310,
+        "startChar": 15,
+        "endLine": 310,
+        "endChar": 22
+      },
+      "revId": "4dcae6f69db61af31316831d773e5d8777e9fbd3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8afbe193_964d9ff6",
         "filename": "secure_fw/core/tfm_nspm.h",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2019-04-23T05:08:58Z",
       "side": 1,
       "message": "Why it is psa status?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 13
+      },
+      "revId": "4dcae6f69db61af31316831d773e5d8777e9fbd3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "327240e5_878cc0a2",
+        "filename": "secure_fw/core/tfm_nspm.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-23T05:55:09Z",
+      "side": 1,
+      "message": "It is because of the declare of partition entry function is this:\ntypedef psa_status_t(*sp_init_function)(void);\nSo the return type is psa_status_t.",
+      "parentUuid": "8afbe193_964d9ff6",
       "range": {
         "startLine": 34,
         "startChar": 0,
