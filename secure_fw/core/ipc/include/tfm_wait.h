@@ -14,7 +14,7 @@
 
 struct tfm_event_t {
     uint32_t magic;               /* 'evnt'               */
-    struct tfm_thrd_ctx *owner;   /* Event blocked thread */
+    struct tfm_thrd_t *owner;     /* Event blocked thread */
 };
 
 /*

@@ -27,9 +27,9 @@ typedef psa_status_t(*sp_init_function)(void);
 
 #ifdef TFM_PSA_API
 enum tfm_partition_priority {
-    TFM_PRIORITY_LOW = THRD_PRIOR_LOWEST,
-    TFM_PRIORITY_NORMAL = THRD_PRIOR_MEDIUM,
-    TFM_PRIORITY_HIGH = THRD_PRIOR_HIGHEST,
+    TFM_PRIORITY_LOW = TFM_THRD_PRIOR_LOWEST,
+    TFM_PRIORITY_NORMAL = TFM_THRD_PRIOR_MEDIUM,
+    TFM_PRIORITY_HIGH = TFM_THRD_PRIOR_HIGHEST,
 };
 #else
 enum tfm_partition_priority {
@@ -65,7 +65,7 @@ struct spm_partition_desc_t {
     struct tfm_spm_partition_memory_data_t memory_data;
 #endif
 #ifdef TFM_PSA_API
-    struct tfm_thrd_ctx sp_thrd;
+    struct tfm_thrd_t sp_thrd;
     /*
      * FixMe: Hard code stack is not aligned with the definition in the
      * manifest. It will use the partition stacks in the linker scripts/sct

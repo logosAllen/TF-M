@@ -417,7 +417,7 @@ int32_t tfm_spm_send_event(struct tfm_spm_service_t *service,
 /* SPM extend functions */
 uint32_t tfm_spm_partition_get_running_partition_id_ext(void)
 {
-    struct tfm_thrd_ctx *pth = tfm_thrd_curr_thread();
+    struct tfm_thrd_t *pth = tfm_core_thrd_curr();
     struct spm_partition_desc_t *partition;
 
     partition = TFM_GET_CONTAINER_PTR(pth, struct spm_partition_desc_t,
@@ -425,7 +425,7 @@ uint32_t tfm_spm_partition_get_running_partition_id_ext(void)
     return partition->static_data.partition_id;
 }
 
-static struct tfm_thrd_ctx *
+static struct tfm_thrd_t *
 tfm_spm_partition_get_thread_info_ext(uint32_t partition_idx)
 {
     return &g_spm_partition_db.partitions[partition_idx].sp_thrd;
@@ -506,7 +506,7 @@ void tfm_spm_init(void)
     uint32_t i, num;
     struct tfm_spm_ipc_partition_t *partition;
     struct tfm_spm_service_t *service;
-    struct tfm_thrd_ctx *pth, this_thrd;
+    struct tfm_thrd_t *pth, this_thrd;
     struct spm_partition_desc_t *part;
 
     tfm_pool_init(conn_handle_pool,
@@ -538,7 +538,7 @@ void tfm_spm_init(void)
             tfm_panic();
         }
 
-        tfm_thrd_init(pth,
+        tfm_core_thrd_init(pth,
                       tfm_spm_partition_get_init_func_ext(i),
                       NULL,
 #if TFM_LVL == 1
@@ -552,7 +552,7 @@ void tfm_spm_init(void)
         pth->prior = tfm_spm_partition_get_priority_ext(i);
 
         /* Kick off */
-        if (tfm_thrd_start(pth) != THRD_SUCCESS) {
+        if (tfm_core_thrd_start(pth) != TFM_THRD_SUCCESS) {
             tfm_panic();
         }
     }
@@ -588,17 +588,17 @@ void tfm_spm_init(void)
      * Let's save this context in a local variable 'this_thrd' at
      * current since there is no usage for it.
      */
-    tfm_thrd_start_scheduler(&this_thrd);
+    tfm_core_thrd_scheduler_start(&this_thrd);
 }
 
-void tfm_pendsv_do_schedule(struct tfm_state_context_ext *ctxb)
+void tfm_core_pendsv_do_schedule(struct tfm_callee_context_t *pctx)
 {
 #if TFM_LVL == 2
     struct spm_partition_desc_t *p_next_partition;
     uint32_t is_privileged;
 #endif
-    struct tfm_thrd_ctx *pth_next = tfm_thrd_next_thread();
-    struct tfm_thrd_ctx *pth_curr = tfm_thrd_curr_thread();
+    struct tfm_thrd_t *pth_next = tfm_core_thrd_next();
+    struct tfm_thrd_t *pth_curr = tfm_core_thrd_curr();
 
     if (pth_curr != pth_next) {
 #if TFM_LVL == 2
@@ -615,6 +615,6 @@ void tfm_pendsv_do_schedule(struct tfm_state_context_ext *ctxb)
 
         tfm_spm_partition_change_privilege(is_privileged);
 #endif
-        tfm_thrd_context_switch(ctxb, pth_curr, pth_next);
+        tfm_core_thrd_context_switch(pctx, pth_curr, pth_next);
     }
 }
