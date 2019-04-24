@@ -408,7 +408,14 @@ int32_t tfm_spm_send_event(struct tfm_spm_service_t *service,
                    (service->partition->signals &
                     service->partition->signal_mask));
 
+#if TFM_MULTI_CORE_TOPOLOGY
+    /* If it is a NS request, it is unnecessary to block currnt thread */
+    if (!is_tfm_spm_msg_ns(msg)) {
+        tfm_event_wait(&msg->ack_evnt);
+    }
+#else
     tfm_event_wait(&msg->ack_evnt);
+#endif
 
     return IPC_SUCCESS;
 }
