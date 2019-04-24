@@ -70,6 +70,34 @@ struct tfm_spm_ipc_partition_t {
  */
 uint32_t tfm_spm_partition_get_running_partition_id_ext(void);
 
+/*
+ * Check if the message was allocated by a non-secure caller.
+ *
+ * \param[in] msg           The message body context pointer
+ *                          \ref msg_body_t structures
+ *
+ * \retval true             The message was allocated by a non-secure caller.
+ * \retval false            Otherwsie.
+ */
+bool __STATIC_INLINE is_tfm_spm_msg_ns(struct tfm_msg_body_t *msg)
+{
+    /*
+     * FIXME
+     * The ID should be smaller than 0 if the message is allocted by a
+     * non-secure caller.
+     * However, current TF-M implementation use 0 as the default non-secure
+     * caller ID. Therefore, treat the caller as non-secure when client_id == 0.
+     *
+     * This conditiion check should be improved after TF-M non-secure client ID
+     * management is implemented.
+     */
+    if (msg && (msg->msg.client_id <= 0)) {
+        return true;
+    }
+
+    return false;
+}
+
 /******************** Service handle management functions ********************/
 
 /**

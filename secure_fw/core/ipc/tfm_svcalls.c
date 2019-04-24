@@ -22,6 +22,7 @@
 #include "tfm_secure_api.h"
 #include "tfm_memory_utils.h"
 #include "tfm_psa_client_call.h"
+#include "tfm_rpc.h"
 
 #define PSA_TIMEOUT_MASK        PSA_BLOCK
 
@@ -663,7 +664,17 @@ static void tfm_svcall_psa_reply(uint32_t *args)
         tfm_panic();
     }
 
+#if TFM_MULTI_CORE_TOPOLOGY
+    if (is_tfm_spm_msg_ns(msg)) {
+        tfm_rpc_client_call_reply(NULL, ret);
+    } else {
+#endif
+
     tfm_event_wake(&msg->ack_evnt, ret);
+
+#if TFM_MULTI_CORE_TOPOLOGY
+    }
+#endif
 
     /* Message should not be unsed anymore */
     tfm_spm_free_msg(msg);
