@@ -22,6 +22,7 @@
 #include "tfm_secure_api.h"
 #include "tfm_memory_utils.h"
 #include "tfm_psa_client_call.h"
+#include "tfm_rpc.h"
 
 #define PSA_TIMEOUT_MASK        PSA_BLOCK
 
@@ -542,7 +543,14 @@ static void update_caller_outvec_len(struct tfm_msg_body_t *msg)
      * FixeMe: abstract these part into dedicated functions to avoid
      * accessing thread context in psa layer
      */
+#if TFM_MULTI_CORE_TOPOLOGY
+    /* If it is a NS request, the owner of this message is not set */
+    if (!is_tfm_spm_msg_ns(msg)) {
+        TFM_ASSERT(msg->ack_evnt.owner->status == THRD_STAT_BLOCK);
+    }
+#else
     TFM_ASSERT(msg->ack_evnt.owner->status == THRD_STAT_BLOCK);
+#endif
 
     while (msg->msg.out_size[i] != 0) {
         TFM_ASSERT(msg->caller_outvec[i].base == msg->outvec[i].base);
@@ -659,7 +667,15 @@ static void tfm_svcall_psa_reply(uint32_t *args)
         tfm_panic();
     }
 
+#if TFM_MULTI_CORE_TOPOLOGY
+    if (is_tfm_spm_msg_ns(msg)) {
+        tfm_rpc_client_call_reply(NULL, ret);
+    } else {
+        tfm_event_wake(&msg->ack_evnt, ret);
+    }
+#else
     tfm_event_wake(&msg->ack_evnt, ret);
+#endif
 
     /* Message should not be unsed anymore */
     tfm_spm_free_msg(msg);
