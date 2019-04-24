@@ -22,6 +22,30 @@
       "revId": "0383f4a02a92edc3dcb76da73f7455ad2d7785b8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aeed5936_195ed20b",
+        "filename": "secure_fw/core/ipc/include/tfm_thread.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-04-24T07:56:31Z",
+      "side": 1,
+      "message": "\u0027start\u0027 means \u0027activate for the first time\u0027.\n\nWe can, but in another patch is better.",
+      "parentUuid": "a817299f_26006460",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 56
+      },
+      "revId": "0383f4a02a92edc3dcb76da73f7455ad2d7785b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
