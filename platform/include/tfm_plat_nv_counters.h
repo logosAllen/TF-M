@@ -23,6 +23,7 @@ enum tfm_nv_counter_t {
     TFM_SST_NV_COUNTER_2,
     TFM_SST_NV_COUNTER_3,
     TFM_BOOT_NV_COUNTER_1,
+    TFM_NV_COUNTER_MAX
 };
 
 #ifdef __cplusplus
@@ -62,6 +63,23 @@ enum tfm_plat_err_t tfm_plat_read_nv_counter(enum tfm_nv_counter_t counter_id,
  */
 enum tfm_plat_err_t tfm_plat_increment_nv_counter(
                                               enum tfm_nv_counter_t counter_id);
+
+/**
+ * \brief Sets the given non-volatile (NV) counter to the specified value.
+ *
+ * \param[in] counter_id  NV counter ID.
+ * \param[in] value       New value of the non-volatile counter. It must be
+ *                        greater or equal to the current non-volatile counter
+ *                        value.
+ *
+ * \return  When the NV counter reaches its maximum value, the
+ *          TFM_PLAT_ERR_MAX_VALUE error is returned to indicate the value
+ *          cannot be incremented. When the new value is less than the counter
+ *          value (invalid), the TFM_PLAT_ERR_INVALID_INPUT error is returned.
+ *          Otherwise, it returns TFM_PLAT_ERR_SUCCESS.
+ */
+enum tfm_plat_err_t tfm_plat_set_nv_counter(enum tfm_nv_counter_t counter_id,
+                                            uint32_t value);
 
 #ifdef __cplusplus
 }
