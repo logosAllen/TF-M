@@ -22,6 +22,30 @@
       "revId": "2ec7dc77d4d83bcf2f799709b343eac2a9963413",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bde379bb_ca8cf746",
+        "filename": "platform/ext/target/psoc6/Native_Driver/source/cy_flash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-04-25T23:31:28Z",
+      "side": 1,
+      "message": "Good question. Definitely not in this patch, where we want to copy the files verbatim. It may well make sense to do that cleanup in a later patch, though.",
+      "parentUuid": "8f2db50f_0c7cd44f",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 12
+      },
+      "revId": "2ec7dc77d4d83bcf2f799709b343eac2a9963413",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
