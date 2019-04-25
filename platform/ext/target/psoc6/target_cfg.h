@@ -19,10 +19,9 @@
 
 #include "platform/ext/common/uart_stdout.h"
 #include "tfm_peripherals_def.h"
-#include "uart_pl011_drv.h"
 
-#define TFM_DRIVER_STDIO    Driver_USART1
-#define NS_DRIVER_STDIO     Driver_USART1
+#define TFM_DRIVER_STDIO    Driver_USART5
+#define NS_DRIVER_STDIO     Driver_USART5
 
 /**
  * \brief Defines the word offsets of Slave Peripheral Protection Controller
