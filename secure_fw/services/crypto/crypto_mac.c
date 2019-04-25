@@ -70,6 +70,8 @@ psa_status_t tfm_crypto_mac_sign_setup(psa_invec in_vec[],
         return status;
     }
 
+    *handle_out = handle;
+
     status = psa_mac_sign_setup(operation, key_handle, alg);
     if (status != PSA_SUCCESS) {
         /* Release the operation context, ignore if the operation fails. */
@@ -104,7 +106,7 @@ psa_status_t tfm_crypto_mac_verify_setup(psa_invec in_vec[],
 
     /* Init the handle in the operation with the one passed from the iov */
     *handle_out = iov->op_handle;
-    
+
     /* Allocate the operation context in the secure world */
     status = tfm_crypto_operation_alloc(TFM_CRYPTO_MAC_OPERATION,
                                         &handle,
@@ -112,6 +114,8 @@ psa_status_t tfm_crypto_mac_verify_setup(psa_invec in_vec[],
     if (status != PSA_SUCCESS) {
         return status;
     }
+
+    *handle_out = handle;
 
     status = psa_mac_verify_setup(operation, key_handle, alg);
     if (status != PSA_SUCCESS) {
@@ -166,7 +170,6 @@ psa_status_t tfm_crypto_mac_update(psa_invec in_vec[],
     }
 
     return PSA_SUCCESS;
-    
 }
 
 psa_status_t tfm_crypto_mac_sign_finish(psa_invec in_vec[],
@@ -294,7 +297,8 @@ psa_status_t tfm_crypto_mac_abort(psa_invec in_vec[],
                                          handle,
                                          (void **)&operation);
     if (status != PSA_SUCCESS) {
-        return status;
+        /* Operation does not exist, so abort has no effect */
+        return PSA_SUCCESS;
     }
 
     *handle_out = handle;
