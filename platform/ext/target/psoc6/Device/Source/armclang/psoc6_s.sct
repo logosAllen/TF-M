@@ -62,7 +62,7 @@ LR_CODE S_CODE_START {
         dummy_nv_counters.o (+RO)
         dummy_boot_seed.o (+RO)
         dummy_device_id.o (+RO)
-        platform_retarget_dev.o (+RO)
+        device_definition.o (+RO)
         *(SFN)
         *armlib*
     }
