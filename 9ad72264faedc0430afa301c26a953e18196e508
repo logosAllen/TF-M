@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14a65e18_ac8d7182",
+        "filename": "cmake/Common/BuildSphinxDoc.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-04-25T06:32:45Z",
+      "side": 1,
+      "message": "I\u0027m not an expert on cmake, so this might not be possible, but wouldn\u0027t this have a better place in the build output directory (${CMAKE_CURRENT_BINARY_DIR})?",
+      "range": {
+        "startLine": 83,
+        "startChar": 25,
+        "endLine": 83,
+        "endChar": 49
+      },
+      "revId": "9ad72264faedc0430afa301c26a953e18196e508",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1be88b39_b8608b48",
+        "filename": "cmake/Common/Utils.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-04-25T06:32:45Z",
+      "side": 1,
+      "message": "any forward slashes",
+      "range": {
+        "startLine": 68,
+        "startChar": 29,
+        "endLine": 68,
+        "endChar": 46
+      },
+      "revId": "9ad72264faedc0430afa301c26a953e18196e508",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "817f7f4c_fce1b2df",
+        "filename": "cmake/Common/Utils.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-04-25T06:32:45Z",
+      "side": 1,
+      "message": "paths",
+      "range": {
+        "startLine": 69,
+        "startChar": 7,
+        "endLine": 69,
+        "endChar": 12
+      },
+      "revId": "9ad72264faedc0430afa301c26a953e18196e508",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ef90e94_531e19c1",
+        "filename": "cmake/Common/Utils.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-04-25T06:32:45Z",
+      "side": 1,
+      "message": "Add parameter to example",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 19
+      },
+      "revId": "9ad72264faedc0430afa301c26a953e18196e508",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "af5102c7_fea80d67",
+        "filename": "docs/conf.py.in",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-04-25T06:32:45Z",
+      "side": 1,
+      "message": "I see that for now this value is hardcoded in cmake\\Common\\BuildSphinxDoc.cmake. \n\nAs it seems that for version two different formats are used, I would suggest to define another variable, like SPHINXCFG_TFM_VERSION_FULL, and define it the same place as SPHINXCFG_TFM_VERSION. In that case, when we will have proper method to extract version, only the code to be modified will be at the TODO, and not here.",
+      "range": {
+        "startLine": 35,
+        "startChar": 12,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "9ad72264faedc0430afa301c26a953e18196e508",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1d6145c2_61386866",
+        "filename": "docs/conf.py.in",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-04-25T06:32:45Z",
+      "side": 1,
+      "message": "Should this be some TF-M specific text?",
+      "range": {
+        "startLine": 162,
+        "startChar": 22,
+        "endLine": 162,
+        "endChar": 54
+      },
+      "revId": "9ad72264faedc0430afa301c26a953e18196e508",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2c4b1345_da5c9a96",
+        "filename": "docs/index.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-04-25T06:32:45Z",
+      "side": 1,
+      "message": "Extra whitespaces all over the document",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 4
+      },
+      "revId": "9ad72264faedc0430afa301c26a953e18196e508",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
