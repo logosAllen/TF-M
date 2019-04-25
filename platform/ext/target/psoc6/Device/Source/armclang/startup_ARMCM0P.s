@@ -17,6 +17,8 @@
 ; This file is derivative of CMSIS V5.01 startup_ARMv8MML.s
 ; Git SHA: 8a1d9d6ee18b143ae5befefa14d89fb5b3f99c75
 
+; Portions copyright (c) 2019, Cypress Semiconductor Corporation. All rights reserved.
+
 ;/*
 ;//-------- <<< Use Configuration Wizard in Context Menu >>> ------------------
 ;*/
@@ -26,6 +28,8 @@
 ;   <o> Stack Size (in Bytes) <0x0-0xFFFFFFFF:8>
 ; </h>
 
+                PRESERVE8
+
                 IMPORT |Image$$ARM_LIB_STACK_MSP$$ZI$$Limit|
 
 ; Vector Table Mapped to Address 0 at Reset
@@ -34,6 +38,7 @@
                 EXPORT  __Vectors
                 EXPORT  __Vectors_End
                 EXPORT  __Vectors_Size
+                EXPORT  __ramVectors
 
 __Vectors       ;Core Interrupts
                 DCD     |Image$$ARM_LIB_STACK_MSP$$ZI$$Limit|  ; Top of Stack
@@ -62,7 +67,7 @@ __Vectors       ;Core Interrupts
                 DCD    MHU0_IRQHandler                 ;  6: Message Handling Unit 0 Interrupt
                 DCD    MHU1_IRQHandler                 ;  7: Message Handling Unit 1 Interrupt
                 DCD    CRYPTOCELL_IRQHandler           ;  8: CryptoCell-312 Interrupt
-                DCD    MPC_Handler                     ;  9: Secure Combined MPC Interrupt
+                DCD    PSA_Client_Call_IRQHandler      ;  9: PSA Client call interrupt
                 DCD    PPC_Handler                     ; 10: Secure Combined PPC Interrupt
                 DCD    S_MSC_COMBINED_IRQHandler       ; 11: Secure Combined MSC Interrupt
                 DCD    S_BRIDGE_ERR_IRQHandler         ; 12: Secure Bridge Error Combined Interrupt
@@ -136,6 +141,10 @@ __Vectors_End
 
 __Vectors_Size  EQU     __Vectors_End - __Vectors
 
+                AREA    RESET_RAM, READWRITE, NOINIT
+__ramVectors
+                SPACE   __Vectors_Size
+
 ; Reset Handler
                 AREA    |.text|, CODE, READONLY
 Reset_Handler   PROC
@@ -143,9 +152,9 @@ Reset_Handler   PROC
                 IMPORT  SystemInit
                 IMPORT  __main
                 CPSID   i              ; Disable IRQs
-                MOV     R3, SP
                 LDR     R0, =SystemInit
                 BLX     R0
+                MOV     R3, SP
                 MRS     R0, control    ; Get control value
                 MOVS    R1, #2
                 ORRS    R0, R0, R1     ; Select switch to PSP
@@ -158,6 +167,99 @@ Reset_Handler   PROC
 End_Of_Main
                 B       .
 
+; Saves and disables the interrupts
+Cy_SaveIRQ      PROC
+                EXPORT  Cy_SaveIRQ
+                MRS r0, PRIMASK
+                CPSID i
+                BX LR
+                ENDP
+
+; Restores the interrupts
+Cy_RestoreIRQ   PROC
+                EXPORT Cy_RestoreIRQ
+                MSR PRIMASK, r0
+                BX LR
+                ENDP
+
+;-------------------------------------------------------------------------------
+; Function Name: Cy_SysLib_DelayCycles
+;-------------------------------------------------------------------------------
+;
+; Summary:
+;  Delays for the specified number of cycles.
+;
+; Parameters:
+;  uint32_t cycles: The number of cycles to delay.
+;
+;-------------------------------------------------------------------------------
+; void Cy_SysLib_DelayCycles(uint32_t cycles)
+Cy_SysLib_DelayCycles FUNCTION
+                EXPORT Cy_SysLib_DelayCycles
+                            ; cycles bytes
+                ADDS r0, r0, #2         ;    1    2    Round to the nearest multiple of 4.
+                LSRS r0, r0, #2         ;    1    2    Divide by 4 and set flags.
+                BEQ Cy_DelayCycles_done ;    2    2    Skip if 0.
+Cy_DelayCycles_loop
+                ADDS r0, r0, #1         ;    1    2    Increment the counter.
+                SUBS r0, r0, #2         ;    1    2    Decrement the counter by 2.
+                BNE Cy_DelayCycles_loop ;    2    2    2 CPU cycles (if branch is taken).
+                NOP                     ;    1    2    Loop alignment padding.
+Cy_DelayCycles_done
+                BX lr                   ;    3    2
+                ENDFUNC
+
+
+;-------------------------------------------------------------------------------
+; Function Name: Cy_SysLib_EnterCriticalSection
+;-------------------------------------------------------------------------------
+;
+; Summary:
+;  Cy_SysLib_EnterCriticalSection disables interrupts and returns a value
+;  indicating whether interrupts were previously enabled.
+;
+;  Note Implementation of Cy_SysLib_EnterCriticalSection manipulates the IRQ
+;  enable bit with interrupts still enabled. The test and set of the interrupt
+;  bits are not atomic. Therefore, to avoid a corrupting processor state, it must
+;  be the policy that all interrupt routines restore the interrupt enable bits as
+;  they were found on entry.
+;
+; Return:
+;  uint8_t
+;   Returns 0 if interrupts were previously enabled or 1 if interrupts
+;   were previously disabled.
+;
+;-------------------------------------------------------------------------------
+; uint8_t Cy_SysLib_EnterCriticalSection(void)
+Cy_SysLib_EnterCriticalSection FUNCTION
+                EXPORT Cy_SysLib_EnterCriticalSection
+                MRS r0, PRIMASK         ; Save and return an interrupt state.
+                CPSID I                 ; Disable the interrupts.
+                BX lr
+                ENDFUNC
+
+
+;-------------------------------------------------------------------------------
+; Function Name: Cy_SysLib_ExitCriticalSection
+;-------------------------------------------------------------------------------
+;
+; Summary:
+;  Cy_SysLib_ExitCriticalSection re-enables interrupts if they were enabled
+;  before Cy_SysLib_EnterCriticalSection was called. The argument should be the
+;  value returned from Cy_SysLib_EnterCriticalSection.
+;
+; Parameters:
+;  uint8_t savedIntrStatus:
+;   The saved interrupt status returned by the Cy_SysLib_EnterCriticalSection
+;   function.
+;
+;-------------------------------------------------------------------------------
+; void Cy_SysLib_ExitCriticalSection(uint8_t savedIntrStatus)
+Cy_SysLib_ExitCriticalSection FUNCTION
+                EXPORT Cy_SysLib_ExitCriticalSection
+                MSR PRIMASK, r0         ; Restore the interrupt state.
+                BX lr
+                ENDFUNC
 
 ; Dummy Exception Handlers (infinite loops which can be modified)
                 MACRO
@@ -188,7 +290,7 @@ $handler_name   PROC
                 Default_Handler MHU0_IRQHandler
                 Default_Handler MHU1_IRQHandler
                 Default_Handler CRYPTOCELL_IRQHandler
-                Default_Handler MPC_Handler
+                Default_Handler PSA_Client_Call_IRQHandler
                 Default_Handler PPC_Handler
                 Default_Handler S_MSC_COMBINED_IRQHandler
                 Default_Handler S_BRIDGE_ERR_IRQHandler
