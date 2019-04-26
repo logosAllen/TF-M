@@ -22,7 +22,7 @@ typedef psa_status_t(*sp_init_function)(void);
 #define TFM_PARTITION_TYPE_PSA   "PSA-ROT"
 
 #if TFM_LVL == 1
-#define TFM_STACK_SIZE           (1024 * 5)
+#define TFM_STACK_SIZE           (1024 * 6)
 #endif
 
 #ifdef TFM_PSA_API
