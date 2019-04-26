@@ -46,6 +46,30 @@
       "revId": "0d936e8a8a43e75b2d0c7f5174bf5ecf8bb1dfe8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e45607e9_b2db74b1",
+        "filename": "bl2/ext/mcuboot/MCUBoot.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-04-26T18:57:48Z",
+      "side": 1,
+      "message": "I mentioned this on this week call. I tried to fix it, but it requires being able to build for cm4 first and then for cm0p in one build directory. Currently cm0 cannot be built after cm4 (linker errors)\n\nBesides, ideally we should be able to build tfm_ns only for cm4 and tfm_s plus mcuboot for cm0p.",
+      "parentUuid": "ceb0452b_1b47325c",
+      "range": {
+        "startLine": 55,
+        "startChar": 12,
+        "endLine": 55,
+        "endChar": 64
+      },
+      "revId": "0d936e8a8a43e75b2d0c7f5174bf5ecf8bb1dfe8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
