@@ -16,6 +16,24 @@
       "revId": "00092e3a1e71608462e050e485b26783172c1609",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e65b1df5_0ca2a9ba",
+        "filename": "platform/ext/target/psoc6/Native_Driver/source/cy_syslib.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-04-26T18:49:55Z",
+      "side": 0,
+      "message": "This function ends up being optimised away anyway, so I figured I may as well just remove it.\n\nI\u0027d like to get rid of this patch completely, but need to spend some time digging into the root cause of the problem with __asm to do so.",
+      "parentUuid": "20a26333_a08362de",
+      "revId": "00092e3a1e71608462e050e485b26783172c1609",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
