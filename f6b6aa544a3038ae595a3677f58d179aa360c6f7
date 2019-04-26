@@ -71,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "1ba34778_7ef1fb61",
+        "filename": "platform/ext/target/ref_twincpu/Device/Source/armclang/startup_cmsdk_ref_twincpu_s.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-04-26T18:55:53Z",
+      "side": 1,
+      "message": "David Hu pointed out in a review of my follow-on patch that copies this file into the psoc6 platform code that perhaps this should be 2019.",
+      "range": {
+        "startLine": 2,
+        "startChar": 23,
+        "endLine": 2,
+        "endChar": 28
+      },
+      "revId": "f6b6aa544a3038ae595a3677f58d179aa360c6f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d5dd5431_0d5fc3ce",
         "filename": "platform/ext/target/ref_twincpu/Device/Source/gcc/ref_twincpu_s.ld",
         "patchSetId": 1
