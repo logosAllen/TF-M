@@ -22,6 +22,30 @@
       "revId": "432c93922eb7f94801c3c8bf42fd4a7557b4b60d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01fef21e_6f2c496d",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/Driver_USART.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-04-26T19:12:23Z",
+      "side": 1,
+      "message": "I think that should be covered by the \"Portions copyright ...\" line I added to the header, but I\u0027m open to guidance.\n\nI got that wording from the TFM-A contributing guidelines at https://developer.trustedfirmware.org/w/tf_a/gerrit-getting-started/",
+      "parentUuid": "17c98b4a_b2e605ec",
+      "range": {
+        "startLine": 509,
+        "startChar": 0,
+        "endLine": 539,
+        "endChar": 6
+      },
+      "revId": "432c93922eb7f94801c3c8bf42fd4a7557b4b60d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
