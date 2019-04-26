@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8df646a8_f9af3108",
+        "filename": "platform/ext/psoc6_sc.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-04-26T19:09:50Z",
+      "side": 1,
+      "message": "I couldn\u0027t find much in the way of contributing guidelines for TFM-M, but for TFM-A I found https://git.trustedfirmware.org/TF-A/trusted-firmware-a.git/about/contributing.rst, which states \"Ensure that each changed file has the correct copyright and license information. Files that entirely consist of contributions to this project should have a copyright notice and BSD-3-Clause SPDX license identifier of the form as shown in license.rst. Files that contain changes to imported Third Party IP files should retain their original copyright and license notices. For significant contributions you may add your own copyright notice in following format:\n\nPortions copyright (c) [XXXX-]YYYY, \u003cOWNER\u003e. All rights reserved.\nwhere XXXX is the year of first contribution (if different to YYYY) and YYYY is the year of most recent contribution. \u003cOWNER\u003e is your name or your company name.\"\n\nThat seems to make sense here, but I\u0027m open to guidance.",
+      "parentUuid": "32088e97_b9a139b4",
+      "range": {
+        "startLine": 6,
+        "startChar": 2,
+        "endLine": 6,
+        "endChar": 85
+      },
+      "revId": "9fe9fb1ab79b1e1e1fc9eca840af37045360c553",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f30717ef_711465fd",
         "filename": "platform/ext/target/psoc6/Device/Config/device_cfg.h",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-04-26T15:22:55Z",
       "side": 1,
       "message": "I guess either we can totally remove this file or maybe update the year(?)",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "9fe9fb1ab79b1e1e1fc9eca840af37045360c553",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e63512e5_9daecfbe",
+        "filename": "platform/ext/target/psoc6/Device/Config/device_cfg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-04-26T19:09:50Z",
+      "side": 1,
+      "message": "As I understand it, this should be the year(s) when ARM made changes to the file, so copying it verbatim with the file is reasonable for somebody outside ARM. In this case, it may well be that the year should be updated in the patch that adds this file to the ref_twincpu platform and then that change copied with the file to here...\n\nAs for removing the file, I suspect that at some point we may need it, and there is an advantage to keeping the structure of the platform files similar to that used for other platforms.",
+      "parentUuid": "f30717ef_711465fd",
       "range": {
         "startLine": 2,
         "startChar": 22,
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "20736d9d_8a8313e4",
+        "filename": "platform/ext/target/psoc6/Device/Include/platform_retarget_dev.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-04-26T19:09:50Z",
+      "side": 1,
+      "message": "See my reply to the previous similar comment.",
+      "parentUuid": "e303631f_233eaa5a",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "9fe9fb1ab79b1e1e1fc9eca840af37045360c553",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0def6d6_896c1942",
         "filename": "platform/ext/target/psoc6/Device/Source/armclang/psoc6_s.sct",
         "patchSetId": 1
@@ -99,6 +171,30 @@
       "writtenOn": "2019-04-26T15:22:55Z",
       "side": 1,
       "message": "Do we need to update the year?",
+      "range": {
+        "startLine": 4,
+        "startChar": 17,
+        "endLine": 4,
+        "endChar": 21
+      },
+      "revId": "9fe9fb1ab79b1e1e1fc9eca840af37045360c553",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0f26cf8_4ae0e068",
+        "filename": "platform/ext/target/psoc6/Device/Source/armclang/psoc6_s.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-04-26T19:09:50Z",
+      "side": 1,
+      "message": "See earlier replies to similar comments.",
+      "parentUuid": "c0def6d6_896c1942",
       "range": {
         "startLine": 4,
         "startChar": 17,
@@ -128,6 +224,24 @@
     },
     {
       "key": {
+        "uuid": "37d0d345_1a03d98d",
+        "filename": "platform/ext/target/psoc6/Device/Source/armclang/startup_ARMCM0P.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-04-26T19:09:50Z",
+      "side": 1,
+      "message": "Not sure where I picked that up from, but I can\u0027t personally take the credit!",
+      "parentUuid": "75ce20bc_3e966107",
+      "revId": "9fe9fb1ab79b1e1e1fc9eca840af37045360c553",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b185697_d1f1b96f",
         "filename": "platform/ext/target/psoc6/target_cfg.c",
         "patchSetId": 1
@@ -139,6 +253,30 @@
       "writtenOn": "2019-04-26T15:22:55Z",
       "side": 1,
       "message": "Do you mind removing this, although actually I\u0027m not sure if TF-M allows putting a specific developer name in comment?",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 58
+      },
+      "revId": "9fe9fb1ab79b1e1e1fc9eca840af37045360c553",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f31c5f30_dd97253b",
+        "filename": "platform/ext/target/psoc6/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-04-26T19:09:50Z",
+      "side": 1,
+      "message": "Will remove.",
+      "parentUuid": "0b185697_d1f1b96f",
       "range": {
         "startLine": 99,
         "startChar": 4,
