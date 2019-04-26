@@ -22,6 +22,30 @@
       "revId": "0d936e8a8a43e75b2d0c7f5174bf5ecf8bb1dfe8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ceb0452b_1b47325c",
+        "filename": "bl2/ext/mcuboot/MCUBoot.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-04-26T18:46:46Z",
+      "side": 1,
+      "message": "Yes, this change assembles the secure and non-secure images into a single binary, with the headers, etc, expected by mcuboot. And yes, it uses a hardcoded build directory name, which does mean that builds not using that name will break. I wouldn\u0027t expect this patch to be merged to master, but it feels reasonable to me in this branch, where we\u0027re expecting to build secure and non-secure code separately.\n\nI feel that the advantage of being able to build a full system (mcuboot, S, and NS code) outweighs the disadvantage of breaking builds for other platforms (unless they use the specified build directory name) in this branch.\n\nIt may make sense to use a more generic name (\"build_s\" ?).",
+      "parentUuid": "1d9233e6_9ea8f0a2",
+      "range": {
+        "startLine": 55,
+        "startChar": 12,
+        "endLine": 55,
+        "endChar": 64
+      },
+      "revId": "0d936e8a8a43e75b2d0c7f5174bf5ecf8bb1dfe8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
