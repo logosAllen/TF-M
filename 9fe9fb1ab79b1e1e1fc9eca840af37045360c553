@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32088e97_b9a139b4",
+        "filename": "platform/ext/psoc6_sc.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-04-26T15:22:55Z",
+      "side": 1,
+      "message": "Sorry about that I have no idea about the requirements from Arm on this corporation copyright.\nWill confirm with Ashu. :)",
+      "range": {
+        "startLine": 6,
+        "startChar": 2,
+        "endLine": 6,
+        "endChar": 85
+      },
+      "revId": "9fe9fb1ab79b1e1e1fc9eca840af37045360c553",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f30717ef_711465fd",
+        "filename": "platform/ext/target/psoc6/Device/Config/device_cfg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-04-26T15:22:55Z",
+      "side": 1,
+      "message": "I guess either we can totally remove this file or maybe update the year(?)",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "9fe9fb1ab79b1e1e1fc9eca840af37045360c553",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e74bc284_75dd2b7a",
+        "filename": "platform/ext/target/psoc6/Device/Include/platform_base_address.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-04-26T15:22:55Z",
+      "side": 1,
+      "message": "IMO, we can directly remove this file if Cypress platform support doesn\u0027t rely on it. Most of the configuration files under this include folder are added under an platform support structure which is not explicit written down in any public document.\n\nI\u0027d like to suggest that PSoC6 folder can be organized as more Cypress-like. It may make your development and maintenance more relax. :)",
+      "revId": "9fe9fb1ab79b1e1e1fc9eca840af37045360c553",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e303631f_233eaa5a",
+        "filename": "platform/ext/target/psoc6/Device/Include/platform_retarget_dev.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-04-26T15:22:55Z",
+      "side": 1,
+      "message": "Do we need update the year?",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "9fe9fb1ab79b1e1e1fc9eca840af37045360c553",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c0def6d6_896c1942",
+        "filename": "platform/ext/target/psoc6/Device/Source/armclang/psoc6_s.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-04-26T15:22:55Z",
+      "side": 1,
+      "message": "Do we need to update the year?",
+      "range": {
+        "startLine": 4,
+        "startChar": 17,
+        "endLine": 4,
+        "endChar": 21
+      },
+      "revId": "9fe9fb1ab79b1e1e1fc9eca840af37045360c553",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75ce20bc_3e966107",
+        "filename": "platform/ext/target/psoc6/Device/Source/armclang/startup_ARMCM0P.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-04-26T15:22:55Z",
+      "side": 1,
+      "message": "Great catch",
+      "revId": "9fe9fb1ab79b1e1e1fc9eca840af37045360c553",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b185697_d1f1b96f",
+        "filename": "platform/ext/target/psoc6/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-04-26T15:22:55Z",
+      "side": 1,
+      "message": "Do you mind removing this, although actually I\u0027m not sure if TF-M allows putting a specific developer name in comment?",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 58
+      },
+      "revId": "9fe9fb1ab79b1e1e1fc9eca840af37045360c553",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
