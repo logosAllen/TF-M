@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "820a2d6c_22869273",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-26T03:24:40Z",
+      "side": 1,
+      "message": "Yea, indeed. I will change it to \"Build\".",
+      "parentUuid": "70b2829f_39650526",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "da749a2cb48e021b93aec1d63470ebcbcef6d4d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c4924b1_89e37a52",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "9dfc506d_af1ddb3a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-26T03:24:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c4924b1_89e37a52",
+      "range": {
+        "startLine": 10,
+        "startChar": 21,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "da749a2cb48e021b93aec1d63470ebcbcef6d4d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "816e8089_b15964b1",
         "filename": "test/test_services/tfm_ipc_service/tfm_ipc_service_partition.yaml",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2019-04-25T09:34:06Z",
       "side": 1,
       "message": "to align the format, use 0x0200 or 0x200 in all the files you modified.",
+      "range": {
+        "startLine": 14,
+        "startChar": 17,
+        "endLine": 14,
+        "endChar": 22
+      },
+      "revId": "da749a2cb48e021b93aec1d63470ebcbcef6d4d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5d5a139_bc625a53",
+        "filename": "test/test_services/tfm_ipc_service/tfm_ipc_service_partition.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-26T03:24:40Z",
+      "side": 1,
+      "message": "Will use 0x0200 in all the related files.",
+      "parentUuid": "816e8089_b15964b1",
       "range": {
         "startLine": 14,
         "startChar": 17,
