@@ -22,6 +22,29 @@
       "revId": "f24a14865cc9d42267300321213a935b762b50ed",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f47eb8c9_87e4b880",
+        "filename": "platform/ext/target/psoc6/Native_Driver/include/cy_rtc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-04-26T14:28:52Z",
+      "side": 1,
+      "message": "Trailing whitespaces.",
+      "range": {
+        "startLine": 1001,
+        "startChar": 0,
+        "endLine": 1001,
+        "endChar": 4
+      },
+      "revId": "f24a14865cc9d42267300321213a935b762b50ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
