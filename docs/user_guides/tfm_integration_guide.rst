@@ -121,6 +121,13 @@ NS client Identification
 See
 :doc:`ns client identification documentation <tfm_ns_client_identification>`.
 
+*********************
+Non-secure interrupts
+*********************
+Non-secure interrupts are allowed to preempt Secure thread mode.
+With the current implementation, a NSPE task can spoof the identity of another
+NSPE task. This is an issue only when NSPE has provisions for task isolation.
+
 --------------
 
 *Copyright (c) 2017-2019, Arm Limited. All rights reserved.*
