@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11bfbfc3_0df368b2",
+        "filename": "platform/ext/target/psoc6/spm_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-04-29T10:39:07Z",
+      "side": 1,
+      "message": "What about removing the Cy_PDL_Init() from SystemInit() and just keep this here?",
+      "range": {
+        "startLine": 217,
+        "startChar": 8,
+        "endLine": 217,
+        "endChar": 95
+      },
+      "revId": "2f6203e2e497c1a42cbed7f9d16b845f3f2a9e59",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
