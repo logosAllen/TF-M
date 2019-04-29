@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48c979fd_714fcd51",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-04-29T02:58:24Z",
+      "side": 1,
+      "message": "Could you follow the rule for commit like this:\n\nTopic: short description as subject line, in imperative form\n     \nDetails of the change, and rationale for the change, in 3rd person form\n\nAnd you should use \"Interface\" as the topic here.\n\nYou also should add more information for why need to add tfm_api.h.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "658bf0d073dfd5c2847f2d745b3476deeadf6d9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
