@@ -273,7 +273,6 @@ function(set_up_app_build)
 	add_dependencies(${EXE_NAME} ${S_BIN})
 
 	#Add the veneers to the executable.
-	set(S_VENEER_FILE "${CMAKE_CURRENT_BINARY_DIR}/${VENEER_NAME}")
 	set_property(TARGET ${EXE_NAME} APPEND PROPERTY LINK_LIBRARIES ${S_VENEER_FILE})
 
 	#Collect executables to common location: build/install/outputs/
@@ -285,11 +284,6 @@ function(set_up_app_build)
 				  ${CMAKE_CURRENT_BINARY_DIR}/${EXE_NAME}.bin
 			DESTINATION outputs/fvp/)
 endfunction()
-
-if (NOT TARGET_TFM_S_EXISTED)
-	set(S_VENEER_FILE_LOCATION "${CMAKE_CURRENT_BINARY_DIR}")
-	add_subdirectory(../secure_fw ${CMAKE_CURRENT_BINARY_DIR}/secure_fw)
-endif()
 
 if (NOT TARGET tfm_qcbor)
 	add_subdirectory(${TFM_ROOT_DIR}/lib/ext/qcbor ${CMAKE_CURRENT_BINARY_DIR}/qcbor)
