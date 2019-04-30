@@ -1,0 +1,426 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f64eca8b_8c437509",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-04-30T11:44:07Z",
+      "side": 1,
+      "message": "It seems the documentation misses to mention that tf-m commits shall adhere to the 50/72 rule. See: https://stackoverflow.com/questions/2290016/git-commit-messages-50-72-formatting\n\nCan you please reformat the message?",
+      "revId": "a556d34daf0d93d20fb0adc12beb0ba411f892ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c493b5b7_1b455fb9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-04-30T11:44:07Z",
+      "side": 1,
+      "message": "The current commit message is a bit too brief for me. Without further investigation work it does not tells me what this change is doing and why. If it is too complicated for the commit message the please add info where details can be found (i.e. .md file).",
+      "revId": "a556d34daf0d93d20fb0adc12beb0ba411f892ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2130316d_45673779",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-04-30T11:44:07Z",
+      "side": 1,
+      "message": "The signed-off-by line is missing. Please read line 17 of https://git.trustedfirmware.org/trusted-firmware-m.git/tree/contributing.md?id\u003da556d34daf0d93d20fb0adc12beb0ba411f892ca\nFor more  details please read https://stackoverflow.com/questions/1962094/what-is-the-sign-off-feature-in-git-for",
+      "revId": "a556d34daf0d93d20fb0adc12beb0ba411f892ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "26b1013f_e7314acc",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_misc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-04-30T11:44:07Z",
+      "side": 1,
+      "message": "Tamas Ban: can you please comment on if this file is owned by us or by the mcuboot team?",
+      "revId": "a556d34daf0d93d20fb0adc12beb0ba411f892ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b302dc2_f8b54f1f",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_misc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-04-30T11:44:07Z",
+      "side": 1,
+      "message": "Why is this change needed? I don\u0027t see anything in this file why a constant could not work.",
+      "revId": "a556d34daf0d93d20fb0adc12beb0ba411f892ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "072c0319_9eb60402",
+        "filename": "bl2/ext/mcuboot/flash_map.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-04-30T11:44:07Z",
+      "side": 1,
+      "message": "It seems EINVAL is POSIX and not C99, so using it in the code does not seem to be right. I don\u0027t know if this is a TF-M or an mcuboot owned file. Tamas Ban: can you please check if we can fix this?",
+      "revId": "a556d34daf0d93d20fb0adc12beb0ba411f892ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c046afdd_2e28da3a",
+        "filename": "bl2/ext/mcuboot/flash_map.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-04-30T11:44:07Z",
+      "side": 1,
+      "message": "This does not really seem to be safe. What if the future versions of errno.h will have the same value be defined for another error condition?\nCan you please check if there is a more standard solution for this?:\n  * Does CMSIS have a compiler abstraction for this value?\n  * Does IAR have a header file which has this value and which could be used here?",
+      "range": {
+        "startLine": 22,
+        "startChar": 15,
+        "endLine": 22,
+        "endChar": 17
+      },
+      "revId": "a556d34daf0d93d20fb0adc12beb0ba411f892ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42e1d159_426c241e",
+        "filename": "bl2/ext/mcuboot/include/bl2_util.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-04-30T11:44:07Z",
+      "side": 1,
+      "message": "Can you please add a comment why disabling the compile time assert is needed?\nDoes IAR have another compile time assert implementation which could be used?",
+      "revId": "a556d34daf0d93d20fb0adc12beb0ba411f892ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "49c91e98_ba095940",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-04-30T11:44:07Z",
+      "side": 1,
+      "message": "This change seems to be build system specific, but there are no build scripts in this change.\nWho is going to define SERIAL? How do you define build-system implications?",
+      "range": {
+        "startLine": 31,
+        "startChar": 12,
+        "endLine": 31,
+        "endChar": 18
+      },
+      "revId": "a556d34daf0d93d20fb0adc12beb0ba411f892ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3865a02a_c328b7e8",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-04-30T11:44:07Z",
+      "side": 1,
+      "message": "Can you pls add a link to documentation where the STDIO retargeting of IAR stdlib is described?",
+      "revId": "a556d34daf0d93d20fb0adc12beb0ba411f892ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "32cef72e_c30aa8cd",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-04-30T11:44:07Z",
+      "side": 1,
+      "message": "uart_putc() seems to be defined in the #else part and thus not being defined when using IAR. Is uart_putc() defined in some IAR library? In which header is the prototype defined?",
+      "revId": "a556d34daf0d93d20fb0adc12beb0ba411f892ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a72173a6_05f2bce8",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-04-30T11:44:07Z",
+      "side": 1,
+      "message": "I think this is broken. C files shall not depend on an API giving the ability to define sections. C files shall simply depend on global symbols. If the symbols are mapped trough macro definitions, then even the name can be platform specific. So the C file shall only \"say\", I need an address specified trough a platform specific name.\nDetails:\nWe need an xxx.h file with specially named macros in it. I.e. STACK_BASE, STACK_LIMIT, etc... The header file can have a platform and compiler specific prototype.\ni.e:\nextern char my_compiler_specific_stack_base[];\n#define STACK_BASE my_compiler_specific_stack_base\n\nMiklos: what do you think?",
+      "revId": "a556d34daf0d93d20fb0adc12beb0ba411f892ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2f5cbee_7d9bc3eb",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-04-30T11:44:07Z",
+      "side": 1,
+      "message": "I am wondering if this block has linker command file dependency. Unfortunately that file is not part of this patch.",
+      "revId": "a556d34daf0d93d20fb0adc12beb0ba411f892ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "27456ddd_b01494b9",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-04-30T11:44:07Z",
+      "side": 1,
+      "message": "If Image$$ARM_LIB_STACK$$ZI$$Base could be defined as uint32_t)__sfb(\"CSTACK\") before line 60, and also #pragma section\u003d\"CSTACK\" before it, then this #if block could be removed.\nWhat do you think can this work?",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 5
+      },
+      "revId": "a556d34daf0d93d20fb0adc12beb0ba411f892ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "739bc848_8b8e3172",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-04-30T11:44:07Z",
+      "side": 1,
+      "message": "Not your change, but this should use the REGION_DECLARE macro.",
+      "revId": "a556d34daf0d93d20fb0adc12beb0ba411f892ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "27bf4408_4c416d7c",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-04-30T11:44:07Z",
+      "side": 1,
+      "message": "Why is this needed? This document: http://infocenter.arm.com/help/topic/com.arm.doc.ecm0359818/ECM0359818_armv8m_security_extensions_reqs_on_dev_tools_1_0.pdf defines the return value as void *.",
+      "range": {
+        "startLine": 991,
+        "startChar": 15,
+        "endLine": 991,
+        "endChar": 23
+      },
+      "revId": "a556d34daf0d93d20fb0adc12beb0ba411f892ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c29d24b3_76e8bfd1",
+        "filename": "secure_fw/core/tfm_secure_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-04-30T11:44:07Z",
+      "side": 1,
+      "message": "I could not find anything in the C99 standard which prohibits void type to the qualified to const. Does IAR give a warning for this?",
+      "range": {
+        "startLine": 80,
+        "startChar": 48,
+        "endLine": 80,
+        "endChar": 58
+      },
+      "revId": "a556d34daf0d93d20fb0adc12beb0ba411f892ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1302a6a_b6e3529a",
+        "filename": "secure_fw/core/tfm_secure_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-04-30T11:44:07Z",
+      "side": 1,
+      "message": "I would say if an explicit cast is needed here then TFM_CORE_IOVEC_SFN_REQUEST should need it also. What do you think?\n\nAlso to be consistent please explicitly case id too.",
+      "range": {
+        "startLine": 96,
+        "startChar": 46,
+        "endLine": 96,
+        "endChar": 54
+      },
+      "revId": "a556d34daf0d93d20fb0adc12beb0ba411f892ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4966e54a_f6fcbec0",
+        "filename": "secure_fw/ns_callable/tfm_veneers.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-04-30T11:44:07Z",
+      "side": 1,
+      "message": "No TABs in the code please.",
+      "range": {
+        "startLine": 105,
+        "startChar": 52,
+        "endLine": 105,
+        "endChar": 59
+      },
+      "revId": "a556d34daf0d93d20fb0adc12beb0ba411f892ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fea315d6_dafdfdbf",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-04-30T11:44:07Z",
+      "side": 1,
+      "message": "Uhh, ohh, nice catch!\nPlease change this to uintptr_t.",
+      "range": {
+        "startLine": 851,
+        "startChar": 38,
+        "endLine": 851,
+        "endChar": 46
+      },
+      "revId": "a556d34daf0d93d20fb0adc12beb0ba411f892ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d19b80d_aed4ed6e",
+        "filename": "secure_fw/services/secure_storage/sst_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-04-30T11:44:07Z",
+      "side": 1,
+      "message": "I would say this eliminates the compile time assert for all compilers. This is not good.\nWhy do you need this change?",
+      "revId": "a556d34daf0d93d20fb0adc12beb0ba411f892ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3195f63_655bf796",
+        "filename": "test/framework/non_secure_suites.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-04-30T11:44:07Z",
+      "side": 1,
+      "message": "Why does IAR need an extra entry?",
+      "revId": "a556d34daf0d93d20fb0adc12beb0ba411f892ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
