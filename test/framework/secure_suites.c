@@ -35,6 +35,9 @@ static struct test_suite_t test_suites[] = {
     {&register_testsuite_s_rollback_protection, 0, 0, 0},
 #endif
 
+    /* Secure initial attestation service test cases */
+    {&register_testsuite_s_attestation_interface, 0, 0, 0},
+
 #ifndef TFM_PSA_API
     /*
      * FixMe: since the following partitions haven't implement the IPC model,
@@ -45,9 +48,6 @@ static struct test_suite_t test_suites[] = {
 
     /* Crypto test cases */
     {&register_testsuite_s_crypto_interface, 0, 0, 0},
-
-    /* Secure initial attestation service test cases */
-    {&register_testsuite_s_attestation_interface, 0, 0, 0},
 #endif
 
 #ifdef TFM_PARTITION_TEST_CORE
