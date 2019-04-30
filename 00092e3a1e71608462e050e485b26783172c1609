@@ -34,6 +34,24 @@
       "revId": "00092e3a1e71608462e050e485b26783172c1609",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "92bea5f2_73001877",
+        "filename": "platform/ext/target/psoc6/Native_Driver/source/cy_syslib.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-04-30T19:36:40Z",
+      "side": 0,
+      "message": "When I dug a little deeper, I found that it wasn\u0027t used because we added \"-DCY_ARM_FAULT_DEBUG\u003d0\" to the cmake files. As a test, I removed that from the cmake files and then fixed the resulting compilation errors, which includes using the same pattern here as elsewhere.",
+      "parentUuid": "e65b1df5_0ca2a9ba",
+      "revId": "00092e3a1e71608462e050e485b26783172c1609",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
