@@ -110,15 +110,6 @@ static inline void *sst_utils_memset(void *dest, int value, size_t num)
 }
 
 /**
- * \brief Checks if the sst function caller is located in the secure or
- *        non-secure space.
- *
- * \return Returns 0 if the caller is located in the secure area, otherwise
- *         returns unspecified non-zero value if it is in the non-secure area
- */
-uint32_t sst_utils_validate_secure_caller(void);
-
-/**
  * \brief Validates file ID
  *
  * \param[in] fid  File ID
