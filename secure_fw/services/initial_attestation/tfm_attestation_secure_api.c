@@ -10,12 +10,17 @@
 #include "tfm_memory_utils.h"
 #include "tfm_client.h"
 #include "tfm_secure_api.h"
+#include "tfm_attest_defs.h"
 #include <string.h>
 
+#ifndef TFM_PSA_API
 /* FIXME: If iovec will be supported by SPM then remove the usage of
  * scratch area.
  */
 extern uint8_t *tfm_scratch_area;
+#endif
+
+#define IOVEC_LEN(x) (sizeof(x)/sizeof(x[0]))
 
 __attribute__((section("SFN")))
 enum psa_attest_err_t
@@ -25,6 +30,37 @@ psa_initial_attest_get_token(const uint8_t *challenge_obj,
                              uint32_t      *token_size)
 {
     enum psa_attest_err_t err;
+
+#ifdef TFM_PSA_API
+    psa_handle_t handle = PSA_NULL_HANDLE;
+    psa_status_t status;
+    psa_invec in_vec[] = {
+        {challenge_obj, challenge_size}
+    };
+    psa_outvec out_vec[] = {
+        {token, *token_size}
+    };
+
+    handle = psa_connect(TFM_ATTEST_GET_TOKEN_SID, TFM_ATTEST_MINOR_VER);
+    if (handle <= 0) {
+        return PSA_ATTEST_ERR_GENERAL;
+    }
+
+    status = psa_call(handle,
+                      in_vec, IOVEC_LEN(in_vec),
+                      out_vec, IOVEC_LEN(out_vec));
+    psa_close(handle);
+
+    if (status < PSA_SUCCESS) {
+        return PSA_ATTEST_ERR_GENERAL;
+    }
+
+    if (status == PSA_SUCCESS) {
+        *token_size = out_vec[0].len;
+    }
+
+    err = (enum psa_attest_err_t)status;
+#else
     psa_invec *in_vec;
     psa_outvec *out_vec;
     uint8_t *challenge_buff;
@@ -50,7 +86,6 @@ psa_initial_attest_get_token(const uint8_t *challenge_obj,
     /* Copy challenge object to scratch area */
     tfm_memcpy(challenge_buff, challenge_obj, challenge_size);
 
-
     in_vec[0].base = challenge_buff;
     in_vec[0].len  = challenge_size;
 
@@ -65,16 +100,45 @@ psa_initial_attest_get_token(const uint8_t *challenge_obj,
     /* Copy output token to local buffer */
     tfm_memcpy(token, out_vec[0].base, out_vec[0].len);
     *token_size = out_vec[0].len;
+#endif
 
     return err;
 }
 
 __attribute__((section("SFN")))
 enum psa_attest_err_t
-psa_initial_attest_get_token_size(uint32_t  challenge_size,
+psa_initial_attest_get_token_size(uint32_t challenge_size,
                                   uint32_t *token_size)
 {
     enum psa_attest_err_t err;
+
+#ifdef TFM_PSA_API
+    psa_handle_t handle = PSA_NULL_HANDLE;
+    psa_status_t status;
+
+    psa_invec in_vec[] = {
+        {&challenge_size, sizeof(challenge_size) }
+    };
+    psa_outvec out_vec[] = {
+        {token_size, sizeof(uint32_t)}
+    };
+
+    handle = psa_connect(TFM_ATTEST_GET_TOKEN_SIZE_SID, TFM_ATTEST_MINOR_VER);
+    if (handle <= 0) {
+        return PSA_ATTEST_ERR_GENERAL;
+    }
+
+    status = psa_call(handle,
+                      in_vec, IOVEC_LEN(in_vec),
+                      out_vec, IOVEC_LEN(out_vec));
+    psa_close(handle);
+
+    if (status < PSA_SUCCESS) {
+        return PSA_ATTEST_ERR_GENERAL;
+    }
+
+    err = (enum psa_attest_err_t)status;
+#else
     struct paramters_t {
         psa_invec in_vec;
         uint32_t challenge_size;
@@ -105,6 +169,7 @@ psa_initial_attest_get_token_size(uint32_t  challenge_size,
         return err;
     }
     *token_size = param->token_size;
+#endif
 
     return err;
 }

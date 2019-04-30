@@ -1,0 +1,140 @@
+/*
+ * Copyright (c) 2019, Arm Limited. All rights reserved.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ *
+ */
+
+#include "psa_initial_attestation_api.h"
+#include "attestation.h"
+#include <string.h>
+
+#ifdef TFM_PSA_API
+#include "tfm_utils.h"
+#include "tfm_attest_signal.h"
+#include "tfm_client.h"
+#include "psa_service.h"
+#include "region_defs.h"
+
+#define IOVEC_LEN(x) (sizeof(x)/sizeof(x[0]))
+
+typedef enum psa_attest_err_t (*attest_func_t)(const psa_msg_t *msg);
+
+int32_t g_attest_caller_id;
+
+static enum psa_attest_err_t psa_attest_get_token(const psa_msg_t *msg)
+{
+    enum psa_attest_err_t status = PSA_ATTEST_ERR_SUCCESS;
+    uint8_t challenge_buff[PSA_INITIAL_ATTEST_CHALLENGE_SIZE_64];
+    uint8_t token_buff[PSA_INITIAL_ATTEST_TOKEN_MAX_SIZE];
+    uint32_t bytes_read = 0;
+    size_t challenge_size = msg->in_size[0];
+    size_t token_size = msg->out_size[0];
+
+    if (challenge_size > PSA_INITIAL_ATTEST_CHALLENGE_SIZE_64) {
+        return PSA_ATTEST_ERR_INVALID_INPUT;
+    }
+
+    g_attest_caller_id = msg->client_id;
+
+    bytes_read = psa_read(msg->handle, 0,
+                          challenge_buff, challenge_size);
+    if (bytes_read != challenge_size) {
+        return PSA_ATTEST_ERR_INVALID_INPUT;
+    }
+
+    token_size = (token_size < PSA_INITIAL_ATTEST_TOKEN_MAX_SIZE) ?
+                  token_size : PSA_INITIAL_ATTEST_TOKEN_MAX_SIZE;
+
+    psa_invec in_vec[] = { { challenge_buff, challenge_size } };
+    psa_outvec out_vec[] = { { token_buff, token_size } };
+
+    status = initial_attest_get_token(in_vec, IOVEC_LEN(in_vec),
+                                      out_vec, IOVEC_LEN(out_vec));
+    if (status == PSA_ATTEST_ERR_SUCCESS) {
+        psa_write(msg->handle, 0, out_vec[0].base, out_vec[0].len);
+    }
+
+    return status;
+}
+
+static enum psa_attest_err_t psa_attest_get_token_size(
+                                                           const psa_msg_t *msg)
+{
+    enum psa_attest_err_t status = PSA_ATTEST_ERR_SUCCESS;
+    uint32_t challenge_size;
+    uint32_t token_size;
+    uint32_t bytes_read = 0;
+
+    if (msg->in_size[0] != sizeof(challenge_size)
+        || msg->out_size[0] != sizeof(token_size)) {
+        return PSA_ATTEST_ERR_INVALID_INPUT;
+    }
+
+    g_attest_caller_id = msg->client_id;
+
+    bytes_read = psa_read(msg->handle, 0,
+                          &challenge_size, msg->in_size[0]);
+    if (bytes_read != msg->in_size[0]) {
+        return PSA_ATTEST_ERR_INVALID_INPUT;
+    }
+
+    psa_invec in_vec[] = { { &challenge_size, msg->in_size[0] } };
+    psa_outvec out_vec[] = { { &token_size, msg->out_size[0] } };
+
+    status = initial_attest_get_token_size(in_vec, IOVEC_LEN(in_vec),
+                                           out_vec, IOVEC_LEN(out_vec));
+    if (status == PSA_ATTEST_ERR_SUCCESS) {
+        psa_write(msg->handle, 0, out_vec[0].base, out_vec[0].len);
+    }
+
+    return status;
+}
+
+static void attest_signal_handle(psa_signal_t signal, attest_func_t pfn)
+{
+    psa_msg_t msg;
+    psa_status_t status;
+
+    status = psa_get(signal, &msg);
+    switch (msg.type) {
+    case PSA_IPC_CONNECT:
+        psa_reply(msg.handle, PSA_SUCCESS);
+        break;
+    case PSA_IPC_CALL:
+        status = pfn(&msg);
+        psa_reply(msg.handle, status);
+        break;
+    case PSA_IPC_DISCONNECT:
+        psa_reply(msg.handle, PSA_SUCCESS);
+        break;
+    default:
+        tfm_panic();
+    }
+}
+#endif
+
+enum psa_attest_err_t attest_partition_init(void)
+{
+    enum psa_attest_err_t err = PSA_ATTEST_ERR_SUCCESS;
+    err = attest_init();
+
+#ifdef TFM_PSA_API
+    if (err != PSA_ATTEST_ERR_SUCCESS) {
+        tfm_panic();
+    }
+
+    while (1) {
+        uint32_t signals = psa_wait(PSA_WAIT_ANY, PSA_BLOCK);
+        if (signals & PSA_ATTEST_GET_TOKEN) {
+            attest_signal_handle(PSA_ATTEST_GET_TOKEN,
+                                 psa_attest_get_token);
+        }
+        else if (signals & PSA_ATTEST_GET_TOKEN_SIZE) {
+            attest_signal_handle(PSA_ATTEST_GET_TOKEN_SIZE,
+                                 psa_attest_get_token_size);
+        }
+    }
+#endif
+    return err;
+}
