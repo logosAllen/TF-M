@@ -27,8 +27,8 @@ Tamas Ban ([Tamas.Ban@arm.com](Tamas.Ban@arm.com)
 , [tamban01](https://github.com/tamban01))
 
 ### Secure Storage
-Marc Moreno Berengue ([marc.morenoberengue@arm.com](marc.morenoberengue@arm.com)
-, [mmorenobarm](https://github.com/mmorenobarm))
+Jamie Fox ([jamie.fox@arm.com](jamie.fox@arm.com)
+, [jf549](https://github.com/jf549))
 
 ### Crypto
 Antonio de Angelis ([Antonio.DeAngelis@arm.com](Antonio.DeAngelis@arm.com)
