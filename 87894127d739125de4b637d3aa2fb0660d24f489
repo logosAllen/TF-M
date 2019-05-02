@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc90d6b6_48eb4dc5",
+        "filename": "secure_fw/core/secure_utilities.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-05-02T03:34:46Z",
+      "side": 1,
+      "message": "In my very own opinion, it can be more flexible to add `TFM_CORE_DEBUG` in PSoC 62 cmake configuration files.",
+      "range": {
+        "startLine": 44,
+        "startChar": 8,
+        "endLine": 44,
+        "endChar": 22
+      },
+      "revId": "87894127d739125de4b637d3aa2fb0660d24f489",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c1333ad_e550dd6a",
+        "filename": "secure_fw/core/secure_utilities.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-05-02T03:34:46Z",
+      "side": 1,
+      "message": "A little concern here. LOG_MSG_THR is called in thread mode. Logging might require privileged permission, especially in PSA Isolation level 2/3. Therefore, tasks in thread mode may avoid directly calling printf().",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 60
+      },
+      "revId": "87894127d739125de4b637d3aa2fb0660d24f489",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
