@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "12f45059_c707c1f9",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/Driver_USART.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-02T19:53:32Z",
+      "side": 1,
+      "message": "It does make sense to keep the number of #defines down, and these do seem to have a similar meaning. My only concern is whether using that one would mean pulling the PSoC6-specific system_psoc6.h in to non-PSoC6-specific code. I\u0027ll investigate and either fix it or report back.",
+      "parentUuid": "2887b7ff_a2a54970",
+      "range": {
+        "startLine": 134,
+        "startChar": 7,
+        "endLine": 134,
+        "endChar": 20
+      },
+      "revId": "5f02b70cdc413f3de58f3d6a4c1437343c680b4b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c283949_19aa34e5",
         "filename": "platform/ext/target/psoc6/CMSIS_Driver/Driver_USART.c",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2019-05-02T12:09:53Z",
       "side": 1,
       "message": "If it is used in product, UART might not be enabled. I wonder whether init_cycfg_all() also affects other modules, such as IPC, on PSoC6.",
+      "range": {
+        "startLine": 138,
+        "startChar": 4,
+        "endLine": 138,
+        "endChar": 21
+      },
+      "revId": "5f02b70cdc413f3de58f3d6a4c1437343c680b4b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06e61cf1_cac4e28c",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/Driver_USART.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-02T19:53:32Z",
+      "side": 1,
+      "message": "Yes, this should to be moved somewhere else, mostly because it\u0027s required for *any* peripherals. There doesn\u0027t appear to a be a suitable platform-specific place in TF-M at the moment, though, so moving it to a better place means doing a proper API design, which is probably best done at a later date.",
+      "parentUuid": "2c283949_19aa34e5",
       "range": {
         "startLine": 138,
         "startChar": 4,
