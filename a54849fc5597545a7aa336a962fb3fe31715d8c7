@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "71a407c1_0eee562a",
+        "filename": ".gitignore",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-02T09:35:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1246eba_2da475de",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 8
+      },
+      "revId": "a54849fc5597545a7aa336a962fb3fe31715d8c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e82fc7d_18581246",
         "filename": "cmake/SphinxCopyDoc.cmake",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-05-02T09:27:08Z",
       "side": 1,
       "message": "Should the comment be updated?",
+      "range": {
+        "startLine": 40,
+        "startChar": 10,
+        "endLine": 40,
+        "endChar": 14
+      },
+      "revId": "a54849fc5597545a7aa336a962fb3fe31715d8c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2426737d_1258fe32",
+        "filename": "cmake/SphinxCopyDoc.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-02T09:35:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e82fc7d_18581246",
       "range": {
         "startLine": 40,
         "startChar": 10,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "cb22ae41_64a70834",
+        "filename": "cmake/SphinxCopyDoc.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-02T09:35:29Z",
+      "side": 1,
+      "message": "No as it goes to \u003ccmake-binary-dir\u003e which is under build and that is already ignored.",
+      "parentUuid": "5a990859_14cb9327",
+      "range": {
+        "startLine": 57,
+        "startChar": 32,
+        "endLine": 57,
+        "endChar": 41
+      },
+      "revId": "a54849fc5597545a7aa336a962fb3fe31715d8c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8b4374d_204740cc",
         "filename": "docs/index.rst",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2019-05-02T09:27:08Z",
       "side": 1,
       "message": "Is this one necessary too?",
+      "range": {
+        "startLine": 79,
+        "startChar": 11,
+        "endLine": 79,
+        "endChar": 12
+      },
+      "revId": "a54849fc5597545a7aa336a962fb3fe31715d8c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0228e6fb_338068f4",
+        "filename": "docs/index.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-02T09:35:29Z",
+      "side": 1,
+      "message": "No is it not :). Fixed.",
+      "parentUuid": "d8b4374d_204740cc",
       "range": {
         "startLine": 79,
         "startChar": 11,
