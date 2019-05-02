@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "f1c46d77_3baa19d7",
+        "filename": "cmake/SphinxCopyDoc.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-05-02T09:37:28Z",
+      "side": 1,
+      "message": "Ah ok, source is the first. My bad",
+      "parentUuid": "cb22ae41_64a70834",
+      "range": {
+        "startLine": 57,
+        "startChar": 32,
+        "endLine": 57,
+        "endChar": 41
+      },
+      "revId": "a54849fc5597545a7aa336a962fb3fe31715d8c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8b4374d_204740cc",
         "filename": "docs/index.rst",
         "patchSetId": 2
