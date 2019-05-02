@@ -45,6 +45,30 @@
       "revId": "87894127d739125de4b637d3aa2fb0660d24f489",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "658a3271_5042874d",
+        "filename": "secure_fw/core/secure_utilities.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-05-02T16:25:36Z",
+      "side": 1,
+      "message": "In PoC TFM_SVC_PRINT was not working, hence defining TFM_CORE_DEBUG and commenting out SVC call was a temporary workaround to get debugging messages form tfm_s. Alternatively, we can remove LOG_MSG from tfm_core.c and get rid of this change altogether.",
+      "parentUuid": "9c1333ad_e550dd6a",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 60
+      },
+      "revId": "87894127d739125de4b637d3aa2fb0660d24f489",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
