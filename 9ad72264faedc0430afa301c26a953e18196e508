@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6d91cfd1_498aac7f",
+        "filename": "cmake/Common/BuildSphinxDoc.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-02T09:05:31Z",
+      "side": 1,
+      "message": "Well good idea but a bit problematic. I modified the build to copy all documents to a tmp directory and build from there.\nThis way all tmp file goes under \u003ccurrent-binary-dir\u003e as you suggested.",
+      "parentUuid": "14a65e18_ac8d7182",
+      "range": {
+        "startLine": 83,
+        "startChar": 25,
+        "endLine": 83,
+        "endChar": 49
+      },
+      "revId": "9ad72264faedc0430afa301c26a953e18196e508",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1be88b39_b8608b48",
         "filename": "cmake/Common/Utils.cmake",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-04-25T06:32:45Z",
       "side": 1,
       "message": "any forward slashes",
+      "range": {
+        "startLine": 68,
+        "startChar": 29,
+        "endLine": 68,
+        "endChar": 46
+      },
+      "revId": "9ad72264faedc0430afa301c26a953e18196e508",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "caddfe4e_9f939956",
+        "filename": "cmake/Common/Utils.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-02T09:05:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1be88b39_b8608b48",
       "range": {
         "startLine": 68,
         "startChar": 29,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "985f03c2_b8eae9ad",
+        "filename": "cmake/Common/Utils.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-02T09:05:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "817f7f4c_fce1b2df",
+      "range": {
+        "startLine": 69,
+        "startChar": 7,
+        "endLine": 69,
+        "endChar": 12
+      },
+      "revId": "9ad72264faedc0430afa301c26a953e18196e508",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ef90e94_531e19c1",
         "filename": "cmake/Common/Utils.cmake",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2019-04-25T06:32:45Z",
       "side": 1,
       "message": "Add parameter to example",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 19
+      },
+      "revId": "9ad72264faedc0430afa301c26a953e18196e508",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "74d5b35d_df8ed60e",
+        "filename": "cmake/Common/Utils.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-02T09:05:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ef90e94_531e19c1",
       "range": {
         "startLine": 72,
         "startChar": 4,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "3260621c_55efbd0f",
+        "filename": "docs/conf.py.in",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-02T09:05:31Z",
+      "side": 1,
+      "message": "Good idea! Fixed.",
+      "parentUuid": "af5102c7_fea80d67",
+      "range": {
+        "startLine": 35,
+        "startChar": 12,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "9ad72264faedc0430afa301c26a953e18196e508",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d6145c2_61386866",
         "filename": "docs/conf.py.in",
         "patchSetId": 1
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "da8660d5_4ca72e21",
+        "filename": "docs/conf.py.in",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-02T09:05:31Z",
+      "side": 1,
+      "message": "We are not using these formats. I commented them out.",
+      "parentUuid": "1d6145c2_61386866",
+      "range": {
+        "startLine": 162,
+        "startChar": 22,
+        "endLine": 162,
+        "endChar": 54
+      },
+      "revId": "9ad72264faedc0430afa301c26a953e18196e508",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c4b1345_da5c9a96",
         "filename": "docs/index.rst",
         "patchSetId": 1
@@ -151,6 +295,30 @@
       "writtenOn": "2019-04-25T06:32:45Z",
       "side": 1,
       "message": "Extra whitespaces all over the document",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 4
+      },
+      "revId": "9ad72264faedc0430afa301c26a953e18196e508",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "081ffd57_f7db4a9b",
+        "filename": "docs/index.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-02T09:05:31Z",
+      "side": 1,
+      "message": "rst is like pyhon, with space matters. It is used like {} in C to tell what is in the same block.",
+      "parentUuid": "2c4b1345_da5c9a96",
       "range": {
         "startLine": 10,
         "startChar": 0,
