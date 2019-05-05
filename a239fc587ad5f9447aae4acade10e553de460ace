@@ -48,6 +48,23 @@
     },
     {
       "key": {
+        "uuid": "4ae461d9_2d506acf",
+        "filename": "platform/ext/target/psoc6/partition/flash_layout.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-05-05T09:00:53Z",
+      "side": 1,
+      "message": "According to actual integration result, it can be helpful to increase secure image size to give more margin for further development.\n\nTo enable UART init code in TF-M, I increased FLASH_PARTITION_SIZE value to 0x30000 Bytes and decreased Scratch area to 64 KB. The BL2 area size was kept as 140 KB. It can successfully build and work. In theory, Scratch area should be multiples of Flash sector size. A larger size of Scratch area can increase the performance of image swap. It is more reasonable to assign a small area if the memory resource is limited.\n\nAn alternative way is to assign different size of memory to non-secure image and secure image. It may require additional changes to partition configuration.",
+      "revId": "a239fc587ad5f9447aae4acade10e553de460ace",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b305473_3540cf00",
         "filename": "platform/ext/target/psoc6/target_cfg.c",
         "patchSetId": 7
