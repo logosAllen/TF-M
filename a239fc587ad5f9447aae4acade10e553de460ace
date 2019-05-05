@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "ab9f933b_dc3a6d2e",
+        "filename": "platform/ext/target/psoc6/Device/Source/armclang/psoc6_s.sct",
+        "patchSetId": 7
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-05-05T09:03:03Z",
+      "side": 1,
+      "message": "That veneer section can be removed, together with the veneer region definitions in target_cfg.c, to fix a warning during building.",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 1
+      },
+      "revId": "a239fc587ad5f9447aae4acade10e553de460ace",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ae461d9_2d506acf",
         "filename": "platform/ext/target/psoc6/partition/flash_layout.h",
         "patchSetId": 7
