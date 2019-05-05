@@ -45,6 +45,75 @@
       "revId": "a239fc587ad5f9447aae4acade10e553de460ace",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b305473_3540cf00",
+        "filename": "platform/ext/target/psoc6/target_cfg.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-05-05T06:27:45Z",
+      "side": 1,
+      "message": "Veneer regions can be removed.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 47
+      },
+      "revId": "a239fc587ad5f9447aae4acade10e553de460ace",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e3bc1f5_66a804a0",
+        "filename": "platform/ext/target/psoc6/target_cfg.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-05-05T06:27:45Z",
+      "side": 1,
+      "message": "Definitions for veneer regions can be removed",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 2
+      },
+      "revId": "a239fc587ad5f9447aae4acade10e553de460ace",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "476c9c01_5c9aabbe",
+        "filename": "platform/ext/target/psoc6/target_cfg.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-05-05T06:27:45Z",
+      "side": 1,
+      "message": "I guess that maybe we can remove this. It looks like a special controller on Arm Corelink SSE-200 with Armv8-M.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 2
+      },
+      "revId": "a239fc587ad5f9447aae4acade10e553de460ace",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
