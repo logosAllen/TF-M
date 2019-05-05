@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "dab73c03_74240107",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/Driver_USART.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-05-05T08:44:16Z",
+      "side": 1,
+      "message": "Yes. We can update all the macros inside PSoC6 platform support and leave others until we start the corresponding dual core enhancement.",
+      "parentUuid": "26ce6efe_7b5b54f9",
+      "range": {
+        "startLine": 134,
+        "startChar": 7,
+        "endLine": 134,
+        "endChar": 20
+      },
+      "revId": "5f02b70cdc413f3de58f3d6a4c1437343c680b4b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c283949_19aa34e5",
         "filename": "platform/ext/target/psoc6/CMSIS_Driver/Driver_USART.c",
         "patchSetId": 5
