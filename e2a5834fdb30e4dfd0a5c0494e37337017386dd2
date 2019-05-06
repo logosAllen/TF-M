@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "ce4f1c5d_87426449",
+        "filename": "interface/include/tfm_attest_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-06T08:33:28Z",
+      "side": 1,
+      "message": "Actually, there are two services. So each service should have its own minor version, and they may be not same. Suggest define different minor version for every service.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 49
+      },
+      "revId": "e2a5834fdb30e4dfd0a5c0494e37337017386dd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a029fd36_55f98f9f",
         "filename": "interface/src/tfm_initial_attestation_api.c",
         "patchSetId": 1
@@ -41,6 +64,144 @@
         "startChar": 14,
         "endLine": 29,
         "endChar": 15
+      },
+      "revId": "e2a5834fdb30e4dfd0a5c0494e37337017386dd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5739b42_3525363f",
+        "filename": "interface/src/tfm_initial_attestation_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-06T08:33:28Z",
+      "side": 1,
+      "message": "It should be ok to put them in one line.",
+      "range": {
+        "startLine": 29,
+        "startChar": 26,
+        "endLine": 31,
+        "endChar": 5
+      },
+      "revId": "e2a5834fdb30e4dfd0a5c0494e37337017386dd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3347da82_812e9a50",
+        "filename": "interface/src/tfm_initial_attestation_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-06T08:33:28Z",
+      "side": 1,
+      "message": "It should be ok to put them in one line.",
+      "range": {
+        "startLine": 32,
+        "startChar": 27,
+        "endLine": 34,
+        "endChar": 6
+      },
+      "revId": "e2a5834fdb30e4dfd0a5c0494e37337017386dd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3183bc5e_4ed76f46",
+        "filename": "interface/src/tfm_initial_attestation_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-06T08:33:28Z",
+      "side": 1,
+      "message": "It can use \u0027err\u0027 directly here and does not need \u0027res\u0027 anymore.",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 7
+      },
+      "revId": "e2a5834fdb30e4dfd0a5c0494e37337017386dd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcdb3d62_8b7498f9",
+        "filename": "interface/src/tfm_initial_attestation_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-06T08:33:28Z",
+      "side": 1,
+      "message": "It should be ok to put them in one line.",
+      "range": {
+        "startLine": 82,
+        "startChar": 26,
+        "endLine": 84,
+        "endChar": 6
+      },
+      "revId": "e2a5834fdb30e4dfd0a5c0494e37337017386dd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75393bbd_d2dc86e6",
+        "filename": "interface/src/tfm_initial_attestation_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-06T08:33:28Z",
+      "side": 1,
+      "message": "It should be ok to put them in one line.",
+      "range": {
+        "startLine": 85,
+        "startChar": 27,
+        "endLine": 87,
+        "endChar": 6
+      },
+      "revId": "e2a5834fdb30e4dfd0a5c0494e37337017386dd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72f84199_a599ceb0",
+        "filename": "interface/src/tfm_initial_attestation_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-06T08:33:28Z",
+      "side": 1,
+      "message": "It can use \u0027err\u0027 directly here and does not need \u0027res\u0027 anymore.",
+      "range": {
+        "startLine": 106,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 7
       },
       "revId": "e2a5834fdb30e4dfd0a5c0494e37337017386dd2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
@@ -142,6 +303,52 @@
     },
     {
       "key": {
+        "uuid": "b019ae6f_94032255",
+        "filename": "secure_fw/services/initial_attestation/manifest.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-06T08:33:28Z",
+      "side": 1,
+      "message": "Move it to the next line to align with others in this file.",
+      "range": {
+        "startLine": 49,
+        "startChar": 15,
+        "endLine": 49,
+        "endChar": 16
+      },
+      "revId": "e2a5834fdb30e4dfd0a5c0494e37337017386dd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "708cdd35_e3a80591",
+        "filename": "secure_fw/services/initial_attestation/manifest.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-06T08:33:28Z",
+      "side": 1,
+      "message": "Add two spaces before them.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 28
+      },
+      "revId": "e2a5834fdb30e4dfd0a5c0494e37337017386dd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26fd1daa_12d00448",
         "filename": "secure_fw/services/initial_attestation/tfm_attest_signal.h",
         "patchSetId": 1
@@ -235,6 +442,52 @@
     },
     {
       "key": {
+        "uuid": "6f0ce316_d9d70095",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_req_mngr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-06T08:33:28Z",
+      "side": 1,
+      "message": "Please add a necessary comment here to describe why need records it.",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 40
+      },
+      "revId": "e2a5834fdb30e4dfd0a5c0494e37337017386dd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6cf7fc7c_2ae709bb",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_req_mngr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-06T08:33:28Z",
+      "side": 1,
+      "message": "Suggest moving the variable declared in front of the function.",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "e2a5834fdb30e4dfd0a5c0494e37337017386dd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6a8652c_2a2a215c",
         "filename": "secure_fw/services/initial_attestation/tfm_attestation_req_mngr.c",
         "patchSetId": 1
@@ -282,6 +535,52 @@
     },
     {
       "key": {
+        "uuid": "22967a23_8dda1326",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_req_mngr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-06T08:33:28Z",
+      "side": 1,
+      "message": "Suggest moving the variable declared in front of the function.",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 20
+      },
+      "revId": "e2a5834fdb30e4dfd0a5c0494e37337017386dd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd4450b1_77378111",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_req_mngr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-06T08:33:28Z",
+      "side": 1,
+      "message": "Please to check if it is necessary to add so much blank beside the \"{\".",
+      "range": {
+        "startLine": 82,
+        "startChar": 26,
+        "endLine": 82,
+        "endChar": 29
+      },
+      "revId": "e2a5834fdb30e4dfd0a5c0494e37337017386dd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4c2874a_43f9493e",
         "filename": "secure_fw/services/initial_attestation/tfm_attestation_req_mngr.c",
         "patchSetId": 1
@@ -322,6 +621,29 @@
         "startChar": 17,
         "endLine": 105,
         "endChar": 27
+      },
+      "revId": "e2a5834fdb30e4dfd0a5c0494e37337017386dd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4174da98_2341437b",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_req_mngr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-06T08:33:28Z",
+      "side": 1,
+      "message": "According to PSA FF, service should call \u0027abort\u0027 function here, but it is not implemented yet. So suggest using an internal tfm_abort() to replace it.\nthe tfm_panic() is used for TFM core.",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 20
       },
       "revId": "e2a5834fdb30e4dfd0a5c0494e37337017386dd2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
@@ -391,6 +713,98 @@
         "startChar": 8,
         "endLine": 136,
         "endChar": 9
+      },
+      "revId": "e2a5834fdb30e4dfd0a5c0494e37337017386dd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2fa9758_6b6ef837",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-06T08:33:28Z",
+      "side": 1,
+      "message": "Remove unused empty line. And suggest following this code style:\n{\n    variable A;\n    variable B;\n\n    function_A();\n    function_B();\n}",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 0
+      },
+      "revId": "e2a5834fdb30e4dfd0a5c0494e37337017386dd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "666d9cf1_7e75a785",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-06T08:33:28Z",
+      "side": 1,
+      "message": "It should be ok to put them in one line.",
+      "range": {
+        "startLine": 37,
+        "startChar": 25,
+        "endLine": 39,
+        "endChar": 6
+      },
+      "revId": "e2a5834fdb30e4dfd0a5c0494e37337017386dd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2288da0_846f2f9e",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-06T08:33:28Z",
+      "side": 1,
+      "message": "It should be ok to put them in one line.",
+      "range": {
+        "startLine": 40,
+        "startChar": 27,
+        "endLine": 42,
+        "endChar": 6
+      },
+      "revId": "e2a5834fdb30e4dfd0a5c0494e37337017386dd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e52bef30_6c3ed777",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-06T08:33:28Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 18
       },
       "revId": "e2a5834fdb30e4dfd0a5c0494e37337017386dd2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
