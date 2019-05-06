@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9f2eb1fe_938a5982",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/Driver_USART.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-06T19:46:30Z",
+      "side": 1,
+      "message": "I already decreased the size of the BL2 trailer in region_defs.h, as described in another reply comment.",
+      "parentUuid": "369b4311_b2c9acc2",
+      "range": {
+        "startLine": 134,
+        "startChar": 7,
+        "endLine": 134,
+        "endChar": 25
+      },
+      "revId": "c432d6db1852b4a95f0c503b0780e8d0d945d5cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "761d500f_3b2c1e32",
         "filename": "platform/ext/target/psoc6/CMSIS_Driver/Driver_USART.c",
         "patchSetId": 8
@@ -36,6 +60,30 @@
       "writtenOn": "2019-05-05T08:44:16Z",
       "side": 1,
       "message": "Shall we remove this directive?\n\nIf BL2 is included, although MCUboot executes the stdio initialization, it will call stdio un-init before booting secure firmware. Therefore, it can be more safe to call init_cycfg_all() again in TF-M.\n\nIf BL2 is not available, it will be more necessary to execute init_cycfg_all() in TF-M.",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 10
+      },
+      "revId": "c432d6db1852b4a95f0c503b0780e8d0d945d5cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de296af0_b5d647ca",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/Driver_USART.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-06T19:46:30Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right. This should be removed. Thanks.",
+      "parentUuid": "761d500f_3b2c1e32",
       "range": {
         "startLine": 137,
         "startChar": 0,
