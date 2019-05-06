@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c91b6384_c281e071",
+        "filename": "platform/ext/psoc6_host.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-06T19:46:15Z",
+      "side": 1,
+      "message": "Well spotted! Thanks.\nFixed.",
+      "parentUuid": "7967c62e_17703833",
+      "range": {
+        "startLine": 159,
+        "startChar": 48,
+        "endLine": 159,
+        "endChar": 59
+      },
+      "revId": "a239fc587ad5f9447aae4acade10e553de460ace",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7882764c_415236b8",
         "filename": "platform/ext/psoc6_sc.cmake",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2019-05-04T11:47:54Z",
       "side": 1,
       "message": "`ref_twincpu` or `psoc6`?",
+      "range": {
+        "startLine": 162,
+        "startChar": 47,
+        "endLine": 162,
+        "endChar": 59
+      },
+      "revId": "a239fc587ad5f9447aae4acade10e553de460ace",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a28583fa_c51c5611",
+        "filename": "platform/ext/psoc6_sc.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-06T19:46:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7882764c_415236b8",
       "range": {
         "startLine": 162,
         "startChar": 47,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "73e87dee_7a8291c0",
+        "filename": "platform/ext/target/psoc6/Device/Source/armclang/psoc6_s.sct",
+        "patchSetId": 7
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-06T19:46:15Z",
+      "side": 1,
+      "message": "Good point.",
+      "parentUuid": "ab9f933b_dc3a6d2e",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 1
+      },
+      "revId": "a239fc587ad5f9447aae4acade10e553de460ace",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ae461d9_2d506acf",
         "filename": "platform/ext/target/psoc6/partition/flash_layout.h",
         "patchSetId": 7
@@ -88,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "9dbc77da_f7c8e919",
+        "filename": "platform/ext/target/psoc6/partition/flash_layout.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-06T19:46:15Z",
+      "side": 1,
+      "message": "Yes, it is tight.\nThe problem with decreasing the scratch size is increased wear on that area. Not sure whether that\u0027s a good trade-off to make.\nIn patchset 6, I decreased BL2_TRAILER_SIZE in region_defs.h, which frees up 56k for each image with this same layout. I think that should be ok for now.",
+      "parentUuid": "4ae461d9_2d506acf",
+      "revId": "a239fc587ad5f9447aae4acade10e553de460ace",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b305473_3540cf00",
         "filename": "platform/ext/target/psoc6/target_cfg.c",
         "patchSetId": 7
@@ -99,6 +189,30 @@
       "writtenOn": "2019-05-05T06:27:45Z",
       "side": 1,
       "message": "Veneer regions can be removed.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 47
+      },
+      "revId": "a239fc587ad5f9447aae4acade10e553de460ace",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbf41747_2448582f",
+        "filename": "platform/ext/target/psoc6/target_cfg.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-06T19:46:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b305473_3540cf00",
       "range": {
         "startLine": 29,
         "startChar": 0,
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "1911f09d_b9c569f8",
+        "filename": "platform/ext/target/psoc6/target_cfg.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-06T19:46:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e3bc1f5_66a804a0",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 2
+      },
+      "revId": "a239fc587ad5f9447aae4acade10e553de460ace",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "476c9c01_5c9aabbe",
         "filename": "platform/ext/target/psoc6/target_cfg.h",
         "patchSetId": 7
@@ -145,6 +283,30 @@
       "writtenOn": "2019-05-05T06:27:45Z",
       "side": 1,
       "message": "I guess that maybe we can remove this. It looks like a special controller on Arm Corelink SSE-200 with Armv8-M.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 2
+      },
+      "revId": "a239fc587ad5f9447aae4acade10e553de460ace",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96dc7f63_f2ec6591",
+        "filename": "platform/ext/target/psoc6/target_cfg.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-06T19:46:15Z",
+      "side": 1,
+      "message": "Done. There was one definition that used PPC_SP_DO_NOT_CONFIGURE, which I changed to a hard-coded -1. Obviously the protection profile stuff needs major work, and that work is planned.",
+      "parentUuid": "476c9c01_5c9aabbe",
       "range": {
         "startLine": 26,
         "startChar": 0,
