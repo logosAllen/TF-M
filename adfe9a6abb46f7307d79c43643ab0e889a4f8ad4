@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c61c9b03_eb3796a3",
+        "filename": "secure_fw/core/ipc/include/tfm_spm_signal_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-06T06:26:04Z",
+      "side": 1,
+      "message": "Could you shorten its length to 80 columns?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 90
+      },
+      "revId": "adfe9a6abb46f7307d79c43643ab0e889a4f8ad4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46ee102d_d4b5a8e4",
+        "filename": "test/framework/non_secure_suites.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-06T06:26:04Z",
+      "side": 1,
+      "message": "Move the empty line from the before of \"#endif\" to the behind of it.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 6
+      },
+      "revId": "adfe9a6abb46f7307d79c43643ab0e889a4f8ad4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11f59cae_87eb4935",
+        "filename": "test/framework/non_secure_suites.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-06T06:26:04Z",
+      "side": 1,
+      "message": "Does it had to support IPC model? Please include it to \"#ifndef TFM_PSA_API\" if not.",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 44
+      },
+      "revId": "adfe9a6abb46f7307d79c43643ab0e889a4f8ad4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a962714_e79d5875",
+        "filename": "test/framework/secure_suites.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-06T06:26:04Z",
+      "side": 1,
+      "message": "Move the empty line from the before of \"#endif\" to the behind of it.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 6
+      },
+      "revId": "adfe9a6abb46f7307d79c43643ab0e889a4f8ad4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6bdb7fc_2bd4c394",
+        "filename": "test/test_services/tfm_secure_client_service/manifest.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-06T06:26:04Z",
+      "side": 1,
+      "message": "Move it to another line to align with others in this file.",
+      "range": {
+        "startLine": 33,
+        "startChar": 15,
+        "endLine": 33,
+        "endChar": 16
+      },
+      "revId": "adfe9a6abb46f7307d79c43643ab0e889a4f8ad4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9111cdb3_e06b321b",
+        "filename": "test/test_services/tfm_secure_client_service/tfm_secure_client_service.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-06T06:26:04Z",
+      "side": 1,
+      "message": "Please include them by \"TFM_PSA_API\" if they are only used by IPC model.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 45
+      },
+      "revId": "adfe9a6abb46f7307d79c43643ab0e889a4f8ad4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ddd62d30_1d5efd3f",
+        "filename": "test/test_services/tfm_secure_client_service/tfm_secure_client_service_veneers.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-06T06:26:04Z",
+      "side": 1,
+      "message": "In IPC model, this veneer function will not be used anymore. It will be replaced by IPC interfaces as what you had done as below. Please refine it.",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 50
+      },
+      "revId": "adfe9a6abb46f7307d79c43643ab0e889a4f8ad4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
