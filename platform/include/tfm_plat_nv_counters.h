@@ -31,6 +31,7 @@ enum tfm_nv_counter_t {
     TFM_SST_NV_COUNTER_2,
     TFM_SST_NV_COUNTER_3,
     TFM_BOOT_NV_COUNTER_1,
+    TFM_NV_COUNTER_MAX
 };
 
 #ifdef __cplusplus
