@@ -13,6 +13,14 @@
  *
  * \note The interfaces defined in this file must be implemented for each
  *       SoC.
+ * \note The interface must be implemented in a fail-safe way that is
+ *       resistant to asynchronous power failures or it can use hardware
+ *       counters that have this capability, if supported by the platform.
+ *       When a counter incrementation was interrupted it must be able to
+ *       continue the incrementation process or recover the previous consistent
+ *       status of the counters. If the counters have reached a stable status
+ *       (every counter incrementation operation has finished), from that point
+ *       their value cannot decrease due to any kind of power failure.
  */
 
 #include <stdint.h>
@@ -63,6 +71,24 @@ enum tfm_plat_err_t tfm_plat_read_nv_counter(enum tfm_nv_counter_t counter_id,
  */
 enum tfm_plat_err_t tfm_plat_increment_nv_counter(
                                               enum tfm_nv_counter_t counter_id);
+
+/**
+ * \brief Sets the given non-volatile (NV) counter to the specified value.
+ *
+ * \param[in] counter_id  NV counter ID.
+ * \param[in] value       New value of the NV counter. The maximum value that
+ *                        can be set depends on the constraints of the
+ *                        underlying implementation, but it always must be
+ *                        greater than or equal to the current NV counter value.
+ *
+ * \return The error returned is TFM_PLAT_ERR_INVALID_INPUT if the new value is
+ *         less than the current counter value, or TFM_PLAT_ERR_MAX_VALUE if it
+ *         is greater than the maximum value of the counter. In case of any
+ *         other error the return value is the TFM_PLAT_ERR_SYSTEM_ERR error
+ *         code. Otherwise, it returns TFM_PLAT_ERR_SUCCESS.
+ */
+enum tfm_plat_err_t tfm_plat_set_nv_counter(enum tfm_nv_counter_t counter_id,
+                                            uint32_t value);
 
 #ifdef __cplusplus
 }
