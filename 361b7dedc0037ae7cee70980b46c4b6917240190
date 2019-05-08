@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f41032a6_e496f0aa",
+        "filename": "interface/src/tfm_initial_attestation_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-08T02:20:37Z",
+      "side": 1,
+      "message": "It can return directly from here for it does not need to do anything.",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 10
+      },
+      "revId": "361b7dedc0037ae7cee70980b46c4b6917240190",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fee5f8de_85234925",
+        "filename": "interface/src/tfm_initial_attestation_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-08T02:20:37Z",
+      "side": 1,
+      "message": "Please Align with above.",
+      "range": {
+        "startLine": 105,
+        "startChar": 32,
+        "endLine": 107,
+        "endChar": 71
+      },
+      "revId": "361b7dedc0037ae7cee70980b46c4b6917240190",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55b675b8_b2244022",
+        "filename": "secure_fw/services/initial_attestation/manifest.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-08T02:20:37Z",
+      "side": 1,
+      "message": "This is not used anymore, you can remove it.",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 45
+      },
+      "revId": "361b7dedc0037ae7cee70980b46c4b6917240190",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ffbe7c33_e25de800",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-08T02:20:37Z",
+      "side": 1,
+      "message": "The challenge_size has been checked before which indicates the input data length should be right. If the bytes_read !\u003d challenge_size, it should not because of the input vector.\nWhat about the replace PSA_ATTEST_ERR_GENERAL here?",
+      "range": {
+        "startLine": 49,
+        "startChar": 15,
+        "endLine": 49,
+        "endChar": 44
+      },
+      "revId": "361b7dedc0037ae7cee70980b46c4b6917240190",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "584ea890_5069c86c",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-08T02:20:37Z",
+      "side": 1,
+      "message": "Please use this to align with others:\nFixme: Temporarily implement abort as infinite loop, will replace it later.",
+      "range": {
+        "startLine": 101,
+        "startChar": 3,
+        "endLine": 103,
+        "endChar": 33
+      },
+      "revId": "361b7dedc0037ae7cee70980b46c4b6917240190",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bfa090e_b272a756",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_secure_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-08T02:20:37Z",
+      "side": 1,
+      "message": "Remove the unused empty line.",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 0
+      },
+      "revId": "361b7dedc0037ae7cee70980b46c4b6917240190",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
