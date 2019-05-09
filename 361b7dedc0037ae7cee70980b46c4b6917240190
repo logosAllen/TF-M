@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "09d2f547_8d49ca6a",
+        "filename": "interface/include/tfm_attest_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-05-09T09:24:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20e4883b_98031c32",
+      "range": {
+        "startLine": 21,
+        "startChar": 51,
+        "endLine": 21,
+        "endChar": 52
+      },
+      "revId": "361b7dedc0037ae7cee70980b46c4b6917240190",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "61f0b66b_eca1531f",
+        "filename": "interface/include/tfm_attest_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-05-09T09:24:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59fa86ef_43e95915",
+      "range": {
+        "startLine": 21,
+        "startChar": 29,
+        "endLine": 21,
+        "endChar": 32
+      },
+      "revId": "361b7dedc0037ae7cee70980b46c4b6917240190",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "553b8d5b_a25d8e43",
         "filename": "interface/include/tfm_attest_defs.h",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2019-05-08T09:07:55Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 23,
+        "startChar": 34,
+        "endLine": 23,
+        "endChar": 37
+      },
+      "revId": "361b7dedc0037ae7cee70980b46c4b6917240190",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f2a17c22_486c4613",
+        "filename": "interface/include/tfm_attest_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-05-09T09:24:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "553b8d5b_a25d8e43",
       "range": {
         "startLine": 23,
         "startChar": 34,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "2440b723_a25d89a4",
+        "filename": "interface/src/tfm_initial_attestation_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-05-09T09:24:10Z",
+      "side": 1,
+      "message": "Well, the return types here are not the same, not like in the tfm_attestation_secure_api.c.\nSo I\u0027d prefer keep it this way.",
+      "parentUuid": "6c589711_fab5cfa4",
+      "range": {
+        "startLine": 24,
+        "startChar": 3,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "revId": "361b7dedc0037ae7cee70980b46c4b6917240190",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0164ae31_007d6b01",
         "filename": "interface/src/tfm_initial_attestation_api.c",
         "patchSetId": 2
@@ -105,6 +201,30 @@
       "writtenOn": "2019-05-08T09:07:55Z",
       "side": 1,
       "message": "delete one space here",
+      "range": {
+        "startLine": 79,
+        "startChar": 14,
+        "endLine": 79,
+        "endChar": 15
+      },
+      "revId": "361b7dedc0037ae7cee70980b46c4b6917240190",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b9917bf_fb75e8fa",
+        "filename": "interface/src/tfm_initial_attestation_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-05-09T09:24:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0164ae31_007d6b01",
       "range": {
         "startLine": 79,
         "startChar": 14,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "084eeabe_4afc15d0",
+        "filename": "interface/src/tfm_initial_attestation_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-05-09T09:24:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f41032a6_e496f0aa",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 10
+      },
+      "revId": "361b7dedc0037ae7cee70980b46c4b6917240190",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fee5f8de_85234925",
         "filename": "interface/src/tfm_initial_attestation_api.c",
         "patchSetId": 2
@@ -151,6 +295,30 @@
       "writtenOn": "2019-05-08T02:20:37Z",
       "side": 1,
       "message": "Please Align with above.",
+      "range": {
+        "startLine": 105,
+        "startChar": 32,
+        "endLine": 107,
+        "endChar": 71
+      },
+      "revId": "361b7dedc0037ae7cee70980b46c4b6917240190",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8c097fb1_6dd17b8f",
+        "filename": "interface/src/tfm_initial_attestation_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-05-09T09:24:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fee5f8de_85234925",
       "range": {
         "startLine": 105,
         "startChar": 32,
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "bd406b3f_28cf6bfb",
+        "filename": "secure_fw/services/initial_attestation/manifest.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-05-09T09:24:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55b675b8_b2244022",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 45
+      },
+      "revId": "361b7dedc0037ae7cee70980b46c4b6917240190",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05cbf5a6_433cac41",
         "filename": "secure_fw/services/initial_attestation/tfm_attestation_req_mngr.c",
         "patchSetId": 2
@@ -197,6 +389,24 @@
       "writtenOn": "2019-05-08T08:24:03Z",
       "side": 1,
       "message": "Please update the tfm_attestation_integration_guide.rst with this file.",
+      "revId": "361b7dedc0037ae7cee70980b46c4b6917240190",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "be1be020_00414ab3",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-05-09T09:24:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05cbf5a6_433cac41",
       "revId": "361b7dedc0037ae7cee70980b46c4b6917240190",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
@@ -250,6 +460,30 @@
     },
     {
       "key": {
+        "uuid": "3142d6d3_5597a29e",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-05-09T09:24:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ffb541d_ba592702",
+      "range": {
+        "startLine": 49,
+        "startChar": 15,
+        "endLine": 49,
+        "endChar": 44
+      },
+      "revId": "361b7dedc0037ae7cee70980b46c4b6917240190",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "584ea890_5069c86c",
         "filename": "secure_fw/services/initial_attestation/tfm_attestation_req_mngr.c",
         "patchSetId": 2
@@ -261,6 +495,30 @@
       "writtenOn": "2019-05-08T02:20:37Z",
       "side": 1,
       "message": "Please use this to align with others:\nFixme: Temporarily implement abort as infinite loop, will replace it later.",
+      "range": {
+        "startLine": 101,
+        "startChar": 3,
+        "endLine": 103,
+        "endChar": 33
+      },
+      "revId": "361b7dedc0037ae7cee70980b46c4b6917240190",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b242c653_f99c8e26",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-05-09T09:24:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "584ea890_5069c86c",
       "range": {
         "startLine": 101,
         "startChar": 3,
@@ -296,6 +554,30 @@
     },
     {
       "key": {
+        "uuid": "b744fefb_158405aa",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_secure_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-05-09T09:24:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5cd8324_c6faf7ad",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 24
+      },
+      "revId": "361b7dedc0037ae7cee70980b46c4b6917240190",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bfa090e_b272a756",
         "filename": "secure_fw/services/initial_attestation/tfm_attestation_secure_api.c",
         "patchSetId": 2
@@ -307,6 +589,30 @@
       "writtenOn": "2019-05-08T02:20:37Z",
       "side": 1,
       "message": "Remove the unused empty line.",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 0
+      },
+      "revId": "361b7dedc0037ae7cee70980b46c4b6917240190",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "667f32eb_41ac9ee3",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_secure_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-05-09T09:24:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bfa090e_b272a756",
       "range": {
         "startLine": 110,
         "startChar": 0,
