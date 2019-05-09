@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "780727bf_8d0c6b93",
+        "filename": "platform/ext/target/musca_b1/dummy_nv_counters.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-09T14:34:46Z",
+      "side": 1,
+      "message": "You are right. In case of \"set\" it must not be an error condition. I\u0027ve updated the interface documentation.",
+      "parentUuid": "01035644_5a19999f",
+      "range": {
+        "startLine": 142,
+        "startChar": 8,
+        "endLine": 142,
+        "endChar": 38
+      },
+      "revId": "edbdf2d1681a07e9acf447715f1c06669487ab6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "193ecb36_613b5ec2",
         "filename": "platform/include/tfm_plat_nv_counters.h",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "df7c88c7_34fd8e1e",
+        "filename": "platform/include/tfm_plat_nv_counters.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-09T14:34:46Z",
+      "side": 1,
+      "message": "I\u0027ve moved this change into the patch which will use it.",
+      "parentUuid": "193ecb36_613b5ec2",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 22
+      },
+      "revId": "edbdf2d1681a07e9acf447715f1c06669487ab6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "96956135_f41e090b",
         "filename": "platform/include/tfm_plat_nv_counters.h",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2019-05-03T17:21:38Z",
       "side": 1,
       "message": "greater than",
+      "range": {
+        "startLine": 72,
+        "startChar": 26,
+        "endLine": 72,
+        "endChar": 33
+      },
+      "revId": "edbdf2d1681a07e9acf447715f1c06669487ab6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e2cb558_54ad7ffd",
+        "filename": "platform/include/tfm_plat_nv_counters.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-09T14:34:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96956135_f41e090b",
       "range": {
         "startLine": 72,
         "startChar": 26,
