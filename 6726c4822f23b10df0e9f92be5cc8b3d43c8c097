@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df2ab932_4da8a76a",
+        "filename": "platform/include/tfm_plat_nv_counters.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-05-09T18:00:38Z",
+      "side": 1,
+      "message": "Can we move this to the other change where we reorganise this type? Also the disclaimer above in the comments.",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 22
+      },
+      "revId": "6726c4822f23b10df0e9f92be5cc8b3d43c8c097",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
