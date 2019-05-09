@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0adf592c_66008641",
+        "filename": "platform/include/tfm_plat_nv_counters.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-05-09T17:40:28Z",
+      "side": 1,
+      "message": "I think we should re-organize this. tfm_nv_counter_t is a platform related type which shouldn\u0027t contain explicitly any names relative to other modules of TF-M (SST or Boot code). The more generic solution here, to me, is as follows:\n\nenum tfm_nv_counter_t {\n    PLAT_NV_COUNTER_0 \u003d 0,\n    PLAT_NV_COUNTER_1,\n    PLAT_NV_COUNTER_2,\n    PLAT_NV_COUNTER_3\n};\n\nThen, boot code will define:\n\n#define TFM_BOOT_NV_COUNTER_1 (tfm_nv_counter_t)PLAT_NV_COUNTER_3\n\nSimilarly it should be done in SST modules which use the TFM_SST_NV_COUNTER_x defines.\n\nI understand that this would involve some more reworking but I would prefer it like to be done correctly now. Jamie is part of this review so he can then approve in case it will touch the SST NV counters code.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "48e40cca7421b9e670171480fec9247920aefb77",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
