@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ed200a89_412f8f7e",
+        "filename": "bl2/ext/mcuboot/bootutil/include/bootutil/image.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-09T08:28:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ad707bf_0b9b6268",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 71
+      },
+      "revId": "8b03df09864b1667f0b700fde43f77e86b62ba5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7dad3fb6_f6e846c3",
         "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-04-18T12:43:05Z",
       "side": 1,
       "message": "else if (tlv.it_type \u003d\u003d IMAGE_TLV_SEC_CNT) {\n    bootutil_verify_img_security_cnt(..)\n}",
+      "range": {
+        "startLine": 315,
+        "startChar": 8,
+        "endLine": 315,
+        "endChar": 9
+      },
+      "revId": "8b03df09864b1667f0b700fde43f77e86b62ba5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33e5aa95_143f3e0f",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-09T08:28:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dad3fb6_f6e846c3",
       "range": {
         "startLine": 315,
         "startChar": 8,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2b512f19_bb75bebc",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-09T08:28:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bfe47e4_136da4e8",
+      "range": {
+        "startLine": 419,
+        "startChar": 0,
+        "endLine": 420,
+        "endChar": 62
+      },
+      "revId": "8b03df09864b1667f0b700fde43f77e86b62ba5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e2ed01e_e55b381e",
         "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2019-04-18T12:43:05Z",
       "side": 1,
       "message": "Might better to call it from main()",
+      "range": {
+        "startLine": 426,
+        "startChar": 9,
+        "endLine": 426,
+        "endChar": 33
+      },
+      "revId": "8b03df09864b1667f0b700fde43f77e86b62ba5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "afe3628c_de61f40c",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-09T08:28:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e2ed01e_e55b381e",
       "range": {
         "startLine": 426,
         "startChar": 9,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "5bf35481_e7725a02",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-09T08:28:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b3367a3_4da3238a",
+      "range": {
+        "startLine": 431,
+        "startChar": 1,
+        "endLine": 434,
+        "endChar": 5
+      },
+      "revId": "8b03df09864b1667f0b700fde43f77e86b62ba5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b5f1d8c_71344d6a",
         "filename": "bl2/ext/mcuboot/bootutil/src/loader.c",
         "patchSetId": 1
@@ -128,6 +248,30 @@
       "writtenOn": "2019-04-18T12:43:05Z",
       "side": 1,
       "message": "I think this can be included in the bootutil_img_validate(..) function.",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 5
+      },
+      "revId": "8b03df09864b1667f0b700fde43f77e86b62ba5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5887165b_afef54db",
+        "filename": "bl2/ext/mcuboot/bootutil/src/loader.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-09T08:28:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b5f1d8c_71344d6a",
       "range": {
         "startLine": 277,
         "startChar": 0,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "bf5b3343_89e04e46",
+        "filename": "bl2/ext/mcuboot/bootutil/src/loader.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1526,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-09T08:28:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f6a3778_001a3286",
+      "range": {
+        "startLine": 1518,
+        "startChar": 0,
+        "endLine": 1526,
+        "endChar": 5
+      },
+      "revId": "8b03df09864b1667f0b700fde43f77e86b62ba5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3943a582_9a7f91fb",
         "filename": "bl2/src/security_cnt.c",
         "patchSetId": 1
@@ -174,6 +342,30 @@
       "writtenOn": "2019-04-18T12:43:05Z",
       "side": 1,
       "message": "Please add a prefix to all functions in this file:\nboot_nv_",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 29
+      },
+      "revId": "8b03df09864b1667f0b700fde43f77e86b62ba5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e512d8f2_a3daf19a",
+        "filename": "bl2/src/security_cnt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-09T08:28:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3943a582_9a7f91fb",
       "range": {
         "startLine": 13,
         "startChar": 8,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "7c8efdb2_ada03ac3",
+        "filename": "bl2/src/security_cnt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-09T08:28:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc4d0ab5_835444ff",
+      "range": {
+        "startLine": 25,
+        "startChar": 29,
+        "endLine": 25,
+        "endChar": 51
+      },
+      "revId": "8b03df09864b1667f0b700fde43f77e86b62ba5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6e5c537_8e80958f",
         "filename": "bl2/src/security_cnt.c",
         "patchSetId": 1
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "f3591d8c_6da539cf",
+        "filename": "bl2/src/security_cnt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-09T08:28:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6e5c537_8e80958f",
+      "range": {
+        "startLine": 39,
+        "startChar": 32,
+        "endLine": 39,
+        "endChar": 58
+      },
+      "revId": "8b03df09864b1667f0b700fde43f77e86b62ba5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4afef986_27c5a2c0",
         "filename": "bl2/src/security_cnt.c",
         "patchSetId": 1
@@ -243,6 +483,30 @@
       "writtenOn": "2019-04-18T12:43:05Z",
       "side": 1,
       "message": "I propose to add a new API call to nv_counter interface:\ntfm_plat_set_nv_counter(..)\nor\ntfm_plat_write_nv_counter(..)\nto set the counter to a specified value, instead just increment. \n\nIt can take a lot of time and leads to early flash wear out to increment by one the nv_counter.\n\nFor the rollback protection use case it would fit better, because in this case it needs to set an explicit value, which can be much bigger than its previous value, if the security counter is derived from the image version:\n1.0.0 :   16842753\n2.0.0 :   33619969\n\nSuch an upgrade requires almost 17 million flash erase.",
+      "range": {
+        "startLine": 58,
+        "startChar": 14,
+        "endLine": 58,
+        "endChar": 43
+      },
+      "revId": "8b03df09864b1667f0b700fde43f77e86b62ba5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dd03bfb_49d64a3c",
+        "filename": "bl2/src/security_cnt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-09T08:28:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4afef986_27c5a2c0",
       "range": {
         "startLine": 58,
         "startChar": 14,
