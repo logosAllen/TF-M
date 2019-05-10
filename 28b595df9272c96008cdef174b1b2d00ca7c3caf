@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7878476d_dcac5c5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-10T13:36:51Z",
+      "side": 1,
+      "message": "It uses the major, minor and revision numbers from the image version only (please refer to imgtool.py line 113)",
+      "parentUuid": "2a055d9b_17bd5a9b",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 32
+      },
+      "revId": "28b595df9272c96008cdef174b1b2d00ca7c3caf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cfc6d13_49c6cd27",
         "filename": "bl2/ext/mcuboot/scripts/imgtool.py",
         "patchSetId": 3
@@ -36,6 +60,24 @@
       "writtenOn": "2019-05-10T09:57:41Z",
       "side": 1,
       "message": "I haven\u0027t seen this option being set by default. Does that mean that by default reference platforms would always have a different security counter value for each build?",
+      "revId": "28b595df9272c96008cdef174b1b2d00ca7c3caf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e756c2a2_02f62607",
+        "filename": "bl2/ext/mcuboot/scripts/imgtool.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-10T13:36:51Z",
+      "side": 1,
+      "message": "Not exactly. By default the build number of the image version (major.minor.revision+build) is automatically incremented by one with each build. However, the generated security counter value (if it has not been explicitly provided) does not comprise the build number, therefore the same security counter value will be generated from the (x.y.z+0)-(x.y.z+255) version numbers.",
+      "parentUuid": "0cfc6d13_49c6cd27",
       "revId": "28b595df9272c96008cdef174b1b2d00ca7c3caf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
@@ -100,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "4fc287d2_0339655b",
+        "filename": "bl2/ext/mcuboot/scripts/imgtool_lib/image.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-10T13:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33d31681_f9247e37",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 25
+      },
+      "revId": "28b595df9272c96008cdef174b1b2d00ca7c3caf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "116f30cc_8de33b38",
         "filename": "bl2/ext/mcuboot/scripts/imgtool_lib/image.py",
         "patchSetId": 3
@@ -111,6 +177,24 @@
       "writtenOn": "2019-05-10T09:57:41Z",
       "side": 1,
       "message": "I don\u0027t understand the new indentation of this line, or at least its relation to this particular change.\nPlease elaborate why this had been outside the _if_ block and why it has been moved inside.",
+      "revId": "28b595df9272c96008cdef174b1b2d00ca7c3caf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94892c46_8a1e46d0",
+        "filename": "bl2/ext/mcuboot/scripts/imgtool_lib/image.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-10T13:36:51Z",
+      "side": 1,
+      "message": "It happened by mistake. Fixed..",
+      "parentUuid": "116f30cc_8de33b38",
       "revId": "28b595df9272c96008cdef174b1b2d00ca7c3caf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
