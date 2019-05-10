@@ -12,23 +12,10 @@
 #include "cmsis_compiler.h"
 #include "tfm_svc.h"
 
-#define EXC_RETURN_INDICATOR                    (0xF << 28)
-#define EXC_RETURN_SECURITY_STACK_STATUS_MASK   (0x3 << 5)
-#define EXC_RETURN_SECURE_STACK                 (1 << 6)
-#define EXC_RETURN_FPU_FRAME_BASIC              (1 << 4)
-#define EXC_RETURN_MODE_THREAD                  (1 << 3)
-#define EXC_RETURN_STACK_PROCESS                (1 << 2)
-#define EXC_RETURN_EXC_SECURE                   (1)
-
 #define EXC_NUM_THREAD_MODE     (0)
 #define EXC_NUM_SVCALL          (11)
 #define EXC_NUM_PENDSV          (14)
 #define EXC_NUM_SYSTICK         (15)
-
-/* Disable NS exceptions by setting NS PRIMASK to 1 */
-#define TFM_NS_EXC_DISABLE()    __TZ_set_PRIMASK_NS(1)
-/* Enable NS exceptions by setting NS PRIMASK to 0 */
-#define TFM_NS_EXC_ENABLE()    __TZ_set_PRIMASK_NS(0)
 
 struct tfm_exc_stack_t {
     uint32_t R0;
