@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5ab8747f_546d5aa0",
+        "filename": "platform/ext/common/tfm_mbedtls_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1467,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2019-05-10T15:43:19Z",
+      "side": 1,
+      "message": "This has a dependency on MBEDTLS_HAVE_ASM, if MBEDTLS_HAVE_ASM is not available this also needs to be disabled.",
+      "parentUuid": "1b7c3198_d70b2c01",
+      "range": {
+        "startLine": 1467,
+        "startChar": 10,
+        "endLine": 1467,
+        "endChar": 25
+      },
+      "revId": "78c665540b49a7e59f7ed30d72996d1bfd24b6de",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a102768d_ac2ea7d1",
         "filename": "platform/ext/common/tfm_mbedtls_config.h",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-04-16T20:27:16Z",
       "side": 1,
       "message": "Same for this one...",
+      "range": {
+        "startLine": 2068,
+        "startChar": 10,
+        "endLine": 2068,
+        "endChar": 27
+      },
+      "revId": "78c665540b49a7e59f7ed30d72996d1bfd24b6de",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ad3235b_12fa5e8e",
+        "filename": "platform/ext/common/tfm_mbedtls_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2068,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2019-05-10T15:43:19Z",
+      "side": 1,
+      "message": "same explanation as above.",
+      "parentUuid": "a102768d_ac2ea7d1",
       "range": {
         "startLine": 2068,
         "startChar": 10,
