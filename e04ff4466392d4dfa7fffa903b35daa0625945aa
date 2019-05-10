@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "e98a1013_3950db05",
+        "filename": "docs/user_guides/tfm_secure_boot.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-10T17:29:47Z",
+      "side": 1,
+      "message": "Consistency with the mcuboot project is important.\nI thought of MCUBOOT_XIP, too, although of course they\u0027re all XIP. Still, I think it would be better than MCUBOOT_NO_SWAP.",
+      "parentUuid": "f9af7144_d3b44c34",
+      "range": {
+        "startLine": 216,
+        "startChar": 2,
+        "endLine": 216,
+        "endChar": 18
+      },
+      "revId": "e04ff4466392d4dfa7fffa903b35daa0625945aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5bc117ce_e474f509",
         "filename": "docs/user_guides/tfm_secure_boot.rst",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "These are coming from the original repo. We try to sync the code base so we copied as it is.\n\nHowever recently a terminology change was introduced in the orig repo slot 0 \u0026 slot 1 was replaced with primary and secondary slot. These changes are planned to be upstream here as well.",
       "parentUuid": "5bc117ce_e474f509",
+      "range": {
+        "startLine": 309,
+        "startChar": 18,
+        "endLine": 309,
+        "endChar": 24
+      },
+      "revId": "e04ff4466392d4dfa7fffa903b35daa0625945aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3bfd213_e80e81a8",
+        "filename": "docs/user_guides/tfm_secure_boot.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-10T17:29:47Z",
+      "side": 1,
+      "message": "That makes sense.",
+      "parentUuid": "28b5c708_9d4a3e68",
       "range": {
         "startLine": 309,
         "startChar": 18,
