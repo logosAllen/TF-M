@@ -22,6 +22,30 @@
       "revId": "6726c4822f23b10df0e9f92be5cc8b3d43c8c097",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f8b580c_d981c985",
+        "filename": "platform/include/tfm_plat_nv_counters.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-10T14:20:46Z",
+      "side": 1,
+      "message": "The disclaimer is added by a previous patch. Originally the TFM_NV_COUNTER_MAX was added in a previous patch, but on Jamie\u0027s suggestion (https://review.trustedfirmware.org/#/c/trusted-firmware-m/+/996/1/platform/include/tfm_plat_nv_counters.h@26) I\u0027ve moved it here as it had not been used before this change.",
+      "parentUuid": "df2ab932_4da8a76a",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 22
+      },
+      "revId": "6726c4822f23b10df0e9f92be5cc8b3d43c8c097",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
