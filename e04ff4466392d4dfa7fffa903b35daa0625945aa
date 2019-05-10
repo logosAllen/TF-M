@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f9af7144_d3b44c34",
+        "filename": "docs/user_guides/tfm_secure_boot.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-05-10T08:14:50Z",
+      "side": 1,
+      "message": "I agree that just checking the name of different compiler switches can be a bit confusing.\n\nThe term \"swap\" and \"overwrite-only\" coming from the original MCUboot project so I would not modify these ones.\n\nThe \"no_swap\" way of upgrade just present in this forked repo, and I think your suggestion(MCUBOOT_ALTERNATE_XIP) could work or might a shorter from is enough MCUBOOT_XIP.",
+      "parentUuid": "177bd4db_585ce86c",
+      "range": {
+        "startLine": 216,
+        "startChar": 2,
+        "endLine": 216,
+        "endChar": 18
+      },
+      "revId": "e04ff4466392d4dfa7fffa903b35daa0625945aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5bc117ce_e474f509",
         "filename": "docs/user_guides/tfm_secure_boot.rst",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-05-09T19:54:08Z",
       "side": 1,
       "message": "It would be nice to settle on whether there\u0027s a space between \"slot\" and the number. i.e. we should pick either \"slot0\" or \"slot 0\".",
+      "range": {
+        "startLine": 309,
+        "startChar": 18,
+        "endLine": 309,
+        "endChar": 24
+      },
+      "revId": "e04ff4466392d4dfa7fffa903b35daa0625945aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28b5c708_9d4a3e68",
+        "filename": "docs/user_guides/tfm_secure_boot.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-05-10T08:14:50Z",
+      "side": 1,
+      "message": "These are coming from the original repo. We try to sync the code base so we copied as it is.\n\nHowever recently a terminology change was introduced in the orig repo slot 0 \u0026 slot 1 was replaced with primary and secondary slot. These changes are planned to be upstream here as well.",
+      "parentUuid": "5bc117ce_e474f509",
       "range": {
         "startLine": 309,
         "startChar": 18,
