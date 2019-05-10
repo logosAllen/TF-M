@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6899a39_66059d38",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-10T19:48:48Z",
+      "side": 1,
+      "message": "-\u003e\"asserts\"?",
+      "range": {
+        "startLine": 12,
+        "startChar": 16,
+        "endLine": 12,
+        "endChar": 22
+      },
+      "revId": "e8378052a4009737e1e8dee12717710ae730a0d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc72d7d1_bba66960",
+        "filename": "platform/ext/target/psoc6/mailbox/mailbox_ipc_intr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-10T19:48:48Z",
+      "side": 1,
+      "message": "This zero is immediately overwritten.",
+      "range": {
+        "startLine": 24,
+        "startChar": 19,
+        "endLine": 24,
+        "endChar": 23
+      },
+      "revId": "e8378052a4009737e1e8dee12717710ae730a0d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9b4ef4b_d117a760",
+        "filename": "platform/ext/target/psoc6/mailbox/mailbox_ipc_intr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-10T19:48:48Z",
+      "side": 1,
+      "message": "This zero is always overwritten.",
+      "range": {
+        "startLine": 41,
+        "startChar": 18,
+        "endLine": 41,
+        "endChar": 24
+      },
+      "revId": "e8378052a4009737e1e8dee12717710ae730a0d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f71e66c7_ca1fa463",
+        "filename": "platform/ext/target/psoc6/mailbox/mailbox_ipc_intr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-10T19:48:48Z",
+      "side": 1,
+      "message": "It looks a little odd to see platform-specific calls above and then this abstraction here.",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "e8378052a4009737e1e8dee12717710ae730a0d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af671e4e_abbb18ac",
+        "filename": "platform/ext/target/psoc6/mailbox/platform_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-10T19:48:48Z",
+      "side": 1,
+      "message": "It probably makes sense to use one of the MAILBOX_* defines from tfm_mailbox.h here (and everywhere else where a raw negative number is returned).",
+      "range": {
+        "startLine": 26,
+        "startChar": 15,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "revId": "e8378052a4009737e1e8dee12717710ae730a0d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09d1175c_025c2235",
+        "filename": "platform/ext/target/psoc6/mailbox/platform_mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-10T19:48:48Z",
+      "side": 1,
+      "message": "\"which\"?\nOr maybe \"The address to write the pointer value to\"?",
+      "range": {
+        "startLine": 35,
+        "startChar": 39,
+        "endLine": 35,
+        "endChar": 44
+      },
+      "revId": "e8378052a4009737e1e8dee12717710ae730a0d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4a3dcc8_4a1fbbe2",
+        "filename": "platform/ext/target/psoc6/mailbox/platform_mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-10T19:48:48Z",
+      "side": 1,
+      "message": "Is this really considered \"in\"?",
+      "range": {
+        "startLine": 35,
+        "startChar": 9,
+        "endLine": 35,
+        "endChar": 13
+      },
+      "revId": "e8378052a4009737e1e8dee12717710ae730a0d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f65b260d_ada6c9f8",
+        "filename": "platform/ext/target/psoc6/mailbox/platform_mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-10T19:48:48Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 45,
+        "startChar": 9,
+        "endLine": 45,
+        "endChar": 13
+      },
+      "revId": "e8378052a4009737e1e8dee12717710ae730a0d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3daf84e_ca86a96f",
+        "filename": "platform/ext/target/psoc6/mailbox/platform_mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-10T19:48:48Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 45,
+        "startChar": 39,
+        "endLine": 45,
+        "endChar": 44
+      },
+      "revId": "e8378052a4009737e1e8dee12717710ae730a0d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1789603b_b479976d",
+        "filename": "platform/ext/target/psoc6/mailbox/platform_mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-10T19:48:48Z",
+      "side": 1,
+      "message": "const?",
+      "range": {
+        "startLine": 60,
+        "startChar": 34,
+        "endLine": 60,
+        "endChar": 40
+      },
+      "revId": "e8378052a4009737e1e8dee12717710ae730a0d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ffd7a07_1a36e97a",
+        "filename": "platform/ext/target/psoc6/mailbox/platform_ns_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-10T19:48:48Z",
+      "side": 1,
+      "message": "Is the typecast needed?",
+      "range": {
+        "startLine": 73,
+        "startChar": 34,
+        "endLine": 73,
+        "endChar": 42
+      },
+      "revId": "e8378052a4009737e1e8dee12717710ae730a0d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d11818ee_60968908",
+        "filename": "platform/ext/target/psoc6/mailbox/platform_spe_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-10T19:48:48Z",
+      "side": 1,
+      "message": "We need to ensure that we call this once, at the right place. I suspect that the right place is earlier than here...",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 15
+      },
+      "revId": "e8378052a4009737e1e8dee12717710ae730a0d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
