@@ -10,6 +10,7 @@
 
 #include <stdint.h>
 #include "psa_protected_storage.h"
+#include "secure_fw/services/secure_storage/nv_counters/sst_nv_counters.h"
 #include "platform/include/tfm_plat_nv_counters.h"
 
 #ifdef __cplusplus
