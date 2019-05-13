@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "39918e01_39e8bc13",
+        "filename": "secure_fw/core/ipc/include/tfm_spm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-05-13T06:53:27Z",
+      "side": 1,
+      "message": "Yes. It should be. Thx",
+      "parentUuid": "36d77629_d41507ad",
+      "range": {
+        "startLine": 82,
+        "startChar": 39,
+        "endLine": 82,
+        "endChar": 62
+      },
+      "revId": "e833dd1f1524ef1e699882a1d001c2bed854f116",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f6304acf_d483eba3",
         "filename": "secure_fw/core/ipc/tfm_svcalls.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-05-10T18:22:12Z",
       "side": 1,
       "message": "Do we need to check the return code?",
+      "range": {
+        "startLine": 669,
+        "startChar": 8,
+        "endLine": 669,
+        "endChar": 33
+      },
+      "revId": "e833dd1f1524ef1e699882a1d001c2bed854f116",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e9530a5_44a8efe3",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-05-13T06:53:27Z",
+      "side": 1,
+      "message": "It is quite difficult for TF-M SPM to handle the return code of RPC/mailbox. If RPC/mailbox returns an error code, actually TF-M SPM cannot do anything else except re-calling the reply() again, since TF-M SPM doesn\u0027t and should not understand the details inside mailbox.\n\nTherefore, I prefer to leave the mailbox error handling to mailbox implementation itself. It can be more flexible for mailbox to determine specific routines, especially the error handling which can be platform specific.\n\nTF-M SPM only assumes that when reply() return, it can continue the handling of other secure tasks.",
+      "parentUuid": "f6304acf_d483eba3",
       "range": {
         "startLine": 669,
         "startChar": 8,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "824499e2_576e30cf",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-05-13T06:53:27Z",
+      "side": 1,
+      "message": "TF-M (implicitly :)) requires that `{}` should be used even if there is only single line statement in the branch.",
+      "parentUuid": "35babb4b_6a765f83",
+      "range": {
+        "startLine": 670,
+        "startChar": 11,
+        "endLine": 670,
+        "endChar": 12
+      },
+      "revId": "e833dd1f1524ef1e699882a1d001c2bed854f116",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "68f9e2cc_2a60f91a",
         "filename": "secure_fw/core/ipc/tfm_thread.c",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2019-05-10T18:22:12Z",
       "side": 1,
       "message": "Do we need to check the return code?",
+      "range": {
+        "startLine": 196,
+        "startChar": 4,
+        "endLine": 196,
+        "endChar": 31
+      },
+      "revId": "e833dd1f1524ef1e699882a1d001c2bed854f116",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51a5f1c2_682d083f",
+        "filename": "secure_fw/core/ipc/tfm_thread.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-05-13T06:53:27Z",
+      "side": 1,
+      "message": "IMO, TF-M SPM doesn\u0027t need to care about the return code of RPC handling operation. The RPC/mailbox shall do the specific error handling. TF-M SPM should be decoupled with the RPC/mailbox operations.",
+      "parentUuid": "68f9e2cc_2a60f91a",
       "range": {
         "startLine": 196,
         "startChar": 4,
