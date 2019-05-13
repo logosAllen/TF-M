@@ -1,5 +1,5 @@
 # Copyright 2017 Linaro Limited
-# Copyright (c) 2018, Arm Limited.
+# Copyright (c) 2018-2019, Arm Limited.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -32,7 +32,8 @@ IMAGE_F = {
 TLV_VALUES = {
         'KEYHASH': 0x01,
         'SHA256' : 0x10,
-        'RSA2048': 0x20, }
+        'RSA2048': 0x20,
+        'RSA3072': 0x23, }
 
 TLV_INFO_SIZE = 4
 TLV_INFO_MAGIC = 0x6907
