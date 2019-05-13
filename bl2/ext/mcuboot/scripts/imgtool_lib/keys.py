@@ -1,5 +1,5 @@
 # Copyright 2017 Linaro Limited
-# Copyright (c) 2017-2018, Arm Limited.
+# Copyright (c) 2017-2019, Arm Limited.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -36,14 +36,20 @@ class RSAPublicKey(univ.Sequence):
             namedtype.NamedType('modulus', univ.Integer()),
             namedtype.NamedType('publicExponent', univ.Integer()))
 
-class RSA2048():
+class RSA2048_3072():
     def __init__(self, key):
-        """Construct an RSA2048 key with the given key data"""
+        """Construct an RSA key with the given key data"""
         self.key = key
 
+    def key_size(self):
+        return self.key.n.bit_length()
+
     @staticmethod
-    def generate():
-        return RSA2048(RSA.generate(2048))
+    def generate(key_size=2048):
+        if key_size == 2048:
+            return RSA2048_3072(RSA.generate(2048))
+        else:
+            return RSA2048_3072(RSA.generate(3072))
 
     def export_private(self, path):
         with open(path, 'wb') as f:
@@ -71,15 +77,21 @@ class RSA2048():
     def sig_type(self):
         """Return the type of this signature (as a string)"""
         if sign_rsa_pss:
-            return "PKCS1_PSS_RSA2048_SHA256"
+             if self.key_size() == 2048:
+                 return "PKCS1_PSS_RSA2048_SHA256"
+             else:
+                 return "PKCS1_PSS_RSA3072_SHA256"
         else:
-            return "PKCS15_RSA2048_SHA256"
+             if self.key_size() == 2048:
+                 return "PKCS15_RSA2048_SHA256"
+             else:
+                 return "PKCS15_RSA3072_SHA256"
 
     def sig_len(self):
-        return 256
+        return 256 if self.key_size() == 2048 else 384
 
     def sig_tlv(self):
-        return "RSA2048"
+        return "RSA2048" if self.key_size() == 2048 else "RSA3072"
 
     def sign(self, payload):
         converted_payload = bytes(payload)
@@ -97,8 +109,9 @@ def load(path):
         pem = f.read()
     try:
         key = RSA.importKey(pem)
-        if key.n.bit_length() != 2048:
-            raise Exception("Unsupported RSA bit length, only 2048 supported")
-        return RSA2048(key)
+        if key.n.bit_length() != 2048 and key.n.bit_length() != 3072:
+            raise Exception("Unsupported RSA bit length, only 2048 and "
+                            "3072 supported")
+        return RSA2048_3072(key)
     except ValueError:
         raise Exception("Unsupported RSA key file")
