@@ -260,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "480bc2d7_e0088bf1",
+        "filename": "secure_fw/core/ipc/tfm_psa_client_call.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-05-13T11:26:14Z",
+      "side": 1,
+      "message": "Sorry. I may misunderstand your point. I guess you are correct.\nIt seems that the first parameter of tfm_memory_check() may be `const void *`.",
+      "parentUuid": "1e7cec64_8f8455ea",
+      "range": {
+        "startLine": 135,
+        "startChar": 29,
+        "endLine": 135,
+        "endChar": 37
+      },
+      "revId": "e7bbebfa548b2bf8e764864330881e3f7b84e583",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "07e38c39_c63e2d2e",
         "filename": "secure_fw/core/ipc/tfm_psa_client_call.c",
         "patchSetId": 1
