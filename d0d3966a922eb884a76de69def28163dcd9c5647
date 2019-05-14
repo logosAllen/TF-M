@@ -1,0 +1,193 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0694c208_ddc4cf70",
+        "filename": "platform/ext/target/mps3/an524/cmsis_drivers/Driver_Flash.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-05-14T13:33:18Z",
+      "side": 1,
+      "message": "Should an else branch be added and return error just like for the other flash operations?",
+      "range": {
+        "startLine": 193,
+        "startChar": 4,
+        "endLine": 193,
+        "endChar": 5
+      },
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d43e7fd4_3b1833a6",
+        "filename": "platform/ext/target/mps3/an524/cmsis_drivers/Driver_Flash.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-05-14T13:33:18Z",
+      "side": 1,
+      "message": "BRAM?",
+      "range": {
+        "startLine": 214,
+        "startChar": 34,
+        "endLine": 214,
+        "endChar": 43
+      },
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5001a4a4_1a591e3b",
+        "filename": "platform/ext/target/mps3/an524/device/include/device_definition.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-05-14T13:33:18Z",
+      "side": 1,
+      "message": "On the Musca platforms there is extern \"C\" declaration in this file. It should probably be here too.",
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "12ad075d_6b1e16f7",
+        "filename": "platform/ext/target/mps3/an524/device/include/platform_irq.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-05-14T13:33:18Z",
+      "side": 1,
+      "message": "The \u0027N\u0027 seems to be unnecessary",
+      "range": {
+        "startLine": 17,
+        "startChar": 27,
+        "endLine": 17,
+        "endChar": 28
+      },
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "27921f23_4069f0da",
+        "filename": "platform/ext/target/mps3/an524/device/include/platform_regs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-05-14T13:33:18Z",
+      "side": 1,
+      "message": "typo (NMI)",
+      "range": {
+        "startLine": 76,
+        "startChar": 47,
+        "endLine": 76,
+        "endChar": 51
+      },
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9c8b7aa_e9910ce5",
+        "filename": "platform/ext/target/mps3/an524/device/include/platform_regs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-05-14T13:33:18Z",
+      "side": 1,
+      "message": "Field name should either be \u0027...stat\u0027 or \u0027...status\u0027 int this structure",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 36
+      },
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff69eb68_07e64862",
+        "filename": "platform/ext/target/mps3/an524/device/include/system_core_init.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-05-14T13:33:18Z",
+      "side": 1,
+      "message": "INIT",
+      "range": {
+        "startLine": 17,
+        "startChar": 22,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d87f933_66745a45",
+        "filename": "platform/ext/target/mps3/an524/device/source/armclang/mps3_an524_s.sct",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-05-14T13:33:18Z",
+      "side": 1,
+      "message": "sct files are now auto-generated (just like ld files). Please add template file, and include it in tfm_generated_file_list.yaml.",
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90d8e3b5_76bc7bbf",
+        "filename": "platform/ext/target/mps3/an524/tfm_peripherals_def.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-05-14T13:33:18Z",
+      "side": 1,
+      "message": "On the Musca platforms there is extern \"C\" declaration in this file. It should probably be here too.",
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
