@@ -137,7 +137,7 @@ int32_t tfm_rpc_service_reply(void *buf, uint32_t size, uint32_t reply,
 }
 
 
-int32_t tfm_rpc_service_process(void *buf, size_t size)
+int32_t tfm_rpc_service_process(void *buf, uint32_t size)
 {
     uint32_t in_len, out_len;
     psa_invec invecs[PSA_MAX_IOVEC];

@@ -11,6 +11,9 @@
 #reference twincpu platform has M0plus on secure side
 include("Common/CpuM0p")
 
+set(TWIN_CPU On)
+add_definitions(-DTWIN_CPU=1)
+
 set(PLATFORM_DIR ${CMAKE_CURRENT_LIST_DIR})
 
 #Specify the location of platform specific build dependencies.
