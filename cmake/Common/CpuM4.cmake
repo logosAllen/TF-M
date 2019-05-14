@@ -6,5 +6,6 @@
 #-------------------------------------------------------------------------------
 
 #This file gathers Cortex-M0p specific settings which control the build system.
+set(ARM_CPU_ARCHITECTURE "ARMv7-M")
 
 set(ARM_CPU_TYPE "Cortex-M4")
