@@ -11,6 +11,12 @@
 #include "secure_fw/core/tfm_secure_api.h"
 #include "secure_fw/include/tfm_spm_services_api.h"
 
+/*
+ * FixMe: There will be one build error in gcc v6.3.1 if the
+ * TFM_SP_PLATFORM_BSS section is zero byte. Add one global variable here
+ * to solve this issue temporarily.
+ */
+uint32_t temp = 0;
 enum tfm_platform_err_t platform_sp_init(void)
 {
     /* Nothing to be done */
