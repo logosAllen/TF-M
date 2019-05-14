@@ -25,7 +25,6 @@
 MEMORY
 {
   FLASH    (rx)  : ORIGIN = BL2_CODE_START, LENGTH = BL2_CODE_SIZE
-  CODE_RAM (rx)  : ORIGIN = BL2_CODE_SRAM_EXEC_BASE, LENGTH = BL2_CODE_SIZE
   RAM      (rwx) : ORIGIN = BL2_DATA_START, LENGTH = BL2_DATA_SIZE
 }
 
@@ -84,7 +83,7 @@ SECTIONS
 
         KEEP(*(.eh_frame*))
         . = ALIGN(4); /* This alignment is needed to make the section size 4 bytes aligned */
-    } > CODE_RAM AT > FLASH
+    } > FLASH
 
     /* Create same symbols that armclang does so that in the c files
      * we do not have to deal with the compiler type

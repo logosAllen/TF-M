@@ -167,7 +167,9 @@ int main(void)
 
     tfm_spm_partition_set_state(TFM_SP_CORE_ID, SPM_PARTITION_STATE_RUNNING);
 
-    extern uint32_t Image$$ARM_LIB_STACK$$ZI$$Base[];
+// AINH TBD: PSPLIM is a ARM-v8 feature
+
+//    extern uint32_t Image$$ARM_LIB_STACK$$ZI$$Base[];
 //    uint32_t psp_stack_bottom = (uint32_t)Image$$ARM_LIB_STACK$$ZI$$Base;
 
 //    __set_PSPLIM(psp_stack_bottom);
