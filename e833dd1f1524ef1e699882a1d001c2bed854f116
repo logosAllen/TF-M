@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "613863e8_8721bac7",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-14T18:07:43Z",
+      "side": 1,
+      "message": "Worth looking into getting rid of the return code altogether then.",
+      "parentUuid": "5e9530a5_44a8efe3",
+      "range": {
+        "startLine": 669,
+        "startChar": 8,
+        "endLine": 669,
+        "endChar": 33
+      },
+      "revId": "e833dd1f1524ef1e699882a1d001c2bed854f116",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "35babb4b_6a765f83",
         "filename": "secure_fw/core/ipc/tfm_svcalls.c",
         "patchSetId": 1
@@ -143,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "a2980d49_a68634f8",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-14T18:07:43Z",
+      "side": 1,
+      "message": "Ok, I guess. I understand the rationale for that, but when combined with #ifdefs, it gets ugly.",
+      "parentUuid": "824499e2_576e30cf",
+      "range": {
+        "startLine": 670,
+        "startChar": 11,
+        "endLine": 670,
+        "endChar": 12
+      },
+      "revId": "e833dd1f1524ef1e699882a1d001c2bed854f116",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "68f9e2cc_2a60f91a",
         "filename": "secure_fw/core/ipc/tfm_thread.c",
         "patchSetId": 1
@@ -178,6 +226,30 @@
       "side": 1,
       "message": "IMO, TF-M SPM doesn\u0027t need to care about the return code of RPC handling operation. The RPC/mailbox shall do the specific error handling. TF-M SPM should be decoupled with the RPC/mailbox operations.",
       "parentUuid": "68f9e2cc_2a60f91a",
+      "range": {
+        "startLine": 196,
+        "startChar": 4,
+        "endLine": 196,
+        "endChar": 31
+      },
+      "revId": "e833dd1f1524ef1e699882a1d001c2bed854f116",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a37c08dc_48e57fe2",
+        "filename": "secure_fw/core/ipc/tfm_thread.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-14T18:07:43Z",
+      "side": 1,
+      "message": "Maybe tfm_rpc_client_call_handler() should return void, then?",
+      "parentUuid": "51a5f1c2_682d083f",
       "range": {
         "startLine": 196,
         "startChar": 4,
