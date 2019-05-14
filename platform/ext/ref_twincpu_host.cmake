@@ -11,6 +11,9 @@
 #reference twincpu platform has M4 on host side
 include("Common/CpuM4")
 
+set(TWIN_CPU On)
+add_definitions(-DTWIN_CPU=1)
+
 set(PLATFORM_DIR ${CMAKE_CURRENT_LIST_DIR})
 
 #Specify the location of platform specific build dependencies.
@@ -20,7 +23,7 @@ if(COMPILER STREQUAL "ARMCLANG")
     set (NS_SCATTER_FILE_NAME  "${PLATFORM_DIR}/target/ref_twincpu/Device/Source/armclang/ref_twincpu_ns.sct")
     if (DEFINED CMSIS_5_DIR)
       # not all project defines CMSIS_5_DIR, only the ones that use it.
-      set (RTX_LIB_PATH "${CMSIS_5_DIR}/CMSIS/RTOS2/RTX/Library/ARM/RTX_CM4F.lib")
+      set (RTX_LIB_PATH "${CMSIS_5_DIR}/CMSIS/RTOS2/RTX/Library/ARM/RTX_CM3.lib")
     endif()
 elseif(COMPILER STREQUAL "GNUARM")
     set (BL2_SCATTER_FILE_NAME "${PLATFORM_DIR}/target/ref_twincpu/Device/Source/gcc/ref_twincpu_bl2.ld")
@@ -28,7 +31,7 @@ elseif(COMPILER STREQUAL "GNUARM")
     set (NS_SCATTER_FILE_NAME  "${PLATFORM_DIR}/target/ref_twincpu/Device/Source/gcc/ref_twincpu_ns.ld")
     if (DEFINED CMSIS_5_DIR)
       # not all project defines CMSIS_5_DIR, only the ones that use it.
-      set (RTX_LIB_PATH "${CMSIS_5_DIR}/CMSIS/RTOS2/RTX/Library/GCC/libRTX_CM4F.a")
+      set (RTX_LIB_PATH "${CMSIS_5_DIR}/CMSIS/RTOS2/RTX/Library/GCC/libRTX_CM3.a")
     endif()
 else()
     message(FATAL_ERROR "No startup file is available for compiler '${CMAKE_C_COMPILER_ID}'.")

@@ -123,7 +123,12 @@ endfunction()
 
 function(compiler_set_cmse_output TARGET FILE_PATH)
 	#Note: the space before the option is important!
-	set_property(TARGET ${TARGET} APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--cmse-implib,--out-implib=${FILE_PATH}")
+	if("${TWIN_CPU}" STREQUAL "On")
+		message (STATUS "TWIN_CPU is ${TWIN_CPU}, not using s_veneer.o")
+		set_property(TARGET ${TARGET} APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--cmse-implib")
+	else()
+		set_property(TARGET ${TARGET} APPEND_STRING PROPERTY LINK_FLAGS " -Wl,--cmse-implib,--out-implib=${FILE_PATH}")
+	endif()
 	#Tell cmake cmse output is a generated object file.
 	SET_SOURCE_FILES_PROPERTIES("${FILE_PATH}" PROPERTIES EXTERNAL_OBJECT true GENERATED true)
 	#Tell cmake cmse output shall be removed by clean target.
