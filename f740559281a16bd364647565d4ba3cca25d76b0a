@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "efb61d79_04d760d0",
+        "filename": "docs/design_documents/drafts/enum_implicit_casting.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-05-15T12:14:44Z",
+      "side": 1,
+      "message": "It is not clear to me what priority means here. Should this be size?",
+      "range": {
+        "startLine": 125,
+        "startChar": 63,
+        "endLine": 125,
+        "endChar": 71
+      },
+      "revId": "f740559281a16bd364647565d4ba3cca25d76b0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bd9b55d_fee47e64",
+        "filename": "docs/design_documents/drafts/enum_implicit_casting.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-05-15T12:14:44Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused here. This suggests as if strategy 0 would have high impact on performance while it should be similar to strategy 1.",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 78
+      },
+      "revId": "f740559281a16bd364647565d4ba3cca25d76b0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
