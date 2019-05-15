@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "acf8552a_3fcece14",
+        "filename": "platform/ext/target/mps3/an524/cmsis_drivers/Driver_Flash.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-05-15T08:11:36Z",
+      "side": 1,
+      "message": "No, else condition should just fall through.",
+      "parentUuid": "0694c208_ddc4cf70",
+      "range": {
+        "startLine": 193,
+        "startChar": 4,
+        "endLine": 193,
+        "endChar": 5
+      },
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d43e7fd4_3b1833a6",
         "filename": "platform/ext/target/mps3/an524/cmsis_drivers/Driver_Flash.c",
         "patchSetId": 2
@@ -65,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "f3601437_7a933d19",
+        "filename": "platform/ext/target/mps3/an524/device/include/device_definition.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-05-15T08:11:36Z",
+      "side": 1,
+      "message": "I think so.",
+      "parentUuid": "5001a4a4_1a591e3b",
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12ad075d_6b1e16f7",
         "filename": "platform/ext/target/mps3/an524/device/include/platform_irq.h",
         "patchSetId": 2
@@ -85,6 +127,30 @@
       "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f10068b7_90eec689",
+        "filename": "platform/ext/target/mps3/an524/device/include/platform_irq.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-05-15T08:11:36Z",
+      "side": 1,
+      "message": "No, will remove.",
+      "parentUuid": "12ad075d_6b1e16f7",
+      "range": {
+        "startLine": 17,
+        "startChar": 27,
+        "endLine": 17,
+        "endChar": 28
+      },
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     },
     {
       "key": {
@@ -111,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "0007d807_19e28e46",
+        "filename": "platform/ext/target/mps3/an524/device/include/platform_regs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-05-15T08:11:36Z",
+      "side": 1,
+      "message": "Oops, will update.",
+      "parentUuid": "27921f23_4069f0da",
+      "range": {
+        "startLine": 76,
+        "startChar": 47,
+        "endLine": 76,
+        "endChar": 51
+      },
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d9c8b7aa_e9910ce5",
         "filename": "platform/ext/target/mps3/an524/device/include/platform_regs.h",
         "patchSetId": 2
@@ -131,6 +221,30 @@
       "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7aeaa6fb_452f560b",
+        "filename": "platform/ext/target/mps3/an524/device/include/platform_regs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-05-15T08:11:36Z",
+      "side": 1,
+      "message": "These names are from the SSE-200 spec.\nBut checked with other platforms, they are unified to \"stat\".\nSo will change.",
+      "parentUuid": "d9c8b7aa_e9910ce5",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 36
+      },
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     },
     {
       "key": {
@@ -171,6 +285,24 @@
       "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c7ae75f_18f2bd23",
+        "filename": "platform/ext/target/mps3/an524/device/source/armclang/mps3_an524_s.sct",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-05-15T08:11:36Z",
+      "side": 1,
+      "message": "Got it.",
+      "parentUuid": "2d87f933_66745a45",
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     },
     {
       "key": {
