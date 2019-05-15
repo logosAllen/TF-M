@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "a4a4425e_5db450ae",
+        "filename": "interface/include/tfm_mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-05-15T05:47:55Z",
+      "side": 1,
+      "message": "Actually, it is vague so far.\n\nThe design and implementation in TF-M to support non-secure task isolation is not finalized yet. It quite relies on the implementation in NSPE and specific use case. I guess there will be more discussion and clarification around this with NSPE application and RTOS.\n\nI edit the comment as \"Optional client ID of the non-secure caller. It is required to identify the non-secure task when NSPE OS enforces non-secure task isolation.\"\n\nI\u0027m not sure if it *should* be ignored when non-secure task isolation is *not* required. Besides, we actually don\u0027t know the exact definition of `non-secure task isolation` in NSPE context. Thus, I prefer to leave a little margin in the description to avoid conflict with the implementation if it varies.",
+      "parentUuid": "9efd4e4d_29e2993f",
+      "range": {
+        "startLine": 50,
+        "startChar": 43,
+        "endLine": 50,
+        "endChar": 51
+      },
+      "revId": "8892c7f0a4463b8f03ceefbd5fdaf8d75e618a1e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "859452fd_72b002ec",
         "filename": "interface/include/tfm_ns_mailbox.h",
         "patchSetId": 1
