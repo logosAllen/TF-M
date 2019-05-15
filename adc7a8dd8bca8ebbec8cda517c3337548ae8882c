@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9d03a531_37310670",
+        "filename": "docs/design_documents/drafts/tfm_crypto_design.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-05-15T09:36:22Z",
+      "side": 1,
+      "message": "This header is part of the recommendation made by Gyorgy for the design document. Author and contact here should involve the main author of the proposal, but I think if there are other significant contributions we can have more than one :Author: field",
+      "parentUuid": "46d89ac1_93b608ee",
+      "revId": "adc7a8dd8bca8ebbec8cda517c3337548ae8882c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e5e7ad37_cef8a55d",
         "filename": "docs/design_documents/drafts/tfm_crypto_design.rst",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2019-05-15T03:35:54Z",
       "side": 1,
       "message": "The output of the table is not quite good in the browser. Could you consider to reduce the description length? Or split the row into two. e.g. CMake and headers can be split to CMake and Header two rows.",
+      "revId": "adc7a8dd8bca8ebbec8cda517c3337548ae8882c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e21ea9d6_880a6ca2",
+        "filename": "docs/design_documents/drafts/tfm_crypto_design.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-05-15T09:36:22Z",
+      "side": 1,
+      "message": "This proposal has a format which is meant to be reviewed in the HTML render or checked out in a text editor, I understand that looking at this as raw format from the browser is not pleasant but unfortunately I don\u0027t think there are alternatives. Splitting lines to accomodate the constraint of the browser visualisation I think could lead to the introduction of artifacts in the rendered output as well.",
+      "parentUuid": "e5e7ad37_cef8a55d",
       "revId": "adc7a8dd8bca8ebbec8cda517c3337548ae8882c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "ee2272b7_9b0f469e",
+        "filename": "docs/design_documents/drafts/tfm_crypto_design.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-05-15T09:36:22Z",
+      "side": 1,
+      "message": "MBEDTLS_PSA_CRYPTO_SPM is a configuration option of the Mbed Crypto library, not for the TF-M Crypto service, so this is the reason why this is not listed in the configuration options listed below. The service design is based on this option being always defined when building Mbed Crypto, and is not left open for choice like the options in the configuration below.\n\nIn Mbed Crypto, the symbols which are defined by the PSA Crypto API interface (i.e. function names, etc) are defined \"PSA API\" symbols here for short. With this option, when building the Mbed Crypto library, we can define a prefix to add to these \"PSA API\" symbols in Mbed Crypto, to avoid symbols collision during linking. This prefix applies only to the \"PSA API\" symbols and not to all public Mbed Crypto symbols in the library.\n\nI will change the \"Mbed Crypto\" below to \"PSA API\" symbols to make this clearer.",
+      "parentUuid": "cd2f1b85_a5ad3954",
+      "range": {
+        "startLine": 95,
+        "startChar": 44,
+        "endLine": 95,
+        "endChar": 66
+      },
+      "revId": "adc7a8dd8bca8ebbec8cda517c3337548ae8882c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "58859ddc_92d5d748",
         "filename": "docs/design_documents/drafts/tfm_crypto_design.rst",
         "patchSetId": 2
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "e86c05f8_dff8de7d",
+        "filename": "docs/design_documents/drafts/tfm_crypto_design.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-05-15T09:36:22Z",
+      "side": 1,
+      "message": "The dotted line in this context means that Mbed Crypto here is used as a library which is linked to the TF-M crypto service. I will add a line to clarify the reason.",
+      "parentUuid": "58859ddc_92d5d748",
+      "revId": "adc7a8dd8bca8ebbec8cda517c3337548ae8882c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "22f176c0_dcb0730f",
         "filename": "docs/design_documents/drafts/tfm_crypto_design.rst",
         "patchSetId": 2
@@ -87,6 +165,24 @@
       "writtenOn": "2019-05-15T03:35:54Z",
       "side": 1,
       "message": "Do you have the details about what we have done in crypto module? E.g. the interactions between alloc module and service module (API, flow, ...), the details of \"init\" module and etc.",
+      "revId": "adc7a8dd8bca8ebbec8cda517c3337548ae8882c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37528888_33a54b38",
+        "filename": "docs/design_documents/drafts/tfm_crypto_design.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-05-15T09:36:22Z",
+      "side": 1,
+      "message": "I can add a section related to the main API\u0027s  of the Init and Alloc modules. I don\u0027t think there is much gain in adding details for the API\u0027s of each module as most of them are a thin layer which handles the function call to the respective PSA Crypto API exposed by Mbed Crypto.",
+      "parentUuid": "22f176c0_dcb0730f",
       "revId": "adc7a8dd8bca8ebbec8cda517c3337548ae8882c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
