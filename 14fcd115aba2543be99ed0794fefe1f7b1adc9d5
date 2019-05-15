@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "ba0cbcc9_2b97985e",
+        "filename": "secure_fw/core/ipc/tfm_spe_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-05-15T05:51:04Z",
+      "side": 1,
+      "message": "I would prefer to keep the return code in mailbox_*() level function. It can be helpful in debugging and error handling in mailbox layer.",
+      "parentUuid": "132fa2b6_e7c3adb5",
+      "range": {
+        "startLine": 325,
+        "startChar": 4,
+        "endLine": 325,
+        "endChar": 26
+      },
+      "revId": "14fcd115aba2543be99ed0794fefe1f7b1adc9d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "619d739a_75e49ea3",
         "filename": "secure_fw/core/ipc/tfm_spe_mailbox.c",
         "patchSetId": 1
