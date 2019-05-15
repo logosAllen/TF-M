@@ -178,6 +178,24 @@
     },
     {
       "key": {
+        "uuid": "93f20b59_4e6c0e04",
+        "filename": "platform/ext/target/psoc6/partition/flash_layout.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-05-15T05:46:01Z",
+      "side": 1,
+      "message": "Yes. I tried with updated version and the stdio can be successfully built and run right now.\nThx a lot",
+      "parentUuid": "9dbc77da_f7c8e919",
+      "revId": "a239fc587ad5f9447aae4acade10e553de460ace",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b305473_3540cf00",
         "filename": "platform/ext/target/psoc6/target_cfg.c",
         "patchSetId": 7
