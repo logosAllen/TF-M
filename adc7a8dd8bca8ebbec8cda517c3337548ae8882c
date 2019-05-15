@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46d89ac1_93b608ee",
+        "filename": "docs/design_documents/drafts/tfm_crypto_design.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2019-05-15T03:35:54Z",
+      "side": 1,
+      "message": "(please ignore this comment if we have defined the standard header format of the document)\nDo we have the requirement to have the (initial) author name and email address in the document?\nWe can find the author and email anyway in the commit message.\n(If other guys contribute this document, add all the names in the list?)",
+      "revId": "adc7a8dd8bca8ebbec8cda517c3337548ae8882c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5e7ad37_cef8a55d",
+        "filename": "docs/design_documents/drafts/tfm_crypto_design.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2019-05-15T03:35:54Z",
+      "side": 1,
+      "message": "The output of the table is not quite good in the browser. Could you consider to reduce the description length? Or split the row into two. e.g. CMake and headers can be split to CMake and Header two rows.",
+      "revId": "adc7a8dd8bca8ebbec8cda517c3337548ae8882c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd2f1b85_a5ad3954",
+        "filename": "docs/design_documents/drafts/tfm_crypto_design.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2019-05-15T03:35:54Z",
+      "side": 1,
+      "message": "* Don\u0027t quite understand the purpose of this option. It\u0027s said that this option is to add a prefix to \"PSA API\" symbols but the example below saying \"Mbed Crypto\" symbols. So it\u0027s to add PSA API or Mbed Crypto symbols (or two separate options)?\n* I can see you listed the configurations in next section which is very useful. But this option is not there. Can you add this and all the config option flags to that section?",
+      "range": {
+        "startLine": 95,
+        "startChar": 44,
+        "endLine": 95,
+        "endChar": 66
+      },
+      "revId": "adc7a8dd8bca8ebbec8cda517c3337548ae8882c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58859ddc_92d5d748",
+        "filename": "docs/design_documents/drafts/tfm_crypto_design.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2019-05-15T03:35:54Z",
+      "side": 1,
+      "message": "The \"service modules\" and \"Mbed Crypto\" are connected with a dotted line. What is the reason for that?",
+      "revId": "adc7a8dd8bca8ebbec8cda517c3337548ae8882c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22f176c0_dcb0730f",
+        "filename": "docs/design_documents/drafts/tfm_crypto_design.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2019-05-15T03:35:54Z",
+      "side": 1,
+      "message": "Do you have the details about what we have done in crypto module? E.g. the interactions between alloc module and service module (API, flow, ...), the details of \"init\" module and etc.",
+      "revId": "adc7a8dd8bca8ebbec8cda517c3337548ae8882c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
