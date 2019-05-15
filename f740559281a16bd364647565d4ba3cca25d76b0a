@@ -45,6 +45,30 @@
       "revId": "f740559281a16bd364647565d4ba3cca25d76b0a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8077620_266a97da",
+        "filename": "docs/design_documents/drafts/enum_implicit_casting.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-05-15T12:59:49Z",
+      "side": 1,
+      "message": "Sorry, I used a bad syntax for this sentence which makes it hard to read. I also said it is strategy 0 instead of strategy 1. Will reformulate to:\n\"Whenever possible, strategy 1 will be applied to remove implicit casting related with those enumerations but dynamic conversions will be used if the first option would create too much change in the code base.\"",
+      "parentUuid": "0bd9b55d_fee47e64",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 78
+      },
+      "revId": "f740559281a16bd364647565d4ba3cca25d76b0a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
