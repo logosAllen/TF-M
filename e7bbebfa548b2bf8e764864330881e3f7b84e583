@@ -332,6 +332,30 @@
     },
     {
       "key": {
+        "uuid": "0687fb34_fba7d433",
+        "filename": "secure_fw/core/ipc/tfm_psa_client_call.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-15T16:27:21Z",
+      "side": 1,
+      "message": "That works. Thanks.",
+      "parentUuid": "2de6bb81_606d2382",
+      "range": {
+        "startLine": 135,
+        "startChar": 29,
+        "endLine": 135,
+        "endChar": 37
+      },
+      "revId": "e7bbebfa548b2bf8e764864330881e3f7b84e583",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "07e38c39_c63e2d2e",
         "filename": "secure_fw/core/ipc/tfm_psa_client_call.c",
         "patchSetId": 1
@@ -439,6 +463,30 @@
       "side": 1,
       "message": "I agree that many other expressions would be better than current comment.\nThe only advantage of this comment is that, it is copied from PSA Firmware Framework. I\u0027d like to keep current comment to be aligned with PSA FF spec.",
       "parentUuid": "34d624bd_069d0e6f",
+      "range": {
+        "startLine": 176,
+        "startChar": 61,
+        "endLine": 177,
+        "endChar": 20
+      },
+      "revId": "e7bbebfa548b2bf8e764864330881e3f7b84e583",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a47954c_c103e799",
+        "filename": "secure_fw/core/ipc/tfm_psa_client_call.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-15T16:27:21Z",
+      "side": 1,
+      "message": "Makes sense.",
+      "parentUuid": "9554cd53_ea8f4437",
       "range": {
         "startLine": 176,
         "startChar": 61,
