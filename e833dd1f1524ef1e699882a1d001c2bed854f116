@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "8eabf91c_0516a18c",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-05-15T04:40:14Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "613863e8_8721bac7",
+      "range": {
+        "startLine": 669,
+        "startChar": 8,
+        "endLine": 669,
+        "endChar": 33
+      },
+      "revId": "e833dd1f1524ef1e699882a1d001c2bed854f116",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "35babb4b_6a765f83",
         "filename": "secure_fw/core/ipc/tfm_svcalls.c",
         "patchSetId": 1
@@ -191,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "efe8667a_6901eacf",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-05-15T04:40:14Z",
+      "side": 1,
+      "message": "It is more than ugly actually. I can discuss with someone to see if we can get it better.",
+      "parentUuid": "a2980d49_a68634f8",
+      "range": {
+        "startLine": 670,
+        "startChar": 11,
+        "endLine": 670,
+        "endChar": 12
+      },
+      "revId": "e833dd1f1524ef1e699882a1d001c2bed854f116",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "68f9e2cc_2a60f91a",
         "filename": "secure_fw/core/ipc/tfm_thread.c",
         "patchSetId": 1
@@ -250,6 +298,30 @@
       "side": 1,
       "message": "Maybe tfm_rpc_client_call_handler() should return void, then?",
       "parentUuid": "51a5f1c2_682d083f",
+      "range": {
+        "startLine": 196,
+        "startChar": 4,
+        "endLine": 196,
+        "endChar": 31
+      },
+      "revId": "e833dd1f1524ef1e699882a1d001c2bed854f116",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01a0b4d6_aa967d69",
+        "filename": "secure_fw/core/ipc/tfm_thread.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-05-15T04:40:14Z",
+      "side": 1,
+      "message": "Yes. It sounds more reasonable.",
+      "parentUuid": "a37c08dc_48e57fe2",
       "range": {
         "startLine": 196,
         "startChar": 4,
