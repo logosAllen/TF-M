@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bc7925d_11f68fa0",
+        "filename": "docs/design_documents/drafts/enum_implicit_casting.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-15T15:49:50Z",
+      "side": 1,
+      "message": "This bit doesn\u0027t seem relevant to this doc, could end the quote at the previous sentence",
+      "range": {
+        "startLine": 43,
+        "startChar": 16,
+        "endLine": 44,
+        "endChar": 51
+      },
+      "revId": "11fce06817a43c03f665cc1de3aba46f9b44a126",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5a30dd0_8b74d6ba",
+        "filename": "docs/design_documents/drafts/enum_implicit_casting.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-15T15:49:50Z",
+      "side": 1,
+      "message": "won\u0027t it always fit in anything as big or bigger than int anyway?",
+      "range": {
+        "startLine": 106,
+        "startChar": 6,
+        "endLine": 106,
+        "endChar": 67
+      },
+      "revId": "11fce06817a43c03f665cc1de3aba46f9b44a126",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "900449d7_a91207f7",
+        "filename": "docs/design_documents/drafts/enum_implicit_casting.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-15T15:49:50Z",
+      "side": 1,
+      "message": "IMO these should all be replaced with psa_status_t anyway, maybe it\u0027s better to make that a task to do rather than add conversion code now that might end up being deleted later anyway",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 29
+      },
+      "revId": "11fce06817a43c03f665cc1de3aba46f9b44a126",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "474e0fe4_9bae7ebc",
+        "filename": "docs/design_documents/drafts/enum_implicit_casting.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-15T15:49:50Z",
+      "side": 1,
+      "message": "an",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 174,
+        "endChar": 3
+      },
+      "revId": "11fce06817a43c03f665cc1de3aba46f9b44a126",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
