@@ -341,7 +341,15 @@ SECTIONS
 
     .{{manifest.manifest.name}}_STACK : ALIGN(128)
     {
+    {% if manifest.manifest.tfm_partition_ipc %}
+#if defined (TFM_PSA_API) || (TFM_LVL == 3)
         . += {{manifest.manifest.stack_size}};
+#endif
+    {% else %}
+#if TFM_LVL == 3
+        . += {{manifest.manifest.stack_size}};
+#endif
+    {% endif %}
     } > RAM
     Image$${{manifest.manifest.name}}_STACK$$ZI$$Base = ADDR(.{{manifest.manifest.name}}_STACK);
     Image$${{manifest.manifest.name}}_STACK$$ZI$$Limit = ADDR(.{{manifest.manifest.name}}_STACK) + SIZEOF(.{{manifest.manifest.name}}_STACK);
