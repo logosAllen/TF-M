@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8085fb85_7d07b172",
+        "filename": "platform/include/tfm_plat_nv_counters.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-16T09:54:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1a82f13_172b1cdc",
+      "range": {
+        "startLine": 16,
+        "startChar": 62,
+        "endLine": 16,
+        "endChar": 72
+      },
+      "revId": "c3bdc3e381137bc87285189d1a3aa5e8bcfa96ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "334728e7_d41ec1f0",
         "filename": "platform/include/tfm_plat_nv_counters.h",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "89978583_ba986022",
+        "filename": "platform/include/tfm_plat_nv_counters.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-16T09:54:13Z",
+      "side": 1,
+      "message": "I\u0027ve updated the dummy NV counter implementation\u0027s note at the beginning of the files.",
+      "parentUuid": "334728e7_d41ec1f0",
+      "range": {
+        "startLine": 19,
+        "startChar": 9,
+        "endLine": 21,
+        "endChar": 32
+      },
+      "revId": "c3bdc3e381137bc87285189d1a3aa5e8bcfa96ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "724d204c_293d00bb",
         "filename": "platform/include/tfm_plat_nv_counters.h",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2019-05-14T15:57:33Z",
       "side": 1,
       "message": "I don\u0027t think this is right, because some implementations might have a hardware counter range much smaller than 0 to UINT32_MAX. It needs to be specified which error will be returned if the counter value supplied is greater than the max hardware value (even if that error can never occur in any of our implementations).",
+      "range": {
+        "startLine": 79,
+        "startChar": 65,
+        "endLine": 80,
+        "endChar": 61
+      },
+      "revId": "c3bdc3e381137bc87285189d1a3aa5e8bcfa96ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "918b7a0a_01e1f24b",
+        "filename": "platform/include/tfm_plat_nv_counters.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-16T09:54:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "724d204c_293d00bb",
       "range": {
         "startLine": 79,
         "startChar": 65,
