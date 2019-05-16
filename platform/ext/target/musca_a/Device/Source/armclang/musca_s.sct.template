@@ -190,7 +190,19 @@ LR_CODE S_CODE_START {
     {% endif %}
     }
 
+    {% if manifest.manifest.tfm_partition_ipc %}
+#if defined (TFM_PSA_API) || (TFM_LVL == 3)
     {{manifest.manifest.name}}_STACK +0 ALIGN 128 EMPTY {{manifest.manifest.stack_size}} {
+#else
+    {{manifest.manifest.name}}_STACK +0 ALIGN 128 EMPTY 0 {
+#endif
+    {% else %}
+#if TFM_LVL == 3
+    {{manifest.manifest.name}}_STACK +0 ALIGN 128 EMPTY {{manifest.manifest.stack_size}} {
+#else
+    {{manifest.manifest.name}}_STACK +0 ALIGN 128 EMPTY 0 {
+#endif
+    {% endif %}
     }
     {% if manifest.attr.conditional %}
 #endif /* {{manifest.attr.conditional}} */
@@ -231,7 +243,19 @@ LR_CODE S_CODE_START {
     {% endif %}
     }
 
+    {% if manifest.manifest.tfm_partition_ipc %}
+#if defined (TFM_PSA_API) || (TFM_LVL == 3)
     {{manifest.manifest.name}}_STACK +0 ALIGN 128 EMPTY {{manifest.manifest.stack_size}} {
+#else
+    {{manifest.manifest.name}}_STACK +0 ALIGN 128 EMPTY 0 {
+#endif
+    {% else %}
+#if TFM_LVL == 3
+    {{manifest.manifest.name}}_STACK +0 ALIGN 128 EMPTY {{manifest.manifest.stack_size}} {
+#else
+    {{manifest.manifest.name}}_STACK +0 ALIGN 128 EMPTY 0 {
+#endif
+    {% endif %}
     }
     {% if manifest.attr.conditional %}
 #endif /* {{manifest.attr.conditional}} */
