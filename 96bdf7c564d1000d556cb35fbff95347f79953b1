@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fe0b9a02_8afe640a",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-16T09:54:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d40c035_426081b8",
+      "range": {
+        "startLine": 88,
+        "startChar": 7,
+        "endLine": 88,
+        "endChar": 62
+      },
+      "revId": "96bdf7c564d1000d556cb35fbff95347f79953b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1101e21a_506f2545",
         "filename": "bl2/ext/mcuboot/bl2_main.c",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2019-05-15T08:35:25Z",
       "side": 1,
       "message": "What about use REGION_DECLARE() to replace it? And suggest move it to the front of this file.",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 51
+      },
+      "revId": "96bdf7c564d1000d556cb35fbff95347f79953b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f62cb78f_235571e1",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-16T09:54:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1101e21a_506f2545",
       "range": {
         "startLine": 103,
         "startChar": 4,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f07ec449_1ce36197",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-16T09:54:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3f72e21_a67e8e03",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 29
+      },
+      "revId": "96bdf7c564d1000d556cb35fbff95347f79953b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8fbc8c03_4e4a66ad",
         "filename": "platform/ext/target/musca_b1/Device/Source/gcc/musca_bl2.ld",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2019-05-15T08:35:25Z",
       "side": 1,
       "message": "Just a little question not related to this patch:\nIn ARGCLANG, there is \u0027ARM_LIB_STACK_MSP\u0027 used for MSP, \u0027ARM_LIB_STACK\u0027 is used for PSP. It is not issues currently, but please to check it if can will cause some potential issue.",
+      "range": {
+        "startLine": 174,
+        "startChar": 11,
+        "endLine": 174,
+        "endChar": 24
+      },
+      "revId": "96bdf7c564d1000d556cb35fbff95347f79953b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "32275b54_08118ae7",
+        "filename": "platform/ext/target/musca_b1/Device/Source/gcc/musca_bl2.ld",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-16T09:54:32Z",
+      "side": 1,
+      "message": "In the bl2\u0027s scatter files (ARMCLANG) we use \"ARM_LIB_STACK\". \"ARM_LIB_STACK_MSP\" is used in the s/ns scatter files only. I don\u0027t think this could cause any problem.",
+      "parentUuid": "8fbc8c03_4e4a66ad",
       "range": {
         "startLine": 174,
         "startChar": 11,
