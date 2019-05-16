@@ -22,6 +22,30 @@
       "revId": "ce9a96332cca1f404d35cc4630555705196a266f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ef1aa16e_e758f212",
+        "filename": "ConfigPsaApiTestIPCTfmLevel2.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-05-16T10:15:52Z",
+      "side": 1,
+      "message": "That\u0027s OK, AN519 is not explicitly supported in the targets from which we can run psa-arch-tests.",
+      "parentUuid": "1d2f284c_a9c614a7",
+      "range": {
+        "startLine": 12,
+        "startChar": 15,
+        "endLine": 12,
+        "endChar": 30
+      },
+      "revId": "ce9a96332cca1f404d35cc4630555705196a266f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
