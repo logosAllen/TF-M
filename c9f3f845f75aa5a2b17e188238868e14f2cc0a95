@@ -22,6 +22,30 @@
       "revId": "c9f3f845f75aa5a2b17e188238868e14f2cc0a95",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e03b687b_f1aa08bd",
+        "filename": "platform/include/tfm_plat_nv_counters.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-16T10:39:26Z",
+      "side": 1,
+      "message": "I wanted to say something like: \"if x happens then err_1 or if y happens then in that case err_2 is returned\". It would be a valid sentence in Hungarian but it may sounds odd in English.\nYou know English better. ;)",
+      "parentUuid": "67c9e29f_0431e51f",
+      "range": {
+        "startLine": 84,
+        "startChar": 70,
+        "endLine": 85,
+        "endChar": 38
+      },
+      "revId": "c9f3f845f75aa5a2b17e188238868e14f2cc0a95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
