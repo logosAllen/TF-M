@@ -46,6 +46,30 @@
       "revId": "c9f3f845f75aa5a2b17e188238868e14f2cc0a95",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "537a5832_c952f49b",
+        "filename": "platform/include/tfm_plat_nv_counters.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-16T12:55:02Z",
+      "side": 1,
+      "message": "Ah that can work, but the word order needs changing\n\"The error returned is TFM_PLAT_ERR_INVALID_INPUT if the new value is less than the current counter value, or TFM_PLAT_ERR_MAX_VALUE if it is greater than the maximum value of the counter.\"",
+      "parentUuid": "e03b687b_f1aa08bd",
+      "range": {
+        "startLine": 84,
+        "startChar": 70,
+        "endLine": 85,
+        "endChar": 38
+      },
+      "revId": "c9f3f845f75aa5a2b17e188238868e14f2cc0a95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
