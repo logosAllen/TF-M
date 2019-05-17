@@ -22,6 +22,30 @@
       "revId": "7d9b2c4ab7220e8797993e2832419a2de00c0ace",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce4be01b_0e3ea8fa",
+        "filename": "secure_fw/services/platform/platform_sp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-05-17T08:00:55Z",
+      "side": 1,
+      "message": "the error is \nsection `.TFM_SP_CRYPTO_STACK\u0027 can\u0027t be allocated in segment 10\nLOAD: .TFM_SP_PLATFORM_BSS .TFM_SP_CRYPTO_STACK\ncollect2: error: ld returned 1 exit status\n\nwe found that if the section _BSS size is zero then there will occur this error when there is . \u003d ALIGN(32) in this _BSS in gcc v6.3.1.\nSeem cannot implement the align if the section is zero.\n\nBesides, we use the template to autogenerate the section for all the partition.\n\nthe easiest way is to add one global variable here to let TFM_SP_PLATFORM_BSS size is not zero.",
+      "parentUuid": "ae733215_50d464dc",
+      "range": {
+        "startLine": 15,
+        "startChar": 10,
+        "endLine": 16,
+        "endChar": 44
+      },
+      "revId": "7d9b2c4ab7220e8797993e2832419a2de00c0ace",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
