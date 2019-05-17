@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a3a7c43_6c3a0d1f",
+        "filename": "platform/ext/common/tfm_mbedcrypto_config.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2956,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-17T14:46:12Z",
+      "side": 1,
+      "message": "I guess we can disable this too, as we disabled MBEDTLS_VERSION_FEATURES",
+      "range": {
+        "startLine": 2956,
+        "startChar": 8,
+        "endLine": 2956,
+        "endChar": 25
+      },
+      "revId": "e245a41c06077273e3c3baea9d2d2625f0d8af3f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6be0923c_8173eb1f",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-17T14:46:12Z",
+      "side": 1,
+      "message": "can be deleted",
+      "range": {
+        "startLine": 395,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 15
+      },
+      "revId": "e245a41c06077273e3c3baea9d2d2625f0d8af3f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a4cea2b_82c8821a",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-17T14:46:12Z",
+      "side": 1,
+      "message": "can be deleted",
+      "range": {
+        "startLine": 427,
+        "startChar": 0,
+        "endLine": 435,
+        "endChar": 53
+      },
+      "revId": "e245a41c06077273e3c3baea9d2d2625f0d8af3f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a9318a2_cc4dcfa1",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-17T14:46:12Z",
+      "side": 1,
+      "message": "can be deleted",
+      "range": {
+        "startLine": 513,
+        "startChar": 0,
+        "endLine": 521,
+        "endChar": 53
+      },
+      "revId": "e245a41c06077273e3c3baea9d2d2625f0d8af3f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79eaef17_ad7eec52",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-17T14:46:12Z",
+      "side": 1,
+      "message": "AES",
+      "range": {
+        "startLine": 810,
+        "startChar": 7,
+        "endLine": 810,
+        "endChar": 10
+      },
+      "revId": "e245a41c06077273e3c3baea9d2d2625f0d8af3f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
