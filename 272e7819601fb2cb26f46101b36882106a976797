@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5edf12dd_00291321",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-05-17T13:34:20Z",
+      "side": 1,
+      "message": "might better:\nto be able to copy the boot data from shared buffer (between bootloader and runtime firmware) to service owned memory area.",
+      "range": {
+        "startLine": 9,
+        "startChar": 50,
+        "endLine": 10,
+        "endChar": 27
+      },
+      "revId": "272e7819601fb2cb26f46101b36882106a976797",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
