@@ -167,6 +167,27 @@ End_Of_Main
                 B       .
 
 
+        EXPORT Cy_SysLib_FaultHandler		[WEAK]
+                AREA    |.text|, CODE, READONLY
+Cy_SysLib_FaultHandler
+        B .
+
+        EXPORT HardFault_Handler		[WEAK]
+                AREA    |.text|, CODE, READONLY
+HardFault_Handler
+        movs r0, #4
+        mov r1, LR
+        tst r0, r1
+        beq L_MSP
+        mrs r0, PSP
+        b L_API_call
+L_MSP
+        mrs r0, MSP
+L_API_call
+        ; Storing LR content for Creator call stack trace
+        push {LR}
+        bl Cy_SysLib_FaultHandler
+
 ; Dummy Exception Handlers (infinite loops which can be modified)
                 MACRO
                 Default_Handler $handler_name
@@ -177,7 +198,6 @@ $handler_name   PROC
                 MEND
 
                 Default_Handler NMI_Handler
-                Default_Handler HardFault_Handler
                 Default_Handler MemManage_Handler
                 Default_Handler BusFault_Handler
                 Default_Handler UsageFault_Handler
