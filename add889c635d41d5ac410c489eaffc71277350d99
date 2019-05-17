@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31d87283_a2265e25",
+        "filename": "test/suites/sst/secure/nv_counters/test_sst_nv_counters.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-05-17T09:26:55Z",
+      "side": 1,
+      "message": "The header file does not seem to depend on this inclusion.\nIf the header does not depend on this inclusion, the source file where it is needed specifically should include both sst_nv_counters.h and this header.",
+      "revId": "add889c635d41d5ac410c489eaffc71277350d99",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
