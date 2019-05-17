@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b357be14_034c46e7",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-17T13:21:56Z",
+      "side": 1,
+      "message": "This pattern is repeated a lot, it could be extracted to an ARRAY_SIZE macro",
+      "range": {
+        "startLine": 31,
+        "startChar": 16,
+        "endLine": 31,
+        "endChar": 48
+      },
+      "revId": "4c04c6ccc82e1737f15808dcab94a77764c6cfd9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a70f517_e305027a",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-17T13:21:56Z",
+      "side": 1,
+      "message": "Should this be an output for this function? Surely the handle won\u0027t change?",
+      "range": {
+        "startLine": 451,
+        "startChar": 17,
+        "endLine": 451,
+        "endChar": 37
+      },
+      "revId": "4c04c6ccc82e1737f15808dcab94a77764c6cfd9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4feb7ed3_75ed583a",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-17T13:21:56Z",
+      "side": 1,
+      "message": "alignment needs fixing",
+      "range": {
+        "startLine": 781,
+        "startChar": 35,
+        "endLine": 781,
+        "endChar": 58
+      },
+      "revId": "4c04c6ccc82e1737f15808dcab94a77764c6cfd9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03307cd5_08dbfca0",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-17T13:21:56Z",
+      "side": 1,
+      "message": "alignment needs fixing",
+      "range": {
+        "startLine": 971,
+        "startChar": 35,
+        "endLine": 971,
+        "endChar": 57
+      },
+      "revId": "4c04c6ccc82e1737f15808dcab94a77764c6cfd9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1723575e_00999a0d",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-17T13:21:56Z",
+      "side": 1,
+      "message": "The contents of this pointer will not get memory checked. Would suggest passing it by value or adding an explicit memory check in the service",
+      "range": {
+        "startLine": 1000,
+        "startChar": 27,
+        "endLine": 1000,
+        "endChar": 35
+      },
+      "revId": "4c04c6ccc82e1737f15808dcab94a77764c6cfd9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "753daa64_9d674d34",
+        "filename": "secure_fw/services/crypto/crypto_aead.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-17T13:21:56Z",
+      "side": 1,
+      "message": "more than 80 chars",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 84
+      },
+      "revId": "4c04c6ccc82e1737f15808dcab94a77764c6cfd9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f862841_5dce610c",
+        "filename": "secure_fw/services/crypto/crypto_aead.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-17T13:21:56Z",
+      "side": 1,
+      "message": "more than 80 chars",
+      "range": {
+        "startLine": 175,
+        "startChar": 4,
+        "endLine": 175,
+        "endChar": 84
+      },
+      "revId": "4c04c6ccc82e1737f15808dcab94a77764c6cfd9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36e0b7d5_0dc6d527",
+        "filename": "secure_fw/services/crypto/crypto_init.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-17T13:21:56Z",
+      "side": 1,
+      "message": "more than 80 chars",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 90
+      },
+      "revId": "4c04c6ccc82e1737f15808dcab94a77764c6cfd9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a4fc8c5_695121b9",
+        "filename": "secure_fw/services/crypto/crypto_init.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-17T13:21:56Z",
+      "side": 1,
+      "message": "more than 80 chars",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 84
+      },
+      "revId": "4c04c6ccc82e1737f15808dcab94a77764c6cfd9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f35b1464_991ddfc4",
+        "filename": "secure_fw/services/crypto/crypto_init.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-17T13:21:56Z",
+      "side": 1,
+      "message": "more than 80 chars",
+      "range": {
+        "startLine": 217,
+        "startChar": 16,
+        "endLine": 217,
+        "endChar": 86
+      },
+      "revId": "4c04c6ccc82e1737f15808dcab94a77764c6cfd9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b3e4e5d_0b09b0a4",
+        "filename": "secure_fw/services/crypto/crypto_init.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-17T13:21:56Z",
+      "side": 1,
+      "message": "This is unreachable, so I think it would be clearer to make the function void return type and remove this, then it is more obvious that `status` is returned in the `psa_reply` not the function return value",
+      "range": {
+        "startLine": 239,
+        "startChar": 4,
+        "endLine": 239,
+        "endChar": 18
+      },
+      "revId": "4c04c6ccc82e1737f15808dcab94a77764c6cfd9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8887c406_a0c6a549",
+        "filename": "secure_fw/services/crypto/tfm_crypto_api.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-17T13:21:56Z",
+      "side": 1,
+      "message": "more than 80 chars",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 83
+      },
+      "revId": "4c04c6ccc82e1737f15808dcab94a77764c6cfd9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
