@@ -38,6 +38,10 @@ if(NOT DEFINED BL2)
 	set(BL2 True)
 endif()
 
+if(NOT DEFINED MCUBOOT_SWAP)
+	set(MCUBOOT_SWAP False)
+endif()
+
 if(NOT DEFINED MCUBOOT_NO_SWAP)
 	set(MCUBOOT_NO_SWAP False)
 endif()

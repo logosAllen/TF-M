@@ -177,6 +177,10 @@ if (NOT MCUBOOT_RAM_LOADING)
 	set(MCUBOOT_RAM_LOADING True)
 endif()
 
+if (MCUBOOT_SWAP)
+	message (FATAL_ERROR "MCUBOOT_SWAP configuration is not supported on " ${TARGET_PLATFORM})
+endif()
+
 if (MCUBOOT_NO_SWAP)
 	message (FATAL_ERROR "MCUBOOT_NO_SWAP configuration is not supported on " ${TARGET_PLATFORM})
 endif()
