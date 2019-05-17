@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f356c0fa_ace9d2d6",
+        "filename": "secure_fw/core/ipc/include/tfm_arch_v8m.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-17T05:57:47Z",
+      "side": 1,
+      "message": "Do you have a better name here? I think callee has some confuse when used in thread.",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "50277ee74d96b0b2b14d8b2aa192e855ebb336bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb32fc90_86327410",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-17T05:57:47Z",
+      "side": 1,
+      "message": "Align them to above.",
+      "range": {
+        "startLine": 542,
+        "startChar": 22,
+        "endLine": 543,
+        "endChar": 27
+      },
+      "revId": "50277ee74d96b0b2b14d8b2aa192e855ebb336bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad859c09_11cb582f",
+        "filename": "secure_fw/core/ipc/tfm_thread.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-05-17T05:57:47Z",
+      "side": 1,
+      "message": "Please use blank to replace the tab.",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 3
+      },
+      "revId": "50277ee74d96b0b2b14d8b2aa192e855ebb336bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
