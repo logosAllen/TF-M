@@ -2,6 +2,236 @@
   "comments": [
     {
       "key": {
+        "uuid": "d698aaaa_f843655a",
+        "filename": "docs/user_guides/tfm_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-20T14:29:10Z",
+      "side": 1,
+      "message": "Please add the new platform to the top level `readme.rst` too",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 37
+      },
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a311f25_c0b3aab5",
+        "filename": "platform/ext/Mps3AN524.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-20T14:29:10Z",
+      "side": 1,
+      "message": "Cortex-M33",
+      "range": {
+        "startLine": 10,
+        "startChar": 18,
+        "endLine": 10,
+        "endChar": 28
+      },
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e39a1332_3e80d614",
+        "filename": "platform/ext/Mps3AN524.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-20T14:29:10Z",
+      "side": 1,
+      "message": "As this is a new file, please make sure to use four spaces for indentation consistently",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 2
+      },
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "408d20e2_26760401",
+        "filename": "platform/ext/Mps3AN524.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-20T14:29:10Z",
+      "side": 1,
+      "message": "you could use AN524_DIR here too",
+      "range": {
+        "startLine": 44,
+        "startChar": 29,
+        "endLine": 44,
+        "endChar": 62
+      },
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15eeab04_427698cf",
+        "filename": "platform/ext/Mps3AN524.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-20T14:29:10Z",
+      "side": 1,
+      "message": "could use AN524_DIR for these",
+      "range": {
+        "startLine": 125,
+        "startChar": 27,
+        "endLine": 128,
+        "endChar": 60
+      },
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6664542_a880ad28",
+        "filename": "platform/ext/Mps3AN524.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-20T14:29:10Z",
+      "side": 1,
+      "message": "could use AN524_DIR for this",
+      "range": {
+        "startLine": 145,
+        "startChar": 27,
+        "endLine": 145,
+        "endChar": 60
+      },
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87e44fa8_8aa81531",
+        "filename": "platform/ext/Mps3AN524.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-20T14:29:10Z",
+      "side": 1,
+      "message": "is used for",
+      "range": {
+        "startLine": 166,
+        "startChar": 30,
+        "endLine": 166,
+        "endChar": 32
+      },
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "504ceb51_976b322b",
+        "filename": "platform/ext/Mps3AN524.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-20T14:29:10Z",
+      "side": 1,
+      "message": "BRAM?",
+      "range": {
+        "startLine": 166,
+        "startChar": 24,
+        "endLine": 166,
+        "endChar": 29
+      },
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cd73646_e5be940f",
+        "filename": "platform/ext/Mps3AN524.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-20T14:29:10Z",
+      "side": 1,
+      "message": "BRAM?",
+      "range": {
+        "startLine": 167,
+        "startChar": 42,
+        "endLine": 167,
+        "endChar": 46
+      },
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ae537a3_9cba0a6c",
+        "filename": "platform/ext/Mps3AN524.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-20T14:29:10Z",
+      "side": 1,
+      "message": "This should be removed for this platform as it has a real flash device. After removing this the \"**WARNING** The SST regression tests reduce the life... \" message will no longer appear when running the tests",
+      "range": {
+        "startLine": 172,
+        "startChar": 2,
+        "endLine": 172,
+        "endChar": 21
+      },
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0694c208_ddc4cf70",
         "filename": "platform/ext/target/mps3/an524/cmsis_drivers/Driver_Flash.c",
         "patchSetId": 2
@@ -69,6 +299,75 @@
       "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "32ebe6f0_69166912",
+        "filename": "platform/ext/target/mps3/an524/cmsis_drivers/Driver_Flash.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-20T14:29:10Z",
+      "side": 1,
+      "message": "This error will always be returned, because this function loops through all the sectors, including the non-redirected ones. Would suggest removing the `else` and just falling through for non-redirected addresses.",
+      "range": {
+        "startLine": 265,
+        "startChar": 13,
+        "endLine": 268,
+        "endChar": 13
+      },
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1791c15e_5e951a69",
+        "filename": "platform/ext/target/mps3/an524/cmsis_drivers/Driver_PPC.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-20T14:29:10Z",
+      "side": 1,
+      "message": "more than 80 chars",
+      "range": {
+        "startLine": 898,
+        "startChar": 56,
+        "endLine": 898,
+        "endChar": 81
+      },
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c1b72b2_ec89454f",
+        "filename": "platform/ext/target/mps3/an524/cmsis_drivers/Driver_USART.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-20T14:29:10Z",
+      "side": 1,
+      "message": "more than 80 chars",
+      "range": {
+        "startLine": 182,
+        "startChar": 60,
+        "endLine": 182,
+        "endChar": 85
+      },
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     },
     {
       "key": {
@@ -147,6 +446,29 @@
         "startChar": 27,
         "endLine": 17,
         "endChar": 28
+      },
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6eef3f53_62fa1b02",
+        "filename": "platform/ext/target/mps3/an524/device/include/platform_pins.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-20T14:29:10Z",
+      "side": 1,
+      "message": "It is not necessary to explicitly number all the enumerators in sequence. Just the \"0\"s can be explicitly numbered and the rest will be automatically numbered sequentially.",
+      "range": {
+        "startLine": 28,
+        "startChar": 15,
+        "endLine": 28,
+        "endChar": 20
       },
       "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
@@ -300,6 +622,167 @@
       "side": 1,
       "message": "Got it.",
       "parentUuid": "2d87f933_66745a45",
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dbdf0cc_e3e38b10",
+        "filename": "platform/ext/target/mps3/an524/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-20T14:29:10Z",
+      "side": 1,
+      "message": "The space between the columns could be reduced a little to make it easier to read",
+      "range": {
+        "startLine": 33,
+        "startChar": 35,
+        "endLine": 33,
+        "endChar": 47
+      },
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a7c65fd_be1f5465",
+        "filename": "platform/ext/target/mps3/an524/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-20T14:29:10Z",
+      "side": 1,
+      "message": "NV counters",
+      "range": {
+        "startLine": 39,
+        "startChar": 15,
+        "endLine": 39,
+        "endChar": 25
+      },
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c7e554c_359a776f",
+        "filename": "platform/ext/target/mps3/an524/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-20T14:29:10Z",
+      "side": 1,
+      "message": "shouldn\u0027t be a space here",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 1
+      },
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae6351c5_f259f180",
+        "filename": "platform/ext/target/mps3/an524/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-20T14:29:10Z",
+      "side": 1,
+      "message": "shouldn\u0027t be a space here",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 1
+      },
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8daf01f_966e2e61",
+        "filename": "platform/ext/target/mps3/an524/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-20T14:29:10Z",
+      "side": 1,
+      "message": "Secure",
+      "range": {
+        "startLine": 148,
+        "startChar": 25,
+        "endLine": 148,
+        "endChar": 32
+      },
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79d25d99_979406a2",
+        "filename": "platform/ext/target/mps3/an524/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-20T14:29:10Z",
+      "side": 1,
+      "message": "Non-secure",
+      "range": {
+        "startLine": 149,
+        "startChar": 25,
+        "endLine": 149,
+        "endChar": 36
+      },
+      "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f871b47e_aebcffa8",
+        "filename": "platform/ext/target/mps3/an524/target_cfg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-20T14:29:10Z",
+      "side": 1,
+      "message": "this tab should be 4 spaces",
+      "range": {
+        "startLine": 469,
+        "startChar": 0,
+        "endLine": 469,
+        "endChar": 1
+      },
       "revId": "d0d3966a922eb884a76de69def28163dcd9c5647",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
