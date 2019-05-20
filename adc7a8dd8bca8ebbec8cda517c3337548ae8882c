@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "0678b11c_cf172263",
+        "filename": "docs/design_documents/drafts/tfm_crypto_design.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2019-05-20T02:47:36Z",
+      "side": 1,
+      "message": "I meant I reviewed in browser with \"HTML\" format but not quite good.",
+      "parentUuid": "e21ea9d6_880a6ca2",
+      "revId": "adc7a8dd8bca8ebbec8cda517c3337548ae8882c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cd2f1b85_a5ad3954",
         "filename": "docs/design_documents/drafts/tfm_crypto_design.rst",
         "patchSetId": 2
@@ -183,6 +201,24 @@
       "side": 1,
       "message": "I can add a section related to the main API\u0027s  of the Init and Alloc modules. I don\u0027t think there is much gain in adding details for the API\u0027s of each module as most of them are a thin layer which handles the function call to the respective PSA Crypto API exposed by Mbed Crypto.",
       "parentUuid": "22f176c0_dcb0730f",
+      "revId": "adc7a8dd8bca8ebbec8cda517c3337548ae8882c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79510311_4d975ffa",
+        "filename": "docs/design_documents/drafts/tfm_crypto_design.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2019-05-20T02:47:36Z",
+      "side": 1,
+      "message": "That\u0027s fine.\nJust reviewed from the other developers perspective, this design document is basically sharing the code structure, very high-level block diagram and parameters(seems most helpful to the developer).\nShall we share some program logic (e.g. key flowchart), usage of important data structure, special case and etc? But this relies on the purpose of this document - what we want the readers to get. Not asking for the changes. It\u0027s up to the author. :)",
+      "parentUuid": "37528888_33a54b38",
       "revId": "adc7a8dd8bca8ebbec8cda517c3337548ae8882c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
