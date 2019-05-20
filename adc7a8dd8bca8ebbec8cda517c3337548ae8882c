@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "9292b97c_82259fde",
+        "filename": "docs/design_documents/drafts/tfm_crypto_design.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-05-20T09:09:19Z",
+      "side": 1,
+      "message": "As discussed offline, I think there can be some kind of issue with your particular monitor resolution / browser. I am not really an expert of CSS rendering though.",
+      "parentUuid": "0678b11c_cf172263",
+      "revId": "adc7a8dd8bca8ebbec8cda517c3337548ae8882c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cd2f1b85_a5ad3954",
         "filename": "docs/design_documents/drafts/tfm_crypto_design.rst",
         "patchSetId": 2
@@ -219,6 +237,24 @@
       "side": 1,
       "message": "That\u0027s fine.\nJust reviewed from the other developers perspective, this design document is basically sharing the code structure, very high-level block diagram and parameters(seems most helpful to the developer).\nShall we share some program logic (e.g. key flowchart), usage of important data structure, special case and etc? But this relies on the purpose of this document - what we want the readers to get. Not asking for the changes. It\u0027s up to the author. :)",
       "parentUuid": "37528888_33a54b38",
+      "revId": "adc7a8dd8bca8ebbec8cda517c3337548ae8882c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d17e839b_1b2f0cbe",
+        "filename": "docs/design_documents/drafts/tfm_crypto_design.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-05-20T09:09:19Z",
+      "side": 1,
+      "message": "From my point of view, the block diagram is actually quite descriptive of the flow. Regarding additional lower level details, I would expect to keep them out of the document as they would be implementation details and not really \"design\" choices. I would accept only very special cases to be documented here but in my view currently there are not implementation details that have to be justified at the level of abstraction offered by this document. Most of the \"algorithm\" logic is fulfilled by the Mbed Crypto library and its implementation in Mbed Crypto, and for that more details will be found in its repository/docs as pointed in the references.",
+      "parentUuid": "79510311_4d975ffa",
       "revId": "adc7a8dd8bca8ebbec8cda517c3337548ae8882c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
