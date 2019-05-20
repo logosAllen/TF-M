@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed9365d1_11fe56ff",
+        "filename": "secure_fw/services/initial_attestation/attestation_key.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-20T09:39:55Z",
+      "side": 1,
+      "message": "there\u0027s a double space here",
+      "range": {
+        "startLine": 20,
+        "startChar": 51,
+        "endLine": 20,
+        "endChar": 53
+      },
+      "revId": "7ff87e47983f4341b8b0b3c0695d865e606f655d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc105534_eb4b685b",
+        "filename": "test/suites/attestation/CMakeLists.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-20T09:39:55Z",
+      "side": 1,
+      "message": "Is this needed in NS?",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 47
+      },
+      "revId": "7ff87e47983f4341b8b0b3c0695d865e606f655d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a70ab14_62f2b0cb",
+        "filename": "test/suites/attestation/attest_public_key.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-20T09:39:55Z",
+      "side": 1,
+      "message": "missing #include \"attest_public_key.h\"",
+      "revId": "7ff87e47983f4341b8b0b3c0695d865e606f655d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d4a5dca_66c32022",
+        "filename": "test/suites/attestation/attest_public_key.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-20T09:39:55Z",
+      "side": 1,
+      "message": "These should not be included directly, just the main \"psa_crypto.h\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "7ff87e47983f4341b8b0b3c0695d865e606f655d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "325eeec8_76c22e0a",
+        "filename": "test/suites/attestation/attest_public_key.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-20T09:39:55Z",
+      "side": 1,
+      "message": "can this be `static const`?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 6
+      },
+      "revId": "7ff87e47983f4341b8b0b3c0695d865e606f655d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "871ce40e_949463d6",
+        "filename": "test/suites/attestation/attest_public_key.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-20T09:39:55Z",
+      "side": 1,
+      "message": "Why is this moved to test? Does this still work in level 2?",
+      "range": {
+        "startLine": 28,
+        "startChar": 22,
+        "endLine": 28,
+        "endChar": 68
+      },
+      "revId": "7ff87e47983f4341b8b0b3c0695d865e606f655d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
