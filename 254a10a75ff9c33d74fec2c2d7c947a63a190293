@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58874287_b3605def",
+        "filename": "interface/include/psa_crypto_platform.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-05-21T13:43:56Z",
+      "side": 1,
+      "message": "secure_fw/services/initial_attestation/attestation_key.c seems still be including psa_crypto_platform.h. Should it be fixed in this patch?",
+      "range": {
+        "startLine": 13,
+        "startChar": 11,
+        "endLine": 13,
+        "endChar": 24
+      },
+      "revId": "254a10a75ff9c33d74fec2c2d7c947a63a190293",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
