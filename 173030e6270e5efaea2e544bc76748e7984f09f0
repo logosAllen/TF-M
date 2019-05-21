@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3b14e35d_c6b496b3",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-05-21T13:10:27Z",
+      "side": 1,
+      "message": "Yes, a cast to void makes sense. We don\u0027t care for failure now as we wouldn\u0027t be able to recover in this case (it would be an abnormal behaviour even if the test is failing)",
+      "parentUuid": "92d676d2_37b7f3de",
+      "revId": "173030e6270e5efaea2e544bc76748e7984f09f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fa9bd6c9_8dd35a78",
         "filename": "test/suites/crypto/crypto_tests_common.c",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2019-05-21T10:54:19Z",
       "side": 1,
       "message": "Is it needed here if set at line 788? Looking at other functions, some have it in the beginning and the end and some do not",
+      "revId": "173030e6270e5efaea2e544bc76748e7984f09f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27f0b079_19293e1a",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-05-21T13:10:27Z",
+      "side": 1,
+      "message": "You\u0027re right, this is a leftover from when I re-enabled this test",
+      "parentUuid": "fa9bd6c9_8dd35a78",
       "revId": "173030e6270e5efaea2e544bc76748e7984f09f0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
