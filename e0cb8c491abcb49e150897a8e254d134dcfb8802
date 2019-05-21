@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "57d9c75d_75c0c00d",
+        "filename": "bl2/ext/mcuboot/scripts/imgtool_lib/keys.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-05-21T13:05:02Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "d7d62ccb_2079705b",
+      "revId": "e0cb8c491abcb49e150897a8e254d134dcfb8802",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df947afd_c22f8185",
         "filename": "bl2/ext/mcuboot/scripts/imgtool_lib/keys.py",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "6a87b31b_facb581d",
+        "filename": "bl2/ext/mcuboot/scripts/imgtool_lib/keys.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-05-21T13:05:02Z",
+      "side": 1,
+      "message": "This is called according to the command line parameters, so user need to explicitly specify, which one to use.",
+      "parentUuid": "df947afd_c22f8185",
+      "range": {
+        "startLine": 48,
+        "startChar": 17,
+        "endLine": 48,
+        "endChar": 30
+      },
+      "revId": "e0cb8c491abcb49e150897a8e254d134dcfb8802",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46b7cc88_d01d8de1",
         "filename": "bl2/ext/mcuboot/scripts/imgtool_lib/keys.py",
         "patchSetId": 1
@@ -53,6 +95,24 @@
       "writtenOn": "2019-05-21T11:11:08Z",
       "side": 1,
       "message": "Just a suggestion, but as far as I can tell this string could be pieced together from independent decisions:\n\nstd \u003d \"PKCS1_PSS\" if sign_rsa_pss else \"PKCS15\"\nkeysize \u003d \"RSA2048\" if self.key_size() \u003d\u003d 2048 else \"RSA3072\"\nreturn std + \"_\" + keysize + \"_SHA256\"\n\nor something similar?",
+      "revId": "e0cb8c491abcb49e150897a8e254d134dcfb8802",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "463c78f0_6bdcdfd0",
+        "filename": "bl2/ext/mcuboot/scripts/imgtool_lib/keys.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-05-21T13:05:02Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "46b7cc88_d01d8de1",
       "revId": "e0cb8c491abcb49e150897a8e254d134dcfb8802",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
