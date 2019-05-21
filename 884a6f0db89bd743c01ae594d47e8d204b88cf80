@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b274a21d_6de19d8d",
+        "filename": "BuildMbedCrypto.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-05-21T14:51:21Z",
+      "side": 1,
+      "message": "Ok",
+      "parentUuid": "54516efe_58cdd962",
+      "range": {
+        "startLine": 8,
+        "startChar": 43,
+        "endLine": 8,
+        "endChar": 60
+      },
+      "revId": "884a6f0db89bd743c01ae594d47e8d204b88cf80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7014c0bc_d7e7a168",
         "filename": "interface/src/tfm_crypto_api.c",
         "patchSetId": 5
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "This can be a good idea to simplify this code, but I think it might confuse external observers as well. Morover, I think that having the PSA_CONNET(...) macro here between #ifdef TFM_PSA_API makes explicitl that the connect and close operations are needed only in IPC mode.",
       "parentUuid": "7014c0bc_d7e7a168",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 6
+      },
+      "revId": "884a6f0db89bd743c01ae594d47e8d204b88cf80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1e2a1485_a8bbcbe7",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-05-21T14:51:21Z",
+      "side": 1,
+      "message": "Fair enough",
+      "parentUuid": "088d2d22_9260b74f",
       "range": {
         "startLine": 71,
         "startChar": 0,
