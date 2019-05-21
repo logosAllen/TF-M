@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fc73286_718f4f31",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-05-21T11:26:59Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we default to the TBSA-M recommended value?",
+      "revId": "0ffb754bdc99bf0363be783b3cff7e197bfc7a5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a23c64e_d60a3909",
+        "filename": "docs/user_guides/tfm_secure_boot.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-05-21T11:26:59Z",
+      "side": 1,
+      "message": "Having a boolean switch for this is not really intuitive. Could it be a numerical value or string with two valid values to chose from?\n\n**Note after reviewing rest of change**:\nFrom the source files it would seem that this switch is actually expected to be a string, in which case I would suggest clarifying the documentation to reflect the valid choices.",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 56
+      },
+      "revId": "0ffb754bdc99bf0363be783b3cff7e197bfc7a5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
