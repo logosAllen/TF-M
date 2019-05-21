@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce018dc6_d0927636",
+        "filename": "secure_fw/services/crypto/crypto_hash.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-05-21T13:43:56Z",
+      "side": 1,
+      "message": "The fixme could be exported into a header file. As this is the same hack for multiple files, I think that would be a bit better.\n\nI mean creating a tfm_psa_crypto_headers.h (or similar), add this section to it, and in the C files only tfm_psa_crypto_headers.h would need to be included, without any fixme.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 18
+      },
+      "revId": "9117f902d218a14c13ef66438175bc2c332c6a1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ec2eb2cc_15dfea9c",
+        "filename": "secure_fw/services/crypto/crypto_mac.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-05-21T13:43:56Z",
+      "side": 1,
+      "message": "Unnecessary whitespace (multiple in this file)",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 4
+      },
+      "revId": "9117f902d218a14c13ef66438175bc2c332c6a1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1701d15e_b96ed231",
+        "filename": "secure_fw/services/crypto/crypto_mac.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-05-21T13:43:56Z",
+      "side": 1,
+      "message": "It seems that handle is not affected by the operations above, so no point in reassigning it.\n\nThis seems to happen in multiple functions in this file., and also in other files.",
+      "range": {
+        "startLine": 300,
+        "startChar": 4,
+        "endLine": 300,
+        "endChar": 25
+      },
+      "revId": "9117f902d218a14c13ef66438175bc2c332c6a1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "26c64877_b76f40ca",
+        "filename": "secure_fw/services/crypto/tfm_crypto_secure_api.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-05-21T13:43:56Z",
+      "side": 1,
+      "message": "I think this is something that is not crypto specific, and would be very useful if other services could use it. \n\nSo I would recommend to extract these macros to a separate header file available for all the services.",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "9117f902d218a14c13ef66438175bc2c332c6a1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7506f951_64b1b7ed",
+        "filename": "secure_fw/services/crypto/tfm_crypto_secure_api.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-05-21T13:43:56Z",
+      "side": 1,
+      "message": "sfn_id seems not to be used by any of the dispatch macros",
+      "range": {
+        "startLine": 30,
+        "startChar": 31,
+        "endLine": 30,
+        "endChar": 37
+      },
+      "revId": "9117f902d218a14c13ef66438175bc2c332c6a1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "945eba2d_b71d2c0f",
+        "filename": "test/suites/attestation/non_secure/attestation_ns_interface_testsuite.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-05-21T13:43:56Z",
+      "side": 1,
+      "message": "I would suggest to use a macro ATTEST_ALIGNED_TO_NEW_API (or similar) defined to 0, so that it is easier to find the ifdef blocks that depend on this fix, once the alignment happened. (I understand that the same can be done using the comment blocks that added now, but it would be more elegant with a macro name I think :) )\n\nI just saw that this is done in multiple files, so finding a proper place for the macro can be nontrivial. It can however be still a good solution to leave the macro undefined, and use #ifdef in the conditional compile blocks.",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 5
+      },
+      "revId": "9117f902d218a14c13ef66438175bc2c332c6a1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b154f4d7_9dbfaed0",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-05-21T13:43:56Z",
+      "side": 1,
+      "message": "Please add explanation why this is disabled.\n\nAlso see comment for attestation tests",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 5
+      },
+      "revId": "9117f902d218a14c13ef66438175bc2c332c6a1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
