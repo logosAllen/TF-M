@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50e0f1c4_f4846cdc",
+        "filename": "platform/ext/target/mps3/an524/device/include/platform_pins.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-21T12:29:47Z",
+      "side": 1,
+      "message": "The `\u003d 0U` is still needed here (and for AHB_GPIO2_0 and AHB_GPIO3_0) to reset the numbering to 0, assuming we do actually want to reset the numbering to 0?",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 16
+      },
+      "revId": "0d6f92ca2a1b352b011977f3d244458b6d1f3bae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
