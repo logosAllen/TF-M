@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95f54484_8a05c395",
+        "filename": "bl2/ext/mcuboot/scripts/imgtool_lib/keys.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-05-21T15:21:05Z",
+      "side": 1,
+      "message": "Please reduce this to a single line\n\n return RSAutil(RSA.generate(key_size))",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 46
+      },
+      "revId": "b02b914bc5b62ad666a446589311852b3469dc37",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2478c8da_00cc4615",
+        "filename": "bl2/ext/mcuboot/scripts/imgtool_lib/keys.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-05-21T15:21:05Z",
+      "side": 1,
+      "message": "This check should no longer be necessary and it should be possible to have this replaced by the exception thrown by RSAutil class in case of an invalid key length - with a similar error message as this one",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 45
+      },
+      "revId": "b02b914bc5b62ad666a446589311852b3469dc37",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
