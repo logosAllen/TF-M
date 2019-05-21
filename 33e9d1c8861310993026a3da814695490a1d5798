@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e046308_b3fba71e",
+        "filename": "platform/ext/target/psoc6/Device/Source/armclang/startup_ARMCM0P.s",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1000004
+      },
+      "writtenOn": "2019-05-21T15:57:02Z",
+      "side": 1,
+      "message": "we can\u0027t call this function as PSA_ function. Also, is the mailbox driver mapped to this entry?",
+      "range": {
+        "startLine": 293,
+        "startChar": 32,
+        "endLine": 293,
+        "endChar": 58
+      },
+      "revId": "33e9d1c8861310993026a3da814695490a1d5798",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
