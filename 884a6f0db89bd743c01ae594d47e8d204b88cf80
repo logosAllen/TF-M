@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "54516efe_58cdd962",
+        "filename": "BuildMbedCrypto.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-05-21T14:40:49Z",
+      "side": 1,
+      "message": "I understand the problem. In this particular line, I would still accept it as we are reusing the BuildMbedtls.cmake configuration for building.\nIn general, Mbed Crypto still has a lot of internal references to Mbed TLS itself, and for the time being, it\u0027s not compulsory for us to change every possible reference of Mbed TLS to Mbed Crypto. But I will revisit this item later and try to see if there are references that can be safely removed.",
+      "parentUuid": "8381605d_d0d9fca7",
+      "range": {
+        "startLine": 8,
+        "startChar": 43,
+        "endLine": 8,
+        "endChar": 60
+      },
+      "revId": "884a6f0db89bd743c01ae594d47e8d204b88cf80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7014c0bc_d7e7a168",
         "filename": "interface/src/tfm_crypto_api.c",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2019-05-21T13:43:56Z",
       "side": 1,
       "message": "You might want to consider to have an empty implementation for PSA_CONNECT and PSA_CLOSE in case of library model. Then there would be no need for the extra ifdefs in the API implementations.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 6
+      },
+      "revId": "884a6f0db89bd743c01ae594d47e8d204b88cf80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "088d2d22_9260b74f",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-05-21T14:40:49Z",
+      "side": 1,
+      "message": "This can be a good idea to simplify this code, but I think it might confuse external observers as well. Morover, I think that having the PSA_CONNET(...) macro here between #ifdef TFM_PSA_API makes explicitl that the connect and close operations are needed only in IPC mode.",
+      "parentUuid": "7014c0bc_d7e7a168",
       "range": {
         "startLine": 71,
         "startChar": 0,
