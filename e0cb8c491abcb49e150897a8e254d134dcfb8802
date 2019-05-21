@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7d62ccb_2079705b",
+        "filename": "bl2/ext/mcuboot/scripts/imgtool_lib/keys.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-05-21T11:11:08Z",
+      "side": 1,
+      "message": "As discussed offline, this class could be renamed RSAutil, otherwise e.g. adding 4096 bit keys in the future would make the class name quite convoluted\n\nAlso, its generate function could raise the exception if an unsupported key length is requested. - but this is a minor comment",
+      "revId": "e0cb8c491abcb49e150897a8e254d134dcfb8802",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46b7cc88_d01d8de1",
+        "filename": "bl2/ext/mcuboot/scripts/imgtool_lib/keys.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-05-21T11:11:08Z",
+      "side": 1,
+      "message": "Just a suggestion, but as far as I can tell this string could be pieced together from independent decisions:\n\nstd \u003d \"PKCS1_PSS\" if sign_rsa_pss else \"PKCS15\"\nkeysize \u003d \"RSA2048\" if self.key_size() \u003d\u003d 2048 else \"RSA3072\"\nreturn std + \"_\" + keysize + \"_SHA256\"\n\nor something similar?",
+      "revId": "e0cb8c491abcb49e150897a8e254d134dcfb8802",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
