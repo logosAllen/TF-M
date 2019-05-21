@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bbf5bb0e_d36ffcee",
+        "filename": "secure_fw/services/crypto/crypto_hash.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-05-21T14:40:49Z",
+      "side": 1,
+      "message": "Good idea, will change this.",
+      "parentUuid": "ce018dc6_d0927636",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 18
+      },
+      "revId": "9117f902d218a14c13ef66438175bc2c332c6a1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec2eb2cc_15dfea9c",
         "filename": "secure_fw/services/crypto/crypto_mac.c",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2019-05-21T13:43:56Z",
       "side": 1,
       "message": "Unnecessary whitespace (multiple in this file)",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 4
+      },
+      "revId": "9117f902d218a14c13ef66438175bc2c332c6a1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a96c81a5_966d5da8",
+        "filename": "secure_fw/services/crypto/crypto_mac.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-05-21T14:40:49Z",
+      "side": 1,
+      "message": "Ops, fixed them.",
+      "parentUuid": "ec2eb2cc_15dfea9c",
       "range": {
         "startLine": 107,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c22b344a_5a7a0272",
+        "filename": "secure_fw/services/crypto/crypto_mac.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-05-21T14:40:49Z",
+      "side": 1,
+      "message": "Right. Removed also from other occurrences in this file.",
+      "parentUuid": "1701d15e_b96ed231",
+      "range": {
+        "startLine": 300,
+        "startChar": 4,
+        "endLine": 300,
+        "endChar": 25
+      },
+      "revId": "9117f902d218a14c13ef66438175bc2c332c6a1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26c64877_b76f40ca",
         "filename": "secure_fw/services/crypto/tfm_crypto_secure_api.c",
         "patchSetId": 7
@@ -82,6 +154,30 @@
       "writtenOn": "2019-05-21T13:43:56Z",
       "side": 1,
       "message": "I think this is something that is not crypto specific, and would be very useful if other services could use it. \n\nSo I would recommend to extract these macros to a separate header file available for all the services.",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "9117f902d218a14c13ef66438175bc2c332c6a1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "387c2a50_d5926390",
+        "filename": "secure_fw/services/crypto/tfm_crypto_secure_api.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-05-21T14:40:49Z",
+      "side": 1,
+      "message": "Good point. Will do an action in this sense in a separate patch.",
+      "parentUuid": "26c64877_b76f40ca",
       "range": {
         "startLine": 21,
         "startChar": 8,
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "db267180_3f078623",
+        "filename": "test/suites/attestation/non_secure/attestation_ns_interface_testsuite.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-05-21T14:40:49Z",
+      "side": 1,
+      "message": "I agree this solution is not really good looking, but as this will be removed anyway in a later patch in the same relation chain, I would keep it like this for simplicity.",
+      "parentUuid": "945eba2d_b71d2c0f",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 5
+      },
+      "revId": "9117f902d218a14c13ef66438175bc2c332c6a1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b154f4d7_9dbfaed0",
         "filename": "test/suites/crypto/crypto_tests_common.c",
         "patchSetId": 7
@@ -151,6 +271,30 @@
       "writtenOn": "2019-05-21T13:43:56Z",
       "side": 1,
       "message": "Please add explanation why this is disabled.\n\nAlso see comment for attestation tests",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 5
+      },
+      "revId": "9117f902d218a14c13ef66438175bc2c332c6a1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4450437b_7260746a",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-05-21T14:40:49Z",
+      "side": 1,
+      "message": "The reason why some tests for Crypto and Attestation are disabled is in the commit message. They will be re-enabled later in a patch of the same relation chain so I don\u0027t think that adding comments directly in the source code would help in the long term. Added a fixme disclaimer the same as attestation to add more clarity anyway.",
+      "parentUuid": "b154f4d7_9dbfaed0",
       "range": {
         "startLine": 18,
         "startChar": 0,
