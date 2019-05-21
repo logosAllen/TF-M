@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "916ffd87_d1d89ae2",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/Config/RTE_Device.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-21T19:06:43Z",
+      "side": 1,
+      "message": "Good catch. I\u0027m going to split the addition of those two files into a separate patch.",
+      "parentUuid": "20b2b46a_200031c7",
+      "revId": "e1f88a23cd69c96b3646e6e88bdde70b3032cb27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67e4fb81_cfcf63c4",
         "filename": "platform/ext/target/psoc6/CMSIS_Driver/Config/cmsis_driver_config.h",
         "patchSetId": 11
@@ -56,6 +74,30 @@
       "revId": "e1f88a23cd69c96b3646e6e88bdde70b3032cb27",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d20a869a_7ab66f8a",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/Driver_USART.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-21T19:06:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69d375f9_e08ffce0",
+      "range": {
+        "startLine": 362,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 6
+      },
+      "revId": "e1f88a23cd69c96b3646e6e88bdde70b3032cb27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
