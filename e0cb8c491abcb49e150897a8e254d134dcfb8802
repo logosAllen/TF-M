@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "df947afd_c22f8185",
+        "filename": "bl2/ext/mcuboot/scripts/imgtool_lib/keys.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-05-21T11:14:34Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this default to the recommended value of 3072 ?",
+      "range": {
+        "startLine": 48,
+        "startChar": 17,
+        "endLine": 48,
+        "endChar": 30
+      },
+      "revId": "e0cb8c491abcb49e150897a8e254d134dcfb8802",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46b7cc88_d01d8de1",
         "filename": "bl2/ext/mcuboot/scripts/imgtool_lib/keys.py",
         "patchSetId": 1
