@@ -269,6 +269,30 @@
       "revId": "7ff87e47983f4341b8b0b3c0695d865e606f655d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73cd49c4_de040c4d",
+        "filename": "test/suites/attestation/attest_public_key.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-21T16:17:00Z",
+      "side": 1,
+      "message": "Ah right, I totally misunderstood this -- it\u0027s used by the tests to do verification, not by the attestation service itself.",
+      "parentUuid": "c43cd11a_a5c3bd89",
+      "range": {
+        "startLine": 28,
+        "startChar": 22,
+        "endLine": 28,
+        "endChar": 68
+      },
+      "revId": "7ff87e47983f4341b8b0b3c0695d865e606f655d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
