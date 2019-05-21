@@ -1,11 +1,13 @@
 #------------------------------------------------------------------------------
-# Copyright (c) 2017-2018, Arm Limited. All rights reserved.
+# Copyright (c) 2017-2019, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
 #------------------------------------------------------------------------------
 
 cmake_minimum_required(VERSION 3.7)
+
+set(TFM_BUILD_IN_SPE ON)
 
 #Tell cmake where our modules can be found
 list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_LIST_DIR}/../../../cmake)
@@ -53,6 +55,9 @@ else()
 	include(${PLATFORM_CMAKE_FILE})
 endif()
 
+#Add platform sepcific definitions in SPE
+add_definitions(${TFM_PLATFORM_SECURE_DEFS})
+
 #Append all our source files to global lists.
 list(APPEND ALL_SRC_C
 		"${MCUBOOT_DIR}/bl2_main.c"
@@ -99,7 +104,7 @@ if(NOT DEFINED PLATFORM_LINK_INCLUDES)
 endif()
 embedded_set_target_link_includes(TARGET ${PROJECT_NAME} INCLUDES "${PLATFORM_LINK_INCLUDES}")
 
-add_executable(${PROJECT_NAME} ${ALL_SRC_ASM_BL2} ${ALL_SRC_C} ${ALL_SRC_CXX})
+add_executable(${PROJECT_NAME} ${ALL_SRC_C_BL2} ${ALL_SRC_ASM_BL2} ${ALL_SRC_C} ${ALL_SRC_CXX})
 
 #Set common compiler and linker flags
 config_setting_shared_compiler_flags(${PROJECT_NAME})

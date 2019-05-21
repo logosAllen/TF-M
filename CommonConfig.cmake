@@ -46,6 +46,14 @@ if (NOT DEFINED IMAGE_VERSION)
 	set(IMAGE_VERSION 0.0.0+0)
 endif()
 
+# Select the corresponding CPU type and configuration according to current
+# building status in multi-core scenario.
+# The updated configuration will be used in following compiler setting.
+if (DEFINED TFM_MULTI_CORE_TOPOLOGY AND TFM_MULTI_CORE_TOPOLOGY)
+	include("Common/MultiCore")
+	select_arm_cpu_type(${TFM_BUILD_IN_SPE})
+endif ()
+
 if(${COMPILER} STREQUAL "ARMCLANG")
 	#Use any ARMCLANG version found on PATH. Note: Only versions supported by the
 	#build system will work. A file cmake/Common/CompilerArmClangXY.cmake
