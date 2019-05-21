@@ -54,39 +54,51 @@ set(ENABLE_ATTESTATION_SERVICE_TESTS TRUE)
 set(ENABLE_QCBOR_TESTS TRUE)
 include(${CMAKE_CURRENT_LIST_DIR}/CMakeLists.inc)
 
-#Build the secure library
-add_library(tfm_secure_tests STATIC ${ALL_SRC_C} ${ALL_SRC_C_S})
-
-#Set common compiler and linker flags
-config_setting_shared_compiler_flags(tfm_secure_tests)
-config_setting_shared_linker_flags(tfm_secure_tests)
-
-embedded_set_target_compile_defines(TARGET tfm_secure_tests LANGUAGE C DEFINES __thumb2__  TFM_LVL=${TFM_LVL} APPEND)
-
-
-#Build the non-secure library
-set(CMAKE_STATIC_LIBRARY_PREFIX_C "lib")
-add_library(tfm_non_secure_tests STATIC ${ALL_SRC_C} ${ALL_SRC_C_NS})
-
-#Set common compiler and linker flags
-config_setting_shared_compiler_flags(tfm_non_secure_tests)
-config_setting_shared_linker_flags(tfm_non_secure_tests)
-
-embedded_set_target_compile_defines(TARGET tfm_non_secure_tests LANGUAGE C DEFINES __thumb2__  __DOMAIN_NS=1 TFM_LVL=${TFM_LVL} APPEND)
-#__DOMAIN_NS=1
-
-if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
-	set(CMAKE_INSTALL_PREFIX "${CMAKE_BINARY_DIR}/install" CACHE PATH "Default install location for tfm_storage." FORCE)
+if (NOT DEFINED TFM_BUILD_IN_SPE)
+    message(FATAL_ERROR "TFM_BUILD_IN_SPE is not set. Cannot specify current building status")
 endif()
 
-install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/framework/test_framework_integ_test.h
-				${CMAKE_CURRENT_SOURCE_DIR}/suites/sst/non_secure/os_wrapper.h
-				${CMAKE_CURRENT_SOURCE_DIR}/test_services/tfm_secure_client_service/tfm_secure_client_service_api.h
-		DESTINATION export/tfm/test/inc)
+if (TFM_BUILD_IN_SPE)
+    #Build the secure library
+    add_library(tfm_secure_tests STATIC ${ALL_SRC_C} ${ALL_SRC_C_S})
 
-install(TARGETS tfm_non_secure_tests
-		DESTINATION export/tfm/test/lib
-		PUBLIC_HEADER DESTINATION export/tfm/test/inc)
+    #Set common compiler and linker flags
+    config_setting_shared_compiler_flags(tfm_secure_tests)
+    config_setting_shared_linker_flags(tfm_secure_tests)
 
-embedded_project_end(tfm_non_secure_tests)
-embedded_project_end(tfm_secure_tests)
+    embedded_set_target_compile_defines(TARGET tfm_secure_tests LANGUAGE C DEFINES __thumb2__  TFM_LVL=${TFM_LVL} APPEND)
+
+    if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
+        set(CMAKE_INSTALL_PREFIX "${CMAKE_BINARY_DIR}/install" CACHE PATH "Default install location for tfm_storage." FORCE)
+    endif()
+
+    install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/framework/test_framework_integ_test.h
+                  ${CMAKE_CURRENT_SOURCE_DIR}/test_services/tfm_secure_client_service/tfm_secure_client_service_api.h
+            DESTINATION export/tfm/test/inc)
+
+    embedded_project_end(tfm_secure_tests)
+else ()
+    #Build the non-secure library
+    set(CMAKE_STATIC_LIBRARY_PREFIX_C "lib")
+    add_library(tfm_non_secure_tests STATIC ${ALL_SRC_C} ${ALL_SRC_C_NS})
+
+    #Set common compiler and linker flags
+    config_setting_shared_compiler_flags(tfm_non_secure_tests)
+    config_setting_shared_linker_flags(tfm_non_secure_tests)
+
+    embedded_set_target_compile_defines(TARGET tfm_non_secure_tests LANGUAGE C DEFINES __thumb2__  __DOMAIN_NS=1 TFM_LVL=${TFM_LVL} APPEND)
+    #__DOMAIN_NS=1
+
+    if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
+        set(CMAKE_INSTALL_PREFIX "${CMAKE_BINARY_DIR}/install" CACHE PATH "Default install location for tfm_storage." FORCE)
+    endif()
+
+    install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/suites/sst/non_secure/os_wrapper.h
+            DESTINATION export/tfm/test/inc)
+
+    install(TARGETS tfm_non_secure_tests
+            DESTINATION export/tfm/test/lib
+            PUBLIC_HEADER DESTINATION export/tfm/test/inc)
+
+    embedded_project_end(tfm_non_secure_tests)
+endif ()
