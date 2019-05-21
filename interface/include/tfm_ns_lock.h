@@ -12,6 +12,7 @@ extern "C" {
 #endif
 
 #include <stdint.h>
+#include <stdbool.h>
 #include "tfm_api.h"
 
 typedef int32_t (*veneer_fn) (uint32_t arg0, uint32_t arg1,
@@ -34,6 +35,15 @@ uint32_t tfm_ns_lock_dispatch(veneer_fn fn,
  *          to initialize the TFM NS lock object
  */
 enum tfm_status_e tfm_ns_lock_init();
+
+/**
+ * \brief NS world, NS lock locked
+ *
+ * \details Check if NS lock has locked. If not and also interrupt disabled, the
+ *          current thread can regard as having acquired NS lock and can call into
+ *          secure world straight.
+ */
+bool tfm_ns_lock_get_lock_state();
 
 #ifdef __cplusplus
 }
