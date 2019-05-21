@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "87c0f3a6_eef19176",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-05-21T11:08:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48f58101_55b180c8",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 35
+      },
+      "revId": "05b4cf543e26aeb671c5ac4d986a7969d5eaec8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56a2c630_55b55a62",
         "filename": "platform/ext/target/musca_a/Device/Source/armclang/musca_s.sct",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "6323d713_b7ceba85",
+        "filename": "platform/ext/target/musca_a/Device/Source/armclang/musca_s.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-05-21T11:08:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56a2c630_55b55a62",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 6
+      },
+      "revId": "05b4cf543e26aeb671c5ac4d986a7969d5eaec8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2495dc1_ef443a5d",
         "filename": "platform/ext/target/musca_a/Device/Source/gcc/musca_s.ld",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2019-05-17T02:45:26Z",
       "side": 1,
       "message": "Emtpy. Please check it. If it is empty, please remove the \"ifdef\" from here.",
+      "range": {
+        "startLine": 528,
+        "startChar": 0,
+        "endLine": 529,
+        "endChar": 6
+      },
+      "revId": "05b4cf543e26aeb671c5ac4d986a7969d5eaec8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6af4e51_49f1abfc",
+        "filename": "platform/ext/target/musca_a/Device/Source/gcc/musca_s.ld",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-05-21T11:08:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2495dc1_ef443a5d",
       "range": {
         "startLine": 528,
         "startChar": 0,
