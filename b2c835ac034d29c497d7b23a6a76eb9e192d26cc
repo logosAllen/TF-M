@@ -22,6 +22,30 @@
       "revId": "b2c835ac034d29c497d7b23a6a76eb9e192d26cc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0745af7_631d8ce9",
+        "filename": "secure_fw/services/crypto/crypto_aead.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-05-21T13:26:16Z",
+      "side": 1,
+      "message": "modified slightly to mimic the same logic in the encrypt function",
+      "parentUuid": "0370c15e_b9b7dd74",
+      "range": {
+        "startLine": 90,
+        "startChar": 9,
+        "endLine": 91,
+        "endChar": 44
+      },
+      "revId": "b2c835ac034d29c497d7b23a6a76eb9e192d26cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
