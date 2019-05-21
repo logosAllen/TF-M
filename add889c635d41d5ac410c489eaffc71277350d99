@@ -16,6 +16,24 @@
       "revId": "add889c635d41d5ac410c489eaffc71277350d99",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e66c4111_0531df0f",
+        "filename": "test/suites/sst/secure/nv_counters/test_sst_nv_counters.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-21T11:43:23Z",
+      "side": 1,
+      "message": "I should not have include this header at all. It is a custom SST NV counter implementation for test purposes.",
+      "parentUuid": "31d87283_a2265e25",
+      "revId": "add889c635d41d5ac410c489eaffc71277350d99",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
