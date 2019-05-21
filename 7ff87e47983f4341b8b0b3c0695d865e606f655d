@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "521792e6_492cfbe8",
+        "filename": "secure_fw/services/initial_attestation/attestation_key.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-05-21T14:50:15Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "ed9365d1_11fe56ff",
+      "range": {
+        "startLine": 20,
+        "startChar": 51,
+        "endLine": 20,
+        "endChar": 53
+      },
+      "revId": "7ff87e47983f4341b8b0b3c0695d865e606f655d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc105534_eb4b685b",
         "filename": "test/suites/attestation/CMakeLists.inc",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-05-20T09:39:55Z",
       "side": 1,
       "message": "Is this needed in NS?",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 47
+      },
+      "revId": "7ff87e47983f4341b8b0b3c0695d865e606f655d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c09f14e5_0de7bd11",
+        "filename": "test/suites/attestation/CMakeLists.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-05-21T14:50:15Z",
+      "side": 1,
+      "message": "It need to be registered to be able to verify the signature of the token.\nThe current design registers the private key before the signing request of the token (at this point also the corresponding public key is calculated by Crypto service) and unregistered after the signature was created. So when the NS gets the token then the public key is unavailable in the Crypto service. Therefore, the public key must be registered again during the token verification to check the signature.",
+      "parentUuid": "bc105534_eb4b685b",
       "range": {
         "startLine": 42,
         "startChar": 2,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "31041234_db2621e5",
+        "filename": "test/suites/attestation/attest_public_key.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-05-21T14:50:15Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "9a70ab14_62f2b0cb",
+      "revId": "7ff87e47983f4341b8b0b3c0695d865e606f655d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0d4a5dca_66c32022",
         "filename": "test/suites/attestation/attest_public_key.c",
         "patchSetId": 1
@@ -76,6 +142,30 @@
       "writtenOn": "2019-05-20T09:39:55Z",
       "side": 1,
       "message": "These should not be included directly, just the main \"psa_crypto.h\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "7ff87e47983f4341b8b0b3c0695d865e606f655d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3b3ba48_c6e20f31",
+        "filename": "test/suites/attestation/attest_public_key.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-05-21T14:50:15Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "0d4a5dca_66c32022",
       "range": {
         "startLine": 9,
         "startChar": 0,
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "6f47635e_3c0c35b7",
+        "filename": "test/suites/attestation/attest_public_key.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-05-21T14:50:15Z",
+      "side": 1,
+      "message": "Yes! Fixed.",
+      "parentUuid": "325eeec8_76c22e0a",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 6
+      },
+      "revId": "7ff87e47983f4341b8b0b3c0695d865e606f655d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "871ce40e_949463d6",
         "filename": "test/suites/attestation/attest_public_key.h",
         "patchSetId": 1
@@ -122,6 +236,30 @@
       "writtenOn": "2019-05-20T09:39:55Z",
       "side": 1,
       "message": "Why is this moved to test? Does this still work in level 2?",
+      "range": {
+        "startLine": 28,
+        "startChar": 22,
+        "endLine": 28,
+        "endChar": 68
+      },
+      "revId": "7ff87e47983f4341b8b0b3c0695d865e606f655d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c43cd11a_a5c3bd89",
+        "filename": "test/suites/attestation/attest_public_key.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-05-21T14:50:15Z",
+      "side": 1,
+      "message": "It is not the exact same interface. In attestation service there is the \"attest_register_initial_attestation_private_key\" and in test there is the \"attest_register_initial_attestation_public_key\".\n\nYes it works, I have tested it in level 2. It calls the ordinary Crypto API the register a key.",
+      "parentUuid": "871ce40e_949463d6",
       "range": {
         "startLine": 28,
         "startChar": 22,
