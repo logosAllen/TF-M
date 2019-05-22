@@ -46,6 +46,30 @@
       "revId": "33e9d1c8861310993026a3da814695490a1d5798",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01d91654_7eef7317",
+        "filename": "platform/ext/target/psoc6/Device/Source/armclang/startup_ARMCM0P.s",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-05-22T02:22:54Z",
+      "side": 1,
+      "message": "Sorry. It may come from my PoC implementation. It is a bad name.\nI\u0027m going to re-name it as its original name from Cypress.",
+      "parentUuid": "31a01eab_02f54142",
+      "range": {
+        "startLine": 293,
+        "startChar": 32,
+        "endLine": 293,
+        "endChar": 58
+      },
+      "revId": "33e9d1c8861310993026a3da814695490a1d5798",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
