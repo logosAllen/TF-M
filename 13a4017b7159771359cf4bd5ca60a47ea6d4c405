@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "927695e2_71f4f29b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-22T18:52:03Z",
+      "side": 1,
+      "message": "Would be nice to include some words explaining why you\u0027re doing this.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 36
+      },
+      "revId": "13a4017b7159771359cf4bd5ca60a47ea6d4c405",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54ecad11_5e36d806",
+        "filename": "platform/ext/psoc6_sc.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-22T18:52:03Z",
+      "side": 1,
+      "message": "This isn\u0027t C code, so surely it goes in ALL_SRC_ASM_... (I\u0027m certainly not a cmake expert, though)",
+      "range": {
+        "startLine": 126,
+        "startChar": 16,
+        "endLine": 126,
+        "endChar": 26
+      },
+      "revId": "13a4017b7159771359cf4bd5ca60a47ea6d4c405",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec945bd8_76f768ab",
+        "filename": "platform/ext/psoc6_sc.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-22T18:52:03Z",
+      "side": 1,
+      "message": "Maybe cleaner in the \"BUILD_STARTUP\" block below, where there\u0027s already compiler-specific code? (That\u0027s where these functions are currently built, correct?)",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 9
+      },
+      "revId": "13a4017b7159771359cf4bd5ca60a47ea6d4c405",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
