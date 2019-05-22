@@ -168,17 +168,20 @@ int main(void)
 
     tfm_spm_partition_set_state(TFM_SP_CORE_ID, SPM_PARTITION_STATE_RUNNING);
 
+#if !defined(__ARM_ARCH_6M__) && !defined(__ARM_ARCH_7M__) && !defined(__ARM_ARCH_7EM__)
+    /* PSPLIM is a ARM-v8 feature */
     extern uint32_t Image$$ARM_LIB_STACK$$ZI$$Base[];
-//    uint32_t psp_stack_bottom = (uint32_t)Image$$ARM_LIB_STACK$$ZI$$Base;
+    uint32_t psp_stack_bottom = (uint32_t)Image$$ARM_LIB_STACK$$ZI$$Base;
 
-//    __set_PSPLIM(psp_stack_bottom);
+    __set_PSPLIM(psp_stack_bottom);
 
-//    if (tfm_spm_partition_init() != SPM_ERR_OK) {
-//        /* Certain systems might refuse to boot altogether if partitions fail
-//         * to initialize. This is a placeholder for such an error handler
-//         */
-//    }
-//
+    if (tfm_spm_partition_init() != SPM_ERR_OK) {
+        /* Certain systems might refuse to boot altogether if partitions fail
+         * to initialize. This is a placeholder for such an error handler
+         */
+    }
+#endif
+
 #ifdef TFM_PSA_API
     tfm_spm_init();
 #endif

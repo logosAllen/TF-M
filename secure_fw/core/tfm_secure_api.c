@@ -627,9 +627,13 @@ static int32_t tfm_return_from_partition(uint32_t *excReturn)
             (struct tfm_exc_stack_t *)ret_part_data->stack_ptr);
         *excReturn = ret_part_data->lr;
         __set_PSP(ret_part_data->stack_ptr);
+
+#if !defined(__ARM_ARCH_6M__) && !defined(__ARM_ARCH_7M__) && !defined(__ARM_ARCH_7EM__)
+        /* PSPLIM is a ARM-v8 feature */
         extern uint32_t Image$$ARM_LIB_STACK$$ZI$$Base[];
-        //uint32_t psp_stack_bottom = (uint32_t)Image$$ARM_LIB_STACK$$ZI$$Base;
-       //__set_PSPLIM(psp_stack_bottom);
+        uint32_t psp_stack_bottom = (uint32_t)Image$$ARM_LIB_STACK$$ZI$$Base;
+        __set_PSPLIM(psp_stack_bottom);
+#endif
 
         /* FIXME: The condition should be removed once all the secure service
          *        calls are done via the iovec veneers */
