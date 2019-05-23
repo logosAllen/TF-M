@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0acc8fe3_afaeea48",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/Driver_Flash.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-05-23T03:41:54Z",
+      "side": 1,
+      "message": "May I know if ref_twincpu is modified or renamed, do we need to also update the comment here?\nIs it more reasonable to trace back a little more to claim that it is from Musca-A?",
+      "range": {
+        "startLine": 21,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 62
+      },
+      "revId": "99e5065b1d735eade1abf58ee1807a9d23aaf222",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
