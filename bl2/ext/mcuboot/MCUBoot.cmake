@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2018, Arm Limited. All rights reserved.
+# Copyright (c) 2018-2019, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -47,11 +47,27 @@ function(mcuboot_create_boot_payload)
 		message(FATAL_ERROR "ERROR: Incomplete Configuration: FLASH_LAYOUT is not defined.")
 	endif()
 
+	set(CONTENT_FOR_PREPROCESSING "#include \"${FLASH_LAYOUT}\"\n\n"
+	"/* Enumeration that is used by the assemble.py script for correct binary generation when nested macros are used */\n"
+	"enum image_attributes {\n"
+	"\tRE_SECURE_IMAGE_OFFSET = SECURE_IMAGE_OFFSET,\n"
+	"\tRE_SECURE_IMAGE_MAX_SIZE = SECURE_IMAGE_MAX_SIZE,\n"
+	"\tRE_NON_SECURE_IMAGE_OFFSET = NON_SECURE_IMAGE_OFFSET,\n"
+	"\tRE_NON_SECURE_IMAGE_MAX_SIZE = NON_SECURE_IMAGE_MAX_SIZE\n}\;")
+
+	#Create a temporary file that will be preprocessed later in order to be able to handle nested macros in the flash_layout.h file for certain macros
+	file(WRITE ${CMAKE_BINARY_DIR}/temp_for_preprocess.c ${CONTENT_FOR_PREPROCESSING})
+
+	#Preprocesses the temporary .c file
+	prepocess_c_file(FILE_TO_PREPROCESS ${CMAKE_BINARY_DIR}/temp_for_preprocess.c
+	                 PREPROCESSED_FILE ${CMAKE_BINARY_DIR}/temp_preprocessed.c
+	                 DEPENDENCY_TARGET ${_MY_PARAMS_NS_BIN})
+
 	add_custom_command(TARGET ${_MY_PARAMS_NS_BIN}
 						POST_BUILD
 						#Create concatenated binary image from the two binary file
 						COMMAND ${PYTHON_EXECUTABLE} ${MCUBOOT_DIR}/scripts/assemble.py
-						ARGS -l ${FLASH_LAYOUT}
+						ARGS -l ${CMAKE_BINARY_DIR}/temp_preprocessed.c
 							 -s $<TARGET_FILE_DIR:${_MY_PARAMS_S_BIN}>/${_MY_PARAMS_S_BIN}.bin
 							 -n $<TARGET_FILE_DIR:${_MY_PARAMS_NS_BIN}>/${_MY_PARAMS_NS_BIN}.bin
 							 -o ${CMAKE_BINARY_DIR}/${_MY_PARAMS_FULL_BIN}.bin

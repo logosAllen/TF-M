@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2017-2018, Arm Limited. All rights reserved.
+# Copyright (c) 2017-2019, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -167,5 +167,35 @@ function(compiler_merge_library)
 endfunction()
 
 function(compiler_generate_binary_output TARGET)
-	add_custom_command(TARGET ${TARGET} POST_BUILD COMMAND ${CMAKE_GNUARM_OBJCOPY} ARGS -O binary $<TARGET_FILE:${TARGET}> $<TARGET_FILE_DIR:${TARGET}>/${TARGET}.bin)
+    add_custom_command(TARGET ${TARGET} POST_BUILD COMMAND ${CMAKE_GNUARM_OBJCOPY} ARGS -O binary $<TARGET_FILE:${TARGET}> $<TARGET_FILE_DIR:${TARGET}>/${TARGET}.bin)
+endfunction()
+
+
+# Function for creating a new target that preprocesses a .c file in a compiler independent way
+function(prepocess_c_file)
+	set( _OPTIONS_ARGS )                                                                        #Option (on/off) arguments.
+	set( _ONE_VALUE_ARGS FILE_TO_PREPROCESS PREPROCESSED_FILE DEPENDENCY_TARGET)                #Single option arguments.
+	set( _MULTI_VALUE_ARGS)                                                                     #List arguments
+	cmake_parse_arguments(_MY_PARAMS "${_OPTIONS_ARGS}" "${_ONE_VALUE_ARGS}" "${_MULTI_VALUE_ARGS}" ${ARGN} )
+
+	#Check passed parameters
+	if(NOT _MY_PARAMS_FILE_TO_PREPROCESS)
+		message(FATAL_ERROR "prepocess_c_file: mandatory parameter 'FILE_TO_PREPROCESS' is missing.")
+	endif()
+
+	if(NOT DEFINED _MY_PARAMS_PREPROCESSED_FILE)
+		message(FATAL_ERROR "prepocess_c_file: mandatory parameter 'PREPROCESSED_FILE' is missing.")
+	endif()
+
+	if(NOT TARGET ${_MY_PARAMS_DEPENDENCY_TARGET})
+		message(FATAL_ERROR "prepocess_c_file: mandatory parameter 'DEPENDENCY_TARGET' is missing." ${_MY_PARAMS_DEPENDENCY_TARGET})
+	endif()
+
+	add_custom_target(PREPROCESS_TGT
+		COMMENT "Preprocesses the temporary temp_for_preprocess.c file "
+		COMMAND ${CMAKE_C_COMPILER} -E -dD ${_MY_PARAMS_FILE_TO_PREPROCESS} -o ${_MY_PARAMS_PREPROCESSED_FILE}
+	)
+
+	#Make the original target depend on the new one.
+	add_dependencies(${_MY_PARAMS_DEPENDENCY_TARGET} PREPROCESS_TGT)
 endfunction()
