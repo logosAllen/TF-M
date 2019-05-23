@@ -183,10 +183,6 @@ if (SERVICE_TEST_S)
 	set(TFM_PARTITION_TEST_SECURE_SERVICES ON)
 endif()
 
-if (TFM_PARTITION_TEST_SECURE_SERVICES)
-	add_definitions(-DTFM_PARTITION_TEST_SECURE_SERVICES)
-endif()
-
 if (SERVICE_TEST_NS)
 	add_definitions(-DSERVICES_TEST_NS)
 	set(TEST_FRAMEWORK_NS ON)
@@ -200,8 +196,22 @@ if (TEST_FRAMEWORK_NS)
 	add_definitions(-DTEST_FRAMEWORK_NS)
 endif()
 
+option(TFM_PARTITION_AUDIT_LOG "Enable the TF-M Audit Log partition" ON)
+
+if (CORE_IPC)
+	set(TFM_PARTITION_AUDIT_LOG OFF)
+endif()
+
+if (TFM_PARTITION_AUDIT_LOG)
+	add_definitions(-DTFM_PARTITION_AUDIT_LOG)
+endif()
+
 if (TFM_PARTITION_TEST_CORE)
 	add_definitions(-DTFM_PARTITION_TEST_CORE)
+endif()
+
+if (TFM_PARTITION_TEST_SECURE_SERVICES)
+	add_definitions(-DTFM_PARTITION_TEST_SECURE_SERVICES)
 endif()
 
 if (PSA_API_TEST)
