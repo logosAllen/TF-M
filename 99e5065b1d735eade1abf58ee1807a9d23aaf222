@@ -22,6 +22,30 @@
       "revId": "99e5065b1d735eade1abf58ee1807a9d23aaf222",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caf232aa_b47903fd",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/Driver_Flash.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-23T19:26:48Z",
+      "side": 1,
+      "message": "This is really just to trace the origin of the file (mostly to explain the presence of the Arm copyright notice).\nI don\u0027t think there would ever be any reason to update this (although it\u0027s certainly possible that we might want to copy over changes to the ref_twincpu file).",
+      "parentUuid": "0acc8fe3_afaeea48",
+      "range": {
+        "startLine": 21,
+        "startChar": 3,
+        "endLine": 21,
+        "endChar": 62
+      },
+      "revId": "99e5065b1d735eade1abf58ee1807a9d23aaf222",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
