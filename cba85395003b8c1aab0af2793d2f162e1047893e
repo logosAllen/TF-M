@@ -117,6 +117,30 @@
     },
     {
       "key": {
+        "uuid": "2901afde_1239e0da",
+        "filename": "platform/ext/target/psoc6/partition/region_defs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-05-23T19:06:29Z",
+      "side": 1,
+      "message": "CY\u0027s startup code supports VT relocation to RAM. I disabled it by default, but left a placeholder if someone needs to enable it.",
+      "parentUuid": "8f913e43_a5a9ea26",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 33
+      },
+      "revId": "cba85395003b8c1aab0af2793d2f162e1047893e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b3a37e7_e89ded46",
         "filename": "secure_fw/core/tfm_core.c",
         "patchSetId": 5
@@ -128,6 +152,30 @@
       "writtenOn": "2019-05-23T02:49:14Z",
       "side": 1,
       "message": "I guess it would be efficient to implement it as\n#if defined(__ARM_ARCH_8M_MAIN) || defined(__ARM_ARCH_8M_BASE)\n\nI\u0027d like to suggest to keep it as being commented. I\u0027m picking it up in architecture abstraction.",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 88
+      },
+      "revId": "cba85395003b8c1aab0af2793d2f162e1047893e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69424eb3_aab61f48",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-05-23T19:06:29Z",
+      "side": 1,
+      "message": "I don\u0027t know if any other architecture beside 8M supports PSPLIM, so I added the two that do not support it for sure. Meanwhile, GCC is configured to complain about any unused variable, and this causes a build error - so it has to be fixed either way (ifdef\u0027s or by commenting Image$$ARM_LIB_STACK$$ZI$$Base out)",
+      "parentUuid": "0b3a37e7_e89ded46",
       "range": {
         "startLine": 171,
         "startChar": 0,
