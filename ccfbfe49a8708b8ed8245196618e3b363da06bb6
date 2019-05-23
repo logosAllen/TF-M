@@ -16,6 +16,24 @@
       "revId": "ccfbfe49a8708b8ed8245196618e3b363da06bb6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1d01edd_542e52c0",
+        "filename": "platform/ext/psoc6_host.cmake",
+        "patchSetId": 15
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-05-23T19:30:45Z",
+      "side": 1,
+      "message": "It certainly could be. I wouldn\u0027t expect this to still be here when we merge to the master branch. For now, though, the platform is pretty immature, so most people running it are likely to find this useful.\nMy preference is to leave this here for now and to remove it once the platform code is more mature.",
+      "parentUuid": "860166a9_80042927",
+      "revId": "ccfbfe49a8708b8ed8245196618e3b363da06bb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
