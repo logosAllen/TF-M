@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16eb18c2_47169969",
+        "filename": "platform/ext/target/psoc6/Device/Source/gcc/startup_psoc6_bl2.S",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-05-23T02:49:14Z",
+      "side": 1,
+      "message": "Same comment as it in secure CM0plus startup code",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 83
+      },
+      "revId": "cba85395003b8c1aab0af2793d2f162e1047893e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36e0b228_aef2dec2",
+        "filename": "platform/ext/target/psoc6/Device/Source/gcc/startup_psoc6_ns.S",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-05-23T02:49:14Z",
+      "side": 1,
+      "message": "Same comments as it in cm0plus startup code.\nMaybe it is more safe to use original CMSIS 5 cm4 startup code.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 79
+      },
+      "revId": "cba85395003b8c1aab0af2793d2f162e1047893e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d943d8d5_c98d5e5f",
+        "filename": "platform/ext/target/psoc6/Device/Source/gcc/startup_psoc6_s.S",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-05-23T02:49:14Z",
+      "side": 1,
+      "message": "It seems that this file is changed. Any update to the copyright year?\nBesides, please see the comment below.",
+      "range": {
+        "startLine": 9,
+        "startChar": 2,
+        "endLine": 9,
+        "endChar": 60
+      },
+      "revId": "cba85395003b8c1aab0af2793d2f162e1047893e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb1b1dd2_2adeb675",
+        "filename": "platform/ext/target/psoc6/Device/Source/gcc/startup_psoc6_s.S",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-05-23T02:49:14Z",
+      "side": 1,
+      "message": "A little concern about the license. According to updated license of PDL V3.0.1 on Github,\n```\nCopyright 2016-2018, Cypress Semiconductor Corporation. The software is provided under Apache-2.0 license – see original license text included in the source files.\n\nThis is a legacy version of the PDL. As such, contributions to this code base are not accepted. Ideas and suggestions are always welcome at the Cypress developer community. Look for the PSoC 6 forum.\n```\n\nI\u0027m not sure if it is allowed to modify the original file from PDL v3.0.1 and re-uploaded.\nI\u0027d like to suggest to work on original CM0plus startup code from CMSIS 5.0, which I believe is more clear.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 83
+      },
+      "revId": "cba85395003b8c1aab0af2793d2f162e1047893e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f913e43_a5a9ea26",
+        "filename": "platform/ext/target/psoc6/partition/region_defs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-05-23T02:49:14Z",
+      "side": 1,
+      "message": "May I know the usage of the two lines above?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 33
+      },
+      "revId": "cba85395003b8c1aab0af2793d2f162e1047893e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b3a37e7_e89ded46",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-05-23T02:49:14Z",
+      "side": 1,
+      "message": "I guess it would be efficient to implement it as\n#if defined(__ARM_ARCH_8M_MAIN) || defined(__ARM_ARCH_8M_BASE)\n\nI\u0027d like to suggest to keep it as being commented. I\u0027m picking it up in architecture abstraction.",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 88
+      },
+      "revId": "cba85395003b8c1aab0af2793d2f162e1047893e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37c10e82_c9cb09b1",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-05-23T02:49:14Z",
+      "side": 1,
+      "message": "I guess it would be efficient to implement it as\n#if defined(__ARM_ARCH_8M_MAIN) || defined(__ARM_ARCH_8M_BASE)\n\nI\u0027d like to suggest to keep it as being commented. I\u0027m picking it up in architecture abstraction.",
+      "range": {
+        "startLine": 631,
+        "startChar": 0,
+        "endLine": 631,
+        "endChar": 88
+      },
+      "revId": "cba85395003b8c1aab0af2793d2f162e1047893e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
