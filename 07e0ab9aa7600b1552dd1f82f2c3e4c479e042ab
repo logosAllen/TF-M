@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "34f88b5a_4c8f3ad6",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-24T09:03:26Z",
+      "side": 1,
+      "message": "copy-paste error",
+      "parentUuid": "f0bbe737_f43efe5b",
+      "range": {
+        "startLine": 37,
+        "startChar": 55,
+        "endLine": 37,
+        "endChar": 74
+      },
+      "revId": "07e0ab9aa7600b1552dd1f82f2c3e4c479e042ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb82dde3_1e4ab625",
         "filename": "bl2/ext/mcuboot/bl2_main.c",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "cd2e3cef_83aba1ac",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-24T09:03:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb82dde3_1e4ab625",
+      "range": {
+        "startLine": 95,
+        "startChar": 55,
+        "endLine": 95,
+        "endChar": 62
+      },
+      "revId": "07e0ab9aa7600b1552dd1f82f2c3e4c479e042ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cc9cfbf_ca96ec6f",
         "filename": "bl2/ext/mcuboot/bl2_main.c",
         "patchSetId": 7
@@ -59,6 +107,30 @@
       "writtenOn": "2019-05-17T14:44:52Z",
       "side": 1,
       "message": "Set \"X\" to \"a\" so that \"Y\" can presume that \"X\" is \"a\".\nThe explanation sounds redundant in this form.\n\nI suggest to either remove explanation or rephrase the entire comment to\n\"Set MSPLIM to its reset value to make BL transparent from RT FW P.o.V.\"\nor similar.",
+      "range": {
+        "startLine": 96,
+        "startChar": 59,
+        "endLine": 98,
+        "endChar": 13
+      },
+      "revId": "07e0ab9aa7600b1552dd1f82f2c3e4c479e042ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b9a2e11_075b69c3",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-24T09:03:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cc9cfbf_ca96ec6f",
       "range": {
         "startLine": 96,
         "startChar": 59,
