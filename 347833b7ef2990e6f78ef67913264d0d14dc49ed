@@ -330,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "cb6dae83_22144cdb",
+        "filename": "platform/ext/musca_a.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-05-24T12:33:21Z",
+      "side": 1,
+      "message": "I would like to leave it as it is.\nIf you set the BL2 to False then you will be notified about that it has been overridden and in the background it sets the only supported upgrade strategy too. However, I think to check against the upgrade strategy should be performed in the BL2\u003dTrue branch only.",
+      "parentUuid": "52684956_07904960",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 11
+      },
+      "revId": "347833b7ef2990e6f78ef67913264d0d14dc49ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a97cdc32_f05edf2a",
         "filename": "platform/ext/musca_b1.cmake",
         "patchSetId": 1
