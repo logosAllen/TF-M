@@ -1,0 +1,239 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a6cb12f_81ac8b2a",
+        "filename": "bl2/ext/mcuboot/MCUBoot.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-24T10:45:25Z",
+      "side": 1,
+      "message": "I suggest putting this and the preprocessed file name into a variable. This would help reusing these in the file.",
+      "range": {
+        "startLine": 59,
+        "startChar": 12,
+        "endLine": 59,
+        "endChar": 53
+      },
+      "revId": "01832af839fda45e06cf608b55afd6ddce45cc2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0232fac6_35061e3d",
+        "filename": "bl2/ext/mcuboot/scripts/assemble.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-24T10:45:25Z",
+      "side": 1,
+      "message": "Please investigate if we can have a better option than eval. eval is basically unsafe, as it is happily executing any python code feed to it and accessible to the running interpreter. I.e this file imports os, so theoretically os.remove() could be called to delete files. The regexp at line 29 gives some protection, but I still think a python guru could get trough something harmful.  This way both the CI machine and developer PC\u0027s could be attacked (I push a harmful version, which is built by the CI and/or a developer).",
+      "range": {
+        "startLine": 57,
+        "startChar": 42,
+        "endLine": 57,
+        "endChar": 46
+      },
+      "revId": "01832af839fda45e06cf608b55afd6ddce45cc2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f34b14a6_ef5bd30b",
+        "filename": "cmake/Common/CompilerArmClangCommon.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-24T10:45:25Z",
+      "side": 1,
+      "message": "I suggest renaming this as \"compiler_preprocess_file\" since the pre-processor could be used for any text file.",
+      "range": {
+        "startLine": 154,
+        "startChar": 9,
+        "endLine": 154,
+        "endChar": 25
+      },
+      "revId": "01832af839fda45e06cf608b55afd6ddce45cc2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "134794a2_99e4758e",
+        "filename": "cmake/Common/CompilerArmClangCommon.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-24T10:45:25Z",
+      "side": 1,
+      "message": "I suggest renaming these as SRC DST and BEFORE_TARGET.\nAlso the third parameter could be optional. If not set the ALL parameter should be passed to add_custom_command. Of course the add_dependecies() should be executed conditionally.\n\nThis is just a suggestion, and not mandatory to implement it. We can update later if needed.",
+      "range": {
+        "startLine": 156,
+        "startChar": 22,
+        "endLine": 156,
+        "endChar": 76
+      },
+      "revId": "01832af839fda45e06cf608b55afd6ddce45cc2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f515e83b_9eb25436",
+        "filename": "cmake/Common/CompilerArmClangCommon.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-24T10:45:25Z",
+      "side": 1,
+      "message": "If you change the function name, don\u0027t forget to change these messages too.",
+      "range": {
+        "startLine": 162,
+        "startChar": 23,
+        "endLine": 162,
+        "endChar": 39
+      },
+      "revId": "01832af839fda45e06cf608b55afd6ddce45cc2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b01a0c6d_4e71c908",
+        "filename": "cmake/Common/CompilerArmClangCommon.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-24T10:45:25Z",
+      "side": 1,
+      "message": "Can you please add two checks (this would help users more).\nOne for the case the param is missing (if(NOT DEFINED ...)) and another to see if it actually is a target (if(NOT TARGET ...))).",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 8
+      },
+      "revId": "01832af839fda45e06cf608b55afd6ddce45cc2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47327770_8f07eb7c",
+        "filename": "cmake/Common/CompilerArmClangCommon.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-24T10:45:25Z",
+      "side": 1,
+      "message": "Unfortunately we need an additional step to tell cmake the output depends on the input.\nFirst use\nadd_custom_command(OUTPUT ${_MY_PARAMS_PREPROCESSED_FILE}\n      COMMAND ${CMAKE_C_COMPILER} --target\u003darm-arm-none-eabi  -march\u003darmv8-m.main -E -dD ${_MY_PARAMS_FILE_TO_PREPROCESS} -o ${_MY_PARAMS_PREPROCESSED_FILE}\n      DEPENDS ${_MY_PARAMS_FILE_TO_PREPROCESS}\n      OUTPUT ${_MY_PARAMS_PREPROCESSED_FILE}\n      COMMENT \"Preprocessing ${_MY_PARAMS_FILE_TO_PREPROCESS}...\"\n)\n\nand then\nadd_custom_target(\u003ctarget name see my other comment below\u003e\n   DEPENDS ${_MY_PARAMS_PREPROCESSED_FILE})\n\nIn the long term we shall capture these steps in a function defined in BuildSys.cmake. If you have the time and energy you can do it, but this is not mandatory.",
+      "revId": "01832af839fda45e06cf608b55afd6ddce45cc2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5b6559c_7b228f4e",
+        "filename": "cmake/Common/CompilerArmClangCommon.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-24T10:45:25Z",
+      "side": 1,
+      "message": "This name should be derived from the name of the input file somehow. Otherwise if I call this function twice cmake will fail due to name collision.\nI suggest using the base name of the file (i.e. not path, no extension) suffixed by a counter value if the name collides.\nSomething like:\nforeach(_SUFFIX RANGE 1 100)\n    if (NOT TARGET ${_MY_PARAMS_FILE_TO_PREPROCESS}_${_SUFFIX})\n        set(_MY_TARGET_NAME \"${_MY_PARAMS_FILE_TO_PREPROCESS}_${_SUFFIX}\")\n    endif()\n    if (_SUFFIX EQULALS 100)\n        message(FATAL_ERROR \"add some meaningful message here\")\n    endif()\nendforeach()\n\n...\nuse ${_MY_TARGET_NAME} in the call to add_custom_target()",
+      "range": {
+        "startLine": 173,
+        "startChar": 19,
+        "endLine": 173,
+        "endChar": 33
+      },
+      "revId": "01832af839fda45e06cf608b55afd6ddce45cc2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d250a5f_2d499ed0",
+        "filename": "cmake/Common/CompilerArmClangCommon.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-24T10:45:25Z",
+      "side": 1,
+      "message": "Don\u0027t forget to change this to ${_MY_TARGET_NAME} or whatever name you use to hold the target name calculated above.",
+      "range": {
+        "startLine": 179,
+        "startChar": 50,
+        "endLine": 179,
+        "endChar": 64
+      },
+      "revId": "01832af839fda45e06cf608b55afd6ddce45cc2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "13aca0cf_267386cb",
+        "filename": "cmake/Common/CompilerGNUARMCommon.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-24T10:45:25Z",
+      "side": 1,
+      "message": "It would be nice to call prepocess_c_file() from here.",
+      "revId": "01832af839fda45e06cf608b55afd6ddce45cc2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96254109_15b81e1b",
+        "filename": "cmake/Common/CompilerGNUARMCommon.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-24T10:45:25Z",
+      "side": 1,
+      "message": "Please apply the same changes as for the arclang file.",
+      "revId": "01832af839fda45e06cf608b55afd6ddce45cc2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
