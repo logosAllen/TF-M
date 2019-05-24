@@ -1,5 +1,5 @@
 ;/*
-; * Copyright (c) 2009-2019 Arm Limited. All rights reserved.
+; * Copyright (c) 2009-2019 Arm Limited
 ; *
 ; * Licensed under the Apache License, Version 2.0 (the "License");
 ; * you may not use this file except in compliance with the License.
@@ -194,6 +194,8 @@ SECTIONS
         *dummy_boot_seed.o(.rodata*)
         *dummy_device_id.o(.text*)
         *dummy_device_id.o(.rodata*)
+        *platform_retarget_dev.o(.text*)
+        *platform_retarget_dev.o(.rodata*)
         *device_definition.o(.text*)
         *device_definition.o(.rodata*)
         *(SFN)
@@ -205,7 +207,7 @@ SECTIONS
     Image$$TFM_UNPRIV_CODE$$RO$$Limit = ADDR(.TFM_UNPRIV_CODE) + SIZEOF(.TFM_UNPRIV_CODE);
 #endif /* TFM_LVL != 1 */
 
-    /**** PSA RoT (CODE + RODATA) start here */
+    /**** PSA RoT RO part (CODE + RODATA) start here */
     Image$$TFM_PSA_CODE_START$$Base = .;
 
     .TFM_SP_STORAGE : ALIGN(32)
@@ -310,10 +312,10 @@ SECTIONS
     Image$$TFM_SP_IPC_SERVICE_TEST$$Limit = ADDR(.TFM_SP_IPC_SERVICE_TEST) + SIZEOF(.TFM_SP_IPC_SERVICE_TEST);
 #endif /* TFM_PSA_API */
 
-    /**** PSA RoT (CODE + RODATA) end here */
-    $TFM_PSA_CODE_END$$Base = .;
+    /**** PSA RoT RO part (CODE + RODATA) end here */
+    Image$$TFM_PSA_CODE_END$$Base = .;
 
-    /**** APPLICATION RoT (CODE + RODATA) start here */
+    /**** APPLICATION RoT RO part (CODE + RODATA) start here */
     Image$$TFM_APP_CODE_START$$Base = .;
 
 #ifdef TFM_PARTITION_TEST_CORE
@@ -358,7 +360,7 @@ SECTIONS
     Image$$TFM_SP_IPC_CLIENT_TEST$$Limit = ADDR(.TFM_SP_IPC_CLIENT_TEST) + SIZEOF(.TFM_SP_IPC_CLIENT_TEST);
 #endif /* TFM_PSA_API */
 
-    /**** APPLICATION RoT (CODE + RODATA) end here */
+    /**** APPLICATION RoT RO part (CODE + RODATA) end here */
     Image$$TFM_APP_CODE_END$$Base = .;
 
 #if TFM_LVL != 1
@@ -455,6 +457,7 @@ SECTIONS
         */dummy_nv_counters.o(.data*)
         */dummy_boot_seed.o(.data*)
         */dummy_device_id.o(.data*)
+        */platform_retarget_dev.o(.data*)
         */device_definition.o(.data*)
         . = ALIGN(32);
     } > RAM AT> FLASH
@@ -464,12 +467,14 @@ SECTIONS
     .TFM_UNPRIV_BSS : ALIGN(32)
     {
         */tfm_spm_services.o(.bss*)
+        */platform_retarget_dev.o(.bss*)
         */device_definition.o(.bss*)
         */dummy_crypto_keys.o(.bss*)
         */dummy_nv_counters.o(.bss*)
         */dummy_boot_seed.o(.bss*)
         */dummy_device_id.o(.bss*)
         */tfm_spm_services.o(COMMON)
+        */platform_retarget_dev.o(COMMON)
         */device_definition.o(COMMON)
         */dummy_crypto_keys.o(COMMON)
         */dummy_nv_counters.o(COMMON)
@@ -691,7 +696,7 @@ SECTIONS
     /**** PSA RoT DATA end here */
     Image$$TFM_PSA_RW_STACK_END$$Base = .;
 
-    /**** APP RoT DATA start here */
+    /**** APPLICATION RoT DATA start here */
     Image$$TFM_APP_RW_STACK_START$$Base = .;
 
 #ifdef TFM_PARTITION_TEST_CORE
@@ -772,7 +777,7 @@ SECTIONS
     Image$$TFM_SP_IPC_CLIENT_TEST_STACK$$ZI$$Limit = ADDR(.TFM_SP_IPC_CLIENT_TEST_STACK) + SIZEOF(.TFM_SP_IPC_CLIENT_TEST_STACK);
 #endif /* TFM_PSA_API */
 
-    /**** APP RoT DATA end here */
+    /**** APPLICATION RoT DATA end here */
     Image$$TFM_APP_RW_STACK_END$$Base = .;
 
 #if TFM_LVL != 1
