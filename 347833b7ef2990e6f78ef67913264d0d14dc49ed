@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "822b460c_94480f45",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-24T11:08:35Z",
+      "side": 1,
+      "message": "Pls chage this to:\nset(BL2 True CACHE BOOL \"Configure TF-M to use BL2 and enable building BL2\")\nThis will put a value into cmake cache. Start cmake-gui ./ in the build directory after generation phase is finished to see the effect. (Cmake allows editing the cache values with a GUI. So after the generation phase, these values can be manually altered, and cmake will use the edited value if the scripts are not explicitly overriding them.",
+      "revId": "347833b7ef2990e6f78ef67913264d0d14dc49ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00722361_7317efc4",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-24T11:08:35Z",
+      "side": 1,
+      "message": "Same as above, please put this variable to the cache. Investigate this https://cmake.org/cmake/help/v3.14/prop_cache/STRINGS.html#prop_cache:STRINGS to see howto use a list of predefined options.",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 31
+      },
+      "revId": "347833b7ef2990e6f78ef67913264d0d14dc49ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "412ca0cd_9f02c1a1",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-24T11:08:35Z",
+      "side": 1,
+      "message": "I suggest turning this into a WARNING.\nAlso suggest changing the text to:\n\"Ignoring value of MCUBOOT_UPGRADE_STRATEGY as BL2 option is set to off.\"\nAlso you can use unset(MCUBOOT_UPGRADE_STRATEGY) if needed, to avoid unwanted side effects in cmake scripts.",
+      "range": {
+        "startLine": 234,
+        "startChar": 11,
+        "endLine": 234,
+        "endChar": 22
+      },
+      "revId": "347833b7ef2990e6f78ef67913264d0d14dc49ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8da1b094_763dadf5",
+        "filename": "bl2/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-24T11:08:35Z",
+      "side": 1,
+      "message": "I miss a dot from the end of the sentence.",
+      "range": {
+        "startLine": 147,
+        "startChar": 114,
+        "endLine": 147,
+        "endChar": 116
+      },
+      "revId": "347833b7ef2990e6f78ef67913264d0d14dc49ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e100fec9_7dd3e972",
+        "filename": "platform/ext/Mps2AN519.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-24T11:08:35Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be included in the string (e.g. be before the closing \")?\nAlso please colse the sentence with a .",
+      "range": {
+        "startLine": 42,
+        "startChar": 92,
+        "endLine": 42,
+        "endChar": 110
+      },
+      "revId": "347833b7ef2990e6f78ef67913264d0d14dc49ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f02409f_a36d4899",
+        "filename": "platform/ext/Mps2AN521.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-24T11:08:35Z",
+      "side": 1,
+      "message": "Same comments as I made for the other platform file.",
+      "revId": "347833b7ef2990e6f78ef67913264d0d14dc49ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c95d6b9d_c4f5ca5e",
+        "filename": "platform/ext/musca_a.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-24T11:08:35Z",
+      "side": 1,
+      "message": "Is this a STATUS or a WARNING message? If you want to emhasize I suggest using message(WARNING ...)",
+      "range": {
+        "startLine": 171,
+        "startChar": 12,
+        "endLine": 171,
+        "endChar": 18
+      },
+      "revId": "347833b7ef2990e6f78ef67913264d0d14dc49ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "52684956_07904960",
+        "filename": "platform/ext/musca_a.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-24T11:08:35Z",
+      "side": 1,
+      "message": "If you would move this out of the else block, then you would issue a warning even when the BL2 setting was overridden.",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 11
+      },
+      "revId": "347833b7ef2990e6f78ef67913264d0d14dc49ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a97cdc32_f05edf2a",
+        "filename": "platform/ext/musca_b1.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-24T11:08:35Z",
+      "side": 1,
+      "message": "Same comment as for musca-a. Consider turning this to be a WARNING message.",
+      "range": {
+        "startLine": 42,
+        "startChar": 16,
+        "endLine": 42,
+        "endChar": 22
+      },
+      "revId": "347833b7ef2990e6f78ef67913264d0d14dc49ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
