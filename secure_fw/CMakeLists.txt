@@ -154,7 +154,6 @@ function(set_up_secure_fw_build)
 
 	add_dependencies(${EXE_NAME} tfm_crypto)
 	add_dependencies(${EXE_NAME} tfm_storage)
-	add_dependencies(${EXE_NAME} tfm_secure_tests)
 	add_dependencies(${EXE_NAME} tfm_attest)
 	if (TFM_PARTITION_AUDIT_LOG)
 		add_dependencies(${EXE_NAME} tfm_audit)
@@ -162,32 +161,30 @@ function(set_up_secure_fw_build)
 	if (TFM_PARTITION_PLATFORM)
 		add_dependencies(${EXE_NAME} tfm_platform)
 	endif()
+	if (TFM_PARTITION_TEST_SECURE_SERVICES)
+		add_dependencies(${EXE_NAME} tfm_secure_tests)
+	endif()
 
 	#Set macro definitions for the project.
 	embedded_set_target_compile_defines(TARGET ${PROJECT_OBJ_LIB} LANGUAGE C DEFINES __thumb2__ __ARM_FEATURE_CMSE=3 TFM_LVL=${TFM_LVL} ${DEBUG_AUTHENTICATION} APPEND)
 
-	if (REGRESSION OR CORE_TEST OR CORE_IPC)
-		if (DEFINED TFM_PARTITION_TEST_SECURE_SERVICES AND TFM_PARTITION_TEST_SECURE_SERVICES)
-			#The test service veneers in the tfm_secure_tests library may not be
-			#referenced in the secure binary so the veneer objects are explicitly loaded
-			#from the secure tests library. However by generating the veneer files from
-			#the manifests, all the iovec interfaced veneers are in a single file in the
-			#secure_fw directory. The core test partitions use the veneers with the
-			#iovec API, so we only need the explicit load in case the secure client test
-			#partition is present.
-			#FIXME Remove the explicit load and the above comment once the secure client
-			#test partition uses the generated veneers.
-			if((${COMPILER} STREQUAL "ARMCLANG") AND (NOT TFM_PSA_API))
-				target_link_libraries(${EXE_NAME} tfm_attest tfm_secure_tests tfm_attest tfm_crypto tfm_storage $<TARGET_LINKER_FILE:tfm_secure_tests>\(*veneers.o\) tfm_attest)
-			else()
-				target_link_libraries(${EXE_NAME} tfm_attest tfm_secure_tests tfm_attest tfm_crypto tfm_storage tfm_attest)
-			endif()
-		else()
-			target_link_libraries(${EXE_NAME} tfm_attest tfm_crypto tfm_storage tfm_secure_tests tfm_attest)
+	if (DEFINED TFM_PARTITION_TEST_SECURE_SERVICES AND TFM_PARTITION_TEST_SECURE_SERVICES)
+		#The test service veneers in the tfm_secure_tests library may not be
+		#referenced in the secure binary so the veneer objects are explicitly loaded
+		#from the secure tests library. However by generating the veneer files from
+		#the manifests, all the iovec interfaced veneers are in a single file in the
+		#secure_fw directory. The core test partitions use the veneers with the
+		#iovec API, so we only need the explicit load in case the secure client test
+		#partition is present.
+		#FIXME Remove the explicit load and the above comment once the secure client
+		#test partition uses the generated veneers.
+		target_link_libraries(${EXE_NAME} tfm_secure_tests)
+		if(${COMPILER} STREQUAL "ARMCLANG" AND (NOT CORE_TEST_IPC))
+			target_link_libraries(${EXE_NAME} $<TARGET_LINKER_FILE:tfm_secure_tests>\(*veneers.o\))
 		endif()
-	else()
-		target_link_libraries(${EXE_NAME} tfm_attest tfm_crypto tfm_storage tfm_attest)
 	endif()
+
+	target_link_libraries(${EXE_NAME} tfm_attest tfm_crypto tfm_storage)
 
 	if (TFM_PARTITION_AUDIT_LOG)
 		target_link_libraries(${EXE_NAME} tfm_audit)
