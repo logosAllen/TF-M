@@ -25,6 +25,98 @@
     },
     {
       "key": {
+        "uuid": "8a3169f8_2392375f",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 3
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-05-28T05:53:13Z",
+      "side": 1,
+      "message": "for ipc level 2, the stack will also be included.\nI think need to refine this condition.\n\nsame for TFM_SP_PLATFORM_STACK.",
+      "range": {
+        "startLine": 570,
+        "startChar": 0,
+        "endLine": 572,
+        "endChar": 6
+      },
+      "revId": "f4db307b26c5ab8fdf3c018723530a3e6eb8ff0d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f2333a8_a7476a33",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld.template",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-05-28T05:53:13Z",
+      "side": 1,
+      "message": "had better to change to !defined(TFM_PSA_API)",
+      "range": {
+        "startLine": 99,
+        "startChar": 10,
+        "endLine": 99,
+        "endChar": 21
+      },
+      "revId": "f4db307b26c5ab8fdf3c018723530a3e6eb8ff0d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1d38202d_aa28b717",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld.template",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-05-28T05:53:13Z",
+      "side": 1,
+      "message": "had better to change to !defined(TFM_PSA_API)",
+      "range": {
+        "startLine": 117,
+        "startChar": 10,
+        "endLine": 117,
+        "endChar": 21
+      },
+      "revId": "f4db307b26c5ab8fdf3c018723530a3e6eb8ff0d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76587887_17b21129",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld.template",
+        "patchSetId": 3
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-05-28T05:53:13Z",
+      "side": 1,
+      "message": "had better to change to !defined(TFM_PSA_API)",
+      "range": {
+        "startLine": 353,
+        "startChar": 10,
+        "endLine": 353,
+        "endChar": 21
+      },
+      "revId": "f4db307b26c5ab8fdf3c018723530a3e6eb8ff0d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4a733ef9_a9b06129",
         "filename": "platform/ext/musca_a.cmake",
         "patchSetId": 3
@@ -45,6 +137,98 @@
       "revId": "f4db307b26c5ab8fdf3c018723530a3e6eb8ff0d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5436b106_a9c58c65",
+        "filename": "platform/ext/target/mps2/an519/spm_hal.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-05-28T05:53:13Z",
+      "side": 1,
+      "message": "had better to change to !defined(TFM_PSA_API)",
+      "range": {
+        "startLine": 334,
+        "startChar": 10,
+        "endLine": 334,
+        "endChar": 21
+      },
+      "revId": "f4db307b26c5ab8fdf3c018723530a3e6eb8ff0d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5e7f484_b6f883d4",
+        "filename": "platform/ext/target/mps2/an521/spm_hal.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-05-28T05:53:13Z",
+      "side": 1,
+      "message": "had better to change to !defined(TFM_PSA_API)",
+      "range": {
+        "startLine": 334,
+        "startChar": 10,
+        "endLine": 334,
+        "endChar": 21
+      },
+      "revId": "f4db307b26c5ab8fdf3c018723530a3e6eb8ff0d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ac64cd67_c86ad2cd",
+        "filename": "platform/ext/target/musca_a/spm_hal.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-05-28T05:53:13Z",
+      "side": 1,
+      "message": "had better to change to !defined(TFM_PSA_API)",
+      "range": {
+        "startLine": 334,
+        "startChar": 10,
+        "endLine": 334,
+        "endChar": 21
+      },
+      "revId": "f4db307b26c5ab8fdf3c018723530a3e6eb8ff0d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50184902_24d61f03",
+        "filename": "platform/ext/target/musca_b1/spm_hal.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-05-28T05:53:13Z",
+      "side": 1,
+      "message": "had better to change to !defined(TFM_PSA_API)",
+      "range": {
+        "startLine": 334,
+        "startChar": 10,
+        "endLine": 334,
+        "endChar": 21
+      },
+      "revId": "f4db307b26c5ab8fdf3c018723530a3e6eb8ff0d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
