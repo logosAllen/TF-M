@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "617cfe95_536e5abf",
+        "filename": "secure_fw/services/audit_logging/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-05-28T15:14:17Z",
+      "side": 1,
+      "message": "Will this library still being built if audit logging is disabled? If yes it there anything stopping us to not build it?",
+      "revId": "27a7d213c45705de4948e89539dcac37f3e7d12f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
