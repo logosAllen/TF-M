@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "fc7c4cdf_dc6f00a0",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-05-28T05:34:56Z",
+      "side": 1,
+      "message": "Remove extra empty line.",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 0
+      },
+      "revId": "f4db307b26c5ab8fdf3c018723530a3e6eb8ff0d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a733ef9_a9b06129",
+        "filename": "platform/ext/musca_a.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-05-28T05:34:56Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this change belong to the previous commit?",
+      "range": {
+        "startLine": 17,
+        "startChar": 82,
+        "endLine": 18,
+        "endChar": 4
+      },
+      "revId": "f4db307b26c5ab8fdf3c018723530a3e6eb8ff0d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a074678_df76e891",
         "filename": "secure_fw/core/tfm_func_api.c",
         "patchSetId": 3
