@@ -16,6 +16,24 @@
       "revId": "27a7d213c45705de4948e89539dcac37f3e7d12f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a790bdf_372e692a",
+        "filename": "secure_fw/services/audit_logging/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-28T15:27:11Z",
+      "side": 1,
+      "message": "I avoid adding this subdirectory at all when TFM_PARTITION_AUDIT_LOG is not enabled (on line 301 of secure_fw/CMakeLists.txt), so the library will not be built in this case",
+      "parentUuid": "617cfe95_536e5abf",
+      "revId": "27a7d213c45705de4948e89539dcac37f3e7d12f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
