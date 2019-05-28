@@ -22,6 +22,52 @@
       "revId": "15609db10afc571035e1e26793edfae9272073b1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0ec9126_646cdc68",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-05-28T18:28:22Z",
+      "side": 1,
+      "message": "Can this variable be moved into the function definition in tfm_arch_v8m.h? This way, it won\u0027t add a dependency on a variable that other non-v8m archs are not using.",
+      "range": {
+        "startLine": 180,
+        "startChar": 13,
+        "endLine": 180,
+        "endChar": 30
+      },
+      "revId": "15609db10afc571035e1e26793edfae9272073b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86e0a7ee_56888fe5",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-05-28T18:28:22Z",
+      "side": 1,
+      "message": "The same question as in tfm_core.c",
+      "range": {
+        "startLine": 626,
+        "startChar": 17,
+        "endLine": 626,
+        "endChar": 34
+      },
+      "revId": "15609db10afc571035e1e26793edfae9272073b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
