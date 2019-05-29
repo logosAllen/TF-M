@@ -46,7 +46,11 @@ psa_ps_status_t sst_utils_check_contained_in(uint32_t superset_size,
 
 uint32_t sst_utils_validate_secure_caller(void)
 {
+#ifndef TFM_PSA_API
     return tfm_core_validate_secure_caller();
+#else
+    return PSA_PS_ERROR_NOT_SUPPORTED;
+#endif
 }
 
 psa_ps_status_t sst_utils_validate_fid(uint32_t fid)
