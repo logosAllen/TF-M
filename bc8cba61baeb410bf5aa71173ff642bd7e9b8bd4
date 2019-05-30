@@ -22,6 +22,30 @@
       "revId": "bc8cba61baeb410bf5aa71173ff642bd7e9b8bd4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0b98488_d018e8c1",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-05-30T10:54:10Z",
+      "side": 1,
+      "message": "Hi Antonio, the macro TFM_PARTITION_PLATFORM has already been included in the template. It is not directly visible, because it is parsed from the manifest file while running the manifest tool.",
+      "parentUuid": "5626f596_1d4bf291",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 29
+      },
+      "revId": "bc8cba61baeb410bf5aa71173ff642bd7e9b8bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
