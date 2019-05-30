@@ -22,6 +22,29 @@
       "revId": "130af6de99daf0842dab330277dd1c091ebb638f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80daf284_1aa6acf5",
+        "filename": "secure_fw/services/secure_storage/sst_utils.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-05-30T13:58:19Z",
+      "side": 1,
+      "message": "This util function is unused and can be deleted entirely, rather than add this workaround",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 1
+      },
+      "revId": "130af6de99daf0842dab330277dd1c091ebb638f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
