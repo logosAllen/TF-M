@@ -24,6 +24,8 @@
 
 #include "region_defs.h"
 
+#define SECURE_PARTITION_SECTION_ALIGNMENT 32
+
 MEMORY
 {
   FLASH   (rx)  : ORIGIN = S_CODE_START, LENGTH = S_CODE_SIZE
@@ -102,7 +104,7 @@ SECTIONS
 #ifdef {{manifest.attr.conditional}}
     {% endif %}
         LONG (ADDR(.{{manifest.manifest.name}}_BSS))
-        LONG (SIZEOF(.{{manifest.manifest.name}}_BSS))
+        LONG (ALIGN(SIZEOF(.{{manifest.manifest.name}}_BSS), SECURE_PARTITION_SECTION_ALIGNMENT))
 #if defined(TFM_PSA_API) || (TFM_LVL != 1)
         LONG (ADDR(.{{manifest.manifest.name}}_STACK))
         LONG (SIZEOF(.{{manifest.manifest.name}}_STACK))
@@ -154,7 +156,7 @@ SECTIONS
     {% if manifest.attr.conditional %}
 #ifdef {{manifest.attr.conditional}}
     {% endif %}
-    .{{manifest.manifest.name}} : ALIGN(32)
+    .{{manifest.manifest.name}} : ALIGN(SECURE_PARTITION_SECTION_ALIGNMENT)
     {
     {% if manifest.manifest.tfm_linker_pattern.library_list %}
         {% for pattern in manifest.manifest.tfm_linker_pattern.library_list %}
@@ -192,7 +194,7 @@ SECTIONS
     {% if manifest.attr.conditional %}
 #ifdef {{manifest.attr.conditional}}
     {% endif %}
-    .{{manifest.manifest.name}} : ALIGN(32)
+    .{{manifest.manifest.name}} : ALIGN(SECURE_PARTITION_SECTION_ALIGNMENT)
     {
     {% if manifest.manifest.tfm_linker_pattern.library_list %}
         {% for pattern in manifest.manifest.tfm_linker_pattern.library_list %}
@@ -360,7 +362,7 @@ SECTIONS
     {% if manifest.attr.conditional %}
 #ifdef {{manifest.attr.conditional}}
     {% endif %}
-    .{{manifest.manifest.name}}_DATA : ALIGN(32)
+    .{{manifest.manifest.name}}_DATA : ALIGN(SECURE_PARTITION_SECTION_ALIGNMENT)
     {
     {% if manifest.manifest.tfm_linker_pattern.library_list %}
         {% for pattern in manifest.manifest.tfm_linker_pattern.library_list %}
@@ -377,7 +379,7 @@ SECTIONS
     Image$${{manifest.manifest.name}}_DATA$$RW$$Base = ADDR(.{{manifest.manifest.name}}_DATA);
     Image$${{manifest.manifest.name}}_DATA$$RW$$Limit = ADDR(.{{manifest.manifest.name}}_DATA) + SIZEOF(.{{manifest.manifest.name}}_DATA);
 
-    .{{manifest.manifest.name}}_BSS : ALIGN(32)
+    .{{manifest.manifest.name}}_BSS : ALIGN(SECURE_PARTITION_SECTION_ALIGNMENT)
     {
     {% if manifest.manifest.tfm_linker_pattern.library_list %}
         {% for pattern in manifest.manifest.tfm_linker_pattern.library_list %}
@@ -391,10 +393,10 @@ SECTIONS
         {{pattern}}(COMMON)
         {% endfor %}
     {% endif %}
-        . = ALIGN(32);
     } > RAM AT> RAM
+    . = ALIGN(SECURE_PARTITION_SECTION_ALIGNMENT);
     Image$${{manifest.manifest.name}}_DATA$$ZI$$Base = ADDR(.{{manifest.manifest.name}}_BSS);
-    Image$${{manifest.manifest.name}}_DATA$$ZI$$Limit = ADDR(.{{manifest.manifest.name}}_BSS) + SIZEOF(.{{manifest.manifest.name}}_BSS);
+    Image$${{manifest.manifest.name}}_DATA$$ZI$$Limit = .;
 
     {% if manifest.manifest.tfm_partition_ipc %}
 #if defined (TFM_PSA_API) || (TFM_LVL != 1)
@@ -436,7 +438,7 @@ SECTIONS
     {% if manifest.attr.conditional %}
 #ifdef {{manifest.attr.conditional}}
     {% endif %}
-    .{{manifest.manifest.name}}_DATA : ALIGN(32)
+    .{{manifest.manifest.name}}_DATA : ALIGN(SECURE_PARTITION_SECTION_ALIGNMENT)
     {
     {% if manifest.manifest.tfm_linker_pattern.library_list %}
         {% for pattern in manifest.manifest.tfm_linker_pattern.library_list %}
@@ -453,7 +455,7 @@ SECTIONS
     Image$${{manifest.manifest.name}}_DATA$$RW$$Base = ADDR(.{{manifest.manifest.name}}_DATA);
     Image$${{manifest.manifest.name}}_DATA$$RW$$Limit = ADDR(.{{manifest.manifest.name}}_DATA) + SIZEOF(.{{manifest.manifest.name}}_DATA);
 
-    .{{manifest.manifest.name}}_BSS : ALIGN(32)
+    .{{manifest.manifest.name}}_BSS : ALIGN(SECURE_PARTITION_SECTION_ALIGNMENT)
     {
     {% if manifest.manifest.tfm_linker_pattern.library_list %}
         {% for pattern in manifest.manifest.tfm_linker_pattern.library_list %}
@@ -467,10 +469,10 @@ SECTIONS
         {{pattern}}(COMMON)
         {% endfor %}
     {% endif %}
-        . = ALIGN(32);
     } > RAM AT> RAM
+    . = ALIGN(SECURE_PARTITION_SECTION_ALIGNMENT);
     Image$${{manifest.manifest.name}}_DATA$$ZI$$Base = ADDR(.{{manifest.manifest.name}}_BSS);
-    Image$${{manifest.manifest.name}}_DATA$$ZI$$Limit = ADDR(.{{manifest.manifest.name}}_BSS) + SIZEOF(.{{manifest.manifest.name}}_BSS);
+    Image$${{manifest.manifest.name}}_DATA$$ZI$$Limit = .;
 
     {% if manifest.manifest.tfm_partition_ipc %}
 #if defined (TFM_PSA_API) || (TFM_LVL != 1)
@@ -506,13 +508,13 @@ SECTIONS
 
 #if TFM_LVL != 1
 #ifdef TFM_PARTITION_TEST_SECURE_SERVICES
-    .TFM_SP_SECURE_TEST_PARTITION_DATA : ALIGN(32)
+    .TFM_SP_SECURE_TEST_PARTITION_DATA : ALIGN(SECURE_PARTITION_SECTION_ALIGNMENT)
     {
         *libc_nano*:*(.data*)
         . = ALIGN(32);
     } > RAM AT> FLASH
 
-    .TFM_SP_SECURE_TEST_PARTITION_BSS : ALIGN(32)
+    .TFM_SP_SECURE_TEST_PARTITION_BSS : ALIGN(SECURE_PARTITION_SECTION_ALIGNMENT)
     {
         /* FixMe:
          * Test framework use printf to print out test result. Implementation of
@@ -532,7 +534,7 @@ SECTIONS
         __HeapLimit = .;
         __heap_limit = .; /* Add for _sbrk */
 
-        . = ALIGN(32);
+        . = ALIGN(SECURE_PARTITION_SECTION_ALIGNMENT);
     } > RAM AT> RAM
 #else /* TFM_PARTITION_TEST_SECURE_SERVICES */
     .heap : ALIGN(8)
