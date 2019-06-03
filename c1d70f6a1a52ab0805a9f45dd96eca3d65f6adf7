@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a7b5a97_8b1ad5e7",
+        "filename": "cmake/Common/CompilerArmClang67.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-06-03T15:24:35Z",
+      "side": 1,
+      "message": "For option less switches the key shall be the same as the switch. Otherwise the uniqueness check will fail/missfire.",
+      "range": {
+        "startLine": 22,
+        "startChar": 54,
+        "endLine": 22,
+        "endChar": 57
+      },
+      "revId": "c1d70f6a1a52ab0805a9f45dd96eca3d65f6adf7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
