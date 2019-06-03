@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2017-2018, Arm Limited. All rights reserved.
+# Copyright (c) 2017-2019, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -75,37 +75,22 @@ function(compiler_set_linkercmdfile)
 	endif()
 	set(_FILE_PATH ${_MY_PARAMS_PATH})
 
-	#Compose additional command line switches from macro definitions.
-	set(_FLAGS "")
-	if (_MY_PARAMS_DEFINES)
-		foreach(_DEFINE IN LISTS _MY_PARAMS_DEFINES)
-			list(APPEND _FLAGS "-D${_DEFINE}")
-		endforeach()
-	endif()
-	#Compose additional command line switches from include paths.
-	if (_MY_PARAMS_INCLUDES)
-		foreach(_INCLUDE_P IN LISTS _MY_PARAMS_INCLUDES)
-			list(APPEND _FLAGS "-I${_INCLUDE_P}")
-		endforeach()
-	endif()
-
 	#Create additional target if linker script needs to be pre-processed.
 	if (_MY_PARAMS_DEFINES OR _MY_PARAMS_INCLUDES)
 		#Name of pre-processed linker script file.
 		set(FINAL_LD_FILE_NAME "${CMAKE_CURRENT_BINARY_DIR}/${_MY_PARAMS_TARGET}.ld.i")
 		#Name of the target doing the pre-processing
 		set(LD_PP_TARGET_NAME "${_MY_PARAMS_TARGET}_ldpp")
-		#The target definition.
-		add_custom_target(${LD_PP_TARGET_NAME}
-			COMMENT "Pre-processing linker command file ${_MY_PARAMS_PATH}..."
-			COMMAND ${CMAKE_C_COMPILER} -E -P -xc ${_FLAGS} -o ${FINAL_LD_FILE_NAME} ${_MY_PARAMS_PATH}
-			DEPENDS ${_MY_PARAMS_PATH}
-			BYPRODUCTS ${FINAL_LD_FILE_NAME}
-		)
-		#Make the original target depend on the new one.
-		add_dependencies(${_MY_PARAMS_TARGET} ${LD_PP_TARGET_NAME})
-		#Tell cmake to delete the intermediate linker script when the clean rule
-		#is executed.
+		set(_MY_PREPROCESS_SWITCHES "-xc")
+		compiler_preprocess_file(SRC ${_MY_PARAMS_PATH}
+	                 DST ${FINAL_LD_FILE_NAME}
+	                 TARGET_PREFIX ${_MY_PARAMS_TARGET}
+	                 BEFORE_TARGET ${_MY_PARAMS_TARGET}
+	                 SWITCHES ${_MY_PREPROCESS_SWITCHES}
+	                 DEFINES ${_MY_PARAMS_DEFINES}
+	                 INCLUDES ${_MY_PARAMS_INCLUDES})
+
+		#Tell cmake to delete the intermediate linker script when the clean rule is executed.
 		get_directory_property(_ADDITIONAL_MAKE_CLEAN_FILES DIRECTORY "./" ADDITIONAL_MAKE_CLEAN_FILES)
 		set_directory_properties(PROPERTY ADDITIONAL_MAKE_CLEAN_FILES "${_ADDITIONAL_MAKE_CLEAN_FILES} ${FINAL_LD_FILE_NAME}")
 		#Set the path to linker script point to the intermediate file.

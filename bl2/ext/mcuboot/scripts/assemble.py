@@ -1,7 +1,7 @@
 #! /usr/bin/env python3
 #
 # Copyright 2017 Linaro Limited
-# Copyright (c) 2017-2018, Arm Limited.
+# Copyright (c) 2017-2019, Arm Limited.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -26,8 +26,8 @@ import re
 import os
 import shutil
 
-offset_re = re.compile(r"^#define ([0-9A-Z_]+)_IMAGE_OFFSET\s+((0x)?[0-9a-fA-F]+)")
-size_re   = re.compile(r"^#define ([0-9A-Z_]+)_IMAGE_MAX_SIZE\s+((0x)?[0-9a-fA-F]+)")
+offset_re = re.compile(r"^\s*RE_([0-9A-Z_]+)_IMAGE_OFFSET\s*=\s*(((0x)?[0-9a-fA-F]+)\s*([\+\-]\s*((0x)?[0-9a-fA-F]+)\s*)*)")
+size_re = re.compile(r"^\s*RE_([0-9A-Z_]+)_IMAGE_MAX_SIZE\s*=\s*(((0x)?[0-9a-fA-F]+)\s*([\+\-]\s*((0x)?[0-9a-fA-F]+)\s*)*)")
 
 class Assembly():
     def __init__(self, layout_path, output):
@@ -54,10 +54,36 @@ class Assembly():
             for line in fd:
                 m = offset_re.match(line)
                 if m is not None:
-                    offsets[m.group(1)] = int(m.group(2), 0)
+                    nums = re.findall(r'[0x\d]+|[\d]+', m.group(2))
+                    for i in range(len(nums)):
+                        if re.match(r'0x', nums[i]):
+                            nums[i] = int(nums[i], 16)
+                        else:
+                            nums[i] = int(nums[i])
+                    ops = re.findall(r'\+|\-', m.group(2))
+                    sum = nums[0]
+                    for i in range(len(ops)):
+                        if ops[i] == '+':
+                            sum += nums[i+1]
+                        else:
+                            sum -= nums[i+1]
+                    offsets[m.group(1)] = sum
                 m = size_re.match(line)
                 if m is not None:
-                    sizes[m.group(1)] = int(m.group(2), 0)
+                    nums = re.findall(r'[0x\d]+|[\d]+', m.group(2))
+                    for i in range(len(nums)):
+                        if re.match(r'0x', nums[i]):
+                            nums[i] = int(nums[i], 16)
+                        else:
+                            nums[i] = int(nums[i])
+                    ops = re.findall(r'\+|\-', m.group(2))
+                    sum = nums[0]
+                    for i in range(len(ops)):
+                        if ops[i] == '+':
+                            sum += nums[i+1]
+                        else:
+                            sum -= nums[i+1]
+                    sizes[m.group(1)] = sum
 
         if 'SECURE' not in offsets:
             raise Exception("Image config does not have secure partition")
@@ -96,7 +122,6 @@ def main():
 
     args = parser.parse_args()
     output = Assembly(args.layout, args.output)
-
 
     output.add_image(args.secure, "SECURE")
     output.add_image(args.non_secure, "NON_SECURE")
