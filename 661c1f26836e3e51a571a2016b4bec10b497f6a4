@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "02735e25_89a5c5bb",
+        "filename": "docs/user_guides/services/tfm_platform_integration_guide.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-04T14:45:21Z",
+      "side": 1,
+      "message": "The original rst does not comply to either the primary or the optional formatting rule in the corresponding section of PEP012 so I wasn\u0027t sure what is applicable. Nor is the rule of two blank lines between section body and next section heading adhered to.\n\nSince conforming to the primary rule-set would require me to re-format the entire rst file, which I consider to be out of scope for my change, I think the following rule from the optional formatting can be applied (see PS4):\n\n\n Third-Level Title\n \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\nI propose to handle making all rst files PEP012 compliant a separate task.",
+      "parentUuid": "a3e07e90_1cb58e5d",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 5
+      },
+      "revId": "661c1f26836e3e51a571a2016b4bec10b497f6a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31e57614_0c4ba7c6",
         "filename": "platform/include/tfm_platform_system.h",
         "patchSetId": 3
