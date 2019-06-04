@@ -1,0 +1,395 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27c1f5dc_b5a2a6e3",
+        "filename": "bl2/ext/mcuboot/MCUBoot.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-06-04T13:13:19Z",
+      "side": 1,
+      "message": "please put it to new line",
+      "range": {
+        "startLine": 72,
+        "startChar": 66,
+        "endLine": 72,
+        "endChar": 67
+      },
+      "revId": "9eec89b40d198d83144a612097f7d26517e41888",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97e43712_2f277796",
+        "filename": "bl2/ext/mcuboot/MCUBoot.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-06-04T13:13:19Z",
+      "side": 1,
+      "message": "Please indent these to be clear at first glance that it is the value of the variable.",
+      "range": {
+        "startLine": 66,
+        "startChar": 31,
+        "endLine": 72,
+        "endChar": 65
+      },
+      "revId": "9eec89b40d198d83144a612097f7d26517e41888",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fd354a4_3a13756b",
+        "filename": "bl2/ext/mcuboot/MCUBoot.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-06-04T13:13:19Z",
+      "side": 1,
+      "message": "too long line pls wrap",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 74,
+        "endChar": 137
+      },
+      "revId": "9eec89b40d198d83144a612097f7d26517e41888",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "533365f8_1e678e64",
+        "filename": "bl2/ext/mcuboot/MCUBoot.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-06-04T13:13:19Z",
+      "side": 1,
+      "message": "indent these",
+      "range": {
+        "startLine": 78,
+        "startChar": 26,
+        "endLine": 81,
+        "endChar": 53
+      },
+      "revId": "9eec89b40d198d83144a612097f7d26517e41888",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4fb6ede4_ef7c3194",
+        "filename": "bl2/ext/mcuboot/scripts/assemble.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-06-04T13:13:19Z",
+      "side": 1,
+      "message": "You could define a function for this.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 44
+      },
+      "revId": "9eec89b40d198d83144a612097f7d26517e41888",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72915c0e_99036b5f",
+        "filename": "cmake/Common/BuildSys.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-06-04T13:13:19Z",
+      "side": 1,
+      "message": "empty line before would improve readability",
+      "range": {
+        "startLine": 768,
+        "startChar": 1,
+        "endLine": 768,
+        "endChar": 4
+      },
+      "revId": "9eec89b40d198d83144a612097f7d26517e41888",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2e81f1c_24ecc87e",
+        "filename": "cmake/Common/BuildSys.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-06-04T13:13:19Z",
+      "side": 1,
+      "message": "empty line before would improve readability",
+      "range": {
+        "startLine": 774,
+        "startChar": 1,
+        "endLine": 774,
+        "endChar": 9
+      },
+      "revId": "9eec89b40d198d83144a612097f7d26517e41888",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1870a7c3_1a765b25",
+        "filename": "cmake/Common/BuildSys.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-06-04T13:13:19Z",
+      "side": 1,
+      "message": "why _P?",
+      "range": {
+        "startLine": 776,
+        "startChar": 18,
+        "endLine": 776,
+        "endChar": 20
+      },
+      "revId": "9eec89b40d198d83144a612097f7d26517e41888",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77ea7d23_f7eb81ac",
+        "filename": "cmake/Common/BuildSys.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-06-04T13:13:19Z",
+      "side": 1,
+      "message": "seems unused",
+      "range": {
+        "startLine": 787,
+        "startChar": 1,
+        "endLine": 787,
+        "endChar": 37
+      },
+      "revId": "9eec89b40d198d83144a612097f7d26517e41888",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ac6059e1_075c0483",
+        "filename": "cmake/Common/BuildSys.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-06-04T13:13:19Z",
+      "side": 1,
+      "message": "Might worth to introduce CMAKE_C_PREPROCESSOR (if compiler and preprocessor executable is different).  Pls check it with György.",
+      "range": {
+        "startLine": 793,
+        "startChar": 12,
+        "endLine": 793,
+        "endChar": 28
+      },
+      "revId": "9eec89b40d198d83144a612097f7d26517e41888",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e0a04e54_36f43462",
+        "filename": "cmake/Common/BuildSys.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-06-04T13:13:19Z",
+      "side": 1,
+      "message": "seems unused",
+      "range": {
+        "startLine": 793,
+        "startChar": 30,
+        "endLine": 793,
+        "endChar": 61
+      },
+      "revId": "9eec89b40d198d83144a612097f7d26517e41888",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2c357d0b_1bf74b16",
+        "filename": "cmake/Common/BuildSys.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-06-04T13:13:19Z",
+      "side": 1,
+      "message": "should it be TARGET or just DEFINED?",
+      "range": {
+        "startLine": 815,
+        "startChar": 4,
+        "endLine": 815,
+        "endChar": 10
+      },
+      "revId": "9eec89b40d198d83144a612097f7d26517e41888",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9eb981d6_6efa7d27",
+        "filename": "cmake/Common/BuildSys.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-06-04T13:13:19Z",
+      "side": 1,
+      "message": "could be one line",
+      "range": {
+        "startLine": 816,
+        "startChar": 2,
+        "endLine": 818,
+        "endChar": 3
+      },
+      "revId": "9eec89b40d198d83144a612097f7d26517e41888",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4b6f4af_0f9c3feb",
+        "filename": "cmake/Common/BuildSys.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 823,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-06-04T13:13:19Z",
+      "side": 1,
+      "message": "could be one line",
+      "range": {
+        "startLine": 821,
+        "startChar": 1,
+        "endLine": 823,
+        "endChar": 3
+      },
+      "revId": "9eec89b40d198d83144a612097f7d26517e41888",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe72f3f6_bb5320e5",
+        "filename": "cmake/Common/CompilerArmClang610.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-06-04T13:13:19Z",
+      "side": 1,
+      "message": "might should be -E -P, based on György\u0027s comment to previous change. pls check with him",
+      "range": {
+        "startLine": 27,
+        "startChar": 64,
+        "endLine": 27,
+        "endChar": 67
+      },
+      "revId": "9eec89b40d198d83144a612097f7d26517e41888",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85c9cd43_1aa0d3f3",
+        "filename": "cmake/Common/CompilerGNUARM63.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-06-04T13:13:19Z",
+      "side": 1,
+      "message": "might lower case: cortex-m3",
+      "range": {
+        "startLine": 52,
+        "startChar": 83,
+        "endLine": 52,
+        "endChar": 92
+      },
+      "revId": "9eec89b40d198d83144a612097f7d26517e41888",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b469fb6_d76fedcf",
+        "filename": "cmake/Common/CompilerGNUARMCommon.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-06-04T13:13:19Z",
+      "side": 1,
+      "message": "should not use _MY prefix, because it is usually used with input parameters and this",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 84,
+        "endChar": 29
+      },
+      "revId": "9eec89b40d198d83144a612097f7d26517e41888",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
