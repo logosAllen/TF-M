@@ -22,6 +22,29 @@
       "revId": "c1d70f6a1a52ab0805a9f45dd96eca3d65f6adf7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "28685ebb_b63fc36e",
+        "filename": "cmake/Common/CompilerArmClang67.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-06-04T12:00:10Z",
+      "side": 1,
+      "message": "This comment is doubled here( same in line 66-67), might better to delete this instance.\n\nPlease apply to all similar file.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 28
+      },
+      "revId": "c1d70f6a1a52ab0805a9f45dd96eca3d65f6adf7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
