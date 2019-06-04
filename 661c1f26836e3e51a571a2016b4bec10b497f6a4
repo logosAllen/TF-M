@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8773364e_b593729e",
+        "filename": "docs/user_guides/services/tfm_platform_integration_guide.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-04T14:22:45Z",
+      "side": 1,
+      "message": "fixed in next PS",
+      "parentUuid": "df3e8d70_c131046c",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 5
+      },
+      "revId": "661c1f26836e3e51a571a2016b4bec10b497f6a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31e57614_0c4ba7c6",
         "filename": "platform/include/tfm_platform_system.h",
         "patchSetId": 3
@@ -36,6 +60,24 @@
       "writtenOn": "2019-06-04T13:45:24Z",
       "side": 1,
       "message": "A declaration of the functions in this file seems to be also declared in tfm_platform_api.h.\n\nIs it necessary to re-declare them here?",
+      "revId": "661c1f26836e3e51a571a2016b4bec10b497f6a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c029af3b_3ad3ef9d",
+        "filename": "platform/include/tfm_platform_system.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-04T14:22:45Z",
+      "side": 1,
+      "message": "tfm_platform_api.h declares client API functions, while this file contains corresponding HAL API declarations. The symbol names are prefixed tfm_platform_* and tfm_platform_hal_* in the two files, respectively. So there\u0027s no re-declaration.",
+      "parentUuid": "31e57614_0c4ba7c6",
       "revId": "661c1f26836e3e51a571a2016b4bec10b497f6a4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
