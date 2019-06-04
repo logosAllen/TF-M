@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "a3e07e90_1cb58e5d",
+        "filename": "docs/user_guides/services/tfm_platform_integration_guide.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-06-04T14:31:00Z",
+      "side": 1,
+      "message": "Please refer to PEP012 for heading formatting rules (https://www.python.org/dev/peps/pep-0012/).",
+      "parentUuid": "8773364e_b593729e",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 5
+      },
+      "revId": "661c1f26836e3e51a571a2016b4bec10b497f6a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31e57614_0c4ba7c6",
         "filename": "platform/include/tfm_platform_system.h",
         "patchSetId": 3
