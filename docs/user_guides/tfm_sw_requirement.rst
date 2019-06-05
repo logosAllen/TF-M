@@ -29,7 +29,7 @@ To build the TF-M firmware the following tools are needed:
 Dependency chain:
 
 .. uml::
-   
+
    @startuml
     skinparam state {
       BackgroundColor #92AEE0
@@ -68,7 +68,7 @@ Dependency chain:
     pyasn1 --> Python3
     yaml --> Python3
     jinja2 --> Python3
-    
+
     [*] --> u_guide
     u_guide --> Sphinx
     Sphinx --> m2r
@@ -82,7 +82,7 @@ Dependency chain:
     PlantUML --> gwiz
     Sphinx --> LaTex
     LaTex --> PdfLaTex
-    
+
     [*] --> refman
     refman --> Doxygen
     Doxygen --> PlantUML
@@ -108,7 +108,7 @@ only for these environments, but building in other environments can still be
 possible.
 
 The following environments are supported:
-    
+
     - Windows 10 x64 + Cygwin x64 (example configuration is provided for
       this Windows setup only).
     - Windows 10 x64 + msys2 x64.
@@ -123,7 +123,7 @@ Supported C compilers
 To compile TF-M code, at least one of the supported compiler toolchains have to
 be available in the build environment. The currently supported compiler
 versions are:
-    
+
     - Arm Compiler v6.7.1
     - Arm Compiler v6.9
     - Arm Compiler v6.10
@@ -137,11 +137,11 @@ versions are:
 	  greater, DS-5 v5.27.1 or greater, and Development Studio 2018.0 or greater,
 	  or they can be downloaded as standalone packages from
 	  `here <https://developer.arm.com/products/software-development-tools/compilers/arm-compiler/downloads/version-6>`__.
-	
+
 	- Arm compiler specific environment variable may need updating based
 	  on specific products and licenses as explained in
 	  `product-and-toolkit-configuration <https://developer.arm.com/products/software-development-tools/license-management/resources/product-and-toolkit-configuration>`__.
-	
+
 	- The GNU Arm compiler can be downloaded from
 	  `here <https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads>`__.
 	  On the page select *GNU Arm Embedded Toolchain: 6-2017-q1-update*
@@ -152,7 +152,7 @@ Supported CMake versions
 ************************
 
 The build-system is CMake based and supports the following versions:
-	
+
 	- 3.7
 	- 3.10
 	- 3.11
@@ -178,7 +178,7 @@ thus GNU make is needed for the build. On Linux please use the version
 available from the official repository of your distribution.
 
 On Windows the following binaries are supported:
-    
+
     - GNU make v4.2.1 executable from Cygwin
     - GNU make v4.2.1 executable from msys2
     - GNU make v4.2 executable from DS5 v5.29.1 (see <DS5 install root>/bin)
@@ -262,8 +262,8 @@ Windows + Cygwin
 - pyyaml (pip3 install --user pyyaml)
 - jinja2 (pip3 install --user jinja2)
 - Python3 pip
-- `SRecord v1.63 <https://sourceforge.net/projects/srecord/>`__ (for
-  Musca-A1 test chip board)
+- `SRecord v1.63 <https://sourceforge.net/projects/srecord/>`__ (for Musca test
+  chip boards)
 
 Setup Cygwin to enable a compiler toolchain and CMake after installation.
 -------------------------------------------------------------------------
@@ -455,11 +455,11 @@ Windows + Cygwin
 Download and install the following tools:
     - Python3 `(native Windows version) <https://www.python.org/downloads/>`__
     - Pip packages *m2r, Sphinx, sphinx-rtd-theme sphinxcontrib-plantuml*
-      
+
       .. code-block:: bash
-        
+
         pip --user install m2r Sphinx sphinx-rtd-theme sphinxcontrib-plantuml
-    
+
     - `Graphviz 2.38 <https://graphviz.gitlab.io/_pages/Download/windows/graphviz-2.38.msi>`__
     - The Java runtime is part of the DS5 installation or can be
       `downloaded from here <https://www.java.com/en/download/>`__
