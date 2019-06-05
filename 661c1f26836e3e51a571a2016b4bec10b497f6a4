@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "11cd7d1f_665f3605",
+        "filename": "docs/user_guides/services/tfm_platform_integration_guide.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-06-05T07:24:43Z",
+      "side": 1,
+      "message": "Just for the record, the original style complies with the rtd style: https://documentation-style-guide-sphinx.readthedocs.io/en/latest/style-guide.html",
+      "parentUuid": "f7b23dec_d8b3c447",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 5
+      },
+      "revId": "661c1f26836e3e51a571a2016b4bec10b497f6a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31e57614_0c4ba7c6",
         "filename": "platform/include/tfm_platform_system.h",
         "patchSetId": 3
