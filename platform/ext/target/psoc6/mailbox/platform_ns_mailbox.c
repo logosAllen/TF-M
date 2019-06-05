@@ -17,6 +17,7 @@
 #include "tfm_ns_mailbox.h"
 #include "platform_mailbox.h"
 
+
 /* -------------------------------------- HAL API ------------------------------------ */
 
 static void mailbox_ipc_init(void)
