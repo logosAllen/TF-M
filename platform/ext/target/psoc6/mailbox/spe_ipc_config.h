@@ -10,6 +10,8 @@
 #include "platform_mailbox.h"
 #include "cy_device_headers.h"
 
+#define IPC_SYNC_MAGIC 0x7DADE011
+
 #define IPC_RX_CHAN                             IPC_PSA_CLIENT_CALL_CHAN
 #define IPC_RX_INTR_STRUCT                      IPC_PSA_CLIENT_CALL_INTR_STRUCT
 #define IPC_RX_INT_MASK                         IPC_PSA_CLIENT_CALL_INTR_MASK

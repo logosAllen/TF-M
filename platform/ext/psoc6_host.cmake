@@ -66,6 +66,7 @@ embedded_include_directories(PATH "${TFM_ROOT_DIR}/secure_fw/core/ipc/include" A
 list(APPEND ALL_SRC_C "${PLATFORM_DIR}/target/psoc6/mailbox/platform_mailbox.c")
 list(APPEND ALL_SRC_C_NS "${PLATFORM_DIR}/target/psoc6/mailbox/platform_ns_mailbox.c")
 list(APPEND ALL_SRC_C_S "${PLATFORM_DIR}/target/psoc6/mailbox/platform_spe_mailbox.c")
+list(APPEND ALL_SRC_C_NS "${PLATFORM_DIR}/target/psoc6/tfm_platform_system_ns.c")
 
 if (NOT DEFINED BUILD_CMSIS_CORE)
   message(FATAL_ERROR "Configuration variable BUILD_CMSIS_CORE (true|false) is undefined!")

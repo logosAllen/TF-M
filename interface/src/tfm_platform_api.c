@@ -11,6 +11,26 @@
 #include "tfm_ns_lock.h"
 #include "tfm_platform_defs.h"
 #include "tfm_veneers.h"
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+#include "tfm_platform_system_ns.h"
+
+enum tfm_platform_err_t tfm_ns_wait_for_s_cpu_ready(void)
+{
+    if (TFM_PLATFORM_ERR_SUCCESS != tfm_platform_ns_ipc_init()) {
+        return TFM_PLATFORM_ERR_SYSTEM_ERROR;
+    }
+    if (TFM_PLATFORM_ERR_SUCCESS !=
+        tfm_platform_ns_ipc_wait_for_message(IPC_SYNC_MAGIC)) {
+        return TFM_PLATFORM_ERR_SYSTEM_ERROR;
+    }
+    if (TFM_PLATFORM_ERR_SUCCESS !=
+        tfm_platform_ns_ipc_send_message(~IPC_SYNC_MAGIC)) {
+        return TFM_PLATFORM_ERR_SYSTEM_ERROR;
+    }
+    return TFM_PLATFORM_ERR_SUCCESS;
+}
+
+#else
 
 enum tfm_platform_err_t tfm_platform_system_reset(void)
 {
@@ -111,4 +131,4 @@ tfm_platform_set_pin_mode(uint64_t pin_mask, uint32_t pin_mode,
 
     return ret;
 }
-
+#endif // TFM_MULTI_CORE_TOPOLOGY

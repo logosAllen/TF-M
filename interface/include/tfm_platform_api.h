@@ -94,6 +94,18 @@ tfm_platform_set_pin_mode(uint64_t pin_mask, uint32_t pin_mode,
                           uint32_t *result);
 
 
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+
+/*!
+ * \brief Called on the non-secure CPU.
+ *        Flags that the non-secure side has completed its initialization.
+ *        Waits, if necessary, for the secure CPU to flag that it has completed
+ *        its initialization.
+ */
+enum tfm_platform_err_t tfm_ns_wait_for_s_cpu_ready(void);
+
+#endif
+
 #ifdef __cplusplus
 }
 #endif
