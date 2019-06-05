@@ -17,13 +17,8 @@
 #include "tfm_ns_mailbox.h"
 #include "platform_mailbox.h"
 
-/* -------------------------------------- HAL API ------------------------------------ */
 
-static void mailbox_ipc_init(void)
-{
-    Cy_IPC_Drv_SetInterruptMask(Cy_IPC_Drv_GetIntrBaseAddr(IPC_RX_INTR_STRUCT),
-                                0, IPC_RX_INT_MASK);
-}
+/* -------------------------------------- HAL API ------------------------------------ */
 
 int32_t mailbox_notify_peer(void)
 {
@@ -53,8 +48,6 @@ int32_t mailbox_hal_init(struct ns_mailbox_queue_t *queue)
      * Further verification of mailbox queue address may be required according
      * to diverse NSPE implementations.
      */
-
-    mailbox_ipc_init();
 
     /*
      * Wait until SPE mailbox library is ready to receive NSPE mailbox queue

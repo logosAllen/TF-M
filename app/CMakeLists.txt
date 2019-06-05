@@ -68,7 +68,8 @@ elseif (TFM_PSA_API)
 	if (DEFINED TFM_MULTI_CORE_TOPOLOGY AND TFM_MULTI_CORE_TOPOLOGY)
 		add_definitions(-DTFM_MULTI_CORE_TOPOLOGY=1)
 		list(APPEND NS_APP_SRC "${INTERFACE_DIR}/src/tfm_ns_mailbox.c"
-			 "${INTERFACE_DIR}/src/tfm_mailbox_psa_ns_api.c")
+			 "${INTERFACE_DIR}/src/tfm_mailbox_psa_ns_api.c"
+			 "${INTERFACE_DIR}/src/tfm_platform_api.c")
 	else ()
 		list(APPEND NS_APP_SRC "${INTERFACE_DIR}/src/tfm_psa_ns_api.c")
 	endif ()
