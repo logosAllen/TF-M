@@ -23,6 +23,7 @@ from imgtool_lib import keys
 from imgtool_lib import image
 from imgtool_lib import version
 import sys
+from assemble import parse_and_sum
 
 def find_load_address(args):
     load_address_re = re.compile(r"^#define\sIMAGE_LOAD_ADDRESS\s+(0x[0-9a-fA-F]+)")
@@ -45,6 +46,25 @@ def find_load_address(args):
                        + " (dec. " + str(ramLoadAddress) + ")")
                 break
     return ramLoadAddress
+
+#Parses the binary size that is needed in the signing process
+def find_sign_bin_size(args):
+    sign_bin_size_re = re.compile(r"^\s*RE_SIGN_BIN_SIZE\s*=\s*([(]?((0x)?[0-9a-fA-F]+)\s*([\+\-]\s*((0x)?[0-9a-fA-F]+)\s*)*[)]?)")
+
+    if os.path.isabs(args.macros_preprocessed):
+            configFile = args.macros_preprocessed
+    else:
+        scriptsDir = os.path.dirname(os.path.abspath(__file__))
+        configFile = os.path.join(scriptsDir, args.macros_preprocessed)
+
+    signBinSize = None
+    with open(configFile, 'r') as macros_preprocessed_file:
+        for line in macros_preprocessed_file:
+            m = sign_bin_size_re.match(line)
+            if m is not None:
+                signBinSize = parse_and_sum(m.group(1))
+                break
+    return signBinSize
 
 # Returns the last version number if present, or None if not
 def get_last_version(path):
@@ -117,18 +137,18 @@ def do_sign(args):
         args.security_counter = ((version_num.major << 24)
                                  + (version_num.minor << 16)
                                  + version_num.revision)
-
+    pad_size = find_sign_bin_size(args)
     img = image.Image.load(args.infile,
                            version=version_num,
                            header_size=args.header_size,
                            security_cnt=args.security_counter,
                            included_header=args.included_header,
-                           pad=args.pad)
+                           pad=pad_size)
     key = keys.load(args.key) if args.key else None
     img.sign(key, find_load_address(args))
 
-    if args.pad:
-        img.pad_to(args.pad, args.align)
+    if pad_size:
+        img.pad_to(pad_size, args.align)
 
     img.save(args.outfile)
 
@@ -175,6 +195,8 @@ def args():
     sign.add_argument("-H", "--header-size", type=intparse, required=True)
     sign.add_argument("--included-header", default=False, action='store_true',
                       help='Image has gap for header')
+    sign.add_argument("--macros_preprocessed",
+                      help='Location of the file that contains preprocessed macros')
     sign.add_argument("--pad", type=intparse,
                       help='Pad image to this many bytes, adding trailer magic')
     sign.add_argument("--rsa-pkcs1-15",

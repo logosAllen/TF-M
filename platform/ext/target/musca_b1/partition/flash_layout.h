@@ -46,8 +46,8 @@
 /* The sizes of S/NS partitions. These should be large enough to contain a S or
  * NS sw binary. For the detailed sizes, see Flash layout above.
  */
-#define FLASH_S_PARTITION_SIZE          (0x40000) /* S partition: 256 KB */
-#define FLASH_NS_PARTITION_SIZE         (0x80000) /* NS partition: 512 KB */
+#define FLASH_S_PARTITION_SIZE          0x40000 /* S partition: 256 KB */
+#define FLASH_NS_PARTITION_SIZE         0x80000 /* NS partition: 512 KB */
 #define FLASH_PARTITION_SIZE            (FLASH_S_PARTITION_SIZE + \
                                          FLASH_NS_PARTITION_SIZE)
 
@@ -100,10 +100,10 @@
 
 /* Offset and size definition in flash area, used by assemble.py */
 #define SECURE_IMAGE_OFFSET             0x0
-#define SECURE_IMAGE_MAX_SIZE           0x40000
+#define SECURE_IMAGE_MAX_SIZE           FLASH_S_PARTITION_SIZE
 
-#define NON_SECURE_IMAGE_OFFSET         0x40000
-#define NON_SECURE_IMAGE_MAX_SIZE       0x80000
+#define NON_SECURE_IMAGE_OFFSET         FLASH_S_PARTITION_SIZE
+#define NON_SECURE_IMAGE_MAX_SIZE       FLASH_NS_PARTITION_SIZE
 
 /* Flash device name used by BL2
  * Name is defined in flash driver file: Driver_Flash.c

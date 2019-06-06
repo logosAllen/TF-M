@@ -69,7 +69,8 @@ function(mcuboot_create_boot_payload)
 		"\tRE_SECURE_IMAGE_OFFSET = SECURE_IMAGE_OFFSET,\n"
 		"\tRE_SECURE_IMAGE_MAX_SIZE = SECURE_IMAGE_MAX_SIZE,\n"
 		"\tRE_NON_SECURE_IMAGE_OFFSET = NON_SECURE_IMAGE_OFFSET,\n"
-		"\tRE_NON_SECURE_IMAGE_MAX_SIZE = NON_SECURE_IMAGE_MAX_SIZE\n}\;"
+		"\tRE_NON_SECURE_IMAGE_MAX_SIZE = NON_SECURE_IMAGE_MAX_SIZE,\n"
+		"\tRE_SIGN_BIN_SIZE = FLASH_PARTITION_SIZE\n}\;"
 	)
 
 	#Create a file that will be preprocessed later in order to be able to handle nested macros
@@ -100,7 +101,7 @@ function(mcuboot_create_boot_payload)
 							 -v ${IMAGE_VERSION}
 							 ${ADD_SECURITY_COUNTER}
 							 -H 0x400
-							 --pad ${SIGN_BIN_SIZE}
+							 --macros_preprocessed ${PREPROCESSED_FILE}
 							 ${CMAKE_BINARY_DIR}/${_MY_PARAMS_FULL_BIN}.bin
 							 ${CMAKE_BINARY_DIR}/${_MY_PARAMS_SIGN_BIN}.bin)
 
