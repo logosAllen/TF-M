@@ -46,10 +46,8 @@
 /* The sizes of S/NS partitions. These should be large enough to contain a S or
  * NS sw binary. For the detailed sizes, see Flash layout above.
  */
-#define FLASH_S_PARTITION_SIZE          (0x40000) /* S partition: 256 KB */
-#define FLASH_NS_PARTITION_SIZE         (0x80000) /* NS partition: 512 KB */
-#define FLASH_PARTITION_SIZE            (FLASH_S_PARTITION_SIZE + \
-                                         FLASH_NS_PARTITION_SIZE)
+#define FLASH_S_PARTITION_SIZE          0x40000 /* S partition: 256 KB */
+#define FLASH_NS_PARTITION_SIZE         0x80000 /* NS partition: 512 KB */
 
 /* Sector size of the flash hardware */
 #define FLASH_AREA_IMAGE_SECTOR_SIZE    (0x1000)   /* 4KB */
@@ -68,22 +66,26 @@
 
 #define FLASH_AREA_IMAGE_0_OFFSET       (FLASH_AREA_BL2_OFFSET + \
                                          FLASH_AREA_BL2_SIZE)
-#define FLASH_AREA_IMAGE_0_SIZE         FLASH_PARTITION_SIZE
+#define FLASH_AREA_IMAGE_0_SIZE         (FLASH_S_PARTITION_SIZE + \
+                                         FLASH_NS_PARTITION_SIZE)
 
 #define FLASH_AREA_IMAGE_1_OFFSET       (FLASH_AREA_IMAGE_0_OFFSET + \
                                          FLASH_AREA_IMAGE_0_SIZE)
-#define FLASH_AREA_IMAGE_1_SIZE         FLASH_PARTITION_SIZE
+#define FLASH_AREA_IMAGE_1_SIZE         (FLASH_S_PARTITION_SIZE + \
+                                         FLASH_NS_PARTITION_SIZE)
 
 #define FLASH_AREA_IMAGE_SCRATCH_OFFSET (FLASH_AREA_IMAGE_1_OFFSET + \
                                          FLASH_AREA_IMAGE_1_SIZE)
 #define FLASH_AREA_IMAGE_SCRATCH_SIZE   (0x40000)   /* 256 KB */
 
 /* Maximum number of status entries supported by the bootloader. */
-#define BOOT_STATUS_MAX_ENTRIES         (FLASH_PARTITION_SIZE / \
+#define BOOT_STATUS_MAX_ENTRIES         ((FLASH_S_PARTITION_SIZE + \
+                                         FLASH_NS_PARTITION_SIZE) / \
                                          FLASH_AREA_IMAGE_SCRATCH_SIZE)
 
 /* Maximum number of image sectors supported by the bootloader. */
-#define BOOT_MAX_IMG_SECTORS            (FLASH_PARTITION_SIZE / \
+#define BOOT_MAX_IMG_SECTORS            ((FLASH_S_PARTITION_SIZE + \
+                                         FLASH_NS_PARTITION_SIZE) / \
                                          FLASH_AREA_IMAGE_SECTOR_SIZE)
 
 /* Note: FLASH_SST_AREA_OFFSET and FLASH_NV_COUNTERS_AREA_OFFSET point to
@@ -100,10 +102,10 @@
 
 /* Offset and size definition in flash area, used by assemble.py */
 #define SECURE_IMAGE_OFFSET             0x0
-#define SECURE_IMAGE_MAX_SIZE           0x40000
+#define SECURE_IMAGE_MAX_SIZE           FLASH_S_PARTITION_SIZE
 
-#define NON_SECURE_IMAGE_OFFSET         0x40000
-#define NON_SECURE_IMAGE_MAX_SIZE       0x80000
+#define NON_SECURE_IMAGE_OFFSET         FLASH_S_PARTITION_SIZE
+#define NON_SECURE_IMAGE_MAX_SIZE       FLASH_NS_PARTITION_SIZE
 
 /* Flash device name used by BL2
  * Name is defined in flash driver file: Driver_Flash.c
