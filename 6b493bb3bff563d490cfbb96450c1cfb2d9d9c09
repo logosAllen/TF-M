@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d21cbeb7_0284dd18",
+        "filename": "cmake/Common/CompilerArmClangCommon.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-06-06T11:28:00Z",
+      "side": 1,
+      "message": "ALL an the name for the target shall be exchanged. \nFrom the docs:\nadd_custom_target(Name [ALL] [command1 [args1...]]\n                  [COMMAND command2 [args2...] ...]\n                  [DEPENDS depend depend depend ... ]\n                  [BYPRODUCTS [files...]]\n                  [WORKING_DIRECTORY dir]\n                  [COMMENT comment]\n                  [VERBATIM] [USES_TERMINAL]\n                  [SOURCES src1 [src2...]])",
+      "range": {
+        "startLine": 220,
+        "startChar": 20,
+        "endLine": 220,
+        "endChar": 50
+      },
+      "revId": "6b493bb3bff563d490cfbb96450c1cfb2d9d9c09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a09be3d_49763a10",
+        "filename": "cmake/Common/CompilerGNUARMCommon.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-06-06T11:28:00Z",
+      "side": 1,
+      "message": "Order of params needs to be fixed here too.",
+      "range": {
+        "startLine": 241,
+        "startChar": 20,
+        "endLine": 241,
+        "endChar": 50
+      },
+      "revId": "6b493bb3bff563d490cfbb96450c1cfb2d9d9c09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
