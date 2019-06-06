@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bca712d4_b0abeb13",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-06-06T01:35:25Z",
+      "side": 1,
+      "message": "Could you describe more clear about why need to do this, such this:\nAccording to PSA FF, psa_connect() need return \u0027PSA_CONNECTION_BUSY\u0027 to the caller when SPM cannot make the connection at the moment.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 56
+      },
+      "revId": "44abed68dd440b64ede4f46d415edfaff82fccce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
