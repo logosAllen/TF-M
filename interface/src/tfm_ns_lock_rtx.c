@@ -43,6 +43,16 @@ uint32_t tfm_ns_lock_dispatch(veneer_fn fn,
                               uint32_t arg0, uint32_t arg1,
                               uint32_t arg2, uint32_t arg3)
 {
+    /* Support dispatch in pre-rtos stage
+     *
+     * When RTOS kernel is not initialized or not started yet, non-secure world
+     * can call into secure world straight without breaking NS lock intention.
+     */
+    osKernelState_t kernel_state = osKernelGetState();
+    if (kernel_state == osKernelInactive || kernel_state == osKernelReady) {
+        return fn(arg0, arg1, arg2, arg3);
+    }
+
     uint32_t result;
 
     /* Check the NS lock has been initialized */
@@ -78,9 +88,3 @@ enum tfm_status_e tfm_ns_lock_init()
         return TFM_ERROR_GENERIC;
     }
 }
-
-bool tfm_ns_lock_get_init_state()
-{
-    return ns_lock.init;
-}
-
