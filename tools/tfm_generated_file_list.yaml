@@ -45,6 +45,11 @@
         "name": "Secure Veneers H file",
         "short_name": "tfm_veneers_h",
         "output": "interface/include/tfm_veneers.h"
+    },
+    {
+        "name": "sid H file",
+        "short_name": "sid.h",
+        "output": "interface/include/psa_manifest/sid.h"
     }
   ]
 }
