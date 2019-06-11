@@ -57,7 +57,6 @@
         TFM_VERSION_POLICY_STRICT
 },
 
-
 /******** TFM_SP_CRYPTO ********/
 {
         "TFM_CRYPTO_SID",
@@ -68,7 +67,6 @@
         1,
         TFM_VERSION_POLICY_STRICT
 },
-
 
 /******** TFM_SP_INITIAL_ATTESTATION ********/
 {
@@ -277,8 +275,5 @@
 },
 #endif /* TFM_PARTITION_TEST_CORE_IPC */
 
-#ifdef TFM_PARTITION_TEST_CORE_IPC
-/******** TFM_SP_IPC_CLIENT_TEST ********/
-#endif /* TFM_PARTITION_TEST_CORE_IPC */
 
 #endif /* __TFM_SERVICE_LIST_INC__ */
