@@ -17,11 +17,14 @@
 #ifdef {{manifest.attr.conditional}}
             {% endif %}
 /******** {{manifest.manifest.name}} ********/
+            {% set ns = namespace(iterator_counter=0) %}
             {% for service in manifest.manifest.services %}
 {{'{'}}
         "{{service.name}}",
         {{manifest.manifest.name}}_ID,
-        {{service.signal}},
+        (1U << ({{ns.iterator_counter}} + 4)),
+                {% set ns.found = true %}
+                {% set ns.iterator_counter = ns.iterator_counter + 1 %}
         {{service.sid}},
                 {% if service.non_secure_clients is sameas true %}
         true,
