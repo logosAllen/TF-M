@@ -1,0 +1,16 @@
+/*
+ * Copyright (c) 2018-2019, Arm Limited. All rights reserved.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ *
+ */
+
+/*********** WARNING: This is an auto-generated file. Do not edit! ***********/
+
+#ifndef __TFM_SECURE_CLIENT_H__
+#define __TFM_SECURE_CLIENT_H__
+
+#ifdef TFM_PARTITION_TEST_SECURE_SERVICES
+#define TFM_SECURE_CLIENT_SFN_RUN_TESTS_SIG (1 << (0 + 4))
+#endif /* TFM_PARTITION_TEST_SECURE_SERVICES */
+#endif /* __TFM_SECURE_CLIENT_H__ */

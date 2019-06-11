@@ -5,15 +5,15 @@
  *
  */
 
-#ifndef __TFM_IPC_SERVICE_PARTITION_H__
-#define __TFM_IPC_SERVICE_PARTITION_H__
+/*********** WARNING: This is an auto-generated file. Do not edit! ***********/
 
-/* FixMe: hardcode it for the tool cannot support now */
-#ifdef TFM_PSA_API
-#define IPC_SERVICE_TEST_BASIC_SIGNAL                            (1 << (0 + 4))
-#define IPC_SERVICE_TEST_PSA_ACCESS_APP_MEM_SIGNAL               (1 << (1 + 4))
-#define IPC_SERVICE_TEST_PSA_ACCESS_APP_READ_ONLY_MEM_SIGNAL     (1 << (2 + 4))
-#define IPC_SERVICE_TEST_APP_ACCESS_PSA_MEM_SIGNAL               (1 << (3 + 4))
-#endif /* TFM_PSA_API */
+#ifndef __TFM_IPC_SERVICE_H__
+#define __TFM_IPC_SERVICE_H__
 
-#endif /* __TFM_IPC_SERVICE_PARTITION_H__ */
+#ifdef TFM_PARTITION_TEST_CORE_IPC
+#define IPC_SERVICE_TEST_BASIC_SIGNAL (1 << (0 + 4))
+#define IPC_SERVICE_TEST_PSA_ACCESS_APP_MEM_SIGNAL (1 << (1 + 4))
+#define IPC_SERVICE_TEST_PSA_ACCESS_APP_READ_ONLY_MEM_SIGNAL (1 << (2 + 4))
+#define IPC_SERVICE_TEST_APP_ACCESS_PSA_MEM_SIGNAL (1 << (3 + 4))
+#endif /* TFM_PARTITION_TEST_CORE_IPC */
+#endif /* __TFM_IPC_SERVICE_H__ */
