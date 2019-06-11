@@ -14,7 +14,7 @@
 {
         "TFM_SST_SET_SID",
         TFM_SP_STORAGE_ID,
-        TFM_SST_SET_SIG,
+        (1 << (0 + 4)),
         0x00000060,
         true,
         1,
@@ -23,7 +23,7 @@
 {
         "TFM_SST_GET_SID",
         TFM_SP_STORAGE_ID,
-        TFM_SST_GET_SIG,
+        (1 << (1 + 4)),
         0x00000061,
         true,
         1,
@@ -32,7 +32,7 @@
 {
         "TFM_SST_GET_INFO_SID",
         TFM_SP_STORAGE_ID,
-        TFM_SST_GET_INFO_SIG,
+        (1 << (2 + 4)),
         0x00000062,
         true,
         1,
@@ -41,7 +41,7 @@
 {
         "TFM_SST_REMOVE_SID",
         TFM_SP_STORAGE_ID,
-        TFM_SST_REMOVE_SIG,
+        (1 << (3 + 4)),
         0x00000063,
         true,
         1,
@@ -50,7 +50,7 @@
 {
         "TFM_SST_GET_SUPPORT_SID",
         TFM_SP_STORAGE_ID,
-        TFM_SST_GET_SUPPORT_SIG,
+        (1 << (4 + 4)),
         0x00000064,
         true,
         1,
@@ -61,7 +61,7 @@
 {
         "TFM_CRYPTO_SID",
         TFM_SP_CRYPTO_ID,
-        TFM_CRYPTO_SIG,
+        (1 << (0 + 4)),
         0x00004000,
         true,
         1,
@@ -72,7 +72,7 @@
 {
         "TFM_ATTEST_GET_TOKEN_SID",
         TFM_SP_INITIAL_ATTESTATION_ID,
-        PSA_ATTEST_GET_TOKEN_SIG,
+        (1 << (0 + 4)),
         0x00000020,
         true,
         1,
@@ -81,7 +81,7 @@
 {
         "TFM_ATTEST_GET_TOKEN_SIZE_SID",
         TFM_SP_INITIAL_ATTESTATION_ID,
-        PSA_ATTEST_GET_TOKEN_SIZE_SIG,
+        (1 << (1 + 4)),
         0x00000021,
         true,
         1,
@@ -93,7 +93,7 @@
 {
         "SPM_CORE_TEST_INIT_SUCCESS_SID",
         TFM_SP_CORE_TEST_ID,
-        SPM_CORE_TEST_INIT_SUCCESS_SIGNAL,
+        (1 << (0 + 4)),
         0x0000F000,
         true,
         1,
@@ -102,7 +102,7 @@
 {
         "SPM_CORE_TEST_DIRECT_RECURSION_SID",
         TFM_SP_CORE_TEST_ID,
-        SPM_CORE_TEST_DIRECT_RECURSION_SIGNAL,
+        (1 << (1 + 4)),
         0x0000F001,
         true,
         1,
@@ -111,7 +111,7 @@
 {
         "SPM_CORE_TEST_MPU_ACCESS_SID",
         TFM_SP_CORE_TEST_ID,
-        SPM_CORE_TEST_MPU_ACCESS_SIGNAL,
+        (1 << (2 + 4)),
         0x0000F002,
         true,
         1,
@@ -120,7 +120,7 @@
 {
         "SPM_CORE_TEST_MEMORY_PERMISSIONS_SID",
         TFM_SP_CORE_TEST_ID,
-        SPM_CORE_TEST_MEMORY_PERMISSIONS_SIGNAL,
+        (1 << (3 + 4)),
         0x0000F003,
         true,
         1,
@@ -129,7 +129,7 @@
 {
         "SPM_CORE_TEST_SHARE_REDIRECTION_SID",
         TFM_SP_CORE_TEST_ID,
-        SPM_CORE_TEST_SHARE_REDIRECTION_SIGNAL,
+        (1 << (4 + 4)),
         0x0000F004,
         true,
         1,
@@ -138,7 +138,7 @@
 {
         "SPM_CORE_TEST_SS_TO_SS_SID",
         TFM_SP_CORE_TEST_ID,
-        SPM_CORE_TEST_SS_TO_SS_SIGNAL,
+        (1 << (5 + 4)),
         0x0000F005,
         true,
         1,
@@ -147,7 +147,7 @@
 {
         "SPM_CORE_TEST_SS_TO_SS_BUFFER_SID",
         TFM_SP_CORE_TEST_ID,
-        SPM_CORE_TEST_SS_TO_SS_BUFFER_SIGNAL,
+        (1 << (6 + 4)),
         0x0000F006,
         true,
         1,
@@ -156,7 +156,7 @@
 {
         "SPM_CORE_TEST_OUTVEC_WRITE_SID",
         TFM_SP_CORE_TEST_ID,
-        SPM_CORE_TEST_OUTVEC_WRITE_SIGNAL,
+        (1 << (7 + 4)),
         0x0000F007,
         true,
         1,
@@ -165,7 +165,7 @@
 {
         "SPM_CORE_TEST_PERIPHERAL_ACCESS_SID",
         TFM_SP_CORE_TEST_ID,
-        SPM_CORE_TEST_PERIPHERAL_ACCESS_SIGNAL,
+        (1 << (8 + 4)),
         0x0000F008,
         true,
         1,
@@ -174,7 +174,7 @@
 {
         "SPM_CORE_TEST_GET_CALLER_CLIENT_ID_SID",
         TFM_SP_CORE_TEST_ID,
-        SPM_CORE_TEST_GET_CALLER_CLIENT_ID_SIGNAL,
+        (1 << (9 + 4)),
         0x0000F009,
         true,
         1,
@@ -183,7 +183,7 @@
 {
         "SPM_CORE_TEST_SPM_REQUEST_SID",
         TFM_SP_CORE_TEST_ID,
-        SPM_CORE_TEST_SPM_REQUEST_SIGNAL,
+        (1 << (10 + 4)),
         0x0000F00A,
         true,
         1,
@@ -192,7 +192,7 @@
 {
         "SPM_CORE_TEST_BLOCK_SID",
         TFM_SP_CORE_TEST_ID,
-        SPM_CORE_TEST_BLOCK_SIGNAL,
+        (1 << (11 + 4)),
         0x0000F00B,
         true,
         1,
@@ -201,7 +201,7 @@
 {
         "SPM_CORE_TEST_NS_THREAD_SID",
         TFM_SP_CORE_TEST_ID,
-        SPM_CORE_TEST_NS_THREAD_SIGNAL,
+        (1 << (12 + 4)),
         0x0000F00C,
         true,
         1,
@@ -214,7 +214,7 @@
 {
         "SPM_CORE_TEST_2_SLAVE_SERVICE_SID",
         TFM_SP_CORE_TEST_2_ID,
-        SPM_CORE_TEST_2_SLAVE_SERVICE_SIGNAL,
+        (1 << (0 + 4)),
         0x0000F020,
         true,
         1,
@@ -223,7 +223,7 @@
 {
         "SPM_CORE_TEST_2_CHECK_CALLER_CLIENT_ID_SID",
         TFM_SP_CORE_TEST_2_ID,
-        SPM_CORE_TEST_2_CHECK_CALLER_CLIENT_ID_SIGNAL,
+        (1 << (1 + 4)),
         0x0000F021,
         true,
         1,
@@ -232,7 +232,7 @@
 {
         "SPM_CORE_TEST_2_GET_EVERY_SECOND_BYTE_SID",
         TFM_SP_CORE_TEST_2_ID,
-        SPM_CORE_TEST_2_GET_EVERY_SECOND_BYTE_SIGNAL,
+        (1 << (2 + 4)),
         0x0000F022,
         true,
         1,
@@ -241,7 +241,7 @@
 {
         "SPM_CORE_TEST_2_INVERT_SID",
         TFM_SP_CORE_TEST_2_ID,
-        SPM_CORE_TEST_2_INVERT_SIGNAL,
+        (1 << (3 + 4)),
         0x0000F023,
         true,
         1,
@@ -254,7 +254,7 @@
 {
         "TFM_SECURE_CLIENT_SFN_RUN_TESTS_SID",
         TFM_SP_SECURE_TEST_PARTITION_ID,
-        TFM_SECURE_CLIENT_SFN_RUN_TESTS_SIG,
+        (1 << (0 + 4)),
         0x0000F000,
         true,
         1,
@@ -267,7 +267,7 @@
 {
         "IPC_SID_BASIC",
         TFM_SP_IPC_SERVICE_TEST_ID,
-        IPC_BASIC_SIGNAL,
+        (1 << (0 + 4)),
         0x0000F060,
         true,
         1,
