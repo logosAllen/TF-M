@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9e5ab3d_49d73e35",
+        "filename": "cmake/Common/CompilerArmClang612.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-06-11T08:11:56Z",
+      "side": 1,
+      "message": "Please take over the compiler switch fixes from here:\nhttps://review.trustedfirmware.org/#/c/trusted-firmware-m/+/1203/2/cmake/Common/CompilerArmClang610.cmake",
+      "range": {
+        "startLine": 34,
+        "startChar": 78,
+        "endLine": 34,
+        "endChar": 83
+      },
+      "revId": "fde64b2e1db404f4549b1d98a7e13b993038e788",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
