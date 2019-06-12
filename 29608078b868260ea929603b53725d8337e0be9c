@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2dd3b5a_d7b28283",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/Driver_USART.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-06-12T00:04:05Z",
+      "side": 1,
+      "message": "Could you please change oversampling to 8 (default KITPROG_UART_config value in mbedos)? Then 2nd 8-bit peripheral divider value of 108U will work okay for SCB5 (for 115200bps).",
+      "range": {
+        "startLine": 76,
+        "startChar": 18,
+        "endLine": 76,
+        "endChar": 20
+      },
+      "revId": "29608078b868260ea929603b53725d8337e0be9c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
