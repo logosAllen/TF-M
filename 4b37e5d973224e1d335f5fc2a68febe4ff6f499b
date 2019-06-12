@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2ffb9313_c0beb348",
+        "filename": "app/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-06-12T20:49:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fad551b0_c57fd8aa",
+      "range": {
+        "startLine": 72,
+        "startChar": 5,
+        "endLine": 72,
+        "endChar": 45
+      },
+      "revId": "4b37e5d973224e1d335f5fc2a68febe4ff6f499b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bfd7e2ec_96b64bd1",
         "filename": "interface/include/tfm_platform_api.h",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Please move the multi-core related APIs definitions to another specific file. This header file is used for platform operations requiring secure services.",
       "parentUuid": "cff02422_2ea5c7f8",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 6
+      },
+      "revId": "4b37e5d973224e1d335f5fc2a68febe4ff6f499b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ab70784_2b896888",
+        "filename": "interface/include/tfm_platform_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-06-12T20:49:11Z",
+      "side": 1,
+      "message": "I see, although the file name \"tfm_platform_api\" suggested that it was a good place for a generic platform-related code.",
+      "parentUuid": "79fdc298_c82793f0",
       "range": {
         "startLine": 107,
         "startChar": 1,
@@ -230,6 +278,24 @@
     },
     {
       "key": {
+        "uuid": "f9fe43a3_2ea045f9",
+        "filename": "platform/ext/target/psoc6/mailbox/platform_ns_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-06-12T20:49:11Z",
+      "side": 1,
+      "message": "IPC needs to be initialized for the boot sync exchange which is happening before the mailbox initialization, so I wanted to separate IPC initialization from the mailbox and moved it to tfm_platform_ns_ipc_init(). \nOn the second thought, apparently we can leave mailbox-specific ipc initialization here as is, because the mailbox driver should not assume that IPC initialization has been done by other components.",
+      "parentUuid": "b649666c_7b0e3f58",
+      "revId": "4b37e5d973224e1d335f5fc2a68febe4ff6f499b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e08bb5e0_da61b2b9",
         "filename": "platform/ext/target/psoc6/mailbox/platform_spe_mailbox.c",
         "patchSetId": 1
@@ -241,6 +307,24 @@
       "writtenOn": "2019-06-12T07:26:39Z",
       "side": 1,
       "message": "It may be more general to split the IPC settings of mailbox and booting sync-up.",
+      "revId": "4b37e5d973224e1d335f5fc2a68febe4ff6f499b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76c1b9f3_c0f262eb",
+        "filename": "platform/ext/target/psoc6/mailbox/platform_spe_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-06-12T20:49:11Z",
+      "side": 1,
+      "message": "Did you mean the code above? Booting sync-up uses interrupt polling, all initialization is mailbox-specific.",
+      "parentUuid": "e08bb5e0_da61b2b9",
       "revId": "4b37e5d973224e1d335f5fc2a68febe4ff6f499b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -270,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "e352b0eb_b1f204cc",
+        "filename": "platform/ext/target/psoc6/spm_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-06-12T20:49:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b4c824f_ad8fe947",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 54
+      },
+      "revId": "4b37e5d973224e1d335f5fc2a68febe4ff6f499b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12d7be3b_5736375d",
         "filename": "platform/ext/target/psoc6/spm_hal.c",
         "patchSetId": 1
@@ -290,6 +398,30 @@
       "revId": "4b37e5d973224e1d335f5fc2a68febe4ff6f499b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4f6a048_b5f549d5",
+        "filename": "platform/ext/target/psoc6/spm_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-06-12T20:49:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12d7be3b_5736375d",
+      "range": {
+        "startLine": 236,
+        "startChar": 1,
+        "endLine": 237,
+        "endChar": 47
+      },
+      "revId": "4b37e5d973224e1d335f5fc2a68febe4ff6f499b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
