@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24680cd6_d6e6f076",
+        "filename": "platform/ext/target/psoc6/tfm_platform_multicore.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-06-12T23:47:24Z",
+      "side": 1,
+      "message": "I actually realized that this is very similar to platform_mailbox_send_msg_data() as well as the other function above it. I\u0027m considering making platform_mailbox.c more generic and independent of the mailbox.",
+      "range": {
+        "startLine": 62,
+        "startChar": 24,
+        "endLine": 62,
+        "endChar": 56
+      },
+      "revId": "ed087321c409c2c58f281b1432c1855df9464abf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
