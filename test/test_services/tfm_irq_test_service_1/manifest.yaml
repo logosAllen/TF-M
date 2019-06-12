@@ -12,7 +12,7 @@
   "id": "0x0000010B",
   "entry_point": "tfm_irq_test_1_init",
   "tfm_partition_ipc": true,
-  "stack_size": "0x0400",
+  "stack_size": "0x0100",
   "heap_size": "0x0400",
   "mmio_regions": [
     {

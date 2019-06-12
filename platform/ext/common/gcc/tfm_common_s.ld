@@ -619,7 +619,7 @@ SECTIONS
     .TFM_SP_AUDIT_LOG_STACK : ALIGN(128)
     {
 #if !defined(TFM_PSA_API)
-        . += 0x0200;
+        . += 0x0100;
 #endif
     } > RAM
     Image$$TFM_SP_AUDIT_LOG_STACK$$ZI$$Base = ADDR(.TFM_SP_AUDIT_LOG_STACK);
@@ -650,7 +650,7 @@ SECTIONS
 #if defined (TFM_PSA_API) || (TFM_LVL != 1)
     .TFM_SP_CRYPTO_STACK : ALIGN(128)
     {
-        . += 0x2000;
+        . += 0x1100;
     } > RAM
     Image$$TFM_SP_CRYPTO_STACK$$ZI$$Base = ADDR(.TFM_SP_CRYPTO_STACK);
     Image$$TFM_SP_CRYPTO_STACK$$ZI$$Limit = ADDR(.TFM_SP_CRYPTO_STACK) + SIZEOF(.TFM_SP_CRYPTO_STACK);
@@ -831,7 +831,7 @@ SECTIONS
 #if defined (TFM_PSA_API) || (TFM_LVL != 1)
     .TFM_SP_CORE_TEST_STACK : ALIGN(128)
     {
-        . += 0x0300;
+        . += 0x0280;
     } > RAM
     Image$$TFM_SP_CORE_TEST_STACK$$ZI$$Base = ADDR(.TFM_SP_CORE_TEST_STACK);
     Image$$TFM_SP_CORE_TEST_STACK$$ZI$$Limit = ADDR(.TFM_SP_CORE_TEST_STACK) + SIZEOF(.TFM_SP_CORE_TEST_STACK);
@@ -924,7 +924,7 @@ SECTIONS
 #if defined (TFM_PSA_API) || (TFM_LVL != 1)
     .TFM_IRQ_TEST_1_STACK : ALIGN(128)
     {
-        . += 0x0400;
+        . += 0x0100;
     } > RAM
     Image$$TFM_IRQ_TEST_1_STACK$$ZI$$Base = ADDR(.TFM_IRQ_TEST_1_STACK);
     Image$$TFM_IRQ_TEST_1_STACK$$ZI$$Limit = ADDR(.TFM_IRQ_TEST_1_STACK) + SIZEOF(.TFM_IRQ_TEST_1_STACK);
