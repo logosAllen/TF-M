@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "fad551b0_c57fd8aa",
+        "filename": "app/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-12T07:26:39Z",
+      "side": 1,
+      "message": "Please move the multi-core implementation out of this file. It is irrelevant to multi-core support.",
+      "range": {
+        "startLine": 72,
+        "startChar": 5,
+        "endLine": 72,
+        "endChar": 45
+      },
+      "revId": "4b37e5d973224e1d335f5fc2a68febe4ff6f499b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bfd7e2ec_96b64bd1",
         "filename": "interface/include/tfm_platform_api.h",
         "patchSetId": 1
@@ -49,6 +72,76 @@
     },
     {
       "key": {
+        "uuid": "79fdc298_c82793f0",
+        "filename": "interface/include/tfm_platform_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-12T07:26:39Z",
+      "side": 1,
+      "message": "Please move the multi-core related APIs definitions to another specific file. This header file is used for platform operations requiring secure services.",
+      "parentUuid": "cff02422_2ea5c7f8",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 6
+      },
+      "revId": "4b37e5d973224e1d335f5fc2a68febe4ff6f499b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9395e16a_e7d6854f",
+        "filename": "interface/src/tfm_platform_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-12T07:26:39Z",
+      "side": 1,
+      "message": "I\u0027d like to discuss about several details here.\n1. I\u0027d like to suggest to select another name here to replace `ipc`. In TF-M/PSA, `ipc` specially refers to `Inter-Process Communication`.\n2. As previously discussed with Chris, Inter-Processor Communication might not be always available for booting sync-up on every platform. Besides, the initialization of Inter-Processor Communication is very platform specific. Thus I\u0027d like to suggest to put the specific implementation in platform specific code.",
+      "range": {
+        "startLine": 19,
+        "startChar": 36,
+        "endLine": 19,
+        "endChar": 60
+      },
+      "revId": "4b37e5d973224e1d335f5fc2a68febe4ff6f499b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ced21c9_026f660e",
+        "filename": "interface/src/tfm_platform_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-12T07:26:39Z",
+      "side": 1,
+      "message": "Please keep the function calling at the left side of the `\u003d\u003d` or `!\u003d`. I don\u0027t believe that we need such a trick to prevent using `\u003d` by mistake.",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 62
+      },
+      "revId": "4b37e5d973224e1d335f5fc2a68febe4ff6f499b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "68da4b73_55ae9d0e",
         "filename": "interface/src/tfm_platform_api.c",
         "patchSetId": 1
@@ -89,6 +182,110 @@
         "startChar": 1,
         "endLine": 33,
         "endChar": 5
+      },
+      "revId": "4b37e5d973224e1d335f5fc2a68febe4ff6f499b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d303bd50_ce20dc28",
+        "filename": "interface/src/tfm_platform_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-12T07:26:39Z",
+      "side": 1,
+      "message": "Sorry for delayed reply. Do you mind moving the multi-core booting functions to a specific file?\nThis file is used to implement NS platform operations which requires secure services, such as reset and pin setting. It has its own specific working process. Besides, it is irrelevant to use scenario.\nIMO, it may be more proper to implement multi-core booting in another specific file.",
+      "parentUuid": "df4a50b0_e58139da",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 5
+      },
+      "revId": "4b37e5d973224e1d335f5fc2a68febe4ff6f499b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b649666c_7b0e3f58",
+        "filename": "platform/ext/target/psoc6/mailbox/platform_ns_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-12T07:26:39Z",
+      "side": 1,
+      "message": "May I know why mailbox IPC init is removed here?",
+      "revId": "4b37e5d973224e1d335f5fc2a68febe4ff6f499b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e08bb5e0_da61b2b9",
+        "filename": "platform/ext/target/psoc6/mailbox/platform_spe_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-12T07:26:39Z",
+      "side": 1,
+      "message": "It may be more general to split the IPC settings of mailbox and booting sync-up.",
+      "revId": "4b37e5d973224e1d335f5fc2a68febe4ff6f499b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b4c824f_ad8fe947",
+        "filename": "platform/ext/target/psoc6/spm_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-12T07:26:39Z",
+      "side": 1,
+      "message": "Strange alignment on my screen.",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 54
+      },
+      "revId": "4b37e5d973224e1d335f5fc2a68febe4ff6f499b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12d7be3b_5736375d",
+        "filename": "platform/ext/target/psoc6/spm_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-12T07:26:39Z",
+      "side": 1,
+      "message": "Strange alignment on my screen.",
+      "range": {
+        "startLine": 236,
+        "startChar": 1,
+        "endLine": 237,
+        "endChar": 47
       },
       "revId": "4b37e5d973224e1d335f5fc2a68febe4ff6f499b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
