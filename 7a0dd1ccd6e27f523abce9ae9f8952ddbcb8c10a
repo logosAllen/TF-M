@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc0d0dc1_5aeb3b2b",
+        "filename": "secure_fw/services/tfm_service_list.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-06-12T15:11:06Z",
+      "side": 1,
+      "message": "This field has type `bool` in `struct tfm_spm_service_db_t` so its value should be either `true` or `false`",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 9
+      },
+      "revId": "7a0dd1ccd6e27f523abce9ae9f8952ddbcb8c10a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
