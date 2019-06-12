@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6096ba83_5f966ca9",
+        "filename": "interface/include/tfm_crypto_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-06-12T11:30:07Z",
+      "side": 1,
+      "message": "These are Secure Function IDs, not Signal IDs. Not sure why we want to rename this define. This might lead to confusion as an observer can assimilate this _SID to actual signals that can be used in IPC, for example. While the Crypto partition has only one signal in IPC mode in which waits.",
+      "range": {
+        "startLine": 57,
+        "startChar": 56,
+        "endLine": 57,
+        "endChar": 59
+      },
+      "revId": "99e42bbc464be56785a367e40a86faa890d08ee6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
