@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "0968217a_c182603e",
+        "filename": "secure_fw/core/arch/include/tfm_arch_v8m.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-12T10:15:17Z",
+      "side": 1,
+      "message": "I\u0027d prefer to keep the exact register name since it can bring more detailed information in debugging and code reading, without any cost.",
+      "parentUuid": "a4a73345_e6772997",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 19
+      },
+      "revId": "9a5f55625253bfde558c61879c6ea45904d70c61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "51574528_8752a0a8",
         "filename": "secure_fw/core/arch/include/tfm_arch_v8m.h",
         "patchSetId": 2
@@ -94,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "a98f592a_89d1b84e",
+        "filename": "secure_fw/core/arch/include/tfm_arch_v8m.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-12T10:15:17Z",
+      "side": 1,
+      "message": "It is already defined as inline function so it actually behaviors the same as MACRO.",
+      "parentUuid": "51574528_8752a0a8",
+      "range": {
+        "startLine": 58,
+        "startChar": 21,
+        "endLine": 58,
+        "endChar": 43
+      },
+      "revId": "9a5f55625253bfde558c61879c6ea45904d70c61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "80db9204_59a38eaa",
         "filename": "secure_fw/core/tfm_core.c",
         "patchSetId": 2
@@ -105,6 +153,30 @@
       "writtenOn": "2019-06-12T09:16:18Z",
       "side": 1,
       "message": "This part needs to be fixed, and we need to do it in another patch. Set psplim here is not correct I think.",
+      "range": {
+        "startLine": 193,
+        "startChar": 4,
+        "endLine": 193,
+        "endChar": 28
+      },
+      "revId": "9a5f55625253bfde558c61879c6ea45904d70c61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04fc31ae_a7c87df4",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-12T10:15:17Z",
+      "side": 1,
+      "message": "I just simply wrapped the __set_PSPLIM() in Armv8-M. If the setting itself has any defect, we might need another patch to adjust it, instead of mixing with arch patches.",
+      "parentUuid": "80db9204_59a38eaa",
       "range": {
         "startLine": 193,
         "startChar": 4,
