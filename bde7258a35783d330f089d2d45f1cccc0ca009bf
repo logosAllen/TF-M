@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50c42cdd_314bd14b",
+        "filename": "platform/ext/target/psoc6/mailbox/platform_mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-12T07:57:35Z",
+      "side": 1,
+      "message": "Maybe it sounds more clear to use Inter-Processor Communication instead of abbrev..",
+      "range": {
+        "startLine": 39,
+        "startChar": 3,
+        "endLine": 39,
+        "endChar": 6
+      },
+      "revId": "bde7258a35783d330f089d2d45f1cccc0ca009bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1f030fa_e08e1775",
+        "filename": "platform/ext/target/psoc6/mailbox/platform_ns_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-12T07:57:35Z",
+      "side": 1,
+      "message": "`{` can be moved to the end of the above line.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 5
+      },
+      "revId": "bde7258a35783d330f089d2d45f1cccc0ca009bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "750c2bd0_7ef0bbad",
+        "filename": "platform/ext/target/psoc6/mailbox/platform_ns_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-12T07:57:35Z",
+      "side": 1,
+      "message": "Or maybe return a more specific error code to indicate semaphore init error?",
+      "range": {
+        "startLine": 60,
+        "startChar": 15,
+        "endLine": 60,
+        "endChar": 33
+      },
+      "revId": "bde7258a35783d330f089d2d45f1cccc0ca009bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80ce24b2_e13b53d0",
+        "filename": "platform/ext/target/psoc6/mailbox/platform_ns_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-12T07:57:35Z",
+      "side": 1,
+      "message": "Do you mind moving the function calling to the left side of operator?",
+      "range": {
+        "startLine": 100,
+        "startChar": 8,
+        "endLine": 100,
+        "endChar": 23
+      },
+      "revId": "bde7258a35783d330f089d2d45f1cccc0ca009bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e258a6fc_863ebbb8",
+        "filename": "platform/ext/target/psoc6/mailbox/platform_spe_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-12T07:57:35Z",
+      "side": 1,
+      "message": "over 80 chars.",
+      "range": {
+        "startLine": 46,
+        "startChar": 80,
+        "endLine": 46,
+        "endChar": 83
+      },
+      "revId": "bde7258a35783d330f089d2d45f1cccc0ca009bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
