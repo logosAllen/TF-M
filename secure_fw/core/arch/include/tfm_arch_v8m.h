@@ -60,4 +60,9 @@ __STATIC_INLINE bool is_return_secure_stack(uint32_t lr)
     return (lr & EXC_RETURN_SECURE_STACK);
 }
 
+__STATIC_INLINE void tfm_core_arch_set_psplim(uint32_t psplim)
+{
+    (void)__set_PSPLIM(psplim);
+}
+
 #endif
