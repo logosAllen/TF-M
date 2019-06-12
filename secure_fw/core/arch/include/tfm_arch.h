@@ -63,4 +63,9 @@ __STATIC_INLINE void tfm_trigger_pendsv(void)
 void tfm_core_arch_initialize_ctx_ext(struct tfm_state_context_ext *p_ctxb,
                                       uint32_t sp, uint32_t sp_limit);
 
+/*
+ * Set CPU architecture specific AIRCR register
+ */
+void tfm_core_arch_set_aircr(void);
+
 #endif
