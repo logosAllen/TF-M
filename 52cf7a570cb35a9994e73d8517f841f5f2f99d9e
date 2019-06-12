@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22b9e222_217636ea",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-06-12T22:16:49Z",
+      "side": 1,
+      "message": "Would the following be a bit more readable?\n#if TFM_MULTI_CORE_TOPOLOGY\n    if (is_tfm_spm_msg_ns(msg)) {\n        tfm_rpc_client_call_reply(NULL, ret);\n    } else {\n        tfm_event_wake(\u0026msg-\u003eack_evnt, ret);\n    }\n#else\n    tfm_event_wake(\u0026msg-\u003eack_evnt, ret);\n#endif",
+      "range": {
+        "startLine": 671,
+        "startChar": 0,
+        "endLine": 673,
+        "endChar": 6
+      },
+      "revId": "52cf7a570cb35a9994e73d8517f841f5f2f99d9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
