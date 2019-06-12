@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2546d9f4_7567cf9d",
+        "filename": "secure_fw/services/initial_attestation/manifest.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-06-12T11:19:40Z",
+      "side": 1,
+      "message": "Isn\u0027t a static library just a collection of object files? Are we sure this is not allowed to have in the object_list something like *tfm_attest* (and the same for other service libraries?)",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 17
+      },
+      "revId": "322e56f31416066f9326916a258fd619cc40172f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
