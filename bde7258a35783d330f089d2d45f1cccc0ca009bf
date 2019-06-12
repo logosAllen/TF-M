@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "41479804_1e137607",
+        "filename": "platform/ext/target/psoc6/mailbox/platform_mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-06-12T21:20:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "50c42cdd_314bd14b",
+      "range": {
+        "startLine": 39,
+        "startChar": 3,
+        "endLine": 39,
+        "endChar": 6
+      },
+      "revId": "bde7258a35783d330f089d2d45f1cccc0ca009bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1f030fa_e08e1775",
         "filename": "platform/ext/target/psoc6/mailbox/platform_ns_mailbox.c",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7638af55_c1276eca",
+        "filename": "platform/ext/target/psoc6/mailbox/platform_ns_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-06-12T21:20:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c1f030fa_e08e1775",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 5
+      },
+      "revId": "bde7258a35783d330f089d2d45f1cccc0ca009bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "750c2bd0_7ef0bbad",
         "filename": "platform/ext/target/psoc6/mailbox/platform_ns_mailbox.c",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2019-06-12T07:57:35Z",
       "side": 1,
       "message": "Or maybe return a more specific error code to indicate semaphore init error?",
+      "range": {
+        "startLine": 60,
+        "startChar": 15,
+        "endLine": 60,
+        "endChar": 33
+      },
+      "revId": "bde7258a35783d330f089d2d45f1cccc0ca009bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d35068e1_f44fed84",
+        "filename": "platform/ext/target/psoc6/mailbox/platform_ns_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-06-12T21:20:44Z",
+      "side": 1,
+      "message": "Not sure... mailbox_hal_init is called from the generic nse mailbox library that is not supposed to know about the platform-specific mailbox implementation and that it uses semaphores.",
+      "parentUuid": "750c2bd0_7ef0bbad",
       "range": {
         "startLine": 60,
         "startChar": 15,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "49c47829_ec3927b2",
+        "filename": "platform/ext/target/psoc6/mailbox/platform_ns_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-06-12T21:20:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "80ce24b2_e13b53d0",
+      "range": {
+        "startLine": 100,
+        "startChar": 8,
+        "endLine": 100,
+        "endChar": 23
+      },
+      "revId": "bde7258a35783d330f089d2d45f1cccc0ca009bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e258a6fc_863ebbb8",
         "filename": "platform/ext/target/psoc6/mailbox/platform_spe_mailbox.c",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "bde7258a35783d330f089d2d45f1cccc0ca009bf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "143d7d29_07c22483",
+        "filename": "platform/ext/target/psoc6/mailbox/platform_spe_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-06-12T21:20:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e258a6fc_863ebbb8",
+      "range": {
+        "startLine": 46,
+        "startChar": 80,
+        "endLine": 46,
+        "endChar": 83
+      },
+      "revId": "bde7258a35783d330f089d2d45f1cccc0ca009bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
