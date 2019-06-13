@@ -22,6 +22,30 @@
       "revId": "52cf7a570cb35a9994e73d8517f841f5f2f99d9e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9be35302_8ceb1030",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-13T03:19:17Z",
+      "side": 1,
+      "message": "It does improve a lot. Thx.",
+      "parentUuid": "22b9e222_217636ea",
+      "range": {
+        "startLine": 671,
+        "startChar": 0,
+        "endLine": 673,
+        "endChar": 6
+      },
+      "revId": "52cf7a570cb35a9994e73d8517f841f5f2f99d9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
