@@ -27,11 +27,6 @@
 /* Imports USART driver */
 extern ARM_DRIVER_USART TFM_DRIVER_STDIO;
 
-/* Struct FILE is implemented in stdio.h. Used to redirect printf to
- * TFM_DRIVER_STDIO
- */
-FILE __stdout;
-
 static void uart_putc(unsigned char c)
 {
     int32_t ret = ARM_DRIVER_OK;
