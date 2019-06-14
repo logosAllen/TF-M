@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "682648ac_e454fd24",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_misc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-06-14T14:00:46Z",
+      "side": 1,
+      "message": "You\u0027re changing this to a define but BOOT_MAX_ALIGN is used inside loarder.c as well, so that being not visible will cause the build to fail. This should affect all compilers.",
+      "range": {
+        "startLine": 44,
+        "startChar": 8,
+        "endLine": 44,
+        "endChar": 22
+      },
+      "revId": "09892842e69b49984c9e64ad2a8b02f9b050338b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
