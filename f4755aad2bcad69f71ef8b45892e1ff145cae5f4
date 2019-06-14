@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91b08eef_8da7f6b5",
+        "filename": "secure_fw/services/secure_storage/sst_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-06-14T17:58:53Z",
+      "side": 1,
+      "message": "Wouldn\u0027t be clearer just to use tfm_memcpy or tfm_memset from within the SST module as needed without having this sst_utils_memcpy / etc wrappers?",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 36
+      },
+      "revId": "f4755aad2bcad69f71ef8b45892e1ff145cae5f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
