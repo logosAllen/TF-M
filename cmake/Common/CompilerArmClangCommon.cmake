@@ -56,6 +56,8 @@ if("ASM" IN_LIST languages)
 	include(Compiler/ARMClang-ASM)
 endif()
 
+set(PREPROCESSOR_INCLUDE_OPT "-include" CACHE INTERNAL "Preprocessor include option" FORCE)
+
 function(compiler_set_linkercmdfile)
 	set( _OPTIONS_ARGS )							#Option (on/off) arguments.
 	set( _ONE_VALUE_ARGS TARGET PATH)				#Single option arguments.
