@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2cdbd3a_183e4724",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-06-14T10:58:33Z",
+      "side": 1,
+      "message": "Sice TFM_ROOT_DIR is not defined in secure_fw/CMakeLists.txt before Common/BuildDoxygenDoc is included, if you have doxygen , graphwiz dot and plantuml on your machine, the cmake config run will fail.",
+      "revId": "33ce6de952693469ece54b04c1051d254e018e97",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
