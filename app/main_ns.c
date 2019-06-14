@@ -60,7 +60,7 @@ extern void * const osRtxUserSVC[1+USER_SVC_COUNT];
 /* Struct FILE is implemented in stdio.h. Used to redirect printf to
  * NS_DRIVER_STDIO
  */
-FILE __stdout;
+
 /* Redirects armclang printf to NS_DRIVER_STDIO */
 int fputc(int ch, FILE *f) {
     /* Send byte to NS_DRIVER_STDIO */
