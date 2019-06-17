@@ -22,6 +22,30 @@
       "revId": "6933a1ff58d81add9f9dbcaf52354db656df50cb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89558ba9_e3de80a9",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-17T02:19:39Z",
+      "side": 1,
+      "message": "Reasonable. Will add directives in next version.",
+      "parentUuid": "f86f168b_c30ebbda",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 51
+      },
+      "revId": "6933a1ff58d81add9f9dbcaf52354db656df50cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
