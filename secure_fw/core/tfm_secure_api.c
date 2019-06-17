@@ -138,7 +138,7 @@ int32_t tfm_core_has_read_access_to_region(const void *p, size_t s,
                                            uint32_t ns_caller,
                                            uint32_t privileged)
 {
-#if 0
+#if !TFM_MULTI_CORE_TOPOLOGY
     int flags = CMSE_MPU_READ;
 
     if (privileged == TFM_PARTITION_UNPRIVILEGED_MODE) {
@@ -159,7 +159,7 @@ int32_t tfm_core_has_write_access_to_region(void *p, size_t s,
                                             uint32_t ns_caller,
                                             uint32_t privileged)
 {
-#if 0
+#if !TFM_MULTI_CORE_TOPOLOGY
     int flags = CMSE_MPU_READWRITE;
 
     if (privileged == TFM_PARTITION_UNPRIVILEGED_MODE) {
