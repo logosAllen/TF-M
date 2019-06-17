@@ -153,6 +153,13 @@ enum tfm_status_e tfm_core_has_read_access_to_region(const void *p, size_t s,
                                                      uint32_t ns_caller,
                                                      uint32_t privileged)
 {
+#if TFM_MULTI_CORE_TOPOLOGY
+    /*
+     * TODO
+     * Multi-core memory check will be implemented later.
+     */
+    return TFM_SUCCESS;
+#else
     int flags = CMSE_MPU_READ;
 
     if (privileged == TFM_PARTITION_UNPRIVILEGED_MODE) {
@@ -164,12 +171,20 @@ enum tfm_status_e tfm_core_has_read_access_to_region(const void *p, size_t s,
     }
 
     return has_access_to_region(p, s, flags);
+#endif
 }
 
 enum tfm_status_e tfm_core_has_write_access_to_region(void *p, size_t s,
                                                       uint32_t ns_caller,
                                                       uint32_t privileged)
 {
+#if TFM_MULTI_CORE_TOPOLOGY
+    /*
+     * TODO
+     * Multi-core memory check will be implemented later.
+     */
+    return TFM_SUCCESS;
+#else
     int flags = CMSE_MPU_READWRITE;
 
     if (privileged == TFM_PARTITION_UNPRIVILEGED_MODE) {
@@ -181,6 +196,7 @@ enum tfm_status_e tfm_core_has_write_access_to_region(void *p, size_t s,
     }
 
     return has_access_to_region(p, s, flags);
+#endif
 }
 
 void tfm_secure_api_error_handler(void)

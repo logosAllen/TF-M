@@ -35,12 +35,14 @@ __asm("  .global __ARM_use_no_argv\n");
 #endif
 
 #if defined ( __GNUC__ )
+#if !TFM_MULTI_CORE_TOPOLOGY
 /* The macro cmse_nsfptr_create defined in the gcc library uses the non-standard
  * gcc C lanuage extension 'typeof'. TF-M is built with '-std=c99' so typeof
  * cannot be used in the code. As a workaround cmse_nsfptr_create is redefined
  * here to use only standard language elements. */
 #undef cmse_nsfptr_create
 #define cmse_nsfptr_create(p) ((intptr_t) (p) & ~1)
+#endif
 #endif
 
 #ifndef TFM_LVL
@@ -62,6 +64,7 @@ REGION_DECLARE(Image$$, TFM_UNPRIV_SCRATCH, $$ZI$$Limit);
 
 REGION_DECLARE(Image$$, ARM_LIB_STACK_MSP,  $$ZI$$Base);
 
+#if !TFM_MULTI_CORE_TOPOLOGY
 void configure_ns_code(void)
 {
     /* SCB_NS.VTOR points to the Non-secure vector table base address */
@@ -80,6 +83,7 @@ void configure_ns_code(void)
      */
     ns_entry = (nsfptr_t) cmse_nsfptr_create(entry_ptr);
 }
+#endif
 
 int32_t tfm_core_init(void)
 {
@@ -121,7 +125,9 @@ int32_t tfm_core_init(void)
         return TFM_ERROR_GENERIC;
     }
 
+#if !TFM_MULTI_CORE_TOPOLOGY
     configure_ns_code();
+#endif
 
     /* Configures all interrupts to retarget NS state, except for
      * secure peripherals
@@ -280,6 +286,7 @@ int main(void)
 
     jump_to_ns_code();
 #else
+#if !TFM_MULTI_CORE_TOPOLOGY
     /*
      * Prioritise secure exceptions to avoid NS being able to pre-empt
      * secure SVC or SecureFault. Do it before PSA API initialization.
@@ -288,6 +295,8 @@ int main(void)
     if (ret != TFM_SUCCESS) {
         tfm_panic();
     }
+#endif
+
     tfm_spm_init();
 #endif
 }

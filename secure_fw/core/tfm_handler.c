@@ -62,9 +62,11 @@ uint32_t SVCHandler_main(uint32_t *svc_args, uint32_t lr, uint32_t *msp)
     }
     switch (svc_number) {
 #ifdef TFM_PSA_API
+#if !TFM_MULTI_CORE_TOPOLOGY
     case TFM_SVC_IPC_REQUEST:
         tfm_psa_ipc_request_handler(svc_args);
         break;
+#endif
 #else
     case TFM_SVC_SFN_REQUEST:
         lr = tfm_core_partition_request_svc_handler(svc_args, lr);
