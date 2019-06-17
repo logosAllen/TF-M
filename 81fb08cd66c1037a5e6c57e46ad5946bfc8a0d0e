@@ -22,6 +22,30 @@
       "revId": "81fb08cd66c1037a5e6c57e46ad5946bfc8a0d0e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c84e841_f738a625",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-06-17T14:14:29Z",
+      "side": 0,
+      "message": "Did some more investigation:\n\nhttps://static.docs.arm.com/dui0808/a/DUI0808A_arm_libraries_user_guide.pdf\n\nSection 2.71:\n\nYou must provide definitions of __stdin and __stdout if you use any of their associated high-level functions. This applies even if your re-implementations of other functions, such as fgetc() and fputc(), do not reference any data stored in __stdin and __stdout. \n\nHigh level functions here means something like \"fprintf(...)\"\n\nSection 2.27:\n\nTo guarantee that no functions using semihosting are included in your application, use either:\n\n•IMPORT __use_no_semihosting from armasm assembly language.\n•asm(\"  .global __use_no_semihosting\\n\"); from C.",
+      "parentUuid": "a2371696_1a938693",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 14
+      },
+      "revId": "81fb08cd66c1037a5e6c57e46ad5946bfc8a0d0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
