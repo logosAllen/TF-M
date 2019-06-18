@@ -26,7 +26,7 @@ attest_check_memory_access(void *addr,
 
     tfm_res = tfm_core_memory_permission_check(addr, size, access);
     if (tfm_res) {
-        attest_res =  PSA_ATTEST_ERR_INVALID_INPUT;
+        attest_res = PSA_ATTEST_ERR_INVALID_INPUT;
      }
 #endif
 
@@ -40,9 +40,9 @@ attest_get_caller_client_id(int32_t *caller_id)
 #ifndef TFM_PSA_API
     enum tfm_status_e tfm_res;
 
-    tfm_res =  tfm_core_get_caller_client_id(caller_id);
+    tfm_res = tfm_core_get_caller_client_id(caller_id);
     if (tfm_res) {
-        attest_res =  PSA_ATTEST_ERR_CLAIM_UNAVAILABLE;
+        attest_res = PSA_ATTEST_ERR_CLAIM_UNAVAILABLE;
      }
 #else
     *caller_id = g_attest_caller_id;

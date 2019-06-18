@@ -336,7 +336,7 @@ attest_add_single_sw_measurment(struct attest_token_ctx *token_ctx,
          /* Here only measurement claims are added to the token */
          if (GET_IAS_MEASUREMENT_CLAIM(tlv_id)) {
             claim_value.ptr = tlv_ptr + SHARED_DATA_ENTRY_HEADER_SIZE;
-            claim_value.len  = tlv_len - SHARED_DATA_ENTRY_HEADER_SIZE;
+            claim_value.len = tlv_len - SHARED_DATA_ENTRY_HEADER_SIZE;
             res = attest_add_sw_component_claim(token_ctx,
                                                 tlv_id,
                                                 &claim_value);
@@ -409,7 +409,7 @@ attest_add_single_sw_component(struct attest_token_ctx *token_ctx,
         } else {
             /* Adding top level claims */
             claim_value.ptr = tlv_ptr + SHARED_DATA_ENTRY_HEADER_SIZE;
-            claim_value.len  = tlv_len - SHARED_DATA_ENTRY_HEADER_SIZE;
+            claim_value.len = tlv_len - SHARED_DATA_ENTRY_HEADER_SIZE;
             attest_add_sw_component_claim(token_ctx, tlv_id, &claim_value);
         }
 
