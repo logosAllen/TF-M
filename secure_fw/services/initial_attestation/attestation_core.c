@@ -113,12 +113,12 @@ static inline int32_t get_uint(const void *int_ptr,
         break;
     case 2:
         /* Avoid unaligned access */
-        tfm_memcpy(&uint16, int_ptr, sizeof(uint16));
+        (void)tfm_memcpy(&uint16, int_ptr, sizeof(uint16));
         *value = (uint32_t)uint16;
         break;
     case 4:
         /* Avoid unaligned access */
-        tfm_memcpy(value, int_ptr, sizeof(uint32_t));
+        (void)tfm_memcpy(value, int_ptr, sizeof(uint32_t));
         break;
     default:
         return -1;
@@ -164,7 +164,7 @@ static int32_t attest_get_tlv_by_module(uint8_t    module,
         tlv_curr = boot_data.data;
     } else {
         /* Any subsequent call set to the next TLV entry */
-        tfm_memcpy(&tlv_entry, *tlv_ptr, SHARED_DATA_ENTRY_HEADER_SIZE);
+        (void)tfm_memcpy(&tlv_entry, *tlv_ptr, SHARED_DATA_ENTRY_HEADER_SIZE);
         tlv_curr  = (*tlv_ptr) + tlv_entry.tlv_len;
     }
 
@@ -173,7 +173,7 @@ static int32_t attest_get_tlv_by_module(uint8_t    module,
      */
     for (; tlv_curr < tlv_end; tlv_curr += tlv_entry.tlv_len) {
         /* Create local copy to avoid unaligned access */
-        tfm_memcpy(&tlv_entry, tlv_curr, SHARED_DATA_ENTRY_HEADER_SIZE);
+        (void)tfm_memcpy(&tlv_entry, tlv_curr, SHARED_DATA_ENTRY_HEADER_SIZE);
         if (GET_IAS_MODULE(tlv_entry.tlv_type) == module) {
             *claim   = GET_IAS_CLAIM(tlv_entry.tlv_type);
             *tlv_ptr = tlv_curr;
@@ -319,7 +319,7 @@ attest_add_single_sw_measurment(struct attest_token_ctx *token_ctx,
     QCBOREncodeContext *cbor_encode_ctx;
 
     /* Create local copy to avoid unaligned access */
-    tfm_memcpy(&tlv_entry, tlv_address, SHARED_DATA_ENTRY_HEADER_SIZE);
+    (void)tfm_memcpy(&tlv_entry, tlv_address, SHARED_DATA_ENTRY_HEADER_SIZE);
     tlv_len = tlv_entry.tlv_len;
     tlv_id = GET_IAS_CLAIM(tlv_entry.tlv_type);
 
@@ -333,8 +333,8 @@ attest_add_single_sw_measurment(struct attest_token_ctx *token_ctx,
 
     /* Look up all measurement TLV entry which belongs to the SW component */
     while (found) {
-         /* Here only measurement claims are added to the token */
-         if (GET_IAS_MEASUREMENT_CLAIM(tlv_id)) {
+        /* Here only measurement claims are added to the token */
+        if (GET_IAS_MEASUREMENT_CLAIM(tlv_id)) {
             claim_value.ptr = tlv_ptr + SHARED_DATA_ENTRY_HEADER_SIZE;
             claim_value.len  = tlv_len - SHARED_DATA_ENTRY_HEADER_SIZE;
             res = attest_add_sw_component_claim(token_ctx,
@@ -386,7 +386,7 @@ attest_add_single_sw_component(struct attest_token_ctx *token_ctx,
     QCBOREncodeContext *cbor_encode_ctx;
 
     /* Create local copy to avoid unaligned access */
-    tfm_memcpy(&tlv_entry, tlv_address, SHARED_DATA_ENTRY_HEADER_SIZE);
+    (void)tfm_memcpy(&tlv_entry, tlv_address, SHARED_DATA_ENTRY_HEADER_SIZE);
     tlv_len = tlv_entry.tlv_len;
     tlv_id = GET_IAS_CLAIM(tlv_entry.tlv_type);
 
@@ -401,16 +401,21 @@ attest_add_single_sw_component(struct attest_token_ctx *token_ctx,
             if (measurement_claim_cnt == 0) {
                 /* Call only once when first measurement claim found */
                 measurement_claim_cnt++;
-                attest_add_single_sw_measurment(token_ctx,
-                                                module,
-                                                tlv_ptr,
-                                                EAT_SW_COMPONENT_NOT_NESTED);
+                /* ToDo: add error handling */
+                (void)attest_add_single_sw_measurment(
+                                                   token_ctx,
+                                                   module,
+                                                   tlv_ptr,
+                                                   EAT_SW_COMPONENT_NOT_NESTED);
             }
         } else {
             /* Adding top level claims */
             claim_value.ptr = tlv_ptr + SHARED_DATA_ENTRY_HEADER_SIZE;
-            claim_value.len  = tlv_len - SHARED_DATA_ENTRY_HEADER_SIZE;
-            attest_add_sw_component_claim(token_ctx, tlv_id, &claim_value);
+            claim_value.len = tlv_len - SHARED_DATA_ENTRY_HEADER_SIZE;
+            /* ToDo: add error handling */
+            (void)attest_add_sw_component_claim(token_ctx,
+                                                tlv_id,
+                                                &claim_value);
         }
 
         /* Look up next entry which belongs to SW component */
@@ -470,7 +475,8 @@ attest_add_all_sw_components(struct attest_token_ctx *token_ctx)
                 QCBOREncode_OpenArrayInMapN(cbor_encode_ctx,
                                             EAT_CBOR_ARM_LABEL_SW_COMPONENTS);
             }
-            attest_add_single_sw_component(token_ctx, module, tlv_ptr);
+            /* ToDo: add error handling */
+            (void)attest_add_single_sw_component(token_ctx, module, tlv_ptr);
         }
     }
 
@@ -860,7 +866,7 @@ static void attest_get_option_flags(struct q_useful_buf_c *challenge,
     }
 
     if (found_option_flags) {
-        tfm_memcpy(option_flags, challenge->ptr, option_flags_size);
+        (void)tfm_memcpy(option_flags, challenge->ptr, option_flags_size);
 
         /* Lower three bits are the key select */
         *key_select = *option_flags & 0x7;
