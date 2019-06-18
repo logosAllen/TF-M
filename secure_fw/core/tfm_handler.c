@@ -23,7 +23,7 @@
 /* This SVC handler is called when a secure partition requests access to a
  * buffer area
  */
-extern int32_t tfm_core_set_buffer_area_handler(const uint32_t args[]);
+extern void tfm_core_set_buffer_area_handler(const uint32_t args[]);
 #ifdef TFM_PSA_API
 extern void tfm_psa_ipc_request_handler(const uint32_t svc_args[]);
 #endif
@@ -68,9 +68,9 @@ void SecureFault_Handler(void)
          sp <=  (S_DATA_LIMIT - sizeof(tfm_fault_context)) + 1) ||
         (sp >= NS_DATA_START &&
          sp <= (NS_DATA_LIMIT - sizeof(tfm_fault_context)) + 1)) {
-        tfm_memcpy(&tfm_fault_context,
-                   (const void *)sp,
-                   sizeof(tfm_fault_context));
+        (void)tfm_memcpy(&tfm_fault_context,
+                         (const void *)sp,
+                         sizeof(tfm_fault_context));
     }
 
     LOG_MSG("Oops... Secure fault!!! You're not going anywhere!");
