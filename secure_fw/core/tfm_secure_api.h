@@ -50,6 +50,11 @@ struct tfm_sfn_req_s {
     uint32_t ns_caller;
 };
 
+/*
+ * The function uint32_to_tfm_buffer_share_region converts a uint32_t to this
+ * enumerated type. Any change to that enumeration needs to be replicated in
+ * the function.
+ */
 enum tfm_buffer_share_region_e {
     TFM_BUFFER_SHARE_DISABLE,
     TFM_BUFFER_SHARE_NS_CODE,
@@ -106,9 +111,9 @@ int32_t tfm_core_sfn_request_thread_mode(struct tfm_sfn_req_s *desc_ptr);
  * \return TFM_SUCCESS if the partition has access to the memory range,
  *         TFM_ERROR_GENERIC otherwise.
  */
-int32_t tfm_core_has_read_access_to_region(const void *p, size_t s,
-                                           uint32_t ns_caller,
-                                           uint32_t privileged);
+enum tfm_status_e tfm_core_has_read_access_to_region(const void *p, size_t s,
+                                                     uint32_t ns_caller,
+                                                     uint32_t privileged);
 
 /**
  * \brief Check whether the current partition has write access to a memory range
@@ -126,9 +131,9 @@ int32_t tfm_core_has_read_access_to_region(const void *p, size_t s,
  * \return TFM_SUCCESS if the partition has access to the memory range,
  *         TFM_ERROR_GENERIC otherwise.
  */
-int32_t tfm_core_has_write_access_to_region(void *p, size_t s,
-                                            uint32_t ns_caller,
-                                            uint32_t privileged);
+enum tfm_status_e tfm_core_has_write_access_to_region(void *p, size_t s,
+                                                      uint32_t ns_caller,
+                                                      uint32_t privileged);
 
 #ifdef TFM_PSA_API
 /* The following macros are only valid if secure services can be called
@@ -195,7 +200,7 @@ int32_t tfm_core_partition_request(uint32_t id, void *fn, int32_t iovec_api,
     desc.iovec_api = iovec_api;
     if (__get_active_exc_num() != EXC_NUM_THREAD_MODE) {
         /* FixMe: Error severity TBD */
-        return TFM_ERROR_GENERIC;
+        return (int32_t)TFM_ERROR_GENERIC;
     } else {
 #if TFM_LVL == 1
         if (desc.ns_caller) {
@@ -210,5 +215,25 @@ int32_t tfm_core_partition_request(uint32_t id, void *fn, int32_t iovec_api,
     }
 }
 #endif
+
+/**
+ * \brief Check and convert a uint32_t value containing a
+ *        tfm_buffer_share_region_e enumeration constant into the enumerated
+ *        type.
+ *
+ * \param[in] share  A uint32_t value to convert into the enumerated type.
+ *
+ * \return If the value of share matches one of the enumeration constant,
+ *         returns the same value with the enumerated type. If not, returns
+ *         TFM_BUFFER_SHARE_DEFAULT.
+ */
+static inline enum tfm_buffer_share_region_e uint32_to_tfm_buffer_share_region(
+                                                                 uint32_t share)
+{
+    if (share > (uint32_t)TFM_BUFFER_SHARE_DEFAULT) {
+        return TFM_BUFFER_SHARE_DEFAULT;
+    }
+    return (enum tfm_buffer_share_region_e)share;
+}
 
 #endif /* __TFM_SECURE_API_H__ */

@@ -127,7 +127,7 @@ int32_t tfm_core_init(void)
     return 0;
 }
 
-static int32_t tfm_core_set_secure_exception_priorities(void)
+static enum tfm_status_e tfm_core_set_secure_exception_priorities(void)
 {
     uint32_t VECTKEY;
     SCB_Type *scb = SCB;
@@ -173,10 +173,10 @@ void tfm_core_spm_request_handler(const struct tfm_exc_stack_t *svc_ctx)
         /* FixMe: this is a placeholder for checks to be performed before
          * allowing execution of reset
          */
-        *res_ptr = TFM_SUCCESS;
+        *res_ptr = (uint32_t)TFM_SUCCESS;
         break;
     default:
-        *res_ptr = TFM_ERROR_INVALID_PARAMETER;
+        *res_ptr = (uint32_t)TFM_ERROR_INVALID_PARAMETER;
     }
 }
 
@@ -210,7 +210,7 @@ int main(void)
      * Prioritise secure exceptions to avoid NS being able to pre-empt
      * secure SVC or SecureFault. Do it before PSA API initialization.
      */
-    tfm_core_set_secure_exception_priorities();
+    (void)tfm_core_set_secure_exception_priorities();
 
     /* We close the TFM_SP_CORE_ID partition, because its only purpose is
      * to be able to pass the state checks for the tests started from secure.
@@ -230,7 +230,7 @@ int main(void)
      * Prioritise secure exceptions to avoid NS being able to pre-empt
      * secure SVC or SecureFault. Do it before PSA API initialization.
      */
-    tfm_core_set_secure_exception_priorities();
+    (void)tfm_core_set_secure_exception_priorities();
     tfm_spm_init();
 #endif
 }
