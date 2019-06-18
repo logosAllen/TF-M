@@ -90,7 +90,7 @@ static uint8_t acquire_empty_slot(const struct ns_mailbox_queue_t *queue)
     return idx;
 }
 
-mailbox_msg_handle_t mailbox_tx_client_call_req(uint32_t call_type,
+mailbox_msg_handle_t mailbox_tx_client_call_req(enum tfm_mailbox_psa_call_t call_type,
                                     const struct client_call_params_t *params,
                                     int32_t client_id)
 {

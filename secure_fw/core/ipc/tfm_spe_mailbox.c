@@ -11,6 +11,7 @@
 
 #include "cmsis_compiler.h"
 
+#include "secure_utilities.h"
 #include "tfm_memory_utils.h"
 #include "tfm_utils.h"
 #include "tfm_spe_mailbox.h"
@@ -20,7 +21,7 @@
 
 static struct secure_mailbox_queue_t spe_mailbox_queue;
 
-static int32_t tfm_mailbox_dispatch(uint32_t call_type,
+static int32_t tfm_mailbox_dispatch(enum tfm_mailbox_psa_call_t call_type,
                                     const struct client_call_params_t *params,
                                     int32_t client_id, uint32_t *psa_ret)
 {
@@ -168,12 +169,59 @@ static void mailbox_direct_reply(uint8_t idx, uint32_t result)
 
 __STATIC_INLINE int32_t check_mailbox_msg(const struct mailbox_msg_t *msg)
 {
-    /*
-     * FIXME
-     * Comprehensive check of mailbox msessage content
-     * should be implemented here.
-     */
-    (void)msg;
+    uint8_t idx;
+
+    // printf("client_id: 0x%x\r\n", msg->client_id);
+    switch(msg->call_type) {
+        case MAILBOX_PSA_FRAMEWORK_VERSION:
+        case MAILBOX_PSA_VERSION:
+        case MAILBOX_PSA_CONNECT:
+            /* no parameters to check */
+            break;
+        case MAILBOX_PSA_CALL:
+            if(!msg->params.handle){
+                LOG_MSG("MAILBOX_PSA_CALL: handle is NULL\r\n");
+                return MAILBOX_INVAL_PARAMS;
+            }
+            if(msg->params.in_len != 0) {
+                if(msg->params.in_vec == NULL) {
+                    LOG_MSG("MAILBOX_PSA_CALL: in_vec is NULL\r\n");
+                    return MAILBOX_INVAL_PARAMS;
+                }
+                else {
+                    for (idx = 0; idx < msg->params.in_len; idx++) {
+                        if (msg->params.in_vec[idx].base == NULL) {
+                            LOG_MSG("MAILBOX_PSA_CALL:in_vec.base is NULL\r\n");
+                            return MAILBOX_INVAL_PARAMS;
+                        }
+                    }
+                }
+            }
+            if(msg->params.out_len != 0) {
+                if(msg->params.out_vec == NULL){
+                    LOG_MSG("MAILBOX_PSA_CALL: out_vec is NULL\r\n");
+                    return MAILBOX_INVAL_PARAMS;
+                }
+                else {
+                    for (idx = 0; idx < msg->params.out_len; idx++) {
+                        if (msg->params.out_vec[idx].base == NULL) {
+                            LOG_MSG("MAILBOX_PSA_CALL:out_vec.base is NULL\r\n");
+                            return MAILBOX_INVAL_PARAMS;
+                        }
+                    }
+                }
+            }
+            break;
+        case MAILBOX_PSA_CLOSE:
+            if(!msg->params.handle) {
+                LOG_MSG("MAILBOX_PSA_CLOSE: handle is NULL\r\n");
+                return MAILBOX_INVAL_PARAMS;
+            }
+            break;
+        default:
+            LOG_MSG("Unknown mailbox msg\r\n");
+            return MAILBOX_INVAL_PARAMS;
+    }
     return MAILBOX_SUCCESS;
 }
 
