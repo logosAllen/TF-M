@@ -587,6 +587,11 @@ static psa_ps_status_t sst_object_table_save_table(
     if (err != PSA_PS_SUCCESS) {
         return err;
     }
+
+    err = sst_crypto_destroykey();
+    if (err != PSA_PS_SUCCESS) {
+        return err;
+    }
 #endif /* SST_ENCRYPTION */
 
     err = sst_object_table_fs_write_table(obj_table);
@@ -913,6 +918,10 @@ psa_ps_status_t sst_object_table_init(uint8_t *obj_data)
 
 #ifdef SST_ENCRYPTION
     sst_crypto_set_iv(&sst_obj_table_ctx.obj_table.crypto);
+    err = sst_crypto_destroykey();
+    if (err != PSA_PS_SUCCESS) {
+        return err;
+    }
 #endif
 
     return PSA_PS_SUCCESS;

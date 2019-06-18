@@ -108,6 +108,11 @@ static psa_ps_status_t sst_object_auth_decrypt(uint32_t fid,
         return err;
     }
 
+    err = sst_crypto_destroykey();
+    if (err != PSA_PS_SUCCESS) {
+        return err;
+    }
+
     return PSA_PS_SUCCESS;
 }
 
@@ -157,6 +162,11 @@ static psa_ps_status_t sst_object_auth_encrypt(uint32_t fid,
     }
 
     (void)tfm_memcpy(p_obj_data, sst_crypto_buf, cur_size);
+
+    err = sst_crypto_destroykey();
+    if (err != PSA_PS_SUCCESS) {
+        return err;
+    }
 
     return PSA_PS_SUCCESS;
 }
