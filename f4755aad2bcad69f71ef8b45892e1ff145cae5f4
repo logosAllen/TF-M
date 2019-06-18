@@ -46,6 +46,30 @@
       "revId": "f4755aad2bcad69f71ef8b45892e1ff145cae5f4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02d735d9_ef1bc3b7",
+        "filename": "secure_fw/services/secure_storage/sst_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-06-18T14:00:44Z",
+      "side": 1,
+      "message": "Have removed these functions in latest patchset, now using tfm_mem* directly",
+      "parentUuid": "4a06a296_7a1bf8d3",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 36
+      },
+      "revId": "f4755aad2bcad69f71ef8b45892e1ff145cae5f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
