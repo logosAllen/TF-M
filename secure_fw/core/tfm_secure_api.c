@@ -51,8 +51,9 @@ int32_t tfm_secure_lock;
  * \return TFM_SUCCESS if the region contains the range,
  *         TFM_ERROR_GENERIC otherwise.
  */
-static int32_t check_address_range(const void *p, size_t s,
-                                   uintptr_t region_start, uint32_t region_len)
+static enum tfm_status_e check_address_range(const void *p, size_t s,
+                                             uintptr_t region_start,
+                                             uint32_t region_len)
 {
     int32_t range_in_region;
 
@@ -89,7 +90,8 @@ static int32_t check_address_range(const void *p, size_t s,
  * \return TFM_SUCCESS if the partition has access to the memory range,
  *         TFM_ERROR_GENERIC otherwise.
  */
-static int32_t has_access_to_region(const void *p, size_t s, int flags)
+static enum tfm_status_e has_access_to_region(const void *p, size_t s,
+                                              int flags)
 {
     int32_t range_access_allowed_by_mpu;
 
@@ -133,9 +135,9 @@ static int32_t has_access_to_region(const void *p, size_t s, int flags)
     }
 }
 
-int32_t tfm_core_has_read_access_to_region(const void *p, size_t s,
-                                           uint32_t ns_caller,
-                                           uint32_t privileged)
+enum tfm_status_e tfm_core_has_read_access_to_region(const void *p, size_t s,
+                                                     uint32_t ns_caller,
+                                                     uint32_t privileged)
 {
     int flags = CMSE_MPU_READ;
 
@@ -150,9 +152,9 @@ int32_t tfm_core_has_read_access_to_region(const void *p, size_t s,
     return has_access_to_region(p, s, flags);
 }
 
-int32_t tfm_core_has_write_access_to_region(void *p, size_t s,
-                                            uint32_t ns_caller,
-                                            uint32_t privileged)
+enum tfm_status_e tfm_core_has_write_access_to_region(void *p, size_t s,
+                                                      uint32_t ns_caller,
+                                                      uint32_t privileged)
 {
     int flags = CMSE_MPU_READWRITE;
 

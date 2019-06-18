@@ -120,7 +120,7 @@ static void restore_caller_ctx(
  * \return Return /ref TFM_SUCCESS if the iovec parameters are valid, error code
  *         otherwise as in /ref tfm_status_e
  */
-static int32_t tfm_core_check_sfn_parameters(
+static enum tfm_status_e tfm_core_check_sfn_parameters(
                                            const struct tfm_sfn_req_s *desc_ptr)
 {
     struct psa_invec *in_vec = (psa_invec *)desc_ptr->args[0];
@@ -231,8 +231,9 @@ static void tfm_clear_iovec_parameters(struct iovec_args_t *args)
     }
 }
 
-static int32_t tfm_start_partition(const struct tfm_sfn_req_s *desc_ptr,
-                                                             uint32_t excReturn)
+static enum tfm_status_e tfm_start_partition(
+                                           const struct tfm_sfn_req_s *desc_ptr,
+                                           uint32_t excReturn)
 {
     uint32_t caller_partition_idx = desc_ptr->caller_part_idx;
     const struct spm_partition_runtime_data_t *curr_part_data;
@@ -343,8 +344,10 @@ static int32_t tfm_start_partition(const struct tfm_sfn_req_s *desc_ptr,
      * this way partitions always get default access to input buffers
      */
     /* FixMe: return value/error handling TBD */
-    tfm_spm_partition_set_share(partition_idx, desc_ptr->ns_caller ?
-        TFM_BUFFER_SHARE_NS_CODE : TFM_BUFFER_SHARE_SCRATCH);
+    (void)tfm_spm_partition_set_share(
+               partition_idx,
+               (uint32_t)(desc_ptr->ns_caller ?
+                          TFM_BUFFER_SHARE_NS_CODE : TFM_BUFFER_SHARE_SCRATCH));
 
 #if TFM_LVL == 1
     /* In level one, only switch context and return from exception if in
@@ -416,7 +419,7 @@ static int32_t tfm_start_partition(const struct tfm_sfn_req_s *desc_ptr,
     return TFM_SUCCESS;
 }
 
-static int32_t tfm_return_from_partition(uint32_t *excReturn)
+static enum tfm_status_e tfm_return_from_partition(uint32_t *excReturn)
 {
     uint32_t current_partition_idx =
             tfm_spm_partition_get_running_partition_idx();
@@ -550,7 +553,8 @@ static int32_t tfm_return_from_partition(uint32_t *excReturn)
     return TFM_SUCCESS;
 }
 
-static int32_t tfm_check_sfn_req_integrity(const struct tfm_sfn_req_s *desc_ptr)
+static enum tfm_status_e tfm_check_sfn_req_integrity(
+                                           const struct tfm_sfn_req_s *desc_ptr)
 {
     if ((desc_ptr == NULL) ||
         (desc_ptr->sp_id == 0) ||
@@ -561,7 +565,7 @@ static int32_t tfm_check_sfn_req_integrity(const struct tfm_sfn_req_s *desc_ptr)
     return TFM_SUCCESS;
 }
 
-static int32_t tfm_core_check_sfn_req_rules(
+static enum tfm_status_e tfm_core_check_sfn_req_rules(
         const struct tfm_sfn_req_s *desc_ptr)
 {
     /* Check partition idx validity */
@@ -603,10 +607,10 @@ void tfm_secure_api_init_done(void)
 #endif
 }
 
-int32_t tfm_core_sfn_request_handler(
+enum tfm_status_e tfm_core_sfn_request_handler(
                              struct tfm_sfn_req_s *desc_ptr, uint32_t excReturn)
 {
-    int32_t res;
+    enum tfm_status_e res;
 
     res = tfm_check_sfn_req_integrity(desc_ptr);
     if (res != TFM_SUCCESS) {
@@ -653,7 +657,7 @@ int32_t tfm_core_sfn_request_handler(
 #if TFM_LVL == 1
 int32_t tfm_core_sfn_request_thread_mode(struct tfm_sfn_req_s *desc_ptr)
 {
-    int32_t res;
+    enum tfm_status_e res;
     int32_t *args;
     int32_t retVal;
 
@@ -661,7 +665,7 @@ int32_t tfm_core_sfn_request_thread_mode(struct tfm_sfn_req_s *desc_ptr)
         res = tfm_core_check_sfn_parameters(desc_ptr);
         if (res != TFM_SUCCESS) {
             /* The sanity check of iovecs failed. */
-            return res;
+            return (int32_t)res;
         }
     }
 
@@ -680,7 +684,7 @@ int32_t tfm_core_sfn_request_thread_mode(struct tfm_sfn_req_s *desc_ptr)
     res = tfm_return_from_partition(NULL);
     if (res == TFM_SUCCESS) {
         /* If unlock successful, pass SS return value to caller */
-        res = retVal;
+        return retVal;
     } else {
         /* Unlock errors indicate ctx database corruption or unknown
          * anomalies. Halt execution
@@ -688,14 +692,14 @@ int32_t tfm_core_sfn_request_thread_mode(struct tfm_sfn_req_s *desc_ptr)
         ERROR_MSG("Secure API error during unlock!");
         tfm_secure_api_error_handler();
     }
-    return res;
+    return (int32_t)res;
 }
 #endif
 
 void tfm_core_validate_secure_caller_handler(uint32_t *svc_args)
 {
 
-    int32_t res = TFM_ERROR_GENERIC;
+    enum tfm_status_e res = TFM_ERROR_GENERIC;
     uint32_t running_partition_idx =
             tfm_spm_partition_get_running_partition_idx();
     const struct spm_partition_runtime_data_t *curr_part_data =
@@ -709,7 +713,7 @@ void tfm_core_validate_secure_caller_handler(uint32_t *svc_args)
         /* This handler shouldn't be called from outside partition context.
          * Partitions are only allowed to run while S domain is locked.
          */
-        svc_args[0] = TFM_ERROR_INVALID_PARAMETER;
+        svc_args[0] = (uint32_t)TFM_ERROR_INVALID_PARAMETER;
         return;
     }
 
@@ -717,7 +721,7 @@ void tfm_core_validate_secure_caller_handler(uint32_t *svc_args)
     if (caller_partition_flags & SPM_PART_FLAG_APP_ROT) {
         res = TFM_SUCCESS;
     }
-    svc_args[0] = res;
+    svc_args[0] = (uint32_t)res;
 }
 
 int32_t tfm_core_check_buffer_access(uint32_t  partition_idx,
@@ -791,7 +795,7 @@ void tfm_core_get_caller_client_id_handler(uint32_t *svc_args)
         /* This handler shouldn't be called from outside partition context.
          * Partitions are only allowed to run while S domain is locked.
          */
-        svc_args[0] = TFM_ERROR_INVALID_PARAMETER;
+        svc_args[0] = (uint32_t)TFM_ERROR_INVALID_PARAMETER;
         return;
     }
 
@@ -804,14 +808,14 @@ void tfm_core_get_caller_client_id_handler(uint32_t *svc_args)
                                        2);
     if (!res) {
         /* Not in accessible range, return error */
-        svc_args[0] = TFM_ERROR_INVALID_PARAMETER;
+        svc_args[0] = (uint32_t)TFM_ERROR_INVALID_PARAMETER;
         return;
     }
 
     *((int32_t *)result_ptr_value) = curr_part_data->caller_client_id;
 
     /* Store return value in r0 */
-    svc_args[0] = TFM_SUCCESS;
+    svc_args[0] = (uint32_t)TFM_SUCCESS;
 }
 
 void tfm_core_memory_permission_check_handler(uint32_t *svc_args)
@@ -821,7 +825,7 @@ void tfm_core_memory_permission_check_handler(uint32_t *svc_args)
     int32_t access = svc_args[2];
 
     uint32_t max_buf_size, ptr_start, range_limit, range_check = false;
-    int32_t res;
+    enum tfm_status_e res;
     uint32_t running_partition_idx =
             tfm_spm_partition_get_running_partition_idx();
     const struct spm_partition_runtime_data_t *curr_part_data =
@@ -832,15 +836,15 @@ void tfm_core_memory_permission_check_handler(uint32_t *svc_args)
 
     if (!(running_partition_flags & SPM_PART_FLAG_APP_ROT) || (size == 0)) {
         /* This handler should only be called from a secure partition. */
-        svc_args[0] = TFM_ERROR_INVALID_PARAMETER;
+        svc_args[0] = (uint32_t)TFM_ERROR_INVALID_PARAMETER;
         return;
     }
 
-    if (curr_part_data->share != TFM_BUFFER_SHARE_PRIV) {
+    if (curr_part_data->share != (uint32_t)TFM_BUFFER_SHARE_PRIV) {
         flags |= CMSE_MPU_UNPRIV;
     }
 
-    if (access == TFM_MEMORY_ACCESS_RW) {
+    if (access == (int32_t)TFM_MEMORY_ACCESS_RW) {
         flags |= CMSE_MPU_READWRITE;
     } else {
         flags |= CMSE_MPU_READ;
@@ -848,7 +852,7 @@ void tfm_core_memory_permission_check_handler(uint32_t *svc_args)
 
     /* Check if partition access to address would fail */
     if (cmse_check_address_range((void *)ptr, size, flags) == NULL) {
-        svc_args[0] = TFM_ERROR_INVALID_PARAMETER;
+        svc_args[0] = (uint32_t)TFM_ERROR_INVALID_PARAMETER;
         return;
     }
 
@@ -874,12 +878,12 @@ void tfm_core_memory_permission_check_handler(uint32_t *svc_args)
         if (!addr_info.flags.sau_region_valid) {
             /* If address is NS, TF-M expects SAU to be configured
              */
-            svc_args[0] = TFM_ERROR_INVALID_PARAMETER;
+            svc_args[0] = (uint32_t)TFM_ERROR_INVALID_PARAMETER;
             return;
         }
         switch (addr_info.flags.sau_region) {
         case TFM_NS_REGION_CODE:
-            if (access == TFM_MEMORY_ACCESS_RW) {
+            if (access == (int32_t)TFM_MEMORY_ACCESS_RW) {
                 res = TFM_ERROR_INVALID_PARAMETER;
             } else {
                 /* Currently TF-M does not support checks for NS Memory
@@ -911,7 +915,7 @@ void tfm_core_memory_permission_check_handler(uint32_t *svc_args)
     }
 
     /* Store return value in r0 */
-    svc_args[0] = res;
+    svc_args[0] = (uint32_t)res;
 }
 
 /* This SVC handler is called if veneer is running in thread mode */
@@ -942,7 +946,7 @@ uint32_t tfm_core_partition_request_svc_handler(
 /* This SVC handler is called when sfn returns */
 uint32_t tfm_core_partition_return_handler(uint32_t lr)
 {
-    int32_t res;
+    enum tfm_status_e res;
 
     if (!(lr & EXC_RETURN_STACK_PROCESS)) {
         /* Partition return SVC called with MSP active.
@@ -956,8 +960,8 @@ uint32_t tfm_core_partition_return_handler(uint32_t lr)
     int32_t retVal = *(int32_t *)__get_PSP();
 
     if (!is_iovec_api_call()) {
-        if ((retVal > TFM_SUCCESS) &&
-            (retVal < TFM_PARTITION_SPECIFIC_ERROR_MIN)) {
+        if ((retVal > (int32_t)TFM_SUCCESS) &&
+            (retVal < (int32_t)TFM_PARTITION_SPECIFIC_ERROR_MIN)) {
             /* Secure function returned a reserved value */
 #ifdef TFM_CORE_DEBUG
             LOG_MSG("Invalid return value from secure partition!");
@@ -987,7 +991,7 @@ void tfm_core_set_buffer_area_handler(uint32_t *args)
     /* r0 is stored in args[0] in exception stack frame
      * Store input parameter before writing return value to that address
      */
-    enum tfm_buffer_share_region_e share;
+    uint32_t share;
     uint32_t running_partition_idx =
             tfm_spm_partition_get_running_partition_idx();
     const struct spm_partition_runtime_data_t *curr_part_data =
@@ -1003,29 +1007,29 @@ void tfm_core_set_buffer_area_handler(uint32_t *args)
 
     if (!(running_partition_flags & SPM_PART_FLAG_APP_ROT)) {
         /* This handler should only be called from a secure partition. */
-        *res_ptr = TFM_ERROR_INVALID_PARAMETER;
+        *res_ptr = (int32_t)TFM_ERROR_INVALID_PARAMETER;
         return;
     }
 
     switch (args[0]) {
     case TFM_BUFFER_SHARE_DEFAULT:
-        share = (!(caller_partition_flags & SPM_PART_FLAG_APP_ROT)) ?
-            (TFM_BUFFER_SHARE_NS_CODE) : (TFM_BUFFER_SHARE_SCRATCH);
+        share = (uint32_t)((!(caller_partition_flags & SPM_PART_FLAG_APP_ROT)) ?
+            TFM_BUFFER_SHARE_NS_CODE : TFM_BUFFER_SHARE_SCRATCH);
         break;
     case TFM_BUFFER_SHARE_SCRATCH:
     case TFM_BUFFER_SHARE_NS_CODE:
         share = args[0];
         break;
     default:
-        *res_ptr = TFM_ERROR_INVALID_PARAMETER;
+        *res_ptr = (int32_t)TFM_ERROR_INVALID_PARAMETER;
         return;
     }
 
     if (tfm_spm_partition_set_share(running_partition_idx, share) ==
             SPM_ERR_OK) {
-        *res_ptr = TFM_SUCCESS;
+        *res_ptr = (int32_t)TFM_SUCCESS;
     } else {
-        *res_ptr = TFM_ERROR_INVALID_PARAMETER;
+        *res_ptr = (int32_t)TFM_ERROR_INVALID_PARAMETER;
     }
 
     return;
