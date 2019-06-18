@@ -28,11 +28,15 @@
 #define NUM_MAILBOX_QUEUE_SLOT              (1)
 
 /* PSA client call type value */
-#define MAILBOX_PSA_FRAMEWORK_VERSION       (0x1)
-#define MAILBOX_PSA_VERSION                 (0x2)
-#define MAILBOX_PSA_CONNECT                 (0x3)
-#define MAILBOX_PSA_CALL                    (0x4)
-#define MAILBOX_PSA_CLOSE                   (0x5)
+enum tfm_mailbox_psa_call_t {
+    MAILBOX_PSA_FRAMEWORK_VERSION = 0x01,
+    MAILBOX_PSA_VERSION,
+    MAILBOX_PSA_CONNECT,
+    MAILBOX_PSA_CALL,
+    MAILBOX_PSA_CLOSE,
+    /* Following entry is only to define the upper enumeration limit */
+    MAILBOX_PSA_INVALID
+};
 
 /* Return code of mailbox APIs */
 #define MAILBOX_SUCCESS                     (0)
@@ -45,17 +49,16 @@
 
 /* Mailbox message passed from NSPE to SPE to deliver a PSA client call */
 struct mailbox_msg_t {
-    uint32_t                    call_type; /* PSA client call type */
-    struct client_call_params_t params;    /* Contain parameters used in PSA
-                                            * client call
-                                            */
-
-    int32_t                     client_id; /* Optional client ID of the
-                                            * non-secure caller.
-                                            * It is required to identify the
-                                            * non-secure task when NSPE OS
-                                            * enforces non-secure task isolation
-                                            */
+    enum   tfm_mailbox_psa_call_t call_type; /* PSA client call type */
+    struct client_call_params_t   params;    /* Contain parameters used in PSA
+                                              * client call
+                                              */
+    int32_t                       client_id; /* Optional client ID of the
+                                              * non-secure caller.
+                                              * It is required to identify the
+                                              * non-secure task when NSPE OS
+                                              * enforces non-secure task isolation
+                                              */
 };
 
 /* A handle to a mailbox message in use */

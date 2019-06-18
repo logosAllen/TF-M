@@ -25,7 +25,7 @@
  * \retval >= 0                 The handle to the mailbox message assigned.
  * \retval < 0                  Operation failed with an error code.
  */
-mailbox_msg_handle_t mailbox_tx_client_call_req(uint32_t call_type,
+mailbox_msg_handle_t mailbox_tx_client_call_req(enum tfm_mailbox_psa_call_t call_type,
                                     const struct client_call_params_t *params,
                                     int32_t client_id);
 
