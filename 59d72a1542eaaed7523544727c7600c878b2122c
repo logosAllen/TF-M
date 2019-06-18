@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c695e418_bb1ce964",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-06-18T13:21:49Z",
+      "side": 1,
+      "message": "As this is specific to Armclang, can we have a define here used to identify directly armclang?\n\ni.e.\nhttp://infocenter.arm.com/help/index.jsp?topic\u003d/com.arm.doc.dui0774g/chr1383660321827.html\n\nProbably I would use a #if defined(__ARMCC_VERSION) or #if defined (__ARMCOMPILER_VERSION)",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 24
+      },
+      "revId": "59d72a1542eaaed7523544727c7600c878b2122c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
