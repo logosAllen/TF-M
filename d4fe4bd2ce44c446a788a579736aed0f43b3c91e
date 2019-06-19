@@ -69,6 +69,30 @@
       "revId": "d4fe4bd2ce44c446a788a579736aed0f43b3c91e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd4b81bb_100e6652",
+        "filename": "test/framework/non_secure_suites.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-06-19T12:23:02Z",
+      "side": 1,
+      "message": "That sounds reasonable.\nThomas: \nI suggest modifying the loop iterating over this array to use the \"zero entry\" at the end as an exit condition. Now that we have a \"zero termination\", iteration that way would feel more natural.\n\nIf you don\u0027t go for the above, then please add a comment telling why the \"zero \" entry is there.",
+      "parentUuid": "1a739ea0_12d5746e",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 16
+      },
+      "revId": "d4fe4bd2ce44c446a788a579736aed0f43b3c91e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
