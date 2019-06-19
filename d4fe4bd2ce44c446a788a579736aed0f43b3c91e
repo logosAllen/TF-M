@@ -45,6 +45,30 @@
       "revId": "d4fe4bd2ce44c446a788a579736aed0f43b3c91e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a739ea0_12d5746e",
+        "filename": "test/framework/non_secure_suites.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-06-19T10:24:48Z",
+      "side": 1,
+      "message": "I think this is needed to make sure that *in any case*, based on the value of the defines above, this array will never have size 0. Probably the fact that even for non regression builds (i.e., with the defines above not defined), this file is still being built (we discussed this behaviour at some point), was causing some issue with IAR and zero length arrays (this is just my idea though).",
+      "parentUuid": "0354fb64_92c7828b",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 16
+      },
+      "revId": "d4fe4bd2ce44c446a788a579736aed0f43b3c91e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
