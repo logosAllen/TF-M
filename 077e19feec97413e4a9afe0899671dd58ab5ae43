@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ae180d4_5f402baa",
+        "filename": "BuildMbedtls.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-06-19T09:19:40Z",
+      "side": 1,
+      "message": "Do this as:\ncompiler_get_preinclude_option_string(${MBEDTLS_PREINCLUDE_HEADER} _PRE_INC_STRING)\n\tset(MBEDTLS_PREINCLUDE_C_FLAGS \" -DLIB_PREFIX_NAME\u003d${MBEDTLS_PREINCLUDE_PREFIX} ${_PRE_INC_STRING}\")\n\nSee my other comment for the function definition.",
+      "revId": "077e19feec97413e4a9afe0899671dd58ab5ae43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "239776d8_475bc1dd",
+        "filename": "cmake/Common/CompilerArmClangCommon.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-06-19T09:19:40Z",
+      "side": 1,
+      "message": "Please do this with a function. I.e.:\n----------------cut after this line----------------\n#Return a string which can be used as a command line switch for the compiler to\n#configure a pre-include file.\n#\n# The pre-include file is a header file which will be included at the start of\n# the compilation process of a C source file. It allows injecting global setting\n# without modifying any source file.\n#\n#Examples:\n#\tcompiler_get_preinclude_option_string(\"foo/bar/baz.h\" _STR)\n#\ttarget_compile_options(my_exe PRIVATE ${_STR})\n#\n#INPUTS:\n#   INCLUDE  - (mandatory) - Path of pre-include header file.\n#\n#OUTPUTS:\n#   RES  - (mandatory) - Name of the variable to puth the result string to.\nfunction(compiler_get_preinclude_option_string INCLUDE RES)\n\tset(${RES} \"-include ${INCLUDE}\" PARENT_SCOPE)  \nendfunction()\n\n#Specify a pre-include file for all targets, specific targets or specific\n#files.\n#\n# The pre-include file is a header file which will be included at the start of\n# the compilation process of a C source file. It allows injecting global setting\n# without modifying any source file.\n# This function allow configuring the build to use pre-include file globally,\n# for all C files of specific targets or for specific files.\n# Either the GLOBAL or TARGETS and or FILES parameter must be passed.\n#\n#Examples:\n#  compiler_set_preinclude_file(INCLUDE \"/foo/bar/header.h\" GLOBAL)\n#  compiler_set_preinclude_file(INCLUDE \"/foo/bar/header.h\"\n#            TARGETS my_lib1 my_exe1)\n#  compiler_set_preinclude_file(INCLUDE \"/foo/bar/header.h\"\n#            FILES \"foo/bar/baz/one.c\" \"foo/bar/baz/two.c\" )\n#  compiler_set_preinclude_file(INCLUDE \"/foo/bar/header.h\"\n#            TARGETS my_lib1 my_exe1\n#            FILES \"foo/bar/baz/one.c\" \"foo/bar/baz/two.c\" )\n#  embedded_set_target_compile_flags(my_app ASM \"-fchar-unsigned\")\n#\n#INPUTS:\n#   GLOBAL   - (optional)  - Use the pre-include file for all C source files in\n#                            the build.\n#   INCLUDE  - (mandatory) - Path of pre-include header file. The file may not\n#                            exist configuration time.\n#\tTARGETS  - (optional)  - List of targets to be configured to use the\n#                            pre-include file. Note: if the pre-include header\n#                            is an intermediate output generated during the\n#                            build, use add_custom_command() and\n#                            add_custom_target() to ensure proper dependency\n#                            chain creation and thus proper build order.\n#\tFILES    - (optional)  - List of files to be configured to use the\n#                            pre-include file.\n#\n#OUTPUTS\n#\tN/a.\n#\nfunction(compiler_set_preinclude_file)\n    #Option (on/off) arguments.\n\tset( _OPTIONS_ARGS GLOBAL)\n    #Single option arguments.\n\tset( _ONE_VALUE_ARGS INCLUDE)\n    #List arguments\n\tset( _MULTI_VALUE_ARGS TARGETS FILES)\n\n\tcmake_parse_arguments(_MY_PARAMS \"${_OPTIONS_ARGS}\" \"${_ONE_VALUE_ARGS}\" \"${_MULTI_VALUE_ARGS}\" ${ARGN} )\n\n    if(NOT DEFINED _MY_PARAMS)\n        message(FATAL_ERROR \"compiler_set_preinclude_file: missing mandatory parameter INCLUDE.\")\n    endif()\n\n\tcompiler_get_preinclude_option_string(${INCLUDE} _OPTION_STRING)\n\t#If include is to be set globally, we ignore TARGETS and FILES\n\tif(_MY_PARAMS_GLOBAL)\n\t\tset_property(DIRECTORY ${CMAKE_SOURCE_DIR} APPEND PROPERTY COMPILE_OPTIONS \"${_OPTION_STRING}\")\n    else()\n        #If GLOBAL was not passed, then either TARGETS or FILES must be present\n        if(NOT DEFINED _MY_PARAM_TARGETS AND NOT DEFINED _MY_PARAM_FILES)\n            message(FATAL_ERROR \"compiler_set_preinclude_file: missing mandatory parameter. Either TARGETS and/or FILES must be specified.\")\n        endif()\n        #Iterate over targets. Note: call embedded_set_target_compile_flags to\n        #allow the target to be defined after this function call. This helps\n        #modularisation\n        foreach(_TGT IN_LISTS _MY_PARAM_TARGETS)\n            embedded_set_target_compile_flags(TARGET ${_TGT} LANGUAGE \"C\" FLAGS \"${_OPTION_STRING}\")\n        endforeach()\n        #Iterate over files\n        foreach(_FILE IN_LISTS _MY_PARAM_FILES)\n            set_property(FILE ${_FILE} APPEND PROPERTY COMPILE_OPTIONS \"${_OPTION_STRING}\")\n        endforeach()\n\tendif()\nendfunction()\n----------------cut before this line----------------",
+      "revId": "077e19feec97413e4a9afe0899671dd58ab5ae43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c34ce528_428da46f",
+        "filename": "cmake/Common/CompilerGNUARMCommon.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-06-19T09:19:40Z",
+      "side": 1,
+      "message": "Please use a function (see my comment to the ARMCLANG specific file for details).",
+      "revId": "077e19feec97413e4a9afe0899671dd58ab5ae43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
