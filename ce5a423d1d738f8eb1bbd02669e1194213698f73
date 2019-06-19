@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "58e9cf7d_59dfee15",
+        "filename": "interface/include/psa_manifest/sid.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-06-19T10:15:03Z",
+      "side": 1,
+      "message": "Sorry for not clear enough first. I think we can remove the mutually defined from header file now but will do it in another patch. \nThanks for mentioning it.",
+      "parentUuid": "779ed8cc_7b12c3a1",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 23
+      },
+      "revId": "ce5a423d1d738f8eb1bbd02669e1194213698f73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "58dd9566_dab8c02e",
         "filename": "tools/tfm_generated_file_list.yaml",
         "patchSetId": 1
