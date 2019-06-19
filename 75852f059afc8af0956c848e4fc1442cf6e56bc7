@@ -22,6 +22,144 @@
       "revId": "75852f059afc8af0956c848e4fc1442cf6e56bc7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "29a3d4da_4a8fe242",
+        "filename": "secure_fw/core/arch/include/tfm_arch_v8m.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-06-19T03:13:25Z",
+      "side": 1,
+      "message": "Please add detail description about this function.",
+      "range": {
+        "startLine": 58,
+        "startChar": 21,
+        "endLine": 58,
+        "endChar": 43
+      },
+      "revId": "75852f059afc8af0956c848e4fc1442cf6e56bc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01a0a78d_7f2a3326",
+        "filename": "secure_fw/core/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-06-19T03:13:25Z",
+      "side": 1,
+      "message": "Please remove the unused line.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "75852f059afc8af0956c848e4fc1442cf6e56bc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84fdc896_3a5b33f3",
+        "filename": "secure_fw/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-06-19T03:13:25Z",
+      "side": 1,
+      "message": "Please remove the unused line.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "75852f059afc8af0956c848e4fc1442cf6e56bc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34c3deec_9a3bfdd2",
+        "filename": "secure_fw/core/ipc/include/tfm_thread.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-06-19T03:13:25Z",
+      "side": 1,
+      "message": "Why move it here? From the structure name, we will think it maybe should belong to the \u0027arch\u0027 file.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 2
+      },
+      "revId": "75852f059afc8af0956c848e4fc1442cf6e56bc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01a42fbe_c9db5abc",
+        "filename": "secure_fw/core/ipc/tfm_thread.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-06-19T03:13:25Z",
+      "side": 1,
+      "message": "And for this, is it better if moving to the \u0027arch\u0027 file?",
+      "range": {
+        "startLine": 102,
+        "startChar": 12,
+        "endLine": 102,
+        "endChar": 34
+      },
+      "revId": "75852f059afc8af0956c848e4fc1442cf6e56bc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "296fb77c_d9da8507",
+        "filename": "secure_fw/core/secure_utilities.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-06-19T03:13:25Z",
+      "side": 1,
+      "message": "Should move them to the \u0027arch\u0027 too?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 1
+      },
+      "revId": "75852f059afc8af0956c848e4fc1442cf6e56bc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
