@@ -19,6 +19,7 @@
 #include "tfm_arch.h"
 #include "tfm_peripherals_def.h"
 #include "tfm_irq_list.h"
+#include "tfm_core_log.h"
 #ifdef TFM_PSA_API
 #include <stdbool.h>
 #include "tfm_svcalls.h"
@@ -107,7 +108,7 @@ uint32_t SVCHandler_main(uint32_t *svc_args, uint32_t lr, uint32_t *msp)
         break;
 #endif
     case TFM_SVC_PRINT:
-        printf("\033[1;34m[Sec Thread] %s\033[0m\r\n", (char *)svc_args[0]);
+        TFM_CORE_MSG((char *)svc_args[0]);
         break;
     case TFM_SVC_GET_BOOT_DATA:
         tfm_core_get_boot_data_handler(svc_args);

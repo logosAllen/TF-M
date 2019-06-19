@@ -11,6 +11,7 @@
 #include <stdio.h>
 #include "cmsis_compiler.h"
 #include "tfm_svc.h"
+#include "tfm_core_log.h"
 
 #define EXC_NUM_THREAD_MODE     (0)
 #define EXC_NUM_SVCALL          (11)
@@ -29,10 +30,37 @@ struct tfm_exc_stack_t {
 };
 
 #ifdef TFM_CORE_DEBUG
-#define LOG_MSG_HDLR(MSG) printf("[Sec Handler] %s\r\n", MSG)
+#define LOG_MSG_HDLR(MSG)                           \
+        do {                                        \
+            tfm_core_log_puts("[Sec Handler] ");    \
+            tfm_core_log_puts(MSG);                 \
+            tfm_core_log_puts("\r\n");              \
+        } while (0)
 #else
 /* FixMe: redirect to secure log area */
-#define LOG_MSG_HDLR(MSG) printf("[Sec Handler] %s\r\n", MSG)
+#define LOG_MSG_HDLR(MSG)                           \
+        do {                                        \
+            tfm_core_log_puts("[Sec Handler] ");    \
+            tfm_core_log_puts(MSG);                 \
+            tfm_core_log_puts("\r\n");              \
+        } while (0)
+#endif
+
+#define TFM_CORE_MSG(MSG)                                           \
+        do {                                                        \
+            /* FixMe: call safe funtion "tfm_core_log_put_buf" */   \
+            tfm_core_log_puts("\033[1;34m[Sec Thread] ");           \
+            tfm_core_log_puts(MSG);                                 \
+            tfm_core_log_puts("\033[0m\r\n");                       \
+        } while (0)
+
+#ifdef TFM_CORE_DEBUG
+#define TFM_LVL_MSG(MSG)                            \
+        do {                                        \
+            tfm_core_log_puts("TFM level is: ");    \
+            tfm_core_log_hex(MSG);                  \
+            tfm_core_log_puts("\r\n");              \
+        } while (0)
 #endif
 
 #define LOG_MSG_THR(MSG) \
@@ -50,10 +78,20 @@ struct tfm_exc_stack_t {
             } while (0)
 
 #ifdef TFM_CORE_DEBUG
-#define ERROR_MSG(MSG) printf("[Sec Error] %s\r\n", MSG)
+#define ERROR_MSG(MSG)                              \
+        do {                                        \
+            tfm_core_log_puts("[Sec Handler] ");    \
+            tfm_core_log_puts(MSG);                 \
+            tfm_core_log_puts("\r\n");              \
+        } while (0)
 #else
 /* FixMe: redirect to secure log area */
-#define ERROR_MSG(MSG) printf("[Sec Error] %s\r\n", MSG)
+#define ERROR_MSG(MSG)                              \
+        do {                                        \
+            tfm_core_log_puts("[Sec Handler] ");    \
+            tfm_core_log_puts(MSG);                 \
+            tfm_core_log_puts("\r\n");              \
+        } while (0)
 #endif
 
 int32_t tfm_bitcount(uint32_t n);
