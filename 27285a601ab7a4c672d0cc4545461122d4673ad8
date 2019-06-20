@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a3d058e_a74454fa",
+        "filename": "secure_fw/services/crypto/crypto_key.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-06-20T14:37:32Z",
+      "side": 1,
+      "message": "I think tfm_crypto_export_key, tfm_crypto_export_public_key and tfm_crypto_copy_key should check the handle too",
+      "range": {
+        "startLine": 199,
+        "startChar": 13,
+        "endLine": 199,
+        "endChar": 34
+      },
+      "revId": "27285a601ab7a4c672d0cc4545461122d4673ad8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae6fbf76_2a87062f",
+        "filename": "secure_fw/services/crypto/tfm_crypto_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-06-20T14:37:32Z",
+      "side": 1,
+      "message": "belongs",
+      "range": {
+        "startLine": 73,
+        "startChar": 43,
+        "endLine": 73,
+        "endChar": 50
+      },
+      "revId": "27285a601ab7a4c672d0cc4545461122d4673ad8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
