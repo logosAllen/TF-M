@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a20aa13a_d83e29d7",
+        "filename": "cmake/Common/CompilerArmClangCommon.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-06-20T09:26:11Z",
+      "side": 1,
+      "message": "Nitpicking: please use tabs for indentation in cmake files.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 4
+      },
+      "revId": "e9410943664ff6e818b2848355b41d281565ec54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bacc51ea_a79762a3",
+        "filename": "lib/ext/qcbor/src/qcbor_encode.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-06-20T09:26:11Z",
+      "side": 1,
+      "message": "Nitpicking: wrong indent.",
+      "range": {
+        "startLine": 579,
+        "startChar": 3,
+        "endLine": 579,
+        "endChar": 4
+      },
+      "revId": "e9410943664ff6e818b2848355b41d281565ec54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
