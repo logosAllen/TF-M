@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d18c7da8_bd9858ed",
+        "filename": "secure_fw/services/secure_storage/crypto/sst_crypto_interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-06-20T10:39:41Z",
+      "side": 1,
+      "message": "Could it be simplified to \"return psa_destroy_key(sst_key_handle);\"?",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 26
+      },
+      "revId": "4d2c5775336330be0bdb1bc003744748d66efa2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
