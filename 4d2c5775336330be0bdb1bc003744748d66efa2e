@@ -70,6 +70,52 @@
       "revId": "4d2c5775336330be0bdb1bc003744748d66efa2e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "535b1f18_83bf6269",
+        "filename": "secure_fw/services/secure_storage/sst_encrypted_object.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-06-20T14:09:16Z",
+      "side": 1,
+      "message": "We need to destroy the key on the error path too. Applies to other cases too",
+      "range": {
+        "startLine": 108,
+        "startChar": 8,
+        "endLine": 108,
+        "endChar": 19
+      },
+      "revId": "4d2c5775336330be0bdb1bc003744748d66efa2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c76e33d_457f9005",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-06-20T14:09:16Z",
+      "side": 1,
+      "message": "This one could be moved up to the end of the first SST_ENCRYPTION block on line 892 to reduce the key lifetime a bit",
+      "range": {
+        "startLine": 921,
+        "startChar": 0,
+        "endLine": 924,
+        "endChar": 5
+      },
+      "revId": "4d2c5775336330be0bdb1bc003744748d66efa2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
