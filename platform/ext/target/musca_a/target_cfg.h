@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018 ARM Limited
+ * Copyright (c) 2018-2019 ARM Limited
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -21,8 +21,11 @@
 #include "tfm_peripherals_def.h"
 #include "uart_pl011_drv.h"
 
-#define TFM_DRIVER_STDIO    Driver_USART1
-#define NS_DRIVER_STDIO     Driver_USART1
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#define USART_STDIO_DRIVER Driver_USART1
 
 /**
  * \brief Defines the word offsets of Slave Peripheral Protection Controller
@@ -111,5 +114,8 @@ void ppc_clear_irq(void);
  */
 void sau_and_idau_cfg(void);
 
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* __TARGET_CFG_H__ */
