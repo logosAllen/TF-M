@@ -10,7 +10,7 @@
 #include "attestation.h"
 
 #ifdef TFM_PSA_API
-#include "tfm_attest_signal.h"
+#include "tfm_initial_attestation.h"
 #include "tfm_client.h"
 #include "psa_service.h"
 #include "region_defs.h"
