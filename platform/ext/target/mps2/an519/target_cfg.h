@@ -22,8 +22,11 @@
 #include "tfm_plat_defs.h"
 #include "arm_uart_drv.h"
 
-#define TFM_DRIVER_STDIO    Driver_USART0
-#define NS_DRIVER_STDIO     Driver_USART0
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#define USART_STDIO_DRIVER Driver_USART0
 
 /**
  * \brief Defines the word offsets of Slave Peripheral Protection Controller
@@ -156,5 +159,9 @@ enum tfm_plat_err_t nvic_interrupt_target_state_cfg(void);
  * \return Returns values as specified by the \ref tfm_plat_err_t
  */
 enum tfm_plat_err_t nvic_interrupt_enable(void);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* __TARGET_CFG_H__ */
