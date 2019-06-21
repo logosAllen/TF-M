@@ -25,8 +25,7 @@
 extern "C" {
 #endif
 
-#define TFM_DRIVER_STDIO    Driver_USART1
-#define NS_DRIVER_STDIO     Driver_USART1
+#define USART_STDIO_DRIVER Driver_USART1
 
 /**
  * \brief Defines the word offsets of Slave Peripheral Protection Controller
