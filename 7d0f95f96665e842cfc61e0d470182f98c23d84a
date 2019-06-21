@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "004b26db_6b49f20f",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-06-21T19:06:31Z",
+      "side": 1,
+      "message": "typo \"currnt\"",
+      "range": {
+        "startLine": 412,
+        "startChar": 57,
+        "endLine": 412,
+        "endChar": 64
+      },
+      "revId": "7d0f95f96665e842cfc61e0d470182f98c23d84a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2eba52c1_b6cc7a3a",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-06-21T19:06:31Z",
+      "side": 1,
+      "message": "I wonder if these blocks would be cleaner if a header file had:\nstatic inline tfm_multi_core_topology(void)\n{\n#if TFM_MULTI_CORE_TOPOLOGY\nreturn true;\n#else\nreturn false;\n}\n\nthen we could use C tests rather than pre-processor tests:\nif (not tfm_multi_core_topology() || !is_tfm_spm_msg_ns(msg))\n    TFM_ASSERT(...);",
+      "range": {
+        "startLine": 546,
+        "startChar": 0,
+        "endLine": 546,
+        "endChar": 27
+      },
+      "revId": "7d0f95f96665e842cfc61e0d470182f98c23d84a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
