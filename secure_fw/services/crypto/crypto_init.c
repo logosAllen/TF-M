@@ -18,7 +18,7 @@
 
 #ifdef TFM_PSA_API
 #include "psa_service.h"
-#include "tfm_crypto_signal.h"
+#include "tfm_crypto.h"
 #include "secure_fw/core/tfm_memory_utils.h"
 
 /**
