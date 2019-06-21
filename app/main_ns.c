@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdbool.h>
+#include <assert.h>
 
 #include "tfm_api.h"
 #include "cmsis_os2.h"
@@ -20,11 +21,7 @@
 #ifdef PSA_API_TEST_NS
 #include "psa_api_test.h"
 #endif
-#include "target_cfg.h"
-#include "Driver_USART.h"
-
-/* For UART the CMSIS driver is used */
-extern ARM_DRIVER_USART NS_DRIVER_STDIO;
+#include "uart_stdout.h"
 
 /**
  * \brief Modified table template for user defined SVC functions
@@ -56,25 +53,6 @@ extern void * const osRtxUserSVC[1+USER_SVC_COUNT];
  *  ...
  */
 };
-
-/* Struct FILE is implemented in stdio.h. Used to redirect printf to
- * NS_DRIVER_STDIO
- */
-FILE __stdout;
-/* Redirects armclang printf to NS_DRIVER_STDIO */
-int fputc(int ch, FILE *f) {
-    /* Send byte to NS_DRIVER_STDIO */
-    (void)NS_DRIVER_STDIO.Send((const unsigned char *)&ch, 1);
-    /* Return character written */
-    return ch;
-}
-/* redirects gcc printf to NS_DRIVER_STDIO */
-int _write(int fd, char * str, int len)
-{
-    (void)NS_DRIVER_STDIO.Send(str, len);
-
-    return len;
-}
 
 /**
  * \brief List of RTOS thread attributes
@@ -112,8 +90,8 @@ __attribute__((noreturn))
 #endif
 int main(void)
 {
-    (void)NS_DRIVER_STDIO.Initialize(NULL);
-    NS_DRIVER_STDIO.Control(ARM_USART_MODE_ASYNCHRONOUS, 115200);
+    /* Initialise the stdio retargeting */
+    stdio_init();
 
     status = osKernelInitialize();
 

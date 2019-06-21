@@ -19,9 +19,16 @@
 
 #include <stdint.h>
 
-#define TFM_DRIVER_STDIO    Driver_USART0
-#define NS_DRIVER_STDIO     Driver_USART0
+#ifdef __cplusplus
+extern "C" {
+#endif
 
+#define USART_STDIO_DRIVER Driver_USART0
+
+/**
+ * \brief Defines the word offsets of Slave Peripheral Protection Controller
+ *        Registers
+ */
 enum ppc_bank_e {
     PPC_SP_DO_NOT_CONFIGURE = -1,
     PPC_SP_AHB_PPC0     = 0,
@@ -153,5 +160,9 @@ void ppc_clear_irq(void);
  * \brief Configures SAU and IDAU.
  */
 void sau_and_idau_cfg(void);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* __TARGET_CFG_H__ */
