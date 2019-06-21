@@ -25,6 +25,46 @@
     },
     {
       "key": {
+        "uuid": "2a70bb43_b66ab903",
+        "filename": "secure_fw/core/tfm_nspm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-21T13:22:55Z",
+      "side": 1,
+      "message": "In my very own opinion, #if seems to be more safe than #ifdef. If TFM_PSA_API is defined as 0x0/false, the code inside directives will be still executed.\nIf #if causes trouble, it would be more reasonable to check if the preprocessor option is incorrectly set in CMake.",
+      "range": {
+        "startLine": 12,
+        "startChar": 18,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "2afe7d96f07ac6af7609e53f5fa6bbbc01aa8c91",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "872c4725_d894b107",
+        "filename": "secure_fw/core/tfm_secure_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-21T13:22:55Z",
+      "side": 1,
+      "message": "To be honest, it looks more difficult for code readers and developers to understand and use it. The additional cost of calling this conversion function may still be negligible even if it is frequently invoked. But don\u0027t we have a more elegant solution?",
+      "revId": "2afe7d96f07ac6af7609e53f5fa6bbbc01aa8c91",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ff558837_c31845f4",
         "filename": "secure_fw/spm/spm_api.c",
         "patchSetId": 1
