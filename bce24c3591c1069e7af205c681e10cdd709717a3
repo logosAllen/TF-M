@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63eadfe6_99ee57ae",
+        "filename": "platform/ext/target/psoc6/Device/Source/armclang/startup_ARMCM0P.s",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-22T03:28:23Z",
+      "side": 1,
+      "message": "There is a *default* HardFault_Handler() in secure_fw/core/tfm_handler.c. However, it is empty.\nSo is it meant to define HardFault_Handler here as WEAK and replaced by that empty one?",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 17
+      },
+      "revId": "bce24c3591c1069e7af205c681e10cdd709717a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
