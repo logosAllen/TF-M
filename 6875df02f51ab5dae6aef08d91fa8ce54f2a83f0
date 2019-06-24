@@ -16,6 +16,24 @@
       "revId": "6875df02f51ab5dae6aef08d91fa8ce54f2a83f0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9424c31e_2a0a83e7",
+        "filename": "platform/ext/target/mps2/an519/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-06-24T13:57:58Z",
+      "side": 1,
+      "message": "I think better would be to have the file per target level or have a single instance in platform/ext/common folder.\n\nThe intermediate solution seems tricky to find out where is the file defined in case of a particular target.",
+      "parentUuid": "3de0676e_59a77444",
+      "revId": "6875df02f51ab5dae6aef08d91fa8ce54f2a83f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
