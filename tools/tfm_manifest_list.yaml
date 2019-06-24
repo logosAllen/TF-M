@@ -13,7 +13,7 @@
   "manifest_list": [
     {
       "name": "Secure Storage Service",
-      "short_name": "SST",
+      "short_name": "tfm_secure_storage",
       "manifest": "secure_fw/services/secure_storage/tfm_secure_storage.yaml",
       "tfm_extensions": true,
       "tfm_partition_ipc": true,
@@ -22,7 +22,7 @@
     },
     {
       "name": "TFM Audit Log Service",
-      "short_name": "TFM_Audit_Log",
+      "short_name": "tfm_audit_logging",
       "manifest": "secure_fw/services/audit_logging/tfm_audit_logging.yaml",
       "conditional": "TFM_PARTITION_AUDIT_LOG",
       "tfm_extensions": true,
@@ -32,7 +32,7 @@
     },
     {
       "name": "TFM Crypto Service",
-      "short_name": "TFM_Crypto",
+      "short_name": "tfm_crypto",
       "manifest": "secure_fw/services/crypto/tfm_crypto.yaml",
       "tfm_extensions": true,
       "tfm_partition_ipc": true,
@@ -41,7 +41,7 @@
     },
     {
       "name": "TFM Platform Service",
-      "short_name": "TFM_SP_Platform",
+      "short_name": "tfm_platform",
       "manifest": "secure_fw/services/platform/tfm_platform.yaml",
       "tfm_extensions": true,
       "tfm_partition_ipc": false,
@@ -51,7 +51,7 @@
     },
     {
       "name": "TFM Initial Attestation Service",
-      "short_name": "TFM_Init_Attest",
+      "short_name": "tfm_initial_attestation",
       "manifest": "secure_fw/services/initial_attestation/tfm_initial_attestation.yaml",
       "tfm_extensions": true,
       "tfm_partition_ipc": true,
@@ -60,7 +60,7 @@
     },
     {
       "name": "TFM Core Test Service",
-      "short_name": "TFM_Core_Test",
+      "short_name": "tfm_test_core",
       "manifest": "test/test_services/tfm_core_test/tfm_test_core.yaml",
       "tfm_extensions": true,
       "tfm_partition_ipc": true,
@@ -70,7 +70,7 @@
     },
     {
       "name": "TFM Core Test Service 2",
-      "short_name": "TFM_Core_Test_2",
+      "short_name": "tfm_test_core_2",
       "manifest": "test/test_services/tfm_core_test_2/tfm_test_core_2.yaml",
       "tfm_extensions": true,
       "tfm_partition_ipc": true,
@@ -80,7 +80,7 @@
     },
     {
       "name": "TFM Secure Client Service",
-      "short_name": "TFM_Secure_Client",
+      "short_name": "tfm_test_client_service",
       "manifest": "test/test_services/tfm_secure_client_service/tfm_test_client_service.yaml",
       "tfm_extensions": true,
       "tfm_partition_ipc": true,
@@ -90,7 +90,7 @@
     },
     {
       "name": "TFM IPC Service Test",
-      "short_name": "TFM_IPC_Service",
+      "short_name": "tfm_ipc_service_partition",
       "manifest": "test/test_services/tfm_ipc_service/tfm_ipc_service_partition.yaml",
       "tfm_extensions": true,
       "tfm_partition_ipc": true,
@@ -100,7 +100,7 @@
     },
     {
       "name": "TFM IPC Client Service",
-      "short_name": "TFM_IPC_Client",
+      "short_name": "tfm_ipc_client_partition",
       "manifest": "test/test_services/tfm_ipc_client/tfm_ipc_client_partition.yaml",
       "tfm_extensions": true,
       "tfm_partition_ipc": true,
