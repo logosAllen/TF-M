@@ -117,6 +117,29 @@
     },
     {
       "key": {
+        "uuid": "c46e2385_f9e93e70",
+        "filename": "platform/ext/target/mps2/an521/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-24T09:05:59Z",
+      "side": 1,
+      "message": "I may be a little annoying :) but `FLASH_AREA_IMAGE` may be replaced by another term since `FLASH_AREA_IMAGE` is not defined in this file.\nOther flash layout file may also contains this term.",
+      "range": {
+        "startLine": 47,
+        "startChar": 19,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "7dcc078e72c8721f68c55ff0076312effa5d9fc2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f1864167_5ceabd78",
         "filename": "platform/ext/target/musca_a/partition/flash_layout.h",
         "patchSetId": 2
