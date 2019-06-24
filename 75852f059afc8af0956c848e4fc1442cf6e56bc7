@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "db8fc117_6262a2ae",
+        "filename": "secure_fw/core/arch/include/tfm_arch_v8m.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-24T07:44:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "29a3d4da_4a8fe242",
+      "range": {
+        "startLine": 58,
+        "startChar": 21,
+        "endLine": 58,
+        "endChar": 43
+      },
+      "revId": "75852f059afc8af0956c848e4fc1442cf6e56bc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01a0a78d_7f2a3326",
         "filename": "secure_fw/core/arch/tfm_arch_v8m_base.c",
         "patchSetId": 3
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "0d3cd782_ba4e378c",
+        "filename": "secure_fw/core/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-24T07:44:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "01a0a78d_7f2a3326",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "75852f059afc8af0956c848e4fc1442cf6e56bc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84fdc896_3a5b33f3",
         "filename": "secure_fw/core/arch/tfm_arch_v8m_main.c",
         "patchSetId": 3
@@ -82,6 +130,30 @@
       "writtenOn": "2019-06-19T03:13:25Z",
       "side": 1,
       "message": "Please remove the unused line.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "75852f059afc8af0956c848e4fc1442cf6e56bc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7a50e70d_0e93be72",
+        "filename": "secure_fw/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-24T07:44:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "84fdc896_3a5b33f3",
       "range": {
         "startLine": 11,
         "startChar": 0,
