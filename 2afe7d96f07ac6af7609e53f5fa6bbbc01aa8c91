@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "da5523a3_3e9fb6b4",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-06-24T10:04:04Z",
+      "side": 1,
+      "message": "True, will modify the function.",
+      "parentUuid": "4152f520_e09d27b2",
+      "range": {
+        "startLine": 213,
+        "startChar": 4,
+        "endLine": 213,
+        "endChar": 10
+      },
+      "revId": "2afe7d96f07ac6af7609e53f5fa6bbbc01aa8c91",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a70bb43_b66ab903",
         "filename": "secure_fw/core/tfm_nspm.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-06-21T13:22:55Z",
       "side": 1,
       "message": "In my very own opinion, #if seems to be more safe than #ifdef. If TFM_PSA_API is defined as 0x0/false, the code inside directives will be still executed.\nIf #if causes trouble, it would be more reasonable to check if the preprocessor option is incorrectly set in CMake.",
+      "range": {
+        "startLine": 12,
+        "startChar": 18,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "2afe7d96f07ac6af7609e53f5fa6bbbc01aa8c91",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c613f284_ded1a8b2",
+        "filename": "secure_fw/core/tfm_nspm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-06-24T10:04:04Z",
+      "side": 1,
+      "message": "CMake in CommonConfig.cmake add the TFM_PSA_API preprocessor constant with the -D option with no default value:\n\nif (TFM_PSA_API)                             \n        add_definitions(-DTFM_PSA_API)       \nendif()\n\nI think it is compiler-defined what the value of the TFM_PSA_API preprocessor constant is when it is used. I think it is safer to just check for definition here?\n\nMaybe to be more explicit, and it would be the same for all the configuration option, a solution would be to configure CMake to set those configuration options to 1 and do the following check instead:\n\n#if defined(TFM_PSA_API) \u0026\u0026 TFM_PSA_API \u003d\u003d 1\n\nI am happy to create an issue to reflect that if you want so that another patch can tackle this particular problem, if it is one. Doing a search in the code, I can see that TFM_PSA_API is only used with ifdef or defined preprocessor directives.",
+      "parentUuid": "2a70bb43_b66ab903",
       "range": {
         "startLine": 12,
         "startChar": 18,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "a7155745_4f4b685c",
+        "filename": "secure_fw/core/tfm_secure_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-06-24T10:04:04Z",
+      "side": 1,
+      "message": "Please check my answer on Jamie\u0027s comment to discuss there :)",
+      "parentUuid": "872c4725_d894b107",
+      "revId": "2afe7d96f07ac6af7609e53f5fa6bbbc01aa8c91",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ff558837_c31845f4",
         "filename": "secure_fw/spm/spm_api.c",
         "patchSetId": 1
@@ -76,6 +142,30 @@
       "writtenOn": "2019-06-20T17:06:06Z",
       "side": 1,
       "message": "This seems okay, but is it worth considering changing enum tfm_buffer_share_region_e to an integer type with #defines to avoid this runtime cost?",
+      "range": {
+        "startLine": 336,
+        "startChar": 38,
+        "endLine": 336,
+        "endChar": 71
+      },
+      "revId": "2afe7d96f07ac6af7609e53f5fa6bbbc01aa8c91",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efa09da7_f6695a7d",
+        "filename": "secure_fw/spm/spm_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-06-24T10:04:04Z",
+      "side": 1,
+      "message": "Please let me answer your review and David\u0027s here.\n\nThe problem I try to solve:\nThe main problem of the enum tfm_buffer_share_region_e is that the constants it defines are used to fill the share field of the struct spm_partition_runtime_data_t structure. This field is a uint32_t because as the enumeration can have variable length, it is not a really good idea to be put inside a structure directly(as it is).\nBecause of this, the enumeration constants are either represented in the code with uint32_t and enum tfm_buffer_share_region_e types and prior to this change, there was an implicit casting happening here.\n\nThe problem of the implicit casting is that the tfm_spm_partition_set_share function can be called by external parties in core with a share parameter value we can not always predict. For example if the type chosen by the compiler for this enumerated type is char, there will be an implicit cast from uint32_t to char which can have unexpected result.\n\nSolutions I can think of:\n* As Jamie suggests, we could remove the enumerated type completely and replace it with uint32_t and preprocessor constants. It will however remove code readability and imply changing the prototype of the following functions:\n    - tfm_spm_hal_set_share_region (implemented by all targets)\n    - tfm_core_set_buffer_area\n* Use this dynamic conversion method to convert from uint32_t to the enum tfm_buffer_share_region_e where it is needed. I think the runtime cost is quite low as this function really only performs one comparison. In debug build where the function would not be inlined, there will be a cost associated with the function call though.\n\nWhat do you think?",
+      "parentUuid": "ff558837_c31845f4",
       "range": {
         "startLine": 336,
         "startChar": 38,
