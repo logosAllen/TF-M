@@ -26,6 +26,9 @@
 ;   <o> Stack Size (in Bytes) <0x0-0xFFFFFFFF:8>
 ; </h>
 
+; Address of the NMI handler in ROM
+CY_NMI_HANLDER_ADDR    EQU    0x0000000D
+
 Stack_Size      EQU     0x00000400
 
                 AREA    STACK, NOINIT, READWRITE, ALIGN=3
@@ -59,7 +62,7 @@ __heap_limit
 
 __Vectors       DCD     __initial_sp              ; Top of Stack
                 DCD     Reset_Handler             ; Reset Handler
-                DCD     NMI_Handler               ; NMI Handler
+                DCD     CY_NMI_HANLDER_ADDR       ; NMI Handler
                 DCD     HardFault_Handler         ; Hard Fault Handler
                 DCD     MemManage_Handler         ; MPU Fault Handler
                 DCD     BusFault_Handler          ; Bus Fault Handler
