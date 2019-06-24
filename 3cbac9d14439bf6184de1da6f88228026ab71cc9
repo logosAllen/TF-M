@@ -22,6 +22,30 @@
       "revId": "3cbac9d14439bf6184de1da6f88228026ab71cc9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8c331423_07a05d6f",
+        "filename": "secure_fw/core/arch/include/tfm_arch_v8m.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-24T03:01:24Z",
+      "side": 1,
+      "message": "Will add description.\nActually, this function name more strictly follows the naming rule than above. The problem is that many arch functions are copied from other existing files. I\u0027d like to keep the names of existing functions and follow the naming rule to name the new functions.\n\nThe function implementations for other archs will be added after the twincpu feature is merged back. Otherwise, I cannot verify the implementations on other archs.",
+      "parentUuid": "980223e3_8a941adc",
+      "range": {
+        "startLine": 63,
+        "startChar": 21,
+        "endLine": 63,
+        "endChar": 45
+      },
+      "revId": "3cbac9d14439bf6184de1da6f88228026ab71cc9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
