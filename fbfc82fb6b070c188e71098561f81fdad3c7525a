@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2687d1b5_a8ba9282",
+        "filename": "secure_fw/core/arch/include/tfm_arch.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-06-24T17:21:13Z",
+      "side": 1,
+      "message": "__attribute__((always_inline)) *and* __STATIC_INLINE ? Does the __STATIC_INLINE make any difference?",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 15
+      },
+      "revId": "fbfc82fb6b070c188e71098561f81fdad3c7525a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
