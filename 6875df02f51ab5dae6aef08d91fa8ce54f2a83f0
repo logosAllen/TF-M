@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3de0676e_59a77444",
+        "filename": "platform/ext/target/mps2/an519/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-06-24T09:34:31Z",
+      "side": 1,
+      "message": "AN521 and AN519 share exactly the same flash layout and region defs, would it be clearer to have those two files in common a mps2 level? (not not separate at an5xx level like they are now?",
+      "revId": "6875df02f51ab5dae6aef08d91fa8ce54f2a83f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
