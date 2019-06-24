@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1b915e7_ac8e42c8",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/Config/RTE_Device.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-06-24T18:08:35Z",
+      "side": 1,
+      "message": "Apparently PROG PPU\u0027s 9-15 are reserved for FlashBoot (ROM). Should these units be unavailable similar to RTE_SMPU14-15?",
+      "range": {
+        "startLine": 180,
+        "startChar": 10,
+        "endLine": 180,
+        "endChar": 21
+      },
+      "revId": "407d78ef38299f65ec84e5187732276513d6b1d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e479e7c3_485dfdf4",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/Driver_MPC.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-06-24T18:08:35Z",
+      "side": 1,
+      "message": "Can you just calculate the size_map without defining a look-up table, e.g. 2^(regionSize + 1)?",
+      "range": {
+        "startLine": 105,
+        "startChar": 46,
+        "endLine": 105,
+        "endChar": 54
+      },
+      "revId": "407d78ef38299f65ec84e5187732276513d6b1d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24d36b43_94cebb2a",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/Driver_PPC.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-06-24T18:08:35Z",
+      "side": 1,
+      "message": "As long as MS_PPU_PR and MS_PPU_FX are not available in PSoC62 and definitions for these PPU\u0027s are not included in cy8c6247bzi_d54.h, may be it\u0027s worth excluding the corresponding code with \n\"#if !defined (CY8C6247BZI_D54)\"?",
+      "range": {
+        "startLine": 110,
+        "startChar": 9,
+        "endLine": 110,
+        "endChar": 18
+      },
+      "revId": "407d78ef38299f65ec84e5187732276513d6b1d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64c3f360_b356669f",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/mpc_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-06-24T18:08:35Z",
+      "side": 1,
+      "message": "Can you use offsets from flash_layout.h?",
+      "range": {
+        "startLine": 44,
+        "startChar": 40,
+        "endLine": 44,
+        "endChar": 53
+      },
+      "revId": "407d78ef38299f65ec84e5187732276513d6b1d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5f316e8_07cb5076",
+        "filename": "platform/ext/target/psoc6/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-06-24T18:08:35Z",
+      "side": 1,
+      "message": "false?",
+      "range": {
+        "startLine": 254,
+        "startChar": 51,
+        "endLine": 254,
+        "endChar": 55
+      },
+      "revId": "407d78ef38299f65ec84e5187732276513d6b1d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e33ad9c_41173ed0",
+        "filename": "platform/ext/target/psoc6/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-06-24T18:08:35Z",
+      "side": 1,
+      "message": "I\u0027d suggest to use here and below something like CY_PROT_CM4_DEFAULT and define CY_PROT_CM4_DEFAULT to CY_PROT_PC6 in pc_config.h.",
+      "range": {
+        "startLine": 258,
+        "startChar": 47,
+        "endLine": 258,
+        "endChar": 58
+      },
+      "revId": "407d78ef38299f65ec84e5187732276513d6b1d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
