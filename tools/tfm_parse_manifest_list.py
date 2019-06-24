@@ -16,6 +16,11 @@ except ImportError as e:
     print ("pip install PyYAML")
     exit(1)
 
+donotedit_warning = \
+                    "/*********** " + \
+                    "WARNING: This is an auto-generated file. Do not edit!" + \
+                    " ***********/"
+
 class TemplateLoader(BaseLoader):
     """
     Template loader class.
@@ -69,6 +74,50 @@ def load_manifest_list(file):
 
     return db
 
+def generate_manifestfilename(env):
+    """
+    Generate manifestfilename header file.
+
+    Parameters
+    ----------
+    env :
+        The instance of Environment.
+    """
+    with open(os.path.join('tools', 'tfm_manifest_list.yaml')) \
+                                                    as manifest_list_yaml_file:
+        manifest_list = yaml.load(manifest_list_yaml_file)
+        templatefile_name = 'secure_fw/services/manifestfilename.template'
+        template = env.get_template(templatefile_name)
+
+        for manifest_file in manifest_list["manifest_list"]:
+            manifest_path = manifest_file['manifest']
+            file = open(manifest_path)
+            manifest = yaml.load(file)
+
+            utilities = {}
+            utilities['donotedit_warning']=donotedit_warning
+
+            context = {}
+            context['manifest'] = manifest
+            context['attr'] = manifest_file
+            context['utilities'] = utilities
+
+            outfile_name = "psa_manifest/" + manifest_file['short_name']
+            outfile_name = manifest_path.replace(manifest_file['short_name'], outfile_name)
+            outfile_name = outfile_name.replace('yaml', 'h')
+
+            print ("Generating " + outfile_name)
+
+            if not os.path.exists(os.path.dirname(outfile_name)):
+                try:
+                    os.makedirs(os.path.dirname(outfile_name))
+                except OSError:
+                        raise Exception ("Failed to create folder" + os.path.dirname(outfile_name))
+
+            outfile = io.open(outfile_name, "w", newline='\n')
+            outfile.write(template.render(context))
+            outfile.close()
+    return
 
 def main():
     """
@@ -76,11 +125,6 @@ def main():
 
     Generates the output files based on the templates and the manifests.
     """
-    donotedit_warning = \
-                    "/*********** " + \
-                    "WARNING: This is an auto-generated file. Do not edit!" + \
-                    " ***********/"
-
     env = Environment(
         loader = TemplateLoader(),
         autoescape = select_autoescape(['html', 'xml']),
@@ -117,6 +161,10 @@ def main():
             outfile = io.open(outfile_name, "w", newline='\n')
             outfile.write(template.render(context))
             outfile.close()
+
+    # Generate manifestfilename
+    generate_manifestfilename(env)
+
     print ("Generation of files done")
 
 if __name__ == "__main__":
