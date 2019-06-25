@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "47c79ce3_a4a8c8c6",
+        "filename": "app/main_ns.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-06-25T20:44:40Z",
+      "side": 1,
+      "message": "Right, this is a leftover from a previous patch set, will remove.",
+      "parentUuid": "e2098840_1f081949",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 11,
+        "endChar": 18
+      },
+      "revId": "db9bd87f210f55935530e7c767696d796e4e132e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fbe80ac8_93b2d829",
         "filename": "platform/ext/common/uart_stdout.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-06-25T14:46:22Z",
       "side": 1,
       "message": "Just for my own curiosity: what is the behaviour of the assert standard library function if it fails on our baremetal platforms?",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 10
+      },
+      "revId": "db9bd87f210f55935530e7c767696d796e4e132e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c57752a_eedeaeaa",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-06-25T20:44:40Z",
+      "side": 1,
+      "message": "This is toolchain dependent and compilation options dependent. For example for Armclang the behaviour is described here: http://infocenter.arm.com/help/index.jsp?topic\u003d/com.arm.doc.dui0475c/Chdhbhge.html",
+      "parentUuid": "fbe80ac8_93b2d829",
       "range": {
         "startLine": 37,
         "startChar": 4,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f2282fe4_a8609b04",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-06-25T20:44:40Z",
+      "side": 1,
+      "message": "right, will fix.",
+      "parentUuid": "6ba4b019_aebcdcc3",
+      "range": {
+        "startLine": 45,
+        "startChar": 23,
+        "endLine": 45,
+        "endChar": 48
+      },
+      "revId": "db9bd87f210f55935530e7c767696d796e4e132e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "15b547f7_d0787a46",
         "filename": "platform/ext/common/uart_stdout.c",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2019-06-25T14:46:22Z",
       "side": 1,
       "message": "Same here for the name",
+      "range": {
+        "startLine": 98,
+        "startChar": 23,
+        "endLine": 98,
+        "endChar": 48
+      },
+      "revId": "db9bd87f210f55935530e7c767696d796e4e132e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be5b23e3_55f7b692",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-06-25T20:44:40Z",
+      "side": 1,
+      "message": "right, will fix.",
+      "parentUuid": "15b547f7_d0787a46",
       "range": {
         "startLine": 98,
         "startChar": 23,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "7215242a_20def8db",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-06-25T20:44:40Z",
+      "side": 1,
+      "message": "right, will fix.",
+      "parentUuid": "82b1bb4b_814c23b7",
+      "range": {
+        "startLine": 106,
+        "startChar": 10,
+        "endLine": 106,
+        "endChar": 36
+      },
+      "revId": "db9bd87f210f55935530e7c767696d796e4e132e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d1904e0b_bc045094",
         "filename": "platform/ext/common/uart_stdout.c",
         "patchSetId": 1
@@ -128,6 +248,30 @@
       "writtenOn": "2019-06-25T14:46:22Z",
       "side": 1,
       "message": "Should it be with two underscores (__GNUC__)?\nAlso, as those are the only two compilers supported, is it not redundant?",
+      "range": {
+        "startLine": 113,
+        "startChar": 40,
+        "endLine": 113,
+        "endChar": 46
+      },
+      "revId": "db9bd87f210f55935530e7c767696d796e4e132e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7fb9ffb_8abd379c",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-06-25T20:44:40Z",
+      "side": 1,
+      "message": "You\u0027re right, this is a mistake. I have put them both to enforce this pattern, there might be other compilers coming soon (e.g. IAR) which might not need this definition.",
+      "parentUuid": "d1904e0b_bc045094",
       "range": {
         "startLine": 113,
         "startChar": 40,
