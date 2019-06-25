@@ -1,0 +1,244 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ffd02be_1fa5f860",
+        "filename": "interface/include/psa_service.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-25T14:46:11Z",
+      "side": 1,
+      "message": "Is the location and name for this #define in line with the latest version of PSA FF?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 41
+      },
+      "revId": "1a624d173b9675100222fed68998700c4302b77c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cc5f099_99d58e3e",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-25T14:46:11Z",
+      "side": 1,
+      "message": "For a generic HAL function, would it not be better to provide a setter with the security state as a parameter? I don\u0027t envisage a wide need for setting NS target, but it may be needed in some platform ports for some platform service, and I don\u0027t think it would need to be implemented as a platform-specific API.\nActually it would be confusing to offer a generic SPM HAL for one and require a platform-specific API for the other.",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 67
+      },
+      "revId": "1a624d173b9675100222fed68998700c4302b77c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c6423ca_dbfbe366",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-25T14:46:11Z",
+      "side": 1,
+      "message": "Generic TF-M code should not depend on ipc-specific header files. If this header is shared in all TF-M configurations, it should be moved. If it\u0027s IPC-specific, the corresponding components of IRQ handling should be moved to the IPC folder in my opinion.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 44
+      },
+      "revId": "1a624d173b9675100222fed68998700c4302b77c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bfe1bb5e_4a0863b2",
+        "filename": "secure_fw/core/tfm_func_api.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-25T14:46:11Z",
+      "side": 1,
+      "message": "This comment no longer tells the whole story. I suggest a more generic description of ... active partitions cannot be called, or something similar. Actually wouldn\u0027t the whitelist be shorter and more clear? To decide when the call _can_ be made, instead of listing when it _cannot_?",
+      "revId": "1a624d173b9675100222fed68998700c4302b77c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31190a6b_24bf670c",
+        "filename": "secure_fw/core/tfm_func_api.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-25T14:46:11Z",
+      "side": 1,
+      "message": "This should be\n\n #if TFM_LVL \u003d\u003d 3\n\nshould it not?",
+      "revId": "1a624d173b9675100222fed68998700c4302b77c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a5e9bba_6c1af9fe",
+        "filename": "secure_fw/core/tfm_func_api.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-25T14:46:11Z",
+      "side": 1,
+      "message": "again, for clarity: TFM_LVL \u003d\u003d 3 reflects the intention better, doesn\u0027t it?",
+      "revId": "1a624d173b9675100222fed68998700c4302b77c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f45e3bb0_989400d6",
+        "filename": "secure_fw/core/tfm_func_api.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-25T14:46:11Z",
+      "side": 1,
+      "message": "It is called from interrupt handler, i.e. handler mode, isn\u0027t it?",
+      "revId": "1a624d173b9675100222fed68998700c4302b77c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8834f78_c1c28882",
+        "filename": "secure_fw/core/tfm_func_api.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-25T14:46:11Z",
+      "side": 1,
+      "message": "This error message doesn\u0027t seem to align with either the code or the intent. I think this function is called from interrupt context, i.e. MSP active",
+      "revId": "1a624d173b9675100222fed68998700c4302b77c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc8e6adc_ab2c98af",
+        "filename": "secure_fw/core/tfm_handler.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-25T14:46:11Z",
+      "side": 1,
+      "message": "same comment as in another .c file for this header inclusion:\nipc/ should not need to be referenced in IPC/library model shared code.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 44
+      },
+      "revId": "1a624d173b9675100222fed68998700c4302b77c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8cad101_028aa8bd",
+        "filename": "secure_fw/core/tfm_secure_api.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-25T14:46:11Z",
+      "side": 1,
+      "message": "if this is a global symbol, it should be prefixed to indicate which set of API functions it belongs to",
+      "revId": "1a624d173b9675100222fed68998700c4302b77c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21410ed3_29aa58cd",
+        "filename": "secure_fw/core/tfm_spm_services.c",
+        "patchSetId": 31
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-25T14:46:11Z",
+      "side": 1,
+      "message": "a while loop, however, is still warranted to avoid this function returning without any relevant data.\nBut the loop should be implemented by this function, to wait for interrupts, and in case the system is woken by an interrupt, to poll SVC to check if it was relevant.\nThis is a limitation in that some usecases might prefer a different sleep policy management, but for now it\u0027s sufficient for the fixme to state that this is an initial implementation until more elaborate power management is implemented.",
+      "range": {
+        "startLine": 287,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 51
+      },
+      "revId": "1a624d173b9675100222fed68998700c4302b77c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc09c2fd_c2744bb1",
+        "filename": "secure_fw/spm/spm_db_setup.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-25T14:46:11Z",
+      "side": 1,
+      "message": "I\u0027d suggest to add this to the documentation, with an abridged version here, probably with the max_stack_size formula and a one-liner for each variable in the formula",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 3
+      },
+      "revId": "1a624d173b9675100222fed68998700c4302b77c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
