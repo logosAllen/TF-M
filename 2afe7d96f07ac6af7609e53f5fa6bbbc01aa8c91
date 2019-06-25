@@ -155,6 +155,24 @@
     },
     {
       "key": {
+        "uuid": "0f37c3cb_e5e394ad",
+        "filename": "secure_fw/core/tfm_secure_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-06-25T13:26:35Z",
+      "side": 1,
+      "message": "Deleted this ;)",
+      "parentUuid": "a7155745_4f4b685c",
+      "revId": "2afe7d96f07ac6af7609e53f5fa6bbbc01aa8c91",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff558837_c31845f4",
         "filename": "secure_fw/spm/spm_api.c",
         "patchSetId": 1
@@ -223,6 +241,30 @@
       "revId": "2afe7d96f07ac6af7609e53f5fa6bbbc01aa8c91",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5addb586_df310edb",
+        "filename": "secure_fw/spm/spm_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-06-25T13:26:35Z",
+      "side": 1,
+      "message": "Agree, switched to use uint32_t everywhere instead!",
+      "parentUuid": "69226afd_6ddd6331",
+      "range": {
+        "startLine": 336,
+        "startChar": 38,
+        "endLine": 336,
+        "endChar": 71
+      },
+      "revId": "2afe7d96f07ac6af7609e53f5fa6bbbc01aa8c91",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
