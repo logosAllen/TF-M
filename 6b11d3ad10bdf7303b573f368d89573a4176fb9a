@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b1b915c_1623f3f3",
+        "filename": "platform/include/tfm_plat_defs.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-25T16:32:12Z",
+      "side": 1,
+      "message": "I would anticipate this to be TFM_LVL !\u003d 1 since we need to associate platform code/data with partitions in level 2 as well. Please also consider if the same pattern is applicable for IPC.",
+      "revId": "6b11d3ad10bdf7303b573f368d89573a4176fb9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
