@@ -22,6 +22,30 @@
       "revId": "7bb5ce15d7bec3e653dda0f9f6965bcfdf745049",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84604ae1_df84be2f",
+        "filename": "platform/ext/target/psoc6/Device/Source/armclang/startup_ARMCM4.s",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-06-25T17:15:27Z",
+      "side": 1,
+      "message": "Actually, yes - you\u0027re right. CM4 core sends flash ops requests to CM0+ and doesn\u0027t trigger NMI on CM4 side.",
+      "parentUuid": "aae93ba4_25cfb05e",
+      "range": {
+        "startLine": 65,
+        "startChar": 24,
+        "endLine": 65,
+        "endChar": 50
+      },
+      "revId": "7bb5ce15d7bec3e653dda0f9f6965bcfdf745049",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
