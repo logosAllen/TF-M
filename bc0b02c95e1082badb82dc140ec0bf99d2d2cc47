@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d168ec43_9c352d95",
+        "filename": "docs/user_guides/tfm_secure_irq_handling.md",
+        "patchSetId": 18
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-25T14:46:11Z",
+      "side": 1,
+      "message": "These are obsolete fields, TF-M no longer implements these as custom fields. Please refer to PSA Firmware Framework v1.0 beta for correct schema",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "bc0b02c95e1082badb82dc140ec0bf99d2d2cc47",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6c1bce96_d95e6eab",
+        "filename": "docs/user_guides/tfm_secure_irq_handling.md",
+        "patchSetId": 18
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-25T14:46:11Z",
+      "side": 1,
+      "message": "This symbol name need not be explicitly specified as a custom field in the manifest file. It could be generated as a derivative of the declared signal name. The startup file could in theory be generated to contain the symbols derived from the signal names.\nIf a restriction is to be applied for the first prototype, it is preferred to restrict the signal name to be the name contained in the startup assembly file (minus a fixed posfix). Please note that this goes against portability so is discouraged for the final implementation. Please assign a follow-up ticket to track necessary updates to startup files.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 68
+      },
+      "revId": "bc0b02c95e1082badb82dc140ec0bf99d2d2cc47",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e30345fd_3835c643",
+        "filename": "docs/user_guides/tfm_secure_irq_handling.md",
+        "patchSetId": 18
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-25T14:46:11Z",
+      "side": 1,
+      "message": "I suggest to have this field be optional to avoid breaking PSA compliant manifest files. While this information would be a proposed amendment to PSA, better to not have it mandated if it\u0027s not specified in the framework.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 18
+      },
+      "revId": "bc0b02c95e1082badb82dc140ec0bf99d2d2cc47",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
