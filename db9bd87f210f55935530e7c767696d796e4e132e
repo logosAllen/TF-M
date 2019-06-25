@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2098840_1f081949",
+        "filename": "app/main_ns.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-06-25T14:46:22Z",
+      "side": 1,
+      "message": "Does this file use functions of assert.h?",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 11,
+        "endChar": 18
+      },
+      "revId": "db9bd87f210f55935530e7c767696d796e4e132e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbe80ac8_93b2d829",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-06-25T14:46:22Z",
+      "side": 1,
+      "message": "Just for my own curiosity: what is the behaviour of the assert standard library function if it fails on our baremetal platforms?",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 10
+      },
+      "revId": "db9bd87f210f55935530e7c767696d796e4e132e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ba4b019_aebcdcc3",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-06-25T14:46:22Z",
+      "side": 1,
+      "message": "Should that be USART_STDIO_DRIVER to match the extern declaration?",
+      "range": {
+        "startLine": 45,
+        "startChar": 23,
+        "endLine": 45,
+        "endChar": 48
+      },
+      "revId": "db9bd87f210f55935530e7c767696d796e4e132e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15b547f7_d0787a46",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-06-25T14:46:22Z",
+      "side": 1,
+      "message": "Same here for the name",
+      "range": {
+        "startLine": 98,
+        "startChar": 23,
+        "endLine": 98,
+        "endChar": 48
+      },
+      "revId": "db9bd87f210f55935530e7c767696d796e4e132e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82b1bb4b_814c23b7",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-06-25T14:46:22Z",
+      "side": 1,
+      "message": "Maybe it is nice to cast to void all the unused parameters in all the functions?",
+      "range": {
+        "startLine": 106,
+        "startChar": 10,
+        "endLine": 106,
+        "endChar": 36
+      },
+      "revId": "db9bd87f210f55935530e7c767696d796e4e132e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1904e0b_bc045094",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-06-25T14:46:22Z",
+      "side": 1,
+      "message": "Should it be with two underscores (__GNUC__)?\nAlso, as those are the only two compilers supported, is it not redundant?",
+      "range": {
+        "startLine": 113,
+        "startChar": 40,
+        "endLine": 113,
+        "endChar": 46
+      },
+      "revId": "db9bd87f210f55935530e7c767696d796e4e132e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
