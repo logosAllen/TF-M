@@ -22,6 +22,30 @@
       "revId": "fbfc82fb6b070c188e71098561f81fdad3c7525a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caf9df78_8031f722",
+        "filename": "secure_fw/core/arch/include/tfm_arch.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-25T01:53:06Z",
+      "side": 1,
+      "message": "I was also surprised when I saw the following function implementations. :)\nI googled and found that __attribute__ ((always_inline)) forces compiler(GCC) to inline the function even if the optimizations are not enabled, according to this link: https://gcc.gnu.org/onlinedocs/gcc/Inline.html.\nI guess I will never understand how `static` or `inline` work.",
+      "parentUuid": "2687d1b5_a8ba9282",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 15
+      },
+      "revId": "fbfc82fb6b070c188e71098561f81fdad3c7525a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
