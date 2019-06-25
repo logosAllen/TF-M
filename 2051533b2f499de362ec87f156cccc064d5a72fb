@@ -16,6 +16,24 @@
       "revId": "2051533b2f499de362ec87f156cccc064d5a72fb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8c7b1310_9e39cd12",
+        "filename": ".gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-06-25T07:44:19Z",
+      "side": 1,
+      "message": "I think it\u0027s ok, .vscode/ ignores all the contents. The json\u0027s with ! are the exceptions in the rules but for our project we don\u0027t really need to keep any exception as the project itself is not source versioned. I think this should be ok for our use case.",
+      "parentUuid": "6dec395b_c3555cfd",
+      "revId": "2051533b2f499de362ec87f156cccc064d5a72fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
