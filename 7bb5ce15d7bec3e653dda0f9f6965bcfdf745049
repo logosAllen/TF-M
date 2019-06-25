@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aae93ba4_25cfb05e",
+        "filename": "platform/ext/target/psoc6/Device/Source/armclang/startup_ARMCM4.s",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-25T06:21:36Z",
+      "side": 1,
+      "message": "A little confusing here.\nIn theory, a non-secure NMI should trigger *non-secure* NMI handler. It seems that the NMI handler sitting in ROM should be in *secure* world. It seems to break the isolation between non-secure and secure.\nAccording to PDL example, CM4 should request CM0 to do flash operation. Does it imply that the NMI handler here should be kept as weak and empty?",
+      "range": {
+        "startLine": 65,
+        "startChar": 24,
+        "endLine": 65,
+        "endChar": 50
+      },
+      "revId": "7bb5ce15d7bec3e653dda0f9f6965bcfdf745049",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
