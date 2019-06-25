@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6edd43d_bbd65aee",
+        "filename": "tools/iat-verifier/README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-06-25T08:44:01Z",
+      "side": 1,
+      "message": "Please add a section to docs/index.rst:\n\n.. toctree::\n    :maxdepth: 2\n    :caption: Tools\n    :glob:\n    :hidden:\n\n    tools/iat-verifyer/*",
+      "revId": "aaa42d10801dce99c48a8e7cf6b337c833686c77",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
