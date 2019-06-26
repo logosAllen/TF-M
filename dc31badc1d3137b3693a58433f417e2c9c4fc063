@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50b7fe02_acdda9dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 24
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-26T12:44:47Z",
+      "side": 1,
+      "message": "*Option to [...]\n\nSuch a configuration should be optional, and from the code it seems that it is only done if the core test service is compiled into the binary.",
+      "revId": "dc31badc1d3137b3693a58433f417e2c9c4fc063",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2f98e6cf_041c0774",
+        "filename": "app/CMakeLists.txt",
+        "patchSetId": 24
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-26T12:44:47Z",
+      "side": 1,
+      "message": "Is this mandatory to be included? I should think it depends on which build configuration is used, doesn\u0027t it?",
+      "revId": "dc31badc1d3137b3693a58433f417e2c9c4fc063",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71196890_9c8ad5e4",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 24
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-26T12:44:47Z",
+      "side": 1,
+      "message": "As with plat_test.o in an earlier review, I think this should be part of the core test service",
+      "revId": "dc31badc1d3137b3693a58433f417e2c9c4fc063",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd8af4a9_fdfd1e12",
+        "filename": "platform/include/tfm_plat_test.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-26T12:44:47Z",
+      "side": 1,
+      "message": "Do all these functions need to be exposed separately for this feature? It feels a bit excessive and may be burdensome to stub if one does not want to support this particular feature.\nI would suggest to create a higher level of abstraction with fewer functions.",
+      "revId": "dc31badc1d3137b3693a58433f417e2c9c4fc063",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
