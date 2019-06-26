@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b3239c2c_01a9a202",
+        "filename": "docs/user_guides/tfm_secure_irq_handling.md",
+        "patchSetId": 18
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-06-26T11:36:33Z",
+      "side": 1,
+      "message": "Changed fields to name, type, priority",
+      "parentUuid": "d168ec43_9c352d95",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "bc0b02c95e1082badb82dc140ec0bf99d2d2cc47",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c1bce96_d95e6eab",
         "filename": "docs/user_guides/tfm_secure_irq_handling.md",
         "patchSetId": 18
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7b10e9e5_4d3f8b85",
+        "filename": "docs/user_guides/tfm_secure_irq_handling.md",
+        "patchSetId": 18
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-06-26T11:36:33Z",
+      "side": 1,
+      "message": "Done,follow up ticket is yet to be created",
+      "parentUuid": "6c1bce96_d95e6eab",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 68
+      },
+      "revId": "bc0b02c95e1082badb82dc140ec0bf99d2d2cc47",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e30345fd_3835c643",
         "filename": "docs/user_guides/tfm_secure_irq_handling.md",
         "patchSetId": 18
@@ -59,6 +107,30 @@
       "writtenOn": "2019-06-25T14:46:11Z",
       "side": 1,
       "message": "I suggest to have this field be optional to avoid breaking PSA compliant manifest files. While this information would be a proposed amendment to PSA, better to not have it mandated if it\u0027s not specified in the framework.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 18
+      },
+      "revId": "bc0b02c95e1082badb82dc140ec0bf99d2d2cc47",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09c5fba5_e86d54e6",
+        "filename": "docs/user_guides/tfm_secure_irq_handling.md",
+        "patchSetId": 18
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-06-26T11:36:33Z",
+      "side": 1,
+      "message": "Ok, Done",
+      "parentUuid": "e30345fd_3835c643",
       "range": {
         "startLine": 53,
         "startChar": 0,
