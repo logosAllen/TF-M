@@ -1,0 +1,197 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d77178a5_b1850222",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 25
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-26T10:48:09Z",
+      "side": 1,
+      "message": "Is this syntax correct?\nWhat does\n\n else (expression)\n\ndo? Is it needed? Is the variable \"reference platform\" needed at all after this change?",
+      "revId": "dfae54a7c3ce2924d6fb551a971e104cb72714e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11e11d36_63abe46f",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 25
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-26T10:48:09Z",
+      "side": 1,
+      "message": "This is what I would expect at line 150 as well",
+      "revId": "dfae54a7c3ce2924d6fb551a971e104cb72714e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc4fdd19_170049bc",
+        "filename": "platform/ext/Mps2AN519.cmake",
+        "patchSetId": 25
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-26T10:48:09Z",
+      "side": 1,
+      "message": "Why is an include directory outside the platform hierarchy needed in a platform-specific configuration file? Shouldn\u0027t this be added in a generic .cmake file?",
+      "revId": "dfae54a7c3ce2924d6fb551a971e104cb72714e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2f0665a_1f4a34f9",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 25
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-26T10:48:09Z",
+      "side": 1,
+      "message": "This code should be added to the test service code section. It\u0027s not shared code.",
+      "revId": "dfae54a7c3ce2924d6fb551a971e104cb72714e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fdb95a52_2eac0ee5",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 25
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-26T10:48:09Z",
+      "side": 1,
+      "message": "Same as for code: this data should be associated with the core test partition.",
+      "revId": "dfae54a7c3ce2924d6fb551a971e104cb72714e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "efdbf4ef_cbf88465",
+        "filename": "platform/ext/musca_a.cmake",
+        "patchSetId": 25
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-26T10:48:09Z",
+      "side": 1,
+      "message": "I suspect that since this pattern is recurring, the inclusion belongs in CommonConfig.cmake or similar.\nPlease check.",
+      "revId": "dfae54a7c3ce2924d6fb551a971e104cb72714e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f04b506_4b3032aa",
+        "filename": "platform/ext/musca_a.cmake",
+        "patchSetId": 25
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-26T10:48:09Z",
+      "side": 1,
+      "message": "indentation is off",
+      "revId": "dfae54a7c3ce2924d6fb551a971e104cb72714e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "711c63e2_f1aa473a",
+        "filename": "platform/ext/musca_b1.cmake",
+        "patchSetId": 25
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-26T10:48:09Z",
+      "side": 1,
+      "message": "inconsistent indentation",
+      "revId": "dfae54a7c3ce2924d6fb551a971e104cb72714e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dbac5ea_975890a7",
+        "filename": "platform/ext/target/mps2/an521/plat_test.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-26T10:48:09Z",
+      "side": 1,
+      "message": "Please consider Chekhov\u0027s gun",
+      "revId": "dfae54a7c3ce2924d6fb551a971e104cb72714e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3adb6bd0_ff614b97",
+        "filename": "platform/ext/target/mps3/an524/plat_test.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-26T10:48:09Z",
+      "side": 1,
+      "message": "IMO the whole file should be stored in sections for core test partition",
+      "revId": "dfae54a7c3ce2924d6fb551a971e104cb72714e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fea69872_48f07f0c",
+        "filename": "platform/ext/target/musca_a/plat_test.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-26T10:48:09Z",
+      "side": 1,
+      "message": "it is already relevant in level 2 isolation, isn\u0027t it? In which case a more generic description would be\n\n ... in case of isolation within the secure domain ...\n\nor similar",
+      "range": {
+        "startLine": 18,
+        "startChar": 39,
+        "endLine": 18,
+        "endChar": 46
+      },
+      "revId": "dfae54a7c3ce2924d6fb551a971e104cb72714e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
