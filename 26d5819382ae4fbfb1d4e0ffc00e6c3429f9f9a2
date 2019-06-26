@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "906b07e2_d51c089f",
+        "filename": "platform/ext/target/psoc6/spm_hal.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-06-26T21:08:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "45342d0b_88b716c1",
+      "revId": "26d5819382ae4fbfb1d4e0ffc00e6c3429f9f9a2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91a02e1a_e503d7fb",
         "filename": "platform/ext/target/psoc6/spm_hal.c",
         "patchSetId": 4
@@ -30,6 +48,30 @@
       "writtenOn": "2019-06-25T07:18:36Z",
       "side": 1,
       "message": "Shouldn\u0027t we move this release into while loop?\nOtherwise, if RX succeeds but data doesn\u0027t match the magic number, NS side cannot re-transmit the sync data since S occupies this channel.",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 50
+      },
+      "revId": "26d5819382ae4fbfb1d4e0ffc00e6c3429f9f9a2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8d6c7ec_5bb2f86a",
+        "filename": "platform/ext/target/psoc6/spm_hal.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-06-26T21:08:48Z",
+      "side": 1,
+      "message": "Good point, thanks",
+      "parentUuid": "91a02e1a_e503d7fb",
       "range": {
         "startLine": 246,
         "startChar": 0,
