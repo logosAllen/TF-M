@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3472d79_ee4cb323",
+        "filename": "platform/ext/target/psoc6/Device/Source/armclang/startup_ARMCM0P.s",
+        "patchSetId": 4
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-26T05:36:36Z",
+      "side": 1,
+      "message": "Sorry for not pointing it out together in previous version. I just realized that if the default (weak) NMI handler is directly replaced by an the ROM NMI handler address, this default NMI handler can be removed.\nBesides, if my understanding is correct, Chris assigns different Protection Contexts for bootrom and secure core. Is it necessary to switch PC when secure triggers NMI handler to access bootrom code?",
+      "range": {
+        "startLine": 182,
+        "startChar": 16,
+        "endLine": 182,
+        "endChar": 43
+      },
+      "revId": "442bf88ada7ee6503b896f6913243543017c6580",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
