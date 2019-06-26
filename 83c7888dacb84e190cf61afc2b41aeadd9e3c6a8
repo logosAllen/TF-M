@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7f351ee_74a6c937",
+        "filename": "secure_fw/core/tfm_secure_irq_handlers.inc",
+        "patchSetId": 25
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-26T17:48:39Z",
+      "side": 1,
+      "message": "in anticipation of all function invocations having such long lines, I\u0027d suggest to add a line-feed for every argument in the template itself so the output would be more intelligible.",
+      "revId": "83c7888dacb84e190cf61afc2b41aeadd9e3c6a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a8237dcf_f82a8d1f",
+        "filename": "test/test_services/tfm_irq_test_service_1/tfm_irq_test_service_1_signal.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-26T17:48:39Z",
+      "side": 1,
+      "message": "Is this a manually created file? If yes, please make sure there\u0027s a ticket to follow up on having this generated from the manifest file.",
+      "revId": "83c7888dacb84e190cf61afc2b41aeadd9e3c6a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
