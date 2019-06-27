@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "61ee19c1_0f6a22d7",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-06-27T12:42:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ef44a51_b58e4d22",
+      "revId": "ee6506edc5ca42a7b796bf32a86bc5c3dd99cda8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a16a991_880a87f7",
         "filename": "secure_fw/services/initial_attestation/attestation_core.c",
         "patchSetId": 6
@@ -30,6 +48,30 @@
       "writtenOn": "2019-06-27T10:24:37Z",
       "side": 1,
       "message": "Please do similar error handling like in line 340-345.",
+      "range": {
+        "startLine": 404,
+        "startChar": 0,
+        "endLine": 409,
+        "endChar": 80
+      },
+      "revId": "ee6506edc5ca42a7b796bf32a86bc5c3dd99cda8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "949bdc8d_fbe06692",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-06-27T12:42:04Z",
+      "side": 1,
+      "message": "Thanks! Done here and below",
+      "parentUuid": "0a16a991_880a87f7",
       "range": {
         "startLine": 404,
         "startChar": 0,
@@ -99,6 +141,30 @@
       "writtenOn": "2019-06-27T10:24:37Z",
       "side": 1,
       "message": "extra space",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 5
+      },
+      "revId": "ee6506edc5ca42a7b796bf32a86bc5c3dd99cda8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "376e2530_8c89ae59",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000019
+      },
+      "writtenOn": "2019-06-27T12:42:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d36549b_b6ee8f19",
       "range": {
         "startLine": 46,
         "startChar": 4,
