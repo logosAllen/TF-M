@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23ad8165_ec67d08a",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-27T06:56:06Z",
+      "side": 1,
+      "message": "This line is redundant",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 32
+      },
+      "revId": "da651d0113540c176b7dce70314e96ef6403377b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "506c064e_7c761e6f",
+        "filename": "configs/ConfigRegression.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-27T06:56:06Z",
+      "side": 1,
+      "message": "this change is not needed as regression implies the execution of core tests according to CommonConfig.cmake",
+      "revId": "da651d0113540c176b7dce70314e96ef6403377b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45c09683_65d9e8ff",
+        "filename": "test/test_services/tfm_core_test/tfm_ss_core_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-27T06:56:06Z",
+      "side": 1,
+      "message": "I do believe it is cleaner to start with a positive (ifdef) and proceed to else unless there\u0027s a didactic purpose.",
+      "revId": "da651d0113540c176b7dce70314e96ef6403377b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
