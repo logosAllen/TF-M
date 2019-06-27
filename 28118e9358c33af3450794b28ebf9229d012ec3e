@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8324b1fc_0ddd3d9b",
+        "filename": "interface/include/tfm_mailbox.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-27T06:20:11Z",
+      "side": 1,
+      "message": "Honestly speaking, I\u0027m not a fan of enum type.\nBut I can keep silent if it really helps. :p",
+      "revId": "28118e9358c33af3450794b28ebf9229d012ec3e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69759289_39a8e339",
+        "filename": "secure_fw/core/ipc/tfm_spe_mailbox.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-27T06:20:11Z",
+      "side": 1,
+      "message": "Sorry that the comment may mislead you. Actually, my original intention was to check if the message itself is valid, instead of the PSA client call parameters. But I didn\u0027t know what to be checked or how to check.\nThe content related with PSA client call is verified in each client call handler as defined in https://review.trustedfirmware.org/c/trusted-firmware-m/+/1026/6/secure_fw/core/ipc/tfm_psa_client_call.c#76. Those verification can be more comprehensive and more strictly follow PSA specs.\nThus I\u0027d like to suggest to remove this check_mailbox_msg() until we really have something to check.",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 74
+      },
+      "revId": "28118e9358c33af3450794b28ebf9229d012ec3e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
