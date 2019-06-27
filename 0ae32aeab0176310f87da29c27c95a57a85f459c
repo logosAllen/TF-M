@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "135b425a_84ff76d6",
+        "filename": "docs/user_guides/tfm_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-06-27T07:17:34Z",
+      "side": 1,
+      "message": "I would like to have a sentence on PRIS still being applied to restrict the priority range available to NS interrupts to the lower half of available priorities so that it wouldn\u0027t be possible for any non-secure interrupt to preempt a higher-priority secure interrupt.",
+      "revId": "0ae32aeab0176310f87da29c27c95a57a85f459c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
