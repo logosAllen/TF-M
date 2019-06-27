@@ -148,6 +148,17 @@ uint32_t tfm_spm_hal_get_ns_MSP(void);
  */
 uint32_t tfm_spm_hal_get_ns_entry_point(void);
 
+/**
+ * \brief Set the priority of a secure IRQ
+ *
+ * \param[in] irq_line    The IRQ to set the priority for. Might be less than 0
+ * \param[in] priority    The priority to set. [0..255]
+ *
+ * This function sets the priority for the IRQ passed in the parameter. The
+ * least significant bits of the priority are set to zero based on the number
+ * of bits available for priority.
+ */
+void tfm_spm_hal_set_secure_irq_priority(int32_t irq_line, uint32_t priority);
 
 #if (TFM_LVL != 1) && !defined(TFM_PSA_API)
 /**
