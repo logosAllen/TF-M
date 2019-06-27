@@ -22,6 +22,30 @@
       "revId": "442bf88ada7ee6503b896f6913243543017c6580",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b967a5c2_8ee2d9dd",
+        "filename": "platform/ext/target/psoc6/Device/Source/armclang/startup_ARMCM0P.s",
+        "patchSetId": 4
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-06-27T00:33:33Z",
+      "side": 1,
+      "message": "I have yet to confirm this, but I\u0027d expect that PC stays the same thus inheriting secure restrictions. Otherwise CM4 would be able to alter any sector in Flash. We can confirm/investigate it outside of this patch scope.",
+      "parentUuid": "c3472d79_ee4cb323",
+      "range": {
+        "startLine": 182,
+        "startChar": 16,
+        "endLine": 182,
+        "endChar": 43
+      },
+      "revId": "442bf88ada7ee6503b896f6913243543017c6580",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
