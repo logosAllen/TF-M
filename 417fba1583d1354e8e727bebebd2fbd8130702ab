@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8c3ecbc7_22b98aaa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-06-27T07:59:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "338d1f15_50e7bfa9",
+      "range": {
+        "startLine": 11,
+        "startChar": 16,
+        "endLine": 11,
+        "endChar": 27
+      },
+      "revId": "417fba1583d1354e8e727bebebd2fbd8130702ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0b57bc3_e586f0e8",
         "filename": "test/suites/core/non_secure/core_ns_positive_testsuite.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-06-26T05:31:03Z",
       "side": 1,
       "message": "suggest also change it to version.",
+      "range": {
+        "startLine": 102,
+        "startChar": 59,
+        "endLine": 102,
+        "endChar": 72
+      },
+      "revId": "417fba1583d1354e8e727bebebd2fbd8130702ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "daa6d982_d609e153",
+        "filename": "test/suites/core/non_secure/core_ns_positive_testsuite.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-06-27T07:59:34Z",
+      "side": 1,
+      "message": "Thanks for the detailed review. This parameter is used by psa_connect(), whose prototype is psa_handle_t psa_connect(uint32_t sid, uint32_t minor_version). So using \u0027minor_version\u0027 will be more reasonable here.",
+      "parentUuid": "f0b57bc3_e586f0e8",
       "range": {
         "startLine": 102,
         "startChar": 59,
