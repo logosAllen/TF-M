@@ -565,6 +565,30 @@
     },
     {
       "key": {
+        "uuid": "03cf8561_3e1fc98a",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/pc_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-27T04:29:27Z",
+      "side": 1,
+      "message": "There are three PC mask set in `SECURE_PCS_MASK`. Does it means CM0+ bus master can dynamically switch between multiple PC, according to current running software? Or is the active PC actually fixed and `SECURE_PCS_MASK` only for secure attribution check?",
+      "parentUuid": "6f9b4ed7_e049a9c9",
+      "range": {
+        "startLine": 28,
+        "startChar": 25,
+        "endLine": 28,
+        "endChar": 76
+      },
+      "revId": "407d78ef38299f65ec84e5187732276513d6b1d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "29182a67_12890605",
         "filename": "platform/ext/target/psoc6/spm_hal.c",
         "patchSetId": 1
@@ -706,6 +730,30 @@
     },
     {
       "key": {
+        "uuid": "9bbd1fca_90985cd9",
+        "filename": "platform/ext/target/psoc6/spm_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-27T04:29:27Z",
+      "side": 1,
+      "message": "According to my very little understanding of our platform implementation, this block tries to configure a peripheral as non-secure or secure. It should be irrelevant to Isolation Level 2.\nI\u0027d like to suggest to remove it. If we do need to configure PPU to separate Non-secure UART and secure UART, I\u0027d prefer to implement Cypress specific functions, instead of following the PPC examples.",
+      "parentUuid": "2a73d980_529e6031",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 5
+      },
+      "revId": "407d78ef38299f65ec84e5187732276513d6b1d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b1cd267a_05b365db",
         "filename": "platform/ext/target/psoc6/target_cfg.c",
         "patchSetId": 1
@@ -741,6 +789,30 @@
       "side": 1,
       "message": "nvic_interrupt_enable() is one of the HAL functions specified in platform/include/tfm_spm_hal.h - \"enables the interrupts associated with the secure peripherals\", so we should call the EnableInterrupt() functions for all the secure peripherals here. Having said that, the SMPUs and PPUs don\u0027t have an interrupt, and the Flash and USART drivers don\u0027t provide an \"enable interrupt\" function, so we probably just want an empty body here.",
       "parentUuid": "b1cd267a_05b365db",
+      "range": {
+        "startLine": 224,
+        "startChar": 3,
+        "endLine": 243,
+        "endChar": 40
+      },
+      "revId": "407d78ef38299f65ec84e5187732276513d6b1d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "099d50e5_405f6bd2",
+        "filename": "platform/ext/target/psoc6/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-27T04:29:27Z",
+      "side": 1,
+      "message": "Agree",
+      "parentUuid": "43827ec3_3d3674ec",
       "range": {
         "startLine": 224,
         "startChar": 3,
@@ -976,6 +1048,30 @@
       "side": 1,
       "message": "This printf() is just left over debugging code.\nThe ones below, that report failed return values, are actually quite useful, but LOG_MSG et al only support printing fixed strings...",
       "parentUuid": "dc73c197_c5edef31",
+      "range": {
+        "startLine": 448,
+        "startChar": 4,
+        "endLine": 448,
+        "endChar": 10
+      },
+      "revId": "407d78ef38299f65ec84e5187732276513d6b1d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "babeeac9_f7d6176b",
+        "filename": "platform/ext/target/psoc6/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-27T04:29:27Z",
+      "side": 1,
+      "message": "OK. Got it.\nThen can we remove it after debugging? :)",
+      "parentUuid": "36940cff_d7816b21",
       "range": {
         "startLine": 448,
         "startChar": 4,
