@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ef44a51_b58e4d22",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-06-27T10:24:37Z",
+      "side": 1,
+      "message": "space",
+      "revId": "ee6506edc5ca42a7b796bf32a86bc5c3dd99cda8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a16a991_880a87f7",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-06-27T10:24:37Z",
+      "side": 1,
+      "message": "Please do similar error handling like in line 340-345.",
+      "range": {
+        "startLine": 404,
+        "startChar": 0,
+        "endLine": 409,
+        "endChar": 80
+      },
+      "revId": "ee6506edc5ca42a7b796bf32a86bc5c3dd99cda8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e44e24a_babee520",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-06-27T10:24:37Z",
+      "side": 1,
+      "message": "Please do similar error handling like in line 340-345.",
+      "range": {
+        "startLine": 414,
+        "startChar": 0,
+        "endLine": 418,
+        "endChar": 62
+      },
+      "revId": "ee6506edc5ca42a7b796bf32a86bc5c3dd99cda8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa2acb72_8cc40fef",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-06-27T10:24:37Z",
+      "side": 1,
+      "message": "Please do similar error handling like in line 340-345.",
+      "range": {
+        "startLine": 478,
+        "startChar": 0,
+        "endLine": 479,
+        "endChar": 77
+      },
+      "revId": "ee6506edc5ca42a7b796bf32a86bc5c3dd99cda8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1d36549b_b6ee8f19",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-06-27T10:24:37Z",
+      "side": 1,
+      "message": "extra space",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 5
+      },
+      "revId": "ee6506edc5ca42a7b796bf32a86bc5c3dd99cda8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
