@@ -25,10 +25,11 @@ if (BL2)
 	endif()
 
 	if (NOT DEFINED MCUBOOT_IMAGE_NUMBER)
-		set(MCUBOOT_IMAGE_NUMBER 1 CACHE STRING "Configure the number of separately updateable firmware images")
+		set(MCUBOOT_IMAGE_NUMBER 2 CACHE STRING "Configure the number of separately updateable firmware images")
 	else()
-		if (NOT (MCUBOOT_IMAGE_NUMBER EQUAL 1))
-			message(FATAL_ERROR "ERROR: MCUBoot currently supports the update of only one firmware image.")
+		if (NOT (MCUBOOT_IMAGE_NUMBER EQUAL 1) AND
+			NOT (MCUBOOT_IMAGE_NUMBER EQUAL 2))
+			message(FATAL_ERROR "ERROR: MCUBoot currently supports the update of 1 or 2 separate images only.")
 		endif()
 	endif()
 
