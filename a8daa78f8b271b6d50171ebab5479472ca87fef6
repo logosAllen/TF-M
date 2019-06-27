@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8028aff_bf194f57",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/driver_ppu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-27T04:29:27Z",
+      "side": 1,
+      "message": "Is it missed here?",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 11
+      },
+      "revId": "a8daa78f8b271b6d50171ebab5479472ca87fef6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5d1aae5_29556706",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/driver_smpu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-27T04:29:27Z",
+      "side": 1,
+      "message": "Is it missed here?",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 11
+      },
+      "revId": "a8daa78f8b271b6d50171ebab5479472ca87fef6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "391bdaf4_93da2fbc",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/driver_smpu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-27T04:29:27Z",
+      "side": 1,
+      "message": "I\u0027d prefer a dedicate driver structure for SMPU, at least a specific structure name for SMPU. :)",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 35
+      },
+      "revId": "a8daa78f8b271b6d50171ebab5479472ca87fef6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22e311bc_0b5e827c",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/pc_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-27T04:29:27Z",
+      "side": 1,
+      "message": "Do you mind using spaces instead of tabs?",
+      "range": {
+        "startLine": 21,
+        "startChar": 27,
+        "endLine": 21,
+        "endChar": 28
+      },
+      "revId": "a8daa78f8b271b6d50171ebab5479472ca87fef6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "430f2b59_e50fbe90",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/pc_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-27T04:29:27Z",
+      "side": 1,
+      "message": "Do you mind using spaces instead of tabs?",
+      "range": {
+        "startLine": 27,
+        "startChar": 28,
+        "endLine": 27,
+        "endChar": 29
+      },
+      "revId": "a8daa78f8b271b6d50171ebab5479472ca87fef6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "993f4fd2_a51c4212",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/pc_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-06-27T04:29:27Z",
+      "side": 1,
+      "message": "Do you mind using spaces instead of tabs?",
+      "range": {
+        "startLine": 29,
+        "startChar": 18,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "a8daa78f8b271b6d50171ebab5479472ca87fef6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
