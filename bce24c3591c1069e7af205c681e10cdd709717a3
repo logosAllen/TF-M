@@ -22,6 +22,30 @@
       "revId": "bce24c3591c1069e7af205c681e10cdd709717a3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe13d4dd_62f9d5c7",
+        "filename": "platform/ext/target/psoc6/Device/Source/armclang/startup_ARMCM0P.s",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-06-28T20:37:43Z",
+      "side": 1,
+      "message": "I didn\u0027t notice that one :-)\nThat does make this change on the M0+ pretty pointless, although it still makes sense for the M4.\nI think ideally it would be nice to have this version on the M0+ (for existing Cypress customers moving to TF-M), too, but that\u0027s obviously a more intrusive change.",
+      "parentUuid": "63eadfe6_99ee57ae",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 17
+      },
+      "revId": "bce24c3591c1069e7af205c681e10cdd709717a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
