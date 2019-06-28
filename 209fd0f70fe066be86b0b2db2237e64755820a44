@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fe914db_19f9aebd",
+        "filename": "secure_fw/services/crypto/psa_manifest/tfm_crypto.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-06-28T10:22:38Z",
+      "side": 1,
+      "message": "I think it would be better if these header guards followed the pattern \"PSA_MANIFEST_TFM_CRYPTO_H\", to reduce the chance of collision with any headers belonging to the partition.\n\nThe name of this header can be considered to be \"psa_manifest/tfm_crypto.h\" so I think naming the header guards that way follows our coding guide too",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 22
+      },
+      "revId": "209fd0f70fe066be86b0b2db2237e64755820a44",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7ed3289_dccdc2cb",
+        "filename": "secure_fw/services/crypto/psa_manifest/tfm_crypto.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-06-28T10:22:38Z",
+      "side": 1,
+      "message": "Would suggest making these \"1U\" as signals are supposed to be unsigned",
+      "range": {
+        "startLine": 17,
+        "startChar": 24,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "209fd0f70fe066be86b0b2db2237e64755820a44",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88a40275_ba904510",
+        "filename": "secure_fw/services/manifestfilename.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-06-28T10:22:38Z",
+      "side": 1,
+      "message": "2019",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "209fd0f70fe066be86b0b2db2237e64755820a44",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81d61233_9ad8cadf",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-06-28T10:22:38Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem right, the file name should be based on the name of the manifest file, not the short name",
+      "range": {
+        "startLine": 105,
+        "startChar": 60,
+        "endLine": 105,
+        "endChar": 70
+      },
+      "revId": "209fd0f70fe066be86b0b2db2237e64755820a44",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
