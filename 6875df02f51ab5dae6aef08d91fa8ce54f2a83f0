@@ -141,6 +141,30 @@
     },
     {
       "key": {
+        "uuid": "bb1a8c75_e4c8bcbb",
+        "filename": "platform/ext/target/mps3/an524/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-06-28T09:29:15Z",
+      "side": 1,
+      "message": "(SECURE_IMAGE_OFFSET + SECURE_IMAGE_MAX_SIZE) might be better?",
+      "parentUuid": "ba044fd2_16b5880c",
+      "range": {
+        "startLine": 106,
+        "startChar": 40,
+        "endLine": 106,
+        "endChar": 62
+      },
+      "revId": "6875df02f51ab5dae6aef08d91fa8ce54f2a83f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3eab46e_55e212f3",
         "filename": "platform/ext/target/mps3/an524/partition/region_defs.h",
         "patchSetId": 3
