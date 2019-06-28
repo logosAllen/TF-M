@@ -233,8 +233,9 @@ function(set_up_secure_fw_build)
 	else()
 		set(S_VENEER_FILE "${CMAKE_CURRENT_BINARY_DIR}/${VENEER_NAME}")
 	endif()
-	compiler_set_cmse_output(${EXE_NAME} "${S_VENEER_FILE}")
-
+	if (NOT DEFINED TFM_MULTI_CORE_TOPOLOGY AND NOT TFM_MULTI_CORE_TOPOLOGY)
+		compiler_set_cmse_output(${EXE_NAME} "${S_VENEER_FILE}")
+	endif()
 	#Configure what file shall be installed.
 	#Set install location. Keep original value to avoid overriding command line settings.
 	if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)

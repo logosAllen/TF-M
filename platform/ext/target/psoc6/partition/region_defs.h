@@ -34,6 +34,9 @@
 #define NS_MSP_STACK_SIZE       0x0000400
 #define NS_PSP_STACK_SIZE       0x0000C00
 
+/* Relocation of vectors to RAM support */
+/* #define RAM_VECTORS_SUPPORT */
+
 /*
  * MPC granularity is 128 KB on AN519 MPS2 FPGA image. Alignment
  * of partitions is defined in accordance with this constraint.
