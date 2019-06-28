@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b143e9fd_0b7197e4",
+        "filename": "interface/src/tfm_sst_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-06-28T10:59:17Z",
+      "side": 1,
+      "message": "seems doesn\u0027t need this header file now.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 25
+      },
+      "revId": "fee375dd817da9cb763b2c3a74100e28862cb7fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3100993f_20c484e4",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_secure_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-06-28T10:59:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "fee375dd817da9cb763b2c3a74100e28862cb7fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
