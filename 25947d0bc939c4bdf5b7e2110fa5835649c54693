@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8a952bc7_c8f7f88d",
+        "filename": "secure_fw/core/ipc/tfm_secure_irq_handlers_ipc.inc.template",
+        "patchSetId": 24
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-01T06:58:06Z",
+      "side": 1,
+      "message": "same as below",
+      "parentUuid": "e01b8342_68349c12",
+      "range": {
+        "startLine": 21,
+        "startChar": 62,
+        "endLine": 21,
+        "endChar": 70
+      },
+      "revId": "25947d0bc939c4bdf5b7e2110fa5835649c54693",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4d611c5_fa44e5f7",
         "filename": "secure_fw/core/ipc/tfm_secure_irq_handlers_ipc.inc.template",
         "patchSetId": 24
@@ -36,6 +60,30 @@
       "writtenOn": "2019-06-25T16:21:29Z",
       "side": 1,
       "message": "please double-check if this symbol is in line with the PSA FF version supported in the baseline of this change",
+      "range": {
+        "startLine": 52,
+        "startChar": 76,
+        "endLine": 52,
+        "endChar": 84
+      },
+      "revId": "25947d0bc939c4bdf5b7e2110fa5835649c54693",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4018c496_11cb554f",
+        "filename": "secure_fw/core/ipc/tfm_secure_irq_handlers_ipc.inc.template",
+        "patchSetId": 24
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-01T06:58:06Z",
+      "side": 1,
+      "message": "Line num is present in the PSA FF spec revision 1.0 Beta Release 1",
+      "parentUuid": "c4d611c5_fa44e5f7",
       "range": {
         "startLine": 52,
         "startChar": 76,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "85a25f6f_8b4311ad",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-01T06:58:06Z",
+      "side": 1,
+      "message": "Good point",
+      "parentUuid": "68458706_a2b64054",
+      "revId": "25947d0bc939c4bdf5b7e2110fa5835649c54693",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00ebf1cd_0debd546",
         "filename": "secure_fw/core/tfm_handler.c",
         "patchSetId": 24
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "6bfee8b9_b50cba78",
+        "filename": "secure_fw/core/tfm_handler.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-01T06:58:06Z",
+      "side": 1,
+      "message": "These headers shouldn\u0027t be included here. Removed them.",
+      "parentUuid": "00ebf1cd_0debd546",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "25947d0bc939c4bdf5b7e2110fa5835649c54693",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d802d920_f279d93d",
         "filename": "secure_fw/core/tfm_handler.c",
         "patchSetId": 24
@@ -99,6 +189,30 @@
       "writtenOn": "2019-06-25T16:21:29Z",
       "side": 1,
       "message": "In my opinion SVC_Handler_IPC() should be the default case if PSA API is defined as I imagine there\u0027s a similar look-up within that function and there is a potential for code size reduction if these specific SVC values are only checked once.",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 64
+      },
+      "revId": "25947d0bc939c4bdf5b7e2110fa5835649c54693",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6b7da47_11a02717",
+        "filename": "secure_fw/core/tfm_handler.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-01T06:58:06Z",
+      "side": 1,
+      "message": "Good idea, done",
+      "parentUuid": "d802d920_f279d93d",
       "range": {
         "startLine": 175,
         "startChar": 0,
