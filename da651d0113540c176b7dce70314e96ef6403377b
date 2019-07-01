@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9d4513d2_4703619e",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-01T07:08:41Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "23ad8165_ec67d08a",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 32
+      },
+      "revId": "da651d0113540c176b7dce70314e96ef6403377b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "506c064e_7c761e6f",
         "filename": "configs/ConfigRegression.cmake",
         "patchSetId": 2
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "ce159af3_6e5c4627",
+        "filename": "configs/ConfigRegression.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-01T07:08:41Z",
+      "side": 1,
+      "message": "This is right. On the other hand I find it ambiguous: CORE_TEST is set to False here, but is overridden to true later. So I\u0027d set it true here, and in all the other configs where regression is true.",
+      "parentUuid": "506c064e_7c761e6f",
+      "revId": "da651d0113540c176b7dce70314e96ef6403377b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45c09683_65d9e8ff",
         "filename": "test/test_services/tfm_core_test/tfm_ss_core_test.c",
         "patchSetId": 2
@@ -53,6 +95,24 @@
       "writtenOn": "2019-06-27T06:56:06Z",
       "side": 1,
       "message": "I do believe it is cleaner to start with a positive (ifdef) and proceed to else unless there\u0027s a didactic purpose.",
+      "revId": "da651d0113540c176b7dce70314e96ef6403377b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8683f235_c85e3162",
+        "filename": "test/test_services/tfm_core_test/tfm_ss_core_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-01T07:08:41Z",
+      "side": 1,
+      "message": "I can reverse the order, but that make the order:\n\nFunction declaration\nstatic variable declaration\nlot of function declarations\n\nwhich is I think is more odd than having an ifdefelseendif starting with a negative condition.\n\nHowever this is only my opinion, not even a strong one, so I can change the order if necessary.",
+      "parentUuid": "45c09683_65d9e8ff",
       "revId": "da651d0113540c176b7dce70314e96ef6403377b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
