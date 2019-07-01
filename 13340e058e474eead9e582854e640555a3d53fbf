@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "088f942e_2a56e63b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-07-01T03:37:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e02428d3_91ec3035",
+      "range": {
+        "startLine": 15,
+        "startChar": 32,
+        "endLine": 15,
+        "endChar": 39
+      },
+      "revId": "13340e058e474eead9e582854e640555a3d53fbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "abac2be8_75c39228",
         "filename": "interface/include/psa_manifest/sid.h",
         "patchSetId": 4
@@ -59,6 +83,30 @@
       "writtenOn": "2019-06-28T10:37:28Z",
       "side": 1,
       "message": "Would suggest adding \"U\" to all these definitions as SID and version are unsigned types",
+      "range": {
+        "startLine": 18,
+        "startChar": 25,
+        "endLine": 18,
+        "endChar": 35
+      },
+      "revId": "13340e058e474eead9e582854e640555a3d53fbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "330550c8_8612f1a7",
+        "filename": "interface/include/psa_manifest/sid.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-07-01T03:37:15Z",
+      "side": 1,
+      "message": "Good suggest, will update them.",
+      "parentUuid": "bbb53fdf_0dc42f1c",
       "range": {
         "startLine": 18,
         "startChar": 25,
