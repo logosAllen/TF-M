@@ -1,0 +1,65 @@
+/*###ICF### Section handled by ICF editor, don't touch! ****/
+/*-Editor annotation file-*/
+/* IcfEditorFile="$TOOLKIT_DIR$\config\ide\IcfEditor\cortex_v1_4.xml" */
+/*-Specials-*/
+define symbol __ICFEDIT_intvec_start__ = 0x00040400;
+/*-Memory Regions-*/
+define symbol __ICFEDIT_region_IROM1_start__ = 0x10000000;
+define symbol __ICFEDIT_region_IROM1_end__   = 0x1003FFFF;
+define symbol __ICFEDIT_region_IROM2_start__ = 0x00040000;
+define symbol __ICFEDIT_region_IROM2_end__   = 0x0007FFFF;
+define symbol __ICFEDIT_region_EROM1_start__ = 0x0;
+define symbol __ICFEDIT_region_EROM1_end__   = 0x0;
+define symbol __ICFEDIT_region_EROM2_start__ = 0x0;
+define symbol __ICFEDIT_region_EROM2_end__   = 0x0;
+define symbol __ICFEDIT_region_EROM3_start__ = 0x0;
+define symbol __ICFEDIT_region_EROM3_end__   = 0x0;
+define symbol __ICFEDIT_region_IRAM1_start__ = 0x30000000;
+define symbol __ICFEDIT_region_IRAM1_end__   = 0x30017FFF;
+define symbol __ICFEDIT_region_IRAM2_start__ = 0x20018000;
+define symbol __ICFEDIT_region_IRAM2_end__   = 0x2001FFFF;
+define symbol __ICFEDIT_region_ERAM1_start__ = 0x0;
+define symbol __ICFEDIT_region_ERAM1_end__   = 0x0;
+define symbol __ICFEDIT_region_ERAM2_start__ = 0x0;
+define symbol __ICFEDIT_region_ERAM2_end__   = 0x0;
+define symbol __ICFEDIT_region_ERAM3_start__ = 0x0;
+define symbol __ICFEDIT_region_ERAM3_end__   = 0x0;
+/*-Sizes-*/
+define symbol __ICFEDIT_size_cstack__     = 0x800;
+define symbol __ICFEDIT_size_proc_stack__ = 0x1800;
+define symbol __ICFEDIT_size_heap__       = 0x1000;
+/**** End of ICF editor section. ###ICF###*/
+
+define memory mem with size = 4G;
+
+define region S_CODE_region  =   mem:[from __ICFEDIT_region_IROM1_start__ to __ICFEDIT_region_IROM1_end__];
+
+define region NS_CODE_region =   mem:[from __ICFEDIT_region_IROM2_start__ to __ICFEDIT_region_IROM2_end__];
+
+define region S_RAM_region   =  mem:[from __ICFEDIT_region_IRAM1_start__ to __ICFEDIT_region_IRAM1_end__];
+define region NS_RAM_region  =  mem:[from __ICFEDIT_region_IRAM2_start__ to __ICFEDIT_region_IRAM2_end__];
+
+define block CSTACK     with alignment = 8, size = __ICFEDIT_size_cstack__   { };
+define block PROC_STACK with alignment = 8, size = __ICFEDIT_size_proc_stack__ { };
+define block HEAP       with alignment = 8, size = __ICFEDIT_size_heap__     { };
+
+define block ER_CODE with fixed order, maximum size = 0x20000, alignment = 8 {readonly section .intvec, readonly};
+define block ER_DATA with maximum size = 0x10000, alignment = 8 {readwrite};
+
+//define block TFM_SECURE_STACK   with size = 0x4000, alignment = 0x1000 {};
+//define block TFM_UNPRIV_SCRATCH with size = 0x400,  alignment = 0x1000 {};
+//define block LR_VENEER          with alignment = 0x20 {section Veneer$$CMSE};
+//define block LR_NS_PARTITION    with size = 0x20000, alignment = 8 {};
+//keep {block LR_NS_PARTITION};
+
+do not initialize  { section .noinit };
+initialize by copy { readwrite };
+if (isdefinedsymbol(__USE_DLIB_PERTHREAD))
+{
+  // Required in a multi-threaded application
+  initialize by copy with packing = none { section __DLIB_PERTHREAD };
+}
+
+place in NS_CODE_region  { block ER_CODE };
+place in NS_RAM_region   { block ER_DATA, block CSTACK, block PROC_STACK, block HEAP };
+
