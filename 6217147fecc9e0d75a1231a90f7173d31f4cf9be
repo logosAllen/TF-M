@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c6af39c_30e01123",
+        "filename": "cmake/Common/CompilerGNUARMCommon.cmake",
+        "patchSetId": 13
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-01T05:47:33Z",
+      "side": 1,
+      "message": "It can be unnecessary.\nI\u0027d like to remove this line, or directly comment the calling of this function in upper-level CMake file without touching this function.",
+      "range": {
+        "startLine": 128,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 87
+      },
+      "revId": "6217147fecc9e0d75a1231a90f7173d31f4cf9be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb75d41d_6c4238a0",
+        "filename": "platform/ext/psoc6_host.cmake",
+        "patchSetId": 13
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-01T05:47:33Z",
+      "side": 1,
+      "message": "Do you mind splitting the changes to Armclang to another separated patch?",
+      "range": {
+        "startLine": 141,
+        "startChar": 4,
+        "endLine": 143,
+        "endChar": 106
+      },
+      "revId": "6217147fecc9e0d75a1231a90f7173d31f4cf9be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89c5c5b7_975c58af",
+        "filename": "platform/ext/psoc6_sc.cmake",
+        "patchSetId": 13
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-01T05:47:33Z",
+      "side": 1,
+      "message": "Do you mind moving the renaming of Armclang files to another patch?",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 106
+      },
+      "revId": "6217147fecc9e0d75a1231a90f7173d31f4cf9be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
