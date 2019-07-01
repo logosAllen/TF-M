@@ -22,6 +22,30 @@
       "revId": "c190dc370836e252e468833f1d534da53de0ef95",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d643eb32_a17eb8ce",
+        "filename": "tools/tfm_manifest_list.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-07-01T02:47:47Z",
+      "side": 1,
+      "message": "Yes, you are right. \"Partition\" will be more reasonable. Let\u0027s do it in another patch.",
+      "parentUuid": "a99f7afd_34e5c2e1",
+      "range": {
+        "startLine": 15,
+        "startChar": 30,
+        "endLine": 15,
+        "endChar": 37
+      },
+      "revId": "c190dc370836e252e468833f1d534da53de0ef95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
