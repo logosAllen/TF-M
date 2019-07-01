@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "92591c3e_71d293ab",
+        "filename": "secure_fw/core/tfm_secure_irq_handlers.inc",
+        "patchSetId": 25
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-01T07:07:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7f351ee_74a6c937",
+      "revId": "83c7888dacb84e190cf61afc2b41aeadd9e3c6a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8237dcf_f82a8d1f",
         "filename": "test/test_services/tfm_irq_test_service_1/tfm_irq_test_service_1_signal.h",
         "patchSetId": 25
@@ -30,6 +48,24 @@
       "writtenOn": "2019-06-26T17:48:39Z",
       "side": 1,
       "message": "Is this a manually created file? If yes, please make sure there\u0027s a ticket to follow up on having this generated from the manifest file.",
+      "revId": "83c7888dacb84e190cf61afc2b41aeadd9e3c6a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f4a85541_7723818b",
+        "filename": "test/test_services/tfm_irq_test_service_1/tfm_irq_test_service_1_signal.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-01T07:07:44Z",
+      "side": 1,
+      "message": "This file is created manually, however there are efforts to automate it: https://developer.trustedfirmware.org/T399",
+      "parentUuid": "a8237dcf_f82a8d1f",
       "revId": "83c7888dacb84e190cf61afc2b41aeadd9e3c6a8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
