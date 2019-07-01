@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ea3dda8a_943ca37f",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 25
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-01T07:03:45Z",
+      "side": 1,
+      "message": "Hmm, This is strange. I definitely left the expression in the else clause by accident. I\u0027ll remove it. \n\nBy the way strangely enough cmake allows to add an expression to the else clause, however I couldn\u0027t find out what is the effect. https://cmake.org/cmake/help/v3.0/command/if.html (\"Note that the expression in the else and endif clause is optional.\")",
+      "parentUuid": "d77178a5_b1850222",
+      "revId": "dfae54a7c3ce2924d6fb551a971e104cb72714e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11e11d36_63abe46f",
         "filename": "CommonConfig.cmake",
         "patchSetId": 25
@@ -30,6 +48,24 @@
       "writtenOn": "2019-06-26T10:48:09Z",
       "side": 1,
       "message": "This is what I would expect at line 150 as well",
+      "revId": "dfae54a7c3ce2924d6fb551a971e104cb72714e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7591ba5_405ca5bc",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 25
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-01T07:03:45Z",
+      "side": 1,
+      "message": "Right",
+      "parentUuid": "11e11d36_63abe46f",
       "revId": "dfae54a7c3ce2924d6fb551a971e104cb72714e3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "0913db4f_e7989772",
+        "filename": "platform/ext/Mps2AN519.cmake",
+        "patchSetId": 25
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-01T07:03:45Z",
+      "side": 1,
+      "message": "The ${PLATFORM_DIR} is the \u0027platform/ext\u0027 directory, so the included directory is the \u0027platform/include\u0027 dir. It is needed because of platform/include/tfm_plat_test.h (included by plat_test.c)\nAlthough this probably is not the best place to include, moved to the beginning of the file",
+      "parentUuid": "dc4fdd19_170049bc",
+      "revId": "dfae54a7c3ce2924d6fb551a971e104cb72714e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2f0665a_1f4a34f9",
         "filename": "platform/ext/common/armclang/tfm_common_s.sct",
         "patchSetId": 25
@@ -64,6 +118,24 @@
       "writtenOn": "2019-06-26T10:48:09Z",
       "side": 1,
       "message": "This code should be added to the test service code section. It\u0027s not shared code.",
+      "revId": "dfae54a7c3ce2924d6fb551a971e104cb72714e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc81e740_3a1976ce",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 25
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-01T07:03:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2f0665a_1f4a34f9",
       "revId": "dfae54a7c3ce2924d6fb551a971e104cb72714e3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "bc6d5737_226fdb80",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 25
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-01T07:03:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdb95a52_2eac0ee5",
+      "revId": "dfae54a7c3ce2924d6fb551a971e104cb72714e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "efdbf4ef_cbf88465",
         "filename": "platform/ext/musca_a.cmake",
         "patchSetId": 25
@@ -98,6 +188,24 @@
       "writtenOn": "2019-06-26T10:48:09Z",
       "side": 1,
       "message": "I suspect that since this pattern is recurring, the inclusion belongs in CommonConfig.cmake or similar.\nPlease check.",
+      "revId": "dfae54a7c3ce2924d6fb551a971e104cb72714e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "92016133_b928bc6b",
+        "filename": "platform/ext/musca_a.cmake",
+        "patchSetId": 25
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-01T07:03:45Z",
+      "side": 1,
+      "message": "From the current pattern of the usage of embedded_include_directories it seems to me that this function is used on a per module level: if a service or module (core/ipc) needs a specific include dir, then it adds the dir with this function. As this module (the platform) is giving implementation for these headers, I think It would be reasonable to add the include at the beginning of this cmake file, regardless of the features turned on/off.\n\nI changed the file (and all the other platform cmakes accordingly)",
+      "parentUuid": "efdbf4ef_cbf88465",
       "revId": "dfae54a7c3ce2924d6fb551a971e104cb72714e3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "c34c22d4_e24658eb",
+        "filename": "platform/ext/musca_a.cmake",
+        "patchSetId": 25
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-01T07:03:45Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "7f04b506_4b3032aa",
+      "revId": "dfae54a7c3ce2924d6fb551a971e104cb72714e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "711c63e2_f1aa473a",
         "filename": "platform/ext/musca_b1.cmake",
         "patchSetId": 25
@@ -132,6 +258,24 @@
       "writtenOn": "2019-06-26T10:48:09Z",
       "side": 1,
       "message": "inconsistent indentation",
+      "revId": "dfae54a7c3ce2924d6fb551a971e104cb72714e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54e850f0_58997a95",
+        "filename": "platform/ext/musca_b1.cmake",
+        "patchSetId": 25
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-01T07:03:45Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "711c63e2_f1aa473a",
       "revId": "dfae54a7c3ce2924d6fb551a971e104cb72714e3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "b342edd4_0a7ebf90",
+        "filename": "platform/ext/target/mps2/an521/plat_test.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-01T07:03:45Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "8dbac5ea_975890a7",
+      "revId": "dfae54a7c3ce2924d6fb551a971e104cb72714e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3adb6bd0_ff614b97",
         "filename": "platform/ext/target/mps3/an524/plat_test.c",
         "patchSetId": 25
@@ -172,6 +334,24 @@
     },
     {
       "key": {
+        "uuid": "09307d79_abf72819",
+        "filename": "platform/ext/target/mps3/an524/plat_test.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-01T07:03:45Z",
+      "side": 1,
+      "message": "Functions in this file will be assigned to partitions on a per function bases",
+      "parentUuid": "3adb6bd0_ff614b97",
+      "revId": "dfae54a7c3ce2924d6fb551a971e104cb72714e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fea69872_48f07f0c",
         "filename": "platform/ext/target/musca_a/plat_test.c",
         "patchSetId": 25
@@ -183,6 +363,30 @@
       "writtenOn": "2019-06-26T10:48:09Z",
       "side": 1,
       "message": "it is already relevant in level 2 isolation, isn\u0027t it? In which case a more generic description would be\n\n ... in case of isolation within the secure domain ...\n\nor similar",
+      "range": {
+        "startLine": 18,
+        "startChar": 39,
+        "endLine": 18,
+        "endChar": 46
+      },
+      "revId": "dfae54a7c3ce2924d6fb551a971e104cb72714e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50eabfe0_d40692b1",
+        "filename": "platform/ext/target/musca_a/plat_test.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-01T07:03:45Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "fea69872_48f07f0c",
       "range": {
         "startLine": 18,
         "startChar": 39,
