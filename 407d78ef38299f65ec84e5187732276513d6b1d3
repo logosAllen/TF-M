@@ -754,6 +754,30 @@
     },
     {
       "key": {
+        "uuid": "7186bdf1_7430cf15",
+        "filename": "platform/ext/target/psoc6/spm_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-02T22:49:06Z",
+      "side": 1,
+      "message": "That\u0027s fair. I\u0027ll remove it and we can add anything that\u0027s needed later.",
+      "parentUuid": "9bbd1fca_90985cd9",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 5
+      },
+      "revId": "407d78ef38299f65ec84e5187732276513d6b1d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b1cd267a_05b365db",
         "filename": "platform/ext/target/psoc6/target_cfg.c",
         "patchSetId": 1
@@ -1072,6 +1096,30 @@
       "side": 1,
       "message": "OK. Got it.\nThen can we remove it after debugging? :)",
       "parentUuid": "36940cff_d7816b21",
+      "range": {
+        "startLine": 448,
+        "startChar": 4,
+        "endLine": 448,
+        "endChar": 10
+      },
+      "revId": "407d78ef38299f65ec84e5187732276513d6b1d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98110ecb_6c979c75",
+        "filename": "platform/ext/target/psoc6/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-02T22:49:06Z",
+      "side": 1,
+      "message": "I\u0027d prefer to leave the printfs for now, and remove them as part of the preparation for the merge to the master branch.",
+      "parentUuid": "babeeac9_f7d6176b",
       "range": {
         "startLine": 448,
         "startChar": 4,
