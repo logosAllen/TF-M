@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c3fbbce4_38940535",
+        "filename": "platform/ext/target/psoc6/Device/Source/gcc/startup_psoc6_s.S",
+        "patchSetId": 14
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-07-02T22:59:24Z",
+      "side": 1,
+      "message": "Please correct me if I\u0027m wrong, but I feel that it makes more sense to do this in https://review.trustedfirmware.org/c/trusted-firmware-m/+/1386 instead. As long as it fixes HardFault_Handler for CLang, it is essential to do the necessary HardFault_Handler changes for GCC there as well.",
+      "parentUuid": "06bb2954_4ade9fb5",
+      "range": {
+        "startLine": 352,
+        "startChar": 23,
+        "endLine": 352,
+        "endChar": 40
+      },
+      "revId": "533572083b0c4c617d7c3e7b976de34c554cf89a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c7a8d4e8_2d3f1e59",
         "filename": "secure_fw/core/tfm_core.c",
         "patchSetId": 14
@@ -36,6 +60,30 @@
       "writtenOn": "2019-07-02T21:10:56Z",
       "side": 1,
       "message": "I wonder if it would be better to split this change and the similar one in the next file to a separate patch. They\u0027re really changes missed from the workaround in commit ccf6f7fe5c2d113030f77ad18126e29c0d40d377 rather than directly to do with adding GCC support.",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 55
+      },
+      "revId": "533572083b0c4c617d7c3e7b976de34c554cf89a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0f7d036_f445918f",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-07-02T22:59:24Z",
+      "side": 1,
+      "message": "Well, I see the point and can do the split, although it feels not that much worth it redoing everything over again provided the feature branch feels more like a draft and needs a lot of clean up anyway.",
+      "parentUuid": "c7a8d4e8_2d3f1e59",
       "range": {
         "startLine": 171,
         "startChar": 0,
