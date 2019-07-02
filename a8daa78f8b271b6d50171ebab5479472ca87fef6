@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5736fec0_de0681f1",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/driver_ppu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-02T22:49:06Z",
+      "side": 1,
+      "message": "Given that I currently still use ARM_DRIVER_PPC, this is correct.\nStill figuring out whether to change that, and if so, how, though.",
+      "parentUuid": "b8028aff_bf194f57",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 11
+      },
+      "revId": "a8daa78f8b271b6d50171ebab5479472ca87fef6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e5d1aae5_29556706",
         "filename": "platform/ext/target/psoc6/CMSIS_Driver/driver_smpu.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-06-27T04:29:27Z",
       "side": 1,
       "message": "Is it missed here?",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 11
+      },
+      "revId": "a8daa78f8b271b6d50171ebab5479472ca87fef6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59b3dae7_e21d2306",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/driver_smpu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-02T22:49:06Z",
+      "side": 1,
+      "message": "Same as for the PPU one, this is correct for the current implementation.",
+      "parentUuid": "e5d1aae5_29556706",
       "range": {
         "startLine": 33,
         "startChar": 8,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5b3ca7f2_9a5a33b2",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/driver_smpu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-02T22:49:06Z",
+      "side": 1,
+      "message": "I think that makes sense, but I\u0027m not sure how well that will fit into TF-M as a whole...",
+      "parentUuid": "391bdaf4_93da2fbc",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 35
+      },
+      "revId": "a8daa78f8b271b6d50171ebab5479472ca87fef6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "22e311bc_0b5e827c",
         "filename": "platform/ext/target/psoc6/CMSIS_Driver/pc_config.h",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "a8daa78f8b271b6d50171ebab5479472ca87fef6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3eb07731_07b72cc7",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/pc_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-02T22:49:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22e311bc_0b5e827c",
+      "range": {
+        "startLine": 21,
+        "startChar": 27,
+        "endLine": 21,
+        "endChar": 28
+      },
+      "revId": "a8daa78f8b271b6d50171ebab5479472ca87fef6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "84f83345_63789bcc",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/pc_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-02T22:49:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "430f2b59_e50fbe90",
+      "range": {
+        "startLine": 27,
+        "startChar": 28,
+        "endLine": 27,
+        "endChar": 29
+      },
+      "revId": "a8daa78f8b271b6d50171ebab5479472ca87fef6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "993f4fd2_a51c4212",
         "filename": "platform/ext/target/psoc6/CMSIS_Driver/pc_config.h",
         "patchSetId": 2
@@ -137,6 +257,30 @@
       "revId": "a8daa78f8b271b6d50171ebab5479472ca87fef6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "020bb25b_5156ee30",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/pc_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-02T22:49:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "993f4fd2_a51c4212",
+      "range": {
+        "startLine": 29,
+        "startChar": 18,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "a8daa78f8b271b6d50171ebab5479472ca87fef6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
