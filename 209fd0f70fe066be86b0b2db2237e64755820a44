@@ -187,6 +187,30 @@
       "revId": "209fd0f70fe066be86b0b2db2237e64755820a44",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84c01adf_f39cf5c8",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-07-02T20:10:09Z",
+      "side": 1,
+      "message": "I was thinking that the output path could be derived from the manifest_path by doing some string manipulation. Something like the following is what I\u0027m thinking of:\n\n  manifest_dir, sep, manifest_name \u003d manifest_path.rpartition(\u0027/\u0027)\n  outfile_name \u003d \"psa_manifest/\" + manifest_name.replace(\u0027yaml\u0027, \u0027h\u0027)\n  outfile_path \u003d manifest_dir + sep + outfile_name",
+      "parentUuid": "9458c5ed_de7151dc",
+      "range": {
+        "startLine": 105,
+        "startChar": 60,
+        "endLine": 105,
+        "endChar": 70
+      },
+      "revId": "209fd0f70fe066be86b0b2db2237e64755820a44",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
