@@ -118,9 +118,10 @@ set (CORE_TEST_IPC OFF)
 option(TFM_PARTITION_AUDIT_LOG "Enable the TF-M Audit Log partition" ON)
 option(TFM_PARTITION_PLATFORM "Enable the TF-M Platform partition" ON)
 
-if(${TARGET_PLATFORM} STREQUAL "AN521" OR ${TARGET_PLATFORM} STREQUAL "AN519")
+if(${TARGET_PLATFORM} STREQUAL "AN521" OR ${TARGET_PLATFORM} STREQUAL "AN519" OR ${TARGET_PLATFORM} STREQUAL "AN539")
 	set (REFERENCE_PLATFORM ON)
 endif()
+
 
 # Option to demonstrate usage of secure-only peripheral
 set (SECURE_UART1 OFF)
