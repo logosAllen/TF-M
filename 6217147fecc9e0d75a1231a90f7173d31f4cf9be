@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "17bdb177_e409eb3b",
+        "filename": "cmake/Common/CompilerGNUARMCommon.cmake",
+        "patchSetId": 13
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-07-02T18:08:38Z",
+      "side": 1,
+      "message": "Please see secure_fw/CMakeLists.txt",
+      "parentUuid": "6c6af39c_30e01123",
+      "range": {
+        "startLine": 128,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 87
+      },
+      "revId": "6217147fecc9e0d75a1231a90f7173d31f4cf9be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb75d41d_6c4238a0",
         "filename": "platform/ext/psoc6_host.cmake",
         "patchSetId": 13
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7dda8942_1395b93b",
+        "filename": "platform/ext/psoc6_host.cmake",
+        "patchSetId": 13
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-07-02T18:08:38Z",
+      "side": 1,
+      "message": "Moved to https://review.trustedfirmware.org/c/trusted-firmware-m/+/1428",
+      "parentUuid": "cb75d41d_6c4238a0",
+      "range": {
+        "startLine": 141,
+        "startChar": 4,
+        "endLine": 143,
+        "endChar": 106
+      },
+      "revId": "6217147fecc9e0d75a1231a90f7173d31f4cf9be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "89c5c5b7_975c58af",
         "filename": "platform/ext/psoc6_sc.cmake",
         "patchSetId": 13
@@ -59,6 +107,30 @@
       "writtenOn": "2019-07-01T05:47:33Z",
       "side": 1,
       "message": "Do you mind moving the renaming of Armclang files to another patch?",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 106
+      },
+      "revId": "6217147fecc9e0d75a1231a90f7173d31f4cf9be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc429bc5_523f7cf0",
+        "filename": "platform/ext/psoc6_sc.cmake",
+        "patchSetId": 13
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-07-02T18:08:38Z",
+      "side": 1,
+      "message": "Moved to https://review.trustedfirmware.org/c/trusted-firmware-m/+/1428",
+      "parentUuid": "89c5c5b7_975c58af",
       "range": {
         "startLine": 143,
         "startChar": 0,
