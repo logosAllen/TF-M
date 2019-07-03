@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f96509d0_74e59901",
+        "filename": "secure_fw/core/arch/include/tfm_arch_v8m.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-03T16:10:05Z",
+      "side": 1,
+      "message": "Can\u0027t help feeling that this would be cleaner without the \"no\", returning true if the FP space *is* allocated. \"if (!fp_space_on_stack())\" seems clearer.",
+      "range": {
+        "startLine": 88,
+        "startChar": 21,
+        "endLine": 88,
+        "endChar": 41
+      },
+      "revId": "2053002a7c0bdea8ee45e08bad7bfc6697597633",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
