@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c78522b5_16bf2f3a",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/driver_ppu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-03T03:03:19Z",
+      "side": 1,
+      "message": "Got it. Thx",
+      "parentUuid": "5736fec0_de0681f1",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 11
+      },
+      "revId": "a8daa78f8b271b6d50171ebab5479472ca87fef6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e5d1aae5_29556706",
         "filename": "platform/ext/target/psoc6/CMSIS_Driver/driver_smpu.c",
         "patchSetId": 2
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "ecfa20c3_8f38282d",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/driver_smpu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-03T03:03:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "59b3dae7_e21d2306",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 11
+      },
+      "revId": "a8daa78f8b271b6d50171ebab5479472ca87fef6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "391bdaf4_93da2fbc",
         "filename": "platform/ext/target/psoc6/CMSIS_Driver/driver_smpu.c",
         "patchSetId": 2
@@ -131,6 +179,30 @@
       "side": 1,
       "message": "I think that makes sense, but I\u0027m not sure how well that will fit into TF-M as a whole...",
       "parentUuid": "391bdaf4_93da2fbc",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 35
+      },
+      "revId": "a8daa78f8b271b6d50171ebab5479472ca87fef6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "560fa49a_ac9085d4",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/driver_smpu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-03T03:03:19Z",
+      "side": 1,
+      "message": "Different common CMSIS drivers(such as UART), I think the Cypress specific driver and structures can be defined and managed under Cypress folder.\nAs long as Cypress implements the SPM HAL APIs, the platform specific drivers are transparent to TF-M.",
+      "parentUuid": "5b3ca7f2_9a5a33b2",
       "range": {
         "startLine": 284,
         "startChar": 0,
