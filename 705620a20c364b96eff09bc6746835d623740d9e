@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d4cc98f_dcc5d454",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-03T16:39:57Z",
+      "side": 1,
+      "message": "typo \"commentas\"",
+      "range": {
+        "startLine": 13,
+        "startChar": 18,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "705620a20c364b96eff09bc6746835d623740d9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7eeee1d6_1e08cef9",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-03T16:39:57Z",
+      "side": 1,
+      "message": "Why is this change needed? Seems like cmse_nsfptr_create() won\u0027t be called anyway in the multi-core case...",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 28
+      },
+      "revId": "705620a20c364b96eff09bc6746835d623740d9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1b9a767_e1581638",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-03T16:39:57Z",
+      "side": 1,
+      "message": "Same here - can we instead add a version of tfm_core_set_secure_exception_priorities() that can be called in the multi-core case?",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 6
+      },
+      "revId": "705620a20c364b96eff09bc6746835d623740d9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dba869ae_4260a0a0",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-03T16:39:57Z",
+      "side": 1,
+      "message": "Easier to read if you swap the two cases - \"#if TFM_MULTI_CORE_TOPOLOGY ... #else ... #endif\"",
+      "range": {
+        "startLine": 141,
+        "startChar": 5,
+        "endLine": 141,
+        "endChar": 28
+      },
+      "revId": "705620a20c364b96eff09bc6746835d623740d9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47b46dcc_585fe8ed",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-03T16:39:57Z",
+      "side": 1,
+      "message": "Is there a TODO here?",
+      "range": {
+        "startLine": 154,
+        "startChar": 4,
+        "endLine": 154,
+        "endChar": 22
+      },
+      "revId": "705620a20c364b96eff09bc6746835d623740d9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20921bc0_aac70650",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-03T16:39:57Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 162,
+        "startChar": 4,
+        "endLine": 162,
+        "endChar": 28
+      },
+      "revId": "705620a20c364b96eff09bc6746835d623740d9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2923841a_69df4d71",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-03T16:39:57Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 175,
+        "startChar": 4,
+        "endLine": 175,
+        "endChar": 22
+      },
+      "revId": "705620a20c364b96eff09bc6746835d623740d9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c08f0cb_49b3f783",
+        "filename": "secure_fw/core/tfm_secure_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-03T16:39:57Z",
+      "side": 1,
+      "message": "If __tfm_secure_gateway_attributes__ was actually referenced in the multi-core case, surely we\u0027d be seeing an error? Seems like this block could be unconditional (either that or we need a multi-core version defined).",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 6
+      },
+      "revId": "705620a20c364b96eff09bc6746835d623740d9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
