@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "40e87693_540f29a0",
+        "filename": "platform/ext/target/psoc6/Device/Source/gcc/startup_psoc6_s.S",
+        "patchSetId": 14
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-07-03T22:24:01Z",
+      "side": 1,
+      "message": "Okay. I will remove it. What other definitions did you mean that are \"currently only for V8\"? SVC_Handler, PendSV_Handler as well as NvicMux9_IRQHandler on CM0 side are defined in the core TF-M code too (for ARM6M and 7M). Do you want me to take care of all this in this patch too?\n\nAll in all, removing a weak handlers makes sense if both new and default handlers are in the same file (like in CLang CM4 startup file). If a handler is defined outside of the startup file, having weak placeholder makes things easier more flexible when porting a platform - on my taste.",
+      "parentUuid": "ee5edce1_bdef319c",
+      "range": {
+        "startLine": 352,
+        "startChar": 23,
+        "endLine": 352,
+        "endChar": 40
+      },
+      "revId": "533572083b0c4c617d7c3e7b976de34c554cf89a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c7a8d4e8_2d3f1e59",
         "filename": "secure_fw/core/tfm_core.c",
         "patchSetId": 14
