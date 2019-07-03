@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9bb905f_cce47785",
+        "filename": "platform/ext/target/psoc6/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-03T19:16:33Z",
+      "side": 1,
+      "message": "Do we still need the scratch area at all? I thought the default upgrade strategy had changed to OVERWRITE_ONLY and that that doesn\u0027t use the scratch area...?",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 34
+      },
+      "revId": "504830a106ed664ec8e54b35a8dcdef1583a8757",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ef7b417_0e98c333",
+        "filename": "platform/ext/target/psoc6/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-03T19:16:33Z",
+      "side": 1,
+      "message": "FLASH_S_PARTITION_SIZE ?",
+      "range": {
+        "startLine": 98,
+        "startChar": 40,
+        "endLine": 98,
+        "endChar": 47
+      },
+      "revId": "504830a106ed664ec8e54b35a8dcdef1583a8757",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ed348e8_f28555dc",
+        "filename": "platform/ext/target/psoc6/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-03T19:16:33Z",
+      "side": 1,
+      "message": "FLASH_S_PARTITION_SIZE ?",
+      "range": {
+        "startLine": 100,
+        "startChar": 40,
+        "endLine": 100,
+        "endChar": 47
+      },
+      "revId": "504830a106ed664ec8e54b35a8dcdef1583a8757",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7265ca5e_1c475a4d",
+        "filename": "platform/ext/target/psoc6/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-03T19:16:33Z",
+      "side": 1,
+      "message": "FLASH_NS_PARTITION_SIZE ?",
+      "range": {
+        "startLine": 101,
+        "startChar": 40,
+        "endLine": 101,
+        "endChar": 47
+      },
+      "revId": "504830a106ed664ec8e54b35a8dcdef1583a8757",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
