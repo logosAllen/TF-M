@@ -73,4 +73,10 @@ else() #BL2 is turned off
 		unset(IMAGE_VERSION_S)
 		unset(IMAGE_VERSION_NS)
 	endif()
+	if (DEFINED S_IMAGE_MIN_VER OR
+		DEFINED NS_IMAGE_MIN_VER)
+		message(WARNING "Ignoring value of *_IMAGE_MIN_VER variables as BL2 option is set to False.")
+		unset(S_IMAGE_MIN_VER)
+		unset(NS_IMAGE_MIN_VER)
+	endif()
 endif()
