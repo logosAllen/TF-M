@@ -23,7 +23,9 @@
 #include "tfm_wait.h"
 #include "tfm_message_queue.h"
 #include "tfm_spm.h"
+#if TFM_MULTI_CORE_TOPOLOGY
 #include "tfm_spe_mailbox.h"
+#endif
 #endif
 
 /*
