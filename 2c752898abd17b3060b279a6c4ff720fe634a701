@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d03e7a8a_ebc56548",
+        "filename": "app/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-07-03T15:53:06Z",
+      "side": 1,
+      "message": "I am wondering why we define this macro. This is a built-in macro and manually defining may be wrong.\nMight be out of scope for this patch though.",
+      "range": {
+        "startLine": 122,
+        "startChar": 78,
+        "endLine": 122,
+        "endChar": 96
+      },
+      "revId": "2c752898abd17b3060b279a6c4ff720fe634a701",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b1010f19_0bfdda1d",
+        "filename": "docs/user_guides/tfm_build_instruction.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-07-03T15:53:06Z",
+      "side": 1,
+      "message": "git-lfs is in a dedicated package on Ubuntu so we need to update the sw requirements.",
+      "range": {
+        "startLine": 89,
+        "startChar": 25,
+        "endLine": 89,
+        "endChar": 32
+      },
+      "revId": "2c752898abd17b3060b279a6c4ff720fe634a701",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
