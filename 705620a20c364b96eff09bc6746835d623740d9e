@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "4c349804_d350a3bf",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-04T08:25:29Z",
+      "side": 1,
+      "message": "It seems that we are required to comment all the unnecessary definitions. Thus I\u0027d like to keep it here. But I\u0027m planning to touch the configure_ns_code(). So I may optimize those together later.",
+      "parentUuid": "e85bee7d_1433478f",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 28
+      },
+      "revId": "705620a20c364b96eff09bc6746835d623740d9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e1b9a767_e1581638",
         "filename": "secure_fw/core/tfm_core.c",
         "patchSetId": 1
