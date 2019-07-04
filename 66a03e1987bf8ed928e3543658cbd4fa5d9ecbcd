@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "92ee483e_51624bc5",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-04T16:46:57Z",
+      "side": 1,
+      "message": "If you\u0027d kept the parameter types the same as cmse_check_address_range(), that would be reasonable. Given that this function takes a \"const void *\" (which seems better than cmse_check_address_range()) and returns the same value if it passes the check, it makes sense that the return type would also be \"const void *\".\n\nIt\u0027s definitely not meaningless to return \"const void *\". That could be a pointer to flash, for example, that cannot be written to.\nThere\u0027s one in lib/ext/qcbor/src/UsefulBuf.c - UsefulInputBuf_GetBytes(). If you run \"grep -r \u0027^const void *\u0027\" on the Linux kernel source tree, you\u0027ll see quite a few.",
+      "parentUuid": "e229c230_a8f9326a",
+      "range": {
+        "startLine": 126,
+        "startChar": 19,
+        "endLine": 126,
+        "endChar": 27
+      },
+      "revId": "66a03e1987bf8ed928e3543658cbd4fa5d9ecbcd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0957d10f_d98753e8",
         "filename": "secure_fw/core/tfm_secure_api.c",
         "patchSetId": 1
