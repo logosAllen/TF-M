@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31d0dba8_71622e84",
+        "filename": "cmake/Common/CompilerArmClang612.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-07-04T02:15:51Z",
+      "side": 1,
+      "message": "There should use tab.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 8
+      },
+      "revId": "a5eb89ed88441f37b480e039528e207e4be2302f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "634e0158_6b6f5393",
+        "filename": "interface/src/tfm_audit_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-07-04T02:15:51Z",
+      "side": 1,
+      "message": "Align with above.",
+      "range": {
+        "startLine": 30,
+        "startChar": 32,
+        "endLine": 33,
+        "endChar": 35
+      },
+      "revId": "a5eb89ed88441f37b480e039528e207e4be2302f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91f8d949_0969a0c9",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-07-04T02:15:51Z",
+      "side": 1,
+      "message": "Suggest using a macro instead of 0.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 5
+      },
+      "revId": "a5eb89ed88441f37b480e039528e207e4be2302f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
