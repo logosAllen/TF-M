@@ -22,6 +22,30 @@
       "revId": "95e392da7409fb338db94dae1836aff60c5d1291",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24a4e035_5838424e",
+        "filename": "platform/ext/cmsis/cmsis_armclang.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-04T04:52:34Z",
+      "side": 0,
+      "message": "The formal patch has been merged before. Thus I can just make a recovery here.",
+      "parentUuid": "628b5269_4ea4e48b",
+      "range": {
+        "startLine": 325,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 66
+      },
+      "revId": "95e392da7409fb338db94dae1836aff60c5d1291",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
