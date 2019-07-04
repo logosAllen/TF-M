@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "628b5269_4ea4e48b",
+        "filename": "platform/ext/cmsis/cmsis_armclang.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-07-04T03:01:07Z",
+      "side": 0,
+      "message": "Looks like it had been changed in a former patch. Please note it is better to refine the former patch or merge them together when merging back to master branch.",
+      "range": {
+        "startLine": 325,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 66
+      },
+      "revId": "95e392da7409fb338db94dae1836aff60c5d1291",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
