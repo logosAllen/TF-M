@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "05691aee_6c32177c",
+        "filename": "secure_fw/core/ipc/tfm_multi_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-07-04T00:22:27Z",
+      "side": 1,
+      "message": "As a side note, it looks a bit confusing, as for multi-core it just switches to unprivileged mode without jumping anywhere.",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "b2f7bce387b3ecbd28952df4100ea5bc985c0ab4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
