@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "51befd7e_512fc75e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-04T02:58:47Z",
+      "side": 1,
+      "message": "Thx. Will fix it.",
+      "parentUuid": "6d4cc98f_dcc5d454",
+      "range": {
+        "startLine": 13,
+        "startChar": 18,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "705620a20c364b96eff09bc6746835d623740d9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7eeee1d6_1e08cef9",
         "filename": "secure_fw/core/tfm_core.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-07-03T16:39:57Z",
       "side": 1,
       "message": "Why is this change needed? Seems like cmse_nsfptr_create() won\u0027t be called anyway in the multi-core case...",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 28
+      },
+      "revId": "705620a20c364b96eff09bc6746835d623740d9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e85bee7d_1433478f",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-04T02:58:47Z",
+      "side": 1,
+      "message": "It looks like you are correct. I will have a try.",
+      "parentUuid": "7eeee1d6_1e08cef9",
       "range": {
         "startLine": 38,
         "startChar": 5,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4f797934_655f8303",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-04T02:58:47Z",
+      "side": 1,
+      "message": "Yes. I\u0027m planning it in further topology abstraction task. Currently, just comment it to avoid long long argument on the implementation. :p",
+      "parentUuid": "e1b9a767_e1581638",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 6
+      },
+      "revId": "705620a20c364b96eff09bc6746835d623740d9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dba869ae_4260a0a0",
         "filename": "secure_fw/core/tfm_secure_api.c",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "8259a1d2_b55abedb",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-04T02:58:47Z",
+      "side": 1,
+      "message": "Yes. But it will be refined later in memory check patch.\nI\u0027m really hesitating to make every single patch perfect. :)",
+      "parentUuid": "dba869ae_4260a0a0",
+      "range": {
+        "startLine": 141,
+        "startChar": 5,
+        "endLine": 141,
+        "endChar": 28
+      },
+      "revId": "705620a20c364b96eff09bc6746835d623740d9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "47b46dcc_585fe8ed",
         "filename": "secure_fw/core/tfm_secure_api.c",
         "patchSetId": 1
@@ -105,6 +201,30 @@
       "writtenOn": "2019-07-03T16:39:57Z",
       "side": 1,
       "message": "Is there a TODO here?",
+      "range": {
+        "startLine": 154,
+        "startChar": 4,
+        "endLine": 154,
+        "endChar": 22
+      },
+      "revId": "705620a20c364b96eff09bc6746835d623740d9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "416f3d70_d73b2fe2",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-04T02:58:47Z",
+      "side": 1,
+      "message": "It will be refined later in memory check patch.\nBut it won\u0027t be wrong to add a TODO here.",
+      "parentUuid": "47b46dcc_585fe8ed",
       "range": {
         "startLine": 154,
         "startChar": 4,
@@ -174,6 +294,30 @@
       "writtenOn": "2019-07-03T16:39:57Z",
       "side": 1,
       "message": "If __tfm_secure_gateway_attributes__ was actually referenced in the multi-core case, surely we\u0027d be seeing an error? Seems like this block could be unconditional (either that or we need a multi-core version defined).",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 6
+      },
+      "revId": "705620a20c364b96eff09bc6746835d623740d9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9078c98_0dd68762",
+        "filename": "secure_fw/core/tfm_secure_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-04T02:58:47Z",
+      "side": 1,
+      "message": "__tfm_secure_gateway_attributes__ is used to mark the secure gateway functions(veneer). The secure gateway is defined only on (single) Armv8-M arch. Thus I think it can be comment unconditionally in multi-core scenario.",
+      "parentUuid": "3c08f0cb_49b3f783",
       "range": {
         "startLine": 18,
         "startChar": 0,
