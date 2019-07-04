@@ -10,7 +10,13 @@
 #include "cmsis_os2.h"
 
 #include "tfm_api.h"
-#include "tfm_ns_lock.h"
+#include "tfm_ns_interface.h"
+
+/**
+ * This file contains an example implementation of the NS interface APIs
+ * described in tfm_ns_interface.h
+ *
+ */
 
 /**
  * \brief struct ns_lock_state type
@@ -36,10 +42,8 @@ static const osMutexAttr_t ns_lock_attrib = {
     .cb_size = 0U
 };
 
-/**
- * \brief NS world, NS lock based dispatcher
- */
-uint32_t tfm_ns_lock_dispatch(veneer_fn fn,
+__attribute__((weak))
+uint32_t tfm_ns_interface_dispatch(veneer_fn fn,
                               uint32_t arg0, uint32_t arg1,
                               uint32_t arg2, uint32_t arg3)
 {
@@ -64,10 +68,8 @@ uint32_t tfm_ns_lock_dispatch(veneer_fn fn,
     return result;
 }
 
-/**
- * \brief NS world, Init NS lock
- */
-enum tfm_status_e tfm_ns_lock_init()
+__attribute__((weak))
+enum tfm_status_e tfm_ns_interface_init()
 {
     if (ns_lock.init == false) {
         ns_lock.id = osMutexNew(&ns_lock_attrib);
@@ -78,9 +80,3 @@ enum tfm_status_e tfm_ns_lock_init()
         return TFM_ERROR_GENERIC;
     }
 }
-
-bool tfm_ns_lock_get_init_state()
-{
-    return ns_lock.init;
-}
-
