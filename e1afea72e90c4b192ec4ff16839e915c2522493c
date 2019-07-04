@@ -22,6 +22,30 @@
       "revId": "e1afea72e90c4b192ec4ff16839e915c2522493c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f36066d_dc9533f1",
+        "filename": "secure_fw/core/arch/include/tfm_arch_v8m.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-04T02:38:39Z",
+      "side": 1,
+      "message": "__set_MSPLIM() does return void. Actually I don\u0027t know there the (void) comes from in above.",
+      "parentUuid": "3cb3b1d8_0a35982e",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 25
+      },
+      "revId": "e1afea72e90c4b192ec4ff16839e915c2522493c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
