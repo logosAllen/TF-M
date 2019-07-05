@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe14c05a_cf7ad87e",
+        "filename": "bl2/ext/mcuboot/MCUBoot.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-07-05T07:33:04Z",
+      "side": 1,
+      "message": "please move this to flash_layout.h and rename SIGN_BIN_SIZE to CONCATENATED_BIN_SIZE",
+      "range": {
+        "startLine": 78,
+        "startChar": 6,
+        "endLine": 78,
+        "endChar": 78
+      },
+      "revId": "f2bd1a769a0830455fdf32c3b92cae493de5bfc0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97ba04e4_56b0f37d",
+        "filename": "bl2/ext/mcuboot/MCUBoot.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-07-05T07:33:04Z",
+      "side": 1,
+      "message": "This is not strictly related to the scope of the change. Please move these to a separate change.",
+      "range": {
+        "startLine": 95,
+        "startChar": 6,
+        "endLine": 95,
+        "endChar": 40
+      },
+      "revId": "f2bd1a769a0830455fdf32c3b92cae493de5bfc0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25a01aa1_e33b8f60",
+        "filename": "bl2/ext/mcuboot/MCUBoot.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-07-05T07:33:04Z",
+      "side": 1,
+      "message": "This is not strictly related to the scope of the change. Please move these to a separate change.",
+      "range": {
+        "startLine": 103,
+        "startChar": 8,
+        "endLine": 103,
+        "endChar": 37
+      },
+      "revId": "f2bd1a769a0830455fdf32c3b92cae493de5bfc0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15db4681_df2bbeb3",
+        "filename": "bl2/ext/mcuboot/scripts/assemble.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-07-05T07:33:04Z",
+      "side": 1,
+      "message": "These modifications are not strictly related to the scope of the change. Please move these to a separate change.",
+      "revId": "f2bd1a769a0830455fdf32c3b92cae493de5bfc0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e031d6ab_cddd0b21",
+        "filename": "bl2/ext/mcuboot/scripts/imgtool.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-07-05T07:33:04Z",
+      "side": 1,
+      "message": "These modifications are not strictly related to the scope of the change. Please move these to a separate change.",
+      "revId": "f2bd1a769a0830455fdf32c3b92cae493de5bfc0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c9a2db55_3a36c4c0",
+        "filename": "bl2/ext/mcuboot/scripts/macro_parser.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-07-05T07:33:04Z",
+      "side": 1,
+      "message": "These modifications are not strictly related to the scope of the change. Please move these to a separate change.",
+      "revId": "f2bd1a769a0830455fdf32c3b92cae493de5bfc0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "785b14a2_0cffd4a7",
+        "filename": "platform/ext/target/mps2/an519/partition/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-07-05T07:33:04Z",
+      "side": 1,
+      "message": "Please improve the documentation of this block to make more obvious which defines are used by the assembly.py and imgtool.py scripts.",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 63
+      },
+      "revId": "f2bd1a769a0830455fdf32c3b92cae493de5bfc0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9e914f8_3f7b95ff",
+        "filename": "platform/ext/target/musca_a/partition/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-07-05T07:33:04Z",
+      "side": 1,
+      "message": "Please move these a bit down after IMAGE_LOAD_ADDRESS",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 52
+      },
+      "revId": "f2bd1a769a0830455fdf32c3b92cae493de5bfc0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
