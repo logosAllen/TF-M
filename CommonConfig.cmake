@@ -308,6 +308,25 @@ if (NOT DEFINED MBEDTLS_DEBUG)
 	set(MBEDTLS_DEBUG OFF)
 endif()
 
+#Default TF-M internal trusted storage flags.
+#These flags values can be overwritten by setting them in platform/ext/<TARGET_NAME>.cmake
+#Documentation about these flags can be found in the TF-M ITS integration guide
+if (NOT DEFINED ITS_CREATE_FLASH_LAYOUT)
+    set (ITS_CREATE_FLASH_LAYOUT OFF)
+endif()
+
+if (NOT DEFINED ITS_VALIDATE_METADATA_FROM_FLASH)
+    set (ITS_VALIDATE_METADATA_FROM_FLASH ON)
+endif()
+
+if (NOT DEFINED ITS_RAM_FS)
+    if (REGRESSION)
+        set (ITS_RAM_FS ON)
+    else()
+        set (ITS_RAM_FS OFF)
+    endif()
+endif()
+
 ##Set mbedTLS compiler flags for BL2 bootloader
 set(MBEDTLS_C_FLAGS_BL2 "-D__ARM_FEATURE_CMSE=3 -D__thumb2__ ${COMMON_COMPILE_FLAGS_STR} -DMBEDTLS_CONFIG_FILE=\\\\\\\"config-boot.h\\\\\\\" -I${CMAKE_CURRENT_LIST_DIR}/bl2/ext/mcuboot/include")
 if (MCUBOOT_SIGNATURE_TYPE STREQUAL "RSA-3072")
