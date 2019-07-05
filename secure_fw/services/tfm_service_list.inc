@@ -11,6 +11,7 @@
 #define __TFM_SERVICE_LIST_INC__
 
 #include "secure_fw/services/secure_storage/psa_manifest/tfm_secure_storage.h"
+#include "secure_fw/services/internal_trusted_storage/psa_manifest/tfm_internal_trusted_storage.h"
 #include "secure_fw/services/audit_logging/psa_manifest/tfm_audit_logging.h"
 #include "secure_fw/services/crypto/psa_manifest/tfm_crypto.h"
 #include "secure_fw/services/platform/psa_manifest/tfm_platform.h"
@@ -64,6 +65,44 @@
         TFM_SP_STORAGE_ID,
         TFM_SST_GET_SUPPORT_SIG,
         0x00000064,
+        true,
+        1,
+        TFM_VERSION_POLICY_STRICT
+},
+
+/******** TFM_SP_ITS ********/
+{
+        "TFM_ITS_SET",
+        TFM_SP_ITS_ID,
+        TFM_ITS_SET_SIG,
+        0x00000070,
+        true,
+        1,
+        TFM_VERSION_POLICY_STRICT
+},
+{
+        "TFM_ITS_GET",
+        TFM_SP_ITS_ID,
+        TFM_ITS_GET_SIG,
+        0x00000071,
+        true,
+        1,
+        TFM_VERSION_POLICY_STRICT
+},
+{
+        "TFM_ITS_GET_INFO",
+        TFM_SP_ITS_ID,
+        TFM_ITS_GET_INFO_SIG,
+        0x00000072,
+        true,
+        1,
+        TFM_VERSION_POLICY_STRICT
+},
+{
+        "TFM_ITS_REMOVE",
+        TFM_SP_ITS_ID,
+        TFM_ITS_REMOVE_SIG,
+        0x00000073,
         true,
         1,
         TFM_VERSION_POLICY_STRICT
