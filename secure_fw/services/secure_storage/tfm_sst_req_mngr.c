@@ -21,7 +21,7 @@
 #endif
 
 #ifndef TFM_PSA_API
-/*
+/**
  * \brief Indicates whether SST has been initialised.
  */
 static bool sst_is_init = false;
