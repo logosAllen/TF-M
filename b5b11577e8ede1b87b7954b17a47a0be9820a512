@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "abdc0a88_3aec0ea4",
+        "filename": "interface/include/psa/error.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-07-05T02:34:51Z",
+      "side": 1,
+      "message": "IN PSA FF, \"PSA_ERROR_H\" is provided as a reference example, which is different from TF-M. In TF-M, it always uses this type of macro like \"__XXXX__\", which needs \"__\" prefix and postfix. \nWe need to discuss it to see which model we should follow for all PSA header files.",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 19
+      },
+      "revId": "b5b11577e8ede1b87b7954b17a47a0be9820a512",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
