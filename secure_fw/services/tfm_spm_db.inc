@@ -17,6 +17,8 @@
 /**************************************************************************/
 #define TFM_PARTITION_TFM_SP_STORAGE_IRQ_COUNT 0
 
+#define TFM_PARTITION_TFM_SP_ITS_IRQ_COUNT 0
+
 #ifdef TFM_PARTITION_AUDIT_LOG
 #define TFM_PARTITION_TFM_SP_AUDIT_LOG_IRQ_COUNT 0
 #endif /* TFM_PARTITION_AUDIT_LOG */
@@ -57,6 +59,8 @@
 /** Declarations of partition init functions */
 /**************************************************************************/
 extern int32_t tfm_sst_req_mngr_init(void);
+
+extern int32_t tfm_its_req_mngr_init(void);
 
 #ifdef TFM_PARTITION_AUDIT_LOG
 extern int32_t audit_core_init(void);
@@ -107,6 +111,17 @@ REGION_DECLARE(Image$$, TFM_SP_STORAGE, _DATA$$ZI$$Base);
 REGION_DECLARE(Image$$, TFM_SP_STORAGE, _DATA$$ZI$$Limit);
 REGION_DECLARE(Image$$, TFM_SP_STORAGE, _STACK$$ZI$$Base);
 REGION_DECLARE(Image$$, TFM_SP_STORAGE, _STACK$$ZI$$Limit);
+
+REGION_DECLARE(Image$$, TFM_SP_ITS, $$Base);
+REGION_DECLARE(Image$$, TFM_SP_ITS, $$Limit);
+REGION_DECLARE(Image$$, TFM_SP_ITS, $$RO$$Base);
+REGION_DECLARE(Image$$, TFM_SP_ITS, $$RO$$Limit);
+REGION_DECLARE(Image$$, TFM_SP_ITS, _DATA$$RW$$Base);
+REGION_DECLARE(Image$$, TFM_SP_ITS, _DATA$$RW$$Limit);
+REGION_DECLARE(Image$$, TFM_SP_ITS, _DATA$$ZI$$Base);
+REGION_DECLARE(Image$$, TFM_SP_ITS, _DATA$$ZI$$Limit);
+REGION_DECLARE(Image$$, TFM_SP_ITS, _STACK$$ZI$$Base);
+REGION_DECLARE(Image$$, TFM_SP_ITS, _STACK$$ZI$$Limit);
 
 #ifdef TFM_PARTITION_AUDIT_LOG
 REGION_DECLARE(Image$$, TFM_SP_AUDIT_LOG, $$Base);
@@ -249,6 +264,13 @@ REGION_DECLARE(Image$$, TFM_IRQ_TEST_1, _STACK$$ZI$$Limit);
 static uint32_t ctx_stack_TFM_SP_STORAGE[
         (sizeof(struct interrupted_ctx_stack_frame_t) +
             (TFM_PARTITION_TFM_SP_STORAGE_IRQ_COUNT) * (
+                sizeof(struct interrupted_ctx_stack_frame_t) +
+                sizeof(struct handler_ctx_stack_frame_t)
+        )) / sizeof(uint32_t)];
+
+static uint32_t ctx_stack_TFM_SP_ITS[
+        (sizeof(struct interrupted_ctx_stack_frame_t) +
+            (TFM_PARTITION_TFM_SP_ITS_IRQ_COUNT) * (
                 sizeof(struct interrupted_ctx_stack_frame_t) +
                 sizeof(struct handler_ctx_stack_frame_t)
         )) / sizeof(uint32_t)];
@@ -402,6 +424,82 @@ struct spm_partition_desc_t partition_list [] =
             .zi_limit             = PART_REGION_ADDR(TFM_SP_STORAGE, _DATA$$ZI$$Limit),
             .stack_bottom         = PART_REGION_ADDR(TFM_SP_STORAGE, _STACK$$ZI$$Base),
             .stack_top            = PART_REGION_ADDR(TFM_SP_STORAGE, _STACK$$ZI$$Limit),
+        },
+#endif
+
+#ifdef TFM_PSA_API
+    /* sp_thrd */
+        .sp_thrd = {
+                .pfn              = NULL,
+                .param            = NULL,
+                .sp_base          = NULL,
+                .sp_top           = NULL,
+                .prior            = THRD_PRIOR_LOWEST,
+                .status           = THRD_STAT_INVALID,
+                .state_ctx        =
+                {
+                    .ctxb         = {0}, /* Fields are not detailed as they are architecture dependent*/
+                },
+                .next             = NULL,
+        },
+#endif /* defined(TFM_PSA_API) */
+    },
+
+    /* -----------------------------------------------------------------------*/
+    /* - Partition DB record for TFM_SP_ITS */
+    /* -----------------------------------------------------------------------*/
+    {
+    /* Static data */
+        {
+            .partition_id         = TFM_SP_ITS_ID,
+            .partition_flags      = SPM_PART_FLAG_IPC
+                                  | SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_APP_ROT
+                                  ,
+            .partition_priority   = TFM_PRIORITY(NORMAL),
+            .partition_init       = tfm_its_req_mngr_init,
+        },
+
+    /* Runtime data */
+        {
+            .partition_state      = SPM_PARTITION_STATE_UNINIT,
+            .caller_partition_idx = SPM_INVALID_PARTITION_IDX,
+            .caller_client_id     = TFM_INVALID_CLIENT_ID,
+            .share                = TFM_BUFFER_SHARE_DISABLE,
+#if TFM_LVL != 1
+            .stack_ptr            = PART_REGION_ADDR(TFM_SP_ITS, _STACK$$ZI$$Limit) -
+                                    sizeof(struct iovec_args_t),
+#else /* TFM_LVL != 1 */
+            .stack_ptr            = 0,
+#endif /* TFM_LVL != 1 */
+            .lr                   = 0,
+            .iovec_api            = TFM_SFN_API_IOVEC,
+            .iovec_args           =
+                {
+                    .in_vec       = {{0}},
+                    .in_len       = 0,
+                    .out_vec      = {{0}},
+                    .out_len      = 0,
+                },
+            .orig_outvec          = NULL,
+            .ctx_stack_ptr        = ctx_stack_TFM_SP_ITS,
+            .signal_mask          = 0,
+        },
+
+        .platform_data            = NULL,
+
+#if (TFM_LVL != 1) || defined(TFM_PSA_API)
+    /* memory_data */
+        .memory_data = {
+            .code_start           = PART_REGION_ADDR(TFM_SP_ITS, $$Base),
+            .code_limit           = PART_REGION_ADDR(TFM_SP_ITS, $$Limit),
+            .ro_start             = PART_REGION_ADDR(TFM_SP_ITS, $$RO$$Base),
+            .ro_limit             = PART_REGION_ADDR(TFM_SP_ITS, $$RO$$Limit),
+            .rw_start             = PART_REGION_ADDR(TFM_SP_ITS, _DATA$$RW$$Base),
+            .rw_limit             = PART_REGION_ADDR(TFM_SP_ITS, _DATA$$RW$$Limit),
+            .zi_start             = PART_REGION_ADDR(TFM_SP_ITS, _DATA$$ZI$$Base),
+            .zi_limit             = PART_REGION_ADDR(TFM_SP_ITS, _DATA$$ZI$$Limit),
+            .stack_bottom         = PART_REGION_ADDR(TFM_SP_ITS, _STACK$$ZI$$Base),
+            .stack_top            = PART_REGION_ADDR(TFM_SP_ITS, _STACK$$ZI$$Limit),
         },
 #endif
 
