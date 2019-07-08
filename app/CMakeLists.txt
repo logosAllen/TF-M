@@ -235,6 +235,9 @@ function(set_up_app_build)
 									POSTFIX  ${_MY_PARAMS_POSTFIX})
 	endif()
 
+	#Add MCUBOOT_IMAGE_NUMBER define to linker to resolve symbols in region_defs.h
+	embedded_set_target_link_defines(TARGET ${EXE_NAME} DEFINES "MCUBOOT_IMAGE_NUMBER=${MCUBOOT_IMAGE_NUMBER}")
+
 	if (NOT DEFINED TFM_PARTITION_TEST_CORE)
 		message(FATAL_ERROR "Incomplete build configuration: TFM_PARTITION_TEST_CORE is undefined. ")
 	elseif (TFM_PARTITION_TEST_CORE)

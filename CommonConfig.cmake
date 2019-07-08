@@ -240,6 +240,10 @@ if (NOT DEFINED TFM_NS_CLIENT_IDENTIFICATION)
 	set (TFM_NS_CLIENT_IDENTIFICATION ON)
 endif()
 
+# Add mandatory MCUBOOT_IMAGE_NUMBER definition to the compiler command line.
+# It is needed to preprocess the flash_layout.h file.
+add_definitions(-DMCUBOOT_IMAGE_NUMBER=${MCUBOOT_IMAGE_NUMBER})
+
 if (BL2)
 	if (${MCUBOOT_UPGRADE_STRATEGY} STREQUAL "NO_SWAP")
 		set(LINK_TO_BOTH_MEMORY_REGION ON)

@@ -199,7 +199,8 @@ function(set_up_secure_fw_build)
 		target_link_libraries(${EXE_NAME} tfm_platform)
 	endif()
 
-	embedded_set_target_link_defines(TARGET ${EXE_NAME} DEFINES "TFM_LVL=${TFM_LVL}")
+	#Add MCUBOOT_IMAGE_NUMBER define to linker to resolve symbols in region_defs.h
+	embedded_set_target_link_defines(TARGET ${EXE_NAME} DEFINES "TFM_LVL=${TFM_LVL}" "MCUBOOT_IMAGE_NUMBER=${MCUBOOT_IMAGE_NUMBER}")
 
 	if (TFM_PARTITION_AUDIT_LOG)
 		embedded_set_target_link_defines(TARGET ${EXE_NAME} DEFINES "TFM_PARTITION_AUDIT_LOG")

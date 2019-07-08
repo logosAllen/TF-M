@@ -182,6 +182,10 @@ else() #BL2 is True
         message(WARNING "RAM_LOADING upgrade strategy is mandatory on target '${TARGET_PLATFORM}'. Your choice was overriden.")
         set(MCUBOOT_UPGRADE_STRATEGY "RAM_LOADING")
     endif()
+    if (NOT (MCUBOOT_IMAGE_NUMBER EQUAL 1))
+        message(WARNING "The number of separately updateable images with the RAM_LOADING upgrade strategy can be only 1. Your choice was overriden.")
+        set(MCUBOOT_IMAGE_NUMBER 1)
+    endif()
 endif()
 
 if (BL2)

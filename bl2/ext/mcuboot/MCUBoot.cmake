@@ -86,7 +86,8 @@ function(mcuboot_create_boot_payload)
 	compiler_preprocess_file(SRC ${FILE_TO_PREPROCESS}
 							DST ${PREPROCESSED_FILE}
 							BEFORE_TARGET ${_MY_PARAMS_NS_BIN}
-							TARGET_PREFIX ${_MY_PARAMS_NS_BIN})
+							TARGET_PREFIX ${_MY_PARAMS_NS_BIN}
+							DEFINES "MCUBOOT_IMAGE_NUMBER=${MCUBOOT_IMAGE_NUMBER}")
 
 	add_custom_command(TARGET ${_MY_PARAMS_NS_BIN}
 						POST_BUILD
