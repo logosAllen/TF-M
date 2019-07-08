@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "151a779b_cae95779",
+        "filename": "bl2/ext/mcuboot/MCUBoot.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-08T18:26:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c39857be_b137dc8d",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 136
+      },
+      "revId": "7dcc078e72c8721f68c55ff0076312effa5d9fc2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e3fee94_4922956f",
         "filename": "bl2/ext/mcuboot/scripts/imgtool.py",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-06-21T14:38:01Z",
       "side": 1,
       "message": "Could you remove this print. It was left by accident here in previous commit.",
+      "range": {
+        "startLine": 114,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 69
+      },
+      "revId": "7dcc078e72c8721f68c55ff0076312effa5d9fc2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ffc4977e_8c69c152",
+        "filename": "bl2/ext/mcuboot/scripts/imgtool.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-08T18:26:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e3fee94_4922956f",
       "range": {
         "startLine": 114,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2edefc76_5f25fa0c",
+        "filename": "bl2/ext/mcuboot/scripts/macro_parser.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-08T18:26:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76ef73e1_e9543398",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 80
+      },
+      "revId": "7dcc078e72c8721f68c55ff0076312effa5d9fc2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "612650e0_52267fbe",
         "filename": "bl2/ext/mcuboot/scripts/macro_parser.py",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2019-06-21T14:38:01Z",
       "side": 1,
       "message": "please add example which kind of expressions are supported:\n(x + y)\n\nand writes about limitations:\n(x - (a + b))",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 40
+      },
+      "revId": "7dcc078e72c8721f68c55ff0076312effa5d9fc2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "354d145e_ba5ef864",
+        "filename": "bl2/ext/mcuboot/scripts/macro_parser.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-08T18:26:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "612650e0_52267fbe",
       "range": {
         "startLine": 14,
         "startChar": 0,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "b809f884_3f288ead",
+        "filename": "platform/ext/target/mps2/an519/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-08T18:26:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dc6f6d8_d422c8e0",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 3
+      },
+      "revId": "7dcc078e72c8721f68c55ff0076312effa5d9fc2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c46e2385_f9e93e70",
         "filename": "platform/ext/target/mps2/an521/partition/flash_layout.h",
         "patchSetId": 2
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "d1cb6aa6_92025309",
+        "filename": "platform/ext/target/mps2/an521/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-08T18:26:53Z",
+      "side": 1,
+      "message": "Done - in the latest patchset `FLASH_AREA_IMAGE` is not present.\nI hope this way there is no room for a misunderstanding about the FLASH_AREA_IMAGE.",
+      "parentUuid": "c46e2385_f9e93e70",
+      "range": {
+        "startLine": 47,
+        "startChar": 19,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "7dcc078e72c8721f68c55ff0076312effa5d9fc2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f1864167_5ceabd78",
         "filename": "platform/ext/target/musca_a/partition/flash_layout.h",
         "patchSetId": 2
@@ -151,6 +295,30 @@
       "writtenOn": "2019-06-20T17:45:49Z",
       "side": 1,
       "message": "This one should be in brackets, to be safe",
+      "range": {
+        "startLine": 125,
+        "startChar": 38,
+        "endLine": 125,
+        "endChar": 77
+      },
+      "revId": "7dcc078e72c8721f68c55ff0076312effa5d9fc2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e50cb3fe_6ea83925",
+        "filename": "platform/ext/target/musca_a/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-08T18:26:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1864167_5ceabd78",
       "range": {
         "startLine": 125,
         "startChar": 38,
