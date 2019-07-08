@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4582e673_8eac5197",
+        "filename": "bl2/ext/mcuboot/scripts/imgtool.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-08T18:26:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9246e9c_36a38ca2",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 80
+      },
+      "revId": "6875df02f51ab5dae6aef08d91fa8ce54f2a83f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3de0676e_59a77444",
         "filename": "platform/ext/target/mps2/an519/partition/flash_layout.h",
         "patchSetId": 3
@@ -95,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "2236d1bf_5b4e8a8c",
+        "filename": "platform/ext/target/mps3/an524/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-08T18:26:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "267ece7c_98db0870",
+      "revId": "6875df02f51ab5dae6aef08d91fa8ce54f2a83f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cbfc4b83_1504113b",
         "filename": "platform/ext/target/mps3/an524/partition/flash_layout.h",
         "patchSetId": 3
@@ -118,6 +160,30 @@
     },
     {
       "key": {
+        "uuid": "a990c194_c2a61428",
+        "filename": "platform/ext/target/mps3/an524/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-08T18:26:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbfc4b83_1504113b",
+      "range": {
+        "startLine": 93,
+        "startChar": 8,
+        "endLine": 93,
+        "endChar": 29
+      },
+      "revId": "6875df02f51ab5dae6aef08d91fa8ce54f2a83f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bce527cb_83cbddaf",
         "filename": "platform/ext/target/mps3/an524/partition/flash_layout.h",
         "patchSetId": 3
@@ -129,6 +195,30 @@
       "writtenOn": "2019-06-25T09:19:55Z",
       "side": 1,
       "message": "FLASH_SST_AREA_SIZE",
+      "range": {
+        "startLine": 95,
+        "startChar": 8,
+        "endLine": 95,
+        "endChar": 27
+      },
+      "revId": "6875df02f51ab5dae6aef08d91fa8ce54f2a83f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23f3d5cf_2ea0b506",
+        "filename": "platform/ext/target/mps3/an524/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-08T18:26:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bce527cb_83cbddaf",
       "range": {
         "startLine": 95,
         "startChar": 8,
@@ -236,6 +326,30 @@
     },
     {
       "key": {
+        "uuid": "fccc3ce2_5f0f6cd3",
+        "filename": "platform/ext/target/mps3/an524/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-08T18:26:53Z",
+      "side": 1,
+      "message": "Done - changed for all platforms",
+      "parentUuid": "5027ddf5_fba249ae",
+      "range": {
+        "startLine": 106,
+        "startChar": 40,
+        "endLine": 106,
+        "endChar": 62
+      },
+      "revId": "6875df02f51ab5dae6aef08d91fa8ce54f2a83f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3eab46e_55e212f3",
         "filename": "platform/ext/target/mps3/an524/partition/region_defs.h",
         "patchSetId": 3
@@ -264,6 +378,30 @@
       "writtenOn": "2019-06-25T13:20:19Z",
       "side": 1,
       "message": "The size of the scratch area should be 0, just like on Musca-A (Musca-B1 supports the NO_SWAP strategy only which doesn\u0027t need a scratch area for upgrading an image).",
+      "range": {
+        "startLine": 77,
+        "startChar": 40,
+        "endLine": 77,
+        "endChar": 64
+      },
+      "revId": "6875df02f51ab5dae6aef08d91fa8ce54f2a83f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c037ce46_2f3509f0",
+        "filename": "platform/ext/target/musca_b1/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-08T18:26:53Z",
+      "side": 1,
+      "message": "Done - in accordance with David\u0027s comment and with description in docs/user_guides/tfm_secure_boost.rst",
+      "parentUuid": "1fc09ce5_7a0af7a1",
       "range": {
         "startLine": 77,
         "startChar": 40,
