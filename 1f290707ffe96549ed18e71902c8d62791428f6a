@@ -1,0 +1,302 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ec43724_38ce6c33",
+        "filename": "platform/ext/target/psoc6/driver_ppu.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-08T10:16:28Z",
+      "side": 1,
+      "message": "6 types ?!\nSorry. An irrelevant question maybe. Do these diverse PPU types have different privileged or secure permissions?",
+      "range": {
+        "startLine": 26,
+        "startChar": 14,
+        "endLine": 26,
+        "endChar": 15
+      },
+      "revId": "1f290707ffe96549ed18e71902c8d62791428f6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9032053c_8389a1c6",
+        "filename": "platform/ext/target/psoc6/driver_ppu.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-08T10:16:28Z",
+      "side": 1,
+      "message": "Do we need #ifndef XXX #define XXX pair here? Will this header file be included multiple times?",
+      "revId": "1f290707ffe96549ed18e71902c8d62791428f6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11c19fe6_1cc9af18",
+        "filename": "platform/ext/target/psoc6/driver_smpu.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-08T10:16:28Z",
+      "side": 1,
+      "message": "Shall we try the dump message below? It may help save the above conversion function.\n```\nprintf(\"%s(SMPU %d)\" ...\",\n       __func__,\n       smpu_dev-\u003esmpu,\n       ...);\n```",
+      "range": {
+        "startLine": 80,
+        "startChar": 12,
+        "endLine": 80,
+        "endChar": 18
+      },
+      "revId": "1f290707ffe96549ed18e71902c8d62791428f6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "125f3677_dedd6e14",
+        "filename": "platform/ext/target/psoc6/driver_smpu.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-08T10:16:28Z",
+      "side": 1,
+      "message": "Not sure if a single line printf() is an exception of 80 characters rule. But it may save time cost if someone else concerns about this later when the whole patch is ready.",
+      "range": {
+        "startLine": 87,
+        "startChar": 80,
+        "endLine": 87,
+        "endChar": 99
+      },
+      "revId": "1f290707ffe96549ed18e71902c8d62791428f6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "405d670f_04df20a4",
+        "filename": "platform/ext/target/psoc6/driver_smpu.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-08T10:16:28Z",
+      "side": 1,
+      "message": "Shall we use LOG_MSG() instead of printf()?\nOtherwise, we might need to submit another patch to clear all the debug message.",
+      "range": {
+        "startLine": 87,
+        "startChar": 8,
+        "endLine": 87,
+        "endChar": 14
+      },
+      "revId": "1f290707ffe96549ed18e71902c8d62791428f6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39512bd5_1355f02c",
+        "filename": "platform/ext/target/psoc6/driver_smpu.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-08T10:16:28Z",
+      "side": 1,
+      "message": "Shall we move the `{` to the end of above line? It doesn\u0027t align with coding style above.",
+      "range": {
+        "startLine": 119,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 5
+      },
+      "revId": "1f290707ffe96549ed18e71902c8d62791428f6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df02b5a9_42228395",
+        "filename": "platform/ext/target/psoc6/driver_smpu.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-08T10:16:28Z",
+      "side": 1,
+      "message": "Shall we move the `{` to the end of above line? It doesn\u0027t align with coding style above.\nPlease also take a look at other `if`s in this function.",
+      "range": {
+        "startLine": 125,
+        "startChar": 8,
+        "endLine": 125,
+        "endChar": 9
+      },
+      "revId": "1f290707ffe96549ed18e71902c8d62791428f6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6bf3b98_750a4c3a",
+        "filename": "platform/ext/target/psoc6/driver_smpu.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-08T10:16:28Z",
+      "side": 1,
+      "message": "Over 80 characters.",
+      "range": {
+        "startLine": 127,
+        "startChar": 77,
+        "endLine": 127,
+        "endChar": 91
+      },
+      "revId": "1f290707ffe96549ed18e71902c8d62791428f6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d56831c_f1fa7fcf",
+        "filename": "platform/ext/target/psoc6/driver_smpu.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-08T10:16:28Z",
+      "side": 1,
+      "message": "Do we need #ifndef XXX #define XXX pair here? Will this header file be included multiple times?",
+      "revId": "1f290707ffe96549ed18e71902c8d62791428f6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "112fce9a_ef2baa7f",
+        "filename": "platform/ext/target/psoc6/pc_config.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-08T10:16:28Z",
+      "side": 1,
+      "message": "Do we need #ifndef ... here?",
+      "revId": "1f290707ffe96549ed18e71902c8d62791428f6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6d58f53_f1fe978e",
+        "filename": "platform/ext/target/psoc6/ppu_config.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-08T10:16:28Z",
+      "side": 1,
+      "message": "Not sure if #ifndef is necessary here.",
+      "revId": "1f290707ffe96549ed18e71902c8d62791428f6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fde11fbd_072946d3",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-08T10:16:28Z",
+      "side": 1,
+      "message": "According to current image size, 256KB is far from enough. :)\nThe flash layout is updated in flash_layout.h. The secure and non-secure binaries are both increased.",
+      "range": {
+        "startLine": 32,
+        "startChar": 18,
+        "endLine": 32,
+        "endChar": 36
+      },
+      "revId": "1f290707ffe96549ed18e71902c8d62791428f6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8581fe59_de348d91",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-08T10:16:28Z",
+      "side": 1,
+      "message": "Is this address hard-coded? Can we read the value from flash_layout.h/region_defs.h? Since the image size is increasing, the region address and size may vary time by time.\nAlternatively, if it sounds too much complex now, we can discuss about a temporary but stable flash layout which can support all test scenarios in current stage and hard-code such a fixed memory layout here. We can come back with a flexible implementation later after main milestones are achieved.",
+      "range": {
+        "startLine": 44,
+        "startChar": 24,
+        "endLine": 44,
+        "endChar": 48
+      },
+      "revId": "1f290707ffe96549ed18e71902c8d62791428f6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "477b2120_76c5f857",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-08T10:16:28Z",
+      "side": 1,
+      "message": "ditto.\nAll the addresses and sizes may be impacted.",
+      "range": {
+        "startLine": 55,
+        "startChar": 29,
+        "endLine": 55,
+        "endChar": 53
+      },
+      "revId": "1f290707ffe96549ed18e71902c8d62791428f6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
