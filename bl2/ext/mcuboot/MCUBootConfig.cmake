@@ -25,6 +25,23 @@ if (BL2)
 		endif()
 	endif()
 
+	if (NOT DEFINED MCUBOOT_IMAGE_NUMBER)
+		set(MCUBOOT_IMAGE_NUMBER 1 CACHE STRING "Configure the number of separately updateable firmware images")
+		message(STATUS "MCUBOOT_IMAGE_NUMBER was not defined, using default value: ${MCUBOOT_IMAGE_NUMBER}.")
+	else()
+		if (NOT (MCUBOOT_IMAGE_NUMBER EQUAL 1))
+			message(FATAL_ERROR "ERROR: MCUBoot currently supports the update of only one firmware image.")
+		endif()
+	endif()
+
+	if ((${MCUBOOT_UPGRADE_STRATEGY} STREQUAL "NO_SWAP" OR
+		 ${MCUBOOT_UPGRADE_STRATEGY} STREQUAL "RAM_LOADING") AND
+		NOT (MCUBOOT_IMAGE_NUMBER EQUAL 1))
+		message(WARNING "The number of separately updateable images with the NO_SWAP or the RAM_LOADING"
+			" upgrade strategy can be only 1. Your choice was overriden.")
+		set(MCUBOOT_IMAGE_NUMBER 1)
+	endif()
+
 	if (NOT DEFINED MCUBOOT_SIGNATURE_TYPE)
 		set(MCUBOOT_SIGNATURE_TYPE "RSA-3072")
 		message(STATUS "MCUBOOT_SIGNATURE_TYPE was not defined, using default value: ${MCUBOOT_SIGNATURE_TYPE}.")
@@ -34,6 +51,7 @@ if (BL2)
 		endif()
 	endif()
 else() #BL2 is turned off
+	set(MCUBOOT_IMAGE_NUMBER 1)
 	if (DEFINED MCUBOOT_UPGRADE_STRATEGY OR
 		DEFINED MCUBOOT_SIGNATURE_TYPE)
 		message(WARNING "Ignoring value of MCUBOOT_* variables as BL2 option is set to False.")
