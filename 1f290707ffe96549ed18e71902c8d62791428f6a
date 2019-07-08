@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1357b596_fbe1ff94",
+        "filename": "platform/ext/target/psoc6/driver_ppu.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-08T21:00:34Z",
+      "side": 1,
+      "message": "They\u0027re mostly very similar, but there are different functions in cy_prot.h for configuring them.",
+      "parentUuid": "6ec43724_38ce6c33",
+      "range": {
+        "startLine": 26,
+        "startChar": 14,
+        "endLine": 26,
+        "endChar": 15
+      },
+      "revId": "1f290707ffe96549ed18e71902c8d62791428f6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9032053c_8389a1c6",
         "filename": "platform/ext/target/psoc6/driver_ppu.h",
         "patchSetId": 8
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "830047b3_9b652eed",
+        "filename": "platform/ext/target/psoc6/driver_ppu.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-08T21:00:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9032053c_8389a1c6",
+      "revId": "1f290707ffe96549ed18e71902c8d62791428f6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11c19fe6_1cc9af18",
         "filename": "platform/ext/target/psoc6/driver_smpu.c",
         "patchSetId": 8
@@ -53,6 +95,30 @@
       "writtenOn": "2019-07-08T10:16:28Z",
       "side": 1,
       "message": "Shall we try the dump message below? It may help save the above conversion function.\n```\nprintf(\"%s(SMPU %d)\" ...\",\n       __func__,\n       smpu_dev-\u003esmpu,\n       ...);\n```",
+      "range": {
+        "startLine": 80,
+        "startChar": 12,
+        "endLine": 80,
+        "endChar": 18
+      },
+      "revId": "1f290707ffe96549ed18e71902c8d62791428f6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11900cc6_b80541c6",
+        "filename": "platform/ext/target/psoc6/driver_smpu.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-08T21:00:34Z",
+      "side": 1,
+      "message": "I did consider that, but then the user has to look up the mapping from SMPU base address to number.",
+      "parentUuid": "11c19fe6_1cc9af18",
       "range": {
         "startLine": 80,
         "startChar": 12,
@@ -135,6 +201,54 @@
     },
     {
       "key": {
+        "uuid": "abf41d75_288953cd",
+        "filename": "platform/ext/target/psoc6/driver_smpu.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-08T21:00:34Z",
+      "side": 1,
+      "message": "LOG_MSG only takes a string, and the additional info is very useful.\nI could do sprintf() followed by LOG_MSG(), but that seems needlessly obscure.",
+      "parentUuid": "405d670f_04df20a4",
+      "range": {
+        "startLine": 87,
+        "startChar": 8,
+        "endLine": 87,
+        "endChar": 14
+      },
+      "revId": "1f290707ffe96549ed18e71902c8d62791428f6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c04b836_ecc5677d",
+        "filename": "platform/ext/target/psoc6/driver_smpu.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-08T21:00:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b59a414_3f291d93",
+      "range": {
+        "startLine": 87,
+        "startChar": 80,
+        "endLine": 87,
+        "endChar": 99
+      },
+      "revId": "1f290707ffe96549ed18e71902c8d62791428f6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39512bd5_1355f02c",
         "filename": "platform/ext/target/psoc6/driver_smpu.c",
         "patchSetId": 8
@@ -155,6 +269,30 @@
       "revId": "1f290707ffe96549ed18e71902c8d62791428f6a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95baa912_1075398a",
+        "filename": "platform/ext/target/psoc6/driver_smpu.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-08T21:00:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39512bd5_1355f02c",
+      "range": {
+        "startLine": 119,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 5
+      },
+      "revId": "1f290707ffe96549ed18e71902c8d62791428f6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -181,6 +319,30 @@
     },
     {
       "key": {
+        "uuid": "5536d92e_7dc7575e",
+        "filename": "platform/ext/target/psoc6/driver_smpu.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-08T21:00:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df02b5a9_42228395",
+      "range": {
+        "startLine": 125,
+        "startChar": 8,
+        "endLine": 125,
+        "endChar": 9
+      },
+      "revId": "1f290707ffe96549ed18e71902c8d62791428f6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6bf3b98_750a4c3a",
         "filename": "platform/ext/target/psoc6/driver_smpu.c",
         "patchSetId": 8
@@ -204,6 +366,30 @@
     },
     {
       "key": {
+        "uuid": "81f4c11e_dc0b8583",
+        "filename": "platform/ext/target/psoc6/driver_smpu.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-08T21:00:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6bf3b98_750a4c3a",
+      "range": {
+        "startLine": 127,
+        "startChar": 77,
+        "endLine": 127,
+        "endChar": 91
+      },
+      "revId": "1f290707ffe96549ed18e71902c8d62791428f6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d56831c_f1fa7fcf",
         "filename": "platform/ext/target/psoc6/driver_smpu.h",
         "patchSetId": 8
@@ -218,6 +404,24 @@
       "revId": "1f290707ffe96549ed18e71902c8d62791428f6a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf7557ac_fa283662",
+        "filename": "platform/ext/target/psoc6/driver_smpu.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-08T21:00:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d56831c_f1fa7fcf",
+      "revId": "1f290707ffe96549ed18e71902c8d62791428f6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -238,6 +442,24 @@
     },
     {
       "key": {
+        "uuid": "47788f08_58af64d5",
+        "filename": "platform/ext/target/psoc6/pc_config.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-08T21:00:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "112fce9a_ef2baa7f",
+      "revId": "1f290707ffe96549ed18e71902c8d62791428f6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6d58f53_f1fe978e",
         "filename": "platform/ext/target/psoc6/ppu_config.h",
         "patchSetId": 8
@@ -252,6 +474,24 @@
       "revId": "1f290707ffe96549ed18e71902c8d62791428f6a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21da4006_44d06754",
+        "filename": "platform/ext/target/psoc6/ppu_config.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-08T21:00:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6d58f53_f1fe978e",
+      "revId": "1f290707ffe96549ed18e71902c8d62791428f6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -278,6 +518,30 @@
     },
     {
       "key": {
+        "uuid": "409eb8a7_1166ec5d",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-08T21:00:34Z",
+      "side": 1,
+      "message": "This is the first 256KB. SMPU6 is configured to start 256K into Flash and to cover the next 128KB, for a total of 384KB, which is enough to cover the BL2 and secure images.\n\nHaving said that, it would be clearer to have one SMPU cover the BL2 image (128KB and the other cover the S image (256KB).",
+      "parentUuid": "fde11fbd_072946d3",
+      "range": {
+        "startLine": 32,
+        "startChar": 18,
+        "endLine": 32,
+        "endChar": 36
+      },
+      "revId": "1f290707ffe96549ed18e71902c8d62791428f6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8581fe59_de348d91",
         "filename": "platform/ext/target/psoc6/smpu_config.h",
         "patchSetId": 8
@@ -289,6 +553,30 @@
       "writtenOn": "2019-07-08T10:16:28Z",
       "side": 1,
       "message": "Is this address hard-coded? Can we read the value from flash_layout.h/region_defs.h? Since the image size is increasing, the region address and size may vary time by time.\nAlternatively, if it sounds too much complex now, we can discuss about a temporary but stable flash layout which can support all test scenarios in current stage and hard-code such a fixed memory layout here. We can come back with a flexible implementation later after main milestones are achieved.",
+      "range": {
+        "startLine": 44,
+        "startChar": 24,
+        "endLine": 44,
+        "endChar": 48
+      },
+      "revId": "1f290707ffe96549ed18e71902c8d62791428f6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18d720ef_f73a4a8e",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-08T21:00:34Z",
+      "side": 1,
+      "message": "If I re-work the SMPU 6/7 configs to have one covering just the BL2 image and the other covering just the S image, I can use a value from flash_layout.h. But, that\u0027s going to be a bit misleading because it implies that if you change flash_layout.h then the resulting config here will be secure, which may well not be the case.\nIn general, a change in flash layout will necessitate manually updating the SMPU configurations (mostly because they have alignment requirements).",
+      "parentUuid": "8581fe59_de348d91",
       "range": {
         "startLine": 44,
         "startChar": 24,
