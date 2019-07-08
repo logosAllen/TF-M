@@ -58,21 +58,47 @@ The BL2 bootloader requires the following definitions:
 - ``FLASH_AREA_BL2_OFFSET`` - Defines the offset from the flash base address
   where the BL2 - MCUBOOT area starts.
 - ``FLASH_AREA_BL2_SIZE`` - Defines the size of the BL2 area.
-- ``FLASH_AREA_IMAGE_PRIMARY_OFFSET`` - Defines the offset from the flash base
-  address where the primary image area starts, which hosts the active firmware
-  image.
-- ``FLASH_AREA_IMAGE_PRIMARY_SIZE`` - Defines the size of the primary image
-  area.
-- ``FLASH_AREA_IMAGE_SECONDARY_OFFSET`` - Defines the offset from the flash base
-  address where the secondary image area starts, which is a placeholder for new
-  firmware images.
-- ``FLASH_AREA_IMAGE_SECONDARY_SIZE`` - Defines the size of the secondary image
-  area.
-- ``FLASH_AREA_IMAGE_SCRATCH_OFFSET`` - Defines the offset from the flash base
+- ``FLASH_AREA_SCRATCH_OFFSET`` - Defines the offset from the flash base
   address where the scratch area starts, which is used during image swapping.
-- ``FLASH_AREA_IMAGE_SCRATCH_SIZE`` - Defines the size of the scratch area. The
+- ``FLASH_AREA_SCRATCH_SIZE`` - Defines the size of the scratch area. The
   minimal size must be as the biggest sector size in the flash.
 - ``FLASH_DEV_NAME`` - Specifies the flash device used by BL2.
+
+The BL2 requires further definitions depending on the number of images, the
+meaning of these macros are also slightly different:
+
+- Required definitions in case of 1 image (S and NS images are concatenated
+  and handled together as one binary blob):
+
+    - ``FLASH_AREA_0_OFFSET`` - Defines the offset from the flash base address
+      where the primary image area starts, which hosts the active firmware
+      image.
+    - ``FLASH_AREA_0_SIZE`` - Defines the size of the primary image area.
+    - ``FLASH_AREA_2_OFFSET`` - Defines the offset from the flash base address
+      where the secondary image area starts, which is a placeholder for new
+      firmware images.
+    - ``FLASH_AREA_2_SIZE`` - Defines the size of the secondary image area.
+
+- Required definitions in case of 2 images (S and NS images are handled and
+  updated separately):
+
+    - ``FLASH_AREA_0_OFFSET`` - Defines the offset from the flash base address
+      where the primary image areas start, which host the active firmware
+      images. It is also the offset of the primary (active) secure image area.
+    - ``FLASH_AREA_0_SIZE`` - Defines the size of the primary secure image area.
+    - ``FLASH_AREA_1_OFFSET`` - Defines the offset from the flash base address
+      where the primary (active) non-secure image area starts.
+    - ``FLASH_AREA_1_SIZE`` - Defines the size of the primary non-secure image
+      area.
+    - ``FLASH_AREA_2_OFFSET`` - Defines the offset from the flash base address
+      where the secondary image areas start, which are placeholders for new
+      firmware images. It is also the offset of the secondary secure image area.
+    - ``FLASH_AREA_2_SIZE`` - Defines the size of the secondary secure image
+      area.
+    - ``FLASH_AREA_3_OFFSET`` - Defines the offset from the flash base address
+      where the secondary non-secure image area starts.
+    - ``FLASH_AREA_3_SIZE`` - Defines the size of the secondary non-secure image
+      area.
 
 Assemble tool
 ^^^^^^^^^^^^^
