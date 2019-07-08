@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0825e458_4bf89b4a",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-07-08T08:33:20Z",
+      "side": 1,
+      "message": "suite",
+      "range": {
+        "startLine": 432,
+        "startChar": 38,
+        "endLine": 432,
+        "endChar": 44
+      },
+      "revId": "e0cdded81f47aed4e8b2a869e3cea9dcc00a7cd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0eaa0a53_5a6b61d4",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-07-08T08:33:20Z",
+      "side": 1,
+      "message": "\"responsible for verifying the token signature and parsing the token to verify its encoding and the ...\"\n(\"for\" should be used when you are naming a task, instead of \"to\")",
+      "range": {
+        "startLine": 432,
+        "startChar": 48,
+        "endLine": 433,
+        "endChar": 25
+      },
+      "revId": "e0cdded81f47aed4e8b2a869e3cea9dcc00a7cd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae12526b_0080213b",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-07-08T08:33:20Z",
+      "side": 1,
+      "message": "I think \"When the user builds..\" or \"When one builds..\" might be better.",
+      "range": {
+        "startLine": 435,
+        "startChar": 30,
+        "endLine": 435,
+        "endChar": 46
+      },
+      "revId": "e0cdded81f47aed4e8b2a869e3cea9dcc00a7cd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fbcf7a89_88cf87f6",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-07-08T08:33:20Z",
+      "side": 1,
+      "message": "\" in the\"",
+      "range": {
+        "startLine": 437,
+        "startChar": 46,
+        "endLine": 437,
+        "endChar": 48
+      },
+      "revId": "e0cdded81f47aed4e8b2a869e3cea9dcc00a7cd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "496e4c9a_635f5c40",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-07-08T08:33:20Z",
+      "side": 1,
+      "message": "My suggestion would be: \"In this file there are two attributes for each each claim which are configurable (more details in the header file):\"",
+      "range": {
+        "startLine": 438,
+        "startChar": 68,
+        "endLine": 439,
+        "endChar": 73
+      },
+      "revId": "e0cdded81f47aed4e8b2a869e3cea9dcc00a7cd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff4eb354_0ad8e075",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-07-08T08:33:20Z",
+      "side": 1,
+      "message": "\"as\"",
+      "range": {
+        "startLine": 448,
+        "startChar": 61,
+        "endLine": 448,
+        "endChar": 65
+      },
+      "revId": "e0cdded81f47aed4e8b2a869e3cea9dcc00a7cd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb031630_a0f5d5fe",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-07-08T08:33:20Z",
+      "side": 1,
+      "message": "describe",
+      "range": {
+        "startLine": 449,
+        "startChar": 44,
+        "endLine": 449,
+        "endChar": 53
+      },
+      "revId": "e0cdded81f47aed4e8b2a869e3cea9dcc00a7cd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "866f56d2_27372b54",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-07-08T08:33:20Z",
+      "side": 1,
+      "message": "\"how to use\"",
+      "range": {
+        "startLine": 452,
+        "startChar": 4,
+        "endLine": 452,
+        "endChar": 7
+      },
+      "revId": "e0cdded81f47aed4e8b2a869e3cea9dcc00a7cd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2fdb9c9d_2ebfc06b",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-07-08T08:33:20Z",
+      "side": 1,
+      "message": "configurations (plural)",
+      "range": {
+        "startLine": 455,
+        "startChar": 64,
+        "endLine": 455,
+        "endChar": 77
+      },
+      "revId": "e0cdded81f47aed4e8b2a869e3cea9dcc00a7cd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
