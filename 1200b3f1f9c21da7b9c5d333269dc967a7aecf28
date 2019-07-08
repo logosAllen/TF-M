@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "9b69d940_18fa6f64",
+        "filename": "bl2/ext/mcuboot/MCUBoot.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-08T18:26:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc43dda3_eb40ce83",
+      "range": {
+        "startLine": 74,
+        "startChar": 1,
+        "endLine": 74,
+        "endChar": 2
+      },
+      "revId": "1200b3f1f9c21da7b9c5d333269dc967a7aecf28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "441ad2b2_eb95f7ff",
         "filename": "bl2/ext/mcuboot/MCUBoot.cmake",
         "patchSetId": 1
@@ -53,6 +77,30 @@
       "writtenOn": "2019-06-14T10:57:33Z",
       "side": 1,
       "message": "PREPROCESSED_FILE can be passed here, and all the required macros can be parsed from there: SIGN_BIN_SIZE, IMAGE_LOAD_ADDRESS , etc.\n\nPls add the missing macros to the preprocessed file)(IMAGE_LOAD_ADDRESS )",
+      "range": {
+        "startLine": 98,
+        "startChar": 18,
+        "endLine": 98,
+        "endChar": 31
+      },
+      "revId": "1200b3f1f9c21da7b9c5d333269dc967a7aecf28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e48ae697_1a2abb0e",
+        "filename": "bl2/ext/mcuboot/MCUBoot.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-08T18:26:53Z",
+      "side": 1,
+      "message": "Done - renamed this switch to --macros_preprocessed as the layout file is not needed anymore",
+      "parentUuid": "441ad2b2_eb95f7ff",
       "range": {
         "startLine": 98,
         "startChar": 18,
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "7b812d54_98a568f8",
+        "filename": "bl2/ext/mcuboot/MCUBoot.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-08T18:26:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9726a261_526e4dc1",
+      "range": {
+        "startLine": 104,
+        "startChar": 7,
+        "endLine": 104,
+        "endChar": 50
+      },
+      "revId": "1200b3f1f9c21da7b9c5d333269dc967a7aecf28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ae49d2b_6152f68d",
         "filename": "bl2/ext/mcuboot/scripts/imgtool.py",
         "patchSetId": 1
@@ -99,6 +171,30 @@
       "writtenOn": "2019-06-14T10:57:33Z",
       "side": 1,
       "message": "Please move this to a distinct file: macro_parser.py",
+      "range": {
+        "startLine": 26,
+        "startChar": 34,
+        "endLine": 26,
+        "endChar": 34
+      },
+      "revId": "1200b3f1f9c21da7b9c5d333269dc967a7aecf28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf228aaf_661b5a50",
+        "filename": "bl2/ext/mcuboot/scripts/imgtool.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-08T18:26:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ae49d2b_6152f68d",
       "range": {
         "startLine": 26,
         "startChar": 34,
@@ -134,6 +230,30 @@
     },
     {
       "key": {
+        "uuid": "009ad86a_6fbadd89",
+        "filename": "bl2/ext/mcuboot/scripts/imgtool.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-08T18:26:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eebfc3f_283e950a",
+      "range": {
+        "startLine": 40,
+        "startChar": 7,
+        "endLine": 46,
+        "endChar": 63
+      },
+      "revId": "1200b3f1f9c21da7b9c5d333269dc967a7aecf28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f841e13_59bbdeb7",
         "filename": "bl2/ext/mcuboot/scripts/imgtool.py",
         "patchSetId": 1
@@ -145,6 +265,30 @@
       "writtenOn": "2019-06-14T10:57:33Z",
       "side": 1,
       "message": "This code can be common function in macro_parser.py.  It can get as an input the preprocessed file and the regular expression then give back the value of the macro(evaluating nested macros).",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 22
+      },
+      "revId": "1200b3f1f9c21da7b9c5d333269dc967a7aecf28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f4ae84d_9a21876f",
+        "filename": "bl2/ext/mcuboot/scripts/imgtool.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-08T18:26:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f841e13_59bbdeb7",
       "range": {
         "startLine": 50,
         "startChar": 0,
@@ -204,6 +348,30 @@
     },
     {
       "key": {
+        "uuid": "e7462c29_905e9ffc",
+        "filename": "platform/ext/target/mps2/an519/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-08T18:26:53Z",
+      "side": 1,
+      "message": "Put it into brackets for the sake of consistency.",
+      "parentUuid": "352ed846_fa97d49a",
+      "range": {
+        "startLine": 50,
+        "startChar": 40,
+        "endLine": 50,
+        "endChar": 47
+      },
+      "revId": "1200b3f1f9c21da7b9c5d333269dc967a7aecf28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a6d32a3_3d7f0caf",
         "filename": "platform/ext/target/musca_a/partition/flash_layout.h",
         "patchSetId": 1
@@ -215,6 +383,30 @@
       "writtenOn": "2019-06-14T10:57:33Z",
       "side": 1,
       "message": "remove this hard coded value as well, derive from other macros, handle it in preprocessed file.",
+      "range": {
+        "startLine": 124,
+        "startChar": 37,
+        "endLine": 124,
+        "endChar": 48
+      },
+      "revId": "1200b3f1f9c21da7b9c5d333269dc967a7aecf28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d3bf610_48e7e3d1",
+        "filename": "platform/ext/target/musca_a/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-08T18:26:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a6d32a3_3d7f0caf",
       "range": {
         "startLine": 124,
         "startChar": 37,
