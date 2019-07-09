@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de97612d_532ede80",
+        "filename": "secure_fw/services/manifestfilename.template",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-07-09T10:04:41Z",
+      "side": 1,
+      "message": "Actually I missed this, could this be derived from the manifest_name as well? Then there would be no requirement for the short name to be the same as the manifest name",
+      "range": {
+        "startLine": 10,
+        "startChar": 30,
+        "endLine": 10,
+        "endChar": 40
+      },
+      "revId": "32219f410a268df26f8f172a679b263a061dbe69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
