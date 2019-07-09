@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bebbd546_3d48ffeb",
+        "filename": "platform/ext/target/psoc6/mailbox/platform_ns_mailbox.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-09T18:20:26Z",
+      "side": 1,
+      "message": "Good idea! Done",
+      "parentUuid": "07f97589_d10f061b",
+      "range": {
+        "startLine": 51,
+        "startChar": 44,
+        "endLine": 51,
+        "endChar": 64
+      },
+      "revId": "418217793f0b6aaba74a7878d98199e61979f2a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a4d3791_935d4c2f",
         "filename": "platform/ext/target/psoc6/mailbox/platform_ns_mailbox.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-07-09T06:06:49Z",
       "side": 1,
       "message": "Just minor suggestion. Does it sound more safe to return failure by default?\n```\nif (Cy_IPC_Sema_Init(...) \u003d\u003d CY_IPC_SEMA_SUCCESS) {\n    return PLATFORM_MAILBOX_SUCCESS;\n}\n\nreturn PLATFORM_MAILBOX_INIT_ERROR;\n```",
+      "range": {
+        "startLine": 53,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 36
+      },
+      "revId": "418217793f0b6aaba74a7878d98199e61979f2a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "712423cf_eb46872c",
+        "filename": "platform/ext/target/psoc6/mailbox/platform_ns_mailbox.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-09T18:20:26Z",
+      "side": 1,
+      "message": "Here, that would be fine, but I want to keep the symmetry with the SPE version.",
+      "parentUuid": "2a4d3791_935d4c2f",
       "range": {
         "startLine": 53,
         "startChar": 8,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "50a16306_f407ca43",
+        "filename": "platform/ext/target/psoc6/mailbox/platform_spe_mailbox.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-09T18:20:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed6643fb_2a57431c",
+      "revId": "418217793f0b6aaba74a7878d98199e61979f2a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98cb8b52_ff019b3b",
         "filename": "platform/ext/target/psoc6/mailbox/platform_spe_mailbox.c",
         "patchSetId": 2
@@ -76,6 +142,24 @@
       "writtenOn": "2019-07-09T06:06:49Z",
       "side": 1,
       "message": "Similarly, it may be more safe to return failure by default.",
+      "revId": "418217793f0b6aaba74a7878d98199e61979f2a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb5a4373_a50b40b9",
+        "filename": "platform/ext/target/psoc6/mailbox/platform_spe_mailbox.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-09T18:20:26Z",
+      "side": 1,
+      "message": "The problem is that then all the checks have to be nested. We\u0027re at two checks now, with that TODO representing another one (or maybe two).\n\nI think doing it this way makes for cleaner code. It\u0027s also a very common way to write low-level code, with early returns for errors and a final success if it gets all the way to the end.",
+      "parentUuid": "98cb8b52_ff019b3b",
       "revId": "418217793f0b6aaba74a7878d98199e61979f2a1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
