@@ -22,6 +22,30 @@
       "revId": "8978aa8355d81f997a2743010eb4a7c5688d1899",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3b11825_15128bef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-09T02:45:08Z",
+      "side": 1,
+      "message": "The issue may already exist before this commit. But we always use ConfigCoreIPC config which requires less code compared with ConfigRegressionIPC currently in use.\nHmmm, it looks like this notice should not be put here. I will delete it to avoid confusion.",
+      "parentUuid": "f8161ef0_29539dbe",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 32
+      },
+      "revId": "8978aa8355d81f997a2743010eb4a7c5688d1899",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
