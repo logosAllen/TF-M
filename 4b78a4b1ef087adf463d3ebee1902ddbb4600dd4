@@ -22,6 +22,53 @@
       "revId": "4b78a4b1ef087adf463d3ebee1902ddbb4600dd4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3c9c4a2_473e540a",
+        "filename": "bl2/ext/mcuboot/MCUBoot.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-09T13:53:59Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "ced6b5b1_e328b607",
+      "range": {
+        "startLine": 103,
+        "startChar": 7,
+        "endLine": 103,
+        "endChar": 30
+      },
+      "revId": "4b78a4b1ef087adf463d3ebee1902ddbb4600dd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "acaa4052_245ef695",
+        "filename": "platform/ext/Mps2AN519.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-09T13:53:59Z",
+      "side": 0,
+      "message": "add back this line in all identical files as this modification is moved to another change.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 36
+      },
+      "revId": "4b78a4b1ef087adf463d3ebee1902ddbb4600dd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }

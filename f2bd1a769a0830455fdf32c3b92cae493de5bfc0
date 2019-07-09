@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "fce5ca8b_5a58e531",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-09T13:53:59Z",
+      "side": 1,
+      "message": "Handled in another change, so remove it.",
+      "range": {
+        "startLine": 10,
+        "startChar": 14,
+        "endLine": 11,
+        "endChar": 24
+      },
+      "revId": "f2bd1a769a0830455fdf32c3b92cae493de5bfc0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe14c05a_cf7ad87e",
         "filename": "bl2/ext/mcuboot/MCUBoot.cmake",
         "patchSetId": 4
@@ -13,6 +36,30 @@
       "writtenOn": "2019-07-05T07:33:04Z",
       "side": 1,
       "message": "please move this to flash_layout.h and rename SIGN_BIN_SIZE to CONCATENATED_BIN_SIZE",
+      "range": {
+        "startLine": 78,
+        "startChar": 6,
+        "endLine": 78,
+        "endChar": 78
+      },
+      "revId": "f2bd1a769a0830455fdf32c3b92cae493de5bfc0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "18d7607c_68866378",
+        "filename": "bl2/ext/mcuboot/MCUBoot.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-09T13:53:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe14c05a_cf7ad87e",
       "range": {
         "startLine": 78,
         "startChar": 6,
@@ -48,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "3302253e_1fffc553",
+        "filename": "bl2/ext/mcuboot/MCUBoot.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-09T13:53:59Z",
+      "side": 1,
+      "message": "Please correct me if I am wrong though as this line is already part of the base, it might not should be reverted.",
+      "parentUuid": "97ba04e4_56b0f37d",
+      "range": {
+        "startLine": 95,
+        "startChar": 6,
+        "endLine": 95,
+        "endChar": 40
+      },
+      "revId": "f2bd1a769a0830455fdf32c3b92cae493de5bfc0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25a01aa1_e33b8f60",
         "filename": "bl2/ext/mcuboot/MCUBoot.cmake",
         "patchSetId": 4
@@ -59,6 +130,30 @@
       "writtenOn": "2019-07-05T07:33:04Z",
       "side": 1,
       "message": "This is not strictly related to the scope of the change. Please move these to a separate change.",
+      "range": {
+        "startLine": 103,
+        "startChar": 8,
+        "endLine": 103,
+        "endChar": 37
+      },
+      "revId": "f2bd1a769a0830455fdf32c3b92cae493de5bfc0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eccab348_eb6a1cf9",
+        "filename": "bl2/ext/mcuboot/MCUBoot.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-09T13:53:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25a01aa1_e33b8f60",
       "range": {
         "startLine": 103,
         "startChar": 8,
@@ -88,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "f0dbcf1f_7be9baff",
+        "filename": "bl2/ext/mcuboot/scripts/assemble.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-09T13:53:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15db4681_df2bbeb3",
+      "revId": "f2bd1a769a0830455fdf32c3b92cae493de5bfc0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e031d6ab_cddd0b21",
         "filename": "bl2/ext/mcuboot/scripts/imgtool.py",
         "patchSetId": 4
@@ -105,6 +218,24 @@
     },
     {
       "key": {
+        "uuid": "a75ea5c8_24b5b4b4",
+        "filename": "bl2/ext/mcuboot/scripts/imgtool.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-09T13:53:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e031d6ab_cddd0b21",
+      "revId": "f2bd1a769a0830455fdf32c3b92cae493de5bfc0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9a2db55_3a36c4c0",
         "filename": "bl2/ext/mcuboot/scripts/macro_parser.py",
         "patchSetId": 4
@@ -116,6 +247,24 @@
       "writtenOn": "2019-07-05T07:33:04Z",
       "side": 1,
       "message": "These modifications are not strictly related to the scope of the change. Please move these to a separate change.",
+      "revId": "f2bd1a769a0830455fdf32c3b92cae493de5bfc0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2c45f38_e999590b",
+        "filename": "bl2/ext/mcuboot/scripts/macro_parser.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-09T13:53:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9a2db55_3a36c4c0",
       "revId": "f2bd1a769a0830455fdf32c3b92cae493de5bfc0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
@@ -145,6 +294,30 @@
     },
     {
       "key": {
+        "uuid": "23e28e9c_d5231673",
+        "filename": "platform/ext/target/mps2/an519/partition/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-09T13:53:59Z",
+      "side": 1,
+      "message": "All four of these are explicitly used by assemble.py. Can you please tell how would you like to highlight this?",
+      "parentUuid": "785b14a2_0cffd4a7",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 63
+      },
+      "revId": "f2bd1a769a0830455fdf32c3b92cae493de5bfc0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9e914f8_3f7b95ff",
         "filename": "platform/ext/target/musca_a/partition/flash_layout.h",
         "patchSetId": 4
@@ -156,6 +329,30 @@
       "writtenOn": "2019-07-05T07:33:04Z",
       "side": 1,
       "message": "Please move these a bit down after IMAGE_LOAD_ADDRESS",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 52
+      },
+      "revId": "f2bd1a769a0830455fdf32c3b92cae493de5bfc0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "796f337b_4646c5ad",
+        "filename": "platform/ext/target/musca_a/partition/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-09T13:53:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9e914f8_3f7b95ff",
       "range": {
         "startLine": 115,
         "startChar": 0,
