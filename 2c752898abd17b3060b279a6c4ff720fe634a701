@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "f383c347_d74798a8",
+        "filename": "app/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-07-09T05:20:36Z",
+      "side": 1,
+      "message": "Ok, can you pls add a task to capture this work?",
+      "parentUuid": "bff709a4_f364ab37",
+      "range": {
+        "startLine": 122,
+        "startChar": 78,
+        "endLine": 122,
+        "endChar": 96
+      },
+      "revId": "2c752898abd17b3060b279a6c4ff720fe634a701",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1010f19_0bfdda1d",
         "filename": "docs/user_guides/tfm_build_instruction.rst",
         "patchSetId": 5
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "I would avoid listing the requirements of git-lfs in the TF-M requirements section. I added this note here as this is a step that wasn\u0027t present for CMSIS 5.2, but I wouldn\u0027t list git-lfs as a TF-M requirements. It is a CMSIS_5 requirement, and for more details on CMSIS_5 requirements we reming to the CMSIS_5 repo.",
       "parentUuid": "b1010f19_0bfdda1d",
+      "range": {
+        "startLine": 89,
+        "startChar": 25,
+        "endLine": 89,
+        "endChar": 32
+      },
+      "revId": "2c752898abd17b3060b279a6c4ff720fe634a701",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9e1b7a3_98406e9d",
+        "filename": "docs/user_guides/tfm_build_instruction.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-07-09T05:20:36Z",
+      "side": 1,
+      "message": "Ok. I suggest rephrasing this. I.e.:\n\"Be aware that CMSIS 5.5 started using git-lfs and the clonong process has chnged. For details please refer to the CMSIS_5 documentation.\"\nThis way it is more obvious that this is just a hint and we are not trying to document the process.",
+      "parentUuid": "75d0ad2f_4e3bf0a6",
       "range": {
         "startLine": 89,
         "startChar": 25,
