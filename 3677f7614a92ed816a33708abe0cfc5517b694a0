@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f932b8ce_5de4e7f2",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 18
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-10T06:38:52Z",
+      "side": 1,
+      "message": "Should be `OR` here.",
+      "range": {
+        "startLine": 278,
+        "startChar": 41,
+        "endLine": 278,
+        "endChar": 44
+      },
+      "revId": "3677f7614a92ed816a33708abe0cfc5517b694a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
