@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "3af3684c_a4b5a785",
+        "filename": "docs/design_docs/drafts/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2019-07-10T10:12:25Z",
+      "side": 1,
+      "message": "It should be mandatory. It\u0027s useless if it\u0027s just a suggestion. The point of making it mandatory is that services can rely on it. It\u0027s a lot easier for a service to wipe its sensitive data if it can just call `free`. If the platform doesn\u0027t do the wiping, the service needs to remember the size of the memory block (so this cannot be resolved with a wrapper around `free`), and cannot call `realloc` (because there\u0027s no way to wipe the old location if `realloc` moves to a new location).\n\nThe point is not to prevent other partitions from accessing the data: that\u0027s covered by memory isolation. The point is to prevent code running in that partition from accessing the data later, for example after a buffer overrun or a use-after-free.\n\nWiping on free has a small performance penalty, but the security benefit is significant, and it can\u0027t be done in the application without major effort and limitations. This is why any platform meant for security should do it.",
+      "parentUuid": "2acfc451_40aa9e0d",
+      "revId": "760211e80ae7d7e56f8aef3a7f10dbb4d3982085",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae72bb98_835fecd2",
         "filename": "docs/design_docs/drafts/tfm_secure_partition_runtime_library.rst",
         "patchSetId": 2
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "The basic idea is, for a caller he just calls \u0027p \u003d malloc(s)\u0027 in the source, but actually, we need to forward the calling into p \u003d malloc_impl(s, THIS_HEAP_INSTANCE).\nIt is not a variadic case, because the user does not provide THIS_HEAP_INSTANCE explicitly while calling malloc_impl -- and he thinks he is not calling malloc_impl but malloc.",
       "parentUuid": "ae72bb98_835fecd2",
+      "revId": "760211e80ae7d7e56f8aef3a7f10dbb4d3982085",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edb417ad_e9ce2ca5",
+        "filename": "docs/design_docs/drafts/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2019-07-10T10:12:25Z",
+      "side": 1,
+      "message": "Yes, but you\u0027ll also need to do the same for `realloc` at least, and `realloc` takes two arguments.",
+      "parentUuid": "e9e51858_50fb8028",
       "revId": "760211e80ae7d7e56f8aef3a7f10dbb4d3982085",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
