@@ -19,7 +19,6 @@
 #include "tfm_message_queue.h"
 #include "tfm_list.h"
 #include "tfm_pools.h"
-#include "tfm_spm.h"
 #include "tfm_thread.h"
 #include "region_defs.h"
 #include "tfm_nspm.h"
@@ -30,6 +29,7 @@ extern struct spm_partition_db_t g_spm_partition_db;
 
 /* Extern secure lock variable */
 extern int32_t tfm_secure_lock;
+
 /* Pools */
 TFM_POOL_DECLARE(conn_handle_pool, sizeof(struct tfm_conn_handle_t),
                  TFM_CONN_HANDLE_MAX_NUM);
@@ -68,7 +68,7 @@ psa_handle_t tfm_spm_create_conn_handle(struct tfm_spm_service_t *service)
 
 static struct tfm_conn_handle_t *
     tfm_spm_find_conn_handle_node(struct tfm_spm_service_t *service,
-                              psa_handle_t conn_handle)
+                                  psa_handle_t conn_handle)
 {
     struct tfm_conn_handle_t *handle_node;
     struct tfm_list_node_t *node, *head;
@@ -155,7 +155,7 @@ tfm_spm_get_service_by_signal(struct spm_partition_desc_t *partition,
 
     TFM_ASSERT(partition);
 
-    if (tfm_list_is_empty(&partition->runtime_data.service_list)) {
+    if (tfm_list_is_empty(&(partition->runtime_data.service_list))) {
         tfm_panic();
     }
 
@@ -179,17 +179,17 @@ struct tfm_spm_service_t *tfm_spm_get_service_by_sid(uint32_t sid)
     for (i = 0; i < g_spm_partition_db.partition_count; i++) {
         partition = &g_spm_partition_db.partitions[i];
         /* Skip partition without IPC flag */
-        if ((tfm_spm_partition_get_flags(
-                partition->static_data.index) &
-                SPM_PART_FLAG_IPC) == 0) {
+        partition = &g_spm_partition_db.partitions[i];
+        if ((tfm_spm_partition_get_flags(partition->static_data.index) &
+                                         SPM_PART_FLAG_IPC) == 0) {
             continue;
         }
 
-        if (tfm_list_is_empty(&partition->runtime_data.service_list)) {
+        if (tfm_list_is_empty(&(partition->runtime_data.service_list))) {
             continue;
         }
 
-        head = &partition->runtime_data.service_list;
+        head = &(partition->runtime_data.service_list);
         TFM_LIST_FOR_EACH(node, head) {
             service = TFM_GET_CONTAINER_PTR(node, struct tfm_spm_service_t,
                                             list);
@@ -209,22 +209,22 @@ struct tfm_spm_service_t *
     struct tfm_list_node_t *service_node, *service_head;
     struct tfm_list_node_t *handle_node, *handle_head;
     struct tfm_spm_service_t *service;
-    struct spm_partition_desc_t *partition;
+    struct spm_partition_desc_t *partition = NULL;
 
     for (i = 0; i < g_spm_partition_db.partition_count; i++) {
         partition = &g_spm_partition_db.partitions[i];
         /* Skip partition without IPC flag */
-        if ((tfm_spm_partition_get_flags(
-                partition->static_data.index) &
-                SPM_PART_FLAG_IPC) == 0) {
+        partition = &g_spm_partition_db.partitions[i];
+        if ((tfm_spm_partition_get_flags(partition->static_data.index) &
+                                         SPM_PART_FLAG_IPC) == 0) {
             continue;
         }
 
-        if (tfm_list_is_empty(&partition->runtime_data.service_list)) {
+        if (tfm_list_is_empty(&(partition->runtime_data.service_list))) {
             continue;
         }
 
-        service_head = &partition->runtime_data.service_list;
+        service_head = &(partition->runtime_data.service_list);
         TFM_LIST_FOR_EACH(service_node, service_head) {
             service = TFM_GET_CONTAINER_PTR(service_node,
                                             struct tfm_spm_service_t, list);
@@ -516,8 +516,8 @@ void tfm_spm_init(void)
         partition->static_data.partition_id =
             tfm_spm_partition_get_partition_id(i);
 
-        tfm_event_init(&partition->runtime_data.signal_evnt);
-        tfm_list_init(&partition->runtime_data.service_list);
+        tfm_event_init(&(partition->runtime_data.signal_evnt));
+        tfm_list_init(&(partition->runtime_data.service_list));
 
         pth = tfm_spm_partition_get_thread_info_ext(i);
         if (!pth) {

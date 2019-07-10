@@ -222,7 +222,6 @@ void tfm_spm_partition_push_interrupted_ctx(uint32_t partition_idx)
 #endif
     runtime_data->ctx_stack_ptr +=
             sizeof(struct interrupted_ctx_stack_frame_t) / sizeof(uint32_t);
-
 }
 
 void tfm_spm_partition_pop_interrupted_ctx(uint32_t partition_idx)
@@ -268,14 +267,13 @@ void tfm_spm_partition_pop_handler_ctx(uint32_t partition_idx)
             sizeof(struct handler_ctx_stack_frame_t) / sizeof(uint32_t);
 
     stack_frame = (struct handler_ctx_stack_frame_t *)
-                  runtime_data->ctx_stack_ptr;
+                   runtime_data->ctx_stack_ptr;
 
     tfm_spm_partition_set_state(partition_idx, stack_frame->partition_state);
     stack_frame->partition_state = 0;
     tfm_spm_partition_set_caller_partition_idx(
-                              partition_idx, stack_frame->caller_partition_idx);
+                            partition_idx, stack_frame->caller_partition_idx);
     stack_frame->caller_partition_idx = 0;
-
 }
 
 #endif /* !defined(TFM_PSA_API) */
