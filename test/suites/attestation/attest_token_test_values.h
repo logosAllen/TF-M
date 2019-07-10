@@ -196,7 +196,15 @@
 #define TOKEN_TEST_REQUIRED_NUM_SWC 0
 
 /* Text string */
+
+
+#ifdef TFM_SEGREGATE
+#define TOKEN_TEST_VALUE_SWC1_MEASUREMENT_TYPE_S "SPE"
+#define TOKEN_TEST_VALUE_SWC1_MEASUREMENT_TYPE_NS "NSPE"
+#else
 #define TOKEN_TEST_VALUE_SWC1_MEASUREMENT_TYPE "NSPE_SPE"
+#endif
+
 #define TOKEN_TEST_REQUIRE_SWC1_MEASUREMENT_TYPE false /* Optional field */
 
 /* Disable check of measurement value */
@@ -303,6 +311,9 @@
 /* Attest token maximum size, there are also platform dependent values
  * defined in region_defs.h
  */
+#ifdef TFM_SEGREGATE
+#define ATTEST_TOKEN_MAX_SIZE  0x320
+#else
 #define ATTEST_TOKEN_MAX_SIZE  0x200
-
+#endif
 #endif /* __ATTEST_TOKEN_TEST_VALUES_H__ */

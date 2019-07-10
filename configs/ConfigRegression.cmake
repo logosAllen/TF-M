@@ -40,4 +40,8 @@ set (PSA_API_TEST False)
 # TF-M isolation level: 1..3
 set (TFM_LVL 1)
 
+if(NOT DEFINED TFM_SEGREGATE)
+	set(TFM_SEGREGATE True)
+endif()
+
 include ("${TFM_ROOT_DIR}/CommonConfig.cmake")

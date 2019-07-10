@@ -64,6 +64,36 @@
 #define FLASH_AREA_BL2_OFFSET           (0x0)
 #define FLASH_AREA_BL2_SIZE             (FLASH_PARTITION_SIZE)
 
+#ifdef TFM_SEGREGATE
+#define FLASH_AREA_IMAGE_0_S_OFFSET       (0x080000)
+#define FLASH_AREA_IMAGE_0_S_SIZE         (FLASH_PARTITION_SIZE)
+#define FLASH_AREA_IMAGE_0_NS_OFFSET       (0x100000)
+#define FLASH_AREA_IMAGE_0_NS_SIZE         (FLASH_PARTITION_SIZE)
+
+#define FLASH_AREA_IMAGE_1_S_OFFSET       (0x180000)
+#define FLASH_AREA_IMAGE_1_S_SIZE         (FLASH_PARTITION_SIZE)
+#define FLASH_AREA_IMAGE_1_NS_OFFSET       (0x200000)
+#define FLASH_AREA_IMAGE_1_NS_SIZE         (FLASH_PARTITION_SIZE)
+
+#define FLASH_AREA_IMAGE_SCRATCH_S_OFFSET (0x280000)
+#define FLASH_AREA_IMAGE_SCRATCH_S_SIZE   (FLASH_PARTITION_SIZE)
+#define FLASH_AREA_IMAGE_SCRATCH_NS_OFFSET (0x300000)
+#define FLASH_AREA_IMAGE_SCRATCH_NS_SIZE   (FLASH_PARTITION_SIZE)
+
+/* Maximum number of status entries supported by the bootloader. */
+#define BOOT_STATUS_MAX_ENTRIES_S         ((FLASH_AREA_IMAGE_0_S_SIZE) / \
+                                         FLASH_AREA_IMAGE_SCRATCH_S_SIZE)
+#define BOOT_STATUS_MAX_ENTRIES_NS         ((FLASH_AREA_IMAGE_0_NS_SIZE) / \
+                                         FLASH_AREA_IMAGE_SCRATCH_NS_SIZE)
+
+/** Maximum number of image sectors supported by the bootloader. */
+#define BOOT_MAX_IMG_SECTORS_S            ((FLASH_AREA_IMAGE_0_S_SIZE) / \
+                                         FLASH_AREA_IMAGE_SECTOR_SIZE)
+#define BOOT_MAX_IMG_SECTORS_NS            ((FLASH_AREA_IMAGE_0_NS_SIZE) / \
+                                         FLASH_AREA_IMAGE_SECTOR_SIZE)
+                                         
+#else		/*TFM_SEGREGATE*/
+
 #define FLASH_AREA_IMAGE_0_OFFSET       (0x080000)
 #define FLASH_AREA_IMAGE_0_SIZE         (2 * FLASH_PARTITION_SIZE)
 
@@ -80,12 +110,13 @@
 /** Maximum number of image sectors supported by the bootloader. */
 #define BOOT_MAX_IMG_SECTORS            ((2 * FLASH_PARTITION_SIZE) / \
                                          FLASH_AREA_IMAGE_SECTOR_SIZE)
+#endif  /* TFM_SEGREGATE */
 
 #define FLASH_SST_AREA_OFFSET           (0x380000)
 #define FLASH_SST_AREA_SIZE             (0x5000)   /* 20 KB */
 
 #define FLASH_NV_COUNTERS_AREA_OFFSET   (0x385000)
-#define FLASH_NV_COUNTERS_AREA_SIZE     (0x14)     /* 20 Bytes */
+#define FLASH_NV_COUNTERS_AREA_SIZE     (0x18)     /* 24 Bytes */
 
 /* Offset and size definition in flash area, used by assemble.py */
 #define SECURE_IMAGE_OFFSET             0x0

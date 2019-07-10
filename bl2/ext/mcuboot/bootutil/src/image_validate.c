@@ -319,7 +319,7 @@ bootutil_get_img_security_cnt(struct image_header *hdr,
 int
 bootutil_img_validate(struct image_header *hdr, const struct flash_area *fap,
                       uint8_t *tmp_buf, uint32_t tmp_buf_sz,
-                      uint8_t *seed, int seed_len, uint8_t *out_hash)
+                      uint8_t *seed, int seed_len, uint8_t *out_hash, int slot)
 {
     uint32_t off;
     uint32_t end;
@@ -440,7 +440,8 @@ bootutil_img_validate(struct image_header *hdr, const struct flash_area *fap,
                 return rc;
             }
 
-            rc = boot_nv_security_counter_get(0, &security_cnt);
+            slot = (slot%2);
+            rc = boot_nv_security_counter_get(slot, &security_cnt);
             if (rc) {
                 return rc;
             }
