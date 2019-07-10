@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cf49fa1_e2fbea51",
+        "filename": "secure_fw/core/ipc/tfm_spe_mailbox.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-10T16:28:01Z",
+      "side": 1,
+      "message": "Not sure why this initial value is added - doesn\u0027t it always get overwritten at line 235 before being read at line 249 or 256? In which case this value is never used...",
+      "range": {
+        "startLine": 182,
+        "startChar": 23,
+        "endLine": 182,
+        "endChar": 42
+      },
+      "revId": "c9891a2c4b05e0e4086fb8d6de4fa057e4c4fc28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
