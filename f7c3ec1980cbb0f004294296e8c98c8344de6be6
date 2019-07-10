@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d509377c_bcb4f2e8",
+        "filename": "bl2/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-10T17:15:13Z",
+      "side": 1,
+      "message": "typo \"sepcific\"",
+      "range": {
+        "startLine": 58,
+        "startChar": 14,
+        "endLine": 58,
+        "endChar": 23
+      },
+      "revId": "f7c3ec1980cbb0f004294296e8c98c8344de6be6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a684ee8_713f9629",
+        "filename": "cmake/Common/MultiCore.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-10T17:15:13Z",
+      "side": 1,
+      "message": "Either \"So far\" or yet\" :-)\nMaybe \"Other CPU types are not yet supported\" ?",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 47
+      },
+      "revId": "f7c3ec1980cbb0f004294296e8c98c8344de6be6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33309f90_47929e42",
+        "filename": "cmake/Common/MultiCore.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-10T17:15:13Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 47
+      },
+      "revId": "f7c3ec1980cbb0f004294296e8c98c8344de6be6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
