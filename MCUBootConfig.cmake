@@ -49,15 +49,27 @@ if (BL2)
 	endif()
 else() #BL2 is turned off
 	set(MCUBOOT_IMAGE_NUMBER 1)
+
 	if (DEFINED MCUBOOT_UPGRADE_STRATEGY OR
 		DEFINED MCUBOOT_SIGNATURE_TYPE)
 		message(WARNING "Ignoring value of MCUBOOT_* variables as BL2 option is set to False.")
 		unset(MCUBOOT_UPGRADE_STRATEGY)
 		unset(MCUBOOT_SIGNATURE_TYPE)
 	endif()
-
-	if (DEFINED SECURITY_COUNTER)
-		message(WARNING "Ignoring value of SECURITY_COUNTER variable as BL2 option is set to False.")
+	if (DEFINED SECURITY_COUNTER OR
+		DEFINED SECURITY_COUNTER_S OR
+		DEFINED SECURITY_COUNTER_NS)
+		message(WARNING "Ignoring value of SECURITY_COUNTER and/or SECURITY_COUNTER_* variables as BL2 option is set to False.")
 		unset(SECURITY_COUNTER)
+		unset(SECURITY_COUNTER_S)
+		unset(SECURITY_COUNTER_NS)
+	endif()
+	if (DEFINED IMAGE_VERSION OR
+		DEFINED IMAGE_VERSION_S OR
+		DEFINED IMAGE_VERSION_NS)
+		message(WARNING "Ignoring value of IMAGE_VERSION and/or IMAGE_VERSION_* variables as BL2 option is set to False.")
+		unset(IMAGE_VERSION)
+		unset(IMAGE_VERSION_S)
+		unset(IMAGE_VERSION_NS)
 	endif()
 endif()
