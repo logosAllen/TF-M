@@ -38,7 +38,7 @@ struct spm_partition_db_t {
         data.partition_priority = TFM_PRIORITY(priority);                     \
     } while (0)
 
-#if (TFM_LVL == 1) && !defined(TFM_PSA_API)
+#ifndef TFM_PSA_API
 #define PARTITION_INIT_MEMORY_DATA(data, partition)
 #else
 #define PARTITION_INIT_MEMORY_DATA(data, partition)                            \
@@ -73,28 +73,12 @@ struct spm_partition_db_t {
                     sizeof(struct handler_ctx_stack_frame_t)        \
             )) / sizeof(uint32_t)]
 
-#if TFM_LVL == 1
 #define PARTITION_INIT_RUNTIME_DATA(data, partition)                \
     do {                                                            \
         DECLARE_CONTEXT_STACK(partition);                           \
         data.partition_state = SPM_PARTITION_STATE_UNINIT;          \
         data.ctx_stack_ptr = ctx_stack_ptr_##partition;             \
     } while (0)
-#else
-#define PARTITION_INIT_RUNTIME_DATA(data, partition)                \
-    do {                                                            \
-        DECLARE_CONTEXT_STACK(partition);                           \
-        data.partition_state = SPM_PARTITION_STATE_UNINIT;          \
-        /* The top of the stack is reserved for the iovec        */ \
-        /* parameters of the service called. That's why in       */ \
-        /* data.stack_ptr we extract sizeof(struct iovec_args_t) */ \
-        /* from the limit.                                       */ \
-        data.stack_ptr =                                            \
-                PART_REGION_ADDR(partition, _STACK$$ZI$$Limit -     \
-                                  sizeof(struct iovec_args_t));     \
-        data.ctx_stack_ptr = ctx_stack_ptr_##partition;             \
-    } while (0)
-#endif
 
 #define PARTITION_DECLARE(partition, flag, type, id, priority)               \
     do {                                                                     \
