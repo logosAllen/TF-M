@@ -34,7 +34,7 @@ if (BL2)
 	endif()
 
 	if (NOT DEFINED MCUBOOT_HW_KEY)
-		set(MCUBOOT_HW_KEY Off CACHE STRING "Configure to use HW key for image verification. Otherwise key is embedded in MCUBoot image.")
+		set(MCUBOOT_HW_KEY On CACHE STRING "Configure to use HW key for image verification. Otherwise key is embedded in MCUBoot image.")
 	endif()
 
 	if ((${MCUBOOT_UPGRADE_STRATEGY} STREQUAL "NO_SWAP" ||
