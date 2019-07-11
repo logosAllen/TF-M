@@ -26,6 +26,15 @@
 extern "C" {
 #endif
 
+#ifdef MCUBOOT_HW_KEY
+struct bootutil_key {
+    uint8_t *key;
+    unsigned int *len;
+};
+
+extern struct bootutil_key bootutil_keys[];
+extern const int bootutil_key_cnt;
+#else
 struct bootutil_key {
     const uint8_t *key;
     const unsigned int *len;
@@ -33,6 +42,7 @@ struct bootutil_key {
 
 extern const struct bootutil_key bootutil_keys[];
 extern const int bootutil_key_cnt;
+#endif
 
 #ifdef __cplusplus
 }
