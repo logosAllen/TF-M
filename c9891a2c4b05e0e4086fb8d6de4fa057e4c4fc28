@@ -39,6 +39,24 @@
       "revId": "c9891a2c4b05e0e4086fb8d6de4fa057e4c4fc28",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7510b6a0_10e64e55",
+        "filename": "secure_fw/core/ipc/tfm_spe_mailbox.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-11T01:51:15Z",
+      "side": 1,
+      "message": "Obviously, GNUARM 8 is more strict than GNUARM 7.\nGNUARM 7 will report this only with release version.",
+      "parentUuid": "aaca04e8_c97309c7",
+      "revId": "c9891a2c4b05e0e4086fb8d6de4fa057e4c4fc28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
