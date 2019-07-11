@@ -55,6 +55,12 @@ function(mcuboot_create_boot_payload)
 		message(FATAL_ERROR "${MCUBOOT_SIGNATURE_TYPE} is not supported as firmware signing algorithm")
 	endif()
 
+	if (MCUBOOT_HW_KEY)
+		set(PUBLIC_KEY_LOCATION "hw")
+	else()
+		set(PUBLIC_KEY_LOCATION "mcuboot")
+	endif()
+
 	set(PARTIAL_CONTENT_FOR_PREPROCESSING "#include \"${FLASH_LAYOUT}\"\n\n"
 		"/* Enumeration that is used by the assemble.py and imgtool.py scripts\n"
 		" * for correct binary generation when nested macros are used\n"
@@ -145,6 +151,7 @@ if (MCUBOOT_IMAGE_NUMBER GREATER 1)
 						ARGS sign
 							 --layout ${PREPROCESSED_FILE}_s.c
 							 -k ${KEY_FILE}
+							 --public-key-location ${PUBLIC_KEY_LOCATION}
 							 --align 1
 							 -v ${IMAGE_VERSION_S}
 							 ${ADD_NS_IMAGE_MIN_VER}
@@ -158,6 +165,7 @@ if (MCUBOOT_IMAGE_NUMBER GREATER 1)
 						ARGS sign
 							 --layout ${PREPROCESSED_FILE}_ns.c
 							 -k ${KEY_FILE}
+							 --public-key-location ${PUBLIC_KEY_LOCATION}
 							 --align 1
 							 -v ${IMAGE_VERSION_NS}
 							 ${ADD_S_IMAGE_MIN_VER}
@@ -234,6 +242,7 @@ else() # MCUBOOT_IMAGE_NUMBER = 1
 						ARGS sign
 							 --layout ${PREPROCESSED_FILE}
 							 -k ${KEY_FILE}
+							 --public-key-location ${PUBLIC_KEY_LOCATION}
 							 --align 1
 							 -v ${IMAGE_VERSION}
 							 ${ADD_SECURITY_COUNTER}
