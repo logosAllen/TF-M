@@ -265,6 +265,30 @@
     },
     {
       "key": {
+        "uuid": "be7a652a_b6beee06",
+        "filename": "platform/ext/target/psoc6/Device/Source/gcc/startup_psoc6_s.S",
+        "patchSetId": 14
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-11T01:48:37Z",
+      "side": 1,
+      "message": "Oh no. You can see that I\u0027m totally neutral. :P\nYou can continue after Andrei is back. :)",
+      "parentUuid": "38545ab8_63e1e967",
+      "range": {
+        "startLine": 352,
+        "startChar": 23,
+        "endLine": 352,
+        "endChar": 40
+      },
+      "revId": "533572083b0c4c617d7c3e7b976de34c554cf89a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c7a8d4e8_2d3f1e59",
         "filename": "secure_fw/core/tfm_core.c",
         "patchSetId": 14
