@@ -33,6 +33,10 @@ if (BL2)
 		endif()
 	endif()
 
+	if (NOT DEFINED MCUBOOT_HW_KEY)
+		set(MCUBOOT_HW_KEY Off CACHE STRING "Configure to use HW key for image verification. Otherwise key is embedded in MCUBoot image.")
+	endif()
+
 	if ((${MCUBOOT_UPGRADE_STRATEGY} STREQUAL "NO_SWAP" ||
 		${MCUBOOT_UPGRADE_STRATEGY} STREQUAL "RAM_LOADING") AND
 		NOT (MCUBOOT_IMAGE_NUMBER EQUAL 1))
@@ -52,10 +56,12 @@ else() #BL2 is turned off
 	set(MCUBOOT_IMAGE_NUMBER 1)
 
 	if (DEFINED MCUBOOT_UPGRADE_STRATEGY OR
-		DEFINED MCUBOOT_SIGNATURE_TYPE)
+		DEFINED MCUBOOT_SIGNATURE_TYPE OR
+		DEFINED MCUBOOT_HW_KEY)
 		message(WARNING "Ignoring value of MCUBOOT_* variables as BL2 option is set to False.")
 		unset(MCUBOOT_UPGRADE_STRATEGY)
 		unset(MCUBOOT_SIGNATURE_TYPE)
+		unset(MCUBOOT_HW_KEY)
 	endif()
 	if (DEFINED SECURITY_COUNTER OR
 		DEFINED SECURITY_COUNTER_S OR
