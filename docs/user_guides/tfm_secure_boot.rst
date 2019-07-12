@@ -20,11 +20,12 @@ integrated to TF-M.
 
 Bootloader is started when CPU is released from reset. It runs in secure mode.
 It authenticates the firmware image by hash (SHA-256) and digital signature
-(RSA-3072) validation. Public key, that the checks happens against, is built
-into the bootloader image. Metadata of the image is delivered together with the
-image itself in a header and trailer section. In case of successful
-authentication, bootloader passes execution to the secure image. Execution never
-returns to bootloader until next reset.
+(RSA-3072) validation. Public key, that the checks happens against, can be built
+into the bootloader image or can be provisioned to the SoC during manufacturing.
+Metadata of the image is delivered together with the image itself in a header
+and trailer section. In case of successful authentication, bootloader passes
+execution to the secure image. Execution never returns to bootloader until
+next reset.
 
 A default RSA key pair is stored in the repository, public key is in ``keys.c``
 and private key is in ``root-rsa-3072.pem``.
@@ -35,12 +36,19 @@ and private key is in ``root-rsa-3072.pem``.
 Private key must be stored in a safe place outside of the repository.
 ``Imgtool.py`` can be used to generate new key pairs.
 
-The bootloader handles the secure and non-secure images as a single blob which
-is contiguous in the device memory. At compile time these images are
-concatenated and signed with RSA-3072 digital signature. Preparation of payload
-is done by Python scripts: ``bl2/ext/mcuboot/scripts/``. At the end of a
-successful build signed TF-M payload can be found in:
-``<build_dir>/install/outputs/fvp/tfm_sign.bin``
+The bootloader can handle the secure and non-secure images independently
+(multiple image boot) or together (single image boot). In case of multiple image
+boot they are signed independently with different keys and they can be updated
+separately. In case of single image boot the secure and non-secure image is
+handled as a single blob, therefore they must be contiguous in the device
+memory. In this case they are signed together and also they can be updated only
+together. In order to have the same artefacts at the end of the build regardless
+of how the images are handled (independently or together) the images always
+concatenated. In case of single image boot they are concatenated first and then
+signed. In case of multiple image boot they are signed first and then
+concatenated. Preparation of payload is done by Python scripts:
+``bl2/ext/mcuboot/scripts/``. At the end of a successful build signed TF-M
+payload can be found in: ``<build_dir>/install/outputs/fvp/tfm_sign.bin``
 
 *********************
 Integration with TF-M
@@ -63,7 +71,30 @@ partitions, but their size can be changed::
     - 0x0018_0000 - 0x0027_FFFF:    Secondary slot : Secure + Non-Secure image;
                                     Secondary memory partition, structured
                                     identically to the primary slot
-    - 0x0028_0000 - 0x0037_FFFF:    Scratch area, only used during image swapping
+    - 0x0028_0000 - 0x0037_FFFF:    Scratch area, only used during image
+                                    swapping
+
+Multiple image boot requires a slightly different layout::
+
+    - 0x0000_0000 - 0x0007_FFFF:    BL2 bootloader - MCUBoot
+    - 0x0008_0000 - 0x000F_FFFF:    Primary slot : Secure image
+      - 0x0008_0000 - 0x0008_03FF:  Secure image header
+      - 0x0008_0400 - 0x000x_xxxx:  Secure image
+      - 0x000x_xxxx - 0x000x_xxxx:  Hash value(SHA256) and RSA signature of
+                                    secure image
+
+    - 0x0010_0000 - 0x0017_FFFF:    Primary slot : Non-secure image
+      - 0x0010_0000 - 0x0010_03FF:  Non-secure image header
+      - 0x0010_0400 - 0x001x_xxxx:  Non-secure image
+      - 0x001x_xxxx - 0x001x_xxxx:  Hash value(SHA256) and RSA signature of
+                                    non-secure image
+
+    - 0x0018_0000 - 0x001F_FFFF:    Secondary slot : Secure image
+    - 0x0020_0000 - 0x0027_FFFF:    Secondary slot : Non-secure image
+
+    - 0x0028_0000 - 0x0037_FFFF:    Scratch area, only used during image
+                                    swapping, used for secure and non-secure
+                                    image as well
 
 **************************
 Firmware upgrade operation
@@ -93,7 +124,7 @@ upgrade, then the content of the primary slot will be simply overwritten with
 the content of the secondary slot, before starting the new image from the
 primary slot. After the content of the primary slot has been successfully
 overwritten, the header and trailer of the new image in the secondary slot is
-erased to prevent the triggering of another unncessary image uprade after a
+erased to prevent the triggering of another unnecessary image upgrade after a
 restart. The overwrite operation is fail-safe and resistant to power-cut
 failures. For more details please refer to the MCUBoot
 `documentation <https://www.mcuboot.com/mcuboot/design.html>`__.
@@ -146,6 +177,10 @@ At build time automatically two binaries are generated::
 
     <build_dir>/install/outputs/fvp/tfm_s_ns_signed_1.bin : Image linked for the secondary slot memory partition
 
+.. Note::
+
+    Only single image boot is supported with non-swapping upgrade mode.
+
 RAM Loading firmware upgrade
 ============================
 Musca-A supports an image upgrade mode that is separate to the other (overwrite,
@@ -155,6 +190,10 @@ by reading the image version numbers in the image headers, but instead of
 executing it in place, the newest image is copied to RAM for execution. The load
 address, the location in RAM where the image is copied to, is stored in the
 image header.
+
+.. Note::
+
+    Only single image boot is supported with RAM loading upgrade mode.
 
 Summary of different modes for image upgrade
 ============================================
@@ -201,6 +240,38 @@ modes are supported by which platforms:
     ``MCUBOOT_UPGRADE_STRATEGY`` configuration variable in the top-level
     configuration file, or include this macro definition in the command line
 
+*******************
+Multiple image boot
+*******************
+It is possible to update the firmware images independently to support the
+scenario when secure and non-secure images are provided by different vendors.
+Multiple image boot is supported only together with overwrite and swap firmware
+upgrade modes.
+
+It is possible to describe the dependencies of the images on each other in
+order to avoid a faulty upgrade when incompatible versions would be installed.
+These dependencies are part of the image manifest area.
+The dependencies are composed from two part:
+
+ - **Image identifier:** Current image, whose manifest are contains the
+   dependency entry is depends on another image, which is identified with the
+   image identifier.
+ - **Minimum version:** The minimum version of other image must be present on
+   the device by the end of the upgrade (might both image is updated at the same
+   time).
+
+Dependencies can be added to the images at compile time with the following
+compile time switches:
+
+ - ``S_IMAGE_MIN_VER`` It is added to the non-secure image and specify the
+   minimum required version of the secure the image.
+ - ``NS_IMAGE_MIN_VER`` It is added to the secure image and specify the
+   minimum required version of the non-secure image.
+
+Example how to provide the secure image minimum version::
+
+    cmake -G"Unix Makefiles" -DTARGET_PLATFORM=AN521 -DCOMPILER=ARMCLANG -DS_IMAGE_MIN_VER=1.2.3+4 ../
+
 ********************
 Signature algorithms
 ********************
@@ -210,7 +281,16 @@ algorithms:
   - `RSA-2048`
   - `RSA-3072`: default
 
-Example keys stored in ``root-rsa-2048.pem`` and ``root-rsa-3072.pem``.
+Example keys stored in:
+
+ - ``root-rsa-2048.pem``   : Used for sign single image (S+NS) or secure image
+   in case of multiple image boot
+ - ``root-rsa-2048_1.pem`` : Used for sign non-secure image in case of multiple
+   image boot
+ - ``root-rsa-3072.pem``   : Used for sign single image (S+NS) or secure image
+   in case of multiple image boot
+ - ``root-rsa-3072_1.pem`` : Used for sign non-secure image in case of multiple
+   image boot
 
 ************************
 Build time configuration
@@ -236,12 +316,30 @@ Compile time switches:
       latest image is copied to RAM and runs from there instead of being
       executed in-place.
 - MCUBOOT_SIGNATURE_TYPE (default: RSA-3072):
-    - **RSA-3072** Image is signed with RSA-3072 algorithm
-    - **RSA-2048** Image is signed with RSA-2048 algorithm
+    - **RSA-3072:** Image is signed with RSA-3072 algorithm
+    - **RSA-2048:** Image is signed with RSA-2048 algorithm
+- MCUBOOT_IMAGE_NUMBER (default: 2):
+    - **1:** Single image boot, secure and non-secure image is signed and
+      updated together.
+    - **2:** Multiple image boot, secure and non-secure image is signed and
+      updatable independently.
+- MCUBOOT_HW_KEY (default: True):
+    - **True:** The hash of public key is provisioned to the SoC and the image
+      manifest contains the whole public key. MCUBoot validates the key before
+      using it for firmware authentication, it calculates the hash of public key
+      from the manifest and compare against the retrieved key-hash from the
+      hardware. MCUBoot is independent from the public key(s). Key(s) can be
+      provisioned any time and by different parties.
+    - **False:** The whole public key is embedded to the bootloader code and
+      image manifest contains only the hash of the public key. MCUBoot validates
+      the key before using it for firmware authentication, it calculates the
+      hash of built-in public key and compare against the retrieved key-hash
+      from the image manifest. All the public key(s) must be known at MCUBoot
+      build time.
 
 Image versioning
 ================
-An image version number is written to its header by one of the python scripts,
+An image version number is written to its header by one of the Python scripts,
 and this number is used by the bootloader when the non-swapping or RAM loading
 mode is enabled.
 
@@ -263,7 +361,9 @@ then set to the last number that has been specified, and the build number would
 stop incrementing. Any new version numbers that are provided will overwrite
 the previous one: 0.0.0+1 -> 0.0.0+2. Note: To re-apply automatic image
 versioning, please start a clean build without specifying the image version
-number at all.
+number at all. In case of multiple image boot there are separate compile time
+switches for both image to provide their version: ``IMAGE_VERSION_S`` and
+``IMAGE_VERSION_NS``.
 
 Security counter
 ================
@@ -272,7 +372,7 @@ bootloader and its aim is to have an independent (from the image version)
 counter to ensure rollback protection by comparing the new image's security
 counter against the original (currently active) image's security counter during
 the image upgrade process. It is added to the manifest (to the TLV area that is
-appended to the end of the image) by one of the python scripts when signing the
+appended to the end of the image) by one of the Python scripts when signing the
 image. The value of the security counter is security critical data and it is in
 the integrity protected part of the image. The last valid security counter is
 always stored in a non-volatile and trusted component of the device and its
@@ -284,9 +384,13 @@ in the cmake configuration step::
 
 The security counter can be independent from the image version, but not
 necessarily. Alternatively, if it is not specified at build time with the
-``SECURITY_COUNTER`` option the python script will automatically generate it
+``SECURITY_COUNTER`` option the Python script will automatically generate it
 from the image version number (not including the build number) and this value
-will be added to the signed image.
+will be added to the signed image. In case of multiple image boot there are
+separate compile time switches for both image to provide their security counter
+value: ``SECURITY_COUNTER_S`` and ``SECURITY_COUNTER_NS``. If these are not
+defined then security counter will be derived from the corresponding image
+version similar to the single image boot.
 
 ************************
 Testing firmware upgrade
