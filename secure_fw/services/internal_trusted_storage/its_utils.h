@@ -5,25 +5,26 @@
  *
  */
 
-#ifndef __SST_UTILS_H__
-#define __SST_UTILS_H__
+#ifndef __ITS_UTILS_H__
+#define __ITS_UTILS_H__
 
+#include <stddef.h>
 #include <stdint.h>
 
 #include "flash_layout.h"
-#include "psa/protected_storage.h"
+#include "psa/error.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-#define SST_INVALID_FID  0
-#define SST_DEFAULT_EMPTY_BUFF_VAL 0
+#define ITS_FILE_ID_SIZE 12
+#define ITS_DEFAULT_EMPTY_BUFF_VAL 0
 
 /* FIXME: Support other flash program units.*/
-#if ((SST_FLASH_PROGRAM_UNIT != 1) && (SST_FLASH_PROGRAM_UNIT != 2) \
-      && (SST_FLASH_PROGRAM_UNIT != 4) && (SST_FLASH_PROGRAM_UNIT != 8))
-#error "The supported SST_FLASH_PROGRAM_UNIT values are 1, 2 or 4, 8 bytes"
+#if ((ITS_FLASH_PROGRAM_UNIT != 1) && (ITS_FLASH_PROGRAM_UNIT != 2) \
+      && (ITS_FLASH_PROGRAM_UNIT != 4) && (ITS_FLASH_PROGRAM_UNIT != 8))
+#error "The supported ITS_FLASH_PROGRAM_UNIT values are 1, 2 or 4, 8 bytes"
 #endif
 
 /**
@@ -38,29 +39,24 @@ extern "C" {
  *          data_buf_size. The compilation error should be
  *          "... error: 'err_msg' declared as an array with a negative size"
  */
-#define SST_UTILS_BOUND_CHECK(err_msg, data_size, data_buf_size) \
+#define ITS_UTILS_BOUND_CHECK(err_msg, data_size, data_buf_size) \
 typedef char err_msg[(data_size <= data_buf_size)*2 - 1]
 
 /**
+ * \brief Evaluates to the minimum of the two parameters.
+ */
+#define ITS_UTILS_MIN(x, y) (((x) < (y)) ? (x) : (y))
+
+/**
  * \brief Macro to get the number of bytes aligned with the
- *        SST_FLASH_PROGRAM_UNIT.
+ *        ITS_FLASH_PROGRAM_UNIT.
  *
  * \param[in] nbr_bytes  Number of bytes
  *
- * \return Return number of bytes aligned with SST_FLASH_PROGRAM_UNIT
+ * \return Return number of bytes aligned with ITS_FLASH_PROGRAM_UNIT
  */
 #define GET_ALIGNED_FLASH_BYTES(nbr_bytes) \
- ((nbr_bytes + (SST_FLASH_PROGRAM_UNIT - 1)) & ~((SST_FLASH_PROGRAM_UNIT - 1)))
-
-/**
- * \brief Acquires sst system lock. This lock is used for serializing accesses
- */
-void sst_global_lock(void);
-
-/**
- * \brief Releases sst system lock
- */
-void sst_global_unlock(void);
+ ((nbr_bytes + (ITS_FLASH_PROGRAM_UNIT - 1)) & ~((ITS_FLASH_PROGRAM_UNIT - 1)))
 
 /**
  * \brief Checks if a subset region is fully contained within a superset region.
@@ -70,31 +66,27 @@ void sst_global_unlock(void);
  *                           superset region
  * \param[in] subset_size    Size of subset region
  *
- * \return Returns error code as specified in \ref psa_ps_status_t
+ * \return Returns error code as specified in \ref psa_status_t
  *
- * \retval PSA_PS_SUCCESS               The subset is contained within the
- *                                      superset
- * \retval PSA_PS_ERROR_OFFSET_INVALID  The subset offset is greater than the
- *                                      size of the superset
- * \retval PSA_PS_ERROR_INCORRECT_SIZE  The subset offset is valid, but the
- *                                      subset offset + size is greater than the
- *                                      size of the superset
+ * \retval PSA_SUCCESS                 The subset is contained within the
+ *                                     superset
+ * \retval PSA_ERROR_INVALID_ARGUMENT  Otherwise
  */
-psa_ps_status_t sst_utils_check_contained_in(uint32_t superset_size,
-                                             uint32_t subset_offset,
-                                             uint32_t subset_size);
+psa_status_t its_utils_check_contained_in(size_t superset_size,
+                                          size_t subset_offset,
+                                          size_t subset_size);
 
 /**
  * \brief Validates file ID
  *
  * \param[in] fid  File ID
  *
- * \return Returns error code as specified in \ref psa_ps_status_t
+ * \return Returns error code as specified in \ref psa_status_t
  */
-psa_ps_status_t sst_utils_validate_fid(uint32_t fid);
+psa_status_t its_utils_validate_fid(const uint8_t *fid);
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif /* __SST_UTILS_H__ */
+#endif /* __ITS_UTILS_H__ */
