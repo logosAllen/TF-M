@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bde4140d_fbe99357",
+        "filename": "platform/ext/psoc6.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-12T05:54:50Z",
+      "side": 1,
+      "message": "Yes, it is.",
+      "parentUuid": "dc5da48d_08324551",
+      "range": {
+        "startLine": 37,
+        "startChar": 68,
+        "endLine": 37,
+        "endChar": 76
+      },
+      "revId": "cfe8e4e302b1c9da0594bf302e74d947baff2236",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e5344e59_7aca441b",
         "filename": "platform/ext/psoc6.cmake",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-05-30T21:45:28Z",
       "side": 1,
       "message": "Not sure how it works with CLang, but the on GCC side the problem with this is that by default, GCC builds with \"-msoft-float\" flag (see CommonConfig.cmake). libRTX_CM4F.a is built with VFP hw support, so it won\u0027t link to tfm_ns.\nIf this flag is set to \"-mhard-float\", this will break the cm0p build as this cpu doesn\u0027t implement hw float support.\nMy temp workaround was to use libRTX_CM3.a library, but apparently there is need in adding per core optional compiler (and probably linker too) flags.",
+      "range": {
+        "startLine": 45,
+        "startChar": 68,
+        "endLine": 45,
+        "endChar": 81
+      },
+      "revId": "cfe8e4e302b1c9da0594bf302e74d947baff2236",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b621cd6f_284b8abe",
+        "filename": "platform/ext/psoc6.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-12T05:54:50Z",
+      "side": 1,
+      "message": "Has been changed to use CM3 library instead in latest version.",
+      "parentUuid": "e5344e59_7aca441b",
       "range": {
         "startLine": 45,
         "startChar": 68,
