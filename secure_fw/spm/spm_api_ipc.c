@@ -4,6 +4,9 @@
  * SPDX-License-Identifier: BSD-3-Clause
  *
  */
+
+/* All the APIs defined in this file are used for IPC model. */
+
 #include <inttypes.h>
 #include <limits.h>
 #include <stdbool.h>
@@ -11,7 +14,7 @@
 #include "psa/client.h"
 #include "psa/service.h"
 #include "tfm_utils.h"
-#include "platform/include/tfm_spm_hal.h"
+#include "tfm_spm_hal.h"
 #include "spm_api.h"
 #include "spm_db.h"
 #include "tfm_internal_defines.h"
