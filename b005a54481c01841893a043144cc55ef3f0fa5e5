@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "083b9804_9c858113",
+        "filename": "platform/ext/target/psoc6/ppu_config.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000197
+      },
+      "writtenOn": "2019-07-12T03:00:07Z",
+      "side": 1,
+      "message": "it would be nice to organize the configurations per function category, like bootROM(PC0), SPM and NS",
+      "range": {
+        "startLine": 135,
+        "startChar": 3,
+        "endLine": 135,
+        "endChar": 7
+      },
+      "revId": "b005a54481c01841893a043144cc55ef3f0fa5e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "499373e3_48a1ac68",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000197
+      },
+      "writtenOn": "2019-07-12T03:00:07Z",
+      "side": 1,
+      "message": "Instead of hard-coded 128KB, can we use BL2_CODE_SIZE here?\n\nsame comments applied to all hard-coded size below.",
+      "range": {
+        "startLine": 38,
+        "startChar": 18,
+        "endLine": 38,
+        "endChar": 36
+      },
+      "revId": "b005a54481c01841893a043144cc55ef3f0fa5e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
