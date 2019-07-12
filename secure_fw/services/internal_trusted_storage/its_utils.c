@@ -5,29 +5,18 @@
  *
  */
 
-#include "sst_utils.h"
+#include "its_utils.h"
+#include "secure_fw/core/tfm_memory_utils.h"
 
-#include <stdint.h>
+static const char ITS_INVALID_FID[ITS_FILE_ID_SIZE];
 
-void sst_global_lock(void)
-{
-    /* FIXME: a system call to be added for acquiring lock */
-    return;
-}
-
-void sst_global_unlock(void)
-{
-    /* FIXME: a system call to be added for releasing lock */
-    return;
-}
-
-psa_ps_status_t sst_utils_check_contained_in(uint32_t superset_size,
-                                             uint32_t subset_offset,
-                                             uint32_t subset_size)
+psa_status_t its_utils_check_contained_in(size_t superset_size,
+                                          size_t subset_offset,
+                                          size_t subset_size)
 {
     /* Check that subset_offset is valid */
     if (subset_offset > superset_size) {
-        return PSA_PS_ERROR_OFFSET_INVALID;
+        return PSA_ERROR_INVALID_ARGUMENT;
     }
 
     /* Check that subset_offset + subset_size fits in superset_size.
@@ -35,17 +24,14 @@ psa_ps_status_t sst_utils_check_contained_in(uint32_t superset_size,
      * and so the right hand side of the inequality cannot underflow.
      */
     if (subset_size > (superset_size - subset_offset)) {
-        return PSA_PS_ERROR_INCORRECT_SIZE;
+        return PSA_ERROR_INVALID_ARGUMENT;
     }
 
-    return PSA_PS_SUCCESS;
+    return PSA_SUCCESS;
 }
 
-psa_ps_status_t sst_utils_validate_fid(uint32_t fid)
+psa_status_t its_utils_validate_fid(const uint8_t *fid)
 {
-    if (fid == SST_INVALID_FID) {
-        return PSA_PS_ERROR_UID_NOT_FOUND;
-    }
-
-    return PSA_PS_SUCCESS;
+    return (tfm_memcmp(ITS_INVALID_FID, fid, ITS_FILE_ID_SIZE)) ?
+                                         PSA_SUCCESS : PSA_ERROR_DOES_NOT_EXIST;
 }
