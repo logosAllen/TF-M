@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "3dc77725_941a68bc",
+        "filename": "docs/design_docs/drafts/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2019-07-15T13:47:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "746dbffe_a7605a11",
+      "revId": "760211e80ae7d7e56f8aef3a7f10dbb4d3982085",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1aa1b38_55b1ef46",
         "filename": "docs/design_docs/drafts/tfm_secure_partition_runtime_library.rst",
         "patchSetId": 2
@@ -108,6 +126,24 @@
     },
     {
       "key": {
+        "uuid": "8ada4e84_b327bb5b",
+        "filename": "docs/design_docs/drafts/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2019-07-15T13:47:03Z",
+      "side": 1,
+      "message": "The text before listing malloc \u0026co reads “they *must* conform …” but the text with the actual requirements reads “they *should* obey additional requirements (…) memory *should* be (…)”. So it isn\u0027t clear what is mandatory and what is only recommended. Please change to *must* for mandatory requirements.\n\nAlso, the text should be reorganized a bit. Heap APIs and printf are introduced twice.",
+      "parentUuid": "82fa5a16_26c0c6dc",
+      "revId": "760211e80ae7d7e56f8aef3a7f10dbb4d3982085",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae72bb98_835fecd2",
         "filename": "docs/design_docs/drafts/tfm_secure_partition_runtime_library.rst",
         "patchSetId": 2
@@ -173,6 +209,24 @@
       "side": 1,
       "message": "Ah, since the implementation is still ongoing so the example code will be added step by step. Even the malloc is not implemented actually so here is some pseudo code at present. Let me check if we need to mention this in a design document if it is not implemented yet.",
       "parentUuid": "edb417ad_e9ce2ca5",
+      "revId": "760211e80ae7d7e56f8aef3a7f10dbb4d3982085",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dd6f643_6cfab3e9",
+        "filename": "docs/design_docs/drafts/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2019-07-15T13:47:03Z",
+      "side": 1,
+      "message": "Sure. I don\u0027t know what level of detail is expected here. I was just commenting that the current example wouldn\u0027t be generalizable as is.",
+      "parentUuid": "82db564e_46c6bdb2",
       "revId": "760211e80ae7d7e56f8aef3a7f10dbb4d3982085",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
