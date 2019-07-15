@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31025c3d_f53e906b",
+        "filename": "secure_fw/core/tfm_handler.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-15T19:19:47Z",
+      "side": 1,
+      "message": "I don\u0027t feel that there\u0027s much benefit in making the include conditional. Sure, TFM_ASSERT is currently only used in the multi-core case, but having it defined doesn\u0027t hurt the single-core case, and the compile-time impact is surely negligible...",
+      "range": {
+        "startLine": 22,
+        "startChar": 7,
+        "endLine": 22,
+        "endChar": 30
+      },
+      "revId": "c593f8788f3de01e302c1e8565777ab1bc0b5ee0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
