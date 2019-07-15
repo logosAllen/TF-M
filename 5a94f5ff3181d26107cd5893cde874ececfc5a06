@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdaf323f_1b19ac50",
+        "filename": "secure_fw/services/tfm_service_list.inc.template",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-15T10:31:06Z",
+      "side": 1,
+      "message": "I have to admit, that I don\u0027t really like that the signals are independently generated in this file, and the partition\u0027s manifest header file. \n\nDo you think it could be possible to keep this file as it was? The only blocking issue that comes to my mind is that the partition manifest headers would be need to be included in this file. However when the generator script substitutes this template, it already can have a list of the include files, and can pass it in the context. Is there anything else that I didn\u0027t think of?",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 46
+      },
+      "revId": "5a94f5ff3181d26107cd5893cde874ececfc5a06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
