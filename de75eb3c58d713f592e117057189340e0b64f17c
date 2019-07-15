@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5207dc0_badc17d1",
+        "filename": "secure_fw/core/include/tfm_svc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-15T09:37:02Z",
+      "side": 1,
+      "message": "tfm_svc.h seems only to be used internally to core (just like tfm_irq_list.h). I would suggest not to move it (just like tfm_irq_list.h)",
+      "revId": "de75eb3c58d713f592e117057189340e0b64f17c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b239de40_b7d41153",
+        "filename": "secure_fw/services/platform/platform_sp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-15T09:37:02Z",
+      "side": 1,
+      "message": "This include seems to be unecessary.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 50
+      },
+      "revId": "de75eb3c58d713f592e117057189340e0b64f17c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
