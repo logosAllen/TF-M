@@ -54,6 +54,7 @@ int32_t tfm_bitcount(uint32_t n)
     return count;
 }
 
+#ifndef TFM_PSA_API
 /**
  * \brief Check whether a memory range is inside a memory region.
  *
@@ -88,6 +89,7 @@ static int32_t check_address_range(const void *p, size_t s,
         return TFM_ERROR_GENERIC;
     }
 }
+#endif
 
 /**
  * \brief Check whether the current partition has access to a memory range
@@ -136,17 +138,7 @@ static int32_t has_access_to_region(const void *p, size_t s, int flags)
     }
 #endif /* !defined(TFM_PSA_API) */
 
-    /* If all else fails, check whether the region is in the non-secure
-     * memory
-     */
-    if (check_address_range(p, s, NS_CODE_START,
-                            NS_CODE_LIMIT+1-NS_CODE_START) == TFM_SUCCESS ||
-        check_address_range(p, s, NS_DATA_START,
-                            NS_DATA_LIMIT+1-NS_DATA_START) == TFM_SUCCESS) {
-        return TFM_SUCCESS;
-    } else {
-        return TFM_ERROR_GENERIC;
-    }
+    return TFM_ERROR_GENERIC;
 }
 
 int32_t tfm_core_has_read_access_to_region(const void *p, size_t s,
