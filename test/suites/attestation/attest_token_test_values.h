@@ -218,13 +218,6 @@
 #define TOKEN_TEST_REQUIRE_SWC1_MEASUREMENT_VAL true
 
 
-/* Small unsigned integer, disable to check because it was removed from
- * specification 1.0-Beta-1
- */
-#define TOKEN_TEST_VALUE_SWC1_EPOCH INT32_MAX
-#define TOKEN_TEST_REQUIRE_SWC1_EPOCH false /* Optional field */
-
-
 /* Disable check of software version */
 #define TOKEN_TEST_VALUE_SWC1_VERSION NULL
 
@@ -275,9 +268,6 @@
     }
 #define TOKEN_TEST_REQUIRE_SWC2_MEASUREMENT_VAL true
 
-/* Small unsigned integer */
-#define TOKEN_TEST_VALUE_SWC2_EPOCH 4
-#define TOKEN_TEST_REQUIRE_SWC2_EPOCH true
 
 /* Text string */
 #define TOKEN_TEST_VALUE_SWC2_VERSION "v3.9.27"
