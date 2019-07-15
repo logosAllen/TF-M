@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dfbc0ab0_7ae68afa",
+        "filename": "platform/ext/target/mps3/an524/partition/flash_layout.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-15T16:52:51Z",
+      "side": 1,
+      "message": "Yes, you are correct. Thank you for spotting this mistake.\n\nRemoving the first 3 obsolete defines and putting the other 2 macro values in parantheses as it was in patchset 4.",
+      "parentUuid": "a897fc1c_887e09cb",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 64
+      },
+      "revId": "f54a28b22a7d08d06088638a3e02e64d80c1ea05",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7303425f_f80033c0",
         "filename": "platform/ext/target/musca_a/partition/flash_layout.h",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2019-07-10T07:57:05Z",
       "side": 1,
       "message": "exceeds 80 character",
+      "range": {
+        "startLine": 118,
+        "startChar": 79,
+        "endLine": 118,
+        "endChar": 81
+      },
+      "revId": "f54a28b22a7d08d06088638a3e02e64d80c1ea05",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b27d7b9_2d585471",
+        "filename": "platform/ext/target/musca_a/partition/flash_layout.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000139
+      },
+      "writtenOn": "2019-07-15T16:52:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7303425f_f80033c0",
       "range": {
         "startLine": 118,
         "startChar": 79,
