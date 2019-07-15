@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87d56cf7_60c792ab",
+        "filename": "secure_fw/services/manifestfilename.template",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-15T10:19:12Z",
+      "side": 1,
+      "message": "The output could be beautified a bit by using some formatting:\n  #define {{\"%-55s\"|format(service.signal)}} (1U \u003c\u003c ({{\"%2d\"|format(ns.iterator_counter)}} + 4))",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 64
+      },
+      "revId": "b2a4875137e044643efe21e1b5769567f431f8d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e7c4c32c_46b42566",
+        "filename": "secure_fw/services/manifestfilename.template",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-15T10:19:12Z",
+      "side": 1,
+      "message": "Would suggest to add a newline above this, to visually separate service and IRQ signals",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 49
+      },
+      "revId": "b2a4875137e044643efe21e1b5769567f431f8d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a79d213d_425dba19",
+        "filename": "secure_fw/services/manifestfilename.template",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-15T10:19:12Z",
+      "side": 1,
+      "message": "Same as above:\n  #define {{\"%-55s\"|format(irq.signal)}} (1U \u003c\u003c ({{\"%2d\"|format(ns.iterator_counter)}} + 4))",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 60
+      },
+      "revId": "b2a4875137e044643efe21e1b5769567f431f8d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a678c3e8_acebaa08",
+        "filename": "secure_fw/services/manifestfilename.template",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-15T10:19:12Z",
+      "side": 1,
+      "message": "Would it worth to add some sanity check?\nFor example\n\n    {% if ns.iterator_counter \u003e 27 %}\n  #error \"Too many signals\"\n    {% endif %}\n\nand\n\n    {% if ns.iterator_counter \u003e\u003d ns.irq_iterator_counter %}\n  #error \"Too many signals\"\n    {% endif %}\n\n(The second one might be enough if ns.irq_iterator_counter is declared early enough)",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 11
+      },
+      "revId": "b2a4875137e044643efe21e1b5769567f431f8d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a87faa44_dd263560",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-15T10:19:12Z",
+      "side": 1,
+      "message": "As this is used multiple times in the script I would suggest to move it to a variable",
+      "range": {
+        "startLine": 86,
+        "startChar": 14,
+        "endLine": 86,
+        "endChar": 61
+      },
+      "revId": "b2a4875137e044643efe21e1b5769567f431f8d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
