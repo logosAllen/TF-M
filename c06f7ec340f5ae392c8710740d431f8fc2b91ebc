@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cca73673_397b922c",
+        "filename": "secure_fw/services/tfm_partition_list.inc.template",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-15T10:57:33Z",
+      "side": 1,
+      "message": "Should this change align the tfm_partition_defs.inc file, to get the is from the manifest as well?",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 28
+      },
+      "revId": "c06f7ec340f5ae392c8710740d431f8fc2b91ebc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
