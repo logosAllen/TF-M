@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15cbc48b_c7a5512e",
+        "filename": "secure_fw/services/manifestfilename.template",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-16T09:30:44Z",
+      "side": 1,
+      "message": "This initialisation should be outside of the {% if attr.tfm_partition_ipc %} block as it can be possible that there are partitions that doesn\u0027t support IPC, but have IRQs, and this variable needs to be defined for the IRQ block.",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 48
+      },
+      "revId": "d690cbd08d877db6749718a9c03355ac68815c53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "27d7d510_e0e738b6",
+        "filename": "secure_fw/services/manifestfilename.template",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-16T09:30:44Z",
+      "side": 1,
+      "message": "Can this line be removed?",
+      "range": {
+        "startLine": 25,
+        "startChar": 12,
+        "endLine": 25,
+        "endChar": 37
+      },
+      "revId": "d690cbd08d877db6749718a9c03355ac68815c53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66445b9b_bf3efcf5",
+        "filename": "secure_fw/services/manifestfilename.template",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-16T09:30:44Z",
+      "side": 1,
+      "message": "I think 28 is still OK, as 27+4 is a valid offset, and in that case ns.iterator_counter is 28 here, as there is an increment in the for loop",
+      "range": {
+        "startLine": 29,
+        "startChar": 32,
+        "endLine": 29,
+        "endChar": 34
+      },
+      "revId": "d690cbd08d877db6749718a9c03355ac68815c53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "504402b6_318359dd",
+        "filename": "secure_fw/services/manifestfilename.template",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-16T09:30:44Z",
+      "side": 1,
+      "message": "Can this be removed?",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 37
+      },
+      "revId": "d690cbd08d877db6749718a9c03355ac68815c53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3d6affc_8e9cdac0",
+        "filename": "secure_fw/services/manifestfilename.template",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-16T09:30:44Z",
+      "side": 1,
+      "message": "This could be more specific, something like \"Secure service and IRQ signal values overlap\"",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 24
+      },
+      "revId": "d690cbd08d877db6749718a9c03355ac68815c53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4aed7ec3_ad482dd6",
+        "filename": "secure_fw/services/manifestfilename.template",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-16T09:30:44Z",
+      "side": 1,
+      "message": "irq_ns.irq_iterator_counter+1 \u003d\u003d 0 is OK I think as this means the last assigned IRQ signal was 0+4, which is valid.",
+      "range": {
+        "startLine": 48,
+        "startChar": 14,
+        "endLine": 48,
+        "endChar": 52
+      },
+      "revId": "d690cbd08d877db6749718a9c03355ac68815c53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79975f38_87af5c74",
+        "filename": "secure_fw/services/manifestfilename.template",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-16T09:30:44Z",
+      "side": 1,
+      "message": "Should be refined to \"Too many IRQ signals\"",
+      "range": {
+        "startLine": 50,
+        "startChar": 8,
+        "endLine": 50,
+        "endChar": 24
+      },
+      "revId": "d690cbd08d877db6749718a9c03355ac68815c53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b2975cc0_a6c42251",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-16T09:30:44Z",
+      "side": 1,
+      "message": "I think using os.path.join(\u0027tools\u0027, \u0027tfm_manifest_list.yaml\u0027) was a good idea in the original code as being more portable",
+      "range": {
+        "startLine": 23,
+        "startChar": 31,
+        "endLine": 23,
+        "endChar": 61
+      },
+      "revId": "d690cbd08d877db6749718a9c03355ac68815c53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
