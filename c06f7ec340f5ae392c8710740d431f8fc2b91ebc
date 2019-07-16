@@ -22,6 +22,30 @@
       "revId": "c06f7ec340f5ae392c8710740d431f8fc2b91ebc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6852af9_4109d979",
+        "filename": "secure_fw/services/tfm_partition_list.inc.template",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-07-16T03:30:28Z",
+      "side": 1,
+      "message": "Yes, agree. Byt the way, the\u0027id\u0027 will be removed from manifest in PSA FF 1.0.0.",
+      "parentUuid": "cca73673_397b922c",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 28
+      },
+      "revId": "c06f7ec340f5ae392c8710740d431f8fc2b91ebc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
