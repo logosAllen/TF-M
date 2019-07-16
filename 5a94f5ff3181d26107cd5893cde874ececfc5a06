@@ -22,6 +22,30 @@
       "revId": "5a94f5ff3181d26107cd5893cde874ececfc5a06",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72b53c86_d580db9f",
+        "filename": "secure_fw/services/tfm_service_list.inc.template",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-07-16T05:18:35Z",
+      "side": 1,
+      "message": "Yeah, I also think about the solution you suggest. But I think this method will be more convenient for the secure partition developer. It needs not to include the generated header file into a special file and maintain the special file manually.\nI would like to enhancement it in future, and we can discuss more it.",
+      "parentUuid": "cdaf323f_1b19ac50",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 46
+      },
+      "revId": "5a94f5ff3181d26107cd5893cde874ececfc5a06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
