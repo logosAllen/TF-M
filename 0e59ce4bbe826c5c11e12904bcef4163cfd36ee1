@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e9221ce5_d43272bc",
+        "filename": "platform/ext/target/psoc6/cypress_psoc_6_spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-17T21:16:53Z",
+      "side": 1,
+      "message": "Plural of software is software, so I think it\u0027s fine as-is.",
+      "parentUuid": "baa4a1c7_6d07266d",
+      "revId": "0e59ce4bbe826c5c11e12904bcef4163cfd36ee1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc620ff7_d73c76ed",
         "filename": "platform/ext/target/psoc6/cypress_psoc_6_spec.rst",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2019-07-17T20:27:19Z",
       "side": 1,
       "message": "I remember that David uses \"NS\" (for Non-Secure) some where. I got confused about \"SC\"/\"HOST\" in the beginning. Just wondering if we should use better terms.",
+      "revId": "0e59ce4bbe826c5c11e12904bcef4163cfd36ee1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0060d7a_bcc306bd",
+        "filename": "platform/ext/target/psoc6/cypress_psoc_6_spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-17T21:16:53Z",
+      "side": 1,
+      "message": "I don\u0027t disagree, but this is reflecting the names of the files in platform/ext.\nIt will presumably change when we can build with a single command anyway.",
+      "parentUuid": "bc620ff7_d73c76ed",
       "revId": "0e59ce4bbe826c5c11e12904bcef4163cfd36ee1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -93,6 +129,24 @@
       "writtenOn": "2019-07-17T20:27:19Z",
       "side": 1,
       "message": "My script (from Andrei) has a \"Erasing\" step before the programming. Just FYI.",
+      "revId": "0e59ce4bbe826c5c11e12904bcef4163cfd36ee1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f28aacda_f898ef5a",
+        "filename": "platform/ext/target/psoc6/cypress_psoc_6_spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-17T21:16:53Z",
+      "side": 1,
+      "message": "Yes, but it always erases the block it\u0027s going to program anyway, so the erase step isn\u0027t really needed.",
+      "parentUuid": "f0b0fd00_11fac95b",
       "revId": "0e59ce4bbe826c5c11e12904bcef4163cfd36ee1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
