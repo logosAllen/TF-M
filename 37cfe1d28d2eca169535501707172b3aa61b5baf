@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7ba9b56_459d33d3",
+        "filename": "platform/ext/target/psoc6/cypress_psoc_6_spec.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000078
+      },
+      "writtenOn": "2019-07-17T20:29:28Z",
+      "side": 1,
+      "message": "Is it possible to have them in multiple lines ?\n\n----------\n${CYSDK}/tools/openocd-2.1/bin/openocd \\\n      -s \"${CYSDK}/tools/openocd-2.1/scripts\" \\\n      -c \"source [find interface/kitprog3.cfg]\" \\\n      -c \"source [find target/psoc6.cfg]\" \\\n      -c \"program ./${BUILD_DIR_NS}/tfm_sign.bin offset 0x10020000 verify\" \\\n      -c \"reset_config srst_only;psoc6.dap dpreg 0x04 0x00;shutdown\"\n----------",
+      "revId": "37cfe1d28d2eca169535501707172b3aa61b5baf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
