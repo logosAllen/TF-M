@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "10687851_e59534d2",
+        "filename": "platform/ext/target/mps3/an524/target_cfg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-17T11:18:38Z",
+      "side": 1,
+      "message": "Sounds reasonable. However I\u0027d rather not move implementation accross files, as it would be too complicated (also moving declarations, includes, macros),  instead of that I\u0027m adding wrappers in spm_hal.c files",
+      "parentUuid": "9b914fad_9b60a182",
+      "range": {
+        "startLine": 134,
+        "startChar": 20,
+        "endLine": 134,
+        "endChar": 53
+      },
+      "revId": "c4e83258d0cc5ecfb310cdd765f754e59ebe3eae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0379d475_28b92ac5",
         "filename": "platform/ext/target/mps3/an524/target_cfg.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-07-15T10:17:32Z",
       "side": 1,
       "message": "Better initialized with the meaningful define: ARM_DRIVER_OK.",
+      "range": {
+        "startLine": 213,
+        "startChar": 18,
+        "endLine": 213,
+        "endChar": 19
+      },
+      "revId": "c4e83258d0cc5ecfb310cdd765f754e59ebe3eae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3915c514_d2495031",
+        "filename": "platform/ext/target/mps3/an524/target_cfg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-17T11:18:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0379d475_28b92ac5",
       "range": {
         "startLine": 213,
         "startChar": 18,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1db20d75_ed8609b8",
+        "filename": "platform/ext/target/mps3/an524/target_cfg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-17T11:18:38Z",
+      "side": 1,
+      "message": "You are right, Fixed",
+      "parentUuid": "f2c3f40e_5c524ad8",
+      "range": {
+        "startLine": 217,
+        "startChar": 15,
+        "endLine": 217,
+        "endChar": 18
+      },
+      "revId": "c4e83258d0cc5ecfb310cdd765f754e59ebe3eae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ec93a89_e40dfd79",
         "filename": "platform/ext/target/mps3/an524/target_cfg.c",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2019-07-15T10:17:32Z",
       "side": 1,
       "message": "Is this function kept as original intentionally?",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 4
+      },
+      "revId": "c4e83258d0cc5ecfb310cdd765f754e59ebe3eae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3d29063_4e7f487f",
+        "filename": "platform/ext/target/mps3/an524/target_cfg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-17T11:18:38Z",
+      "side": 1,
+      "message": "Yes it is. The function is not part of the HAL, so it is the platform implementation\u0027s decision whether to have return value or not. \nCurrently the implementation doesn\u0027t do error check, so I didn\u0027t add return value.",
+      "parentUuid": "2ec93a89_e40dfd79",
       "range": {
         "startLine": 266,
         "startChar": 0,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "2d3c04c0_116aef83",
+        "filename": "platform/ext/target/mps3/an524/target_cfg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-17T11:18:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "808728c3_252fefd4",
+      "range": {
+        "startLine": 312,
+        "startChar": 18,
+        "endLine": 312,
+        "endChar": 19
+      },
+      "revId": "c4e83258d0cc5ecfb310cdd765f754e59ebe3eae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7e546c9e_bc518eba",
         "filename": "platform/include/tfm_spm_hal.h",
         "patchSetId": 2
@@ -128,6 +248,30 @@
       "writtenOn": "2019-07-15T10:17:32Z",
       "side": 1,
       "message": "Why not use enum spm_err_t.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 19
+      },
+      "revId": "c4e83258d0cc5ecfb310cdd765f754e59ebe3eae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0652a54b_3b6f62b4",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-17T11:18:38Z",
+      "side": 1,
+      "message": "I would assume that spm_err_t contains error codes that refer to error types that can occur inside SPM, while tfm_plat_err_t has codes to errors occuring in a platform implementation.\n\nSo to me it makes more sense, that these functions return error codes for platform implementations.",
+      "parentUuid": "7e546c9e_bc518eba",
       "range": {
         "startLine": 77,
         "startChar": 0,
