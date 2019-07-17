@@ -52,10 +52,10 @@ def convert_token_to_map(raw_data):
 
 def read_token_map(f):
     if hasattr(f, 'read'):
-        raw = yaml.load(fh)
+        raw = yaml.load(fh, Loader=yaml.SafeLoader)
     else:
         with open(f) as fh:
-            raw = yaml.load(fh)
+            raw = yaml.load(fh, Loader=yaml.SafeLoader)
 
     return _parse_raw_token(raw)
 
