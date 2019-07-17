@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8573700_f3551d50",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-17T06:28:10Z",
+      "side": 1,
+      "message": "I would prefer this concatenation to happen in the compiler specific cmake files, as some other compilers might have different syntax for specifying the version.",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 67
+      },
+      "revId": "714028fd83cc2b2250e32804ca6dd0b00881e141",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
