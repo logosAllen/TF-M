@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76a17980_66feaa4f",
+        "filename": "bl2/ext/mcuboot/scripts/imgtool.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-18T13:43:27Z",
+      "side": 1,
+      "message": "It seems that empty string is an invalid value as a location.",
+      "range": {
+        "startLine": 84,
+        "startChar": 30,
+        "endLine": 84,
+        "endChar": 32
+      },
+      "revId": "c380fc46ee75fe2c90733f6e7b8f3322e044d58d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01a9d44b_92658325",
+        "filename": "bl2/ext/mcuboot/scripts/imgtool.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-18T13:43:27Z",
+      "side": 1,
+      "message": "Based on the design proposal for this change, the motivation of this change is really that whether the RoT poblick key (hash) is compiled in the MCUBoot, or stored in some platform specific location. \n\nOn the other hand what this switch is really affects, is whether the public key or the public key hash is stored in the manifest. So I would suggest to name the options based on that, something like \n  \"-K\", \"--public-key-format\",\n  help\u003d\u0027In what format to add the public key to the image manifest: full or hash\u0027,\n  metavar\u003d\u0027pub_key_format\u0027, choices\u003d[\u0027full\u0027, \u0027hash\u0027], default\u003d\u0027hash\u0027)",
+      "range": {
+        "startLine": 183,
+        "startChar": 51,
+        "endLine": 183,
+        "endChar": 66
+      },
+      "revId": "c380fc46ee75fe2c90733f6e7b8f3322e044d58d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f8238fdf_09b2253e",
+        "filename": "bl2/ext/mcuboot/scripts/imgtool_lib/image.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-18T13:43:27Z",
+      "side": 1,
+      "message": "It is a bit confusing that this block have been moved here from the tlv.add() part. Why was it necessary?",
+      "range": {
+        "startLine": 158,
+        "startChar": 16,
+        "endLine": 160,
+        "endChar": 40
+      },
+      "revId": "c380fc46ee75fe2c90733f6e7b8f3322e044d58d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "926081cf_83fb6839",
+        "filename": "bl2/ext/mcuboot/scripts/imgtool_lib/keys.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-18T13:43:27Z",
+      "side": 1,
+      "message": "I would suggest to have the same default as the imgtool.py (It doesn\u0027t change the behaviour, but would be more consistent I think)",
+      "range": {
+        "startLine": 46,
+        "startChar": 48,
+        "endLine": 46,
+        "endChar": 52
+      },
+      "revId": "c380fc46ee75fe2c90733f6e7b8f3322e044d58d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
