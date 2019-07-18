@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20a05194_c0a17ae5",
+        "filename": "docs/design_documents/drafts/secure_boot_hw_key_integration.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-18T13:35:38Z",
+      "side": 1,
+      "message": "Good proposal. I think a diagram of the current and the proposed solution would improve the understandability of the document.",
+      "revId": "d24cd7821d53c103259b189ecc949f371ce3456f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ef7dff1d_e39fec3d",
+        "filename": "docs/design_documents/drafts/secure_boot_hw_key_integration.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-18T13:35:38Z",
+      "side": 1,
+      "message": "I would suggest to add \u0027hash\u0027 to the interface name.",
+      "range": {
+        "startLine": 82,
+        "startChar": 22,
+        "endLine": 82,
+        "endChar": 40
+      },
+      "revId": "d24cd7821d53c103259b189ecc949f371ce3456f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c0ecbce9_7e8b7a28",
+        "filename": "docs/design_documents/drafts/secure_boot_hw_key_integration.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-18T13:35:38Z",
+      "side": 1,
+      "message": "if this is the size of the hash, the name should reflect it",
+      "range": {
+        "startLine": 83,
+        "startChar": 7,
+        "endLine": 83,
+        "endChar": 17
+      },
+      "revId": "d24cd7821d53c103259b189ecc949f371ce3456f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
