@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94d300eb_90cf93b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-18T22:21:43Z",
+      "side": 1,
+      "message": "This seems to introduce new log APIS, but doesn\u0027t change anything to actually \"use\" them, so the message here is misleading.\n\nActually, it would be useful to see where you intend to use these new functions as part of this review.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "8daee55dc7bdfea1709ef87a32c591d26726abe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "196bb9e6_9ce81113",
+        "filename": "secure_fw/core/tfm_core_log.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-18T22:21:43Z",
+      "side": 1,
+      "message": "\"if (not X) ... else\" is kind of awkward. It\u0027s easier to parse \"if (X) ... else\".\nSo in this case:\nif (*str \u003d\u003d \u0027\\0\\) {...}\nelse { ... }\n\n[in fact, because you have a return, you could drop the \"else\" altogether:\nif (*str \u003d\u003d \u0027\\0\u0027)\n   return;\n(void)UART_PUTC(...);",
+      "range": {
+        "startLine": 40,
+        "startChar": 12,
+        "endLine": 40,
+        "endChar": 24
+      },
+      "revId": "8daee55dc7bdfea1709ef87a32c591d26726abe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ff24586_1800c148",
+        "filename": "secure_fw/core/tfm_core_log.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-18T22:21:43Z",
+      "side": 1,
+      "message": "const static ?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 7
+      },
+      "revId": "8daee55dc7bdfea1709ef87a32c591d26726abe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c69b5ca3_04931893",
+        "filename": "secure_fw/core/tfm_core_log.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-18T22:21:43Z",
+      "side": 1,
+      "message": "Seems that this is really a for loop, not a while loop:\nfor (pos \u003d 0; pos \u003c 8; pos++) {\n    HEX_STR[pos] \u003d ...\n[you could alter num in the for line, too]",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 10
+      },
+      "revId": "8daee55dc7bdfea1709ef87a32c591d26726abe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8185673_b366a75d",
+        "filename": "secure_fw/core/tfm_core_log.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-18T22:21:43Z",
+      "side": 1,
+      "message": "Is it really worthwhile writing each character to a buffer and then calling this function, which will loop through the buffer and write each character individually? Why not just call UART_PUTC() from within the loop and skip the buffer altogether?",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 24
+      },
+      "revId": "8daee55dc7bdfea1709ef87a32c591d26726abe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
