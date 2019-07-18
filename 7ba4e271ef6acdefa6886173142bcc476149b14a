@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01faeb78_76975404",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-07-18T08:12:48Z",
+      "side": 1,
+      "message": "Suggest rename it to plat_err for this variable is only used for plat APIs.",
+      "range": {
+        "startLine": 89,
+        "startChar": 24,
+        "endLine": 89,
+        "endChar": 27
+      },
+      "revId": "7ba4e271ef6acdefa6886173142bcc476149b14a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcd153d2_8e94f379",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-07-18T08:12:48Z",
+      "side": 1,
+      "message": "Please align with above.",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 145,
+        "endChar": 76
+      },
+      "revId": "7ba4e271ef6acdefa6886173142bcc476149b14a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c28a68e0_f877e77e",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-07-18T08:12:48Z",
+      "side": 1,
+      "message": "What about checking the return value directly so that we can delete the ret variable.",
+      "range": {
+        "startLine": 181,
+        "startChar": 10,
+        "endLine": 181,
+        "endChar": 62
+      },
+      "revId": "7ba4e271ef6acdefa6886173142bcc476149b14a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aaace975_de1a06d5",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-07-18T08:12:48Z",
+      "side": 1,
+      "message": "What about checking the return value directly so that we can delete the variable.",
+      "range": {
+        "startLine": 242,
+        "startChar": 4,
+        "endLine": 242,
+        "endChar": 43
+      },
+      "revId": "7ba4e271ef6acdefa6886173142bcc476149b14a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "938019c6_159b1032",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-07-18T08:12:48Z",
+      "side": 1,
+      "message": "Same for it as above.",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 269,
+        "endChar": 5
+      },
+      "revId": "7ba4e271ef6acdefa6886173142bcc476149b14a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
