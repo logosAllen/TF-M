@@ -64,8 +64,6 @@ enum spm_err_t tfm_spm_db_init(void)
             TFM_INVALID_CLIENT_ID;
         g_spm_partition_db.partitions[i].runtime_data.share =
             TFM_BUFFER_SHARE_DISABLE;
-        g_spm_partition_db.partitions[i].runtime_data.iovec_api =
-            TFM_SFN_API_IOVEC;
         g_spm_partition_db.partitions[i].runtime_data.ctx_stack_ptr =
             ctx_stack_list[i];
 #endif /* !defined(TFM_PSA_API) */
