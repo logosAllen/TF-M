@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "260c3756_815932b4",
+        "filename": "secure_fw/services/tfm_spm_db.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-07-18T07:35:04Z",
+      "side": 1,
+      "message": "Looks like this file is too big, especially after we put service data into this file too. It is difficult to read for user.\nWhat about divide this file into serval file for each partition? Or other methods to solve this problem.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "b0e5251c34fd559170dde4ab0a75b743c95036f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4c23798_64c6aa0e",
+        "filename": "secure_fw/services/tfm_spm_db.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-07-18T07:35:04Z",
+      "side": 1,
+      "message": "Too much empty line, please to check if it can be refined.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 0
+      },
+      "revId": "b0e5251c34fd559170dde4ab0a75b743c95036f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36149571_0afbbcfd",
+        "filename": "secure_fw/services/tfm_spm_db.inc.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-07-18T07:35:04Z",
+      "side": 1,
+      "message": "I think we can enhance it like this:\n{% if manifest.manifest.type \u003d\u003d \"APPLICATION-ROT\" %}\n                                 | SPM_PART_FLAG_APP_ROT\n{% endif %}\n{% else if manifest.manifest.type \u003d\u003d \"PSA-ROT\" %}\n                                 | SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_APP_ROT\n{% else %}\n#error \"Unsupport type!\"\n{% endif %}\n\nBy the way, as PSA FF, sp should have only one type: APP_ROT or PSA_ROT, we should align to it.",
+      "range": {
+        "startLine": 121,
+        "startChar": 8,
+        "endLine": 126,
+        "endChar": 19
+      },
+      "revId": "b0e5251c34fd559170dde4ab0a75b743c95036f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a06634b1_6b1f3b13",
+        "filename": "secure_fw/services/tfm_spm_db.inc.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-07-18T07:35:04Z",
+      "side": 1,
+      "message": "Lose \u0027)\u0027 after it?",
+      "range": {
+        "startLine": 139,
+        "startChar": 70,
+        "endLine": 139,
+        "endChar": 87
+      },
+      "revId": "b0e5251c34fd559170dde4ab0a75b743c95036f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5333845a_41c75c07",
+        "filename": "secure_fw/services/tfm_spm_db.inc.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-07-18T07:35:04Z",
+      "side": 1,
+      "message": "Lose some information for it?\nstruct tfm_thrd_ctx {\n    tfm_thrd_func_t pfn;          /* entry function      */\n    void            *param;       /* entry parameter     */\n    uint8_t         *sp_base;     /* stack bottom        */\n    uint8_t         *sp_top;      /* stack top           */\n    uint32_t        prior;        /* priority            */\n    uint32_t        status;       /* status              */\n\n    struct tfm_state_context state_ctx; /* State context */\n    struct tfm_thrd_ctx *next;    /* next thread in list */\n};",
+      "range": {
+        "startLine": 186,
+        "startChar": 12,
+        "endLine": 186,
+        "endChar": 13
+      },
+      "revId": "b0e5251c34fd559170dde4ab0a75b743c95036f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "139ae622_d80cfdcf",
+        "filename": "secure_fw/services/tfm_spm_db.inc.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-07-18T07:35:04Z",
+      "side": 1,
+      "message": "Delete more empty line.",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 0
+      },
+      "revId": "b0e5251c34fd559170dde4ab0a75b743c95036f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e89ac7f4_58e4f9ff",
+        "filename": "secure_fw/services/tfm_spm_db.inc.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-07-18T07:35:04Z",
+      "side": 1,
+      "message": "Delete more empty line.",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 0
+      },
+      "revId": "b0e5251c34fd559170dde4ab0a75b743c95036f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
