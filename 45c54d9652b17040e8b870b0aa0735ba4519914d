@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c539d817_292bbc9e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-07-18T07:40:07Z",
+      "side": 1,
+      "message": "Could you add more comment about why do to this?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 0
+      },
+      "revId": "45c54d9652b17040e8b870b0aa0735ba4519914d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00347723_9cfdd78d",
+        "filename": "secure_fw/core/ipc/CMakeLists.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-07-18T07:40:07Z",
+      "side": 1,
+      "message": "Looks like it is not to change necessary.",
+      "range": {
+        "startLine": 47,
+        "startChar": 3,
+        "endLine": 47,
+        "endChar": 33
+      },
+      "revId": "45c54d9652b17040e8b870b0aa0735ba4519914d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
