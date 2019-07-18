@@ -198,10 +198,18 @@ static int32_t ARM_Flash_ProgramData(uint32_t addr, const void *data,
         uint32_t row_address = address / CY_FLASH_SIZEOF_ROW * CY_FLASH_SIZEOF_ROW;
         memcpy(prog_buf, (const void *)row_address, CY_FLASH_SIZEOF_ROW);
         memcpy(prog_buf + offset, data_ptr, chunk_size);
+
+        // Erase before Program
+        // See the description above the Cy_Flash_ProgramRow() implementation
+        cy_status = Cy_Flash_EraseRow(row_address);
+        if (cy_status != CY_FLASH_DRV_SUCCESS) {
+            break;
+        }
         cy_status = Cy_Flash_ProgramRow(row_address, (const uint32_t *)prog_buf);
         if (cy_status != CY_FLASH_DRV_SUCCESS) {
             break;
         }
+
         data_ptr += chunk_size;
         address += chunk_size;
         cnt -= chunk_size;
