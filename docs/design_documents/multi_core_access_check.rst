@@ -1,0 +1,495 @@
+################################################################
+Memory Access Check of Trusted Firmware-M in Multi-Core Topology
+################################################################
+
+:Authors: David Hu
+:Organization: Arm Limited
+:Contact: david.hu@arm.com
+:Status: Draft
+
+************
+Introduction
+************
+
+TF-M memory access check functions ``tfm_core_has_read_access_to_region()`` and
+``tfm_core_has_write_access_to_region()`` check whether an access has proper
+permission to read or write the target memory region.
+
+On single Armv8-M core platform, TF-M memory access check implementation relies
+on `Armv8-M Security Extension`_ (CMSE) intrinsic
+``cmse_check_address_range()``.
+It is likely that the secure core in multi-core platform is an Armv6-M or
+Armv7-M core. As a result, TF-M in multi-core topology requires a dedicated
+access check without CMSE support.
+
+.. _Armv8-M Security Extension: https://developer.arm.com/architectures/cpu-architecture/m-profile/docs/100720/0100/secure-software-guidelines/armv8m-security-extension
+
+**************
+Overall Design
+**************
+
+Memory Access Check Policy
+==========================
+
+The policies vary in diverse Isolation Levels.
+
+When TF-M works in Isolation Level 1, the access check in multi-core topology
+checks
+
+- Memory region is valid according to system settings
+- Non-secure client call request should not access secure memory.
+- Secure services should not directly access non-secure memory.
+- Whether read/write attribute match between access and memory region
+
+When TF-M works in Isolation Level 2, the access check in multi-core topology
+checks:
+
+- Memory region is valid according to system settings
+- Non-secure client call request should not access secure memory.
+- Secure services should not directly access non-secure memory.
+- Whether read/write attribute match between access and memory region
+- Unprivileged secure access should not access privileged secure memory region
+
+The check policy in Isolation Level 3 will be defined according to TF-M future
+implementation.
+
+General Check Process in TF-M Core
+==================================
+
+In multi-core topology, ``tfm_core_has_read_access_to_region()`` and
+``tfm_core_has_write_access_to_region()`` are still invoked to keep an uniform
+interface to TF-M Core/SPM.
+
+Multi-core topology specific implementations of
+``tfm_core_has_read_access_to_region()`` and
+``tfm_core_has_write_acces_to_region()`` are similar to those in single Armv8-M
+senario.
+Both functions set corresponding flags according to the parameters and
+invoke static function ``has_access_to_region()`` to execute the check process.
+Both implementations should be placed in multi-core topology specific files
+separated from single Armv8-M access check.
+
+A reference code of ``tfm_core_has_read_access_to_region()`` implementation is
+shown as below.
+
+.. code-block:: c
+
+    int32_t tfm_core_has_read_access_to_region(const void *p, size_t s,
+                                               uint32_t ns_caller,
+                                               uint32_t privileged)
+    {
+        int flags = MEM_CHECK_MPU_READ;
+
+        if (privileged == TFM_PARTITION_UNPRIVILEGED_MODE) {
+            flags |= MEM_CHECK_MPU_UNPRIV;
+        }
+
+        if (ns_caller) {
+            flags |= MEM_CHECK_NONSECURE;
+        }
+
+        return has_access_to_region(p, s, flags);
+    }
+
+
+A reference code of ``tfm_core_has_write_access_to_region()`` implementation is
+shown as below.
+
+.. code-block:: c
+
+    int32_t tfm_core_has_write_access_to_region(void *p, size_t s,
+                                                uint32_t ns_caller,
+                                                uint32_t privileged)
+    {
+        int flags = MEM_CHECK_MPU_READWRITE;
+
+        if (privileged == TFM_PARTITION_UNPRIVILEGED_MODE) {
+            flags |= MEM_CHECK_MPU_UNPRIV;
+        }
+
+        if (ns_caller) {
+            flags |= MEM_CHECK_NONSECURE;
+        }
+
+        return has_access_to_region(p, s, flags);
+    }
+
+
+The flags ``MEM_CHECK_MPU_READ``, ``MEM_CHECK_MPU_UNPRIV``,
+``MEM_CHECK_MPU_READWRITE`` and ``MEM_CHECK_NONSECURE`` above will be described
+in the section `Access Permission Flags`_.
+
+The prototype of static function ``has_access_to_region()`` follows that in
+single Armv8-M. The multi-core topology specific ``has_access_to_region()``
+executes a general process to check if the access can access the target region.
+
+During the check process, ``has_access_to_region()`` invokes three HAL APIs
+``tfm_core_hal_mem_security_check()``, ``tfm_core_hal_ns_mpu_check()`` and
+``tfm_core_hal_secure_mpu_check()`` to retrieve the attributes of target memory
+region. ``has_access_to_region()`` compares the access permission with memory
+region attributes and determines whether the access is allowed to access the
+region according to policy described in `Memory Access Check Policy`_ above.
+
+| ``tfm_core_hal_mem_security_check()`` retrieves the security attributes of the
+  target memory region.
+| ``tfm_core_hal_ns_mpu_check()`` retrieves access attributes of non-secure
+  memory region. ``tfm_core_hal_secure_mpu_check()`` retrieves access attributes
+  of secure memory region. Split the non-secure and secure MPU check functions
+  since multi-core platforms may implement different MPUs or other memory
+  protection units in NSPE and SPE.
+| All three functions are implemented by multi-core platform support. The
+  definitions are specified in the section `HAL APIs`_ below.
+
+The pseudo code of ``has_access_to_region()`` is shown below.
+
+.. code-block:: c
+    :linenos:
+    :emphasize-lines: 17,38,48
+
+    static int32_t has_access_to_region(const void *p, size_t s, int flags)
+    {
+        struct security_attr_info_t security_attr;
+        struct mem_attr_info_t mem_attr;
+
+        if (not in privileged) {
+            abort();
+        }
+
+        if (memory region exceeds memory space limitation) {
+            return TFM_ERROR_GENERIC;
+        }
+
+        set_default_security_attr(&security_attr);
+
+        /* Retrieve security attributes of memory region */
+        tfm_core_hal_mem_security_check(p, s, &security_attr);
+
+        if (!security_attr->is_enabled) {
+            /* The security management unit is disabled or works abnormally */
+            abort();
+        }
+
+        if (!security_attr->is_valid) {
+            /* Invalid memory region */
+            return TFM_ERROR_GENERIC;
+        }
+
+        /* Compare according to current Isolation Level */
+        if (Parameter flags mismatch security attributes) {
+            return TFM_ERROR_GENERIC;
+        }
+
+        set_default_mem_attr(&mem_attr);
+
+        if (security_attr->is_secure) {
+            /* Retrieve access attributes of secure memory region */
+            tfm_core_hal_secure_mpu_check(p, s, &mem_attr);
+
+            if (Not in Isolation Level 1) {
+                /* Secure MPU must be enabled in Isolation Level 2 and 3 */
+                if (!mem_attr->is_mpu_enabled) {
+                    abort();
+                }
+            }
+        } else {
+            /* Retrieve access attributes of non-secure memory region. */
+            tfm_core_hal_ns_mpu_check(p, s, &mem_attr);
+        }
+
+        if (!mem_attr->is_valid) {
+            /* Invalid memory region */
+            return TFM_ERROR_GENERIC;
+        }
+
+        /*
+         * Compare according to current Isolation Level and non-secure/secure
+         * access.
+         */
+        if (access flags matches MPU attributes) {
+            return TFM_SUCCESS;
+        }
+
+        return TFM_ERROR_GENERIC;
+    }
+
+.. note::
+   It cannot be guaranteed that TF-M provides a comprehensive check on
+   non-secure memory for NSPE client call request access. If non-secure memory
+   protection or isolation is required in a multi-core system, NSPE software
+   should implement and exuecte the check functionalities, rathe than relying
+   on TF-M access check.
+
+   For example, all the NSPE client call request access to non-secure memory are
+   classified as unprivileged access in current TF-M implementation. Multi-core
+   access check may skip the privileged/unprivileged permission check for
+   non-secure access.
+
+   If a multi-core system enforces the privileged/unprivileged isolation and
+   protection of non-secure area, NSPE software should execute the corresponding
+   check functionalities before submitting the NSPE client call request to SPE.
+
+
+*******************
+Data Types and APIs
+*******************
+
+Data Types
+==========
+
+Access Permission Flags
+-----------------------
+
+The following flags are defined to indicate the access permission attributes.
+Each flag is mapped to the corresponding CMSE macro. Please refer to
+`ARMv8-M Security Extensions: Requirements on Development Tools
+<http://infocenter.arm.com/help/topic/com.arm.doc.ecm0359818/ECM0359818_armv8m_security_extensions_reqs_on_dev_tools_1_0.pdf>`_
+for details of each CMSE macro.
+
+``MEM_CHECK_MPU_READWRITE``
+```````````````````````````
+
+Mapped to CMSE macro ``CMSE_MPU_READWRITE`` to indicate that the access requires
+both read and write permission to the target memory region.
+
+.. code-block:: c
+
+    #define MEM_CHECK_MPU_READWRITE   (1 << 0x0)
+
+
+``MEM_CHECK_MPU_UNPRIV``
+````````````````````````
+
+Mapped to CMSE macro ``CMSE_MPU_UNPRIV`` to indicate that it is an unprivileged
+access.
+
+.. code-block:: c
+
+    #define MEM_CHECK_MPU_UNPRIV      (1 << 0x2)
+
+
+``MEM_CHECK_MPU_READ``
+``````````````````````
+
+Mapped to CMSE macro ``CMSE_MPU_READ``. It indicates that it is a read-only
+access to target memory region.
+
+.. code-block:: c
+
+    #define MEM_CHECK_MPU_READ        (1 << 0x3)
+
+
+``MEM_CHECK_NONSECURE``
+```````````````````````
+
+Mapped to CSME macro ``CMSE_NONSECURE`` to indicate that it is a access from
+non-secure client call request.
+If this flag is unset, it indicates the access is required from SPE.
+
+.. code-block:: c
+
+    #define MEM_CHECK_AU_NONSECURE    (1 << 0x1)
+    #define MEM_CHECK_MPU_NONSECURE   (1 << 0x4)
+    #define MEM_CHECK_NONSECURE       (MEM_CHECK_AU_NONSECURE | \
+                                       MEM_CHECK_MPU_NONSECURE)
+
+
+Security Attributes Information
+-------------------------------
+
+The structure ``security_attr_info_t`` contains the security attributes
+information of the target memory region. ``tfm_core_hal_mem_security_check()``
+implementation should fill the structure fields according to the platform
+specific security management unit settings.
+
+.. code-block:: c
+
+    struct security_attr_info_t {
+        bool is_enabled;
+        bool is_valid;
+        bool is_secure;
+        bool is_level_violate;
+    };
+
+| ``is_enabled`` indicates whether the security management unit is enabled and
+  works normally.
+| ``is_valid`` indicates whether the target memory region is valid according to
+  security isolation configurations. This filed is only valid when
+  ``is_enabled`` is set as ``true``.
+| ``is_secure`` indicates the target memory region is secure or non-secure. The
+  value is only valid when both ``is_enabled`` and ``is_valid`` are ``true``.
+
+Some multi-core platform system may subdivide SPE into multiple levels of
+security. If the access violates the rule of platform specific SPE security
+subdivision, ``tfm_core_hal_mem_security_check()`` should set this field as
+``true``. The value is valid when all three fields above are ``true``.
+
+
+Memory Attributes Information
+-----------------------------
+
+The structure ``mem_attr_info_t`` contains the memory access attributes
+information of the target memory region.
+``tfm_core_hal_secure_mpu_check()`` and ``tfm_core_hal_ns_mpu_check()``
+implementations should fill the structure fields according to the platform
+specific MPU and other memory protection units settings.
+
+.. code-block:: c
+
+    struct mem_attr_info_t {
+        bool is_enabled;
+        bool is_valid;
+        bool is_privileged;
+        bool is_rd_allow;
+        bool is_wr_allow;
+    };
+
+| ``is_enabled`` indicates whether the MPU and other management unit are enabled
+  and work normally.
+| ``is_valid`` indicates whether the target memory region is valid according to
+  memory protection configurations.
+| ``is_privileged`` indicates the target memory region requires privileged or
+  unprivileged access permission. This field is only valid when ``is_valid`` is
+  ``true``.
+| ``is_rd_allow`` and ``is_wr_allow`` indicates the read/write permission of the
+  target memory region. Both the fields are only valid when  ``is_valid`` is
+  ``true``.
+
+
+HAL APIs
+========
+
+``tfm_core_hal_mem_security_check``
+-----------------------------------
+
+``tfm_core_hal_mem_security_check()`` retrieves the current active security
+configuration information and fills the ``security_attr_info_t``.
+
+.. code-block:: c
+
+    void tfm_core_hal_mem_security_check(const void *p, size_t s,
+                                         struct security_attr_info_t *p_attr);
+
++--------------------------------------------------------------------+
+|**Paramters**                                                       |
++-------------+------------------------------------------------------+
+|``p``        |Base address of the target memory region              |
++-------------+------------------------------------------------------+
+|``s``        |Size of the target memory region                      |
++-------------+------------------------------------------------------+
+|``p_attr``   |Pointer to the ``security_attr_info_t`` to be filled  |
++-------------+------------------------------------------------------+
+|**Return**                                                          |
++-------------+------------------------------------------------------+
+|``void``     |None                                                  |
++-------------+------------------------------------------------------+
+
+The implementation should be decoupled from TF-M current isolation level or
+access check policy.
+
+If the target memory region crosses boundaries of multiple security regions or
+levels set in security management unit, even though the adjoining regions or
+levels have the same security configuration, it is recommended to set
+``is_valid`` as ``false``.
+
+If the target memory region is not explicitly specified in memory security
+configuration, ``tfm_core_hal_mem_security_check()`` can return the following
+values according to actual use case:
+
+- Either set ``is_valid = false``
+- Or set
+
+  - ``is_valid = true`` and
+  - ``is_secure = true``
+
+
+``tfm_core_hal_secure_mpu_check``
+---------------------------------
+
+``tfm_core_hal_secure_mpu_check()`` retrieves the secure memory protection
+configuration information and fills the ``mem_attr_info_t``.
+
+.. code-block:: c
+
+    void tfm_core_hal_secure_mpu_check(const void *p, size_t s,
+                                       struct mem_attr_info_t *attr);
+
++--------------------------------------------------------------------+
+|**Paramters**                                                       |
++-------------+------------------------------------------------------+
+|``p``        |Base address of the target memory region              |
++-------------+------------------------------------------------------+
+|``s``        |Size of the target memory region                      |
++-------------+------------------------------------------------------+
+|``p_attr``   |Pointer to the ``mem_attr_info_t`` to be filled       |
++-------------+------------------------------------------------------+
+|**Return**                                                          |
++-------------+------------------------------------------------------+
+|``void``     |None                                                  |
++-------------+------------------------------------------------------+
+
+The implementation should be decoupled from TF-M current isolation level or
+access check policy.
+
+If the target memory region is not specified in current active secure memory
+protection configuration, ``tfm_core_hal_secure_mpu_check()`` can return the
+following values according to actual use case:
+
+- Either set ``is_valid = false``
+- Or set
+
+  - ``is_valid = true``
+  - ``is_privileged = true``
+  - ``is_rd_allow = true``
+  - ``is_wr_allow = false``
+
+If secure memory protection unit(s) is *disabled*,
+``tfm_core_hal_secure_mpu_check()`` must set ``is_enabled`` field in
+``mem_attr_info_t`` as ``false`` and can set other fields as default values:
+
+- ``is_valid = true``
+- ``is_privileged = false``
+- ``is_rd_allow = true``
+- ``is_wr_allow = true``
+
+
+``tfm_core_hal_ns_mpu_check``
+-----------------------------
+
+``tfm_core_hal_ns_mpu_check()`` retrieves the non-secure memory protection
+configuration information and fills the ``mem_attr_info_t``.
+
+.. code-block:: c
+
+    void tfm_core_hal_ns_mpu_check(const void *p, size_t s,
+                                   struct mem_attr_info_t *p_attr);
+
++--------------------------------------------------------------------+
+|**Paramters**                                                       |
++-------------+------------------------------------------------------+
+|``p``        |Base address of the target memory region              |
++-------------+------------------------------------------------------+
+|``s``        |Size of the target memory region                      |
++-------------+------------------------------------------------------+
+|``p_attr``   |Pointer to the ``mem_attr_info_t`` to be filled       |
++-------------+------------------------------------------------------+
+|**Return**                                                          |
++-------------+------------------------------------------------------+
+|``void``     |None                                                  |
++-------------+------------------------------------------------------+
+
+The implementation should be decoupled from TF-M current isolation level or
+access check policy.
+
+If non-secure memory protection unit(s) is *disabled*,
+``tfm_core_hal_ns_mpu_check()`` can set ``mem_attr_info_t`` fields as default
+values:
+
+- ``is_valid = true``
+- ``is_privileged = false``
+- ``is_rd_allow = true``
+- ``is_wr_allow = true``
+
+
+--------------
+
+*Copyright (c) 2019, Arm Limited. All rights reserved.*
