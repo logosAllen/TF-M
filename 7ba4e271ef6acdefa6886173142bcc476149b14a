@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2001c29c_a9e79a03",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-18T14:35:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01faeb78_76975404",
+      "range": {
+        "startLine": 89,
+        "startChar": 24,
+        "endLine": 89,
+        "endChar": 27
+      },
+      "revId": "7ba4e271ef6acdefa6886173142bcc476149b14a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bcd153d2_8e94f379",
         "filename": "secure_fw/core/tfm_core.c",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-07-18T08:12:48Z",
       "side": 1,
       "message": "Please align with above.",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 145,
+        "endChar": 76
+      },
+      "revId": "7ba4e271ef6acdefa6886173142bcc476149b14a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b83cecf9_07fc8737",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-18T14:35:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcd153d2_8e94f379",
       "range": {
         "startLine": 140,
         "startChar": 4,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "660fe048_6a8d6067",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-18T14:35:47Z",
+      "side": 1,
+      "message": "I think the if expression would look quite complicated with this long function name. I don\u0027t think it has an effect on the binary size, and I find it more readable this way.",
+      "parentUuid": "c28a68e0_f877e77e",
+      "range": {
+        "startLine": 181,
+        "startChar": 10,
+        "endLine": 181,
+        "endChar": 62
+      },
+      "revId": "7ba4e271ef6acdefa6886173142bcc476149b14a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aaace975_de1a06d5",
         "filename": "secure_fw/core/tfm_core.c",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "b43415d9_decd49c7",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-18T14:35:47Z",
+      "side": 1,
+      "message": "Same as above",
+      "parentUuid": "aaace975_de1a06d5",
+      "range": {
+        "startLine": 242,
+        "startChar": 4,
+        "endLine": 242,
+        "endChar": 43
+      },
+      "revId": "7ba4e271ef6acdefa6886173142bcc476149b14a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "938019c6_159b1032",
         "filename": "secure_fw/core/tfm_core.c",
         "patchSetId": 3
@@ -105,6 +201,30 @@
       "writtenOn": "2019-07-18T08:12:48Z",
       "side": 1,
       "message": "Same for it as above.",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 269,
+        "endChar": 5
+      },
+      "revId": "7ba4e271ef6acdefa6886173142bcc476149b14a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf30c9a5_449e9a00",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-18T14:35:47Z",
+      "side": 1,
+      "message": "As above :)",
+      "parentUuid": "938019c6_159b1032",
       "range": {
         "startLine": 266,
         "startChar": 0,
