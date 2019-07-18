@@ -214,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "30088be3_c34bf3aa",
+        "filename": "platform/ext/target/mps3/an524/target_cfg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-18T14:14:19Z",
+      "side": 1,
+      "message": "Yes. I tried to be on the practical side, and only add return value to the functions where I thought it is possible that it fails.",
+      "parentUuid": "147a234f_05cf29ad",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 4
+      },
+      "revId": "c4e83258d0cc5ecfb310cdd765f754e59ebe3eae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "808728c3_252fefd4",
         "filename": "platform/ext/target/mps3/an524/target_cfg.c",
         "patchSetId": 2
