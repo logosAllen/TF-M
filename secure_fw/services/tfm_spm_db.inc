@@ -374,7 +374,6 @@ struct spm_partition_desc_t partition_list [] =
             .stack_ptr            = 0,
 #endif /* TFM_LVL != 1 */
             .lr                   = 0,
-            .iovec_api            = TFM_SFN_API_IOVEC,
             .iovec_args           =
                 {
                     .in_vec       = {{0}},
@@ -451,7 +450,6 @@ struct spm_partition_desc_t partition_list [] =
             .stack_ptr            = 0,
 #endif /* TFM_LVL != 1 */
             .lr                   = 0,
-            .iovec_api            = TFM_SFN_API_IOVEC,
             .iovec_args           =
                 {
                     .in_vec       = {{0}},
@@ -534,7 +532,6 @@ struct spm_partition_desc_t partition_list [] =
             .stack_ptr            = 0,
 #endif /* TFM_LVL != 1 */
             .lr                   = 0,
-            .iovec_api            = TFM_SFN_API_IOVEC,
             .iovec_args           =
                 {
                     .in_vec       = {{0}},
@@ -611,7 +608,6 @@ struct spm_partition_desc_t partition_list [] =
             .stack_ptr            = 0,
 #endif /* TFM_LVL != 1 */
             .lr                   = 0,
-            .iovec_api            = TFM_SFN_API_IOVEC,
             .iovec_args           =
                 {
                     .in_vec       = {{0}},
@@ -688,7 +684,6 @@ struct spm_partition_desc_t partition_list [] =
             .stack_ptr            = 0,
 #endif /* TFM_LVL != 1 */
             .lr                   = 0,
-            .iovec_api            = TFM_SFN_API_IOVEC,
             .iovec_args           =
                 {
                     .in_vec       = {{0}},
@@ -765,7 +760,6 @@ struct spm_partition_desc_t partition_list [] =
             .stack_ptr            = 0,
 #endif /* TFM_LVL != 1 */
             .lr                   = 0,
-            .iovec_api            = TFM_SFN_API_IOVEC,
             .iovec_args           =
                 {
                     .in_vec       = {{0}},
@@ -845,7 +839,6 @@ struct spm_partition_desc_t partition_list [] =
             .stack_ptr            = 0,
 #endif /* TFM_LVL != 1 */
             .lr                   = 0,
-            .iovec_api            = TFM_SFN_API_IOVEC,
             .iovec_args           =
                 {
                     .in_vec       = {{0}},
@@ -923,7 +916,6 @@ struct spm_partition_desc_t partition_list [] =
             .stack_ptr            = 0,
 #endif /* TFM_LVL != 1 */
             .lr                   = 0,
-            .iovec_api            = TFM_SFN_API_IOVEC,
             .iovec_args           =
                 {
                     .in_vec       = {{0}},
@@ -1003,7 +995,6 @@ struct spm_partition_desc_t partition_list [] =
             .stack_ptr            = 0,
 #endif /* TFM_LVL != 1 */
             .lr                   = 0,
-            .iovec_api            = TFM_SFN_API_IOVEC,
             .iovec_args           =
                 {
                     .in_vec       = {{0}},
@@ -1081,7 +1072,6 @@ struct spm_partition_desc_t partition_list [] =
             .stack_ptr            = 0,
 #endif /* TFM_LVL != 1 */
             .lr                   = 0,
-            .iovec_api            = TFM_SFN_API_IOVEC,
             .iovec_args           =
                 {
                     .in_vec       = {{0}},
@@ -1159,7 +1149,6 @@ struct spm_partition_desc_t partition_list [] =
             .stack_ptr            = 0,
 #endif /* TFM_LVL != 1 */
             .lr                   = 0,
-            .iovec_api            = TFM_SFN_API_IOVEC,
             .iovec_args           =
                 {
                     .in_vec       = {{0}},
