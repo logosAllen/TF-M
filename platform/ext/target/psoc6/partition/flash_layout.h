@@ -120,7 +120,7 @@
 /* The sectors must be in consecutive memory location */
 #define SST_NBR_OF_SECTORS  (FLASH_SST_AREA_SIZE / SST_SECTOR_SIZE)
 /* Specifies the smallest flash programmable unit in bytes */
-#define SST_FLASH_PROGRAM_UNIT  0x1
+#define SST_FLASH_PROGRAM_UNIT  0x4
 /* The maximum asset size to be stored in the SST area */
 #define SST_MAX_ASSET_SIZE      2048
 /* The maximum number of assets to be stored in the SST area */
