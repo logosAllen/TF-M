@@ -39,10 +39,14 @@ line arguments:
              ``ConfigCoreIPC.cmake``
            - IPC model with regression test suites in Isolation Level 1
              ``ConfigRegressionIPC.cmake``
+           - IPC model with PSA API test suite in Isolation Level 1
+             ``ConfigPsaApiTestIPC.cmake``
            - IPC model without regression test suites in Isolation Level 2
              ``ConfigCoreIPCTfmLevel2.cmake``
            - IPC model with regression test suites in Isolation Level 2
              ``ConfigRegressionIPCTfmLevel2.cmake``
+           - IPC model with PSA API test suite in Isolation Level 2
+             ``ConfigPsaApiTestIPCTfmLevel2.cmake``
 
    * - -DTARGET_PLATFORM=psoc6
      - Specifies target platform name ``psoc6``
@@ -97,6 +101,31 @@ listed above.
     popd
     cmake --build <build folder> -- -j VERBOSE=1
 
+The following instructions build multi-core TF-M with PSA API test suite
+in Isolation Level 1 on Linux.
+Both the compiler and the debugging type can be changed to other configurations
+listed above.
+
+.. code-block:: bash
+
+    cd <TF-M base folder>
+    cd <trusted-firmware-m folder>
+
+    mkdir <build folder>
+    pushd <build folder>
+    cmake ../ \
+        -G"Unix Makefiles" \
+        -DPROJ_CONFIG=`readlink -f ../configs/ConfigPsaApiTestIPC.cmake` \
+        -DPSA_API_TEST_ATTESTATION=1 \
+        -DPSA_API_TEST_SECURE_STORAGE=1 \
+        -DPSA_API_TEST_INTERNAL_TRUSTED_STORAGE=1 \
+        -DPSA_API_TEST_CRYPTO=1 \
+        -DTARGET_PLATFORM=psoc6 \
+        -DCOMPILER=ARMCLANG \
+        -DCMAKE_BUILD_TYPE=Debug
+    popd
+    cmake --build <build folder> -- -j VERBOSE=1
+
 The following instructions build multi-core TF-M without regression test suites
 in Isolation Level 2 on Linux.
 Both the compiler and the debugging type can be changed to other configurations
@@ -126,6 +155,31 @@ listed above.
     mkdir <build folder>
     pushd <build folder>
     cmake -G"Unix Makefiles" -DPROJ_CONFIG=`readlink -f ../configs/ConfigRegressionIPCTfmLevel2.cmake` -DTARGET_PLATFORM=psoc6 -DCOMPILER=ARMCLANG -DCMAKE_BUILD_TYPE=Debug ../
+    popd
+    cmake --build <build folder> -- -j VERBOSE=1
+
+The following instructions build multi-core TF-M with PSA API test suite
+in Isolation Level 2 on Linux.
+Both the compiler and the debugging type can be changed to other configurations
+listed above.
+
+.. code-block:: bash
+
+    cd <TF-M base folder>
+    cd <trusted-firmware-m folder>
+
+    mkdir <build folder>
+    pushd <build folder>
+    cmake ../ \
+        -G"Unix Makefiles" \
+        -DPROJ_CONFIG=`readlink -f ../configs/ConfigPsaApiTestIPCTfmLevel2.cmake` \
+        -DPSA_API_TEST_ATTESTATION=1 \
+        -DPSA_API_TEST_SECURE_STORAGE=1 \
+        -DPSA_API_TEST_INTERNAL_TRUSTED_STORAGE=1 \
+        -DPSA_API_TEST_CRYPTO=1 \
+        -DTARGET_PLATFORM=psoc6 \
+        -DCOMPILER=ARMCLANG \
+        -DCMAKE_BUILD_TYPE=Debug
     popd
     cmake --build <build folder> -- -j VERBOSE=1
 
