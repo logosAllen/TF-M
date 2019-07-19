@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4c8e2453_63eccc5b",
+        "filename": "secure_fw/core/ipc/include/tfm_arch_v8m.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-07-19T08:37:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f356c0fa_ace9d2d6",
+      "range": {
+        "startLine": 27,
+        "startChar": 11,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "50277ee74d96b0b2b14d8b2aa192e855ebb336bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb32fc90_86327410",
         "filename": "secure_fw/core/ipc/tfm_spm.c",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2019-05-17T05:57:47Z",
       "side": 1,
       "message": "Align them to above.",
+      "range": {
+        "startLine": 542,
+        "startChar": 22,
+        "endLine": 543,
+        "endChar": 27
+      },
+      "revId": "50277ee74d96b0b2b14d8b2aa192e855ebb336bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4bbc8d24_1c735e0d",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-07-19T08:37:28Z",
+      "side": 1,
+      "message": "The following lines are too long. Lets do it in next patch.",
+      "parentUuid": "fb32fc90_86327410",
       "range": {
         "startLine": 542,
         "startChar": 22,
