@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "6c6cf029_92ced602",
+        "filename": "secure_fw/core/tfm_core_log.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-07-19T07:29:43Z",
+      "side": 1,
+      "message": "good advice!",
+      "parentUuid": "196bb9e6_9ce81113",
+      "range": {
+        "startLine": 40,
+        "startChar": 12,
+        "endLine": 40,
+        "endChar": 24
+      },
+      "revId": "8daee55dc7bdfea1709ef87a32c591d26726abe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5ff24586_1800c148",
         "filename": "secure_fw/core/tfm_core_log.c",
         "patchSetId": 1
@@ -95,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a22e82d4_546e14ae",
+        "filename": "secure_fw/core/tfm_core_log.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-07-19T07:29:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ff24586_1800c148",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 7
+      },
+      "revId": "8daee55dc7bdfea1709ef87a32c591d26726abe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c69b5ca3_04931893",
         "filename": "secure_fw/core/tfm_core_log.c",
         "patchSetId": 1
@@ -106,6 +154,30 @@
       "writtenOn": "2019-07-18T22:21:43Z",
       "side": 1,
       "message": "Seems that this is really a for loop, not a while loop:\nfor (pos \u003d 0; pos \u003c 8; pos++) {\n    HEX_STR[pos] \u003d ...\n[you could alter num in the for line, too]",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 10
+      },
+      "revId": "8daee55dc7bdfea1709ef87a32c591d26726abe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d1a9969_156e993d",
+        "filename": "secure_fw/core/tfm_core_log.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-07-19T07:29:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c69b5ca3_04931893",
       "range": {
         "startLine": 56,
         "startChar": 4,
