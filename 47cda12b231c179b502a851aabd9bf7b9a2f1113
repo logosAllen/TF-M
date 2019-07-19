@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cbaf937a_1563176e",
+        "filename": "MCUBootConfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-07-19T13:47:29Z",
+      "side": 1,
+      "message": "Probably yes, will check with György.",
+      "parentUuid": "074da0bf_a9ec533c",
+      "range": {
+        "startLine": 37,
+        "startChar": 31,
+        "endLine": 37,
+        "endChar": 37
+      },
+      "revId": "47cda12b231c179b502a851aabd9bf7b9a2f1113",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ae017f3_5197b585",
         "filename": "MCUBootConfig.cmake",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-07-19T13:10:19Z",
       "side": 1,
       "message": "Not related to this change, so probably not to be fixed here, just noticed :)\n\nMCUBOOT_IMAGE_NUMBER is missing from the list of checked variables",
+      "range": {
+        "startLine": 58,
+        "startChar": 5,
+        "endLine": 58,
+        "endChar": 37
+      },
+      "revId": "47cda12b231c179b502a851aabd9bf7b9a2f1113",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95531a02_371eeeb1",
+        "filename": "MCUBootConfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-07-19T13:47:29Z",
+      "side": 1,
+      "message": "It is set to 1 (default) in line 56. As I know that macro need to be defined anyway, due to flash_layout.h",
+      "parentUuid": "6ae017f3_5197b585",
       "range": {
         "startLine": 58,
         "startChar": 5,
