@@ -14,6 +14,7 @@ extern "C" {
 
 #include <stdint.h>
 
+#define OS_WRAPPER_SUCCESS            (0x0)
 #define OS_WRAPPER_ERROR              (0xFFFFFFFFU)
 #define OS_WRAPPER_WAIT_FOREVER       (0xFFFFFFFFU)
 #define OS_WRAPPER_DEFAULT_STACK_SIZE (-1)
@@ -40,8 +41,8 @@ uint32_t os_wrapper_semaphore_create(uint32_t max_count, uint32_t initial_count,
  * \param[in] semaphore_id Semaphore ID
  * \param[in] timeout      Timeout value
  *
- * \return 0 in case of successful acquision, or OS_WRAPPER_ERROR in case of
- *         error
+ * \return OS_WRAPPER_SUCCESS in case of successful acquision, or
+ *         OS_WRAPPER_ERROR in case of error
  */
 uint32_t os_wrapper_semaphore_acquire(uint32_t semaphore_id, uint32_t timeout);
 
@@ -50,7 +51,8 @@ uint32_t os_wrapper_semaphore_acquire(uint32_t semaphore_id, uint32_t timeout);
  *
  * \param[in] semaphore_id Semaphore ID
  *
- * \return 0 in case of successful release, or OS_WRAPPER_ERROR in case of error
+ * \return OS_WRAPPER_SUCCESS in case of successful release, or
+ *         OS_WRAPPER_ERROR in case of error
  */
 uint32_t os_wrapper_semaphore_release(uint32_t semaphore_id);
 
@@ -59,9 +61,49 @@ uint32_t os_wrapper_semaphore_release(uint32_t semaphore_id);
  *
  * \param[in] semaphore_id Semaphore ID
  *
- * \return 0 in case of successful release, or OS_WRAPPER_ERROR in case of error
+ * \return OS_WRAPPER_SUCCESS in case of successful release, or
+ *         OS_WRAPPER_ERROR in case of error
  */
 uint32_t os_wrapper_semaphore_delete(uint32_t semaphore_id);
+
+/**
+ * \brief Creates a mutex for mutual exclusion of resources
+ *
+ * \return the ID of the created mutex on success or OS_WRAPPER_ERROR on error
+ */
+uint32_t os_wrapper_mutex_create(void);
+
+/**
+ * \brief acquires a mutex that is created by os_wrapper_mutex_create
+ *
+ * \param[in] mutex_id the ID of the mutex to acquire. Should be one of the IDs
+ *                     returned by os_wrapper_mutex_create
+ * \param[in] timeout  the maximum amount of time(in tick periods) for the
+ *                     thread to wait for the mutex to be available.
+ *                     If timeout is zero, the function will return immediately
+ *                     Setting timeout to OS_WRAPPER_WAIT_FOREVER will cause the
+ *                     thread to wait indefinitely.
+ * \return OS_WRAPPER_SUCCESS on success or OS_WRAPPER_ERROR on error
+ */
+uint32_t os_wrapper_mutex_acquire(uint32_t mutex_id, uint32_t timeout);
+
+/**
+ * \brief releases the mutex acquired previously
+ *
+ * \param[in] mutex_id the ID of the mutex that has been acquired
+ *
+ * \return OS_WRAPPER_SUCCESS on success or OS_WRAPPER_ERROR on error
+ */
+uint32_t os_wrapper_mutex_release(uint32_t mutex_id);
+
+/**
+ * \brief deletes a mutex that is created by os_wrapper_mutex_create
+ *
+ * \param[in] mutex_id the ID of the mutex to be deleted
+ *
+ * \return OS_WRAPPER_SUCCESS on success or OS_WRAPPER_ERROR on error
+ */
+uint32_t os_wrapper_mutex_delete(uint32_t mutex_id);
 
 /**
  * \brief Creates a new thread
