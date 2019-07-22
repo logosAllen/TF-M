@@ -162,6 +162,24 @@
     },
     {
       "key": {
+        "uuid": "e29a68f0_2b0d147d",
+        "filename": "docs/design_docs/drafts/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2019-07-22T09:24:31Z",
+      "side": 1,
+      "message": "Looks good now.",
+      "parentUuid": "1468b1d4_2c413fc0",
+      "revId": "760211e80ae7d7e56f8aef3a7f10dbb4d3982085",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae72bb98_835fecd2",
         "filename": "docs/design_docs/drafts/tfm_secure_partition_runtime_library.rst",
         "patchSetId": 2
@@ -281,6 +299,24 @@
       "side": 1,
       "message": "Ah, I got your idea. Because there is some C++ function forward macros in my mind so I don\u0027t think a variadic macro is needed, but when I tried to implement prototype I found I can not use the previous definition. Now I changed to another version which works on GNUARM preprocessor. I don\u0027t want to involve many MACROs hard to be understood so I choose the easiest way for this.",
       "parentUuid": "31e45d2d_3d180dfe",
+      "revId": "760211e80ae7d7e56f8aef3a7f10dbb4d3982085",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b753faff_c575853a",
+        "filename": "docs/design_docs/drafts/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000196
+      },
+      "writtenOn": "2019-07-22T09:24:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c78fd113_2ae1c130",
       "revId": "760211e80ae7d7e56f8aef3a7f10dbb4d3982085",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
