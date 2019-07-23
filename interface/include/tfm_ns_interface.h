@@ -46,7 +46,7 @@ uint32_t tfm_ns_interface_dispatch(veneer_fn fn,
  *
  * \return  A value according to \ref enum tfm_status_e
  */
-enum tfm_status_e tfm_ns_interface_init();
+enum tfm_status_e tfm_ns_interface_init(void);
 #ifdef __cplusplus
 }
 #endif
