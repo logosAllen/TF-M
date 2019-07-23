@@ -125,6 +125,75 @@
       "revId": "454c7357ff3474316356181c6b1a55167acdaab8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d839d5b5_18171a5f",
+        "filename": "docs/design_docs/drafts/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-23T07:56:26Z",
+      "side": 1,
+      "message": "Is it 1 or lower case L? If it is a L and stands for library, shall we remove it since there is already a prefix `lib`.",
+      "range": {
+        "startLine": 185,
+        "startChar": 63,
+        "endLine": 185,
+        "endChar": 64
+      },
+      "revId": "454c7357ff3474316356181c6b1a55167acdaab8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cc678db_3e0a825a",
+        "filename": "docs/design_docs/drafts/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-23T07:56:26Z",
+      "side": 1,
+      "message": "Is `0x%08x` supported?",
+      "range": {
+        "startLine": 197,
+        "startChar": 18,
+        "endLine": 197,
+        "endChar": 19
+      },
+      "revId": "454c7357ff3474316356181c6b1a55167acdaab8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5bb5423_80e9eab0",
+        "filename": "docs/design_docs/drafts/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-23T07:56:26Z",
+      "side": 1,
+      "message": "May I know why add another escape flag? Does `\\%` work?",
+      "range": {
+        "startLine": 198,
+        "startChar": 8,
+        "endLine": 198,
+        "endChar": 9
+      },
+      "revId": "454c7357ff3474316356181c6b1a55167acdaab8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
