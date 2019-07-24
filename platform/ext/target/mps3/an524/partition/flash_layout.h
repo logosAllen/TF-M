@@ -28,28 +28,28 @@
  *
  * 0x0000_0000 BL2 - MCUBoot            (256 KB)
  * Flash_area_image_0
- *     0x0004_0000 Secure image         (256 KB)
- *     0x0008_0000 Non-secure image     (256 KB)
+ *     0x0004_0000 Secure image         (512 KB)
+ *     0x000C_0000 Non-secure image     (256 KB)
  * Flash_area_image_1:
- *     0x000C_0000 Secure image         (256 KB)
- *     0x0010_0000 Non-secure image     (256 KB)
- * 0x0014_0000 Scratch area             (512 KB)
- * 0x001C_0000 SST area                 (20 KB)
- * 0x001C_5000 NV counters              (20 B)
- * 0x001C_5014 Unused
+ *     0x0010_0000 Secure image         (512 KB)
+ *     0x0018_0000 Non-secure image     (256 KB)
+ * 0x001C_0000 Scratch area             (768 KB)
+ * 0x0028_0000 SST area                 (20 KB)
+ * 0x0028_5000 NV counters              (20 B)
+ * 0x0028_5014 Unused
  *
  * Flash layout without BL2
- * 0x0000_0000 Secure image             (256 KB)
- * 0x0008_0000 Non-secure image         (256 KB)
- * 0x001C_0000 SST area                 (20 KB)
- * 0x001C_5000 NV counter               (20 B)
- * 0x001C_5014 Unused
+ * 0x0000_0000 Secure image             (512 KB)
+ * 0x000C_0000 Non-secure image         (256 KB)
+ * 0x0028_0000 SST area                 (20 KB)
+ * 0x0028_5000 NV counters              (20 B)
+ * 0x0028_5014 Unused
  */
 
 #define MAX(X,Y)                       ((X) > (Y) ? (X) : (Y))
 
 /* Size of a Secure and of a Non-secure image */
-#define FLASH_S_PARTITION_SIZE          (0x40000) /* S partition: 256 KB */
+#define FLASH_S_PARTITION_SIZE          (0x80000) /* S partition: 512 KB */
 #define FLASH_NS_PARTITION_SIZE         (0x40000) /* NS partition: 256 KB */
 
 /* Sector size of the flash hardware; same as FLASH0_SECTOR_SIZE */
