@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "eb52b8d8_52055434",
+        "filename": "docs/design_documents/multi_core_access_check.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-24T17:08:35Z",
+      "side": 1,
+      "message": "It\u0027s really that a v6 or v7 core requires multi-core - a multi-core topology is perfectly reasonable with v8. I wonder whether this document is better framed as being about the v6/v7 architecture rather than the multi-core topology...",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 13
+      },
+      "revId": "696ee0a270640ee93704bf60af50040c840c107d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28af62f5_a4db440d",
+        "filename": "docs/design_documents/multi_core_access_check.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-24T17:08:35Z",
+      "side": 1,
+      "message": "-\u003e \"access\"",
+      "range": {
+        "startLine": 65,
+        "startChar": 21,
+        "endLine": 65,
+        "endChar": 26
+      },
+      "revId": "696ee0a270640ee93704bf60af50040c840c107d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1568b54c_05201f48",
         "filename": "docs/design_documents/multi_core_access_check.rst",
         "patchSetId": 1
@@ -72,6 +118,75 @@
     },
     {
       "key": {
+        "uuid": "2baa60bf_d9bb3b39",
+        "filename": "docs/design_documents/multi_core_access_check.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-24T17:08:35Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 219,
+        "startChar": 59,
+        "endLine": 219,
+        "endChar": 65
+      },
+      "revId": "696ee0a270640ee93704bf60af50040c840c107d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58a0a8fc_e0568cef",
+        "filename": "docs/design_documents/multi_core_access_check.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-24T17:08:35Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 219,
+        "startChar": 24,
+        "endLine": 219,
+        "endChar": 31
+      },
+      "revId": "696ee0a270640ee93704bf60af50040c840c107d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d99cfa83_e99cf901",
+        "filename": "docs/design_documents/multi_core_access_check.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-24T17:08:35Z",
+      "side": 1,
+      "message": "Not sure what this sentence is saying. Do you mean \"... client calls to request ...\"?",
+      "range": {
+        "startLine": 222,
+        "startChar": 16,
+        "endLine": 223,
+        "endChar": 67
+      },
+      "revId": "696ee0a270640ee93704bf60af50040c840c107d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7519116a_0e80a39f",
         "filename": "docs/design_documents/multi_core_access_check.rst",
         "patchSetId": 1
@@ -107,6 +222,29 @@
     },
     {
       "key": {
+        "uuid": "95158886_654b5e4f",
+        "filename": "docs/design_documents/multi_core_access_check.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-24T17:08:35Z",
+      "side": 1,
+      "message": "-\u003e \"to\"",
+      "range": {
+        "startLine": 323,
+        "startChar": 73,
+        "endLine": 323,
+        "endChar": 75
+      },
+      "revId": "696ee0a270640ee93704bf60af50040c840c107d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "511d7444_4d55ea38",
         "filename": "docs/design_documents/multi_core_access_check.rst",
         "patchSetId": 1
@@ -139,6 +277,29 @@
       "revId": "696ee0a270640ee93704bf60af50040c840c107d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "400c5e4b_abb657c7",
+        "filename": "docs/design_documents/multi_core_access_check.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-24T17:08:35Z",
+      "side": 1,
+      "message": "It would be useful to add a sentence explaining why here",
+      "range": {
+        "startLine": 389,
+        "startChar": 0,
+        "endLine": 392,
+        "endChar": 26
+      },
+      "revId": "696ee0a270640ee93704bf60af50040c840c107d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
