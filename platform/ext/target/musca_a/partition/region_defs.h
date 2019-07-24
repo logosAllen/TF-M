@@ -88,7 +88,7 @@
  * requirements which are encountered in IPC mode and regression
  * tests enabled. Leave the remaining 24 KB to the NSPE.
  */
-#define S_DATA_SIZE     ((TOTAL_RAM_SIZE / 16) * 13)
+#define S_DATA_SIZE     ((TOTAL_RAM_SIZE / 64) * 51)
 #define S_DATA_LIMIT    (S_DATA_START + S_DATA_SIZE - 1)
 
 /* CMSE Veneers region */
