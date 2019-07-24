@@ -88,6 +88,30 @@
     },
     {
       "key": {
+        "uuid": "c5bc883e_6172f9d1",
+        "filename": "platform/ext/target/psoc6/CMSIS_Driver/Driver_Flash.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-07-24T16:36:48Z",
+      "side": 1,
+      "message": "Yes, on the first byte in the programming buffer that is not equal to the corresponding byte in flash trigger erase op, unless the byte is already erased.",
+      "parentUuid": "227aa972_2a9debfb",
+      "range": {
+        "startLine": 205,
+        "startChar": 44,
+        "endLine": 205,
+        "endChar": 62
+      },
+      "revId": "62ffc50ead6f04b827d57f7b632404b138c8ce0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cccfd106_9e023924",
         "filename": "platform/ext/target/psoc6/CMSIS_Driver/Driver_Flash.c",
         "patchSetId": 2
