@@ -23,24 +23,11 @@
 #include "tfm_thread.h"
 #include "tfm_wait.h"
 #include "tfm_message_queue.h"
+#include "tfm_spe_mailbox.h"
 
 #define TFM_RPC_SUCCESS             (0)
 #define TFM_RPC_INVAL_PARAM         (INT32_MIN + 1)
 #define TFM_RPC_CONFLICT_CALLBACK   (INT32_MIN + 2)
-
-/*
- * This structure holds the parameters used in a PSA client call.
- * The parameters are passed from non-secure core to secure core.
- */
-struct client_call_params_t {
-    uint32_t        sid;
-    psa_handle_t    handle;
-    const psa_invec *in_vec;
-    size_t          in_len;
-    psa_outvec      *out_vec;
-    size_t          out_len;
-    uint32_t        minor_version;
-};
 
 /*
  * The underlying mailbox communication implementation should provide
