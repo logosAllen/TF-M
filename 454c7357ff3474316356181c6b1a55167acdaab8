@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "475a41b5_3c762aa1",
+        "filename": "docs/design_docs/drafts/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-07-24T01:30:07Z",
+      "side": 1,
+      "message": "This line is copied from FF specification so don\u0027t want to change it to oral.",
+      "parentUuid": "aec32e11_d8e54927",
+      "range": {
+        "startLine": 74,
+        "startChar": 37,
+        "endLine": 74,
+        "endChar": 49
+      },
+      "revId": "454c7357ff3474316356181c6b1a55167acdaab8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0bfc448e_93c9e26c",
         "filename": "docs/design_docs/drafts/tfm_secure_partition_runtime_library.rst",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2019-07-23T06:30:40Z",
       "side": 1,
       "message": "Is this a term defined in PSA spec? If not, shall we rename it as `__sprtentry`? There is only one main().",
+      "range": {
+        "startLine": 81,
+        "startChar": 3,
+        "endLine": 81,
+        "endChar": 13
+      },
+      "revId": "454c7357ff3474316356181c6b1a55167acdaab8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28b4be70_39883afc",
+        "filename": "docs/design_docs/drafts/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-07-24T01:30:07Z",
+      "side": 1,
+      "message": "like _CRTMAIN() things in c-runtime, so \u0027sprtmain\u0027 is Okay.",
+      "parentUuid": "0bfc448e_93c9e26c",
       "range": {
         "startLine": 81,
         "startChar": 3,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6a4ebe1d_6c29008f",
+        "filename": "docs/design_docs/drafts/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-07-24T01:30:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "af4b98d7_885208a0",
+      "range": {
+        "startLine": 88,
+        "startChar": 19,
+        "endLine": 88,
+        "endChar": 41
+      },
+      "revId": "454c7357ff3474316356181c6b1a55167acdaab8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "268a2687_4612f0b1",
         "filename": "docs/design_docs/drafts/tfm_secure_partition_runtime_library.rst",
         "patchSetId": 5
@@ -82,6 +154,24 @@
       "writtenOn": "2019-07-23T06:30:40Z",
       "side": 1,
       "message": "To achieve security, do memset()/memove()/memcpy() also require global memory check when hardware memory protection is disabled? Even if memory protection and security isolation is enabled, is it necessary to check if memset()/memove()/memcpy() directly touch non-secure memory?",
+      "revId": "454c7357ff3474316356181c6b1a55167acdaab8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff47a193_5d19f32e",
+        "filename": "docs/design_docs/drafts/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-07-24T01:30:07Z",
+      "side": 1,
+      "message": "The way memset() touches memory just like you have do \"a *ptr \u003d val\" in your code, in this case we can only rely on hardware protection is working. If hardware is not working then this can\u0027t be detected.",
+      "parentUuid": "268a2687_4612f0b1",
       "revId": "454c7357ff3474316356181c6b1a55167acdaab8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "f78016c0_883b7102",
+        "filename": "docs/design_docs/drafts/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-07-24T01:30:07Z",
+      "side": 1,
+      "message": "Just like what we have done for the secure partition information list, we using tooling to generate the heap_sa.\nYeah, I need to add heap_sa into somewhere to show the tooling purpose...",
+      "parentUuid": "574a02de_f838f306",
+      "range": {
+        "startLine": 128,
+        "startChar": 49,
+        "endLine": 128,
+        "endChar": 56
+      },
+      "revId": "454c7357ff3474316356181c6b1a55167acdaab8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b0cf617d_a17be23d",
         "filename": "docs/design_docs/drafts/tfm_secure_partition_runtime_library.rst",
         "patchSetId": 5
@@ -122,6 +236,24 @@
       "writtenOn": "2019-07-23T06:30:40Z",
       "side": 1,
       "message": "if m-\u003eheap_size \u003d\u003d 0. shall we continue allocation with a default size or report an error?",
+      "revId": "454c7357ff3474316356181c6b1a55167acdaab8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91b5f03a_f8b17e16",
+        "filename": "docs/design_docs/drafts/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-07-24T01:30:07Z",
+      "side": 1,
+      "message": "I think to ignore the heap initialization is a proper step, this means that the secure partition does not a heap. But it depends on how strict your rules are and it is out of FF spec. As implementation define I just skip heap initialization at the first step.",
+      "parentUuid": "b0cf617d_a17be23d",
       "revId": "454c7357ff3474316356181c6b1a55167acdaab8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -151,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "9a1328bd_872b0754",
+        "filename": "docs/design_docs/drafts/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-07-24T01:30:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d839d5b5_18171a5f",
+      "range": {
+        "startLine": 185,
+        "startChar": 63,
+        "endLine": 185,
+        "endChar": 64
+      },
+      "revId": "454c7357ff3474316356181c6b1a55167acdaab8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8cc678db_3e0a825a",
         "filename": "docs/design_docs/drafts/tfm_secure_partition_runtime_library.rst",
         "patchSetId": 5
@@ -174,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "95138c58_522c0367",
+        "filename": "docs/design_docs/drafts/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-07-24T01:30:07Z",
+      "side": 1,
+      "message": "We don\u0027t support this at the first stage.",
+      "parentUuid": "8cc678db_3e0a825a",
+      "range": {
+        "startLine": 197,
+        "startChar": 18,
+        "endLine": 197,
+        "endChar": 19
+      },
+      "revId": "454c7357ff3474316356181c6b1a55167acdaab8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c5bb5423_80e9eab0",
         "filename": "docs/design_docs/drafts/tfm_secure_partition_runtime_library.rst",
         "patchSetId": 5
@@ -185,6 +365,30 @@
       "writtenOn": "2019-07-23T07:56:26Z",
       "side": 1,
       "message": "May I know why add another escape flag? Does `\\%` work?",
+      "range": {
+        "startLine": 198,
+        "startChar": 8,
+        "endLine": 198,
+        "endChar": 9
+      },
+      "revId": "454c7357ff3474316356181c6b1a55167acdaab8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8c25e2a_b6e5e27c",
+        "filename": "docs/design_docs/drafts/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-07-24T01:30:07Z",
+      "side": 1,
+      "message": "We don\u0027t introduce another escape at the first stage.",
+      "parentUuid": "c5bb5423_80e9eab0",
       "range": {
         "startLine": 198,
         "startChar": 8,
