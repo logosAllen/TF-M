@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5b2b3d35_348483f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-25T16:58:50Z",
+      "side": 1,
+      "message": "That should be \"v6\"",
+      "parentUuid": "cc358fa3_7736397b",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "0a0dfbf463eb9b1c08826a0116a3163affec803c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4acdd030_bd2380f3",
         "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-07-25T03:00:17Z",
       "side": 1,
       "message": "I\u0027m not sure but it looks like that the MPU registers encoding is different from that in Armv6-M. Does it make sense to use the standard Armv6-M MPU type here if they are different?",
+      "range": {
+        "startLine": 53,
+        "startChar": 21,
+        "endLine": 53,
+        "endChar": 30
+      },
+      "revId": "0a0dfbf463eb9b1c08826a0116a3163affec803c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56d1ab68_d7f3f3d4",
+        "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-25T16:58:50Z",
+      "side": 1,
+      "message": "When built, the definition of MPU_Type here comes from platform/ext/cmsis/core_cm0plus.h (or presumably platform/ext/cmsis/core_cm4.h) (pulled in from platform/ext/target/psoc6/Device/Include/cy8c6247bzi_d54.h, which is pulled in by platform/ext/target/psoc6/Device/Include/cy_device_headers.h which is pulled in by cmsis.h).\n\nSo I think that means that it already is what you think it needs to be...\n\nActually, looking at the CM4 and CM0+ MPU definitions in those two header files, it probably does make sense to use \"mpuv6\" rather than \"mpuv7\" because it looks like there are some additional registers in v7 that aren\u0027t referenced here.",
+      "parentUuid": "4acdd030_bd2380f3",
       "range": {
         "startLine": 53,
         "startChar": 21,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b1c63dc4_17a41a86",
+        "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-25T16:58:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb6e115a_a667e032",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 1
+      },
+      "revId": "0a0dfbf463eb9b1c08826a0116a3163affec803c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bfa3f456_113687e2",
         "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "0a0dfbf463eb9b1c08826a0116a3163affec803c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cde63f4_8f2eb269",
+        "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-25T16:58:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfa3f456_113687e2",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 1
+      },
+      "revId": "0a0dfbf463eb9b1c08826a0116a3163affec803c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "a25ee459_297da20a",
+        "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-25T16:58:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be7f4db1_039804e7",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 1
+      },
+      "revId": "0a0dfbf463eb9b1c08826a0116a3163affec803c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f426f467_6ac41fad",
         "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
         "patchSetId": 1
@@ -137,6 +257,30 @@
       "revId": "0a0dfbf463eb9b1c08826a0116a3163affec803c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efee30f0_8391fcdd",
+        "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-25T16:58:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f426f467_6ac41fad",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 1
+      },
+      "revId": "0a0dfbf463eb9b1c08826a0116a3163affec803c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
