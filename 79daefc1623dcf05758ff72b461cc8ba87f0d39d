@@ -22,6 +22,30 @@
       "revId": "79daefc1623dcf05758ff72b461cc8ba87f0d39d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0c0eb75_20f68cd7",
+        "filename": "platform/ext/target/psoc6/driver_ppu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-25T16:59:22Z",
+      "side": 1,
+      "message": "Yes it is, but as we use something directly from it, I\u0027d prefer to #include it directly, too.",
+      "parentUuid": "5d7c1f8c_a70cf887",
+      "range": {
+        "startLine": 24,
+        "startChar": 20,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "79daefc1623dcf05758ff72b461cc8ba87f0d39d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
