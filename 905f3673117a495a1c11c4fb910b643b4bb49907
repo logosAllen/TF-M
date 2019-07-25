@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e16a514_0ea47d32",
+        "filename": "secure_fw/core/secure_utilities.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-25T23:40:06Z",
+      "side": 1,
+      "message": "Is this still needed?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 18
+      },
+      "revId": "905f3673117a495a1c11c4fb910b643b4bb49907",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3564cdd_03032e43",
+        "filename": "secure_fw/core/secure_utilities.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-25T23:40:06Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 51,
+        "startChar": 32,
+        "endLine": 51,
+        "endChar": 39
+      },
+      "revId": "905f3673117a495a1c11c4fb910b643b4bb49907",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d054e1d_8d20611f",
+        "filename": "secure_fw/core/secure_utilities.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-25T23:40:06Z",
+      "side": 1,
+      "message": "Probably makes sense to make this a const or #define, as it appears in multiple places.",
+      "range": {
+        "startLine": 91,
+        "startChar": 30,
+        "endLine": 91,
+        "endChar": 46
+      },
+      "revId": "905f3673117a495a1c11c4fb910b643b4bb49907",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ecf43cd_58c73978",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-25T23:40:06Z",
+      "side": 1,
+      "message": "Is this still needed?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 18
+      },
+      "revId": "905f3673117a495a1c11c4fb910b643b4bb49907",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47dff57f_21e1117b",
+        "filename": "secure_fw/core/tfm_core_log.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-25T23:40:06Z",
+      "side": 1,
+      "message": "\"Number of characters to print\"? It isn\u0027t necessarily the size of the buffer...",
+      "range": {
+        "startLine": 33,
+        "startChar": 32,
+        "endLine": 33,
+        "endChar": 59
+      },
+      "revId": "905f3673117a495a1c11c4fb910b643b4bb49907",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2d104a6_55f50a62",
+        "filename": "secure_fw/core/tfm_handler.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-25T23:40:06Z",
+      "side": 1,
+      "message": "Is this still needed?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 18
+      },
+      "revId": "905f3673117a495a1c11c4fb910b643b4bb49907",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
