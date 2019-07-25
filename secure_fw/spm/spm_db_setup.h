@@ -11,6 +11,8 @@
 #include <stdint.h>
 #include "spm_db.h"
 
+#define MIN(a,b) (((a) < (b)) ? (a) : (b))
+
 /**
  * \brief Get the index of a partition.
  *
@@ -110,10 +112,10 @@ struct spm_partition_db_t {
         REGION_DECLARE(Image$$, partition, _STACK$$ZI$$Limit);               \
         int32_t flags = flag;                                                \
         if (tfm_memcmp(type, TFM_PARTITION_TYPE_APP,                         \
-            strlen(TFM_PARTITION_TYPE_APP)) == 0) {                          \
+            MIN(strlen(type), strlen(TFM_PARTITION_TYPE_APP))) == 0) {       \
             flags |= SPM_PART_FLAG_APP_ROT;                                  \
         } else if (tfm_memcmp(type, TFM_PARTITION_TYPE_PSA,                  \
-                   strlen(TFM_PARTITION_TYPE_PSA)) == 0) {                   \
+            MIN(strlen(type), strlen(TFM_PARTITION_TYPE_PSA))) == 0) {       \
             flags |= SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_APP_ROT;          \
         } else {                                                             \
             return SPM_ERR_INVALID_CONFIG;                                   \
