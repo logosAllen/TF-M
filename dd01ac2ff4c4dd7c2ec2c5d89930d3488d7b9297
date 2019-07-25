@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c9dcbb7e_4d300083",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-25T02:39:13Z",
+      "side": 1,
+      "message": "Can we specify that it is for Isolation Level 2?\nTFM_LVL \u003e 1 also include TFM_LVL \u003d\u003d 3 which I really don\u0027t want to talk about right now.",
+      "range": {
+        "startLine": 7,
+        "startChar": 22,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "dd01ac2ff4c4dd7c2ec2c5d89930d3488d7b9297",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b05c594_73d95816",
         "filename": "configs/ConfigCoreIPCTfmLevel2.cmake",
         "patchSetId": 1
