@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "08471910_73ae3aee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-25T16:58:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9dcbb7e_4d300083",
+      "range": {
+        "startLine": 7,
+        "startChar": 22,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "dd01ac2ff4c4dd7c2ec2c5d89930d3488d7b9297",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b05c594_73d95816",
         "filename": "configs/ConfigCoreIPCTfmLevel2.cmake",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-07-25T02:24:20Z",
       "side": 1,
       "message": "Could you please use tab here? Isn\u0027t it a joy to switch between different indentations? :)",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 8
+      },
+      "revId": "dd01ac2ff4c4dd7c2ec2c5d89930d3488d7b9297",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bb4be35_e5c6439a",
+        "filename": "configs/ConfigCoreIPCTfmLevel2.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-25T16:58:41Z",
+      "side": 1,
+      "message": "I feel my editor actively works against me on indentation...",
+      "parentUuid": "5b05c594_73d95816",
       "range": {
         "startLine": 29,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c6ca2ba3_34890dad",
+        "filename": "configs/ConfigRegressionIPCTfmLevel2.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-25T16:58:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb0151d2_e4f5529a",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 8
+      },
+      "revId": "dd01ac2ff4c4dd7c2ec2c5d89930d3488d7b9297",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84943c42_3c00ae00",
         "filename": "secure_fw/core/tfm_secure_api.c",
         "patchSetId": 1
@@ -82,6 +154,24 @@
       "writtenOn": "2019-07-25T02:24:20Z",
       "side": 1,
       "message": "I\u0027d like to suggest to add some TODO to explain more checks will be added later to fully support higher isolation level.",
+      "revId": "dd01ac2ff4c4dd7c2ec2c5d89930d3488d7b9297",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cfa83d8_53721b54",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-25T16:58:41Z",
+      "side": 1,
+      "message": "Beyond the TODO comment below? This commit is intended just to get the TFM_LVL 2 builds to compile. There will be follow-on patches (hopefully soon) to add the actual TFM_LVL 2 functionality...",
+      "parentUuid": "84943c42_3c00ae00",
       "revId": "dd01ac2ff4c4dd7c2ec2c5d89930d3488d7b9297",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -123,6 +213,30 @@
       "side": 1,
       "message": "Sorry. Fix the typo `TFM_LVL \u003d\u003d 1` stands for Isolation Level 1, not TFM_LVL itself.",
       "parentUuid": "2e5627c9_6e4b7671",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 25
+      },
+      "revId": "dd01ac2ff4c4dd7c2ec2c5d89930d3488d7b9297",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f53edec_1f0347a9",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-25T16:58:41Z",
+      "side": 1,
+      "message": "Yeah, this is a copy-paste error. It should say #if (TFM_LVL \u003d\u003d 2)",
+      "parentUuid": "c8d19e6e_c7e0c614",
       "range": {
         "startLine": 119,
         "startChar": 0,
