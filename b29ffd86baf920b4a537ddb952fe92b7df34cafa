@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "59454ad6_7fd86763",
+        "filename": "interface/include/tfm_mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-26T02:01:25Z",
+      "side": 1,
+      "message": "I\u0027d like to suggest to add it into the export file list instead.",
+      "parentUuid": "9e4b7069_8caffd1c",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "b29ffd86baf920b4a537ddb952fe92b7df34cafa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f0fa4f0a_a3c1be53",
         "filename": "platform/ext/target/psoc6/mailbox/platform_multicore.h",
         "patchSetId": 1
