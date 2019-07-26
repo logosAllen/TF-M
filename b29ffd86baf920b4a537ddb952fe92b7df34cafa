@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "4bc644fc_c22abf91",
+        "filename": "interface/include/tfm_mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-26T05:46:37Z",
+      "side": 1,
+      "message": "Or extract this structure out and put into a specific header file to be exported to NSPE.",
+      "parentUuid": "59454ad6_7fd86763",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "b29ffd86baf920b4a537ddb952fe92b7df34cafa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f0fa4f0a_a3c1be53",
         "filename": "platform/ext/target/psoc6/mailbox/platform_multicore.h",
         "patchSetId": 1
