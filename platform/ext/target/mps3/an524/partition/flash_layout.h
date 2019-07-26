@@ -78,9 +78,12 @@
                                          FLASH_NS_PARTITION_SIZE)
 
 /* The maximum number of status entries supported by the bootloader. */
-#define BOOT_STATUS_MAX_ENTRIES         ((FLASH_S_PARTITION_SIZE + \
-                                         FLASH_NS_PARTITION_SIZE) / \
-                                         FLASH_AREA_IMAGE_SCRATCH_SIZE)
+/* The maximum number of status entries must be at least 2. It is a workaround
+ * for a certain limitation in MCUBoot.
+ */
+#define BOOT_STATUS_MAX_ENTRIES         (((FLASH_S_PARTITION_SIZE + \
+                                           FLASH_NS_PARTITION_SIZE) / \
+                                          FLASH_AREA_IMAGE_SCRATCH_SIZE) + 1)
 
 /* Maximum number of image sectors supported by the bootloader. */
 #define BOOT_MAX_IMG_SECTORS            ((FLASH_S_PARTITION_SIZE + \
