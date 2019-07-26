@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "c865ff92_58ff2bd0",
+        "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-26T07:11:21Z",
+      "side": 1,
+      "message": "Do you mind taking some time to help me understand PSoC 6 MPU?\nI only found description to MPU in section 8.6.2 in PSoC 6 Arch TRM and section 6 Protection Unit Registers in PSoC 62 Register TRM. It seems that there are multiple `MPU protection structure` and each contains `ADDR` and `ATT` registers. It seems different from the standard definitions of MPU registers in Armv6-M.\nAre those `MPU protection structure` implemented to do MPU functionalities (replace standard Armv6-M MPU), or to accomplish other functionalities related to MPU?\n\nFor differences between MPU on CM0+ and MPU on CM4, there are a few but not so much. Thus for example, CMSIS implement a combined MPU file for both Armv6-M and Arvm7-M: https://www.keil.com/pack/doc/cmsis/Core/html/group__mpu__functions.html\nThe tricky implementation issue is that, MPU implementation on CM4 may be actually unnecessary at least in TF-M regression test. Non-secure isolation is not enabled in TF-M test. Even if MPU implementation on CM4 is done in TF-M, it is an interesting topic for TF-M SPE part to access and read non-secure MPU in actual use scenario, since non-secure MPU may be asynchronously modified by NSPE OS at the same time.",
+      "parentUuid": "56d1ab68_d7f3f3d4",
+      "range": {
+        "startLine": 53,
+        "startChar": 21,
+        "endLine": 53,
+        "endChar": 30
+      },
+      "revId": "0a0dfbf463eb9b1c08826a0116a3163affec803c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eb6e115a_a667e032",
         "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
         "patchSetId": 1
