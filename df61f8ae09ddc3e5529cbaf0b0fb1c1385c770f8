@@ -1,0 +1,204 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ce2233b_faee79e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-26T07:11:21Z",
+      "side": 1,
+      "message": "Strictly speaking, it should be called as MPU on Armv6-M or PMSAv6 MPU.",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "df61f8ae09ddc3e5529cbaf0b0fb1c1385c770f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee7e9ec6_82053b62",
+        "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-26T07:11:21Z",
+      "side": 1,
+      "message": "Why not just pass in the base address?",
+      "range": {
+        "startLine": 17,
+        "startChar": 42,
+        "endLine": 17,
+        "endChar": 70
+      },
+      "revId": "df61f8ae09ddc3e5529cbaf0b0fb1c1385c770f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c77ab5c0_be64205a",
+        "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-26T07:11:21Z",
+      "side": 1,
+      "message": "I guess it can be like the enable API in https://www.keil.com/pack/doc/cmsis/Core/html/group__mpu__functions.html",
+      "range": {
+        "startLine": 18,
+        "startChar": 42,
+        "endLine": 19,
+        "endChar": 59
+      },
+      "revId": "df61f8ae09ddc3e5529cbaf0b0fb1c1385c770f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f6cccd8_18eb37eb",
+        "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-26T07:11:21Z",
+      "side": 1,
+      "message": "__DSB();\n__ISB(); ?",
+      "revId": "df61f8ae09ddc3e5529cbaf0b0fb1c1385c770f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a2d29b6_cf621adb",
+        "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-26T07:11:21Z",
+      "side": 1,
+      "message": "Replaced by a MACRO?",
+      "range": {
+        "startLine": 72,
+        "startChar": 22,
+        "endLine": 72,
+        "endChar": 25
+      },
+      "revId": "df61f8ae09ddc3e5529cbaf0b0fb1c1385c770f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "340c73ce_bae639c0",
+        "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-26T07:11:21Z",
+      "side": 1,
+      "message": "__DMB() is recommended to make sure all memory access are completed before new MPU setting.",
+      "revId": "df61f8ae09ddc3e5529cbaf0b0fb1c1385c770f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a54215b2_a5d408a4",
+        "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-26T07:11:21Z",
+      "side": 1,
+      "message": "A __DMB() is recommended.",
+      "revId": "df61f8ae09ddc3e5529cbaf0b0fb1c1385c770f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0925be89_91bcc7af",
+        "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-26T07:11:21Z",
+      "side": 1,
+      "message": "__DSB();\n__ISB(); ?",
+      "revId": "df61f8ae09ddc3e5529cbaf0b0fb1c1385c770f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ab9124b_b549fd47",
+        "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-26T07:11:21Z",
+      "side": 1,
+      "message": "Why not implement a static __region_disable() to do region cleanup without MPU disable and enable?\nThus mpu_armv6m_region_disable() can disable MPU, call __region_disable() and re-enable MPU. And mpu_armv6m_clean() can disable MPU, loop each region with __region_disable(). Besides, there is a issue that at least one region must be setup when MPU is enabled. Thus if all the regions are cleanup, I\u0027m not sure if MPU should still be enabled at the end of mpu_armv6m_region_disable().",
+      "range": {
+        "startLine": 160,
+        "startChar": 8,
+        "endLine": 160,
+        "endChar": 33
+      },
+      "revId": "df61f8ae09ddc3e5529cbaf0b0fb1c1385c770f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0c0ce08_e68f410c",
+        "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-26T07:11:21Z",
+      "side": 1,
+      "message": "May I suggest to define the memory type as the combination of specific bit mask, instead of enum?\nIt can be more explicit by mapping to spec bit encoding and MPU functions can directly use the value to set MPU register.",
+      "revId": "df61f8ae09ddc3e5529cbaf0b0fb1c1385c770f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
