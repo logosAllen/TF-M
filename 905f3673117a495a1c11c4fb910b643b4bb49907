@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0520dd50_e8d06d7d",
+        "filename": "secure_fw/core/secure_utilities.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-07-26T10:17:38Z",
+      "side": 1,
+      "message": "remove it.",
+      "parentUuid": "5e16a514_0ea47d32",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 18
+      },
+      "revId": "905f3673117a495a1c11c4fb910b643b4bb49907",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a3564cdd_03032e43",
         "filename": "secure_fw/core/secure_utilities.h",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-07-25T23:40:06Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 51,
+        "startChar": 32,
+        "endLine": 51,
+        "endChar": 39
+      },
+      "revId": "905f3673117a495a1c11c4fb910b643b4bb49907",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac4076d7_4ede94be",
+        "filename": "secure_fw/core/secure_utilities.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-07-26T10:17:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3564cdd_03032e43",
       "range": {
         "startLine": 51,
         "startChar": 32,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "885b0904_a20b1495",
+        "filename": "secure_fw/core/secure_utilities.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-07-26T10:17:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d054e1d_8d20611f",
+      "range": {
+        "startLine": 91,
+        "startChar": 30,
+        "endLine": 91,
+        "endChar": 46
+      },
+      "revId": "905f3673117a495a1c11c4fb910b643b4bb49907",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0ecf43cd_58c73978",
         "filename": "secure_fw/core/tfm_core.c",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2019-07-25T23:40:06Z",
       "side": 1,
       "message": "Is this still needed?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 18
+      },
+      "revId": "905f3673117a495a1c11c4fb910b643b4bb49907",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6992a173_20031af6",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-07-26T10:17:38Z",
+      "side": 1,
+      "message": "remove it.",
+      "parentUuid": "0ecf43cd_58c73978",
       "range": {
         "startLine": 8,
         "startChar": 0,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "a4091f65_5302f340",
+        "filename": "secure_fw/core/tfm_core_log.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-07-26T10:17:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47dff57f_21e1117b",
+      "range": {
+        "startLine": 33,
+        "startChar": 32,
+        "endLine": 33,
+        "endChar": 59
+      },
+      "revId": "905f3673117a495a1c11c4fb910b643b4bb49907",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b2d104a6_55f50a62",
         "filename": "secure_fw/core/tfm_handler.c",
         "patchSetId": 2
@@ -128,6 +248,30 @@
       "writtenOn": "2019-07-25T23:40:06Z",
       "side": 1,
       "message": "Is this still needed?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 18
+      },
+      "revId": "905f3673117a495a1c11c4fb910b643b4bb49907",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed91a79b_3b4b9210",
+        "filename": "secure_fw/core/tfm_handler.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-07-26T10:17:38Z",
+      "side": 1,
+      "message": "remove it.",
+      "parentUuid": "b2d104a6_55f50a62",
       "range": {
         "startLine": 8,
         "startChar": 0,
