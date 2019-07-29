@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "78aa25e0_bc0e1f4d",
+        "filename": "secure_fw/services/tfm_spm_db.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-29T11:40:54Z",
+      "side": 1,
+      "message": "This file is not intended for reading, it is just the C representation of the data that is available in the partition manifest files. So I wouldn\u0027t split it up, as it would just further complicate the generator script, and would increase the number of generated files.",
+      "parentUuid": "260c3756_815932b4",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "b0e5251c34fd559170dde4ab0a75b743c95036f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4c23798_64c6aa0e",
         "filename": "secure_fw/services/tfm_spm_db.inc",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-07-18T07:35:04Z",
       "side": 1,
       "message": "Too much empty line, please to check if it can be refined.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 0
+      },
+      "revId": "b0e5251c34fd559170dde4ab0a75b743c95036f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "971e94d6_75ccb082",
+        "filename": "secure_fw/services/tfm_spm_db.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-29T11:40:54Z",
+      "side": 1,
+      "message": "Reduced the number of empty lines",
+      "parentUuid": "e4c23798_64c6aa0e",
       "range": {
         "startLine": 55,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "2f337c14_3e57958e",
+        "filename": "secure_fw/services/tfm_spm_db.inc.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-29T11:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36149571_0afbbcfd",
+      "range": {
+        "startLine": 121,
+        "startChar": 8,
+        "endLine": 126,
+        "endChar": 19
+      },
+      "revId": "b0e5251c34fd559170dde4ab0a75b743c95036f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a06634b1_6b1f3b13",
         "filename": "secure_fw/services/tfm_spm_db.inc.template",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2019-07-18T07:35:04Z",
       "side": 1,
       "message": "Lose \u0027)\u0027 after it?",
+      "range": {
+        "startLine": 139,
+        "startChar": 70,
+        "endLine": 139,
+        "endChar": 87
+      },
+      "revId": "b0e5251c34fd559170dde4ab0a75b743c95036f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e9d74906_eff6a05f",
+        "filename": "secure_fw/services/tfm_spm_db.inc.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-29T11:40:54Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "a06634b1_6b1f3b13",
       "range": {
         "startLine": 139,
         "startChar": 70,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "ce06a487_b42179a0",
+        "filename": "secure_fw/services/tfm_spm_db.inc.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-29T11:40:54Z",
+      "side": 1,
+      "message": "It is probably better to explicitly initialise all the members. So doing that here.",
+      "parentUuid": "5333845a_41c75c07",
+      "range": {
+        "startLine": 186,
+        "startChar": 12,
+        "endLine": 186,
+        "endChar": 13
+      },
+      "revId": "b0e5251c34fd559170dde4ab0a75b743c95036f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "139ae622_d80cfdcf",
         "filename": "secure_fw/services/tfm_spm_db.inc.template",
         "patchSetId": 1
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "9f0a1bcd_52e6420f",
+        "filename": "secure_fw/services/tfm_spm_db.inc.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-29T11:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "139ae622_d80cfdcf",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 0
+      },
+      "revId": "b0e5251c34fd559170dde4ab0a75b743c95036f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e89ac7f4_58e4f9ff",
         "filename": "secure_fw/services/tfm_spm_db.inc.template",
         "patchSetId": 1
@@ -151,6 +295,30 @@
       "writtenOn": "2019-07-18T07:35:04Z",
       "side": 1,
       "message": "Delete more empty line.",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 0
+      },
+      "revId": "b0e5251c34fd559170dde4ab0a75b743c95036f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "446cd3d5_c2f2e9ed",
+        "filename": "secure_fw/services/tfm_spm_db.inc.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-29T11:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e89ac7f4_58e4f9ff",
       "range": {
         "startLine": 205,
         "startChar": 0,
