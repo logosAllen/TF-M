@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "2e8c34f0_a67297ba",
+        "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-29T21:58:29Z",
+      "side": 1,
+      "message": "Certainly could do that, or even just hide the base address in the body. I modeled the API after the MPUv8 one in platform/ext/target/musca_b1/Native_Driver/mpu_armv8m_drv.h, because it seemed to make sense to keep them similar, but I\u0027m happy to do it a different way if the similarity isn\u0027t felt to be valuable. Looks like there may well be an existing driver somewhere, so maybe we could even just pull in some pre-existing code...",
+      "parentUuid": "ee7e9ec6_82053b62",
+      "range": {
+        "startLine": 17,
+        "startChar": 42,
+        "endLine": 17,
+        "endChar": 70
+      },
+      "revId": "df61f8ae09ddc3e5529cbaf0b0fb1c1385c770f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c77ab5c0_be64205a",
         "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
         "patchSetId": 2
@@ -59,6 +83,30 @@
       "writtenOn": "2019-07-26T07:11:21Z",
       "side": 1,
       "message": "I guess it can be like the enable API in https://www.keil.com/pack/doc/cmsis/Core/html/group__mpu__functions.html",
+      "range": {
+        "startLine": 18,
+        "startChar": 42,
+        "endLine": 19,
+        "endChar": 59
+      },
+      "revId": "df61f8ae09ddc3e5529cbaf0b0fb1c1385c770f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a87e4635_846de51e",
+        "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-29T21:58:29Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "c77ab5c0_be64205a",
       "range": {
         "startLine": 18,
         "startChar": 42,
@@ -88,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "ed4f4d8b_760300ac",
+        "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-29T21:58:29Z",
+      "side": 1,
+      "message": "Yes, that seems like a good idea",
+      "parentUuid": "7f6cccd8_18eb37eb",
+      "revId": "df61f8ae09ddc3e5529cbaf0b0fb1c1385c770f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6a2d29b6_cf621adb",
         "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
         "patchSetId": 2
@@ -111,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "5152d1bf_18b1e271",
+        "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-29T21:58:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a2d29b6_cf621adb",
+      "range": {
+        "startLine": 72,
+        "startChar": 22,
+        "endLine": 72,
+        "endChar": 25
+      },
+      "revId": "df61f8ae09ddc3e5529cbaf0b0fb1c1385c770f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "340c73ce_bae639c0",
         "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
         "patchSetId": 2
@@ -125,6 +215,24 @@
       "revId": "df61f8ae09ddc3e5529cbaf0b0fb1c1385c770f8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec5e7046_0c26538d",
+        "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-29T21:58:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "340c73ce_bae639c0",
+      "revId": "df61f8ae09ddc3e5529cbaf0b0fb1c1385c770f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -145,6 +253,24 @@
     },
     {
       "key": {
+        "uuid": "53f76854_90b3adb9",
+        "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-29T21:58:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a54215b2_a5d408a4",
+      "revId": "df61f8ae09ddc3e5529cbaf0b0fb1c1385c770f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0925be89_91bcc7af",
         "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
         "patchSetId": 2
@@ -159,6 +285,24 @@
       "revId": "df61f8ae09ddc3e5529cbaf0b0fb1c1385c770f8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8c7a09e_1ed53e3e",
+        "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-29T21:58:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0925be89_91bcc7af",
+      "revId": "df61f8ae09ddc3e5529cbaf0b0fb1c1385c770f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -185,6 +329,30 @@
     },
     {
       "key": {
+        "uuid": "f90502b4_e71e753b",
+        "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-29T21:58:29Z",
+      "side": 1,
+      "message": "Yes, that makes sense.\n\"When the ENABLE bit is set to 1, at least one region of the memory map must be enabled for the system to function unless the PRIVDEFENA bit is set to 1\" [Cortex-M0+ Devices Generic User Guide], so it may be valid to disable all the regions but still have the MPU enabled, depending on PRIVDEFENA.",
+      "parentUuid": "5ab9124b_b549fd47",
+      "range": {
+        "startLine": 160,
+        "startChar": 8,
+        "endLine": 160,
+        "endChar": 33
+      },
+      "revId": "df61f8ae09ddc3e5529cbaf0b0fb1c1385c770f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b0c0ce08_e68f410c",
         "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.h",
         "patchSetId": 2
@@ -196,6 +364,24 @@
       "writtenOn": "2019-07-26T07:11:21Z",
       "side": 1,
       "message": "May I suggest to define the memory type as the combination of specific bit mask, instead of enum?\nIt can be more explicit by mapping to spec bit encoding and MPU functions can directly use the value to set MPU register.",
+      "revId": "df61f8ae09ddc3e5529cbaf0b0fb1c1385c770f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9683a26c_26f95b35",
+        "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-07-29T21:58:29Z",
+      "side": 1,
+      "message": "I did consider that, but this values gets encoded into three bits (C, B, and S). When C\u003d\u003d0, S is \"don\u0027t care\", and when C \u003d\u003d S \u003d\u003d 1, the result is the same regardless of B.\nSo I actually feel that it\u0027s more explicit to encode the three bits in the body of the function rather than here.\nThere could be a small performance advantage in using the encoding that\u0027s going to be used in the register, but I imagine it\u0027s extremely small.",
+      "parentUuid": "b0c0ce08_e68f410c",
       "revId": "df61f8ae09ddc3e5529cbaf0b0fb1c1385c770f8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
