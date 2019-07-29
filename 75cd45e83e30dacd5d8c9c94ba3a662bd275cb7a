@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c180d563_0cfcbfc0",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-29T02:11:16Z",
+      "side": 1,
+      "message": "Hmmm, I\u0027d prefer to remove this directives and TODO. We will re-write the memory access check in another place and it may not look like current implementation.\nInstead, I\u0027d suggest that we can put a more general TODO before this function to emphasize that we will re-write the whole multi-core memory access check functions.",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 25
+      },
+      "revId": "75cd45e83e30dacd5d8c9c94ba3a662bd275cb7a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
