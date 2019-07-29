@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfcea592_71d87df2",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_misc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-29T13:44:55Z",
+      "side": 1,
+      "message": "It would be more correct I think to use BOOT_GET_SWAP_TYPE(swap_info) and BOOT_GET_IMAGE_NUM(swap_info), as if some overflow happened during assignment, it can remain undetected just looking at the printout created by the current statement",
+      "range": {
+        "startLine": 446,
+        "startChar": 53,
+        "endLine": 446,
+        "endChar": 73
+      },
+      "revId": "cbb950d8b83b8b283a5893f1c33dca8108106d94",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc265647_5a46fb7b",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_priv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-29T13:44:55Z",
+      "side": 1,
+      "message": "should this be something like \u0027The number of the image currently being swapped?\u0027",
+      "range": {
+        "startLine": 119,
+        "startChar": 27,
+        "endLine": 119,
+        "endChar": 47
+      },
+      "revId": "cbb950d8b83b8b283a5893f1c33dca8108106d94",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f45b509_120ccaee",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_priv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-29T13:44:55Z",
+      "side": 1,
+      "message": "It would be nice to define macros for the numbers (offset and the mask), like SWAP_INFO_IMAGE_NUM_MASK, SWAP_INFO_IMAGE_NUM_POS and SWAP_INFO_SWAP_TYPE_MASK, SWAP_INFO_SWAP_TYPE_POS. \n\nThis would make the aserts a bit ugly though:\n\n  assert((image \u003c\u003c SWAP_INFO_IMAGE_NUM_POS) \u003d\u003d \n         ((image \u003c\u003c SWAP_INFO_IMAGE_NUM_POS) \u0026 SWAP_INFO_IMAGE_NUM_MASK))\n\n(this would eliminate the need for the change mentioned in the other comment for this line)",
+      "range": {
+        "startLine": 131,
+        "startChar": 69,
+        "endLine": 131,
+        "endChar": 72
+      },
+      "revId": "cbb950d8b83b8b283a5893f1c33dca8108106d94",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ac94bf1_3dafd057",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_priv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-29T13:44:55Z",
+      "side": 1,
+      "message": "To be absolutely sure, this (and type) could be casted to unsigned",
+      "range": {
+        "startLine": 131,
+        "startChar": 60,
+        "endLine": 131,
+        "endChar": 65
+      },
+      "revId": "cbb950d8b83b8b283a5893f1c33dca8108106d94",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
