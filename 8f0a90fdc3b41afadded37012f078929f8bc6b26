@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57de31dd_a77b3844",
+        "filename": "secure_fw/spm/spm_db_setup.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-07-29T13:22:08Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem right to me -- if type is \"APPLICATION-R\" then it will successfully match. Would suggest the following condition instead:\n\nif ((strlen(type) \u003d\u003d strlen(TFM_PARTITION_TYPE_APP)) \u0026\u0026\n    tfm_memcmp(type, TFM_PARTITION_TYPE_APP, \n               strlen(TFM_PARTITION_TYPE_APP) \u003d\u003d 0)",
+      "range": {
+        "startLine": 114,
+        "startChar": 12,
+        "endLine": 115,
+        "endChar": 67
+      },
+      "revId": "8f0a90fdc3b41afadded37012f078929f8bc6b26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
