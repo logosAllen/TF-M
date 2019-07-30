@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1f9ead75_474ce193",
+        "filename": "MCUBootConfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-07-30T14:29:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00175100_d3a4afec",
+      "revId": "7b1c02956a14e313c956d759f44c05258b324979",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2648e86_6c1a85c3",
         "filename": "MCUBootConfig.cmake",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2019-07-24T13:22:25Z",
       "side": 1,
       "message": "It\u0027d be nice to have a message in this case, e.g.\n\nmessage(STATUS \"MCUBOOT_UPGRADE_STRATEGY not defined, using default value: ${MCUBOOT_UPGRADE_STRATEGY}\")",
+      "revId": "7b1c02956a14e313c956d759f44c05258b324979",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90b0c6fd_fe5c9eae",
+        "filename": "MCUBootConfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-07-30T14:29:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2648e86_6c1a85c3",
       "revId": "7b1c02956a14e313c956d759f44c05258b324979",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "f0f2bc30_54708ae6",
+        "filename": "MCUBootConfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-07-30T14:29:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bca0ccc_e802630d",
+      "revId": "7b1c02956a14e313c956d759f44c05258b324979",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2a2cb6d_677fb8b4",
         "filename": "platform/ext/musca_a.cmake",
         "patchSetId": 2
@@ -64,6 +118,24 @@
       "writtenOn": "2019-07-24T13:22:25Z",
       "side": 1,
       "message": "Same as earlier, message about using default parameters would be useful",
+      "revId": "7b1c02956a14e313c956d759f44c05258b324979",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ade30faa_db234437",
+        "filename": "platform/ext/musca_a.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-07-30T14:29:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2a2cb6d_677fb8b4",
       "revId": "7b1c02956a14e313c956d759f44c05258b324979",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
