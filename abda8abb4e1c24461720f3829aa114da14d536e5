@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f019e890_b5c91307",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_priv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-07-30T05:56:46Z",
+      "side": 1,
+      "message": "I don\u0027t see any usages of this define?",
+      "range": {
+        "startLine": 123,
+        "startChar": 8,
+        "endLine": 123,
+        "endChar": 25
+      },
+      "revId": "abda8abb4e1c24461720f3829aa114da14d536e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68963e0d_fdc4d6bc",
+        "filename": "bl2/ext/mcuboot/flash_map.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-07-30T05:56:46Z",
+      "side": 1,
+      "message": "What\u0027s this change for, there are no differences in functionality.",
+      "range": {
+        "startLine": 287,
+        "startChar": 4,
+        "endLine": 287,
+        "endChar": 6
+      },
+      "revId": "abda8abb4e1c24461720f3829aa114da14d536e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aa3ef12_98fe9939",
+        "filename": "bl2/ext/mcuboot/include/flash_map/flash_map.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-07-30T05:56:46Z",
+      "side": 1,
+      "message": "Check if MCUBOOT_IMAGE_NUMBER is defined first.\nProbably making Cmake check it would be easier",
+      "revId": "abda8abb4e1c24461720f3829aa114da14d536e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f4e8033_45d7de7e",
+        "filename": "bl2/ext/mcuboot/include/flash_map/flash_map.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-07-30T05:56:46Z",
+      "side": 1,
+      "message": "Should this be \"Only MCUBOOT_IMAGE_NUMBER 1 and 2 are supported\" like the flash_layout.h?",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 56
+      },
+      "revId": "abda8abb4e1c24461720f3829aa114da14d536e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4aaff0d_b81a4b09",
+        "filename": "platform/ext/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-07-30T05:56:46Z",
+      "side": 1,
+      "message": "Better have a explanation on why it is \"2\" but not \"1\" here.\nBecause when I first look at the changes, I was expecting \"1\" after \"0\".\nI guess could be the same for others.",
+      "range": {
+        "startLine": 77,
+        "startChar": 19,
+        "endLine": 77,
+        "endChar": 20
+      },
+      "revId": "abda8abb4e1c24461720f3829aa114da14d536e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f13b8f75_9bae1f84",
+        "filename": "platform/ext/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-07-30T05:56:46Z",
+      "side": 1,
+      "message": "Could memtion the LINK_TO_SECONDARY_PARTITION here.\nTo explain that primary and secondary areas can be swapped.",
+      "revId": "abda8abb4e1c24461720f3829aa114da14d536e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9153d1eb_312245f5",
+        "filename": "platform/ext/target/mps3/an524/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-07-30T05:56:46Z",
+      "side": 1,
+      "message": "I guess the scratch size should be 0?\nBecause only Non-swapping firmware upgrade operation is supported on AN524, just like musca-b1.",
+      "range": {
+        "startLine": 84,
+        "startChar": 35,
+        "endLine": 85,
+        "endChar": 60
+      },
+      "revId": "abda8abb4e1c24461720f3829aa114da14d536e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c0a87b6_e12e34bb",
+        "filename": "platform/ext/target/mps3/an524/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-07-30T05:56:46Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 114,
+        "startChar": 35,
+        "endLine": 114,
+        "endChar": 61
+      },
+      "revId": "abda8abb4e1c24461720f3829aa114da14d536e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
