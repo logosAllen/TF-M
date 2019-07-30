@@ -22,6 +22,30 @@
       "revId": "fba7afcaa520240f81800fabfabc3cb14f9a8f88",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3d38d8e_db2bb1a0",
+        "filename": "interface/include/tfm_platform_api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-30T12:34:57Z",
+      "side": 0,
+      "message": "Yes, there are going to be overlaps. However it is not a problem, as the TF-M Core error codes are not delivered back to the caller (either NS code or secure service), but tfm_secure_api_error_handler() is called, which is a while(1) loop in the end.",
+      "parentUuid": "bb38bdee_ace84439",
+      "range": {
+        "startLine": 40,
+        "startChar": 36,
+        "endLine": 40,
+        "endChar": 59
+      },
+      "revId": "fba7afcaa520240f81800fabfabc3cb14f9a8f88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }

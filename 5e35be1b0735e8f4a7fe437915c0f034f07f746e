@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d42cec52_4dd0cbf6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-30T12:34:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bbc9ac2_f3b97c4e",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 0
+      },
+      "revId": "5e35be1b0735e8f4a7fe437915c0f034f07f746e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d590c77_6123d1dc",
         "filename": "platform/ext/target/mps2/an519/partition/region_defs.h",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-07-30T08:08:14Z",
       "side": 1,
       "message": "Maybe not related with this patch. the veneer region size will be more little than it. Maybe we can define different value here for IPC and Libary model.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 43
+      },
+      "revId": "5e35be1b0735e8f4a7fe437915c0f034f07f746e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b5aaa4b_af8a0778",
+        "filename": "platform/ext/target/mps2/an519/partition/region_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-30T12:34:57Z",
+      "side": 1,
+      "message": "This is a good idea, but I rather do it in a separate change",
+      "parentUuid": "0d590c77_6123d1dc",
       "range": {
         "startLine": 87,
         "startChar": 0,
