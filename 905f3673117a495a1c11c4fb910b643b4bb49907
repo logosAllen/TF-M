@@ -96,6 +96,29 @@
     },
     {
       "key": {
+        "uuid": "4022c58b_3c99c6fe",
+        "filename": "secure_fw/core/secure_utilities.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-30T08:40:04Z",
+      "side": 1,
+      "message": "should this parameter rather be called \u0027level\u0027, or something similar.",
+      "range": {
+        "startLine": 58,
+        "startChar": 20,
+        "endLine": 58,
+        "endChar": 23
+      },
+      "revId": "905f3673117a495a1c11c4fb910b643b4bb49907",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d054e1d_8d20611f",
         "filename": "secure_fw/core/secure_utilities.h",
         "patchSetId": 2
@@ -187,6 +210,75 @@
       "revId": "905f3673117a495a1c11c4fb910b643b4bb49907",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd3d087a_a4909a66",
+        "filename": "secure_fw/core/tfm_core_log.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-30T08:40:04Z",
+      "side": 1,
+      "message": "The assert is not necessary, the function seems to be working correctly in case of len \u003d\u003d 0.",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "905f3673117a495a1c11c4fb910b643b4bb49907",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa941a57_7b11876b",
+        "filename": "secure_fw/core/tfm_core_log.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-30T08:40:04Z",
+      "side": 1,
+      "message": "This initialiser allocates an (at least) 17 bytes long buffer.\n\nI would suggest a declaration in the form of \n\n    const static char HEX_DIGITS[] \u003d \n        {\u00270\u0027, \u00271\u0027, \u00272\u0027, \u00273\u0027, \u00274\u0027, \u00275\u0027, \u00276\u0027, \u00277\u0027, \n         \u00278\u0027, \u00279\u0027, \u0027A\u0027, \u0027B\u0027, \u0027C\u0027, \u0027D\u0027, \u0027E\u0027, \u0027F};\n\nthat would result in a buffer of aligned size 16 bytes",
+      "range": {
+        "startLine": 49,
+        "startChar": 33,
+        "endLine": 49,
+        "endChar": 51
+      },
+      "revId": "905f3673117a495a1c11c4fb910b643b4bb49907",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b70386f2_77dbf05a",
+        "filename": "secure_fw/core/tfm_core_log.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-30T08:40:04Z",
+      "side": 1,
+      "message": "The documentation promises hex format, I think that should involve printing a \u00270x\u0027 prefix.",
+      "range": {
+        "startLine": 51,
+        "startChar": 5,
+        "endLine": 51,
+        "endChar": 21
+      },
+      "revId": "905f3673117a495a1c11c4fb910b643b4bb49907",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
