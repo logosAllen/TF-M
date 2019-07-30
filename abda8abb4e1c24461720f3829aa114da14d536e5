@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "8ec4b79a_9dccd9b0",
+        "filename": "bl2/ext/mcuboot/flash_map.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-07-30T06:19:59Z",
+      "side": 1,
+      "message": "I guess this should be flash_layout?",
+      "range": {
+        "startLine": 269,
+        "startChar": 43,
+        "endLine": 269,
+        "endChar": 51
+      },
+      "revId": "abda8abb4e1c24461720f3829aa114da14d536e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "68963e0d_fdc4d6bc",
         "filename": "bl2/ext/mcuboot/flash_map.c",
         "patchSetId": 2
