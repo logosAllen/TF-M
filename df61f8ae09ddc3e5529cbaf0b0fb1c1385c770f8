@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5177083d_2bcb7ddd",
+        "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-30T07:45:40Z",
+      "side": 1,
+      "message": "If it can be confirmed that the MPUs on PSoC 6 are exactly the same as the standard ones defined in Armv6-M, it sounds reasonable to follow Arm CMSIS definitions or implementation.\nBut since it is a *Cypress specific* file under Cypress folder, instead of a shared file supporting all the Armv6-M platforms, it is totally up to you to select the implementation according to Cypress requirements. :)",
+      "parentUuid": "2e8c34f0_a67297ba",
+      "range": {
+        "startLine": 17,
+        "startChar": 42,
+        "endLine": 17,
+        "endChar": 70
+      },
+      "revId": "df61f8ae09ddc3e5529cbaf0b0fb1c1385c770f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c77ab5c0_be64205a",
         "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
         "patchSetId": 2
@@ -353,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "97a49f67_3dc5ec28",
+        "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-30T07:45:40Z",
+      "side": 1,
+      "message": "So is it necessary to check PRIVDEFENA bit here?",
+      "parentUuid": "f90502b4_e71e753b",
+      "range": {
+        "startLine": 160,
+        "startChar": 8,
+        "endLine": 160,
+        "endChar": 33
+      },
+      "revId": "df61f8ae09ddc3e5529cbaf0b0fb1c1385c770f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b0c0ce08_e68f410c",
         "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.h",
         "patchSetId": 2
@@ -382,6 +430,24 @@
       "side": 1,
       "message": "I did consider that, but this values gets encoded into three bits (C, B, and S). When C\u003d\u003d0, S is \"don\u0027t care\", and when C \u003d\u003d S \u003d\u003d 1, the result is the same regardless of B.\nSo I actually feel that it\u0027s more explicit to encode the three bits in the body of the function rather than here.\nThere could be a small performance advantage in using the encoding that\u0027s going to be used in the register, but I imagine it\u0027s extremely small.",
       "parentUuid": "b0c0ce08_e68f410c",
+      "revId": "df61f8ae09ddc3e5529cbaf0b0fb1c1385c770f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19b7522f_a7dfb0e9",
+        "filename": "platform/ext/target/psoc6/mpu_armv6m_drv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-07-30T07:45:40Z",
+      "side": 1,
+      "message": "Fair enough.",
+      "parentUuid": "9683a26c_26f95b35",
       "revId": "df61f8ae09ddc3e5529cbaf0b0fb1c1385c770f8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
