@@ -56,6 +56,30 @@
       "revId": "8f0a90fdc3b41afadded37012f078929f8bc6b26",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "485b5c3b_7125a750",
+        "filename": "secure_fw/spm/spm_db_setup.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2019-07-30T10:37:01Z",
+      "side": 1,
+      "message": "You\u0027re right, although this code is not needed anymore in the last patchset.",
+      "parentUuid": "57de31dd_a77b3844",
+      "range": {
+        "startLine": 114,
+        "startChar": 12,
+        "endLine": 115,
+        "endChar": 67
+      },
+      "revId": "8f0a90fdc3b41afadded37012f078929f8bc6b26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
