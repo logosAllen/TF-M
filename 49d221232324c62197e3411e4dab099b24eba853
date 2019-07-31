@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72440409_708ccdf4",
+        "filename": "platform/ext/target/mps2/an521/spm_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-07-31T11:19:22Z",
+      "side": 0,
+      "message": "I think this shouldn\u0027t be removed as this condition helps to keep the code size lower in case of TFM_LVL \u003d\u003d 1.\n(The same applies for other platforms)",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 16
+      },
+      "revId": "49d221232324c62197e3411e4dab099b24eba853",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
