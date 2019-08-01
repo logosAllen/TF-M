@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb070c18_1aa40124",
+        "filename": "configs/ConfigDefault.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-08-01T08:04:17Z",
+      "side": 1,
+      "message": "In Library model only TFM_LVL\u003d\u003d1 is supported from now on",
+      "range": {
+        "startLine": 40,
+        "startChar": 25,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "cbb105a476dac83c0e83270a13f7c6ae772c23f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a9335f15_9e0a1ccd",
+        "filename": "configs/ConfigRegression.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-08-01T08:04:17Z",
+      "side": 1,
+      "message": "In Library model only TFM_LVL\u003d\u003d1 is supported from now on",
+      "range": {
+        "startLine": 40,
+        "startChar": 25,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "cbb105a476dac83c0e83270a13f7c6ae772c23f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "847feb10_66d459b5",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-08-01T08:04:17Z",
+      "side": 1,
+      "message": "I think it would worth to separate this condition to check TFM_PSA_API defined (level 1, 2 supported) and undefined (only level 1 supported)",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 6
+      },
+      "revId": "cbb105a476dac83c0e83270a13f7c6ae772c23f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
