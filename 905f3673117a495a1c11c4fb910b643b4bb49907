@@ -378,6 +378,30 @@
     },
     {
       "key": {
+        "uuid": "04133116_95b49856",
+        "filename": "secure_fw/core/tfm_core_log.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-08-01T07:25:51Z",
+      "side": 1,
+      "message": "Ok, sounds reasonable",
+      "parentUuid": "5fa77480_a765824e",
+      "range": {
+        "startLine": 51,
+        "startChar": 5,
+        "endLine": 51,
+        "endChar": 21
+      },
+      "revId": "905f3673117a495a1c11c4fb910b643b4bb49907",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47dff57f_21e1117b",
         "filename": "secure_fw/core/tfm_core_log.h",
         "patchSetId": 2
