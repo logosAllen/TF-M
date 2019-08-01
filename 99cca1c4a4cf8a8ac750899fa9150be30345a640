@@ -128,6 +128,29 @@
     },
     {
       "key": {
+        "uuid": "cf712253_745f643a",
+        "filename": "secure_fw/core/tfm_core_log.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-08-01T07:50:46Z",
+      "side": 1,
+      "message": "I think it is not needed.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 19
+      },
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a089767_484f7bcb",
         "filename": "secure_fw/core/tfm_core_log.c",
         "patchSetId": 3
@@ -142,6 +165,29 @@
       "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "430c2df3_e59b1576",
+        "filename": "secure_fw/core/tfm_core_log.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-08-01T07:50:46Z",
+      "side": 1,
+      "message": "what about using a do-while loop? Then we do not need variable \u0027pos\u0027 anymore.\nIf so, it should be noted that when num is 0, the output will be \u00270\u0027 not \u002700000000\u0027.\n\ndo {\n    UART_PUTC(HEX_DIGITS[(num \u0026 0xF0000000) \u003e\u003e 28]);\n    num \u003c\u003c\u003d 4;\n} while (num);",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 46
+      },
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
