@@ -1,0 +1,279 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30f6ca41_100e1892",
+        "filename": "secure_fw/core/secure_utilities.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-01T07:13:35Z",
+      "side": 1,
+      "message": "Just a minor suggestion. It would be perfect if we can sort the header files following \"alpha-beta\".",
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c702640_375003e2",
+        "filename": "secure_fw/core/secure_utilities.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-01T07:13:35Z",
+      "side": 1,
+      "message": "It concerns me a lot that how we prevent stack overflow attack.",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 29
+      },
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a00eb34_5154c235",
+        "filename": "secure_fw/core/secure_utilities.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-01T07:13:35Z",
+      "side": 1,
+      "message": "Why keep two identical copies?",
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf54c137_25fdc0d3",
+        "filename": "secure_fw/core/secure_utilities.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-01T07:13:35Z",
+      "side": 1,
+      "message": "So why not call `tfm_core_log_put_buf`?",
+      "range": {
+        "startLine": 53,
+        "startChar": 42,
+        "endLine": 53,
+        "endChar": 62
+      },
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04edaf0b_cd4eed8a",
+        "filename": "secure_fw/core/secure_utilities.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-01T07:13:35Z",
+      "side": 1,
+      "message": "Why not also use MARCO here?",
+      "range": {
+        "startLine": 54,
+        "startChar": 41,
+        "endLine": 54,
+        "endChar": 53
+      },
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9b480ff_a552b7c7",
+        "filename": "secure_fw/core/secure_utilities.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-01T07:13:35Z",
+      "side": 1,
+      "message": "1. May I know why keep two identical code here?\n2. Why not just #define ERROR_MSG(MSG)   LOG_MSG_HDLR(MSG) ?\n   It looks exactly the same as `LOG_MSG_HDLR(MSG)`.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 19
+      },
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a089767_484f7bcb",
+        "filename": "secure_fw/core/tfm_core_log.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-01T07:13:35Z",
+      "side": 1,
+      "message": "Better to insert a blank line here.",
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91564476_dd076aba",
+        "filename": "secure_fw/core/tfm_core_log.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-01T07:13:35Z",
+      "side": 1,
+      "message": "Prefix `0x` should be dumped at first.",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 17
+      },
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9df92b48_fc1edf0e",
+        "filename": "secure_fw/core/tfm_core_log.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-01T07:13:35Z",
+      "side": 1,
+      "message": "String itself is an array of chars. `*Pointer* to the string` should be **char. I guess `The string to be printed` is enough.",
+      "range": {
+        "startLine": 16,
+        "startChar": 32,
+        "endLine": 16,
+        "endChar": 53
+      },
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "425da4cb_d95683e7",
+        "filename": "secure_fw/core/tfm_core_log.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-01T07:13:35Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 34,
+        "startChar": 32,
+        "endLine": 34,
+        "endChar": 53
+      },
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a4460d0_2d153be0",
+        "filename": "secure_fw/core/tfm_core_log.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-01T07:13:35Z",
+      "side": 1,
+      "message": "It should be highlight that `n` doesn\u0027t include `\\0`.",
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b3f9b23_f6a6dcd9",
+        "filename": "secure_fw/core/tfm_core_log.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-01T07:13:35Z",
+      "side": 1,
+      "message": "Output",
+      "range": {
+        "startLine": 42,
+        "startChar": 10,
+        "endLine": 42,
+        "endChar": 14
+      },
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "347ddd66_adb0c8bb",
+        "filename": "secure_fw/core/tfm_core_log.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-01T07:13:35Z",
+      "side": 1,
+      "message": "It could be more clear to highlight that the original `num` should be HEX.",
+      "range": {
+        "startLine": 44,
+        "startChar": 32,
+        "endLine": 44,
+        "endChar": 39
+      },
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
