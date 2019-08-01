@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "80ebc529_21ef1f8f",
+        "filename": "secure_fw/core/secure_utilities.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-08-01T02:17:56Z",
+      "side": 1,
+      "message": "good idea",
+      "parentUuid": "4022c58b_3c99c6fe",
+      "range": {
+        "startLine": 58,
+        "startChar": 20,
+        "endLine": 58,
+        "endChar": 23
+      },
+      "revId": "905f3673117a495a1c11c4fb910b643b4bb49907",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d054e1d_8d20611f",
         "filename": "secure_fw/core/secure_utilities.h",
         "patchSetId": 2
@@ -236,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "4b49ef44_50abd934",
+        "filename": "secure_fw/core/tfm_core_log.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-08-01T02:17:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd3d087a_a4909a66",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "905f3673117a495a1c11c4fb910b643b4bb49907",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa941a57_7b11876b",
         "filename": "secure_fw/core/tfm_core_log.c",
         "patchSetId": 2
@@ -259,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "b8ea3ec8_4bfb09fc",
+        "filename": "secure_fw/core/tfm_core_log.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-08-01T02:17:56Z",
+      "side": 1,
+      "message": "agree!",
+      "parentUuid": "aa941a57_7b11876b",
+      "range": {
+        "startLine": 49,
+        "startChar": 33,
+        "endLine": 49,
+        "endChar": 51
+      },
+      "revId": "905f3673117a495a1c11c4fb910b643b4bb49907",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b70386f2_77dbf05a",
         "filename": "secure_fw/core/tfm_core_log.c",
         "patchSetId": 2
@@ -270,6 +342,30 @@
       "writtenOn": "2019-07-30T08:40:04Z",
       "side": 1,
       "message": "The documentation promises hex format, I think that should involve printing a \u00270x\u0027 prefix.",
+      "range": {
+        "startLine": 51,
+        "startChar": 5,
+        "endLine": 51,
+        "endChar": 21
+      },
+      "revId": "905f3673117a495a1c11c4fb910b643b4bb49907",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5fa77480_a765824e",
+        "filename": "secure_fw/core/tfm_core_log.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-08-01T02:17:56Z",
+      "side": 1,
+      "message": "Hi Mate,\nI think that let the caller decide if he needs a \u00270x\u0027. This is because, in some fault context printing case, the aligned hex value would be easier to be read:\n00000000: 002300BC 0056F1CD ...",
+      "parentUuid": "b70386f2_77dbf05a",
       "range": {
         "startLine": 51,
         "startChar": 5,
