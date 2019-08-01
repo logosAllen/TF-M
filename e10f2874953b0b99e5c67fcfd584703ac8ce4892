@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "13f20b66_4e2967c3",
+        "filename": "secure_fw/core/tfm_spm_services.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-08-01T10:34:15Z",
+      "side": 0,
+      "message": "Good catch. Will update it.",
+      "parentUuid": "53083a4d_3a4d2e53",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 12
+      },
+      "revId": "e10f2874953b0b99e5c67fcfd584703ac8ce4892",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61136511_4c7692f2",
         "filename": "secure_fw/spm/spm_db_setup.h",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-08-01T07:53:33Z",
       "side": 0,
       "message": "When doing rebase, the TFM_LVL condition for this variable should be removed from secure_fw/services/tfm_spm_db.inc.template",
+      "range": {
+        "startLine": 92,
+        "startChar": 8,
+        "endLine": 92,
+        "endChar": 22
+      },
+      "revId": "e10f2874953b0b99e5c67fcfd584703ac8ce4892",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6094745a_57f9e80f",
+        "filename": "secure_fw/spm/spm_db_setup.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-08-01T10:34:15Z",
+      "side": 0,
+      "message": "Yes, thanks for you remind. I will rebase to latest master branch to remove unsued data.",
+      "parentUuid": "61136511_4c7692f2",
       "range": {
         "startLine": 92,
         "startChar": 8,
