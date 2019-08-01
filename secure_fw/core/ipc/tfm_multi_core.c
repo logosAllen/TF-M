@@ -11,6 +11,7 @@
 #include "region_defs.h"
 #include "secure_fw/spm/spm_api.h"
 #include "secure_utilities.h"
+#include "spm_db.h"
 #include "tfm_internal.h"
 #include "tfm_multi_core.h"
 #include "tfm_nspm.h"
@@ -124,16 +125,27 @@ void tfm_mem_region_security_check(const void *p, size_t s,
     p_attr->is_valid = false;
 }
 
+#if TFM_LVL == 2
+REGION_DECLARE(Image$$, TFM_UNPRIV_CODE, $$RO$$Base);
+REGION_DECLARE(Image$$, TFM_UNPRIV_CODE, $$RO$$Limit);
+REGION_DECLARE(Image$$, TFM_UNPRIV_DATA, $$RW$$Base);
+REGION_DECLARE(Image$$, TFM_UNPRIV_DATA, $$ZI$$Limit);
+REGION_DECLARE(Image$$, TFM_APP_CODE_START, $$Base);
+REGION_DECLARE(Image$$, TFM_APP_CODE_END, $$Base);
+REGION_DECLARE(Image$$, TFM_APP_RW_STACK_START, $$Base);
+REGION_DECLARE(Image$$, TFM_APP_RW_STACK_END, $$Base);
+#endif
+
 void tfm_secure_mem_region_attr_check(const void *p, size_t s,
                                       struct mem_attr_info_t *p_attr)
 {
-#if TFM_LVL == 1
     uintptr_t base;
     size_t len;
 
     p_attr->is_mpu_enabled = false;
     p_attr->is_valid = true;
 
+#if TFM_LVL == 1
     base = (uintptr_t)S_DATA_START;
     len = S_DATA_SIZE;
     if (check_address_range(p, s, base, len) == TFM_SUCCESS) {
@@ -151,6 +163,86 @@ void tfm_secure_mem_region_attr_check(const void *p, size_t s,
         p_attr->is_priv_rd_allow = true;
         p_attr->is_priv_wr_allow = false;
         p_attr->is_unpriv_rd_allow = true;
+        p_attr->is_unpriv_wr_allow = false;
+        p_attr->is_xn = false;
+        return;
+    }
+
+    p_attr->is_valid = false;
+#elif TFM_LVL == 2
+    /* TFM Core unprivileged code region */
+    base = (uintptr_t)&REGION_NAME(Image$$, TFM_UNPRIV_CODE, $$RO$$Base);
+    len = (size_t)&REGION_NAME(Image$$, TFM_UNPRIV_CODE, $$RO$$Limit) -
+          (size_t)&REGION_NAME(Image$$, TFM_UNPRIV_CODE, $$RO$$Base);
+    if (check_address_range(p, s, base, len) == TFM_SUCCESS) {
+        p_attr->is_priv_rd_allow = true;
+        p_attr->is_priv_wr_allow = false;
+        p_attr->is_unpriv_rd_allow = true;
+        p_attr->is_unpriv_wr_allow = false;
+        p_attr->is_xn = false;
+        return;
+    }
+
+    /* TFM Core unprivileged data region */
+    base = (uintptr_t)&REGION_NAME(Image$$, TFM_UNPRIV_DATA, $$RW$$Base);
+    len = (size_t)&REGION_NAME(Image$$, TFM_UNPRIV_DATA, $$ZI$$Limit) -
+          (size_t)&REGION_NAME(Image$$, TFM_UNPRIV_DATA, $$RW$$Base);
+    if (check_address_range(p, s, base, len) == TFM_SUCCESS) {
+        p_attr->is_priv_rd_allow = true;
+        p_attr->is_priv_wr_allow = true;
+        p_attr->is_unpriv_rd_allow = true;
+        p_attr->is_unpriv_wr_allow = true;
+        p_attr->is_xn = true;
+        return;
+    }
+
+    /* RO region */
+    base = (uintptr_t)&REGION_NAME(Image$$, TFM_APP_CODE_START, $$Base);
+    len = (size_t)&REGION_NAME(Image$$, TFM_APP_CODE_END, $$Base) -
+          (size_t)&REGION_NAME(Image$$, TFM_APP_CODE_START, $$Base);
+    if (check_address_range(p, s, base, len) == TFM_SUCCESS) {
+        p_attr->is_priv_rd_allow = true;
+        p_attr->is_priv_wr_allow = false;
+        p_attr->is_unpriv_rd_allow = true;
+        p_attr->is_unpriv_wr_allow = false;
+        p_attr->is_xn = false;
+        return;
+    }
+
+    /* RW, ZI and stack as one region */
+    base = (uintptr_t)&REGION_NAME(Image$$, TFM_APP_RW_STACK_START, $$Base);
+    len = (size_t)&REGION_NAME(Image$$, TFM_APP_RW_STACK_END, $$Base) -
+          (size_t)&REGION_NAME(Image$$, TFM_APP_RW_STACK_START, $$Base);
+    if (check_address_range(p, s, base, len) == TFM_SUCCESS) {
+        p_attr->is_priv_rd_allow = true;
+        p_attr->is_priv_wr_allow = true;
+        p_attr->is_unpriv_rd_allow = true;
+        p_attr->is_unpriv_wr_allow = true;
+        p_attr->is_xn = true;
+        return;
+    }
+
+    /*
+     * Treat the remaining parts in secure data section and secure code section
+     * as privileged regions
+     */
+    base = (uintptr_t)S_DATA_START;
+    len = S_DATA_SIZE;
+    if (check_address_range(p, s, base, len) == TFM_SUCCESS) {
+        p_attr->is_priv_rd_allow = true;
+        p_attr->is_priv_wr_allow = true;
+        p_attr->is_unpriv_rd_allow = false;
+        p_attr->is_unpriv_wr_allow = false;
+        p_attr->is_xn = true;
+        return;
+    }
+
+    base = (uintptr_t)S_CODE_START;
+    len = S_CODE_SIZE;
+    if (check_address_range(p, s, base, len) == TFM_SUCCESS) {
+        p_attr->is_priv_rd_allow = true;
+        p_attr->is_priv_wr_allow = false;
+        p_attr->is_unpriv_rd_allow = false;
         p_attr->is_unpriv_wr_allow = false;
         p_attr->is_xn = false;
         return;
