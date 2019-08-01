@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53083a4d_3a4d2e53",
+        "filename": "secure_fw/core/tfm_spm_services.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-08-01T07:36:01Z",
+      "side": 0,
+      "message": "The related comment for tfm_spm_partition_change_privilege() should be updated in secure_fw/spm/spm_api.h",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 12
+      },
+      "revId": "e10f2874953b0b99e5c67fcfd584703ac8ce4892",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
