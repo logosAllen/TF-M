@@ -80,6 +80,12 @@ list(APPEND ALL_SRC_C_NS "${PLATFORM_DIR}/target/psoc6/mailbox/platform_ns_mailb
 list(APPEND ALL_SRC_C_S "${PLATFORM_DIR}/target/psoc6/mailbox/mailbox_ipc_intr.c")
 list(APPEND ALL_SRC_C_S "${PLATFORM_DIR}/target/psoc6/mailbox/platform_spe_mailbox.c")
 
+list(APPEND PLATFORM_MAILBOX_NS "${PLATFORM_DIR}/target/psoc6/mailbox/ns_ipc_config.h")
+list(APPEND PLATFORM_MAILBOX_NS "${PLATFORM_DIR}/target/psoc6/tfm_peripherals_def.h")
+list(APPEND PLATFORM_MAILBOX_NS "${PLATFORM_DIR}/target/psoc6/mailbox/platform_multicore.h")
+list(APPEND PLATFORM_MAILBOX_NS "${PLATFORM_DIR}/target/psoc6/mailbox/platform_multicore.c")
+list(APPEND PLATFORM_MAILBOX_NS "${PLATFORM_DIR}/target/psoc6/mailbox/platform_ns_mailbox.c")
+
 if (NOT DEFINED BUILD_CMSIS_CORE)
   message(FATAL_ERROR "Configuration variable BUILD_CMSIS_CORE (true|false) is undefined!")
 elseif(BUILD_CMSIS_CORE)

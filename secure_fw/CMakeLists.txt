@@ -299,6 +299,10 @@ function(set_up_secure_fw_build)
 
 	if (NOT DEFINED TFM_MULTI_CORE_TOPOLOGY OR NOT TFM_MULTI_CORE_TOPOLOGY)
 		install(FILES ${S_VENEER_FILE} DESTINATION export/tfm/veneers)
+	elseif( PLATFORM_MAILBOX_NS)
+		foreach ( file ${PLATFORM_MAILBOX_NS} )
+			install(FILES ${file} DESTINATION export/tfm/src)
+		endforeach()
 	endif()
 
 	#Collect executables to common location: <build_dir>/install/outputs/
