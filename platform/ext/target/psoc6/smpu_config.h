@@ -111,10 +111,10 @@
 
 /* SRAM - remaining 16KB */
 #define SMPU10_SLAVE_CONFIG {\
-    .address = (void *)(S_DATA_START + 128*1024), \
+    .address = (void *)S_DATA_UNPRIV_START, \
     .regionSize = CY_PROT_SIZE_16KB, \
     .subregions = ALL_ENABLED, \
-    .userPermission = CY_PROT_PERM_DISABLED, \
+    .userPermission = CY_PROT_PERM_RW, \
     .privPermission = CY_PROT_PERM_RW, \
     .secure = true, \
     .pcMatch = false, \
