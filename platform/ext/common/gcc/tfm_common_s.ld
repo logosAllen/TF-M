@@ -708,12 +708,28 @@ SECTIONS
     /**** PSA RoT DATA end here */
     Image$$TFM_PSA_RW_STACK_END$$Base = .;
 
+#if defined(S_DATA_UNPRIV_START) && !TFM_MULTI_CORE_TOPOLOGY
+    /* PSP Stack is unprivileged in Single-core */
+    .tfm_priv_unpriv_data_boundary :
+    {
+        . = ABSOLUTE(S_DATA_UNPRIV_START) ;
+    }
+#endif
+
     .psp_stack : ALIGN(32)
     {
         . += __psp_stack_size__;
     } > RAM
     Image$$ARM_LIB_STACK$$ZI$$Base = ADDR(.psp_stack);
     Image$$ARM_LIB_STACK$$ZI$$Limit = ADDR(.psp_stack) + SIZEOF(.psp_stack);
+
+#if defined(S_DATA_UNPRIV_START) && TFM_MULTI_CORE_TOPOLOGY
+    /* PSP Stack is privileged in Multi-core */
+    .tfm_priv_unpriv_data_boundary :
+    {
+        . = ABSOLUTE(S_DATA_UNPRIV_START) ;
+    }
+#endif
 
 #if TFM_LVL == 1
 
