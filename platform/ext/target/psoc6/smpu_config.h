@@ -181,14 +181,19 @@
 #error "Flash layout has changed - SMPU9 needs updating"
 #endif
 
-/* SMPU10 - remaining 16KB of secure data in SRAM */
+/* SMPU10 - remaining 16KB of secure data in SRAM.
+ * If S_DATA_UNPRIV_START is set, this will be the
+ * unprivileged secure data (if it isn't set, the
+ * unprivileged secure data will be split between
+ * SMPU9 and SMPU10).
+ */
 #define SMPU10_BASE (SMPU9_BASE + REGIONSIZE_TO_BYTES(SMPU9_REGIONSIZE))
 #define SMPU10_REGIONSIZE CY_PROT_SIZE_16KB
 #define SMPU10_SLAVE_CONFIG {\
     .address = (void *)SMPU10_BASE, \
     .regionSize = SMPU10_REGIONSIZE, \
     .subregions = ALL_ENABLED, \
-    .userPermission = CY_PROT_PERM_DISABLED, \
+    .userPermission = CY_PROT_PERM_RW, \
     .privPermission = CY_PROT_PERM_RW, \
     .secure = true, \
     .pcMatch = false, \
@@ -199,6 +204,15 @@
 /* SMPU requires base address aligned to size */
 #if SMPU10_BASE % REGIONSIZE_TO_BYTES(SMPU10_REGIONSIZE)
 #error "Flash layout has changed - SMPU10 needs updating"
+#endif
+
+/* SMPU10 base address must be the start of the unpriviliged secure data,
+ * if S_DATA_UNPRIV_START is set.
+ */
+#if S_DATA_UNPRIV_START != (S_DATA_START + 128*1024)
+/* Ideally, the line above would be changed to the line below, but for some reason that fails */
+//#if S_DATA_UNPRIV_START != (S_DATA_START + REGIONSIZE_TO_BYTES(SMPU9_REGIONSIZE))
+#error "SMPU10 doesn't start at S_DATA_UNPRIV_START"
 #endif
 
 /* SMPUs 9 and 10 should cover all the secure RAM */
