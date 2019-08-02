@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9878fbd5_d5c9458e",
+        "filename": "interface/include/tfm_mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-02T05:34:49Z",
+      "side": 1,
+      "message": "Do you mind if we name it as `psa_xxx_params`. psa_xxx sounds like a PSA API instead of parameter structure?",
+      "range": {
+        "startLine": 53,
+        "startChar": 10,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "4a0bff0abb90d805163741adf840c352eeee99d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e2ef2fb_72687188",
+        "filename": "interface/include/tfm_mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-02T05:34:49Z",
+      "side": 1,
+      "message": "Sorry for nitpicking. In my very own opinion, it could be more clear to insert a blank line between those structures.",
+      "revId": "4a0bff0abb90d805163741adf840c352eeee99d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "180ae490_d99b12c8",
+        "filename": "secure_fw/core/ipc/tfm_spe_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-02T05:34:49Z",
+      "side": 1,
+      "message": "Over 80 chars.",
+      "range": {
+        "startLine": 24,
+        "startChar": 80,
+        "endLine": 24,
+        "endChar": 82
+      },
+      "revId": "4a0bff0abb90d805163741adf840c352eeee99d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc970276_ff22f5f5",
+        "filename": "secure_fw/core/ipc/tfm_spe_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-02T05:34:49Z",
+      "side": 1,
+      "message": "Could you add a blank line here please?",
+      "revId": "4a0bff0abb90d805163741adf840c352eeee99d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
