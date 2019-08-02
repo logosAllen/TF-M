@@ -297,7 +297,7 @@ function(set_up_secure_fw_build)
 	install(DIRECTORY ${TFM_ROOT_DIR}/interface/src/
 			DESTINATION export/tfm/src)
 
-	if (NOT DEFINED TFM_MULTI_CORE_TOPOLOGY OR NOT TFM_MULTI_CORE_TOPOLOGY)
+	if (S_VENEER_FILE)
 		install(FILES ${S_VENEER_FILE} DESTINATION export/tfm/veneers)
 	endif()
 
