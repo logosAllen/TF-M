@@ -179,7 +179,7 @@
     .address = (void *)(S_DATA_START + REGIONSIZE_TO_BYTES(CY_PROT_SIZE_128KB)), \
     .regionSize = CY_PROT_SIZE_16KB, \
     .subregions = ALL_ENABLED, \
-    .userPermission = CY_PROT_PERM_DISABLED, \
+    .userPermission = CY_PROT_PERM_RW, \
     .privPermission = CY_PROT_PERM_RW, \
     .secure = true, \
     .pcMatch = false, \
@@ -190,6 +190,15 @@
 /* SMPU requires base address aligned to size */
 #if (S_DATA_START + REGIONSIZE_TO_BYTES(CY_PROT_SIZE_128KB)) % REGIONSIZE_TO_BYTES(CY_PROT_SIZE_16KB)
 #error "Flash layout has changed - SMPU10 needs updating"
+#endif
+
+/* SMPU10 base address must be the start of the unpriviliged secure data,
+ * if S_DATA_UNPRIV_START is set.
+ */
+#if S_DATA_UNPRIV_START != (S_DATA_START + 128*1024)
+/* Ideally, the line above would be changed to the line below, but for some reason that fails */
+//#if S_DATA_UNPRIV_START != (S_DATA_START + REGIONSIZE_TO_BYTES(CY_PROT_SIZE_128KB))
+#error "SMPU10 doesn't start at S_DATA_UNPRIV_START"
 #endif
 
 /* SMPUs 9 and 10 should cover all the secure RAM */
