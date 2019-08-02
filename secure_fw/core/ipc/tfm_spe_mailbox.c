@@ -21,10 +21,11 @@
 static struct secure_mailbox_queue_t spe_mailbox_queue;
 
 static int32_t tfm_mailbox_dispatch(uint32_t call_type,
-                                    const struct client_call_params_t *params,
+                                    const struct psa_client_params_t *call_params,
                                     int32_t client_id, uint32_t *psa_ret)
 {
-    TFM_ASSERT(params != NULL);
+    struct client_call_params_t params = {0};
+    TFM_ASSERT(call_params != NULL);
     TFM_ASSERT(psa_ret != NULL);
 
     if (!psa_ret) {
@@ -35,19 +36,28 @@ static int32_t tfm_mailbox_dispatch(uint32_t call_type,
 
     switch (call_type) {
     case MAILBOX_PSA_FRAMEWORK_VERSION:
-        *psa_ret = tfm_rpc_psa_framework_version(params);
+        *psa_ret = tfm_rpc_psa_framework_version(&params);
         return MAILBOX_SUCCESS;
     case MAILBOX_PSA_VERSION:
-        *psa_ret = tfm_rpc_psa_version(params, NS_CALLER_FLAG);
+        params.sid = call_params->psa_version.sid;
+        *psa_ret = tfm_rpc_psa_version(&params, NS_CALLER_FLAG);
         return MAILBOX_SUCCESS;
     case MAILBOX_PSA_CONNECT:
-        *psa_ret = (uint32_t)tfm_rpc_psa_connect(params, NS_CALLER_FLAG);
+        params.sid = call_params->psa_connect.sid;
+        params.minor_version = call_params->psa_connect.minor_version;
+        *psa_ret = (uint32_t)tfm_rpc_psa_connect(&params, NS_CALLER_FLAG);
         return MAILBOX_SUCCESS;
     case MAILBOX_PSA_CALL:
-        *psa_ret = (uint32_t)tfm_rpc_psa_call(params, NS_CALLER_FLAG);
+        params.handle = call_params->psa_call.handle;
+        params.in_vec = call_params->psa_call.in_vec;
+        params.in_len = call_params->psa_call.in_len;
+        params.out_vec = call_params->psa_call.out_vec;
+        params.out_len = call_params->psa_call.out_len;
+        *psa_ret = (uint32_t)tfm_rpc_psa_call(&params, NS_CALLER_FLAG);
         return MAILBOX_SUCCESS;
     case MAILBOX_PSA_CLOSE:
-        tfm_rpc_psa_close(params, NS_CALLER_FLAG);
+        params.handle = call_params->psa_close.handle;
+        tfm_rpc_psa_close(&params, NS_CALLER_FLAG);
         return MAILBOX_SUCCESS;
     default:
         return MAILBOX_INVAL_PARAMS;
