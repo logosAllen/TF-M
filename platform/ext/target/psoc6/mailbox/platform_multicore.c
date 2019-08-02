@@ -5,7 +5,6 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include "cmsis.h"
 #include "cmsis_compiler.h"
 
 #include "tfm_ns_mailbox.h"
