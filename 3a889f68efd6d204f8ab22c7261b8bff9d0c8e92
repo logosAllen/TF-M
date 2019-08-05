@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fb05bcd_d91badc0",
+        "filename": "platform/ext/psoc6.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-05T06:24:16Z",
+      "side": 1,
+      "message": "I\u0027d suggest to define a general export file list for platform specific exports, instead of just for mailbox NS files.\nI haven\u0027t integrated the real RTOS with TF-M on multi-core platform. But I believe that there are more configurations and files beside mailbox NS files, to be shared between S and S.\n\nBesides, actually in theory, TF-M doesn\u0027t need to export mailbox NS C files since TF-M secure firmware doesn\u0027t call NS mailbox functionalities at all. A platform specific NS mailbox is implemented in TF-M only because the test suite requires it. The actual implementation of mailbox NS part in NS RTOS can be very different from current one in TF-M which is very simple and just for reference.",
+      "range": {
+        "startLine": 83,
+        "startChar": 12,
+        "endLine": 83,
+        "endChar": 32
+      },
+      "revId": "3a889f68efd6d204f8ab22c7261b8bff9d0c8e92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dde2432_60cdfbd6",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-05T06:24:16Z",
+      "side": 1,
+      "message": "I\u0027d suggest to move the export to another place.\nThe `if` branch checks if veneer installation is necessary, which is irrelevant to multi-core export, according to basic logic.\nWould you create a dedicated export operation as line 294 and line 297 do?\n\nBesides, instead of exporting the files one by one, it looks more natural to move files to be exported into a specific folder and export that folder.\nI\u0027m not sure but it looks more reasonable to export those files into a multi-core specific folder under `export/tfm/src`.",
+      "range": {
+        "startLine": 302,
+        "startChar": 0,
+        "endLine": 305,
+        "endChar": 14
+      },
+      "revId": "3a889f68efd6d204f8ab22c7261b8bff9d0c8e92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
