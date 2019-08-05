@@ -47,6 +47,9 @@ function(mcuboot_create_boot_payload)
 		message(FATAL_ERROR "ERROR: Incomplete Configuration: FLASH_LAYOUT is not defined.")
 	endif()
 
+	message(STATUS "MCUBOOT_UPGRADE_STRATEGY is set to: '${MCUBOOT_UPGRADE_STRATEGY}'.")
+	message(STATUS "MCUBOOT_SIGNATURE_TYPE is set to: '${MCUBOOT_SIGNATURE_TYPE}'.")
+
 	if (MCUBOOT_SIGNATURE_TYPE STREQUAL "RSA-3072")
 		set(KEY_FILE "${MCUBOOT_DIR}/root-rsa-3072.pem")
 	elseif(MCUBOOT_SIGNATURE_TYPE STREQUAL "RSA-2048")
@@ -55,7 +58,7 @@ function(mcuboot_create_boot_payload)
 		message(FATAL_ERROR "${MCUBOOT_SIGNATURE_TYPE} is not supported as firmware signing algorithm")
 	endif()
 
-	if (DEFINED SECURITY_COUNTER)
+	if (SECURITY_COUNTER)
 		set (ADD_SECURITY_COUNTER "-s ${SECURITY_COUNTER}")
 	else()
 		set (ADD_SECURITY_COUNTER "")
