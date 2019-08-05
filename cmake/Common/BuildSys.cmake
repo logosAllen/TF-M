@@ -159,6 +159,32 @@ function(assert_generator_is)
 		endif()
 endfunction()
 
+#Check the value of a cache variable whether it is valid.
+#
+#Examples:
+#  validate_cache_value(MY_VARIABLE MY_CACHE_PROPERTY)
+#  validate_cache_value(SIGNATURE_TYPE STRINGS)
+#
+#INPUTS:
+#  variable_name - (mandatory) - Name of the cache variable to be checked.
+#  property - (mandatory) - Name of the cache entry property which contains
+#							the valid values of the variable (e.g. STRINGS).
+#
+#OUTPUTS:
+#  n/a
+#
+function(validate_cache_value variable_name property)
+	get_property(_validation_list CACHE ${variable_name} PROPERTY ${property})
+	#Check if validation list is set.
+	if (NOT _validation_list)
+		message(FATAL_ERROR "validate_cache_value: CACHE variable '${variable_name}' has no '${property}' property set.")
+	endif()
+	#See if the value of the variable is in the list.
+	if (NOT ${${variable_name}} IN_LIST _validation_list)
+		message(FATAL_ERROR "validate_cache_value: variable value '${${variable_name}}' of variable '${variable_name}' is not matching the validation list ${_validation_list}.")
+	endif()
+endfunction()
+
 #Specify an include path for the compiler
 #
 # Specify a global include directory for all non external targets in the current
