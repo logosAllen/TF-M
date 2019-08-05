@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b11dd863_eed2b236",
+        "filename": "secure_fw/spm/spm_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-08-05T19:11:40Z",
+      "side": 1,
+      "message": "Ok",
+      "parentUuid": "57c900b9_9b012e5f",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 50
+      },
+      "revId": "d4bb345cb9e583b357367c32ed55222bb55d141c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c9227e1_a237b84d",
         "filename": "secure_fw/spm/spm_db.h",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Hi Mate, this may not be a good option.\nA counter in the template will assign every partition with a static index. However, if one partition is not enabled, the indexes for the following partitions would be all incorrect.",
       "parentUuid": "4c9227e1_a237b84d",
+      "range": {
+        "startLine": 42,
+        "startChar": 12,
+        "endLine": 42,
+        "endChar": 17
+      },
+      "revId": "d4bb345cb9e583b357367c32ed55222bb55d141c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1ca46ef_80131ec4",
+        "filename": "secure_fw/spm/spm_db.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-08-05T19:11:40Z",
+      "side": 1,
+      "message": "Ah, That\u0027s right. I didn\u0027t consider this. Thanks!",
+      "parentUuid": "98a88609_c296f2cc",
       "range": {
         "startLine": 42,
         "startChar": 12,
