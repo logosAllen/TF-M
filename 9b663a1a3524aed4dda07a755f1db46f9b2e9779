@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "726fc3bc_b5aaf4fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-08-06T03:02:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "06fcdc30_65f45570",
+      "range": {
+        "startLine": 9,
+        "startChar": 66,
+        "endLine": 9,
+        "endChar": 75
+      },
+      "revId": "9b663a1a3524aed4dda07a755f1db46f9b2e9779",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "770f7734_a0b5fed5",
         "filename": "secure_fw/core/ipc/tfm_spm.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-08-05T03:15:37Z",
       "side": 1,
       "message": "Align with above.",
+      "range": {
+        "startLine": 71,
+        "startChar": 30,
+        "endLine": 71,
+        "endChar": 55
+      },
+      "revId": "9b663a1a3524aed4dda07a755f1db46f9b2e9779",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f901407_1f14d175",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-08-06T03:02:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "770f7734_a0b5fed5",
       "range": {
         "startLine": 71,
         "startChar": 30,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "00929f07_e73eaa69",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-08-06T03:02:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ed0748c8_6e6685f1",
+      "range": {
+        "startLine": 183,
+        "startChar": 16,
+        "endLine": 183,
+        "endChar": 47
+      },
+      "revId": "9b663a1a3524aed4dda07a755f1db46f9b2e9779",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8823e703_e2fb39ce",
         "filename": "secure_fw/core/ipc/tfm_spm.c",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2019-08-05T03:15:37Z",
       "side": 1,
       "message": "check if it can be removed to above line.",
+      "range": {
+        "startLine": 218,
+        "startChar": 16,
+        "endLine": 218,
+        "endChar": 47
+      },
+      "revId": "9b663a1a3524aed4dda07a755f1db46f9b2e9779",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72f0c1d2_db047d2f",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-08-06T03:02:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8823e703_e2fb39ce",
       "range": {
         "startLine": 218,
         "startChar": 16,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "93ed5a58_c1ed0eb3",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-08-06T03:02:57Z",
+      "side": 1,
+      "message": "looks better.",
+      "parentUuid": "c6301192_2a189c2b",
+      "range": {
+        "startLine": 244,
+        "startChar": 29,
+        "endLine": 244,
+        "endChar": 56
+      },
+      "revId": "9b663a1a3524aed4dda07a755f1db46f9b2e9779",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a533b80c_0086659c",
         "filename": "secure_fw/core/ipc/tfm_spm.c",
         "patchSetId": 1
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "0ddd5668_e3e75d0b",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-08-06T03:02:57Z",
+      "side": 1,
+      "message": "the index should be assigned dynamically.",
+      "parentUuid": "a533b80c_0086659c",
+      "range": {
+        "startLine": 512,
+        "startChar": 7,
+        "endLine": 512,
+        "endChar": 36
+      },
+      "revId": "9b663a1a3524aed4dda07a755f1db46f9b2e9779",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "931f51ce_bae4ef3c",
         "filename": "secure_fw/core/ipc/tfm_spm.c",
         "patchSetId": 1
@@ -151,6 +295,30 @@
       "writtenOn": "2019-08-02T12:25:57Z",
       "side": 1,
       "message": "This is a bit redundant: Because of the merge of the two DBs are done, this instruction basically assigns the value of the variable to itself.",
+      "range": {
+        "startLine": 516,
+        "startChar": 8,
+        "endLine": 517,
+        "endChar": 50
+      },
+      "revId": "9b663a1a3524aed4dda07a755f1db46f9b2e9779",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b2e10c9_0655ccac",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-08-06T03:02:57Z",
+      "side": 1,
+      "message": "yes, it is. Removed since it is initialized in the struct already.",
+      "parentUuid": "931f51ce_bae4ef3c",
       "range": {
         "startLine": 516,
         "startChar": 8,
