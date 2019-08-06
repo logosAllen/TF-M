@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "057cf2f1_56f062e3",
+        "filename": "secure_fw/spm/spm_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-08-06T07:41:37Z",
+      "side": 1,
+      "message": "ok, misunderstood.",
+      "parentUuid": "a1d32ca0_3fba7009",
+      "range": {
+        "startLine": 270,
+        "startChar": 18,
+        "endLine": 270,
+        "endChar": 19
+      },
+      "revId": "94d25a9b98d4d76c9079b11ed42912a91bfd3115",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c75bcdfc_d31edcfe",
         "filename": "secure_fw/spm/spm_api.h",
         "patchSetId": 1
@@ -83,6 +107,30 @@
       "writtenOn": "2019-08-05T03:22:07Z",
       "side": 1,
       "message": "After merging all data from tfm_spm.h to here, the tfm_apm.h can be removed.",
+      "range": {
+        "startLine": 428,
+        "startChar": 0,
+        "endLine": 428,
+        "endChar": 18
+      },
+      "revId": "94d25a9b98d4d76c9079b11ed42912a91bfd3115",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c45cab18_f1fe1849",
+        "filename": "secure_fw/spm/spm_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-08-06T07:41:37Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "c75bcdfc_d31edcfe",
       "range": {
         "startLine": 428,
         "startChar": 0,
@@ -118,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "e7631446_a4879d3d",
+        "filename": "secure_fw/spm/spm_api_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-08-06T07:41:37Z",
+      "side": 1,
+      "message": "fixed.",
+      "parentUuid": "8bab377b_06c49cd3",
+      "range": {
+        "startLine": 182,
+        "startChar": 8,
+        "endLine": 182,
+        "endChar": 54
+      },
+      "revId": "94d25a9b98d4d76c9079b11ed42912a91bfd3115",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1b4fc96_0a6dce73",
         "filename": "secure_fw/spm/spm_api_ipc.c",
         "patchSetId": 1
@@ -129,6 +201,30 @@
       "writtenOn": "2019-08-02T10:50:12Z",
       "side": 1,
       "message": "Can simply \u0027i\u0027 be used here?",
+      "range": {
+        "startLine": 183,
+        "startChar": 41,
+        "endLine": 183,
+        "endChar": 69
+      },
+      "revId": "94d25a9b98d4d76c9079b11ed42912a91bfd3115",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00506354_182fa1e6",
+        "filename": "secure_fw/spm/spm_api_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-08-06T07:41:37Z",
+      "side": 1,
+      "message": "yes, it is.",
+      "parentUuid": "b1b4fc96_0a6dce73",
       "range": {
         "startLine": 183,
         "startChar": 41,
@@ -164,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "1733c485_77fa4666",
+        "filename": "secure_fw/spm/spm_api_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-08-06T07:41:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96d011c7_3273128c",
+      "range": {
+        "startLine": 217,
+        "startChar": 8,
+        "endLine": 217,
+        "endChar": 53
+      },
+      "revId": "94d25a9b98d4d76c9079b11ed42912a91bfd3115",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02e95d50_90f0fba4",
         "filename": "secure_fw/spm/spm_api_ipc.c",
         "patchSetId": 1
@@ -187,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "242f3729_abd50cfd",
+        "filename": "secure_fw/spm/spm_api_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-08-06T07:41:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02e95d50_90f0fba4",
+      "range": {
+        "startLine": 218,
+        "startChar": 41,
+        "endLine": 218,
+        "endChar": 69
+      },
+      "revId": "94d25a9b98d4d76c9079b11ed42912a91bfd3115",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ff4dd11_000b3500",
         "filename": "secure_fw/spm/spm_api_ipc.c",
         "patchSetId": 1
@@ -198,6 +342,30 @@
       "writtenOn": "2019-08-06T05:54:35Z",
       "side": 1,
       "message": "Remove all \"_ext\" postfix in this files. The postfix is just temporarily workaround which is not used anymore.",
+      "range": {
+        "startLine": 417,
+        "startChar": 51,
+        "endLine": 417,
+        "endChar": 55
+      },
+      "revId": "94d25a9b98d4d76c9079b11ed42912a91bfd3115",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6cffa55_d84a2ded",
+        "filename": "secure_fw/spm/spm_api_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-08-06T07:41:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6ff4dd11_000b3500",
       "range": {
         "startLine": 417,
         "startChar": 51,
