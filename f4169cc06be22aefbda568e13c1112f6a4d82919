@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "3c8177b6_32ff3ebc",
+        "filename": "app/os_wrapper_cmsis_rtos_v2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-06T02:20:01Z",
+      "side": 1,
+      "message": "I totally agree that `OS_WRAPPER_ERROR` is very necessary. But I\u0027m not sure if it is mandatory for mutex creation.\n\nIt concerns me that it may break the common and natural prototype of mutex operations. All the mutex creation operations in CMISI-RTOS v2, mbedOS, FreeRTOS and RT-Thread, return a handle (which is actually a pointer) when succeeded and return NULL as failure.\n\nThe return types looks similar on a 32-bit machine to us:\nsuccess: return uint32_t ID \u003c--\u003e return handle which is a pointer\nfailure: return OS_WRAPPER_ERROR (0xFFFFFFFF) \u003c--\u003e return NULL\nHowever, it provides a totally different prototype to NS developers when they expect a common mutex API from RTOS. Imagine that when developer call mallc() but get uint32_t return for success and get OS_WRAPPER_ERROR as error?\n\nBesides, `OS_WRAPPER_ERROR` is not general at all in mutex creation ops. All the metux creation functions in diverse RTOS return NULL as error. We cannot use any non-zero value as the error code for mutex creation.\n\nAn alternative wrapping is to define an additional `mutex_handle_t` to wrap diverse metux object structure in different RTOS.\n#typedef osMutexID_t mutex_handle_t;           // for CMSIS-RTOS v2 and RTX\nor\n#typedef SemaphoreHandle_t mutex_handle_t;     // for FreeRTOS\n\nThen it will be very natural to keep aligned with common RTOS mutex operations.",
+      "parentUuid": "db793fa0_f855f8c1",
+      "range": {
+        "startLine": 109,
+        "startChar": 15,
+        "endLine": 109,
+        "endChar": 31
+      },
+      "revId": "f4169cc06be22aefbda568e13c1112f6a4d82919",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f7746ab6_c22b60aa",
         "filename": "app/os_wrapper_cmsis_rtos_v2.c",
         "patchSetId": 1
