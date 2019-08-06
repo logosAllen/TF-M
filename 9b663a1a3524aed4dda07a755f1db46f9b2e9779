@@ -331,6 +331,30 @@
     },
     {
       "key": {
+        "uuid": "4eaf1b56_7605b5bc",
+        "filename": "secure_fw/core/ipc/tfm_spm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-08-06T10:55:34Z",
+      "side": 1,
+      "message": "Yes, indeed",
+      "parentUuid": "0ddd5668_e3e75d0b",
+      "range": {
+        "startLine": 512,
+        "startChar": 7,
+        "endLine": 512,
+        "endChar": 36
+      },
+      "revId": "9b663a1a3524aed4dda07a755f1db46f9b2e9779",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "931f51ce_bae4ef3c",
         "filename": "secure_fw/core/ipc/tfm_spm.c",
         "patchSetId": 1
