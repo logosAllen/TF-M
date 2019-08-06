@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "6c2c50a3_29637f30",
+        "filename": "app/os_wrapper_cmsis_rtos_v2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-06T02:39:57Z",
+      "side": 1,
+      "message": "We can do this: return error or success still, but pass the mutex ID by output parameter. I\u0027ll create another patch for this.",
+      "parentUuid": "db793fa0_f855f8c1",
+      "range": {
+        "startLine": 109,
+        "startChar": 15,
+        "endLine": 109,
+        "endChar": 31
+      },
+      "revId": "f4169cc06be22aefbda568e13c1112f6a4d82919",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f7746ab6_c22b60aa",
         "filename": "app/os_wrapper_cmsis_rtos_v2.c",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "writtenOn": "2019-08-05T09:30:56Z",
       "side": 1,
       "message": "Shall we return `void *` instead?",
+      "range": {
+        "startLine": 112,
+        "startChar": 12,
+        "endLine": 112,
+        "endChar": 20
+      },
+      "revId": "f4169cc06be22aefbda568e13c1112f6a4d82919",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "265c05a1_0b4ebb1b",
+        "filename": "app/os_wrapper_cmsis_rtos_v2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-06T02:39:57Z",
+      "side": 1,
+      "message": "Yes, we could. We can do this in another patch.\nIf we want to change this, it will involve semaphore and thread functions too.",
+      "parentUuid": "f7746ab6_c22b60aa",
       "range": {
         "startLine": 112,
         "startChar": 12,
@@ -119,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "6de648ae_c1b8ce96",
+        "filename": "app/os_wrapper_cmsis_rtos_v2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-06T02:39:57Z",
+      "side": 1,
+      "message": "ditto.",
+      "parentUuid": "5fdab053_f941c11d",
+      "range": {
+        "startLine": 115,
+        "startChar": 34,
+        "endLine": 115,
+        "endChar": 43
+      },
+      "revId": "f4169cc06be22aefbda568e13c1112f6a4d82919",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "23510c25_e6f001ce",
         "filename": "app/os_wrapper_cmsis_rtos_v2.c",
         "patchSetId": 1
@@ -130,6 +202,30 @@
       "writtenOn": "2019-08-05T09:30:56Z",
       "side": 1,
       "message": "If we use `void *`, `if (!mutex_id)` would be more natural and reasonable.",
+      "range": {
+        "startLine": 119,
+        "startChar": 9,
+        "endLine": 119,
+        "endChar": 17
+      },
+      "revId": "f4169cc06be22aefbda568e13c1112f6a4d82919",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92e39338_f52a487f",
+        "filename": "app/os_wrapper_cmsis_rtos_v2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-06T02:39:57Z",
+      "side": 1,
+      "message": "We can have a conversion here.",
+      "parentUuid": "23510c25_e6f001ce",
       "range": {
         "startLine": 119,
         "startChar": 9,
@@ -211,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "5a4e5a52_706e7f1e",
+        "filename": "interface/include/os_wrapper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-06T02:39:57Z",
+      "side": 1,
+      "message": "Yes, I think the most common way is to define a opaque handle using typedef.\nBut the coding style of TF-M forbit the use of typedef other than function prototype declarations.\nIf we want to change it. We can do this in another patch.",
+      "parentUuid": "26b23f15_ee363d5b",
+      "range": {
+        "startLine": 72,
+        "startChar": 15,
+        "endLine": 72,
+        "endChar": 17
+      },
+      "revId": "f4169cc06be22aefbda568e13c1112f6a4d82919",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86957cb6_365f3d78",
         "filename": "interface/include/os_wrapper.h",
         "patchSetId": 1
@@ -231,6 +351,30 @@
       "revId": "f4169cc06be22aefbda568e13c1112f6a4d82919",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0e1128a_9b68148e",
+        "filename": "interface/include/os_wrapper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-06T02:39:57Z",
+      "side": 1,
+      "message": "Ditto.",
+      "parentUuid": "86957cb6_365f3d78",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 9
+      },
+      "revId": "f4169cc06be22aefbda568e13c1112f6a4d82919",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -303,6 +447,30 @@
     },
     {
       "key": {
+        "uuid": "449d5ce6_f2a196bc",
+        "filename": "interface/include/os_wrapper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-06T02:39:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f65c2e12_97062289",
+      "range": {
+        "startLine": 86,
+        "startChar": 3,
+        "endLine": 86,
+        "endChar": 29
+      },
+      "revId": "f4169cc06be22aefbda568e13c1112f6a4d82919",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a33fe9b_b95d7aee",
         "filename": "interface/include/os_wrapper.h",
         "patchSetId": 1
@@ -323,6 +491,30 @@
       "revId": "f4169cc06be22aefbda568e13c1112f6a4d82919",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed2d306c_12edfc08",
+        "filename": "interface/include/os_wrapper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-06T02:39:57Z",
+      "side": 1,
+      "message": "Ditto.",
+      "parentUuid": "7a33fe9b_b95d7aee",
+      "range": {
+        "startLine": 88,
+        "startChar": 34,
+        "endLine": 88,
+        "endChar": 43
+      },
+      "revId": "f4169cc06be22aefbda568e13c1112f6a4d82919",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -372,6 +564,30 @@
     },
     {
       "key": {
+        "uuid": "0129cc43_daaff3a1",
+        "filename": "interface/include/os_wrapper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-06T02:39:57Z",
+      "side": 1,
+      "message": "ditto.",
+      "parentUuid": "cae21004_dbb4a5a2",
+      "range": {
+        "startLine": 97,
+        "startChar": 34,
+        "endLine": 97,
+        "endChar": 43
+      },
+      "revId": "f4169cc06be22aefbda568e13c1112f6a4d82919",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28dd2726_e19d6325",
         "filename": "interface/include/os_wrapper.h",
         "patchSetId": 1
@@ -415,6 +631,30 @@
       "revId": "f4169cc06be22aefbda568e13c1112f6a4d82919",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1553844_83c094fc",
+        "filename": "interface/include/os_wrapper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-06T02:39:57Z",
+      "side": 1,
+      "message": "ditto.",
+      "parentUuid": "33d71837_366dd629",
+      "range": {
+        "startLine": 106,
+        "startChar": 33,
+        "endLine": 106,
+        "endChar": 42
+      },
+      "revId": "f4169cc06be22aefbda568e13c1112f6a4d82919",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
