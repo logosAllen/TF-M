@@ -238,6 +238,30 @@
     },
     {
       "key": {
+        "uuid": "3430c0bc_7cffc72a",
+        "filename": "app/os_wrapper_cmsis_rtos_v2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-06T08:11:42Z",
+      "side": 1,
+      "message": "This will be handled in another patch.",
+      "parentUuid": "92e39338_f52a487f",
+      "range": {
+        "startLine": 119,
+        "startChar": 9,
+        "endLine": 119,
+        "endChar": 17
+      },
+      "revId": "f4169cc06be22aefbda568e13c1112f6a4d82919",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4795340f_eb52bb8e",
         "filename": "app/os_wrapper_cmsis_rtos_v2.c",
         "patchSetId": 1
@@ -401,6 +425,30 @@
     },
     {
       "key": {
+        "uuid": "d607cc9c_e59ea9c2",
+        "filename": "interface/include/os_wrapper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-06T08:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ed98b8b_aed73e8a",
+      "range": {
+        "startLine": 77,
+        "startChar": 10,
+        "endLine": 77,
+        "endChar": 18
+      },
+      "revId": "f4169cc06be22aefbda568e13c1112f6a4d82919",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4777d7f_d516d31b",
         "filename": "interface/include/os_wrapper.h",
         "patchSetId": 1
@@ -412,6 +460,30 @@
       "writtenOn": "2019-08-05T07:51:03Z",
       "side": 1,
       "message": "add \".\" at the end",
+      "range": {
+        "startLine": 83,
+        "startChar": 78,
+        "endLine": 83,
+        "endChar": 79
+      },
+      "revId": "f4169cc06be22aefbda568e13c1112f6a4d82919",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46bb8249_0001c6b7",
+        "filename": "interface/include/os_wrapper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-06T08:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4777d7f_d516d31b",
       "range": {
         "startLine": 83,
         "startChar": 78,
@@ -468,6 +540,30 @@
       "revId": "f4169cc06be22aefbda568e13c1112f6a4d82919",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40ef0e59_a10b4f7e",
+        "filename": "interface/include/os_wrapper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-06T08:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "449d5ce6_f2a196bc",
+      "range": {
+        "startLine": 86,
+        "startChar": 3,
+        "endLine": 86,
+        "endChar": 29
+      },
+      "revId": "f4169cc06be22aefbda568e13c1112f6a4d82919",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -541,6 +637,30 @@
     },
     {
       "key": {
+        "uuid": "ff628811_122d921c",
+        "filename": "interface/include/os_wrapper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-06T08:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36927b82_8594fa23",
+      "range": {
+        "startLine": 91,
+        "startChar": 10,
+        "endLine": 91,
+        "endChar": 11
+      },
+      "revId": "f4169cc06be22aefbda568e13c1112f6a4d82919",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cae21004_dbb4a5a2",
         "filename": "interface/include/os_wrapper.h",
         "patchSetId": 1
@@ -599,6 +719,30 @@
       "writtenOn": "2019-08-05T07:51:03Z",
       "side": 1,
       "message": "D",
+      "range": {
+        "startLine": 100,
+        "startChar": 10,
+        "endLine": 100,
+        "endChar": 11
+      },
+      "revId": "f4169cc06be22aefbda568e13c1112f6a4d82919",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c0355091_43b156a3",
+        "filename": "interface/include/os_wrapper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-06T08:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28dd2726_e19d6325",
       "range": {
         "startLine": 100,
         "startChar": 10,
