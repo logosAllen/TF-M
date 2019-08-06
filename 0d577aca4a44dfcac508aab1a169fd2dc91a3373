@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "776c3602_1547860e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-06T11:05:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a300f51_ccf9b973",
+      "range": {
+        "startLine": 9,
+        "startChar": 11,
+        "endLine": 9,
+        "endChar": 12
+      },
+      "revId": "0d577aca4a44dfcac508aab1a169fd2dc91a3373",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ae398f7_b1d33e3a",
         "filename": "bl2/ext/mcuboot/MCUBootConfig.cmake",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-08-01T09:46:51Z",
       "side": 1,
       "message": "If block is not needed. See my comment at line 15.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 18
+      },
+      "revId": "0d577aca4a44dfcac508aab1a169fd2dc91a3373",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a45da0ba_4d114216",
+        "filename": "bl2/ext/mcuboot/MCUBootConfig.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-06T11:05:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ae398f7_b1d33e3a",
       "range": {
         "startLine": 8,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6c43a52a_839cf83f",
+        "filename": "bl2/ext/mcuboot/MCUBootConfig.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-06T11:05:42Z",
+      "side": 1,
+      "message": "Based on our discussion we should deal with this later. I created a Phabricator ticket to cover this:\nhttps://developer.trustedfirmware.org/T459",
+      "parentUuid": "14fb35be_110ea8f8",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 13,
+        "endChar": 23
+      },
+      "revId": "0d577aca4a44dfcac508aab1a169fd2dc91a3373",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "048ce62f_fa51ba25",
         "filename": "bl2/ext/mcuboot/MCUBootConfig.cmake",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2019-08-01T09:46:51Z",
       "side": 1,
       "message": "This is not needed, not the else block (line 20-25).\nThe set(.... CACHE ...) line will only have an effect if the cache does not has the variable set already. So any overwrite will be ignored as long as the FORCED parameter for set() is not set.\nSo what we should do is to simply add line 16 and 17 unconditionally.\n\nWe still need to do validation as cmake will not enforce the value to match the list. (Line 20-25).\nBut when doing the validation we could use the property value and a foreach loop to do the comparison. This way there is only a single source of truth for valid values.\n\nI am sure this problem was not introduced by you, and probably it went trough my hands undetected. Can you please fix it anyways?",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 42
+      },
+      "revId": "0d577aca4a44dfcac508aab1a169fd2dc91a3373",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "357783b8_dab0f538",
+        "filename": "bl2/ext/mcuboot/MCUBootConfig.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-06T11:05:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "048ce62f_fa51ba25",
       "range": {
         "startLine": 15,
         "startChar": 1,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "deee0651_5ca54048",
+        "filename": "bl2/ext/mcuboot/MCUBootConfig.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-06T11:05:42Z",
+      "side": 1,
+      "message": "The upgrade strategy (and indirectly the image number) also depends on the platform. We should handle these dependencies and capabilities within the scope of this task: https://developer.trustedfirmware.org/T459",
+      "parentUuid": "070b7c49_5eaaea72",
+      "range": {
+        "startLine": 29,
+        "startChar": 29,
+        "endLine": 29,
+        "endChar": 39
+      },
+      "revId": "0d577aca4a44dfcac508aab1a169fd2dc91a3373",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "462935c9_09748faf",
         "filename": "bl2/ext/mcuboot/MCUBootConfig.cmake",
         "patchSetId": 3
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "a9cb9e02_25767757",
+        "filename": "bl2/ext/mcuboot/MCUBootConfig.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-06T11:05:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "462935c9_09748faf",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 8
+      },
+      "revId": "0d577aca4a44dfcac508aab1a169fd2dc91a3373",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5831b05_5623d62b",
         "filename": "platform/ext/musca_a.cmake",
         "patchSetId": 3
@@ -151,6 +295,24 @@
       "writtenOn": "2019-08-01T09:46:51Z",
       "side": 1,
       "message": "How does this section play with the new mcuboot config module? What if it was already included and mis configured the system?\nDo we override everything set there? Who is responsible for maintaining consistency between mcuboot config variables?",
+      "revId": "0d577aca4a44dfcac508aab1a169fd2dc91a3373",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2af5bea9_1679786a",
+        "filename": "platform/ext/musca_a.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-06T11:05:42Z",
+      "side": 1,
+      "message": "This task would cover this problem: https://developer.trustedfirmware.org/T459",
+      "parentUuid": "b5831b05_5623d62b",
       "revId": "0d577aca4a44dfcac508aab1a169fd2dc91a3373",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
