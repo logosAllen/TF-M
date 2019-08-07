@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f7e184f_e58c8a87",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-07T02:56:20Z",
+      "side": 1,
+      "message": "I think it will be very nice to specify the platform name as topic later. We can bring it up and discuss in the mailing list.\nFor now, do you mind following the current `platform` topic please?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "e11fcb7bc2406d2d510e14fa41a76d1a06e610ee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81df6211_a39352e9",
+        "filename": "platform/ext/target/psoc6/partition/region_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-07T02:56:20Z",
+      "side": 1,
+      "message": "Is it a hard-coded value or can we achieve it from some calculation during compiling?",
+      "range": {
+        "startLine": 116,
+        "startChar": 41,
+        "endLine": 116,
+        "endChar": 48
+      },
+      "revId": "e11fcb7bc2406d2d510e14fa41a76d1a06e610ee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
