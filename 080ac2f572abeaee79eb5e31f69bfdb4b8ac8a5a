@@ -93,6 +93,30 @@
       "revId": "080ac2f572abeaee79eb5e31f69bfdb4b8ac8a5a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98ec9235_687b8022",
+        "filename": "interface/src/tfm_ns_interface.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-07T06:13:05Z",
+      "side": 1,
+      "message": "After a double check, I think the return type should be int32_t here.\nOnly a few callers are expecting uint32_t and they don\u0027t use the return value directly.\nBesides, the \"result\" returned here is int32_t too.",
+      "parentUuid": "90e2fe8e_17668218",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 9
+      },
+      "revId": "080ac2f572abeaee79eb5e31f69bfdb4b8ac8a5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
