@@ -113,6 +113,13 @@ static const osThreadAttr_t psa_api_test_attr = {
 };
 #endif
 
+__WEAK int platform_init (void)
+{
+    (void)NS_DRIVER_STDIO.Initialize(NULL);
+    NS_DRIVER_STDIO.Control(ARM_USART_MODE_ASYNCHRONOUS, 115200);
+    return 0;
+}
+extern int platform_init (void);
 /**
  * \brief Static globals to hold RTOS related quantities,
  *        main thread
@@ -147,8 +154,7 @@ __attribute__((noreturn))
 #endif
 int main(void)
 {
-    (void)NS_DRIVER_STDIO.Initialize(NULL);
-    NS_DRIVER_STDIO.Control(ARM_USART_MODE_ASYNCHRONOUS, 115200);
+    platform_init();
 
 #if TFM_MULTI_CORE_TOPOLOGY
     tfm_ns_multi_core_boot();

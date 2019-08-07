@@ -61,6 +61,13 @@ struct tfm_spm_partition_memory_data_t
 #endif
 
 /**
+ * \brief This function performs custom hw initialization
+ *
+ * This function is called during TF-M core early startup
+ */
+void tfm_spm_hal_platform_init (void);
+
+/**
  * \brief This function initialises the HW used for isolation, and sets the
  *        default configuration for them.
  *

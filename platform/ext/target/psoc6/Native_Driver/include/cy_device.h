@@ -183,7 +183,7 @@ extern const cy_stc_device_t * cy_device;
 *******************************************************************************/
 
 void Cy_PDL_Init(const cy_stc_device_t * device);
-
+void Cy_Platform_Init(void);
 
 /*******************************************************************************
 *               Register Access Helper Macros
