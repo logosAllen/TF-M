@@ -54,6 +54,8 @@ REGION_DECLARE(Image$$, TFM_UNPRIV_SCRATCH, $$ZI$$Limit);
 
 REGION_DECLARE(Image$$, ARM_LIB_STACK_MSP,  $$ZI$$Base);
 
+__WEAK void tfm_spm_hal_platform_init(void){}
+
 int32_t tfm_core_init(void)
 {
     /* Enables fault handlers */
@@ -64,6 +66,9 @@ int32_t tfm_core_init(void)
 
     /* Configures debug authentication */
     tfm_spm_hal_init_debug();
+
+    /* Performs platform specific initialization */
+    tfm_spm_hal_platform_init();
 
     __enable_irq();
 
