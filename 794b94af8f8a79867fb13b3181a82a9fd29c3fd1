@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a27b3b52_a13ab9b3",
+        "filename": "secure_fw/core/tfm_core_mem_check.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-08-07T17:26:08Z",
+      "side": 1,
+      "message": "Can we change this to be the limit? Looking at the callers, they all have the limit, and they\u0027re subtracting the base to calculate the length, and then here we add the start and the length together to calculate the limit...",
+      "range": {
+        "startLine": 38,
+        "startChar": 45,
+        "endLine": 38,
+        "endChar": 64
+      },
+      "revId": "794b94af8f8a79867fb13b3181a82a9fd29c3fd1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e1549f9_c888fddd",
+        "filename": "secure_fw/core/tfm_core_mem_check.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-08-07T17:26:08Z",
+      "side": 1,
+      "message": "\"is non-secure\" is a little more natural.",
+      "range": {
+        "startLine": 21,
+        "startChar": 61,
+        "endLine": 21,
+        "endChar": 80
+      },
+      "revId": "794b94af8f8a79867fb13b3181a82a9fd29c3fd1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f990ab6f_2281dd48",
+        "filename": "secure_fw/core/tfm_core_mem_check.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-08-07T17:26:08Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 41,
+        "startChar": 64,
+        "endLine": 41,
+        "endChar": 80
+      },
+      "revId": "794b94af8f8a79867fb13b3181a82a9fd29c3fd1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
