@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68acd194_6a21617e",
+        "filename": "app/os_wrapper_cmsis_rtos_v2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-07T06:32:38Z",
+      "side": 1,
+      "message": "Maybe out of scope this patch. it would be more natural to define return error code as `int32_t`.\nIt implies that success `\u003d\u003d 0` and error codes are `\u003c 0`.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 9
+      },
+      "revId": "44aef3243d60dd5d141dcc5f310061581adabfd9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d530b2a_40791773",
+        "filename": "interface/include/os_wrapper/semaphore.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-07T06:32:38Z",
+      "side": 1,
+      "message": "Alignment?",
+      "range": {
+        "startLine": 27,
+        "startChar": 34,
+        "endLine": 27,
+        "endChar": 37
+      },
+      "revId": "44aef3243d60dd5d141dcc5f310061581adabfd9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab5db96d_0dcda476",
+        "filename": "interface/include/os_wrapper/thread.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-07T06:32:38Z",
+      "side": 1,
+      "message": "alignment?",
+      "range": {
+        "startLine": 34,
+        "startChar": 28,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "44aef3243d60dd5d141dcc5f310061581adabfd9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
