@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d4715b32_33715459",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-08-07T17:17:34Z",
+      "side": 1,
+      "message": "What happens if the block described by p and s straddles two blocks of memory with different attributes?\nHaving read further, I see that p_attr.is_valid will be set to false in that case. I wonder if it might be easier to use this function if that \"is_valid\" was instead the return value for the function...",
+      "range": {
+        "startLine": 189,
+        "startChar": 11,
+        "endLine": 189,
+        "endChar": 15
+      },
+      "revId": "81e87ab1f5ae1c24421d579298ab8a4b4393ebbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e100da68_f2e6847a",
         "filename": "platform/include/tfm_spm_hal.h",
         "patchSetId": 2
@@ -18,6 +41,29 @@
         "startChar": 21,
         "endLine": 191,
         "endChar": 29
+      },
+      "revId": "81e87ab1f5ae1c24421d579298ab8a4b4393ebbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79ba45f3_8594cef3",
+        "filename": "secure_fw/core/ipc/include/tfm_multi_core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-08-07T17:17:34Z",
+      "side": 1,
+      "message": "The meaning of this one isn\u0027t clear to me.",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 42
       },
       "revId": "81e87ab1f5ae1c24421d579298ab8a4b4393ebbf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
@@ -112,6 +158,121 @@
         "startChar": 20,
         "endLine": 44,
         "endChar": 28
+      },
+      "revId": "81e87ab1f5ae1c24421d579298ab8a4b4393ebbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "019b5637_27526580",
+        "filename": "secure_fw/core/ipc/tfm_multi_core_mem_check.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-08-07T17:17:34Z",
+      "side": 1,
+      "message": "This is a surprise - a \"check\" function that causes a panic if a check fails.\nI\u0027d expect this to at least be mentioned in the description of the function behaviour.\n\nIn general, I\u0027d expect the caller of this function to be responsible for panicking if appropriate...",
+      "range": {
+        "startLine": 316,
+        "startChar": 12,
+        "endLine": 316,
+        "endChar": 21
+      },
+      "revId": "81e87ab1f5ae1c24421d579298ab8a4b4393ebbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ea68b89_910f7aae",
+        "filename": "secure_fw/core/ipc/tfm_multi_core_mem_check.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-08-07T17:17:34Z",
+      "side": 1,
+      "message": "I\u0027d have thought a size of zero would return success. I can see it being useful to be able to check access to a block of memory of unknown size - accessing zero bytes anywhere in the memory map isn\u0027t going to violate any security constraints.",
+      "range": {
+        "startLine": 381,
+        "startChar": 14,
+        "endLine": 381,
+        "endChar": 22
+      },
+      "revId": "81e87ab1f5ae1c24421d579298ab8a4b4393ebbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c3f3dbe_1e1f194d",
+        "filename": "secure_fw/core/ipc/tfm_multi_core_mem_check.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-08-07T17:17:34Z",
+      "side": 1,
+      "message": "This is something I\u0027d expect to see well documented in the description of the function.",
+      "range": {
+        "startLine": 389,
+        "startChar": 4,
+        "endLine": 392,
+        "endChar": 5
+      },
+      "revId": "81e87ab1f5ae1c24421d579298ab8a4b4393ebbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af711ebe_43bb23d7",
+        "filename": "secure_fw/core/ipc/tfm_multi_core_mem_check.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-08-07T17:17:34Z",
+      "side": 1,
+      "message": "why not just initialise security_attr as part of its declaration?",
+      "range": {
+        "startLine": 394,
+        "startChar": 4,
+        "endLine": 394,
+        "endChar": 39
+      },
+      "revId": "81e87ab1f5ae1c24421d579298ab8a4b4393ebbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "612b670f_bc58562e",
+        "filename": "secure_fw/core/ipc/tfm_multi_core_mem_check.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-08-07T17:17:34Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 403,
+        "startChar": 4,
+        "endLine": 403,
+        "endChar": 29
       },
       "revId": "81e87ab1f5ae1c24421d579298ab8a4b4393ebbf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
