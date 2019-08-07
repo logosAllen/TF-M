@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e100da68_f2e6847a",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000197
+      },
+      "writtenOn": "2019-08-07T03:04:26Z",
+      "side": 1,
+      "message": "Inspired by your comments - \"_s\" refer to secure\n\n   tfm_spm_hal_mem_check_security_attr()\n   tfm_spm_hal_mem_check_access_attr_s()\n   tfm_spm_hal_mem_check_access_attr_ns()",
+      "range": {
+        "startLine": 191,
+        "startChar": 21,
+        "endLine": 191,
+        "endChar": 29
+      },
+      "revId": "81e87ab1f5ae1c24421d579298ab8a4b4393ebbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dda3ad1_6a7b95a7",
+        "filename": "secure_fw/core/ipc/include/tfm_multi_core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000197
+      },
+      "writtenOn": "2019-08-07T03:04:26Z",
+      "side": 1,
+      "message": "how about \"access_attr_info_t\"?",
+      "range": {
+        "startLine": 21,
+        "startChar": 7,
+        "endLine": 21,
+        "endChar": 10
+      },
+      "revId": "81e87ab1f5ae1c24421d579298ab8a4b4393ebbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e698c40b_71f4ac9f",
+        "filename": "secure_fw/core/ipc/include/tfm_multi_core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000197
+      },
+      "writtenOn": "2019-08-07T03:04:26Z",
+      "side": 1,
+      "message": "How about make function name consistent?\n\n   tfm_mem_region_security_attr_check()\n   tfm_mem_region_access_attr_check_s()\n   tfm_mem_region_access_attr_chcek_ns()",
+      "range": {
+        "startLine": 44,
+        "startChar": 20,
+        "endLine": 44,
+        "endChar": 28
+      },
+      "revId": "81e87ab1f5ae1c24421d579298ab8a4b4393ebbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
