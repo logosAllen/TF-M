@@ -62,6 +62,8 @@ REGION_DECLARE(Image$$, TFM_UNPRIV_SCRATCH, $$ZI$$Limit);
 
 REGION_DECLARE(Image$$, ARM_LIB_STACK_MSP,  $$ZI$$Base);
 
+__WEAK void tfm_spm_hal_platform_init(void){}
+
 int32_t tfm_core_init(void)
 {
     size_t i;
@@ -85,6 +87,9 @@ int32_t tfm_core_init(void)
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
         return TFM_ERROR_GENERIC;
     }
+
+    /* Performs platform specific initialization */
+    tfm_spm_hal_platform_init();
 
     __enable_irq();
 
