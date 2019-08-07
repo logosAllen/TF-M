@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "27e9f1ab_9dfca2b4",
+        "filename": "app/main_ns.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-08-07T21:27:14Z",
+      "side": 1,
+      "message": "Good point, thanks!",
+      "parentUuid": "f13da853_b0c50d47",
+      "range": {
+        "startLine": 116,
+        "startChar": 7,
+        "endLine": 116,
+        "endChar": 10
+      },
+      "revId": "93477fc8b40e433a798067c7a2701cafecd380bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a119bd35_f04f3d1e",
         "filename": "platform/ext/target/psoc6/Device/Source/system_psoc6_cm0plus.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-08-07T18:39:34Z",
       "side": 1,
       "message": "This change looks like it fixes a bug - is it described in the commit message?",
+      "range": {
+        "startLine": 174,
+        "startChar": 11,
+        "endLine": 174,
+        "endChar": 42
+      },
+      "revId": "93477fc8b40e433a798067c7a2701cafecd380bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bf31cef_35c1a8f7",
+        "filename": "platform/ext/target/psoc6/Device/Source/system_psoc6_cm0plus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-08-07T21:27:14Z",
+      "side": 1,
+      "message": "Right - forgot to mention it. __Vectors type was conflicting with cy_sysint.h definition. May be it\u0027s worth a separate patch.",
+      "parentUuid": "a119bd35_f04f3d1e",
       "range": {
         "startLine": 174,
         "startChar": 11,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c375f96c_44e4c57e",
+        "filename": "platform/ext/target/psoc6/Device/Source/system_psoc6_cm4.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-08-07T21:27:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "020c7211_d2eb1396",
+      "range": {
+        "startLine": 44,
+        "startChar": 9,
+        "endLine": 44,
+        "endChar": 20
+      },
+      "revId": "93477fc8b40e433a798067c7a2701cafecd380bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d196674_8b295add",
         "filename": "platform/ext/target/psoc6/Native_Driver/include/cy_device.h",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "93477fc8b40e433a798067c7a2701cafecd380bc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e8b753c_73e7e4d0",
+        "filename": "platform/ext/target/psoc6/Native_Driver/include/cy_device.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-08-07T21:27:14Z",
+      "side": 1,
+      "message": "Ack, will fix it.",
+      "parentUuid": "4d196674_8b295add",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 28
+      },
+      "revId": "93477fc8b40e433a798067c7a2701cafecd380bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
