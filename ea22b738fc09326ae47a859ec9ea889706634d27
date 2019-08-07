@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "13f84460_19cda321",
+        "filename": "interface/include/tfm_mailbox.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000197
+      },
+      "writtenOn": "2019-08-07T01:06:28Z",
+      "side": 1,
+      "message": "it is short for \"struc\". just thought the name is too long and the upper layer data structure is named as \"psa_client_params_t\" already.",
+      "parentUuid": "42b0410e_3607b03e",
+      "range": {
+        "startLine": 53,
+        "startChar": 22,
+        "endLine": 53,
+        "endChar": 23
+      },
+      "revId": "ea22b738fc09326ae47a859ec9ea889706634d27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8b821689_7f717c7d",
         "filename": "interface/include/tfm_mailbox.h",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "ea22b738fc09326ae47a859ec9ea889706634d27",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d616c50d_999e4528",
+        "filename": "interface/include/tfm_mailbox.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000197
+      },
+      "writtenOn": "2019-08-07T01:06:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b821689_7f717c7d",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 1
+      },
+      "revId": "ea22b738fc09326ae47a859ec9ea889706634d27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f64cd543_b0811950",
+        "filename": "interface/include/tfm_mailbox.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000197
+      },
+      "writtenOn": "2019-08-07T01:06:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "940e40c5_7b1c80ee",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 1
+      },
+      "revId": "ea22b738fc09326ae47a859ec9ea889706634d27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e833b1d2_669d0488",
         "filename": "interface/src/tfm_mailbox_psa_ns_api.c",
         "patchSetId": 3
@@ -82,6 +154,24 @@
       "writtenOn": "2019-08-05T07:26:34Z",
       "side": 1,
       "message": "May I know if you tried building with GCC in Release build config? I\u0027m not so sure but GCC with Release config building may throw out an error if the variable is not initialized but its pointer is used later.",
+      "revId": "ea22b738fc09326ae47a859ec9ea889706634d27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1575ff09_7084f5a8",
+        "filename": "interface/src/tfm_mailbox_psa_ns_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000197
+      },
+      "writtenOn": "2019-08-07T01:06:28Z",
+      "side": 1,
+      "message": "GCC release build seems to be fine.",
+      "parentUuid": "e833b1d2_669d0488",
       "revId": "ea22b738fc09326ae47a859ec9ea889706634d27",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
