@@ -7,6 +7,8 @@
 
 import os
 import io
+import argparse
+import sys
 from jinja2 import Environment, BaseLoader, select_autoescape
 
 try:
@@ -20,7 +22,9 @@ donotedit_warning = \
                     "/*********** " + \
                     "WARNING: This is an auto-generated file. Do not edit!" + \
                     " ***********/"
-manifest_list_yaml_file_path = os.path.join('tools', 'tfm_manifest_list.yaml')
+
+DEFAULT_MANIFEST_LIST = os.path.join('tools', 'tfm_manifest_list.yaml')
+DEFAULT_FILE_LIST     = os.path.join('tools', 'tfm_generated_file_list.yaml')
 
 class TemplateLoader(BaseLoader):
     """
@@ -65,7 +69,7 @@ def load_manifest_list(file):
     db = []
     manifest_list = yaml.safe_load(file)
     for item in manifest_list["manifest_list"]:
-        manifest_path = item['manifest']
+        manifest_path = os.path.expandvars(item['manifest'])
         try:
             file = open(manifest_path)
             manifest = yaml.safe_load(file)
@@ -75,7 +79,7 @@ def load_manifest_list(file):
 
     return db
 
-def generate_manifestfilename(env):
+def generate_manifestfilename(env, manifest_list_path, out_dir):
     """
     Generate manifestfilename header file.
 
@@ -83,15 +87,20 @@ def generate_manifestfilename(env):
     ----------
     env :
         The instance of Environment.
+    manifest_list_path:
+        The manifest list to parse
+    out_dir:
+        The directory that files are generated to
     """
+
     manifest_header_list = []
-    with open(manifest_list_yaml_file_path) as manifest_list_yaml_file:
+    with open(manifest_list_path) as manifest_list_yaml_file:
         manifest_list = yaml.safe_load(manifest_list_yaml_file)
         templatefile_name = 'secure_fw/services/manifestfilename.template'
         template = env.get_template(templatefile_name)
 
         for manifest_file in manifest_list["manifest_list"]:
-            manifest_path = manifest_file['manifest']
+            manifest_path = os.path.expandvars(manifest_file['manifest'])
             file = open(manifest_path)
             manifest = yaml.safe_load(file)
 
@@ -103,23 +112,25 @@ def generate_manifestfilename(env):
             context['attr'] = manifest_file
             context['utilities'] = utilities
 
-            manifest_dir, sep, manifest_name = manifest_path.rpartition('/')
+            manifest_dir, manifest_name = os.path.split(manifest_path)
             outfile_name = manifest_name.replace('yaml', 'h').replace('json', 'h')
-            outfile_path = manifest_dir + sep + "psa_manifest/" + outfile_name
-
             context['file_name'] = outfile_name.replace('.h', '')
+            outfile_name = os.path.join(manifest_dir, "psa_manifest", outfile_name)
 
-            manifest_header_list.append(outfile_path)
+            manifest_header_list.append(outfile_name)
 
-            print ("Generating " + outfile_path)
+            if out_dir is not None:
+                outfile_name = os.path.join(out_dir, outfile_name)
+                outfile_path = os.path.dirname(outfile_name)
+                if not os.path.exists(outfile_path):
+                    try:
+                        os.makedirs(outfile_path)
+                    except OSError:
+                        raise Exception ("Failed to create folder" + outfile_path)
 
-            if not os.path.exists(os.path.dirname(outfile_path)):
-                try:
-                    os.makedirs(os.path.dirname(outfile_path))
-                except OSError:
-                        raise Exception ("Failed to create folder" + os.path.dirname(outfile_path))
+            print ("Generating " + outfile_name)
 
-            outfile = io.open(outfile_path, "w", newline='\n')
+            outfile = io.open(outfile_name, "w", newline='\n')
             outfile.write(template.render(context))
             outfile.close()
     return manifest_header_list
@@ -130,6 +141,61 @@ def main():
 
     Generates the output files based on the templates and the manifests.
     """
+
+    parser = argparse.ArgumentParser(description='Parse secure partition manifest list and generate files listed by the file list')
+    parser.add_argument('-o', '--outdir'
+                        , dest='outdir'
+                        , required=False
+                        , default=None
+                        , metavar='out_dir'
+                        , help='The root directory for generated files, the default is TF-M root.')
+
+    parser.add_argument('-m', '--manifest'
+                        , dest='manifest_list'
+                        , required=False
+                        , default=DEFAULT_MANIFEST_LIST
+                        , metavar='manifest'
+                        , help='The secure partition manifest list file to parse, the default is %(default)s.')
+
+    parser.add_argument('-f', '--file-list'
+                        , dest='gen_file_list'
+                        , required=False
+                        , default=DEFAULT_FILE_LIST
+                        , metavar='file-list'
+                        , help='The file descripes the file list to generate, the default is %(default)s')
+
+    args = parser.parse_args()
+
+    out_dir = args.outdir
+    manifest_list = args.manifest_list
+    gen_file_list = args.gen_file_list
+
+    # Arguments could be relative path.
+    # Convert to absolute path as we are going to change diretory later
+    if out_dir is not None:
+        out_dir = os.path.abspath(out_dir)
+
+    if manifest_list != DEFAULT_MANIFEST_LIST:
+        """
+        Only convert to abs path when value is not default
+        Because the default value is a fixed relative path to TF-M root,
+        it will be various to different execution path if converted to absolute path.
+        The same for gen_file_list
+        """
+        manifest_list = os.path.abspath(args.manifest_list)
+
+    if gen_file_list != DEFAULT_FILE_LIST:
+        gen_file_list = os.path.abspath(gen_file_list)
+
+    """
+    Relative path to TF-M root is supported in the manifests
+    and default value of manifest list and generated file list are relative to TF-M root as well,
+    so first cd to TF-M root.
+    By doing this, the script can be executed anywhere
+    The script is located in TF-M_ROOT/tools, so sys.path[0]<location of the script>/.. is TF-M root.
+    """
+    os.chdir(os.path.join(sys.path[0], ".."))
+
     env = Environment(
         loader = TemplateLoader(),
         autoescape = select_autoescape(['html', 'xml']),
@@ -139,11 +205,11 @@ def main():
     )
 
     # Generate manifestfilename
-    manifest_header_list = generate_manifestfilename(env)
+    manifest_header_list = generate_manifestfilename(env, manifest_list, out_dir)
     utilities = {}
     context = {}
 
-    with open(manifest_list_yaml_file_path) as manifest_list_yaml_file:
+    with open(manifest_list) as manifest_list_yaml_file:
         # Read manifest list file, build database
         db = load_manifest_list(manifest_list_yaml_file)
 
@@ -153,14 +219,22 @@ def main():
         context['manifests'] = db
         context['utilities'] = utilities
 
-    with open(os.path.join('tools', 'tfm_generated_file_list.yaml')) \
-                                                    as file_list_yaml_file:
+    with open(gen_file_list) as file_list_yaml_file:
         # read list of files that need to be generated from templates using db
         file_list_yaml = yaml.safe_load(file_list_yaml_file)
         file_list = file_list_yaml["file_list"]
         for file in file_list:
             outfile_name = file["output"]
             templatefile_name = outfile_name + '.template'
+
+            if out_dir is not None:
+                outfile_name = os.path.join(out_dir, outfile_name)
+                outfile_path = os.path.dirname(outfile_name)
+                if not os.path.exists(outfile_path):
+                    try:
+                        os.makedirs(outfile_path)
+                    except OSError:
+                        raise Exception ("Failed to create folder" + outfile_path)
 
             print ("Generating " + outfile_name)
 
