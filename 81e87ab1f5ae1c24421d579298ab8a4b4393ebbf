@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "6fde71cd_f6a15af4",
+        "filename": "secure_fw/core/ipc/include/tfm_multi_core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-08-07T18:24:36Z",
+      "side": 1,
+      "message": "Never mind. It\u0027s described in the design document, of course :-)",
+      "parentUuid": "79ba45f3_8594cef3",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 42
+      },
+      "revId": "81e87ab1f5ae1c24421d579298ab8a4b4393ebbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1dda3ad1_6a7b95a7",
         "filename": "secure_fw/core/ipc/include/tfm_multi_core.h",
         "patchSetId": 2
@@ -118,6 +142,29 @@
     },
     {
       "key": {
+        "uuid": "566f9657_6c3c8cae",
+        "filename": "secure_fw/core/ipc/include/tfm_multi_core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-08-07T18:24:36Z",
+      "side": 1,
+      "message": "Given that the \"in\" parameters are just the base and size of the region of interest, I don\u0027t think we can determine \"is_level_violate\".\nI\u0027m thinking that instead, we maybe include a uint32_t (?) security_level or plat_security that we could populate here. The meaning would be platform-specific, and ARMv8-based platforms could just always populate it with zero.\nThen we\u0027d have to add a corresponding parameter to security_attr_check(), has_access_to_region(), tfm_core_has_read_access_to_region() and tfm_core_has_write_access_to_region() in secure_fw/core/ipc/tfm_multi_core_mem_check.c and of course we\u0027d need a platform-specific way to get the \"current security level\" (which could just be #defined to always give zero on Armv8-based systems).",
+      "range": {
+        "startLine": 38,
+        "startChar": 31,
+        "endLine": 38,
+        "endChar": 80
+      },
+      "revId": "81e87ab1f5ae1c24421d579298ab8a4b4393ebbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e698c40b_71f4ac9f",
         "filename": "secure_fw/core/ipc/include/tfm_multi_core.h",
         "patchSetId": 2
@@ -158,6 +205,76 @@
         "startChar": 20,
         "endLine": 44,
         "endChar": 28
+      },
+      "revId": "81e87ab1f5ae1c24421d579298ab8a4b4393ebbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b7f7622_09ea9b1e",
+        "filename": "secure_fw/core/ipc/include/tfm_multi_core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-08-07T18:24:36Z",
+      "side": 1,
+      "message": "Is it a \"check\" at all? It sounds like it just determines the security attributes of the region, in which case I\u0027d remove the \"_check\" altogether.\nSame applies to the functions below.",
+      "parentUuid": "e302c2e8_7781ac5d",
+      "range": {
+        "startLine": 44,
+        "startChar": 20,
+        "endLine": 44,
+        "endChar": 28
+      },
+      "revId": "81e87ab1f5ae1c24421d579298ab8a4b4393ebbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e38366e_59e68a30",
+        "filename": "secure_fw/core/ipc/tfm_multi_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-08-07T18:24:36Z",
+      "side": 1,
+      "message": "Where is this used? I didn\u0027t notice it anywhere...",
+      "range": {
+        "startLine": 20,
+        "startChar": 8,
+        "endLine": 20,
+        "endChar": 23
+      },
+      "revId": "81e87ab1f5ae1c24421d579298ab8a4b4393ebbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "973bb866_ba18027f",
+        "filename": "secure_fw/core/ipc/tfm_multi_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-08-07T18:24:36Z",
+      "side": 1,
+      "message": "Same here - where is this used?",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 33
       },
       "revId": "81e87ab1f5ae1c24421d579298ab8a4b4393ebbf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
