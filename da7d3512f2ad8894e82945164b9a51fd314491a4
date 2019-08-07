@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91d6895e_33d34749",
+        "filename": "docs/design_documents/multi_core_access_check.rst",
+        "patchSetId": 13
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-08-07T17:54:14Z",
+      "side": 1,
+      "message": "I think we should reverse the logic of this last one. So \"is_level_ok\" ?\nIt\u0027s quite useful to be able to initialise all the elements to false as the \"safe\" values.\n\nHaving said that, I\u0027m not sure how this will actually be populated. It\u0027s clearly aimed at capturing the \"protection context\" info from Cypress\u0027 PSoC6, but does the API provide sufficient information to actually set the value of this field?",
+      "range": {
+        "startLine": 317,
+        "startChar": 13,
+        "endLine": 317,
+        "endChar": 29
+      },
+      "revId": "da7d3512f2ad8894e82945164b9a51fd314491a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd885830_8313ac4d",
+        "filename": "docs/design_documents/multi_core_access_check.rst",
+        "patchSetId": 13
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-08-07T17:54:14Z",
+      "side": 1,
+      "message": "Again, if you switch the logic of this one (is_executable ?) then you could initialise all the fields to \"false\" as a safe default.",
+      "range": {
+        "startLine": 345,
+        "startChar": 13,
+        "endLine": 345,
+        "endChar": 18
+      },
+      "revId": "da7d3512f2ad8894e82945164b9a51fd314491a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
