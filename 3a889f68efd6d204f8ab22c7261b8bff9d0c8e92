@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "275f2313_a65779f0",
+        "filename": "platform/ext/psoc6.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000197
+      },
+      "writtenOn": "2019-08-07T01:06:59Z",
+      "side": 1,
+      "message": "Renamed as MULTICORE_EXPORT_INC and MULTICORE_EXPORT_SRC.\n\nI may be wrong, but I think TF-M should include both SPE and NSPE implementation. The boundary between TFM and RTOS/Apps should be PSA APIs (client, crypto).\n\nOne thing I\u0027m not sure is whether the flash layout and memory region definition header file should be exported. It has too much details. RTOS only needs FLASH and RAM start address and size of non-secure sections.",
+      "parentUuid": "1fb05bcd_d91badc0",
+      "range": {
+        "startLine": 83,
+        "startChar": 12,
+        "endLine": 83,
+        "endChar": 32
+      },
+      "revId": "3a889f68efd6d204f8ab22c7261b8bff9d0c8e92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01b0aa0c_0107d9d3",
         "filename": "secure_fw/CMakeLists.txt",
         "patchSetId": 1
@@ -91,6 +115,54 @@
       "revId": "3a889f68efd6d204f8ab22c7261b8bff9d0c8e92",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37f482e5_9b80f82c",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1000197
+      },
+      "writtenOn": "2019-08-07T01:06:59Z",
+      "side": 1,
+      "message": "Got it!",
+      "parentUuid": "3cad235f_ed68ae64",
+      "range": {
+        "startLine": 303,
+        "startChar": 2,
+        "endLine": 305,
+        "endChar": 14
+      },
+      "revId": "3a889f68efd6d204f8ab22c7261b8bff9d0c8e92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97352164_db84af2f",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1000197
+      },
+      "writtenOn": "2019-08-07T01:06:59Z",
+      "side": 1,
+      "message": "the logical here is if the platform is multi-core topology, export the mailbox (multi-core) related files, otherwise, export veneer library.  \n\nReplaced the logic by just checking if the list is empty.",
+      "parentUuid": "9dde2432_60cdfbd6",
+      "range": {
+        "startLine": 302,
+        "startChar": 0,
+        "endLine": 305,
+        "endChar": 14
+      },
+      "revId": "3a889f68efd6d204f8ab22c7261b8bff9d0c8e92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
