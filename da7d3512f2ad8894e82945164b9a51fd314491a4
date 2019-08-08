@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "61eeedb2_64a263d3",
+        "filename": "docs/design_documents/multi_core_access_check.rst",
+        "patchSetId": 13
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-08T08:13:58Z",
+      "side": 1,
+      "message": "If it is actually useless or not easy to be implement, I\u0027d like to remove it for now.\nIf we need it later, I can add it back. It won\u0027t affect the API definitions.",
+      "parentUuid": "91d6895e_33d34749",
+      "range": {
+        "startLine": 317,
+        "startChar": 13,
+        "endLine": 317,
+        "endChar": 29
+      },
+      "revId": "da7d3512f2ad8894e82945164b9a51fd314491a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dd885830_8313ac4d",
         "filename": "docs/design_documents/multi_core_access_check.rst",
         "patchSetId": 13
@@ -36,6 +60,30 @@
       "writtenOn": "2019-08-07T17:54:14Z",
       "side": 1,
       "message": "Again, if you switch the logic of this one (is_executable ?) then you could initialise all the fields to \"false\" as a safe default.",
+      "range": {
+        "startLine": 345,
+        "startChar": 13,
+        "endLine": 345,
+        "endChar": 18
+      },
+      "revId": "da7d3512f2ad8894e82945164b9a51fd314491a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f721719_1935ed53",
+        "filename": "docs/design_documents/multi_core_access_check.rst",
+        "patchSetId": 13
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-08T08:13:58Z",
+      "side": 1,
+      "message": "If we search `executable` in Arm arm of M profile, there is no hit. :)\n\nThe `XN` is a standard term in Arm while `executable` is not. The key point is that `Never` can prevent execution in RW section, which may be injected with malicious code.\nIf platform specific check relies on standard MPU, it can directly fetch this bit value from MPU attr register and write the value into ·is_xn·.\nFor the default value, I implement a special function to set the default values of those fields. The implicit `false` might not be the most strict(safe) setting. For example, `is_secure` and `is_xn` should be set to `true` by default.",
+      "parentUuid": "dd885830_8313ac4d",
       "range": {
         "startLine": 345,
         "startChar": 13,
