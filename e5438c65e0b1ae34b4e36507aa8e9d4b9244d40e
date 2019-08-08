@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5d69e99_370daeff",
+        "filename": "interface/include/tfm_mailbox.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-08T04:09:04Z",
+      "side": 1,
+      "message": "This comment is quite misleading.\nThe actual return size will be written in the `len` field of `outvec`. As you can see, the `out_len` is a value instead of a pointer. Besides, that write op is transparent to multi-core PSA client call message transfer.\nI\u0027d suggest to remove that comment.",
+      "range": {
+        "startLine": 65,
+        "startChar": 43,
+        "endLine": 67,
+        "endChar": 46
+      },
+      "revId": "e5438c65e0b1ae34b4e36507aa8e9d4b9244d40e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
