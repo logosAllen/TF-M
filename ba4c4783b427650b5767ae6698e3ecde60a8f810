@@ -94,6 +94,30 @@
       "revId": "ba4c4783b427650b5767ae6698e3ecde60a8f810",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fee33de4_58a913d0",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-08-08T18:19:42Z",
+      "side": 1,
+      "message": "Yes, it would definitely be more pleasant to use if there\u0027s a single directory that can be referenced in compilation. We could expect users to pull in include files from sub-directories of that single directory, though (#include \"tfm_ns/platform/XXX.h\" and #include \"tfm/multicore/YYY.h).",
+      "parentUuid": "9fc26509_bfb0ebcb",
+      "range": {
+        "startLine": 301,
+        "startChar": 67,
+        "endLine": 301,
+        "endChar": 76
+      },
+      "revId": "ba4c4783b427650b5767ae6698e3ecde60a8f810",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
