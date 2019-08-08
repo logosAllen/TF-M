@@ -46,6 +46,121 @@
       "revId": "745d1ca24c6389dad70f2096579de05e1b8ed3ef",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a840ebb1_e5c42b62",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-08T07:36:19Z",
+      "side": 1,
+      "message": "It is a privileged section.\nIf this area is for unprivileged section, it should be moved to privileged sections below.",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "745d1ca24c6389dad70f2096579de05e1b8ed3ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acaf8d2a_b5b5f09d",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-08T07:36:19Z",
+      "side": 1,
+      "message": "Unprivileged data section. Move it above?",
+      "range": {
+        "startLine": 195,
+        "startChar": 4,
+        "endLine": 195,
+        "endChar": 19
+      },
+      "revId": "745d1ca24c6389dad70f2096579de05e1b8ed3ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0018e29_ebe9421c",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-08T07:36:19Z",
+      "side": 1,
+      "message": "Unprivileged data. Move it above?",
+      "range": {
+        "startLine": 206,
+        "startChar": 4,
+        "endLine": 206,
+        "endChar": 22
+      },
+      "revId": "745d1ca24c6389dad70f2096579de05e1b8ed3ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38ec9a5a_8633be18",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-08T07:36:19Z",
+      "side": 1,
+      "message": "This section is used as the PSP stack by NSPM thread.\nIn single Armv8-M, NSPM thread runs as a unprivileged thread. Thus this section is Unprivileged.\nBut in dual-core, NSPM thread has to initialize mailbox/IPC HW and sync-up with NS core, as a privileged. Thus this section becomes privileged.\nSo it depends on multi-core or not.",
+      "range": {
+        "startLine": 211,
+        "startChar": 4,
+        "endLine": 211,
+        "endChar": 17
+      },
+      "revId": "745d1ca24c6389dad70f2096579de05e1b8ed3ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6737f762_1e5ea9d1",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-08T07:36:19Z",
+      "side": 1,
+      "message": "Now here comes another section of Unprivileged data.",
+      "range": {
+        "startLine": 214,
+        "startChar": 4,
+        "endLine": 214,
+        "endChar": 36
+      },
+      "revId": "745d1ca24c6389dad70f2096579de05e1b8ed3ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
