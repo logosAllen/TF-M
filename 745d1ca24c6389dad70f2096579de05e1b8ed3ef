@@ -72,6 +72,110 @@
     },
     {
       "key": {
+        "uuid": "a763978e_95a96b78",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-08-08T18:38:16Z",
+      "side": 1,
+      "message": "This patch only deals with data, not code. In practice, because code is executed from Flash whereas data lives in RAM, the two will have to be dealt with separately. Furthermore, as I understand it, it is acceptable (at level 2, at least) for all the code to be accessible in unprivileged mode.",
+      "parentUuid": "a840ebb1_e5c42b62",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "745d1ca24c6389dad70f2096579de05e1b8ed3ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e40c4cf_e9a96b57",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-08-08T18:38:16Z",
+      "side": 1,
+      "message": "This is the end of the code and start of the data.",
+      "revId": "745d1ca24c6389dad70f2096579de05e1b8ed3ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2ad39c1_b0cf3a0a",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-08-08T18:38:16Z",
+      "side": 1,
+      "message": "This is the end of the privileged data and start of the unprivileged data.",
+      "revId": "745d1ca24c6389dad70f2096579de05e1b8ed3ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d34f6a5a_130e067f",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-08-08T18:38:16Z",
+      "side": 1,
+      "message": "Because this one only exists in level 1, it could go in either section. Moved here to match the gcc linker script, which has a bigger \"#if (TFM_LVL \u003d\u003d 1)\" block and an \"#else\" part containing the pieces that we actually want to move.",
+      "range": {
+        "startLine": 188,
+        "startChar": 4,
+        "endLine": 188,
+        "endChar": 21
+      },
+      "revId": "745d1ca24c6389dad70f2096579de05e1b8ed3ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caa82569_37bc9f48",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-08-08T18:38:16Z",
+      "side": 1,
+      "message": "Again, this section is only used in level 1, and is moved to match the gcc linker script.",
+      "range": {
+        "startLine": 192,
+        "startChar": 4,
+        "endLine": 192,
+        "endChar": 17
+      },
+      "revId": "745d1ca24c6389dad70f2096579de05e1b8ed3ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "acaf8d2a_b5b5f09d",
         "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
         "patchSetId": 1
@@ -83,6 +187,30 @@
       "writtenOn": "2019-08-08T07:36:19Z",
       "side": 1,
       "message": "Unprivileged data section. Move it above?",
+      "range": {
+        "startLine": 195,
+        "startChar": 4,
+        "endLine": 195,
+        "endChar": 19
+      },
+      "revId": "745d1ca24c6389dad70f2096579de05e1b8ed3ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ddea7e0_b092cf74",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-08-08T18:38:16Z",
+      "side": 1,
+      "message": "It\u0027s moved down here because it\u0027s unprivileged.",
+      "parentUuid": "acaf8d2a_b5b5f09d",
       "range": {
         "startLine": 195,
         "startChar": 4,
@@ -118,6 +246,30 @@
     },
     {
       "key": {
+        "uuid": "bc4bfaeb_55eccfb7",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-08-08T18:38:16Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "c0018e29_ebe9421c",
+      "range": {
+        "startLine": 206,
+        "startChar": 4,
+        "endLine": 206,
+        "endChar": 22
+      },
+      "revId": "745d1ca24c6389dad70f2096579de05e1b8ed3ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "38ec9a5a_8633be18",
         "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
         "patchSetId": 1
@@ -129,6 +281,30 @@
       "writtenOn": "2019-08-08T07:36:19Z",
       "side": 1,
       "message": "This section is used as the PSP stack by NSPM thread.\nIn single Armv8-M, NSPM thread runs as a unprivileged thread. Thus this section is Unprivileged.\nBut in dual-core, NSPM thread has to initialize mailbox/IPC HW and sync-up with NS core, as a privileged. Thus this section becomes privileged.\nSo it depends on multi-core or not.",
+      "range": {
+        "startLine": 211,
+        "startChar": 4,
+        "endLine": 211,
+        "endChar": 17
+      },
+      "revId": "745d1ca24c6389dad70f2096579de05e1b8ed3ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85199214_4c3eb265",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-08-08T18:38:16Z",
+      "side": 1,
+      "message": "Hmmm. Yes, I guess so.\nThe most natural thing then would be to put it between the privileged and unprivileged sections. Given that it will then sometimes be the start of the unprivileged data section, maybe it makes sense to add an empty section that always exists to flag the start of the unprivileged data.\nI\u0027ll experiment...",
+      "parentUuid": "38ec9a5a_8633be18",
       "range": {
         "startLine": 211,
         "startChar": 4,
