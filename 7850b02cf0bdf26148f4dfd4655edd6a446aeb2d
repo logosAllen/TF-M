@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e670fb50_4cf521bc",
+        "filename": "platform/ext/target/musca_a/partition/region_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-08T08:40:26Z",
+      "side": 1,
+      "message": "I guess it should be 102 now.",
+      "range": {
+        "startLine": 87,
+        "startChar": 11,
+        "endLine": 87,
+        "endChar": 14
+      },
+      "revId": "7850b02cf0bdf26148f4dfd4655edd6a446aeb2d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88c4abf5_790efdcd",
+        "filename": "platform/ext/target/musca_a/partition/region_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-08T08:40:26Z",
+      "side": 1,
+      "message": "And this should be 22 now.\nCuriosity: why are you doing the tiny adjustment here.",
+      "range": {
+        "startLine": 89,
+        "startChar": 38,
+        "endLine": 89,
+        "endChar": 41
+      },
+      "revId": "7850b02cf0bdf26148f4dfd4655edd6a446aeb2d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f99286c_c4576a68",
+        "filename": "platform/ext/target/musca_b1/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-08T08:40:26Z",
+      "side": 1,
+      "message": "The NS partition size was doubled to accommodate the PSA arch test.\nBut I think even it is decreased by 64 KB, it is still far enough?\nThis is the only concern.",
+      "range": {
+        "startLine": 48,
+        "startChar": 67,
+        "endLine": 48,
+        "endChar": 71
+      },
+      "revId": "7850b02cf0bdf26148f4dfd4655edd6a446aeb2d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
