@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e462ced_6a8903e8",
+        "filename": "platform/ext/target/musca_b1/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1000044
+      },
+      "writtenOn": "2019-08-08T07:20:22Z",
+      "side": 1,
+      "message": "IMHO this comment is not proper. This should state that initialization is needed to be able to enable/disable interrupt later fro this device if needed. Same comment for all other device iitializations without device config.",
+      "range": {
+        "startLine": 475,
+        "startChar": 4,
+        "endLine": 475,
+        "endChar": 64
+      },
+      "revId": "be3d61c929caf09ffd4af3110c9abb7744874975",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
