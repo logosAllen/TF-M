@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "444f4377_26712e52",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-08T04:45:04Z",
+      "side": 1,
+      "message": "Continue the discussion between Kevin and Charley.\nIn my very own opinion, there are two options:\nOption 1: Split common multi-core exports and platform specific export. Put general multi-core exports under `tfm/inc`/`tfm/src`. Put platform specific export, no matter it is related to multi-core or not, under `tfm/src/psoc62`/`tfm/inc/psoc62`.\nOption 2: As you proposed, put everything related to multi-core, general and platform specific, under `tfm/inc/multicore`/`tfm/src/multicore`.\n\nCurrently, I\u0027d prefer option 1:\n1. Platform developer can focus on their own exports, without taking care of which general multi-core export should be added. The general multi-core exports should be done in general CMake execution.\n2. Diverse platforms in vendor platform family may share the same TF-M as Secure part. It can be more clear for NS development on diverse platforms to distinguish the different platform specific exports: psoc62, psoc63 or psoc64?",
+      "range": {
+        "startLine": 301,
+        "startChar": 67,
+        "endLine": 301,
+        "endChar": 76
+      },
+      "revId": "ba4c4783b427650b5767ae6698e3ecde60a8f810",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
