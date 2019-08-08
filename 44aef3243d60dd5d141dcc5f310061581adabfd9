@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "0cd32808_9c77a121",
+        "filename": "app/os_wrapper_cmsis_rtos_v2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-08-08T06:49:31Z",
+      "side": 1,
+      "message": "Align with above.",
+      "range": {
+        "startLine": 34,
+        "startChar": 37,
+        "endLine": 34,
+        "endChar": 53
+      },
+      "revId": "44aef3243d60dd5d141dcc5f310061581adabfd9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68acd194_6a21617e",
         "filename": "app/os_wrapper_cmsis_rtos_v2.c",
         "patchSetId": 1
@@ -46,6 +69,29 @@
       "revId": "44aef3243d60dd5d141dcc5f310061581adabfd9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a50ce5e_25643bab",
+        "filename": "app/os_wrapper_cmsis_rtos_v2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-08-08T06:49:31Z",
+      "side": 1,
+      "message": "What about change this function to the same as bellow? So that they have some prototype.",
+      "range": {
+        "startLine": 148,
+        "startChar": 6,
+        "endLine": 148,
+        "endChar": 30
+      },
+      "revId": "44aef3243d60dd5d141dcc5f310061581adabfd9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
