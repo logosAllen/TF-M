@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fe4a6a97_c8dee4b0",
+        "filename": "platform/ext/target/musca_a/partition/region_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000191
+      },
+      "writtenOn": "2019-08-08T09:41:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e670fb50_4cf521bc",
+      "range": {
+        "startLine": 87,
+        "startChar": 11,
+        "endLine": 87,
+        "endChar": 14
+      },
+      "revId": "7850b02cf0bdf26148f4dfd4655edd6a446aeb2d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88c4abf5_790efdcd",
         "filename": "platform/ext/target/musca_a/partition/region_defs.h",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-08-08T08:40:26Z",
       "side": 1,
       "message": "And this should be 22 now.\nCuriosity: why are you doing the tiny adjustment here.",
+      "range": {
+        "startLine": 89,
+        "startChar": 38,
+        "endLine": 89,
+        "endChar": 41
+      },
+      "revId": "7850b02cf0bdf26148f4dfd4655edd6a446aeb2d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d8df6f6_ce1792f4",
+        "filename": "platform/ext/target/musca_a/partition/region_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000191
+      },
+      "writtenOn": "2019-08-08T09:41:10Z",
+      "side": 1,
+      "message": "I guess you meant 26, Done.",
+      "parentUuid": "88c4abf5_790efdcd",
       "range": {
         "startLine": 89,
         "startChar": 38,
@@ -68,6 +116,30 @@
       "revId": "7850b02cf0bdf26148f4dfd4655edd6a446aeb2d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcae2a0c_3a5d2989",
+        "filename": "platform/ext/target/musca_b1/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000191
+      },
+      "writtenOn": "2019-08-08T09:41:10Z",
+      "side": 1,
+      "message": "From my tests, there are about 250 KB left, so it should still be enough left.",
+      "parentUuid": "7f99286c_c4576a68",
+      "range": {
+        "startLine": 48,
+        "startChar": 67,
+        "endLine": 48,
+        "endChar": 71
+      },
+      "revId": "7850b02cf0bdf26148f4dfd4655edd6a446aeb2d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
