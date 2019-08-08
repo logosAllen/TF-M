@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3d90e84f_70f9df50",
+        "filename": "bl2/ext/mcuboot/MCUBootConfig.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-08-08T08:33:28Z",
+      "side": 1,
+      "message": "Well based on this:\n\"When evaluating Variable References, CMake first searches the function call stack, if any, for a binding and then falls back to the binding in the current directory scope, if any. If a “set” binding is found, its value is used. If an “unset” binding is found, or no binding is found, CMake then searches for a cache entry. \"\nWe are in trouble. The only way to keep the original cache entry an also \"unset\" the variable might be to use a \"null value\".",
+      "parentUuid": "fddf1cd2_d56536a6",
+      "revId": "701f63fe210d83bade072f57efa006a4e44ef0ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a82f8e61_277f95b9",
         "filename": "cmake/Common/BuildSys.cmake",
         "patchSetId": 4
