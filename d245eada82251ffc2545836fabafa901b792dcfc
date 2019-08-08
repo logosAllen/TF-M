@@ -70,6 +70,30 @@
       "revId": "d245eada82251ffc2545836fabafa901b792dcfc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "970f38e8_1c8dd2f7",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000197
+      },
+      "writtenOn": "2019-08-08T02:27:55Z",
+      "side": 1,
+      "message": "FYI,\n\nI picked the feature name \"MULTICORE\", just in case we need export feature related files that are not from platform directory.",
+      "parentUuid": "6fa2abdd_a236d4f8",
+      "range": {
+        "startLine": 301,
+        "startChar": 52,
+        "endLine": 301,
+        "endChar": 66
+      },
+      "revId": "d245eada82251ffc2545836fabafa901b792dcfc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
