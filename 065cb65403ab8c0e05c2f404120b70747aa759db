@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06b0c36a_ffe9cee7",
+        "filename": "app/main_ns.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-08T08:55:24Z",
+      "side": 1,
+      "message": "Whitespace",
+      "range": {
+        "startLine": 116,
+        "startChar": 28,
+        "endLine": 116,
+        "endChar": 29
+      },
+      "revId": "065cb65403ab8c0e05c2f404120b70747aa759db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08018d83_6dfd93e8",
+        "filename": "app/main_ns.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-08T08:55:24Z",
+      "side": 1,
+      "message": "static?",
+      "range": {
+        "startLine": 116,
+        "startChar": 6,
+        "endLine": 116,
+        "endChar": 7
+      },
+      "revId": "065cb65403ab8c0e05c2f404120b70747aa759db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b72cd54_c6cb050d",
+        "filename": "app/main_ns.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-08T08:55:24Z",
+      "side": 1,
+      "message": "Could you add a blank line between declaration and program?",
+      "revId": "065cb65403ab8c0e05c2f404120b70747aa759db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aca5bf74_ee0a791c",
+        "filename": "app/main_ns.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-08T08:55:24Z",
+      "side": 1,
+      "message": "It would be more reliable to compare the return result with `ARM_DRIVER_OK`, since `ARM_DRIVER_OK` may not naturally be `0`.",
+      "revId": "065cb65403ab8c0e05c2f404120b70747aa759db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3866434_705ee87e",
+        "filename": "app/main_ns.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-08T08:55:24Z",
+      "side": 1,
+      "message": "Please use space as indentation.",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 1
+      },
+      "revId": "065cb65403ab8c0e05c2f404120b70747aa759db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5f6ba2a_84fd7821",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-08T08:55:24Z",
+      "side": 1,
+      "message": "static?",
+      "revId": "065cb65403ab8c0e05c2f404120b70747aa759db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "985cb711_c9d9ab5a",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-08T08:55:24Z",
+      "side": 1,
+      "message": "Is it possible that any step below should be executed before platform init?",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 29
+      },
+      "revId": "065cb65403ab8c0e05c2f404120b70747aa759db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
