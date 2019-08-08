@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "425fa2c3_f3d844bc",
+        "filename": "secure_fw/core/ipc/include/tfm_multi_core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-08T09:25:17Z",
+      "side": 1,
+      "message": "Removed from design document. We can add it back after requirement is more clear.",
+      "parentUuid": "6fde71cd_f6a15af4",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 42
+      },
+      "revId": "81e87ab1f5ae1c24421d579298ab8a4b4393ebbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1dda3ad1_6a7b95a7",
         "filename": "secure_fw/core/ipc/include/tfm_multi_core.h",
         "patchSetId": 2
@@ -236,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "c770d272_d8c8259f",
+        "filename": "secure_fw/core/ipc/include/tfm_multi_core.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-08T09:25:17Z",
+      "side": 1,
+      "message": "Hmmm. Sounds very reasonable. Let me think twice.",
+      "parentUuid": "6b7f7622_09ea9b1e",
+      "range": {
+        "startLine": 44,
+        "startChar": 20,
+        "endLine": 44,
+        "endChar": 28
+      },
+      "revId": "81e87ab1f5ae1c24421d579298ab8a4b4393ebbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6e38366e_59e68a30",
         "filename": "secure_fw/core/ipc/tfm_multi_core.c",
         "patchSetId": 2
@@ -259,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "d0e81b25_3af538f1",
+        "filename": "secure_fw/core/ipc/tfm_multi_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-08T09:25:17Z",
+      "side": 1,
+      "message": "It is used somewhere in the TF-M core/SPM. Has to duplicate it here since the memory check are mixed with those common definitions/ops together in tfm_secure_api.c in current TF-M.\n\nI proposed a patch to split them on master branch thus we can get rid of the duplicated implementations from multi-core specific files, when merging feature branch back to master.\nhttps://review.trustedfirmware.org/c/trusted-firmware-m/+/1718",
+      "parentUuid": "6e38366e_59e68a30",
+      "range": {
+        "startLine": 20,
+        "startChar": 8,
+        "endLine": 20,
+        "endChar": 23
+      },
+      "revId": "81e87ab1f5ae1c24421d579298ab8a4b4393ebbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "973bb866_ba18027f",
         "filename": "secure_fw/core/ipc/tfm_multi_core.c",
         "patchSetId": 2
@@ -270,6 +342,30 @@
       "writtenOn": "2019-08-07T18:24:36Z",
       "side": 1,
       "message": "Same here - where is this used?",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 33
+      },
+      "revId": "81e87ab1f5ae1c24421d579298ab8a4b4393ebbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8b01389_96cb53c3",
+        "filename": "secure_fw/core/ipc/tfm_multi_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-08T09:25:17Z",
+      "side": 1,
+      "message": "The same as above.",
+      "parentUuid": "973bb866_ba18027f",
       "range": {
         "startLine": 31,
         "startChar": 5,
