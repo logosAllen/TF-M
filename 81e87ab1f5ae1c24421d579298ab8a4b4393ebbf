@@ -401,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "dc4f630f_89b0b898",
+        "filename": "secure_fw/core/ipc/tfm_multi_core_mem_check.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-09T04:53:38Z",
+      "side": 1,
+      "message": "Hmmm. It sounds that check function does too much. Will remove this trap.",
+      "parentUuid": "019b5637_27526580",
+      "range": {
+        "startLine": 316,
+        "startChar": 12,
+        "endLine": 316,
+        "endChar": 21
+      },
+      "revId": "81e87ab1f5ae1c24421d579298ab8a4b4393ebbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4ea68b89_910f7aae",
         "filename": "secure_fw/core/ipc/tfm_multi_core_mem_check.c",
         "patchSetId": 2
@@ -412,6 +436,30 @@
       "writtenOn": "2019-08-07T17:17:34Z",
       "side": 1,
       "message": "I\u0027d have thought a size of zero would return success. I can see it being useful to be able to check access to a block of memory of unknown size - accessing zero bytes anywhere in the memory map isn\u0027t going to violate any security constraints.",
+      "range": {
+        "startLine": 381,
+        "startChar": 14,
+        "endLine": 381,
+        "endChar": 22
+      },
+      "revId": "81e87ab1f5ae1c24421d579298ab8a4b4393ebbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbc0b228_80be183b",
+        "filename": "secure_fw/core/ipc/tfm_multi_core_mem_check.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-09T04:53:38Z",
+      "side": 1,
+      "message": "Sounds reasonable.",
+      "parentUuid": "4ea68b89_910f7aae",
       "range": {
         "startLine": 381,
         "startChar": 14,
@@ -447,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "e0236086_609b8860",
+        "filename": "secure_fw/core/ipc/tfm_multi_core_mem_check.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-09T04:53:38Z",
+      "side": 1,
+      "message": "Yes. It is a slight difference between that in design document.\nDesign document requires this check function to be called by privileged execution. But it looks more precise and strict to require only TF-M SPM in Handler mode to execute memory check. Will update the design document after double check with TF-M SPM developers.",
+      "parentUuid": "5c3f3dbe_1e1f194d",
+      "range": {
+        "startLine": 389,
+        "startChar": 4,
+        "endLine": 392,
+        "endChar": 5
+      },
+      "revId": "81e87ab1f5ae1c24421d579298ab8a4b4393ebbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "af711ebe_43bb23d7",
         "filename": "secure_fw/core/ipc/tfm_multi_core_mem_check.c",
         "patchSetId": 2
@@ -470,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "d4428340_672b2f44",
+        "filename": "secure_fw/core/ipc/tfm_multi_core_mem_check.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-09T04:53:38Z",
+      "side": 1,
+      "message": "It is because some field should be set to `true` to achieve the most strict protection. For example, `is_secure` should be set to `true` as init value.\nBesides, the member in `security_attr_info` might be kept updating. So it is more flexible and safe to explicitly set each field.",
+      "parentUuid": "af711ebe_43bb23d7",
+      "range": {
+        "startLine": 394,
+        "startChar": 4,
+        "endLine": 394,
+        "endChar": 39
+      },
+      "revId": "81e87ab1f5ae1c24421d579298ab8a4b4393ebbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "612b670f_bc58562e",
         "filename": "secure_fw/core/ipc/tfm_multi_core_mem_check.c",
         "patchSetId": 2
@@ -481,6 +577,30 @@
       "writtenOn": "2019-08-07T17:17:34Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 403,
+        "startChar": 4,
+        "endLine": 403,
+        "endChar": 29
+      },
+      "revId": "81e87ab1f5ae1c24421d579298ab8a4b4393ebbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52653323_49218f51",
+        "filename": "secure_fw/core/ipc/tfm_multi_core_mem_check.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-09T04:53:38Z",
+      "side": 1,
+      "message": "Similar as that above. `is_xn` should be set to `true` as init value.",
+      "parentUuid": "612b670f_bc58562e",
       "range": {
         "startLine": 403,
         "startChar": 4,
