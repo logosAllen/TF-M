@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "c1b1eb3d_d145f446",
+        "filename": "app/main_ns.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-08-09T21:55:09Z",
+      "side": 1,
+      "message": "Weak declaration cannot have internal linkage. It assumes this function declaration potentially can be replaced with an external function.",
+      "parentUuid": "08018d83_6dfd93e8",
+      "range": {
+        "startLine": 116,
+        "startChar": 6,
+        "endLine": 116,
+        "endChar": 7
+      },
+      "revId": "065cb65403ab8c0e05c2f404120b70747aa759db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3b31f77_4fb20a7a",
+        "filename": "app/main_ns.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-08-09T21:55:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "06b0c36a_ffe9cee7",
+      "range": {
+        "startLine": 116,
+        "startChar": 28,
+        "endLine": 116,
+        "endChar": 29
+      },
+      "revId": "065cb65403ab8c0e05c2f404120b70747aa759db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b72cd54_c6cb050d",
         "filename": "app/main_ns.c",
         "patchSetId": 2
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "0622dbbc_753c296f",
+        "filename": "app/main_ns.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-08-09T21:55:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5b72cd54_c6cb050d",
+      "revId": "065cb65403ab8c0e05c2f404120b70747aa759db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aca5bf74_ee0a791c",
         "filename": "app/main_ns.c",
         "patchSetId": 2
@@ -79,6 +145,24 @@
       "revId": "065cb65403ab8c0e05c2f404120b70747aa759db",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1e8d64a_16f041f2",
+        "filename": "app/main_ns.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-08-09T21:55:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aca5bf74_ee0a791c",
+      "revId": "065cb65403ab8c0e05c2f404120b70747aa759db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "948378cd_2af0a57a",
+        "filename": "app/main_ns.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-08-09T21:55:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e3866434_705ee87e",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 1
+      },
+      "revId": "065cb65403ab8c0e05c2f404120b70747aa759db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e5f6ba2a_84fd7821",
         "filename": "secure_fw/core/tfm_core.c",
         "patchSetId": 2
@@ -122,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "d473924d_924a3ebf",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-08-09T21:55:09Z",
+      "side": 1,
+      "message": "Weak declaration cannot have internal linkage.",
+      "parentUuid": "e5f6ba2a_84fd7821",
+      "revId": "065cb65403ab8c0e05c2f404120b70747aa759db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "985cb711_c9d9ab5a",
         "filename": "secure_fw/core/tfm_core.c",
         "patchSetId": 2
@@ -133,6 +259,30 @@
       "writtenOn": "2019-08-08T08:55:24Z",
       "side": 1,
       "message": "Is it possible that any step below should be executed before platform init?",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 29
+      },
+      "revId": "065cb65403ab8c0e05c2f404120b70747aa759db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f46cf6e0_2fd1410c",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-08-09T21:55:09Z",
+      "side": 1,
+      "message": "I added this to initialize IPC. It can be anywhere before tfm starts using IPC (flash, mailbox). Placing it in the beginning, I assumed that on other platforms this function could be used for some basic hw initialization, like power or clocks. On the other hand, calling it after setting up fault handlers and system reset config could be a better place...",
+      "parentUuid": "985cb711_c9d9ab5a",
       "range": {
         "startLine": 61,
         "startChar": 4,
