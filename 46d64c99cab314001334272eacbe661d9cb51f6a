@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bd868e92_a338360c",
+        "filename": "app/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-08-09T02:26:05Z",
+      "side": 1,
+      "message": "There is a branch below already, is that not enough?",
+      "parentUuid": "e10ecb45_34fb7500",
+      "revId": "46d64c99cab314001334272eacbe661d9cb51f6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2550f52a_80480060",
         "filename": "secure_fw/CMakeLists.txt",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2019-08-06T02:32:51Z",
       "side": 1,
       "message": "Shall we directly broadcast `S_VENEER_FILE` instead of `S_VENEER_PATH`?",
+      "range": {
+        "startLine": 323,
+        "startChar": 4,
+        "endLine": 323,
+        "endChar": 18
+      },
+      "revId": "46d64c99cab314001334272eacbe661d9cb51f6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aff27a7f_80d9e5ea",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-08-09T02:26:05Z",
+      "side": 1,
+      "message": "NS APP cmake will assign \u0027veneer_0\u0027 and \u0027veneer_1\u0027 after PATH. If we export the FILE we need to export two variables: FILE_1, FILE_2.",
+      "parentUuid": "2550f52a_80480060",
       "range": {
         "startLine": 323,
         "startChar": 4,
