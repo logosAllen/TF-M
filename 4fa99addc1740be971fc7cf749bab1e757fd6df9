@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3fa84de1_9f0f3e90",
+        "filename": "configs/ConfigPsaApiTest.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-08-09T05:49:27Z",
+      "side": 1,
+      "message": "Thanks for pointing it out. I will update it.",
+      "parentUuid": "d21821fa_a273f308",
+      "range": {
+        "startLine": 40,
+        "startChar": 23,
+        "endLine": 40,
+        "endChar": 27
+      },
+      "revId": "4fa99addc1740be971fc7cf749bab1e757fd6df9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ea21abb2_fbeadf3c",
         "filename": "secure_fw/core/tfm_core.c",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-08-08T12:54:02Z",
       "side": 1,
       "message": "is",
+      "range": {
+        "startLine": 57,
+        "startChar": 22,
+        "endLine": 57,
+        "endChar": 25
+      },
+      "revId": "4fa99addc1740be971fc7cf749bab1e757fd6df9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "270c3dfd_1cacfacc",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-08-09T05:49:27Z",
+      "side": 1,
+      "message": "Good point, will update it.",
+      "parentUuid": "ea21abb2_fbeadf3c",
       "range": {
         "startLine": 57,
         "startChar": 22,
