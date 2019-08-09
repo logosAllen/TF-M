@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b5d253c_59a241f0",
+        "filename": "docs/design_documents/multi_core_access_check.rst",
+        "patchSetId": 15
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1000078
+      },
+      "writtenOn": "2019-08-09T06:03:08Z",
+      "side": 1,
+      "message": "My very own opinion: attr_check -\u003e attr_get (or something like retrieve).\n\"attr_check\" makes me feel to check the attributes provided.\nand \"check\" alone gives me the feeling of returning a Boolean, although it does set true/false in the attr fields.\nThe purpose of the function is to fill up all the fields according to ... situation.",
+      "revId": "25f19ef741b66bdef32b0a3ca5a70402e7f502e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dbe9338_97fccb4e",
+        "filename": "docs/design_documents/multi_core_access_check.rst",
+        "patchSetId": 15
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1000078
+      },
+      "writtenOn": "2019-08-09T06:03:08Z",
+      "side": 1,
+      "message": "\"When the the ...\"",
+      "revId": "25f19ef741b66bdef32b0a3ca5a70402e7f502e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
