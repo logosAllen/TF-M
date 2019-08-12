@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd798aa5_a395c47b",
+        "filename": "platform/ext/target/psoc6/partition/region_defs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-12T09:43:46Z",
+      "side": 1,
+      "message": "I haven\u0027t tried yet but I wonder if we can implement it in a reversed way.\nDoes it sound reasonable to get the UNPRIV_START address from linker script during compiling and set it into SMPU PC via a function in runtime?",
+      "range": {
+        "startLine": 116,
+        "startChar": 29,
+        "endLine": 116,
+        "endChar": 40
+      },
+      "revId": "cbf4917c52cad1f4f58636aec0046b925c09f359",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
