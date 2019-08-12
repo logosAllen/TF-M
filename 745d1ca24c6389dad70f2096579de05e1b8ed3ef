@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "329df7de_5ccf7b67",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-12T05:30:02Z",
+      "side": 1,
+      "message": "It does be optional as I4 and I5. But I\u0027d recommend to separate them as well. Some read-only assets are also placed in the RO section.",
+      "parentUuid": "a763978e_95a96b78",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "745d1ca24c6389dad70f2096579de05e1b8ed3ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2e40c4cf_e9a96b57",
         "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
         "patchSetId": 1
