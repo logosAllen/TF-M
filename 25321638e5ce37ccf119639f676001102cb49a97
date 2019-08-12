@@ -22,6 +22,30 @@
       "revId": "25321638e5ce37ccf119639f676001102cb49a97",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef51d275_05de9599",
+        "filename": "secure_fw/core/ipc/tfm_multi_core_mem_check.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-12T06:21:13Z",
+      "side": 1,
+      "message": "Those limit addresses do not belong to the corresponding section. :)\n.XYZ {\n    .START \u003d .;\n    ...\n    .END \u003d .;\n}\n\nThe inclusive end address of section XYZ is actually \u0026(END) - 1. The address of symbol END doesn\u0027t belong to XYZ section area.",
+      "parentUuid": "dc962a52_d071b2ba",
+      "range": {
+        "startLine": 149,
+        "startChar": 74,
+        "endLine": 149,
+        "endChar": 78
+      },
+      "revId": "25321638e5ce37ccf119639f676001102cb49a97",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
