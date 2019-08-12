@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "da9fc487_25379d8a",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-12T06:01:39Z",
+      "side": 1,
+      "message": "The fields in attributes structure may be adjusted. For example, `is_valid` may be divided into more specific attributes, such as `is_specified`, `is_same_attr`. I\u0027d prefer to package all the attributes into the structure and let the specific check functions go through the fields one by one. Thus we can keep APIs and the main check process unchanged even if the detailed attributes are modified, such as in new isolation level implementation.\n\nBesides, the meaning of `is_valid` may be interpreted differently on diverse platforms in different scenarios. Instead of looking for a general description to cover all the possible meanings of the return code, I\u0027d prefer to hide the details to general check process.",
+      "parentUuid": "c126c4c9_8e151af9",
+      "range": {
+        "startLine": 189,
+        "startChar": 11,
+        "endLine": 189,
+        "endChar": 15
+      },
+      "revId": "fbc692ff2f5385619edcdaf84a2e6754ab301e04",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1bde350d_e3a6d239",
         "filename": "secure_fw/core/ipc/tfm_multi_core_mem_check.c",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2019-08-09T20:26:16Z",
       "side": 1,
       "message": "\"end address\" ?",
+      "range": {
+        "startLine": 44,
+        "startChar": 32,
+        "endLine": 44,
+        "endChar": 36
+      },
+      "revId": "fbc692ff2f5385619edcdaf84a2e6754ab301e04",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2619e4a_2075f861",
+        "filename": "secure_fw/core/ipc/tfm_multi_core_mem_check.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-12T06:01:39Z",
+      "side": 1,
+      "message": "Ah. Thx a lot. Will fix it.",
+      "parentUuid": "1bde350d_e3a6d239",
       "range": {
         "startLine": 44,
         "startChar": 32,
