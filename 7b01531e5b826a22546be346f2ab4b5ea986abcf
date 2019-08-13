@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c051a61a_1a94475d",
+        "filename": "bl2/ext/mcuboot/MCUBoot.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-08-13T11:18:55Z",
+      "side": 1,
+      "message": "We already have a variable in cache. Do we need a non cache variable too? What is the strategy here? Do we need/want to support a value not matching the cache entry?",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 54
+      },
+      "revId": "7b01531e5b826a22546be346f2ab4b5ea986abcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e650af2_d5521885",
+        "filename": "bl2/ext/mcuboot/MCUBootConfig.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-08-13T11:18:55Z",
+      "side": 1,
+      "message": "You introduced a nice function to set this. Please use it.",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 29
+      },
+      "revId": "7b01531e5b826a22546be346f2ab4b5ea986abcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
