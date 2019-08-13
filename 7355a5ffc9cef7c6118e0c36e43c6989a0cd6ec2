@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47ac0397_93e12e5c",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-08-13T18:39:29Z",
+      "side": 1,
+      "message": "Yeah, I\u0027d think CMSE compiler options should be set in the CPU cmake file.\nThis is probably ok for now.",
+      "range": {
+        "startLine": 71,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 51
+      },
+      "revId": "7355a5ffc9cef7c6118e0c36e43c6989a0cd6ec2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
