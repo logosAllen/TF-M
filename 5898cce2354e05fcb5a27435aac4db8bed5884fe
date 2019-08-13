@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8baf6098_8a4fe501",
+        "filename": "secure_fw/services/tfm_service_list.inc.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-08-13T06:37:40Z",
+      "side": 1,
+      "message": "This line can be removed.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "5898cce2354e05fcb5a27435aac4db8bed5884fe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f447619_8d9ac20f",
+        "filename": "secure_fw/services/tfm_service_list.inc.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-08-13T06:37:40Z",
+      "side": 1,
+      "message": "Can add 4 blanks before this line to align with code.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 46
+      },
+      "revId": "5898cce2354e05fcb5a27435aac4db8bed5884fe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
