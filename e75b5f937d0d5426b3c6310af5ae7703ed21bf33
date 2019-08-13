@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "06d44975_9a2a067c",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-13T08:19:56Z",
+      "side": 1,
+      "message": "Actually none of the interface files are used by the secure_fw.\nThey are the interfaces for NSPE to interact with SPE.\nHere\u0027s how I understand why they are originally installed by the secure_fw:\nAlthough they are not used in secure_fw, they could still be considered as part fo the FW(a FW without any interfaces to outside is meaningless)\n\nIf we really want to move the install out of secure_fw, \"interface\" itself would be the best choice.",
+      "parentUuid": "be8f1597_ea0bc732",
+      "range": {
+        "startLine": 292,
+        "startChar": 1,
+        "endLine": 294,
+        "endChar": 44
+      },
+      "revId": "e75b5f937d0d5426b3c6310af5ae7703ed21bf33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cee56e82_a68867e6",
         "filename": "secure_fw/CMakeLists.txt",
         "patchSetId": 1
