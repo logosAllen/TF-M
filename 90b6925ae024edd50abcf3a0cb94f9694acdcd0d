@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72b5d845_059da50e",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 6
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-13T03:19:13Z",
+      "side": 1,
+      "message": "Sorry for the nitpicking. Do you think it is enough to just check `!TFM_MULTI_CORE_TOPOLOGY`?\nI guess S_DATA_UNPRIV_START is not used in single core.",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 60
+      },
+      "revId": "90b6925ae024edd50abcf3a0cb94f9694acdcd0d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
