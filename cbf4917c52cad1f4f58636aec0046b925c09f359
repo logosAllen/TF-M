@@ -70,6 +70,30 @@
       "revId": "cbf4917c52cad1f4f58636aec0046b925c09f359",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d55f6797_26c3cd22",
+        "filename": "platform/ext/target/psoc6/partition/region_defs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-13T04:50:25Z",
+      "side": 1,
+      "message": "Another option is to add POST_COMMAND to re-link with the alignment fitting Armv6-M requirement. It may be also a little complex.",
+      "parentUuid": "b8d733b0_57c1f2d9",
+      "range": {
+        "startLine": 116,
+        "startChar": 29,
+        "endLine": 116,
+        "endChar": 40
+      },
+      "revId": "cbf4917c52cad1f4f58636aec0046b925c09f359",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
