@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f78b7d72_a53831bf",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-13T08:24:20Z",
+      "side": 1,
+      "message": "I think so, if the BL2 is enabled then the MCUBOOT_IMAGE_NUMBER must be defined to preprocess the flash_layout correctly. (for example it is needed the build the SST service)",
+      "parentUuid": "4414332b_6aec41f5",
+      "revId": "a07c3720c0c4e12429fabcc6857c2666406195f3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee7f7d0f_f77f746e",
         "filename": "bl2/ext/mcuboot/MCUBootConfig.cmake",
         "patchSetId": 6
@@ -30,6 +48,30 @@
       "writtenOn": "2019-08-08T11:13:05Z",
       "side": 1,
       "message": "I am unsure if overwriting the cache is a good idea as it may contain values manually set by the user which leads to data loss.",
+      "range": {
+        "startLine": 33,
+        "startChar": 29,
+        "endLine": 33,
+        "endChar": 34
+      },
+      "revId": "a07c3720c0c4e12429fabcc6857c2666406195f3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "32005b6a_6ca34702",
+        "filename": "bl2/ext/mcuboot/MCUBootConfig.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-13T08:24:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee7f7d0f_f77f746e",
       "range": {
         "startLine": 33,
         "startChar": 29,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "f7a030eb_f971ce8c",
+        "filename": "bl2/ext/mcuboot/MCUBootConfig.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-13T08:24:20Z",
+      "side": 1,
+      "message": "The validation list is going to be expanded with the subsequent patches.",
+      "parentUuid": "00688b94_e9aa307d",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 8
+      },
+      "revId": "a07c3720c0c4e12429fabcc6857c2666406195f3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aebf8ac4_64c76fd2",
         "filename": "bl2/ext/mcuboot/MCUBootConfig.cmake",
         "patchSetId": 6
@@ -76,6 +142,30 @@
       "writtenOn": "2019-08-08T11:13:05Z",
       "side": 1,
       "message": "I think we could include the new variable in the list below. (line 43..44).",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 8
+      },
+      "revId": "a07c3720c0c4e12429fabcc6857c2666406195f3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1375191a_2b64bc1b",
+        "filename": "bl2/ext/mcuboot/MCUBootConfig.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-13T08:24:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aebf8ac4_64c76fd2",
       "range": {
         "startLine": 38,
         "startChar": 1,
@@ -105,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "78aee552_9a647a1f",
+        "filename": "platform/ext/Mps3AN524.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-13T08:24:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6614961_5a5cefda",
+      "revId": "a07c3720c0c4e12429fabcc6857c2666406195f3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be211327_e7b9db82",
         "filename": "platform/ext/musca_b1.cmake",
         "patchSetId": 6
@@ -116,6 +224,30 @@
       "writtenOn": "2019-08-08T11:13:05Z",
       "side": 1,
       "message": "Well I would say this check is not target platform specific. NO_SWAP can never support anything else than image number \u003d1. This is not a limitation of Musca-b.\nIf we would define a function in the common mcuboot specific file i.e. set_upgrade_strategy(), then it would be easier to ensure consistency between the options.",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 11
+      },
+      "revId": "a07c3720c0c4e12429fabcc6857c2666406195f3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d3ca1f9_7072e0fe",
+        "filename": "platform/ext/musca_b1.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-13T08:24:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be211327_e7b9db82",
       "range": {
         "startLine": 44,
         "startChar": 4,
