@@ -46,6 +46,30 @@
       "revId": "cbf4917c52cad1f4f58636aec0046b925c09f359",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8d733b0_57c1f2d9",
+        "filename": "platform/ext/target/psoc6/partition/region_defs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-13T03:42:10Z",
+      "side": 1,
+      "message": "It concerns me that this end user/developers may have to adjust this hard-coded value in different scenario since other sections size may vary. They may have to try different values to see if building can pass and find out the proper value step by step.\nIMO, it is necessary, at least on PSoC 6, to comment some suggestions on how to determine this hard-coded value. A check in linking/runtime may be also necessary to provide more information.\n\nThe advantage of automatically determining this value inside linker script during linking can solve the issue above. But the disadvantage is, we have to know the size of section before setting the base address of the section, in linker script for Armv6-M/Armv7-M.\nAn option is: since we already know the end address of secure RAM and the unprivileged data section is the last one, we can define a dummy start address.\nThus, maybe, we can get the aligned S_DATA_UNPRIV_START by calculating the largest 2^N size \u003c\u003d (END_SECURE_RAM - DUMMY_S_DATA_UNPRIV_START).\n\n.DUMMY_S_DATA_UNPRIV_START;\n.S_DATA_UNPRIV_START \u003d calculate from DUMMY_S_DATA_UPRIV_START and END_SECURE_RAM;\n...\n...\n.END_SECURE_RAM\n\nHope the mechanism above can work.",
+      "parentUuid": "5571debc_eb461dc2",
+      "range": {
+        "startLine": 116,
+        "startChar": 29,
+        "endLine": 116,
+        "endChar": 40
+      },
+      "revId": "cbf4917c52cad1f4f58636aec0046b925c09f359",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
