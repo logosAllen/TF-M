@@ -94,6 +94,30 @@
       "revId": "cbf4917c52cad1f4f58636aec0046b925c09f359",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63139168_893aefe8",
+        "filename": "platform/ext/target/psoc6/partition/region_defs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-08-13T20:08:30Z",
+      "side": 1,
+      "message": "Yes, it\u0027s definitely not easy.\n\nI added a comment and a compile-time check.\n\nAs you say, it\u0027s easy enough to calculate the (maximum) size of the unprivileged area in the linker scripts, and we can do a bunch of shifts and adds to round that down to a power of 2. We\u0027d still have the problem that the \"region size\" of SMPU9 and SMPU10 have to be updated if the unprivileged region size changes, but those sizes aren\u0027t specified in bytes.\nWe could get around that by using a TFM-specific type to store the region size in bytes and then convert it at run-time to the cy_prot equivalent, but then we\u0027re adding a bunch of extra run-time code...\nI also worry about all that added complexity, when we don\u0027t have a clear need (we don\u0027t actually know how often this number will need to change).",
+      "parentUuid": "d55f6797_26c3cd22",
+      "range": {
+        "startLine": 116,
+        "startChar": 29,
+        "endLine": 116,
+        "endChar": 40
+      },
+      "revId": "cbf4917c52cad1f4f58636aec0046b925c09f359",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
