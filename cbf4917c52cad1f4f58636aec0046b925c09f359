@@ -118,6 +118,30 @@
       "revId": "cbf4917c52cad1f4f58636aec0046b925c09f359",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "197a579d_9d0daa15",
+        "filename": "platform/ext/target/psoc6/partition/region_defs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-08-13T21:24:19Z",
+      "side": 1,
+      "message": "Also from a practical point of view, S_DATA_SIZE is currently 144KB, or 0x24000 bytes. Given that we use two SMPU regions to cover that, and that both of them have to be an exact power of two in size, there are actually only two ways to partition it (0x20000 + 0x4000, in either order).\nAs the privileged secure data currently takes up 0x16900, the larger region has to be for privileged data and there isn\u0027t actually any way to change S_DATA_UNPRIV_START while still using two SMPU regions to cover secure data unless you resort to using subregions, which is even more difficult to do automatically.\nAny change to S_DATA_SIZE would lead to a number of other changes, too, so there would be a lot of manual work required anyway.",
+      "parentUuid": "63139168_893aefe8",
+      "range": {
+        "startLine": 116,
+        "startChar": 29,
+        "endLine": 116,
+        "endChar": 40
+      },
+      "revId": "cbf4917c52cad1f4f58636aec0046b925c09f359",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
