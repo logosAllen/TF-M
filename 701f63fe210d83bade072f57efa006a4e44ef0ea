@@ -37,6 +37,42 @@
     },
     {
       "key": {
+        "uuid": "abd46388_6a6d2432",
+        "filename": "bl2/ext/mcuboot/MCUBootConfig.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-13T08:22:58Z",
+      "side": 1,
+      "message": "cmake documentation: \"To force a variable reference of the form ${VAR} to return an empty string, use set(\u003cvariable\u003e \"\"), which clears the normal variable but leaves it defined.\"\nI\u0027m going to apply this approach.",
+      "parentUuid": "3d90e84f_70f9df50",
+      "revId": "701f63fe210d83bade072f57efa006a4e44ef0ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a673b72a_88a9c33d",
+        "filename": "bl2/ext/mcuboot/MCUBootConfig.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-13T08:22:58Z",
+      "side": 1,
+      "message": "Yes, it is. Unsetting the normal variable (unset(VARIABLE)) will not affect the cache entry, it will retain its value.",
+      "parentUuid": "fddf1cd2_d56536a6",
+      "revId": "701f63fe210d83bade072f57efa006a4e44ef0ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a82f8e61_277f95b9",
         "filename": "cmake/Common/BuildSys.cmake",
         "patchSetId": 4
@@ -48,6 +84,24 @@
       "writtenOn": "2019-08-07T14:57:24Z",
       "side": 1,
       "message": "Currently only supports STRING type variables and uses the STRINGS property as the validation list.",
+      "revId": "701f63fe210d83bade072f57efa006a4e44ef0ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6c55fc08_e1ce6a62",
+        "filename": "cmake/Common/BuildSys.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-13T08:22:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a82f8e61_277f95b9",
       "revId": "701f63fe210d83bade072f57efa006a4e44ef0ea",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
@@ -77,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "813ee4f3_e5fea6a5",
+        "filename": "cmake/Common/BuildSys.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-13T08:22:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4addd06e_068b5c2b",
+      "range": {
+        "startLine": 165,
+        "startChar": 24,
+        "endLine": 165,
+        "endChar": 53
+      },
+      "revId": "701f63fe210d83bade072f57efa006a4e44ef0ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00720dc3_07fb26eb",
         "filename": "cmake/Common/BuildSys.cmake",
         "patchSetId": 4
@@ -94,6 +172,24 @@
     },
     {
       "key": {
+        "uuid": "141a7d9c_bfefe193",
+        "filename": "cmake/Common/BuildSys.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-13T08:22:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00720dc3_07fb26eb",
+      "revId": "701f63fe210d83bade072f57efa006a4e44ef0ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6bf7e9c0_eb215377",
         "filename": "cmake/Common/BuildSys.cmake",
         "patchSetId": 4
@@ -105,6 +201,30 @@
       "writtenOn": "2019-08-07T14:57:24Z",
       "side": 1,
       "message": "validation list set",
+      "range": {
+        "startLine": 180,
+        "startChar": 86,
+        "endLine": 180,
+        "endChar": 112
+      },
+      "revId": "701f63fe210d83bade072f57efa006a4e44ef0ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe343025_db51cf87",
+        "filename": "cmake/Common/BuildSys.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-13T08:22:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bf7e9c0_eb215377",
       "range": {
         "startLine": 180,
         "startChar": 86,
