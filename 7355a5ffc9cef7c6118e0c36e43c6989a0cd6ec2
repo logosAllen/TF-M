@@ -46,6 +46,30 @@
       "revId": "7355a5ffc9cef7c6118e0c36e43c6989a0cd6ec2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "894b29c7_ca4e3550",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-08-14T21:05:14Z",
+      "side": 1,
+      "message": "Ah yes, good point. So multi-core does make sense here.",
+      "parentUuid": "cb987fbc_c725c6f3",
+      "range": {
+        "startLine": 71,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 51
+      },
+      "revId": "7355a5ffc9cef7c6118e0c36e43c6989a0cd6ec2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
