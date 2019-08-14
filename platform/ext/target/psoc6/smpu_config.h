@@ -21,6 +21,11 @@
 #include "flash_layout.h"
 #include "region_defs.h"
 
+#include "cy_prot.h"
+
+/* This macro depends on the actual CY_PROT_REGIONSIZE_XXX values */
+#define REGIONSIZE_TO_BYTES(X) (1 << (1 + (X)))
+
 /* The actual SMPU configs */
 
 /* SMPU configs can only be changed by privileged secure PC=1 bus masters */
@@ -32,7 +37,7 @@
     .pcMask = ONLY_BL2_SPM_MASK, \
 }
 
-/* Flash - BL2 image */
+/* SMPU4 - BL2 image in Flash */
 #define SMPU4_SLAVE_CONFIG {\
     .address = (void *)BL2_CODE_START, \
     .regionSize = CY_PROT_SIZE_128KB, \
@@ -45,11 +50,19 @@
 }
 #define SMPU4_MASTER_CONFIG COMMON_SMPU_MASTER_CONFIG
 
-#if FLASH_AREA_BL2_SIZE != 128*1024
-#error "Flash layout has changed - SMPU5 config needs updating"
+/* SMPU requires base address aligned to size */
+#if BL2_CODE_START % REGIONSIZE_TO_BYTES(CY_PROT_SIZE_128KB)
+#error "Flash layout has changed - SMPU4 needs updating"
 #endif
 
-/* Flash - secure primary image (first half) */
+/* SMPU4 should cover the whole BL2 image */
+#if FLASH_AREA_BL2_SIZE != 128*1024
+/* Ideally, the line above would be changed to the line below, but for some reason that fails */
+//#if FLASH_AREA_BL2_SIZE != REGIONSIZE_TO_BYTES(CY_PROT_SIZE_128KB)
+#error "Flash layout has changed - SMPU4 config needs updating"
+#endif
+
+/* SMPU5 - secure primary image (first half) in Flash */
 #define SMPU5_SLAVE_CONFIG {\
     .address = (void *)S_ROM_ALIAS(FLASH_AREA_IMAGE_0_OFFSET), \
     .regionSize = CY_PROT_SIZE_128KB, \
@@ -62,7 +75,12 @@
 }
 #define SMPU5_MASTER_CONFIG COMMON_SMPU_MASTER_CONFIG
 
-/* Flash - secure primary image (second half) */
+/* SMPU requires base address aligned to size */
+#if S_ROM_ALIAS(FLASH_AREA_IMAGE_0_OFFSET) % REGIONSIZE_TO_BYTES(CY_PROT_SIZE_128KB)
+#error "Flash layout has changed - SMPU5 needs updating"
+#endif
+
+/* SMPU6 - secure primary image (second half) in Flash */
 #define SMPU6_SLAVE_CONFIG {\
     .address = (void *)(S_ROM_ALIAS(FLASH_AREA_IMAGE_0_OFFSET) + (128*1024)), \
     .regionSize = CY_PROT_SIZE_128KB, \
@@ -75,11 +93,19 @@
 }
 #define SMPU6_MASTER_CONFIG COMMON_SMPU_MASTER_CONFIG
 
+/* SMPU requires base address aligned to size */
+#if (S_ROM_ALIAS(FLASH_AREA_IMAGE_0_OFFSET) + (128*1024)) % REGIONSIZE_TO_BYTES(CY_PROT_SIZE_128KB)
+#error "Flash layout has changed - SMPU6 needs updating"
+#endif
+
+/* SMPUs 5 and 6 should cover the whole secure primary image */
 #if SECURE_IMAGE_MAX_SIZE != 2*128*1024
+/* Ideally, the line above would be changed to the line below, but for some reason that fails */
+//#if SECURE_IMAGE_MAX_SIZE != (2 * REGIONSIZE_TO_BYTES(CY_PROT_SIZE_128KB))
 #error "Flash layout has changed - SMPU5/SMPU6 config needs updating"
 #endif
 
-/* Most of secondary images  - 0x10088000..0x100c0000 */
+/* SMPU7 - Most of secondary images in Flash (0x10088000..0x100c0000) */
 #define SMPU7_SLAVE_CONFIG {\
     .address = (void *)(CY_FLASH_BASE + 512*1024), \
     .regionSize = CY_PROT_SIZE_256KB, \
@@ -92,11 +118,22 @@
 }
 #define SMPU7_MASTER_CONFIG COMMON_SMPU_MASTER_CONFIG
 
+/* SMPU requires base address aligned to size */
+#if (CY_FLASH_BASE + 512*1024) % REGIONSIZE_TO_BYTES(CY_PROT_SIZE_256KB)
+#error "Flash layout has changed - SMPU7 needs updating"
+#endif
+
+/* This "0x28000" is the gap between SMPU6 and SMPU7 for the NS image.
+ * SMPU7 base address is 0x10080000 (CY_FLASH_BASE + 512KB), but the
+ * first subregion (32KB = 0x8000) is disabled, giving an effective
+ * start address of 0x10088000.
+ */
 #if NON_SECURE_IMAGE_MAX_SIZE != 0x28000
 #error "Flash layout has changed - SMPU7 config needs updating"
 #endif
 
-/* Flash - rest of secondary images, scratch space, secure storage, NV counters, and unused space */
+/* SMPU8 - rest of secondary images, scratch space, secure storage,
+ * NV counters, and unused space in flash */
 #define SMPU8_SLAVE_CONFIG {\
     .address = (void *)(CY_FLASH_BASE + 3*256*1024), \
     .regionSize = CY_PROT_SIZE_256KB, \
@@ -109,7 +146,12 @@
 }
 #define SMPU8_MASTER_CONFIG COMMON_SMPU_MASTER_CONFIG
 
-/* SRAM - 128KB at S_DATA_START */
+/* SMPU requires base address aligned to size */
+#if (CY_FLASH_BASE + 3*256*1024) % REGIONSIZE_TO_BYTES(CY_PROT_SIZE_256KB)
+#error "Flash layout has changed - SMPU8 needs updating"
+#endif
+
+/* SMPU9 - 128KB at S_DATA_START in SRAM */
 #define SMPU9_SLAVE_CONFIG {\
     .address = (void *)S_DATA_START, \
     .regionSize = CY_PROT_SIZE_128KB, \
@@ -122,9 +164,19 @@
 }
 #define SMPU9_MASTER_CONFIG COMMON_SMPU_MASTER_CONFIG
 
-/* SRAM - remaining 16KB */
+/* SMPU requires base address aligned to size */
+#if S_DATA_START % REGIONSIZE_TO_BYTES(CY_PROT_SIZE_128KB)
+#error "Flash layout has changed - SMPU9 needs updating"
+#endif
+
+/* SMPU10 - remaining 16KB of secure data in SRAM.
+ * If S_DATA_UNPRIV_START is set, this will be the
+ * unprivileged secure data (if it isn't set, the
+ * unprivileged secure data will be split between
+ * SMPU9 and SMPU10).
+ */
 #define SMPU10_SLAVE_CONFIG {\
-    .address = (void *)(S_DATA_START + 128*1024), \
+    .address = (void *)(S_DATA_START + REGIONSIZE_TO_BYTES(CY_PROT_SIZE_128KB)), \
     .regionSize = CY_PROT_SIZE_16KB, \
     .subregions = ALL_ENABLED, \
     .userPermission = CY_PROT_PERM_DISABLED, \
@@ -135,7 +187,15 @@
 }
 #define SMPU10_MASTER_CONFIG COMMON_SMPU_MASTER_CONFIG
 
+/* SMPU requires base address aligned to size */
+#if (S_DATA_START + REGIONSIZE_TO_BYTES(CY_PROT_SIZE_128KB)) % REGIONSIZE_TO_BYTES(CY_PROT_SIZE_16KB)
+#error "Flash layout has changed - SMPU10 needs updating"
+#endif
+
+/* SMPUs 9 and 10 should cover all the secure RAM */
 #if S_DATA_SIZE != (128+16)*1024
+/* Ideally, the line above would be changed to the line below, but for some reason that fails */
+//#if S_DATA_SIZE != (REGIONSIZE_TO_BYTES(CY_PROT_SIZE_128KB) + REGIONSIZE_TO_BYTES(CY_PROT_SIZE_16KB))
 #error "Flash layout has changed - SMPU9/SMPU10 config needs updating"
 #endif
 
