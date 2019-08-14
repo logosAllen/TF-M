@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2877833d_f25db5dc",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-14T07:54:16Z",
+      "side": 1,
+      "message": "I wonder if this 128 * 1024 and all the following ones have the same meanings. I\u0027d like to suggest to add a MACRO(s) to replace those calculation.",
+      "range": {
+        "startLine": 48,
+        "startChar": 22,
+        "endLine": 48,
+        "endChar": 30
+      },
+      "revId": "2fa8ab23ce2a7ecbf04bcec6223b5b9a26ddbdec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
