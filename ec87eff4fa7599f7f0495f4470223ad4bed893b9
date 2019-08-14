@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b770b61f_1537b73f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-14T09:01:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc98bf7c_36827b38",
+      "range": {
+        "startLine": 7,
+        "startChar": 28,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "ec87eff4fa7599f7f0495f4470223ad4bed893b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "548d9592_f49aecff",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b61c3c96_184ba97b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-14T09:01:26Z",
+      "side": 1,
+      "message": "I think the singular form is correct here. We are talking about a scenario in which the bootloader handles multiple images.",
+      "parentUuid": "548d9592_f49aecff",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 13
+      },
+      "revId": "ec87eff4fa7599f7f0495f4470223ad4bed893b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8595c1a7_14c4d77d",
         "filename": "test/suites/attestation/attest_token_test_values.h",
         "patchSetId": 2
@@ -59,6 +107,24 @@
       "writtenOn": "2019-07-30T02:44:05Z",
       "side": 1,
       "message": "delete the blank line.",
+      "revId": "ec87eff4fa7599f7f0495f4470223ad4bed893b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d348d478_070a9758",
+        "filename": "test/suites/attestation/attest_token_test_values.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-14T09:01:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8595c1a7_14c4d77d",
       "revId": "ec87eff4fa7599f7f0495f4470223ad4bed893b9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
