@@ -22,6 +22,30 @@
       "revId": "7355a5ffc9cef7c6118e0c36e43c6989a0cd6ec2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb987fbc_c725c6f3",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-14T02:40:49Z",
+      "side": 1,
+      "message": "The tricky thing is that the Armv8-M SAU/IDAU can only manage its own accesses. It may require additional *system-level* management units to check all the accesses from other bus masters on real platforms. Thus in actual implementation, it may be enough to go through multi-core specific memory check without CMSE support.",
+      "parentUuid": "47ac0397_93e12e5c",
+      "range": {
+        "startLine": 71,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 51
+      },
+      "revId": "7355a5ffc9cef7c6118e0c36e43c6989a0cd6ec2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
