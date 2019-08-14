@@ -16,6 +16,24 @@
       "revId": "680afe49240fb4ebe46535957aaba5f1fd49c76e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "976896e3_97f7bf91",
+        "filename": "cmake/Common/BuildSys.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-14T09:31:11Z",
+      "side": 1,
+      "message": "It is independent from the STRINGS property, the TYPE property belongs to the cache entry. Generally it is set by the command which creates it (e.g. set). \u0027UNINITIALIZED\u0027 is also a valid value for TYPE.\n(https://cmake.org/cmake/help/v3.14/manual/cmake-properties.7.html#properties-on-cache-entries)",
+      "parentUuid": "81da882e_22027f57",
+      "revId": "680afe49240fb4ebe46535957aaba5f1fd49c76e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
