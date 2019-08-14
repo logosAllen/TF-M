@@ -57,6 +57,24 @@
       "revId": "0fdc4459485eb0992a426ef6fd82c10834fb8051",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "796643ba_f39f5996",
+        "filename": "platform/ext/target/musca_b1/target_cfg.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-14T01:47:03Z",
+      "side": 1,
+      "message": "I noticed Driver_AHB_PPCEXP0 does not EnableInterrupt.\nBut it does ClearInterrupt(although it\u0027s meaningless if interrupt is not enabled, the call actually might fail as the driver is not initialized).\nI don\u0027t know why interrupt of AHB PPCEXP0 is not enabled. Might need @Tamas to explain that.\nBut anyway, initializing the driver here would benefit. The driver could be called somewhere else in the future and the caller might missing initializing it.",
+      "parentUuid": "fa2cc518_f5d9a4c9",
+      "revId": "0fdc4459485eb0992a426ef6fd82c10834fb8051",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
