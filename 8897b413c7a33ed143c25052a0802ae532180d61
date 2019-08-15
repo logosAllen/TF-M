@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6714d0da_e1eba966",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-08-15T02:22:37Z",
+      "side": 1,
+      "message": "Suggest use upper case \"SST\" for it.",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 37
+      },
+      "revId": "8897b413c7a33ed143c25052a0802ae532180d61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a717c76_c54a67d7",
+        "filename": "platform/ext/readme.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-08-15T02:22:37Z",
+      "side": 1,
+      "message": "internal flash?",
+      "range": {
+        "startLine": 125,
+        "startChar": 48,
+        "endLine": 125,
+        "endChar": 53
+      },
+      "revId": "8897b413c7a33ed143c25052a0802ae532180d61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc72e43b_add87d93",
+        "filename": "platform/ext/target/mps2/an519/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-08-15T02:22:37Z",
+      "side": 1,
+      "message": "I think it should be 0x0038_A000.",
+      "range": {
+        "startLine": 32,
+        "startChar": 3,
+        "endLine": 32,
+        "endChar": 14
+      },
+      "revId": "8897b413c7a33ed143c25052a0802ae532180d61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8bdbb33_4cc99291",
+        "filename": "platform/ext/target/mps2/an521/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-08-15T02:22:37Z",
+      "side": 1,
+      "message": "Same for it.",
+      "range": {
+        "startLine": 32,
+        "startChar": 3,
+        "endLine": 32,
+        "endChar": 14
+      },
+      "revId": "8897b413c7a33ed143c25052a0802ae532180d61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e704fe19_37f268bb",
+        "filename": "platform/ext/target/mps3/an524/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-08-15T02:22:37Z",
+      "side": 1,
+      "message": "Same for it.",
+      "range": {
+        "startLine": 39,
+        "startChar": 3,
+        "endLine": 39,
+        "endChar": 14
+      },
+      "revId": "8897b413c7a33ed143c25052a0802ae532180d61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ee1dd7a_b61dd3ae",
+        "filename": "platform/ext/target/mps3/an524/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-08-15T02:22:37Z",
+      "side": 1,
+      "message": "Same for it.",
+      "range": {
+        "startLine": 47,
+        "startChar": 3,
+        "endLine": 47,
+        "endChar": 14
+      },
+      "revId": "8897b413c7a33ed143c25052a0802ae532180d61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4c4376a9_15ae6911",
+        "filename": "platform/ext/target/musca_a/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-08-15T02:22:37Z",
+      "side": 1,
+      "message": "same for it.",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 14
+      },
+      "revId": "8897b413c7a33ed143c25052a0802ae532180d61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "52c17d41_933c8199",
+        "filename": "platform/ext/target/musca_b1/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-08-15T02:22:37Z",
+      "side": 1,
+      "message": "Same for it.",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 14
+      },
+      "revId": "8897b413c7a33ed143c25052a0802ae532180d61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
