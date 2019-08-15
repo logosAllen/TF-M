@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65e9508e_d6fd47d9",
+        "filename": "test/suites/its/its_tests_common.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-08-15T03:12:46Z",
+      "side": 1,
+      "message": "since these description is already in .h file, can skip it here.\nsame for the following functions.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 3
+      },
+      "revId": "fb0dcdf91184012d766e5000cb2a7fdcc3abcc20",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ca7bbcd_67eabed9",
+        "filename": "test/suites/its/its_tests_common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-08-15T03:12:46Z",
+      "side": 1,
+      "message": "delete this \"the\"?",
+      "range": {
+        "startLine": 45,
+        "startChar": 21,
+        "endLine": 45,
+        "endChar": 24
+      },
+      "revId": "fb0dcdf91184012d766e5000cb2a7fdcc3abcc20",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "550b5027_73ed192c",
+        "filename": "test/suites/its/its_tests_common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-08-15T03:12:46Z",
+      "side": 1,
+      "message": "add some space to align with the following 4.",
+      "range": {
+        "startLine": 54,
+        "startChar": 20,
+        "endLine": 54,
+        "endChar": 22
+      },
+      "revId": "fb0dcdf91184012d766e5000cb2a7fdcc3abcc20",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56225d52_eebd79c8",
+        "filename": "test/suites/its/its_tests_common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-08-15T03:12:46Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 55,
+        "startChar": 21,
+        "endLine": 55,
+        "endChar": 22
+      },
+      "revId": "fb0dcdf91184012d766e5000cb2a7fdcc3abcc20",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2887829f_dfeb5ef4",
+        "filename": "test/suites/its/its_tests_common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-08-15T03:12:46Z",
+      "side": 1,
+      "message": "better to align with the following.",
+      "range": {
+        "startLine": 58,
+        "startChar": 33,
+        "endLine": 58,
+        "endChar": 61
+      },
+      "revId": "fb0dcdf91184012d766e5000cb2a7fdcc3abcc20",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6611c463_f4b1e5bc",
+        "filename": "test/suites/its/its_tests_common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-08-15T03:12:46Z",
+      "side": 1,
+      "message": "For doxygen format, suggest following style:\n\n/**\n * \\brief Tests set function with:\n *        - Valid UID, no data, no flags\n *        - Invalid UID, no data, no flags\n *\n * \\param[in] ret  The result of the test.(this need to refine by yourself~~)\n */\n\nSame for the following function description.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 3
+      },
+      "revId": "fb0dcdf91184012d766e5000cb2a7fdcc3abcc20",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1e132db_adfe2380",
+        "filename": "test/suites/its/secure/psa_its_s_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-08-15T03:12:46Z",
+      "side": 1,
+      "message": "should be 017.",
+      "range": {
+        "startLine": 52,
+        "startChar": 26,
+        "endLine": 52,
+        "endChar": 29
+      },
+      "revId": "fb0dcdf91184012d766e5000cb2a7fdcc3abcc20",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
