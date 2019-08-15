@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e57b293e_e837bc8d",
+        "filename": "bl2/ext/mcuboot/flash_map.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1000011
+      },
+      "writtenOn": "2019-08-15T10:27:09Z",
+      "side": 1,
+      "message": "Is this identical to BOOT_PRIMARY_SLOT macro introduced in TF-M code base in change I5def429a076024831a702700736d9769a0b2301f ?\nIf so, I suggest to update this in a later commit to avoid numerical constants in the source.",
+      "range": {
+        "startLine": 269,
+        "startChar": 15,
+        "endLine": 269,
+        "endChar": 16
+      },
+      "revId": "579318b1ee8d84aec4d5e10232b877ea2cfa895a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
