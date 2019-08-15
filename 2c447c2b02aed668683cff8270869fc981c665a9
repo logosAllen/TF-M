@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21de085e_f0c455d0",
+        "filename": "docs/user_guides/services/tfm_its_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-15T17:31:58Z",
+      "side": 1,
+      "message": "and App RoT at higher levels of isolation",
+      "range": {
+        "startLine": 12,
+        "startChar": 50,
+        "endLine": 12,
+        "endChar": 60
+      },
+      "revId": "2c447c2b02aed668683cff8270869fc981c665a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce035911_2cf59d09",
+        "filename": "docs/user_guides/services/tfm_its_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-15T17:31:58Z",
+      "side": 1,
+      "message": "not sure if this word is needed?",
+      "range": {
+        "startLine": 14,
+        "startChar": 61,
+        "endLine": 14,
+        "endChar": 67
+      },
+      "revId": "2c447c2b02aed668683cff8270869fc981c665a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4ef3e14_eeff3897",
+        "filename": "docs/user_guides/services/tfm_its_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-15T17:31:58Z",
+      "side": 1,
+      "message": "a",
+      "range": {
+        "startLine": 16,
+        "startChar": 47,
+        "endLine": 16,
+        "endChar": 48
+      },
+      "revId": "2c447c2b02aed668683cff8270869fc981c665a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a76f0ccc_31f457e3",
+        "filename": "docs/user_guides/services/tfm_its_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-15T17:31:58Z",
+      "side": 1,
+      "message": ", backed by hardware isolation",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 8
+      },
+      "revId": "2c447c2b02aed668683cff8270869fc981c665a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bbdc4f3_d73a65ee",
+        "filename": "docs/user_guides/services/tfm_its_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-15T17:31:58Z",
+      "side": 1,
+      "message": "This is worth breaking down a bit. Resistance to tampering by attackers with physical access is assumed to be provided by the internal flash device itself, while resistance to tampering by Non-secure or App RoT attackers also requires hardware isolation.",
+      "range": {
+        "startLine": 28,
+        "startChar": 18,
+        "endLine": 30,
+        "endChar": 43
+      },
+      "revId": "2c447c2b02aed668683cff8270869fc981c665a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad6fc650_daffa60f",
+        "filename": "docs/user_guides/services/tfm_its_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-15T17:31:58Z",
+      "side": 1,
+      "message": "of",
+      "range": {
+        "startLine": 35,
+        "startChar": 34,
+        "endLine": 35,
+        "endChar": 35
+      },
+      "revId": "2c447c2b02aed668683cff8270869fc981c665a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d3e6260_1a62fd47",
+        "filename": "docs/user_guides/services/tfm_its_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-15T17:31:58Z",
+      "side": 1,
+      "message": "Delete this word, as ITS only really has one level of security. It still allows scaling of asset size/num, etc. to meet device requirements though, so makes sense without",
+      "range": {
+        "startLine": 36,
+        "startChar": 59,
+        "endLine": 36,
+        "endChar": 67
+      },
+      "revId": "2c447c2b02aed668683cff8270869fc981c665a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc774963_88ec6958",
+        "filename": "docs/user_guides/services/tfm_its_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-15T17:31:58Z",
+      "side": 1,
+      "message": "there is not really any different info in that section, so no need for this reference",
+      "range": {
+        "startLine": 48,
+        "startChar": 45,
+        "endLine": 49,
+        "endChar": 76
+      },
+      "revId": "2c447c2b02aed668683cff8270869fc981c665a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3618bff_5d29c81f",
+        "filename": "docs/user_guides/services/tfm_its_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-15T17:31:58Z",
+      "side": 1,
+      "message": "capital \"M\"",
+      "range": {
+        "startLine": 80,
+        "startChar": 3,
+        "endLine": 80,
+        "endChar": 4
+      },
+      "revId": "2c447c2b02aed668683cff8270869fc981c665a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5537e83a_1ebfd85b",
+        "filename": "docs/user_guides/services/tfm_its_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-15T17:31:58Z",
+      "side": 1,
+      "message": "internal",
+      "range": {
+        "startLine": 156,
+        "startChar": 61,
+        "endLine": 156,
+        "endChar": 62
+      },
+      "revId": "2c447c2b02aed668683cff8270869fc981c665a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf5009f2_5c7e194d",
+        "filename": "docs/user_guides/services/tfm_its_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-15T17:31:58Z",
+      "side": 1,
+      "message": "has",
+      "range": {
+        "startLine": 167,
+        "startChar": 64,
+        "endLine": 167,
+        "endChar": 69
+      },
+      "revId": "2c447c2b02aed668683cff8270869fc981c665a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d25dcfb7_39935fa5",
+        "filename": "docs/user_guides/services/tfm_its_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-15T17:31:58Z",
+      "side": 1,
+      "message": "an",
+      "range": {
+        "startLine": 227,
+        "startChar": 12,
+        "endLine": 227,
+        "endChar": 13
+      },
+      "revId": "2c447c2b02aed668683cff8270869fc981c665a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
