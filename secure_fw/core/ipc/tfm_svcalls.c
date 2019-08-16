@@ -140,7 +140,7 @@ psa_status_t tfm_svcall_psa_call(uint32_t *args, int32_t ns_caller, uint32_t lr)
     int32_t type;
 
     TFM_ASSERT(args != NULL);
-    handle = (psa_handle_t)args[0];
+    handle = tfm_spm_to_internal_handle((psa_handle_t)args[0]);
     type = (int32_t)args[1];
 
     if (type < 0) {
@@ -293,7 +293,7 @@ void tfm_svcall_psa_close(uint32_t *args, int32_t ns_caller)
     struct tfm_msg_body_t *msg;
 
     TFM_ASSERT(args != NULL);
-    handle = args[0];
+    handle = tfm_spm_to_internal_handle(args[0]);
     /* It will have no effect if called with the NULL handle */
     if (handle == PSA_NULL_HANDLE) {
         return;
@@ -823,7 +823,7 @@ static void tfm_svcall_psa_reply(uint32_t *args)
          * input status.
          */
         if (status == PSA_SUCCESS) {
-            ret = msg->handle;
+            ret = tfm_spm_to_user_handle(msg->handle);
         } else if (status == PSA_ERROR_CONNECTION_REFUSED) {
             ret = PSA_ERROR_CONNECTION_REFUSED;
         } else if (status == PSA_ERROR_CONNECTION_BUSY) {

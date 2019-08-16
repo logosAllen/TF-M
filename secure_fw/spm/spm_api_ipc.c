@@ -97,6 +97,34 @@ int32_t tfm_spm_free_conn_handle(struct tfm_spm_service_t *service,
     return IPC_SUCCESS;
 }
 
+psa_handle_t tfm_spm_to_user_handle(psa_handle_t h)
+{
+    struct tfm_pool_instance_t *p_inst;
+    uint32_t factor;
+
+    p_inst = (struct tfm_pool_instance_t *)conn_handle_pool;
+    factor = 0x7FFFFFFF / POOL_BUFFER_SIZE(conn_handle_pool) - 1;
+
+    return (psa_handle_t)(((uintptr_t)h - (uintptr_t)p_inst) * factor);
+}
+
+psa_handle_t tfm_spm_to_internal_handle(psa_handle_t h)
+{
+    struct tfm_pool_instance_t *p_inst;
+    uint32_t factor;
+
+    p_inst = (struct tfm_pool_instance_t *)conn_handle_pool;
+    factor = 0x7FFFFFFF / POOL_BUFFER_SIZE(conn_handle_pool) - 1;
+
+    h = (psa_handle_t)((uintptr_t)h / factor + (uintptr_t)p_inst);
+
+    if ((uintptr_t)h < (uintptr_t)p_inst ||
+        (uintptr_t)h > (uintptr_t)p_inst + POOL_BUFFER_SIZE(conn_handle_pool))
+        return PSA_NULL_HANDLE;
+
+    return h;
+}
+
 int32_t tfm_spm_set_rhandle(struct tfm_spm_service_t *service,
                             psa_handle_t conn_handle,
                             void *rhandle)

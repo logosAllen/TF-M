@@ -638,6 +638,23 @@ void tfm_spm_init(void);
  */
 void tfm_pendsv_do_schedule(struct tfm_state_context_ext *ctxb);
 
+/*
+ * Convert an internal handler to user handle
+ *
+ * Parameters :
+ *  h        -    psa_handle_t for internal usage
+ */
+psa_handle_t tfm_spm_to_user_handle(psa_handle_t h);
+
+/*
+ * Convert an user handler to internal handle
+ *
+ * Parameters :
+ *  h        -    psa_handle_t for user usage
+ */
+psa_handle_t tfm_spm_to_internal_handle(psa_handle_t h);
+
+
 #endif /* ifdef(TFM_PSA_API) */
 
 #endif /*__SPM_API_H__ */
