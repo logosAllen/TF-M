@@ -93,6 +93,54 @@
       "revId": "b9ac1a611369bd5a2c54768ffffc6b83069d95be",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45c861dd_a7e7aa79",
+        "filename": "platform/ext/psoc6.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-16T02:09:33Z",
+      "side": 1,
+      "message": "OH ****. It is my fault then. Leave the indentations to me then.",
+      "parentUuid": "9a1f7a06_3a0c350a",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 16
+      },
+      "revId": "b9ac1a611369bd5a2c54768ffffc6b83069d95be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee8452ab_7479a5a9",
+        "filename": "platform/ext/psoc6.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-16T02:09:33Z",
+      "side": 1,
+      "message": "It is OK right now. But I\u0027d prefer to move `MAGIC` out to another file and remove `tfm_peripherals_def.h` out from this list.\nIt can be done in another patch.\nSorry that I didn\u0027t understand `tfm_peripherals_def.h` well previously.",
+      "parentUuid": "784b723f_32e11669",
+      "range": {
+        "startLine": 84,
+        "startChar": 45,
+        "endLine": 84,
+        "endChar": 64
+      },
+      "revId": "b9ac1a611369bd5a2c54768ffffc6b83069d95be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
