@@ -316,6 +316,30 @@
       "revId": "065cb65403ab8c0e05c2f404120b70747aa759db",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "853dbdfb_4664f9d1",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-16T09:42:18Z",
+      "side": 1,
+      "message": "I believe we do need such a function here for common devices init. The key point is how to decide which part of platform init should be put in SystemInit() and which should be put into this function. Shall we provide some instructions here that clk/pwr should be still init in SystemInit() and other drivers can be put here.",
+      "parentUuid": "01e8c75b_963a0ac3",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 29
+      },
+      "revId": "065cb65403ab8c0e05c2f404120b70747aa759db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
