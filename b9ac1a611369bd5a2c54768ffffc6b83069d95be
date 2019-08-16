@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbd5e50a_c7d8a79b",
+        "filename": "platform/ext/psoc6.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-16T01:38:30Z",
+      "side": 1,
+      "message": "Just read those `tfm_peripherals_def.h` yesterday. It seems that those files contains the HW resource information used in secure services. In theory, these HW resource used in S should not be touched by NS. Thus I wonder if it should not be exported to NS.",
+      "range": {
+        "startLine": 84,
+        "startChar": 45,
+        "endLine": 84,
+        "endChar": 64
+      },
+      "revId": "b9ac1a611369bd5a2c54768ffffc6b83069d95be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c51762b_90a26d11",
+        "filename": "platform/ext/psoc6.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-16T01:38:30Z",
+      "side": 1,
+      "message": "Sorry for not pointing it out earlier. Please use tab instead of space in *CMake*\nPlease keep align with the indentation styles in the context above and below. :)",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 16
+      },
+      "revId": "b9ac1a611369bd5a2c54768ffffc6b83069d95be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
