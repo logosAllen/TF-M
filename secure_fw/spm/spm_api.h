@@ -638,6 +638,23 @@ void tfm_spm_init(void);
  */
 void tfm_pendsv_do_schedule(struct tfm_state_context_ext *ctxb);
 
+/*
+ * Convert an working handle to a client handle
+ *
+ * Parameters :
+ *  h        -    psa_handle_t for working usage
+ */
+psa_handle_t tfm_spm_to_client_handle(psa_handle_t h);
+
+/*
+ * Convert a client handle to a working handle
+ *
+ * Parameters :
+ *  h        -    psa_handle_t for client usage
+ */
+psa_handle_t tfm_spm_to_working_handle(psa_handle_t h);
+
+
 #endif /* ifdef(TFM_PSA_API) */
 
 #endif /*__SPM_API_H__ */

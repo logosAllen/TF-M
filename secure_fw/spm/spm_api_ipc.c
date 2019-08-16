@@ -97,6 +97,67 @@ int32_t tfm_spm_free_conn_handle(struct tfm_spm_service_t *service,
     return IPC_SUCCESS;
 }
 
+/*
+ * A working psa_handle_t allocated inside SPM is actually a memory address
+ * among the handle pool. Return this working handle to the client directly
+ * exposes information of secure memory address. In this case, converting the
+ * working handle into another value does not represent the memory address to
+ * avoid exposing secure memory address directly to clients.
+ *
+ * This function converts the working handle into another value by scaling the
+ * handle in-pool offset, this converted value is named as a client handle.
+ *
+ * The formula:
+ *    client_handle  =  (working_handle - POOL_START) * factor
+ * where:
+ *    factor         =  0x7FFFFFFF / POOL_SIZE - 1
+ *
+ *    working_handle in RANGE [POOL_START, POOL_END  ]
+ *    client_handle  in RANGE [1         , 0x7FFFFFFF]
+ *
+ * The reason for choosing 0x7FFFFFFF as the upper limit is because a valid
+ * psa_handle_t needs to be positive.
+ */
+psa_handle_t tfm_spm_to_client_handle(psa_handle_t h)
+{
+    struct tfm_pool_instance_t *p_inst;
+    uint32_t factor;
+
+    p_inst = (struct tfm_pool_instance_t *)conn_handle_pool;
+    factor = 0x7FFFFFFF / POOL_BUFFER_SIZE(conn_handle_pool) - 1;
+
+    return (psa_handle_t)(((uintptr_t)h - (uintptr_t)p_inst) * factor);
+}
+/*
+ * This function converts a client handle into a corresponded working handle.
+ * The converted value is validated before returning, an invalid working
+ * handle is returned as PSA_NULL_HANDLE.
+ *
+ * The formula:
+ *    working_handle  =  client_handle / factor + POOL_START
+ * where:
+ *    factor         =  0x7FFFFFFF / POOL_SIZE - 1
+ *
+ *    working_handle in RANGE [POOL_START, POOL_END  ]
+ *    client_handle  in RANGE [1         , 0x7FFFFFFF]
+ */
+psa_handle_t tfm_spm_to_working_handle(psa_handle_t h)
+{
+    struct tfm_pool_instance_t *p_inst;
+    uint32_t factor;
+
+    p_inst = (struct tfm_pool_instance_t *)conn_handle_pool;
+    factor = 0x7FFFFFFF / POOL_BUFFER_SIZE(conn_handle_pool) - 1;
+
+    h = (psa_handle_t)((uintptr_t)h / factor + (uintptr_t)p_inst);
+
+    if ((uintptr_t)h < (uintptr_t)p_inst ||
+        (uintptr_t)h > (uintptr_t)p_inst + POOL_BUFFER_SIZE(conn_handle_pool))
+        return PSA_NULL_HANDLE;
+
+    return h;
+}
+
 int32_t tfm_spm_set_rhandle(struct tfm_spm_service_t *service,
                             psa_handle_t conn_handle,
                             void *rhandle)
