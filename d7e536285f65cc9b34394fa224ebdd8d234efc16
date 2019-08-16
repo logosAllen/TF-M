@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71e1d3cb_cac1dde8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-16T14:58:03Z",
+      "side": 1,
+      "message": "\"Remove\" ?",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "d7e536285f65cc9b34394fa224ebdd8d234efc16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ba527c6_314da6db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-16T14:58:03Z",
+      "side": 1,
+      "message": "You could remove this space.",
+      "range": {
+        "startLine": 10,
+        "startChar": 28,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "d7e536285f65cc9b34394fa224ebdd8d234efc16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34b8661a_24d2fe49",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-16T14:58:03Z",
+      "side": 1,
+      "message": "\"tfm_sst_req_mngr\"",
+      "range": {
+        "startLine": 13,
+        "startChar": 3,
+        "endLine": 13,
+        "endChar": 6
+      },
+      "revId": "d7e536285f65cc9b34394fa224ebdd8d234efc16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b9bdd8a_123528d9",
+        "filename": "secure_fw/services/secure_storage/sst_object_system.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-16T14:58:03Z",
+      "side": 1,
+      "message": "(void)tfm_sst_get_asset_data - please ignore the return type explicitly (always returns with success)",
+      "range": {
+        "startLine": 235,
+        "startChar": 8,
+        "endLine": 235,
+        "endChar": 30
+      },
+      "revId": "d7e536285f65cc9b34394fa224ebdd8d234efc16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0caed92e_407b04b3",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-16T14:58:03Z",
+      "side": 1,
+      "message": "I guess you did not intentionally comment this out. Should be removed, I think.",
+      "range": {
+        "startLine": 355,
+        "startChar": 4,
+        "endLine": 355,
+        "endChar": 6
+      },
+      "revId": "d7e536285f65cc9b34394fa224ebdd8d234efc16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f041667_a473eade",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-16T14:58:03Z",
+      "side": 1,
+      "message": "Please align the beginning of the sentences just like in the other doxygen comments above.",
+      "range": {
+        "startLine": 103,
+        "startChar": 25,
+        "endLine": 103,
+        "endChar": 32
+      },
+      "revId": "d7e536285f65cc9b34394fa224ebdd8d234efc16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b913c341_a9671ace",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-16T14:58:03Z",
+      "side": 1,
+      "message": "please align the \"out_data\" variable to \"size\"",
+      "range": {
+        "startLine": 103,
+        "startChar": 15,
+        "endLine": 103,
+        "endChar": 23
+      },
+      "revId": "d7e536285f65cc9b34394fa224ebdd8d234efc16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1e738611_8c9998f5",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-16T14:58:03Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 115,
+        "startChar": 14,
+        "endLine": 116,
+        "endChar": 31
+      },
+      "revId": "d7e536285f65cc9b34394fa224ebdd8d234efc16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
