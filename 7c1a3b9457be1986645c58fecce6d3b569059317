@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6cef9ea1_160a85c7",
+        "filename": "platform/ext/target/mps3/an524/partition/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-19T09:06:53Z",
+      "side": 1,
+      "message": "I think this would be a problem.\nAs you can see in the comment above, the QSPI MPC Block size is 256KB.\n320 KB is not aligned with 256 KB.\nSince there should be enough space left on the QSPI flash, you can simply double the image sizes.",
+      "range": {
+        "startLine": 31,
+        "startChar": 41,
+        "endLine": 31,
+        "endChar": 44
+      },
+      "revId": "7c1a3b9457be1986645c58fecce6d3b569059317",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
