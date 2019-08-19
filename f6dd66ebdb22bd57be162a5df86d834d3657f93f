@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be6d78d1_eeb9033f",
+        "filename": "secure_fw/services/secure_storage/sst_object_system.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-19T15:21:22Z",
+      "side": 1,
+      "message": "this function also needs updating",
+      "range": {
+        "startLine": 68,
+        "startChar": 33,
+        "endLine": 68,
+        "endChar": 52
+      },
+      "revId": "f6dd66ebdb22bd57be162a5df86d834d3657f93f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad9f649a_7d9518bb",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-19T15:21:22Z",
+      "side": 1,
+      "message": "double space here",
+      "range": {
+        "startLine": 286,
+        "startChar": 6,
+        "endLine": 286,
+        "endChar": 8
+      },
+      "revId": "f6dd66ebdb22bd57be162a5df86d834d3657f93f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5156b5a_b325661a",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-19T15:21:22Z",
+      "side": 1,
+      "message": "To me this is backwards, would suggest sst_req_mngr_read_asset_data for this one and sst_req_mngr_write_asset_data for the other",
+      "range": {
+        "startLine": 497,
+        "startChar": 13,
+        "endLine": 497,
+        "endChar": 35
+      },
+      "revId": "f6dd66ebdb22bd57be162a5df86d834d3657f93f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb6965b6_868e56a4",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-19T15:21:22Z",
+      "side": 1,
+      "message": "would be clearer the other way around, with an #ifdef in my view",
+      "range": {
+        "startLine": 499,
+        "startChar": 1,
+        "endLine": 499,
+        "endChar": 7
+      },
+      "revId": "f6dd66ebdb22bd57be162a5df86d834d3657f93f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8317d48f_9e76f309",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-19T15:21:22Z",
+      "side": 1,
+      "message": "should be four spaces",
+      "range": {
+        "startLine": 505,
+        "startChar": 2,
+        "endLine": 505,
+        "endChar": 4
+      },
+      "revId": "f6dd66ebdb22bd57be162a5df86d834d3657f93f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6471d2e9_5e8c466d",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-19T15:21:22Z",
+      "side": 1,
+      "message": "PSA_PS_SUCCESS",
+      "range": {
+        "startLine": 508,
+        "startChar": 9,
+        "endLine": 508,
+        "endChar": 20
+      },
+      "revId": "f6dd66ebdb22bd57be162a5df86d834d3657f93f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e48faefa_a62ef4fe",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-19T15:21:22Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 512,
+        "startChar": 36,
+        "endLine": 512,
+        "endChar": 44
+      },
+      "revId": "f6dd66ebdb22bd57be162a5df86d834d3657f93f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc081013_3045efb4",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-19T15:21:22Z",
+      "side": 1,
+      "message": "needs aligning with line above",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 1
+      },
+      "revId": "f6dd66ebdb22bd57be162a5df86d834d3657f93f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fbca6ec_474d7057",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-19T15:21:22Z",
+      "side": 1,
+      "message": "psa_ps_status_t",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 12
+      },
+      "revId": "f6dd66ebdb22bd57be162a5df86d834d3657f93f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
