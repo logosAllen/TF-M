@@ -1,0 +1,12 @@
+#-------------------------------------------------------------------------------
+# Copyright (c) 2019, Arm Limited. All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+#
+#-------------------------------------------------------------------------------
+
+#Configure file to contain the PSoC 6 install parameters
+
+set(PSOC6_EXPORT_SRC_PATH ${PSOC6_EXPORT_SRC_PATH})
+set(PSOC6_EXPORT_INC_PATH ${PSOC6_EXPORT_INC_PATH})
+set(PSOC6_PLATFORM_DIR ${PSOC6_PLATFORM_DIR})

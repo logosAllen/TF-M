@@ -80,13 +80,16 @@ list(APPEND ALL_SRC_C_NS "${PLATFORM_DIR}/target/psoc6/mailbox/platform_ns_mailb
 list(APPEND ALL_SRC_C_S "${PLATFORM_DIR}/target/psoc6/mailbox/mailbox_ipc_intr.c")
 list(APPEND ALL_SRC_C_S "${PLATFORM_DIR}/target/psoc6/mailbox/platform_spe_mailbox.c")
 
-install(FILES ${PLATFORM_DIR}/target/psoc6/mailbox/ns_ipc_config.h
-        ${PLATFORM_DIR}/target/psoc6/mailbox/platform_multicore.h
-        DESTINATION export/tfm/inc)
+#Install the platform specific files
+#To avoid repeatedly installing PSoC 6 platform files, execute an install script
+#to install those files only once.
+set(PSOC6_EXPORT_SRC_PATH "${CMAKE_INSTALL_PREFIX}/export/tfm/src")
+set(PSOC6_EXPORT_INC_PATH "${CMAKE_INSTALL_PREFIX}/export/tfm/inc")
+set(PSOC6_PLATFORM_DIR "${PLATFORM_DIR}/target/psoc6")
 
-install(FILES ${PLATFORM_DIR}/target/psoc6/mailbox/platform_multicore.c
-        ${PLATFORM_DIR}/target/psoc6/mailbox/platform_ns_mailbox.c
-        DESTINATION export/tfm/src)
+configure_file(${PLATFORM_DIR}/target/psoc6/psoc6_install.cmake.in
+               ${CMAKE_BINARY_DIR}/psoc6_install.cmake.in)
+install(SCRIPT "${PLATFORM_DIR}/target/psoc6/psoc6_install.cmake")
 
 if (NOT DEFINED BUILD_CMSIS_CORE)
   message(FATAL_ERROR "Configuration variable BUILD_CMSIS_CORE (true|false) is undefined!")
