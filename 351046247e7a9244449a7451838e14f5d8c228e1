@@ -1,0 +1,463 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b9cf115_61d2b366",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-21T07:35:49Z",
+      "side": 1,
+      "message": "Please remove the extra blank line.",
+      "revId": "351046247e7a9244449a7451838e14f5d8c228e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a301266_fa034287",
+        "filename": "platform/ext/Mps2AN539.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-21T07:35:49Z",
+      "side": 1,
+      "message": "This line is moved to flash_layout.h, in the latest proposed changes for it.\nPlease see which are the changes in the flash_layout.h",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 28
+      },
+      "revId": "351046247e7a9244449a7451838e14f5d8c228e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc62cb15_2b14e988",
+        "filename": "platform/ext/Mps2AN539.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-21T07:35:49Z",
+      "side": 1,
+      "message": "There is no such directory. Please remove this include.",
+      "range": {
+        "startLine": 51,
+        "startChar": 63,
+        "endLine": 51,
+        "endChar": 69
+      },
+      "revId": "351046247e7a9244449a7451838e14f5d8c228e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8617e1de_78f79678",
+        "filename": "platform/ext/Mps2AN539.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-21T07:35:49Z",
+      "side": 1,
+      "message": "I guess it\u0027s better to put this file to services/src as the other platforms.",
+      "range": {
+        "startLine": 128,
+        "startChar": 40,
+        "endLine": 128,
+        "endChar": 61
+      },
+      "revId": "351046247e7a9244449a7451838e14f5d8c228e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e716cf9_8917514c",
+        "filename": "platform/ext/target/mps2/an539/cmsis_drivers/Driver_Flash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-21T07:35:49Z",
+      "side": 1,
+      "message": "I think these include can be removed:\nflash_layout.h, region_defs.h and platform_description.h",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 24
+      },
+      "revId": "351046247e7a9244449a7451838e14f5d8c228e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50e3fdf4_b7421b77",
+        "filename": "platform/ext/target/mps2/an539/cmsis_drivers/config/RTE_Device.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-21T07:35:49Z",
+      "side": 1,
+      "message": "Please align with the previous one(line 72)\nPlease do the same for the below ones.",
+      "range": {
+        "startLine": 77,
+        "startChar": 42,
+        "endLine": 77,
+        "endChar": 47
+      },
+      "revId": "351046247e7a9244449a7451838e14f5d8c228e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1c4b3ee_9ba5ee59",
+        "filename": "platform/ext/target/mps2/an539/device/config/device_cfg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-21T07:35:49Z",
+      "side": 1,
+      "message": "UART1 is not enabled in RTE_Device.h, neither does cmsis_driver_config.h\nPlease double check if UART1 is used, if not, then it\u0027s not necessary to define the UART1 devices.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 22
+      },
+      "revId": "351046247e7a9244449a7451838e14f5d8c228e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b60eb46e_e1918880",
+        "filename": "platform/ext/target/mps2/an539/device/source/armclang/an539_mps2_bl2.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-21T07:35:49Z",
+      "side": 1,
+      "message": "Please refer to https://review.trustedfirmware.org/c/trusted-firmware-m/+/1772 and make the same changes.",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 12
+      },
+      "revId": "351046247e7a9244449a7451838e14f5d8c228e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bce995b4_c504a5a0",
+        "filename": "platform/ext/target/mps2/an539/device/source/armclang/an539_mps2_ns.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-21T07:35:49Z",
+      "side": 1,
+      "message": "Extra line here, please remove it.",
+      "revId": "351046247e7a9244449a7451838e14f5d8c228e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5686106_dcdc96b1",
+        "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-21T07:35:49Z",
+      "side": 1,
+      "message": "There is a patch \"Extend flash layout for multiple images\", this flash layout will have to be refactored finally:\nhttps://review.trustedfirmware.org/c/trusted-firmware-m/+/1518",
+      "revId": "351046247e7a9244449a7451838e14f5d8c228e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43360aa4_ef17f6a8",
+        "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-21T07:35:49Z",
+      "side": 1,
+      "message": "There is a patch https://review.trustedfirmware.org/c/trusted-firmware-m/+/1512 \"Replace flash partitioning terminology\", please refer to that and make the same changes.",
+      "range": {
+        "startLine": 23,
+        "startChar": 32,
+        "endLine": 23,
+        "endChar": 33
+      },
+      "revId": "351046247e7a9244449a7451838e14f5d8c228e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b192f71f_86ef6994",
+        "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-21T07:35:49Z",
+      "side": 1,
+      "message": "If the size of the scratch area is 0.5 MB, then the start address here should be 0x0028_0000. Otherwise the size of scratch area should be 128KB.",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 14
+      },
+      "revId": "351046247e7a9244449a7451838e14f5d8c228e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c905e5e5_ab8b6e1d",
+        "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-21T07:35:49Z",
+      "side": 1,
+      "message": "I guess these comments are left here accidently.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 3
+      },
+      "revId": "351046247e7a9244449a7451838e14f5d8c228e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34a62fd3_4c3421c6",
+        "filename": "platform/ext/target/mps2/an539/partition/region_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-21T07:35:49Z",
+      "side": 1,
+      "message": "Please define this in the flash_layout as the other flash_layouts.",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "351046247e7a9244449a7451838e14f5d8c228e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f78b6222_ae6abb6a",
+        "filename": "platform/ext/target/mps2/an539/partition/region_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-21T07:35:49Z",
+      "side": 1,
+      "message": "Please add parentheses \"()\" where possible to align with the other region_defs.h.",
+      "range": {
+        "startLine": 24,
+        "startChar": 32,
+        "endLine": 24,
+        "endChar": 41
+      },
+      "revId": "351046247e7a9244449a7451838e14f5d8c228e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8123b7b0_c87156a3",
+        "filename": "platform/ext/target/mps2/an539/partition/region_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-21T07:35:49Z",
+      "side": 1,
+      "message": "Personly prefer less spaces here.\nAs 4 might be enough for alignment.\nSame for below.",
+      "range": {
+        "startLine": 75,
+        "startChar": 23,
+        "endLine": 75,
+        "endChar": 42
+      },
+      "revId": "351046247e7a9244449a7451838e14f5d8c228e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6db169a0_755679a9",
+        "filename": "platform/ext/target/mps2/an539/partition/region_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-21T07:35:49Z",
+      "side": 1,
+      "message": "Please move these to flash_layout.h",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 52
+      },
+      "revId": "351046247e7a9244449a7451838e14f5d8c228e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1351ad4_ae6498e1",
+        "filename": "platform/ext/target/mps2/an539/partition/region_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-21T07:35:49Z",
+      "side": 1,
+      "message": "Same comment as the TOTAL_ROM_SIZE.",
+      "range": {
+        "startLine": 94,
+        "startChar": 8,
+        "endLine": 94,
+        "endChar": 22
+      },
+      "revId": "351046247e7a9244449a7451838e14f5d8c228e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "845a5aea_d3f726c9",
+        "filename": "platform/ext/target/mps2/an539/partition/region_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-21T07:35:49Z",
+      "side": 1,
+      "message": "I guess this should be SSRAM2",
+      "range": {
+        "startLine": 110,
+        "startChar": 1,
+        "endLine": 110,
+        "endChar": 51
+      },
+      "revId": "351046247e7a9244449a7451838e14f5d8c228e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fe43036_4ce70579",
+        "filename": "platform/ext/target/mps2/an539/partition/region_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-21T07:35:49Z",
+      "side": 1,
+      "message": "Is it SSRAM2?",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 51
+      },
+      "revId": "351046247e7a9244449a7451838e14f5d8c228e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c96ce5a3_5dda6cbf",
+        "filename": "platform/ext/target/mps2/an539/partition/region_limits.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-21T07:35:49Z",
+      "side": 1,
+      "message": "I don\u0027t think this file is used?\nIt can be merged to the flash_layout.",
+      "revId": "351046247e7a9244449a7451838e14f5d8c228e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
