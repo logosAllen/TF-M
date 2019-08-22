@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f12d534_bf9b064d",
+        "filename": "bl2/ext/mcuboot/scripts/imgtool_lib/keys.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-22T15:35:03Z",
+      "side": 1,
+      "message": "You could define a default value for it (public_key_format\u003d\u0027hash\u0027) and then you wouldn\u0027t have to modify the do_getpub() function in imgtool.py .",
+      "range": {
+        "startLine": 111,
+        "startChar": 14,
+        "endLine": 111,
+        "endChar": 32
+      },
+      "revId": "26c0e72f622b882a075d20c7ba314836cbf169a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
