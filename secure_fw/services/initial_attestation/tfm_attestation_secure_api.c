@@ -15,12 +15,7 @@
 #endif
 #include <string.h>
 
-#ifndef TFM_PSA_API
-/* FIXME: If iovec will be supported by SPM then remove the usage of
- * scratch area.
- */
-extern uint8_t *tfm_scratch_area;
-#else
+#ifdef TFM_PSA_API
 #define IOVEC_LEN(x) (sizeof(x)/sizeof(x[0]))
 #endif
 
@@ -45,6 +40,7 @@ psa_initial_attest_get_token(const uint8_t *challenge_obj,
     psa_outvec *out_vec;
     uint8_t *challenge_buff;
     uint8_t *token_buff;
+    uint8_t buffer[600];
 #endif
 
 #ifdef TFM_PSA_API
@@ -67,25 +63,20 @@ psa_initial_attest_get_token(const uint8_t *challenge_obj,
         *token_size = out_vec[0].len;
     }
 #else
-    if (tfm_core_set_buffer_area(TFM_BUFFER_SHARE_SCRATCH) !=
-                                                         (int32_t)TFM_SUCCESS) {
-        return PSA_ATTEST_ERR_GENERAL;
-    }
 
     /*
-     * Scratch area layout
-     * -------------------------------------------------------
-     * |in_vec[0] | out_vec[0] | challenge_buff | token_buff |
-     * -------------------------------------------------------
+     *  Buffer area layout
+     *  -------------------------------------------------------
+     *  |in_vec[0] | out_vec[0] | challenge_buff | token_buff |
+     *  -------------------------------------------------------
      */
 
-    in_vec  = (psa_invec  *)(tfm_scratch_area);
+    in_vec  = (psa_invec  *)(buffer);
     out_vec = (psa_outvec *)(in_vec + 1);
 
     challenge_buff = (uint8_t *)(out_vec + 1);
     token_buff     = (uint8_t *)(challenge_buff + challenge_size);
 
-    /* Copy challenge object to scratch area */
     (void)tfm_memcpy(challenge_buff, challenge_obj, challenge_size);
 
     in_vec[0].base = challenge_buff;
@@ -119,12 +110,13 @@ psa_initial_attest_get_token_size(uint32_t challenge_size,
         {token_size, sizeof(uint32_t)}
     };
 #else
-    struct paramters_t {
+    struct parameters_t {
         psa_invec in_vec;
         uint32_t challenge_size;
         psa_outvec out_vec;
         uint32_t token_size;
     };
+    uint8_t buffer[sizeof(struct parameters_t)];
 #endif
 
 #ifdef TFM_PSA_API
@@ -143,18 +135,15 @@ psa_initial_attest_get_token_size(uint32_t challenge_size,
         return PSA_ATTEST_ERR_GENERAL;
     }
 #else
-    if (tfm_core_set_buffer_area(TFM_BUFFER_SHARE_SCRATCH) !=
-                                                         (int32_t)TFM_SUCCESS) {
-        return PSA_ATTEST_ERR_GENERAL;
-    }
 
-    struct paramters_t *param = (struct paramters_t *)tfm_scratch_area;
     /*
-     * Scratch area layout
-     * ------------------------------------------------------
-     * |in_vec[0] | challenge_size | out_vec[0] | token_size|
-     * ------------------------------------------------------
+     *  Buffer area layout
+     *  -------------------------------------------------------
+     *  |in_vec[0] | challenge_size | out_vec[0] | token_size |
+     *  -------------------------------------------------------
      */
+
+    struct parameters_t *param = (struct parameters_t *)buffer;
     param->challenge_size = challenge_size;
     param->in_vec.base  = &param->challenge_size;
     param->in_vec.len   = sizeof(uint32_t);
