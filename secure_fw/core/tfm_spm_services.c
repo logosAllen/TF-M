@@ -14,8 +14,6 @@
 #include "spm_api.h"
 #include "psa/service.h"
 
-uint8_t *tfm_scratch_area;
-uint32_t tfm_scratch_area_size;
 nsfptr_t ns_entry;
 
 void jump_to_ns_code(void)
