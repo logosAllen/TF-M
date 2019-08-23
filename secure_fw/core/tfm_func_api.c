@@ -34,8 +34,6 @@
 #define REGION_NAME(a, b, c) REGION(a, b, c)
 #define REGION_DECLARE(a, b, c) extern uint32_t REGION_NAME(a, b, c)
 
-REGION_DECLARE(Image$$, TFM_UNPRIV_SCRATCH, $$ZI$$Base);
-REGION_DECLARE(Image$$, TFM_UNPRIV_SCRATCH, $$ZI$$Limit);
 REGION_DECLARE(Image$$, TFM_SECURE_STACK, $$ZI$$Base);
 REGION_DECLARE(Image$$, TFM_SECURE_STACK, $$ZI$$Limit);
 
@@ -420,14 +418,9 @@ static enum tfm_status_e tfm_start_partition(
         tfm_spm_partition_set_caller_client_id(partition_idx, client_id);
     }
 
-    /* Default share to scratch area in case of partition to partition calls
-     * this way partitions always get default access to input buffers
-     */
     /* FixMe: return value/error handling TBD */
     (void)tfm_spm_partition_set_share(
-               partition_idx,
-               desc_ptr->ns_caller ?
-                           TFM_BUFFER_SHARE_NS_CODE : TFM_BUFFER_SHARE_SCRATCH);
+               partition_idx, TFM_BUFFER_SHARE_NS_CODE);
 
     /* In level one, only switch context and return from exception if in
      * handler mode
@@ -1098,11 +1091,8 @@ void tfm_core_set_buffer_area_handler(uint32_t *args)
             tfm_spm_partition_get_running_partition_idx();
     const struct spm_partition_runtime_data_t *curr_part_data =
             tfm_spm_partition_get_runtime_data(running_partition_idx);
-    uint32_t caller_partition_idx = curr_part_data->caller_partition_idx;
     uint32_t running_partition_flags =
             tfm_spm_partition_get_flags(running_partition_idx);
-    uint32_t caller_partition_flags =
-            tfm_spm_partition_get_flags(caller_partition_idx);
 
      /* tfm_core_set_buffer_area() returns int32_t */
     int32_t *res_ptr = (int32_t *)&args[0];
@@ -1120,10 +1110,8 @@ void tfm_core_set_buffer_area_handler(uint32_t *args)
 
     switch (args[0]) {
     case TFM_BUFFER_SHARE_DEFAULT:
-        share = (!(caller_partition_flags & SPM_PART_FLAG_APP_ROT)) ?
-                            TFM_BUFFER_SHARE_NS_CODE : TFM_BUFFER_SHARE_SCRATCH;
+        share = TFM_BUFFER_SHARE_NS_CODE;
         break;
-    case TFM_BUFFER_SHARE_SCRATCH:
     case TFM_BUFFER_SHARE_NS_CODE:
         share = args[0];
         break;
