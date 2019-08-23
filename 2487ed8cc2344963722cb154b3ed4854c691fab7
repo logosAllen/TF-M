@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "b49e9f40_32aa3243",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-23T11:58:47Z",
+      "side": 1,
+      "message": "Okay, I saw it\u0027s going to use the current_image global variable. (However, we will have to refactor this with the next code sync with the original MCUBoot repository.)",
+      "parentUuid": "1bdde5c4_fc8f6e64",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 17
+      },
+      "revId": "2487ed8cc2344963722cb154b3ed4854c691fab7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd5b484d_60badb08",
         "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
         "patchSetId": 2
