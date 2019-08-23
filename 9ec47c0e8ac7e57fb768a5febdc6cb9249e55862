@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e02655c_4ea438d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-23T12:09:19Z",
+      "side": 1,
+      "message": "need",
+      "range": {
+        "startLine": 10,
+        "startChar": 22,
+        "endLine": 10,
+        "endChar": 27
+      },
+      "revId": "9ec47c0e8ac7e57fb768a5febdc6cb9249e55862",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc508c7a_19def311",
+        "filename": "bl2/ext/mcuboot/keys.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-23T12:09:19Z",
+      "side": 1,
+      "message": "\"const int bootutil_key_cnt \u003d MCUBOOT_IMAGE_NUMBER;\" ?",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 22
+      },
+      "revId": "9ec47c0e8ac7e57fb768a5febdc6cb9249e55862",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "69b5d3c8_7b47025e",
+        "filename": "platform/ext/common/tfm_rotpk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-08-23T12:09:19Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 6
+      },
+      "revId": "9ec47c0e8ac7e57fb768a5febdc6cb9249e55862",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
