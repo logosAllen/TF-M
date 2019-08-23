@@ -483,7 +483,7 @@ Linux
 """""
 .. code-block:: bash
 
-    export PLANTUML_JAR_PATH="~/plantuml/plantuml.jar"
+    export PLANTUML_JAR_PATH=~/plantuml/plantuml.jar
 
 Windows + Cygwin
 """"""""""""""""
