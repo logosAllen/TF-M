@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6a26ffe_c2e354b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-08-23T14:49:59Z",
+      "side": 1,
+      "message": "Suggest rewording as:\nThe example in the documentation for setting the PLANTUML_JAR_PATH environment variable is wrong, and makes cmake unable to find the tool. As a fix the quotation is removed.\n\nThe problem is the example has the value to be set quoted while the path is ~ relative. As a result the shell will not resolve the ~ character to the home path, and the environment variable will contain the path in the verbatim ~ relative form. When the build-system uses the value, it gets passed to the kernel as is, but the kernel can not resolve ~ as ~ referring to the home directory is a shell feature.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "5f11c74e1df5c645100e9f8784f841edc995bc25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "27ff30a6_cd3e7011",
+        "filename": "docs/user_guides/tfm_sw_requirement.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-08-23T14:49:59Z",
+      "side": 1,
+      "message": "Please remove quotation from here too.",
+      "range": {
+        "startLine": 232,
+        "startChar": 4,
+        "endLine": 233,
+        "endChar": 52
+      },
+      "revId": "5f11c74e1df5c645100e9f8784f841edc995bc25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6143a988_460e742a",
+        "filename": "docs/user_guides/tfm_sw_requirement.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-08-23T14:49:59Z",
+      "side": 1,
+      "message": "Pls remove quotation from there too.",
+      "range": {
+        "startLine": 288,
+        "startChar": 11,
+        "endLine": 289,
+        "endChar": 56
+      },
+      "revId": "5f11c74e1df5c645100e9f8784f841edc995bc25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86b41310_6c20fc76",
+        "filename": "docs/user_guides/tfm_sw_requirement.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-08-23T14:49:59Z",
+      "side": 1,
+      "message": "Pls remove quotation from there too.",
+      "range": {
+        "startLine": 291,
+        "startChar": 31,
+        "endLine": 291,
+        "endChar": 52
+      },
+      "revId": "5f11c74e1df5c645100e9f8784f841edc995bc25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d2ba925d_3e93ccf9",
+        "filename": "docs/user_guides/tfm_sw_requirement.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-08-23T14:49:59Z",
+      "side": 1,
+      "message": "Pls remove quotation from there too.",
+      "range": {
+        "startLine": 304,
+        "startChar": 16,
+        "endLine": 304,
+        "endChar": 61
+      },
+      "revId": "5f11c74e1df5c645100e9f8784f841edc995bc25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5bc17c7_69ee81d4",
+        "filename": "docs/user_guides/tfm_sw_requirement.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-08-23T14:49:59Z",
+      "side": 1,
+      "message": "Apply the fix here too.",
+      "revId": "5f11c74e1df5c645100e9f8784f841edc995bc25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e18503c0_1f134388",
+        "filename": "docs/user_guides/tfm_sw_requirement.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-08-23T14:49:59Z",
+      "side": 1,
+      "message": "Apply the fix here too.",
+      "revId": "5f11c74e1df5c645100e9f8784f841edc995bc25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6b01db7_46236658",
+        "filename": "docs/user_guides/tfm_sw_requirement.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-08-23T14:49:59Z",
+      "side": 1,
+      "message": "Apply the fix here too.",
+      "revId": "5f11c74e1df5c645100e9f8784f841edc995bc25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
