@@ -323,7 +323,6 @@ void tfm_spm_partition_set_caller_client_id(uint32_t partition_idx,
  * \note share has to have one of the buffer share values:
  *           - TFM_BUFFER_SHARE_DISABLE
  *           - TFM_BUFFER_SHARE_NS_CODE
- *           - TFM_BUFFER_SHARE_SCRATCH
  *           - TFM_BUFFER_SHARE_PRIV
  *           - TFM_BUFFER_SHARE_DEFAULT
  */

@@ -53,7 +53,6 @@ struct tfm_sfn_req_s {
 
 #define TFM_BUFFER_SHARE_DISABLE 0U
 #define TFM_BUFFER_SHARE_NS_CODE 1U
-#define TFM_BUFFER_SHARE_SCRATCH 2U
 /* only for TCB in level 2, all in level 1 */
 #define TFM_BUFFER_SHARE_PRIV    3U
 #define TFM_BUFFER_SHARE_DEFAULT 4U
