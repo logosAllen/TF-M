@@ -557,3 +557,39 @@ void tfm_pendsv_do_schedule(struct tfm_state_context_ext *ctxb)
         tfm_thrd_context_switch(ctxb, pth_curr, pth_next);
     }
 }
+
+enum spm_err_t tfm_spm_db_init(void)
+{
+    struct spm_partition_desc_t *part_ptr;
+
+    /* This function initialises partition db */
+
+    /* There is a single partition that is used by TF-M internally.
+     * It is explicitly added to the partition db here.
+     */
+
+    /* For the non secure Execution environment */
+    extern uint32_t Image$$ARM_LIB_STACK$$ZI$$Base[];
+    extern uint32_t Image$$ARM_LIB_STACK$$ZI$$Limit[];
+    uint32_t psp_stack_bottom = (uint32_t)Image$$ARM_LIB_STACK$$ZI$$Base;
+    uint32_t psp_stack_top = (uint32_t)Image$$ARM_LIB_STACK$$ZI$$Limit;
+
+    part_ptr = &(g_spm_partition_db.partitions[
+                                         NON_SECURE_INTERNAL_PARTITION_DB_IDX]);
+    part_ptr->static_data.partition_id = TFM_SP_NON_SECURE_ID;
+    part_ptr->static_data.partition_flags = SPM_PART_FLAG_APP_ROT |
+                                            SPM_PART_FLAG_IPC;
+    part_ptr->static_data.partition_priority = TFM_PRIORITY_LOW;
+    part_ptr->static_data.partition_init = tfm_nspm_thread_entry;
+
+    part_ptr->memory_data.stack_bottom = psp_stack_bottom;
+    part_ptr->memory_data.stack_top    = psp_stack_top;
+    /* Since RW, ZI and stack are configured as one MPU region, configure
+     * RW start address to psp_stack_bottom to get RW access to stack
+     */
+    part_ptr->memory_data.rw_start     = psp_stack_bottom;
+
+    g_spm_partition_db.is_init = 1;
+
+    return SPM_ERR_OK;
+}

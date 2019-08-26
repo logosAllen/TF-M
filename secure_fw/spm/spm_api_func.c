@@ -262,3 +262,42 @@ void tfm_spm_partition_cleanup_context(uint32_t partition_idx)
     partition->runtime_data.orig_outvec = 0;
     partition->runtime_data.iovec_api = 0;
 }
+
+enum spm_err_t tfm_spm_db_init(void)
+{
+    struct spm_partition_desc_t *part_ptr;
+    static uint32_t ns_interrupt_ctx_stack[
+           sizeof(struct interrupted_ctx_stack_frame_t)/sizeof(uint32_t)] = {0};
+    static uint32_t tfm_core_interrupt_ctx_stack[
+           sizeof(struct interrupted_ctx_stack_frame_t)/sizeof(uint32_t)] = {0};
+
+    /* This function initialises partition db */
+
+    /* There are a few partitions that are used by TF-M internally.
+     * These are explicitly added to the partition db here.
+     */
+
+    /* For the non secure Execution environment */
+    part_ptr = &(g_spm_partition_db.partitions[
+                                         NON_SECURE_INTERNAL_PARTITION_DB_IDX]);
+    part_ptr->static_data.partition_id = TFM_SP_NON_SECURE_ID;
+    part_ptr->static_data.partition_flags = 0;
+
+    part_ptr->runtime_data.partition_state = SPM_PARTITION_STATE_UNINIT;
+    part_ptr->runtime_data.ctx_stack_ptr = ns_interrupt_ctx_stack;
+
+    tfm_nspm_configure_clients();
+
+    /* For the TF-M core environment itself */
+    part_ptr = &(g_spm_partition_db.partitions[
+                                           TFM_CORE_INTERNAL_PARTITION_DB_IDX]);
+    part_ptr->static_data.partition_id = TFM_SP_CORE_ID;
+    part_ptr->static_data.partition_flags =
+                                  SPM_PART_FLAG_APP_ROT | SPM_PART_FLAG_PSA_ROT;
+    part_ptr->runtime_data.partition_state = SPM_PARTITION_STATE_UNINIT;
+    part_ptr->runtime_data.ctx_stack_ptr = tfm_core_interrupt_ctx_stack;
+
+    g_spm_partition_db.is_init = 1;
+
+    return SPM_ERR_OK;
+}
