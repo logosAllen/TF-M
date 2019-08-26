@@ -26,13 +26,17 @@ if (NOT DEFINED ENABLE_INITIAL_ATTESTATION)
 	message(FATAL_ERROR "Incomplete build configuration: ENABLE_INITIAL_ATTESTATION is undefined. ")
 endif()
 
+if (NOT DEFINED ATTEST_INCLUDE_OPTIONAL_CLAIMS)
+	message(FATAL_ERROR "Incomplete build configuration: ATTEST_INCLUDE_OPTIONAL_CLAIMS is undefined. ")
+endif()
+
 if (ENABLE_INITIAL_ATTESTATION)
 	if (NOT DEFINED TFM_ROOT_DIR)
 		message(FATAL_ERROR "Please set TFM_ROOT_DIR before including this file.")
 	endif()
 
 	#Append all our source files to global lists.
-	list(APPEND ALL_SRC_C
+	list(APPEND ATTEST_C_SRC
 		"${INITIAL_ATTESTATION_DIR}/tfm_attestation_secure_api.c"
 		"${INITIAL_ATTESTATION_DIR}/tfm_attestation.c"
 		"${INITIAL_ATTESTATION_DIR}/tfm_attestation_req_mngr.c"
@@ -40,6 +44,14 @@ if (ENABLE_INITIAL_ATTESTATION)
 		"${INITIAL_ATTESTATION_DIR}/attestation_key.c"
 		"${INITIAL_ATTESTATION_DIR}/attest_token.c"
 		)
+
+	if (ATTEST_INCLUDE_OPTIONAL_CLAIMS)
+		set_property(SOURCE ${ATTEST_C_SRC} APPEND PROPERTY COMPILE_DEFINITIONS INCLUDE_OPTIONAL_CLAIMS)
+	endif()
+
+	#Inform the user about attestation service features selected based on the cmake flags
+	message("The Initial Attestation service compile configuration is as follows:")
+	message("- ATTEST_INCLUDE_OPTIONAL_CLAIMS: " ${ATTEST_INCLUDE_OPTIONAL_CLAIMS})
 
 	#Setting include directories
 	embedded_include_directories(PATH ${TFM_ROOT_DIR} ABSOLUTE)
@@ -76,6 +88,9 @@ if (ENABLE_INITIAL_ATTESTATION)
 		include(${PLATFORM_CMAKE_FILE})
 	endif()
 
+	#Append all our source files to global lists.
+	list(APPEND ALL_SRC_C ${ATTEST_C_SRC})
+	unset(ATTEST_C_SRC)
 else()
 	message(FATAL_ERROR "Build system currently doesn't support selectively disabling of a service.")
 endif()
