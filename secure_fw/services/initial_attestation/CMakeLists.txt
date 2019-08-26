@@ -42,6 +42,10 @@ endif()
 add_library(tfm_attest STATIC ${ALL_SRC_ASM} ${ALL_SRC_C} $<TARGET_OBJECTS:tfm_qcbor> $<TARGET_OBJECTS:tfm_t_cose_sign>)
 embedded_set_target_compile_defines(TARGET tfm_attest LANGUAGE C DEFINES __ARM_FEATURE_CMSE=3 __thumb2__ TFM_LVL=${TFM_LVL})
 
+if (CMAKE_BUILD_TYPE STREQUAL "Debug")
+	embedded_set_target_compile_defines(TARGET tfm_attest LANGUAGE C DEFINES INCLUDE_OPTIONAL_CLAIMS APPEND)
+endif()
+
 #Set common compiler flags
 config_setting_shared_compiler_flags(tfm_attest)
 
