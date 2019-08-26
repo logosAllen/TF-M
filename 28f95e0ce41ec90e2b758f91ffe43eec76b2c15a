@@ -22,6 +22,30 @@
       "revId": "28f95e0ce41ec90e2b758f91ffe43eec76b2c15a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb6d501f_ce9525aa",
+        "filename": "platform/ext/target/psoc6/Device/Source/armclang/startup_psoc6_bl2.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-08-26T15:23:35Z",
+      "side": 1,
+      "message": "Oops. Will revert it back.",
+      "parentUuid": "ecccffbc_71c0420e",
+      "range": {
+        "startLine": 46,
+        "startChar": 24,
+        "endLine": 46,
+        "endChar": 34
+      },
+      "revId": "28f95e0ce41ec90e2b758f91ffe43eec76b2c15a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c277f384_3f01e1fc",
+        "filename": "platform/ext/target/psoc6/Device/Source/armclang/startup_psoc6_bl2.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-08-26T15:23:35Z",
+      "side": 0,
+      "message": "The memory management fault is only supported by the M4 core.",
+      "parentUuid": "3fcb482e_9f477638",
+      "range": {
+        "startLine": 48,
+        "startChar": 24,
+        "endLine": 48,
+        "endChar": 41
+      },
+      "revId": "f35acca3f31ca39013bd60cfbc2d257dbc72d2bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e5c0e3fa_6ae27f7e",
         "filename": "platform/ext/target/psoc6/Device/Source/armclang/startup_psoc6_bl2.s",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e93de58b_833e4925",
+        "filename": "platform/ext/target/psoc6/Device/Source/armclang/startup_psoc6_bl2.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-08-26T15:23:35Z",
+      "side": 0,
+      "message": "The bus fault is supported only by the M4 core.",
+      "parentUuid": "e5c0e3fa_6ae27f7e",
+      "range": {
+        "startLine": 49,
+        "startChar": 24,
+        "endLine": 49,
+        "endChar": 40
+      },
+      "revId": "f35acca3f31ca39013bd60cfbc2d257dbc72d2bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "df1cfd78_1e137b3d",
         "filename": "platform/ext/target/psoc6/Device/Source/armclang/startup_psoc6_bl2.s",
         "patchSetId": 1
@@ -59,6 +107,24 @@
       "writtenOn": "2019-08-23T01:03:43Z",
       "side": 0,
       "message": "ditto",
+      "revId": "f35acca3f31ca39013bd60cfbc2d257dbc72d2bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c8de9df_90f74f3d",
+        "filename": "platform/ext/target/psoc6/Device/Source/armclang/startup_psoc6_bl2.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-08-26T15:23:35Z",
+      "side": 0,
+      "message": "The usage fault is supported only by the M4 core.",
+      "parentUuid": "df1cfd78_1e137b3d",
       "revId": "f35acca3f31ca39013bd60cfbc2d257dbc72d2bf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
