@@ -27,6 +27,9 @@
 #define TFM_PARTITION_PRIVILEGED_MODE   1
 #define TFM_PARTITION_UNPRIVILEGED_MODE 0
 
+/* TF-M internally used partition indexes */
+#define NON_SECURE_INTERNAL_PARTITION_DB_IDX 0
+
 enum spm_err_t {
     SPM_ERR_OK = 0,
     SPM_ERR_PARTITION_DB_NOT_INIT,
@@ -49,6 +52,7 @@ enum spm_err_t {
 #define SPM_PART_FLAG_IPC     0x04
 
 #ifndef TFM_PSA_API
+#define TFM_CORE_INTERNAL_PARTITION_DB_IDX 1
 /**
  * \brief Holds the iovec parameters that are passed to a service
  *
