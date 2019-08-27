@@ -187,7 +187,7 @@
 #define SMPU10_SLAVE_CONFIG {\
     .address = (void *)SMPU10_BASE, \
     .regionSize = SMPU10_REGIONSIZE, \
-    .subregions = ALL_ENABLED, \
+    .subregions = CY_PROT_SUBREGION_DIS7, \
     .userPermission = CY_PROT_PERM_RW, \
     .privPermission = CY_PROT_PERM_RW, \
     .secure = true, \
@@ -199,6 +199,28 @@
 /* SMPU requires base address aligned to size */
 #if SMPU10_BASE % REGIONSIZE_TO_BYTES(SMPU10_REGIONSIZE)
 #error "Flash layout has changed - SMPU10 needs updating"
+#endif
+
+/* SMPU11 - 2KB of privileged executable data in SRAM
+ * Note: Region overrides last 2Kb of SMPU10 region*/
+#define SMPU11_BASE (SMPU10_BASE + REGIONSIZE_TO_BYTES(SMPU10_REGIONSIZE) - \
+		REGIONSIZE_TO_BYTES(CY_PROT_SIZE_2KB))
+#define SMPU11_REGIONSIZE CY_PROT_SIZE_4KB
+#define SMPU11_SLAVE_CONFIG {\
+    .address = (void *)SMPU11_BASE, \
+    .regionSize = SMPU11_REGIONSIZE, \
+    .subregions = ALL_ENABLED, \
+    .userPermission = CY_PROT_PERM_DISABLED, \
+    .privPermission = CY_PROT_PERM_RWX, \
+    .secure = true, \
+    .pcMatch = false, \
+    .pcMask = SECURE_PCS_MASK, \
+}
+#define SMPU11_MASTER_CONFIG COMMON_SMPU_MASTER_CONFIG
+
+/* SMPU requires base address aligned to size */
+#if SMPU11_BASE % REGIONSIZE_TO_BYTES(SMPU11_REGIONSIZE)
+#error "Flash layout has changed - SMPU11 needs updating"
 #endif
 
 /* S_DATA_UNPRIV_START must be set to the base address of SMPU10 */

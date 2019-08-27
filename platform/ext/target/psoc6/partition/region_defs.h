@@ -113,6 +113,12 @@
 
 #define S_DATA_START    (S_RAM_ALIAS(0x0))
 #define S_DATA_SIZE     (TOTAL_RAM_SIZE / 2)
+
+/* Reserve 2Kb for RAM-based executable code*/
+#define TFM_RAM_CODE_REGION_SIZE (0x800)
+#define TFM_RAM_CODE_REGION_START (S_DATA_START + S_DATA_SIZE -\
+                                   TFM_RAM_CODE_REGION_SIZE)
+
 /* We need the unprivileged data area to be aligned so that an SMPU
  * region can cover it.
  */
