@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06b4f0f8_88c53e59",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-08-27T09:06:55Z",
+      "side": 1,
+      "message": "I think this could be rephased a bit, to express the relation of the config file and isolation level 3:\nSo something like this:\n\"ConfigCoreTest.cmake is used to test TF-M core in isolation level 3.\"\n\nAnd maybe add an extra line at the end of the commit message:\n\"Core functionality in isolation level 1 is tested by ConfigRegression.cmake\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 69
+      },
+      "revId": "866a55a8159ae5b233cd1a381e47d7da40f3023c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bdb70feb_480bb693",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-08-27T09:06:55Z",
+      "side": 1,
+      "message": "Should be past tense",
+      "range": {
+        "startLine": 10,
+        "startChar": 36,
+        "endLine": 10,
+        "endChar": 43
+      },
+      "revId": "866a55a8159ae5b233cd1a381e47d7da40f3023c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
