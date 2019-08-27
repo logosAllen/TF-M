@@ -169,7 +169,7 @@
     .regionSize = SMPU9_REGIONSIZE, \
     .subregions = ALL_ENABLED, \
     .userPermission = CY_PROT_PERM_DISABLED, \
-    .privPermission = CY_PROT_PERM_RW, \
+    .privPermission = CY_PROT_PERM_RWX, \
     .secure = true, \
     .pcMatch = false, \
     .pcMask = SECURE_PCS_MASK, \

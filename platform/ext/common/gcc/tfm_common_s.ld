@@ -117,6 +117,9 @@ SECTIONS
         LONG (ADDR(.TFM_SP_IPC_CLIENT_TEST_DATA))
         LONG (SIZEOF(.TFM_SP_IPC_CLIENT_TEST_DATA))
 #endif /* TFM_PARTITION_TEST_CORE_IPC */
+        LONG (LOADADDR(.TFM_RAM_CODE))
+        LONG (ADDR(.TFM_RAM_CODE))
+        LONG (SIZEOF(.TFM_RAM_CODE))
         __copy_table_end__ = .;
     } > FLASH
 
@@ -714,6 +717,14 @@ SECTIONS
     } > RAM
     Image$$ARM_LIB_STACK$$ZI$$Base = ADDR(.psp_stack);
     Image$$ARM_LIB_STACK$$ZI$$Limit = ADDR(.psp_stack) + SIZEOF(.psp_stack);
+
+    /* Code executed from RAM */
+    .TFM_RAM_CODE : ALIGN(32)
+    {
+        KEEP(*(.*_ramfunc*))
+	KEEP(*(SFN))
+        . = ALIGN(4);
+    } > RAM AT> FLASH
 
 #if TFM_MULTI_CORE_TOPOLOGY && defined(S_DATA_UNPRIV_START)
     /* PSP Stack is privileged in Multi-core */
