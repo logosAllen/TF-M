@@ -714,7 +714,6 @@ static struct spm_partition_desc_t partition_list [] =
                 },
 #endif /* !defined(TFM_PSA_API) */
             .signal_mask          = 0,
-            .index                = 0,
         },
 
         .platform_data            = NULL,
@@ -761,7 +760,6 @@ static struct spm_partition_desc_t partition_list [] =
                 },
 #endif /* !defined(TFM_PSA_API) */
             .signal_mask          = 0,
-            .index                = 0,
         },
 
     /* platform data */
@@ -814,7 +812,6 @@ static struct spm_partition_desc_t partition_list [] =
                 },
 #endif /* !defined(TFM_PSA_API) */
             .signal_mask          = 0,
-            .index                = 0,
         },
 
         .platform_data            = NULL,
@@ -861,7 +858,6 @@ static struct spm_partition_desc_t partition_list [] =
                 },
 #endif /* !defined(TFM_PSA_API) */
             .signal_mask          = 0,
-            .index                = 0,
         },
 
         .platform_data            = NULL,
@@ -908,7 +904,6 @@ static struct spm_partition_desc_t partition_list [] =
                 },
 #endif /* !defined(TFM_PSA_API) */
             .signal_mask          = 0,
-            .index                = 0,
         },
 
         .platform_data            = NULL,
@@ -955,7 +950,6 @@ static struct spm_partition_desc_t partition_list [] =
                 },
 #endif /* !defined(TFM_PSA_API) */
             .signal_mask          = 0,
-            .index                = 0,
         },
 
     /* platform data */
@@ -1005,7 +999,6 @@ static struct spm_partition_desc_t partition_list [] =
                 },
 #endif /* !defined(TFM_PSA_API) */
             .signal_mask          = 0,
-            .index                = 0,
         },
 
         .platform_data            = NULL,
@@ -1053,7 +1046,6 @@ static struct spm_partition_desc_t partition_list [] =
                 },
 #endif /* !defined(TFM_PSA_API) */
             .signal_mask          = 0,
-            .index                = 0,
         },
 
     /* platform data */
@@ -1103,7 +1095,6 @@ static struct spm_partition_desc_t partition_list [] =
                 },
 #endif /* !defined(TFM_PSA_API) */
             .signal_mask          = 0,
-            .index                = 0,
         },
 
         .platform_data            = NULL,
@@ -1151,7 +1142,6 @@ static struct spm_partition_desc_t partition_list [] =
                 },
 #endif /* !defined(TFM_PSA_API) */
             .signal_mask          = 0,
-            .index                = 0,
         },
 
         .platform_data            = NULL,
@@ -1199,7 +1189,6 @@ static struct spm_partition_desc_t partition_list [] =
                 },
 #endif /* !defined(TFM_PSA_API) */
             .signal_mask          = 0,
-            .index                = 0,
         },
 
     /* platform data */
