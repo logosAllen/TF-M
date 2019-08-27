@@ -11,6 +11,8 @@ elseif(NOT DEFINED CORE_TEST)
 	message(FATAL_ERROR "ERROR: Incomplete Configuration: CORE_TEST not defined, Include this file from a Config*.cmake")
 elseif(NOT DEFINED TFM_LVL)
 	message(FATAL_ERROR "ERROR: Incomplete Configuration: TFM_LVL not defined, Include this file from a Config*.cmake")
+elseif(NOT DEFINED CORE_IPC)
+	message(FATAL_ERROR "ERROR: Incomplete Configuration: CORE_IPC not deinfed. Include this file from a Config*.cmake")
 endif()
 
 if(NOT DEFINED COMPILER)
@@ -151,21 +153,36 @@ if (TFM_LEGACY_API)
 	add_definitions(-DTFM_LEGACY_API)
 endif()
 
+if (NOT DEFINED TFM_PLATFORM_ENABLE_CORE_TEST)
+	# If the platform doesn't explicitly require to skip Core test, enable it
+	# by default.
+	set(TFM_PLATFORM_ENABLE_CORE_TEST ON)
+endif()
+
 if (SERVICES_TEST_ENABLED)
 	set(SERVICE_TEST_S ON)
 	set(SERVICE_TEST_NS ON)
 	if (CORE_IPC)
 		set(CORE_TEST_IPC ON)
 	endif()
-	set(CORE_TEST_POSITIVE ON)
+
+	if (TFM_PLATFORM_ENABLE_CORE_TEST)
+		set(CORE_TEST_POSITIVE ON)
+	endif()
 endif()
 
 if (CORE_TEST)
+	if (TFM_PLATFORM_ENABLE_CORE_TEST)
+		set(CORE_TEST_POSITIVE ON)
+		set(CORE_TEST_INTERACTIVE OFF)
+	else()
+		# Clear CORE_TEST if the platform requires to skip the core test suites.
+		set(CORE_TEST OFF)
+	endif()
+
 	if (CORE_IPC)
 		set(CORE_TEST_IPC ON)
 	endif()
-	set(CORE_TEST_POSITIVE ON)
-	set(CORE_TEST_INTERACTIVE OFF)
 endif()
 
 if (CORE_TEST_INTERACTIVE)
