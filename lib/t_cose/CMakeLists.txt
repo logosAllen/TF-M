@@ -48,6 +48,11 @@ embedded_target_include_directories(TARGET tfm_t_cose_sign   PATH ${TFM_ROOT_DIR
 add_library(tfm_t_cose_sign   OBJECT ${ALL_SRC_C_SIGN})
 add_library(tfm_t_cose_verify OBJECT ${ALL_SRC_C_VERIFY})
 
+if (CMAKE_BUILD_TYPE STREQUAL "Debug")
+	embedded_set_target_compile_defines(TARGET tfm_t_cose_sign   LANGUAGE C DEFINES  INCLUDE_TEST_CODE_AND_KEY_ID APPEND)
+	embedded_set_target_compile_defines(TARGET tfm_t_cose_verify LANGUAGE C DEFINES  INCLUDE_TEST_CODE_AND_KEY_ID APPEND)
+endif()
+
 #Set common compiler flags
 config_setting_shared_compiler_flags(tfm_t_cose_sign)
 config_setting_shared_compiler_flags(tfm_t_cose_verify)
