@@ -93,10 +93,6 @@
 #define IMAGE_NS_CODE_SIZE \
             (FLASH_NS_PARTITION_SIZE - BL2_HEADER_SIZE - BL2_TRAILER_SIZE)
 
-/* Use SRAM1 memory to store Code data */
-#define S_ROM_ALIAS_BASE  (0x10000000)
-#define NS_ROM_ALIAS_BASE (0x10000000)
-
 /* Alias definitions for secure and non-secure areas*/
 #define S_ROM_ALIAS(x)  (S_ROM_ALIAS_BASE + (x))
 #define NS_ROM_ALIAS(x) (NS_ROM_ALIAS_BASE + (x))
@@ -121,8 +117,8 @@
  * of secure data space available after all the privileged data,
  * round that down to a power of 2 to get the actual size we want
  * to use for unprivileged data, and then determine this value from
- * that. We'd also potentially have to update the configs for SMPU9
- * and SMPU10.
+ * that. We'd also potentially have to update the configs for SMPU10
+ * and SMPU11.
  */
 #define S_DATA_UNPRIV_START (S_RAM_ALIAS(0x20000))
 #if S_DATA_UNPRIV_START % (S_DATA_SIZE - (S_DATA_UNPRIV_START - S_DATA_START))
