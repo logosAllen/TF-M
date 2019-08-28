@@ -21,16 +21,15 @@
 /* Flash layout on PSoC6 CY8CKIT_062 with BL2:
  *
  * 0x1000_0000 BL2 - MCUBoot(128 KB)
- * 0x1002_0000 Flash_area_image_0(416 KB):
+ * 0x1002_0000 Flash_area_image_0(424 KB):
  *    0x1002_0000 Secure     image primary
- *    0x1006_0000 Non-secure image primary
- * 0x1008_8000 Flash_area_image_1(416 KB):
- *    0x1008_8000 Secure     image secondary
- *    0x100c_8000 Non-secure image secondary
- * 0x100f_0000 Scratch area(32 KB)
- * 0x100f_8000 Secure Storage Area(0.02 MB)
- * 0x100f_d000 NV counters area(16 Bytes)
- * 0x100f_d014 Unused(12 KB)
+ *    0x1006_2000 Non-secure image primary
+ * 0x1008_a000 Gap area     (24 KB)
+ * 0x1009_0000 Flash_area_image_1(424 KB):
+ *    0x1009_0000 Secure     image secondary
+ *    0x100d_2000 Non-secure image secondary
+ * 0x100f_a000 Secure Storage Area(0.02 MB)
+ * 0x100f_f000 NV counters area(16 Bytes)
  *
  * Flash layout if BL2 not defined:
  * TBD
@@ -39,13 +38,13 @@
 
 /* This header file is included from linker scatter file as well, where only a
  * limited C constructs are allowed. Therefore it is not possible to include
- * here the platform_base_address.h to access flash related defines. To resolve this
- * some of the values are redefined here with different names, these are marked
- * with comment.
+ * here the platform_base_address.h to access flash related defines. To resolve
+ * this some of the values are redefined here with different names, these are
+ * marked with comment.
  */
 
 /* The size of S partition */
-#define FLASH_S_PARTITION_SIZE          0x40000      /* 256 KB */
+#define FLASH_S_PARTITION_SIZE          0x42000      /* 264 KB */
 /* The size of NS partition */
 #define FLASH_NS_PARTITION_SIZE         0x28000      /* 160 KB */
 /*
@@ -70,34 +69,51 @@
 #define FLASH_AREA_BL2_OFFSET           (0x0)
 #define FLASH_AREA_BL2_SIZE             (0x20000)  /* 128 kB */
 
-#define FLASH_AREA_IMAGE_0_OFFSET       (FLASH_AREA_BL2_SIZE)
+#define FLASH_AREA_IMAGE_0_OFFSET       (FLASH_AREA_BL2_OFFSET + \
+                                         FLASH_AREA_BL2_SIZE)
 #define FLASH_AREA_IMAGE_0_SIZE         (FLASH_PARTITION_SIZE)
 
-#define FLASH_AREA_IMAGE_1_OFFSET       (FLASH_AREA_IMAGE_0_OFFSET + FLASH_AREA_IMAGE_0_SIZE)
+/*
+ * Insert a gap area between primary partition area and secondary partition area
+ * to make sure the base address of secondary partition can be aligned with
+ * the subregion 1 in 521KB SMPU5
+ */
+#define FLASH_AREA_GAP_SIZE             (0x6000)
+
+#define FLASH_AREA_IMAGE_1_OFFSET       (FLASH_AREA_IMAGE_0_OFFSET + \
+                                         FLASH_AREA_IMAGE_0_SIZE + \
+                                         FLASH_AREA_GAP_SIZE)
 #define FLASH_AREA_IMAGE_1_SIZE         (FLASH_PARTITION_SIZE)
 
-#define FLASH_AREA_IMAGE_SCRATCH_OFFSET (FLASH_AREA_IMAGE_1_OFFSET + FLASH_AREA_IMAGE_1_SIZE)
-#define FLASH_AREA_IMAGE_SCRATCH_SIZE   (0x8000)   /* 32 KB */
+/* Not used, only the Non-swapping firmware upgrade operation is supported. */
+#define FLASH_AREA_IMAGE_SCRATCH_OFFSET (FLASH_AREA_IMAGE_1_OFFSET + \
+                                         FLASH_AREA_IMAGE_1_SIZE)
+#define FLASH_AREA_IMAGE_SCRATCH_SIZE   (0)
 
-/* Maximum number of status entries supported by the bootloader. */
-#define BOOT_STATUS_MAX_ENTRIES         (FLASH_PARTITION_SIZE / \
-                                         FLASH_AREA_IMAGE_SCRATCH_SIZE)
+/*
+ * Not used, only the Non-swapping firmware upgrade operation
+ * is supported. The maximum number of status entries
+ * supported by the bootloader.
+ */
+#define BOOT_STATUS_MAX_ENTRIES         (0)
 
 /** Maximum number of image sectors supported by the bootloader. */
 #define BOOT_MAX_IMG_SECTORS            (FLASH_PARTITION_SIZE / \
                                          FLASH_AREA_IMAGE_SECTOR_SIZE)
 
-#define FLASH_SST_AREA_OFFSET           (FLASH_AREA_IMAGE_SCRATCH_OFFSET + FLASH_AREA_IMAGE_SCRATCH_SIZE)
+#define FLASH_SST_AREA_OFFSET           (FLASH_AREA_IMAGE_SCRATCH_OFFSET + \
+                                         FLASH_AREA_IMAGE_SCRATCH_SIZE)
 #define FLASH_SST_AREA_SIZE             (0x5000)   /* 20 KB */
 
-#define FLASH_NV_COUNTERS_AREA_OFFSET   (FLASH_SST_AREA_OFFSET + FLASH_SST_AREA_SIZE)
+#define FLASH_NV_COUNTERS_AREA_OFFSET   (FLASH_SST_AREA_OFFSET + \
+                                         FLASH_SST_AREA_SIZE)
 #define FLASH_NV_COUNTERS_AREA_SIZE     (0x14)     /* 20 Bytes */
 
 /* Offset and size definition in flash area, used by assemble.py */
 #define SECURE_IMAGE_OFFSET             0x0
-#define SECURE_IMAGE_MAX_SIZE           0x40000
+#define SECURE_IMAGE_MAX_SIZE           0x42000
 
-#define NON_SECURE_IMAGE_OFFSET         0x40000
+#define NON_SECURE_IMAGE_OFFSET         0x42000
 #define NON_SECURE_IMAGE_MAX_SIZE       0x28000
 
 /* Flash device name used by BL2 and SST
@@ -132,7 +148,11 @@
 #define TFM_NV_COUNTERS_SECTOR_ADDR  FLASH_NV_COUNTERS_AREA_OFFSET
 #define TFM_NV_COUNTERS_SECTOR_SIZE  FLASH_AREA_IMAGE_SECTOR_SIZE
 
-/* FIXME: Use SRAM2 memory to store RW data */
+/* Use Flash memory to store Code data */
+#define S_ROM_ALIAS_BASE  (0x10000000)
+#define NS_ROM_ALIAS_BASE (0x10000000)
+
+/* FIXME: Use SRAM memory to store RW data */
 #define S_RAM_ALIAS_BASE  (0x08000000)
 #define NS_RAM_ALIAS_BASE (0x08000000)
 
