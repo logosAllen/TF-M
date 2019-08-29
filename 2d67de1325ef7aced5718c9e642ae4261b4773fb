@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b92fb7bc_3ba27d27",
+        "filename": "platform/ext/target/psoc6/Device/Source/armclang/startup_psoc6_s.s",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-29T07:59:10Z",
+      "side": 1,
+      "message": "It could be better to keep the same alignment with previous `EXPORT` block",
+      "revId": "2d67de1325ef7aced5718c9e642ae4261b4773fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ffa6123_458f4afd",
+        "filename": "platform/ext/target/psoc6/Device/Source/armclang/startup_psoc6_s.s",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-29T07:59:10Z",
+      "side": 1,
+      "message": "Since those handler are already defined as WEAK, is it still necessary to import those?",
+      "revId": "2d67de1325ef7aced5718c9e642ae4261b4773fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
