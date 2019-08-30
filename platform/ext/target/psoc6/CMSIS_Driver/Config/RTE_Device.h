@@ -82,7 +82,7 @@
 
 // <e> MPC (Memory Protection Controller) [Driver_SMPU12]
 // <i> Configuration settings for Driver_SMPU12 in component ::Drivers:MPC
-#define   RTE_SMPU12                                0
+#define   RTE_SMPU12                                1
 // </e> MPC (Memory Protection Controller) [Driver_SMPU12]
 
 // <e> MPC (Memory Protection Controller) [Driver_SMPU13]
