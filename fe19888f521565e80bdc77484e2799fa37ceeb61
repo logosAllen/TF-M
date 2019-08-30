@@ -1,0 +1,400 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16b6d06c_55ac6f19",
+        "filename": "platform/ext/Mps2AN539.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-30T09:27:51Z",
+      "side": 1,
+      "message": "This sentence is incomplete.",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 84
+      },
+      "revId": "fe19888f521565e80bdc77484e2799fa37ceeb61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b22b4ade_34fc1211",
+        "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-30T09:27:51Z",
+      "side": 1,
+      "message": "The flash layout is not aligned with https://review.trustedfirmware.org/c/trusted-firmware-m/+/1518",
+      "revId": "fe19888f521565e80bdc77484e2799fa37ceeb61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46fbaed7_ab43996f",
+        "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-30T09:27:51Z",
+      "side": 1,
+      "message": "Should be 0x0010_0000",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 14
+      },
+      "revId": "fe19888f521565e80bdc77484e2799fa37ceeb61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c196ecda_10fd09c5",
+        "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-30T09:27:51Z",
+      "side": 1,
+      "message": "Please add parentheses everywhere possible.",
+      "range": {
+        "startLine": 41,
+        "startChar": 39,
+        "endLine": 41,
+        "endChar": 46
+      },
+      "revId": "fe19888f521565e80bdc77484e2799fa37ceeb61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c0b2b5b_6ded1b87",
+        "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-30T09:27:51Z",
+      "side": 1,
+      "message": "Looks like this define is not used, please double confirm.",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 24
+      },
+      "revId": "fe19888f521565e80bdc77484e2799fa37ceeb61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f10ff22_271db134",
+        "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-30T09:27:51Z",
+      "side": 1,
+      "message": "Should be code",
+      "range": {
+        "startLine": 146,
+        "startChar": 32,
+        "endLine": 146,
+        "endChar": 39
+      },
+      "revId": "fe19888f521565e80bdc77484e2799fa37ceeb61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cb54607_08766c67",
+        "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-30T09:27:51Z",
+      "side": 1,
+      "message": "Please double check if this define is used.",
+      "range": {
+        "startLine": 157,
+        "startChar": 8,
+        "endLine": 157,
+        "endChar": 22
+      },
+      "revId": "fe19888f521565e80bdc77484e2799fa37ceeb61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fb95b68_aecaa594",
+        "filename": "platform/ext/target/mps2/an539/partition/region_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-30T09:27:51Z",
+      "side": 1,
+      "message": "First half of SSRAM2 is assigned to secure data?",
+      "range": {
+        "startLine": 100,
+        "startChar": 3,
+        "endLine": 100,
+        "endChar": 36
+      },
+      "revId": "fe19888f521565e80bdc77484e2799fa37ceeb61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "776f5a61_af62497c",
+        "filename": "platform/ext/target/mps2/an539/partition/region_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-30T09:27:51Z",
+      "side": 1,
+      "message": "Second half of SSRAM2 is assigned to secure data?",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 115,
+        "endChar": 36
+      },
+      "revId": "fe19888f521565e80bdc77484e2799fa37ceeb61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f14c15f0_8d262f50",
+        "filename": "platform/ext/target/mps2/an539/services/src/tfm_platform_system.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-30T09:27:51Z",
+      "side": 1,
+      "message": "Shouldn\u0027t it be TFM_PLATFORM_ERR_NOT_SUPPORTED?",
+      "range": {
+        "startLine": 26,
+        "startChar": 11,
+        "endLine": 26,
+        "endChar": 35
+      },
+      "revId": "fe19888f521565e80bdc77484e2799fa37ceeb61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "352562b4_47210cd0",
+        "filename": "platform/ext/target/mps2/an539/spm_hal.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-30T09:27:51Z",
+      "side": 1,
+      "message": "It\u0027s not clear on setting to secure privillege or unprivillege.",
+      "range": {
+        "startLine": 60,
+        "startChar": 12,
+        "endLine": 60,
+        "endChar": 35
+      },
+      "revId": "fe19888f521565e80bdc77484e2799fa37ceeb61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3496793_7ee00fe1",
+        "filename": "platform/ext/target/mps2/an539/spm_hal.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-30T09:27:51Z",
+      "side": 1,
+      "message": "Level 3 is removed, please refer to other platforms or https://review.trustedfirmware.org/c/trusted-firmware-m/+/1659.\nAnd LVL 2 is not supported for this platform, please enable it.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 18
+      },
+      "revId": "fe19888f521565e80bdc77484e2799fa37ceeb61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f20e2c1_0745d343",
+        "filename": "platform/ext/target/mps2/an539/target_cfg.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-30T09:27:51Z",
+      "side": 1,
+      "message": "What\u0027s this include for?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 29
+      },
+      "revId": "fe19888f521565e80bdc77484e2799fa37ceeb61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08adc21a_c41f2a63",
+        "filename": "platform/ext/target/mps2/an539/target_cfg.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-30T09:27:51Z",
+      "side": 1,
+      "message": "Please init all the MPC drivers even if they are not used here.\nSomeone might use them somewhere else.",
+      "revId": "fe19888f521565e80bdc77484e2799fa37ceeb61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b28cbc12_5e196905",
+        "filename": "platform/ext/target/mps2/an539/target_cfg.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-30T09:27:51Z",
+      "side": 1,
+      "message": "Please init all the PPC drivers even if they are not used here.\nSomeone might use them somewhere else.",
+      "revId": "fe19888f521565e80bdc77484e2799fa37ceeb61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31c0cb25_ab225c27",
+        "filename": "platform/ext/target/mps2/an539/target_cfg.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-30T09:27:51Z",
+      "side": 1,
+      "message": "This functions is vague whether PPC is configed to secure privillege or unprivillege.\nAnd there are three PPC config functions about secure.\nI\u0027d suggest to change them to the follows:\nppc_configure_to_secure_priv\nppc_configure_to_secure_unpriv\nppc_configure_to_non_secure_priv\nppc_configure_to_non_secure_unpriv",
+      "range": {
+        "startLine": 490,
+        "startChar": 5,
+        "endLine": 490,
+        "endChar": 28
+      },
+      "revId": "fe19888f521565e80bdc77484e2799fa37ceeb61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79327138_3e5ded45",
+        "filename": "platform/ext/target/mps2/an539/target_cfg.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-30T09:27:51Z",
+      "side": 1,
+      "message": "uint16_t should be enough.",
+      "range": {
+        "startLine": 141,
+        "startChar": 51,
+        "endLine": 141,
+        "endChar": 59
+      },
+      "revId": "fe19888f521565e80bdc77484e2799fa37ceeb61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a43a4ee6_1158941c",
+        "filename": "platform/ext/target/mps2/an539/tfm_peripherals_def.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-30T09:27:51Z",
+      "side": 1,
+      "message": "I don\u0027t see where is this defined?\nAnd please double check if it\u0027s used.",
+      "range": {
+        "startLine": 25,
+        "startChar": 35,
+        "endLine": 25,
+        "endChar": 55
+      },
+      "revId": "fe19888f521565e80bdc77484e2799fa37ceeb61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
