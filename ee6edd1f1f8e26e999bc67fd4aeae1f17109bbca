@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f8b095aa_510ed86a",
+        "filename": "app/main_ns.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-30T05:03:57Z",
+      "side": 1,
+      "message": "So far in feature branch, we are still following the previous lock/OS wrapper style, instead of the latest one on master branch.\nAfter rebasing the feature branch to latest master branch, I plan to continue including the common header file but implement dedicated files for multi-core NS interface implementation.",
+      "parentUuid": "3252188a_d850bbe8",
+      "range": {
+        "startLine": 16,
+        "startChar": 10,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "ee6edd1f1f8e26e999bc67fd4aeae1f17109bbca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dbe392c1_9e0c21d0",
         "filename": "interface/include/tfm_multi_core_api.h",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2019-08-30T02:50:42Z",
       "side": 1,
       "message": "I don\u0027t see the tfm_ns_lock_init declaration here.",
+      "revId": "ee6edd1f1f8e26e999bc67fd4aeae1f17109bbca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c163c7cf_37eb8938",
+        "filename": "interface/include/tfm_multi_core_api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-30T05:03:57Z",
+      "side": 1,
+      "message": "It is still referred from original header file.",
+      "parentUuid": "dbe392c1_9e0c21d0",
       "revId": "ee6edd1f1f8e26e999bc67fd4aeae1f17109bbca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "2808a231_68d2eecc",
+        "filename": "interface/src/tfm_multi_core_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-30T05:03:57Z",
+      "side": 1,
+      "message": "Yes but still following the previous lock ops.",
+      "parentUuid": "60db413f_ce55ec71",
+      "revId": "ee6edd1f1f8e26e999bc67fd4aeae1f17109bbca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "255374a5_2aff18b3",
         "filename": "interface/src/tfm_multi_core_api.c",
         "patchSetId": 2
@@ -70,6 +130,24 @@
       "writtenOn": "2019-08-30T02:50:42Z",
       "side": 1,
       "message": "Missing tfm_multi_core_api.h?",
+      "revId": "ee6edd1f1f8e26e999bc67fd4aeae1f17109bbca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21f98172_6b5060ed",
+        "filename": "interface/src/tfm_multi_core_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-30T05:03:57Z",
+      "side": 1,
+      "message": "It looks like so. Will add it.",
+      "parentUuid": "255374a5_2aff18b3",
       "revId": "ee6edd1f1f8e26e999bc67fd4aeae1f17109bbca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "d6795faf_12edcd0c",
+        "filename": "interface/src/tfm_multi_core_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-30T05:03:57Z",
+      "side": 1,
+      "message": "Yes. It will be replaced during rebasing.",
+      "parentUuid": "4f2c5175_758ee2e1",
+      "range": {
+        "startLine": 28,
+        "startChar": 17,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "ee6edd1f1f8e26e999bc67fd4aeae1f17109bbca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c0ac2275_f64778e8",
         "filename": "interface/src/tfm_multi_core_psa_ns_api.c",
         "patchSetId": 2
@@ -110,6 +212,30 @@
       "writtenOn": "2019-08-30T02:50:42Z",
       "side": 1,
       "message": "So these functions will be replaced with some functions in the tfm_multi_core_api? Similar to the tfm_ns_dispatch function.\nThen you don\u0027t need to extern the ns_lock_id and hide it in the tfm_multi_core_api.",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 18
+      },
+      "revId": "ee6edd1f1f8e26e999bc67fd4aeae1f17109bbca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8969c84_4f8926e9",
+        "filename": "interface/src/tfm_multi_core_psa_ns_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-30T05:03:57Z",
+      "side": 1,
+      "message": "Yes. Those will be replaced by the current OS wrappers.\nBut multi-core topology won\u0027t follow the `dispatch` style in single core since multi-core may require more complicated wait/wake-up/locking/unlocking implementation due to multiple ongoing client request feature.",
+      "parentUuid": "c0ac2275_f64778e8",
       "range": {
         "startLine": 55,
         "startChar": 4,
