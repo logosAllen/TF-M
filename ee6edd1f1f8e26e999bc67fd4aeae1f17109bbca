@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "ac71f084_f3ba5e6b",
+        "filename": "app/main_ns.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-30T05:56:45Z",
+      "side": 1,
+      "message": "OK, I misunderstood.",
+      "parentUuid": "f8b095aa_510ed86a",
+      "range": {
+        "startLine": 16,
+        "startChar": 10,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "ee6edd1f1f8e26e999bc67fd4aeae1f17109bbca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbe392c1_9e0c21d0",
         "filename": "interface/include/tfm_multi_core_api.h",
         "patchSetId": 2
@@ -78,6 +102,24 @@
       "side": 1,
       "message": "It is still referred from original header file.",
       "parentUuid": "dbe392c1_9e0c21d0",
+      "revId": "ee6edd1f1f8e26e999bc67fd4aeae1f17109bbca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6f73fc9_d2f34a93",
+        "filename": "interface/include/tfm_multi_core_api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-30T05:56:45Z",
+      "side": 1,
+      "message": "I see. Then is it necessary to include the tfm_ns_lock.h here.",
+      "parentUuid": "c163c7cf_37eb8938",
       "revId": "ee6edd1f1f8e26e999bc67fd4aeae1f17109bbca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -116,6 +158,24 @@
       "revId": "ee6edd1f1f8e26e999bc67fd4aeae1f17109bbca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c676c17a_324e5bfe",
+        "filename": "interface/src/tfm_multi_core_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-30T05:56:45Z",
+      "side": 1,
+      "message": "Got it.",
+      "parentUuid": "2808a231_68d2eecc",
+      "revId": "ee6edd1f1f8e26e999bc67fd4aeae1f17109bbca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -201,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "80f84e29_ab672974",
+        "filename": "interface/src/tfm_multi_core_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-30T05:56:45Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "d6795faf_12edcd0c",
+      "range": {
+        "startLine": 28,
+        "startChar": 17,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "ee6edd1f1f8e26e999bc67fd4aeae1f17109bbca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0ac2275_f64778e8",
         "filename": "interface/src/tfm_multi_core_psa_ns_api.c",
         "patchSetId": 2
@@ -245,6 +329,30 @@
       "revId": "ee6edd1f1f8e26e999bc67fd4aeae1f17109bbca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f3f3f5d_f968fd55",
+        "filename": "interface/src/tfm_multi_core_psa_ns_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-30T05:56:45Z",
+      "side": 1,
+      "message": "OK.",
+      "parentUuid": "d8969c84_4f8926e9",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 18
+      },
+      "revId": "ee6edd1f1f8e26e999bc67fd4aeae1f17109bbca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
