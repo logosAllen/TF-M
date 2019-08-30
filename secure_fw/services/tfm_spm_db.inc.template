@@ -138,7 +138,6 @@ struct spm_partition_desc_t partition_list [] =
             .partition_state      = SPM_PARTITION_STATE_UNINIT,
             .caller_partition_idx = SPM_INVALID_PARTITION_IDX,
             .caller_client_id     = TFM_INVALID_CLIENT_ID,
-            .share                = TFM_BUFFER_SHARE_DISABLE,
             .stack_ptr            = 0,
             .lr                   = 0,
             .iovec_api            = TFM_SFN_API_IOVEC,
