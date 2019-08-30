@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "453ba589_264286c1",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-08-30T00:20:41Z",
+      "side": 1,
+      "message": "I learned it a hard way using DS-5 debugger :)",
+      "parentUuid": "4438094d_dbee515e",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 36
+      },
+      "revId": "0c94e3ea15b3f35b80a57b0f36661289c0446040",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "719c1861_4687fac1",
         "filename": "platform/ext/common/gcc/tfm_common_s.ld",
         "patchSetId": 1
@@ -296,6 +320,30 @@
       "side": 1,
       "message": "Just a friendly reminder :) : SFN section should be configured as *Unprivileged* while Ram Code section seems to be *Privileged*. Thus if we cannot avoid relocating `SFN` section into SRAM, we may need two dedicated SMPU region to cover those two regions respectively.",
       "parentUuid": "c7e71220_68c0d8e2",
+      "range": {
+        "startLine": 725,
+        "startChar": 8,
+        "endLine": 725,
+        "endChar": 11
+      },
+      "revId": "0c94e3ea15b3f35b80a57b0f36661289c0446040",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7b261a7_b48568d6",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 1
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-08-30T00:20:41Z",
+      "side": 1,
+      "message": "Clang build doesn\u0027t move SFN code to RAM (and is not expected to do it), this seems is a GCC issue. I think to put aside gcc part for now until we\u0027re done with clang.",
+      "parentUuid": "d0cc73de_07df3ac1",
       "range": {
         "startLine": 725,
         "startChar": 8,
