@@ -1,0 +1,527 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c2d210d_dab2dae1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-30T17:40:46Z",
+      "side": 1,
+      "message": "necessary CMake",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 15
+      },
+      "revId": "e1d6aeb6c140b2ed2d77e42506ecd6e21f0b1929",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0819fe63_dae2a5ad",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-30T17:40:46Z",
+      "side": 1,
+      "message": "as this file is already using tabs, it\u0027s best to keep it consistent by using them for new additions too",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 340,
+        "endChar": 4
+      },
+      "revId": "e1d6aeb6c140b2ed2d77e42506ecd6e21f0b1929",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42abc248_0febf85b",
+        "filename": "interface/src/tfm_its_func_api.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-30T17:40:46Z",
+      "side": 1,
+      "message": "should be cast to (psa_status_t), same for other cases",
+      "range": {
+        "startLine": 33,
+        "startChar": 18,
+        "endLine": 33,
+        "endChar": 45
+      },
+      "revId": "e1d6aeb6c140b2ed2d77e42506ecd6e21f0b1929",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a57c55b_06f2c026",
+        "filename": "interface/src/tfm_its_func_api.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-30T17:40:46Z",
+      "side": 1,
+      "message": "could just return this directly, and avoid the local variable",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 12
+      },
+      "revId": "e1d6aeb6c140b2ed2d77e42506ecd6e21f0b1929",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c48d3cf_c7f7828b",
+        "filename": "interface/src/tfm_its_ipc_api.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-30T17:40:46Z",
+      "side": 1,
+      "message": "also needs the cast in this file",
+      "range": {
+        "startLine": 39,
+        "startChar": 18,
+        "endLine": 39,
+        "endChar": 45
+      },
+      "revId": "e1d6aeb6c140b2ed2d77e42506ecd6e21f0b1929",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e314096_83d38775",
+        "filename": "secure_fw/services/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-30T17:40:46Z",
+      "side": 1,
+      "message": "this function needs doxygen documentation",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "e1d6aeb6c140b2ed2d77e42506ecd6e21f0b1929",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "359ed260_8ebe2b27",
+        "filename": "secure_fw/services/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-30T17:40:46Z",
+      "side": 1,
+      "message": "static void",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 4
+      },
+      "revId": "e1d6aeb6c140b2ed2d77e42506ecd6e21f0b1929",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cc44f8a_9545cd11",
+        "filename": "secure_fw/services/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-30T17:40:46Z",
+      "side": 1,
+      "message": "simpler just to return here directly",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 12
+      },
+      "revId": "e1d6aeb6c140b2ed2d77e42506ecd6e21f0b1929",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17232f7a_3a94a36c",
+        "filename": "secure_fw/services/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-30T17:40:46Z",
+      "side": 1,
+      "message": "The case where data_size \u003d\u003d 0 will be rare in real use, so better to skip the check and make the common case faster. When data_size is 0, its_flash_fs_file_read should do nothing in the end anyway",
+      "range": {
+        "startLine": 146,
+        "startChar": 8,
+        "endLine": 146,
+        "endChar": 21
+      },
+      "revId": "e1d6aeb6c140b2ed2d77e42506ecd6e21f0b1929",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c12e5d2_b976b7c0",
+        "filename": "secure_fw/services/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-30T17:40:46Z",
+      "side": 1,
+      "message": "size_current, to avoid any issues with alignment making the max size larger. ITS is defined to always have capacity\u003d\u003dsize anyway",
+      "range": {
+        "startLine": 179,
+        "startChar": 35,
+        "endLine": 179,
+        "endChar": 43
+      },
+      "revId": "e1d6aeb6c140b2ed2d77e42506ecd6e21f0b1929",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee4bd2eb_56219b5f",
+        "filename": "secure_fw/services/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-30T17:40:46Z",
+      "side": 1,
+      "message": "IMO this would be clearer as\n\nif (status !\u003d PSA_SUCCESS) {\n    return status;\n}\n\n/* If the object exists and has the write once flag set, then it\n * cannot be deleted.\n */\nif (g_file_info.flag \u0026 PSA_STORAGE_FLAG_WRITE_ONCE) {\n    return PSA_ERROR_NOT_PERMITTED;\n}",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 5
+      },
+      "revId": "e1d6aeb6c140b2ed2d77e42506ecd6e21f0b1929",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e90d5adc_9164d57b",
+        "filename": "secure_fw/services/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-30T17:40:46Z",
+      "side": 1,
+      "message": "can just return directly",
+      "range": {
+        "startLine": 211,
+        "startChar": 4,
+        "endLine": 211,
+        "endChar": 12
+      },
+      "revId": "e1d6aeb6c140b2ed2d77e42506ecd6e21f0b1929",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad28631b_9317b07c",
+        "filename": "secure_fw/services/internal_trusted_storage/tfm_internal_trusted_storage.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-30T17:40:46Z",
+      "side": 1,
+      "message": "missing *",
+      "revId": "e1d6aeb6c140b2ed2d77e42506ecd6e21f0b1929",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f659e0c_42d813db",
+        "filename": "secure_fw/services/internal_trusted_storage/tfm_internal_trusted_storage.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-30T17:40:46Z",
+      "side": 1,
+      "message": "uid",
+      "range": {
+        "startLine": 148,
+        "startChar": 30,
+        "endLine": 148,
+        "endChar": 33
+      },
+      "revId": "e1d6aeb6c140b2ed2d77e42506ecd6e21f0b1929",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68f4757f_e1e2a4ec",
+        "filename": "secure_fw/services/internal_trusted_storage/tfm_internal_trusted_storage.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-30T17:40:46Z",
+      "side": 1,
+      "message": "uid",
+      "range": {
+        "startLine": 162,
+        "startChar": 39,
+        "endLine": 162,
+        "endChar": 42
+      },
+      "revId": "e1d6aeb6c140b2ed2d77e42506ecd6e21f0b1929",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4840c3d_1d446f58",
+        "filename": "secure_fw/services/internal_trusted_storage/tfm_internal_trusted_storage.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-30T17:40:46Z",
+      "side": 1,
+      "message": "uid",
+      "range": {
+        "startLine": 164,
+        "startChar": 39,
+        "endLine": 164,
+        "endChar": 42
+      },
+      "revId": "e1d6aeb6c140b2ed2d77e42506ecd6e21f0b1929",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41fa2bbe_1f953508",
+        "filename": "secure_fw/services/internal_trusted_storage/tfm_internal_trusted_storage.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-30T17:40:46Z",
+      "side": 1,
+      "message": "no need for leading 0",
+      "range": {
+        "startLine": 14,
+        "startChar": 19,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "e1d6aeb6c140b2ed2d77e42506ecd6e21f0b1929",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16a647e8_d1897c3b",
+        "filename": "secure_fw/services/internal_trusted_storage/tfm_its_req_mngr.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-30T17:40:46Z",
+      "side": 1,
+      "message": "this will be required in both cases, for the ITS_MAX_ASSET_SIZE definition",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "e1d6aeb6c140b2ed2d77e42506ecd6e21f0b1929",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc35854e_a9624533",
+        "filename": "secure_fw/services/internal_trusted_storage/tfm_its_req_mngr.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-30T17:40:46Z",
+      "side": 1,
+      "message": "there\u0027s a spare space here, same for other functions",
+      "range": {
+        "startLine": 46,
+        "startChar": 20,
+        "endLine": 46,
+        "endChar": 21
+      },
+      "revId": "e1d6aeb6c140b2ed2d77e42506ecd6e21f0b1929",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4636fe4_c731292b",
+        "filename": "secure_fw/services/internal_trusted_storage/tfm_its_req_mngr.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-30T17:40:46Z",
+      "side": 1,
+      "message": "PSA_ERROR_PROGRAMMER_ERROR, for all of the cases where the message is not properly formed",
+      "range": {
+        "startLine": 210,
+        "startChar": 15,
+        "endLine": 210,
+        "endChar": 43
+      },
+      "revId": "e1d6aeb6c140b2ed2d77e42506ecd6e21f0b1929",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bbac931_d2f281e8",
+        "filename": "secure_fw/services/internal_trusted_storage/tfm_its_req_mngr.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-30T17:40:46Z",
+      "side": 1,
+      "message": "GENERIC_ERROR",
+      "range": {
+        "startLine": 379,
+        "startChar": 25,
+        "endLine": 379,
+        "endChar": 43
+      },
+      "revId": "e1d6aeb6c140b2ed2d77e42506ecd6e21f0b1929",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07680a3e_acd9ce6f",
+        "filename": "secure_fw/services/internal_trusted_storage/tfm_its_secure_api.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-30T17:40:46Z",
+      "side": 1,
+      "message": "looks like this will fit on previous line, would make the formatting nicer",
+      "range": {
+        "startLine": 54,
+        "startChar": 7,
+        "endLine": 54,
+        "endChar": 33
+      },
+      "revId": "e1d6aeb6c140b2ed2d77e42506ecd6e21f0b1929",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d84016dd_53222378",
+        "filename": "secure_fw/services/internal_trusted_storage/tfm_its_secure_api.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-08-30T17:40:46Z",
+      "side": 1,
+      "message": "needs to be cast to (psa_status_t) in each case",
+      "range": {
+        "startLine": 56,
+        "startChar": 18,
+        "endLine": 56,
+        "endChar": 45
+      },
+      "revId": "e1d6aeb6c140b2ed2d77e42506ecd6e21f0b1929",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
