@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c48c8bd3_23fe5978",
+        "filename": "platform/ext/target/psoc6/Device/Source/armclang/startup_psoc6_s.s",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-08-30T05:49:13Z",
+      "side": 1,
+      "message": "Sounds reasonable. But actually I\u0027m not sure whether it is a must to add IMPORT to replace weak definitions.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 0
+      },
+      "revId": "8d83aa250630b0ac47aa5409e612fbdaa984f71e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
