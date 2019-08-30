@@ -111,8 +111,13 @@
 #define S_CODE_SIZE     IMAGE_S_CODE_SIZE
 #define S_CODE_LIMIT    (S_CODE_START + S_CODE_SIZE - 1)
 
+/* Reserve 2KB for RAM-based executable code */
+#define S_RAM_CODE_START (S_DATA_START + S_DATA_SIZE)
+#define S_RAM_CODE_SIZE  (0x800)
+
 #define S_DATA_START    (S_RAM_ALIAS(0x0))
-#define S_DATA_SIZE     (TOTAL_RAM_SIZE / 2)
+#define S_DATA_SIZE     (TOTAL_RAM_SIZE / 2 - S_RAM_CODE_SIZE)
+
 /* We need the unprivileged data area to be aligned so that an SMPU
  * region can cover it.
  */
@@ -125,7 +130,8 @@
  * and SMPU10.
  */
 #define S_DATA_UNPRIV_START (S_RAM_ALIAS(0x20000))
-#if S_DATA_UNPRIV_START % (S_DATA_SIZE - (S_DATA_UNPRIV_START - S_DATA_START))
+#if S_DATA_UNPRIV_START % (S_DATA_SIZE - (S_DATA_UNPRIV_START - S_DATA_START) +\
+                           S_RAM_CODE_SIZE)
 #error "S_DATA_UNPRIV_START doesn't meet SMPU alignment constraints"
 #endif
 #define S_DATA_LIMIT    (S_DATA_START + S_DATA_SIZE - 1)
