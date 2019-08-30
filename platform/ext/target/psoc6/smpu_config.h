@@ -30,6 +30,9 @@
  * be used during preprocessing. Specially define the duplicated values here.
  * Expect more smart workaround.
  */
+#define PROT_SIZE_2KB_BIT_SHIFT     10U /**< 2 Kilobytes */
+#define PROT_SIZE_4KB_BIT_SHIFT     11U /**< 4 Kilobytes */
+#define PROT_SIZE_8KB_BIT_SHIFT     12U /**< 8 Kilobytes */
 #define PROT_SIZE_16KB_BIT_SHIFT    13U /**< 16 Kilobytes */
 #define PROT_SIZE_32KB_BIT_SHIFT    14U /**< 32 Kilobytes */
 #define PROT_SIZE_64KB_BIT_SHIFT    15U /**< 64 Kilobytes */
@@ -199,7 +202,7 @@
 #define SMPU10_SLAVE_CONFIG {\
     .address = (void *)SMPU10_BASE, \
     .regionSize = SMPU10_REGIONSIZE, \
-    .subregions = ALL_ENABLED, \
+    .subregions = CY_PROT_SUBREGION_DIS7, \
     .userPermission = CY_PROT_PERM_RW, \
     .privPermission = CY_PROT_PERM_RW, \
     .secure = true, \
@@ -218,9 +221,41 @@
 #error "S_DATA_UNPRIV_START isn't the base address of SMPU10"
 #endif
 
-/* SMPUs 9 and 10 should cover all the secure RAM */
+/* SMPU11 - 2KB of privileged executable data in SRAM
+ * Note: Region overrides last 2KB of SMPU10 region*/
+#define SMPU11_BASE (S_RAM_CODE_START)
+#define SMPU11_REGIONSIZE PROT_SIZE_2KB_BIT_SHIFT
+/*#define SMPU11_BASE (SMPU10_BASE + \
+                     REGIONSIZE_TO_BYTES(SMPU10_REGIONSIZE) - \
+                     REGIONSIZE_TO_BYTES(SMPU11_REGIONSIZE)) */
+#define SMPU11_SLAVE_CONFIG {\
+    .address = (void *)SMPU11_BASE, \
+    .regionSize = SMPU11_REGIONSIZE, \
+    .subregions = ALL_ENABLED, \
+    .userPermission = CY_PROT_PERM_DISABLED, \
+    .privPermission = CY_PROT_PERM_RX, \
+    .secure = true, \
+    .pcMatch = false, \
+    .pcMask = SECURE_PCS_MASK, \
+}
+#define SMPU11_MASTER_CONFIG COMMON_SMPU_MASTER_CONFIG
+
+/* SMPU requires base address aligned to size */
+#if SMPU11_BASE % REGIONSIZE_TO_BYTES(SMPU11_REGIONSIZE)
+#error "Flash layout has changed - SMPU11 needs updating"
+#endif
+
+#if S_RAM_CODE_SIZE != REGIONSIZE_TO_BYTES(SMPU11_REGIONSIZE)
+#error "S_RAM_CODE_SIZE is not matching SMPU11 region size"
+#endif
+
+
+/* SMPUs 9 and 10 should cover all the secure RAM
+ * Note: Last SMPU10 sub-region is disabled and used for RAM CODE
+ * covered by SMPU11 */
 #if S_DATA_SIZE != (REGIONSIZE_TO_BYTES(SMPU9_REGIONSIZE) + \
-                    REGIONSIZE_TO_BYTES(SMPU10_REGIONSIZE))
+                    REGIONSIZE_TO_BYTES(SMPU10_REGIONSIZE) - \
+                    REGIONSIZE_TO_BYTES(SMPU11_REGIONSIZE))
 #error "Flash layout has changed - SMPU9/SMPU10 config needs updating"
 #endif
 
