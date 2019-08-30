@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e7ac62a5_b081b9cc",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 3
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-08-30T18:10:06Z",
+      "side": 1,
+      "message": "This is the maximum region size. Unless we add ABSOLUTE or FILL, linker still decides on the actual size. However, if with TFM_RAM_CODE_REGION_SIZE region parameter RAM code size goes over the limit defined by TFM_RAM_CODE_REGION_SIZE  (and hence covered by SMPU), linker will reports an error. With this, there is no chance that some privileged code can be exposed by overflowing the SMPU region.",
+      "parentUuid": "e03e7f82_33bb6330",
+      "range": {
+        "startLine": 341,
+        "startChar": 43,
+        "endLine": 341,
+        "endChar": 68
+      },
+      "revId": "ccd725fa4d7d79aad5bd29ad42093f90d23f6c46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "49ce7d7d_3d72cae8",
         "filename": "platform/ext/target/psoc6/partition/region_defs.h",
         "patchSetId": 3
@@ -174,6 +198,30 @@
       "writtenOn": "2019-08-30T06:54:28Z",
       "side": 1,
       "message": "Maybe we also need to adjust the S_DATA_SIZE value. According to the current adjustment, the S_DATA_SIZE should not include the SMPU12 region. S_DATA_SIZE is used in multi-core memory access check to determine whether a memory access can read/write the secure data. It should be necessary to split the RAM code from S_DATA area.",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 353,
+        "endChar": 59
+      },
+      "revId": "ccd725fa4d7d79aad5bd29ad42093f90d23f6c46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e3efc73_0f644f21",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-08-30T18:10:06Z",
+      "side": 1,
+      "message": "Okay, I missed the point of using S_DATA_SIZE in multi-core memory access check.",
+      "parentUuid": "7b1d793f_a3b3739f",
       "range": {
         "startLine": 352,
         "startChar": 0,
