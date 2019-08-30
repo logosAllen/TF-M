@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3252188a_d850bbe8",
+        "filename": "app/main_ns.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-30T02:50:42Z",
+      "side": 1,
+      "message": "I don\u0027t think this is common for both single and multi core?\nIf not, then it should be only included in the single core case below.",
+      "range": {
+        "startLine": 16,
+        "startChar": 10,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "ee6edd1f1f8e26e999bc67fd4aeae1f17109bbca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbe392c1_9e0c21d0",
+        "filename": "interface/include/tfm_multi_core_api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-30T02:50:42Z",
+      "side": 1,
+      "message": "I don\u0027t see the tfm_ns_lock_init declaration here.",
+      "revId": "ee6edd1f1f8e26e999bc67fd4aeae1f17109bbca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60db413f_ce55ec71",
+        "filename": "interface/src/tfm_multi_core_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-30T02:50:42Z",
+      "side": 1,
+      "message": "Is this file acting the smiliar role as the tfm_ns_interface in the latest master branch?",
+      "revId": "ee6edd1f1f8e26e999bc67fd4aeae1f17109bbca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "255374a5_2aff18b3",
+        "filename": "interface/src/tfm_multi_core_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-30T02:50:42Z",
+      "side": 1,
+      "message": "Missing tfm_multi_core_api.h?",
+      "revId": "ee6edd1f1f8e26e999bc67fd4aeae1f17109bbca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f2c5175_758ee2e1",
+        "filename": "interface/src/tfm_multi_core_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-30T02:50:42Z",
+      "side": 1,
+      "message": "I guess this will be replaced by os_wrapper_mutex_create.",
+      "range": {
+        "startLine": 28,
+        "startChar": 17,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "ee6edd1f1f8e26e999bc67fd4aeae1f17109bbca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0ac2275_f64778e8",
+        "filename": "interface/src/tfm_multi_core_psa_ns_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-08-30T02:50:42Z",
+      "side": 1,
+      "message": "So these functions will be replaced with some functions in the tfm_multi_core_api? Similar to the tfm_ns_dispatch function.\nThen you don\u0027t need to extern the ns_lock_id and hide it in the tfm_multi_core_api.",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 18
+      },
+      "revId": "ee6edd1f1f8e26e999bc67fd4aeae1f17109bbca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
