@@ -22,6 +22,30 @@
       "revId": "8d83aa250630b0ac47aa5409e612fbdaa984f71e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "029e7e38_16b7ba92",
+        "filename": "platform/ext/target/psoc6/Device/Source/armclang/startup_psoc6_s.s",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-08-30T17:01:55Z",
+      "side": 1,
+      "message": "Well, it just doesn\u0027t build without IMPORT\u0027s.",
+      "parentUuid": "c48c8bd3_23fe5978",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 0
+      },
+      "revId": "8d83aa250630b0ac47aa5409e612fbdaa984f71e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
