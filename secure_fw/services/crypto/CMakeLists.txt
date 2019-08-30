@@ -17,10 +17,14 @@ get_filename_component(TFM_ROOT_DIR "${CRYPTO_DIR}/../../.." ABSOLUTE)
 #Include common stuff to control cmake.
 include("Common/BuildSys")
 
+set(BUILD_PLATFORM_INSTALL OFF)
+
 #Start an embedded project.
 embedded_project_start(CONFIG "${TFM_ROOT_DIR}/configs/ConfigDefault.cmake")
 project(tfm_crypto LANGUAGES ASM C)
 embedded_project_fixup()
+
+set(BUILD_PLATFORM_INSTALL OFF)
 
 #Get the definition of what files we need to build
 set (ENABLE_CRYPTO ON)

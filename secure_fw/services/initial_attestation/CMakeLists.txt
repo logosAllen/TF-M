@@ -17,6 +17,8 @@ get_filename_component(TFM_ROOT_DIR "${INITIAL_ATTESTATION_DIR}/../../.." ABSOLU
 #Include common stuff to control cmake.
 include("Common/BuildSys")
 
+set(BUILD_PLATFORM_INSTALL OFF)
+
 #Start an embedded project.
 embedded_project_start(CONFIG "${TFM_ROOT_DIR}/configs/ConfigDefault.cmake")
 project(tfm_attest LANGUAGES ASM C)

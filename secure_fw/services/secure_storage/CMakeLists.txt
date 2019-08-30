@@ -10,6 +10,8 @@ cmake_minimum_required(VERSION 3.7)
 # Tell cmake where our modules can be found
 list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_LIST_DIR}/../../../cmake)
 
+set(BUILD_PLATFORM_INSTALL OFF)
+
 ###Some project global settings
 set (SECURE_STORAGE_DIR "${CMAKE_CURRENT_LIST_DIR}")
 get_filename_component(TFM_ROOT_DIR "${SECURE_STORAGE_DIR}/../../.." ABSOLUTE)
