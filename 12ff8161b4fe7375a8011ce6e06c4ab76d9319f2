@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6610c629_7ff3f7c8",
+        "filename": "test/suites/its/its_tests_common.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-09-02T17:13:58Z",
+      "side": 1,
+      "message": "zero",
+      "range": {
+        "startLine": 303,
+        "startChar": 42,
+        "endLine": 303,
+        "endChar": 51
+      },
+      "revId": "12ff8161b4fe7375a8011ce6e06c4ab76d9319f2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7564fb5_9092fe0d",
+        "filename": "test/suites/its/its_tests_common.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-09-02T17:13:58Z",
+      "side": 1,
+      "message": "zero",
+      "range": {
+        "startLine": 331,
+        "startChar": 42,
+        "endLine": 331,
+        "endChar": 51
+      },
+      "revId": "12ff8161b4fe7375a8011ce6e06c4ab76d9319f2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51ed8022_38f01c18",
+        "filename": "test/suites/its/its_tests_common.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-09-02T17:13:58Z",
+      "side": 1,
+      "message": "should check capacity is equal as well",
+      "range": {
+        "startLine": 570,
+        "startChar": 8,
+        "endLine": 570,
+        "endChar": 41
+      },
+      "revId": "12ff8161b4fe7375a8011ce6e06c4ab76d9319f2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b158ea1a_aaaa91fa",
+        "filename": "test/suites/its/its_tests_common.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-09-02T17:13:58Z",
+      "side": 1,
+      "message": "should check capacity here as well",
+      "range": {
+        "startLine": 606,
+        "startChar": 8,
+        "endLine": 606,
+        "endChar": 29
+      },
+      "revId": "12ff8161b4fe7375a8011ce6e06c4ab76d9319f2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cb50a97_cfce47fc",
+        "filename": "test/suites/its/its_tests_common.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-09-02T17:13:58Z",
+      "side": 1,
+      "message": "I think it is worth checking that the flags and capacity have not changed here too",
+      "range": {
+        "startLine": 640,
+        "startChar": 8,
+        "endLine": 640,
+        "endChar": 17
+      },
+      "revId": "12ff8161b4fe7375a8011ce6e06c4ab76d9319f2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce09724b_15f40a80",
+        "filename": "test/suites/its/secure/psa_its_s_interface_testsuite.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-09-02T17:13:58Z",
+      "side": 1,
+      "message": "would be a better test with a non-zero value in my view",
+      "range": {
+        "startLine": 165,
+        "startChar": 15,
+        "endLine": 165,
+        "endChar": 16
+      },
+      "revId": "12ff8161b4fe7375a8011ce6e06c4ab76d9319f2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
