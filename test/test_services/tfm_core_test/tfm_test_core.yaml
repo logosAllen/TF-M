@@ -81,14 +81,6 @@
       "minor_policy": "STRICT"
     },
     {
-      "name": "SPM_CORE_TEST_SHARE_REDIRECTION",
-      "sid": "0x0000F024",
-      "signal": "SPM_CORE_TEST_SHARE_REDIRECTION_SIGNAL",
-      "non_secure_clients": true,
-      "minor_version": 1,
-      "minor_policy": "STRICT"
-    },
-    {
       "name": "SPM_CORE_TEST_SS_TO_SS",
       "sid": "0x0000F025",
       "signal": "SPM_CORE_TEST_SS_TO_SS_SIGNAL",
