@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018 ARM Limited
+ * Copyright (c) 2018-2019 ARM Limited
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -32,5 +32,7 @@
 #define UART1_DEV       ARM_UART1_DEV_NS
 #endif
 #endif
+
+#define APB_PPCEXP2_DEV     APB_PPCEXP2_DEV_S
 
 #endif  /* __CMSIS_DRIVER_CONFIG_H__ */
