@@ -141,15 +141,6 @@ const struct tfm_spm_service_db_t service_db[] =
         .minor_policy = TFM_VERSION_POLICY_STRICT
     },
     {
-        .name = "SPM_CORE_TEST_SHARE_REDIRECTION",
-        .partition_id = TFM_SP_CORE_TEST_ID,
-        .signal = SPM_CORE_TEST_SHARE_REDIRECTION_SIGNAL,
-        .sid = 0x0000F024,
-        .non_secure_client = true,
-        .minor_version = 1,
-        .minor_policy = TFM_VERSION_POLICY_STRICT
-    },
-    {
         .name = "SPM_CORE_TEST_SS_TO_SS",
         .partition_id = TFM_SP_CORE_TEST_ID,
         .signal = SPM_CORE_TEST_SS_TO_SS_SIGNAL,
@@ -476,13 +467,6 @@ struct tfm_spm_service_t service[] =
 
 #ifdef TFM_PARTITION_TEST_CORE
     /******** TFM_SP_CORE_TEST ********/
-    {
-        .service_db = NULL,
-        .partition = NULL,
-        .handle_list = {0},
-        .msg_queue = {0},
-        .list = {0},
-    },
     {
         .service_db = NULL,
         .partition = NULL,

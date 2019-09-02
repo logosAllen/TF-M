@@ -46,8 +46,6 @@ extern "C" {
 #define SPM_CORE_TEST_MPU_ACCESS_VERSION                           (1U)
 #define SPM_CORE_TEST_MEMORY_PERMISSIONS_SID                       (0x0000F023U)
 #define SPM_CORE_TEST_MEMORY_PERMISSIONS_VERSION                   (1U)
-#define SPM_CORE_TEST_SHARE_REDIRECTION_SID                        (0x0000F024U)
-#define SPM_CORE_TEST_SHARE_REDIRECTION_VERSION                    (1U)
 #define SPM_CORE_TEST_SS_TO_SS_SID                                 (0x0000F025U)
 #define SPM_CORE_TEST_SS_TO_SS_VERSION                             (1U)
 #define SPM_CORE_TEST_SS_TO_SS_BUFFER_SID                          (0x0000F026U)
