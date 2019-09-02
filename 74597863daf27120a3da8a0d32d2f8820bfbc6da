@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e448a8d_7fd206a1",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-02T03:29:07Z",
+      "side": 1,
+      "message": "It should be set OFF here and be switch ON in platform\u0027s dedicated CMake config file",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 30
+      },
+      "revId": "74597863daf27120a3da8a0d32d2f8820bfbc6da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1da4434f_3b256017",
+        "filename": "secure_fw/services/crypto/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-02T03:29:07Z",
+      "side": 1,
+      "message": "Why shut it down here? Any conflict?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 31
+      },
+      "revId": "74597863daf27120a3da8a0d32d2f8820bfbc6da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e65d5ab_de517b06",
+        "filename": "secure_fw/services/initial_attestation/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-02T03:29:07Z",
+      "side": 1,
+      "message": "Why shut it down here?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 31
+      },
+      "revId": "74597863daf27120a3da8a0d32d2f8820bfbc6da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "724d3790_9f31b409",
+        "filename": "secure_fw/services/secure_storage/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-02T03:29:07Z",
+      "side": 1,
+      "message": "The same question. Why shut it down here?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 31
+      },
+      "revId": "74597863daf27120a3da8a0d32d2f8820bfbc6da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
