@@ -176,7 +176,7 @@ elseif (BUILD_CMSIS_DRIVERS)
                             "${PLATFORM_DIR}/target/musca_b1/CMSIS_Driver/Driver_PPC.c")
     list(APPEND ALL_SRC_C "${PLATFORM_DIR}/target/musca_b1/CMSIS_Driver/Driver_USART.c")
     embedded_include_directories(PATH "${PLATFORM_DIR}/target/musca_b1/CMSIS_Driver" ABSOLUTE)
-    embedded_include_directories(PATH "${PLATFORM_DIR}/driver" ABSOLUTE)
+    embedded_include_directories(PATH "${PLATFORM_DIR}/../include/driver" ABSOLUTE)
 endif()
 
 if (NOT DEFINED BUILD_FLASH)

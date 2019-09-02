@@ -175,7 +175,7 @@ elseif(BUILD_CMSIS_DRIVERS)
                           "${AN524_DIR}/cmsis_drivers/Driver_PPC.c")
   list(APPEND ALL_SRC_C "${AN524_DIR}/cmsis_drivers/Driver_USART.c")
   embedded_include_directories(PATH "${AN524_DIR}/cmsis_drivers" ABSOLUTE)
-  embedded_include_directories(PATH "${PLATFORM_DIR}/driver" ABSOLUTE)
+  embedded_include_directories(PATH "${PLATFORM_DIR}/../include/driver" ABSOLUTE)
 endif()
 
 if (NOT DEFINED BUILD_FLASH)
