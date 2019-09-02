@@ -260,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "2ef3938b_254e52df",
+        "filename": "docs/user_guides/tfm_secure_boot.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-09-02T07:52:24Z",
+      "side": 1,
+      "message": "Nothing. It only has to make sure that the image was signed with a valid (and existing) key.",
+      "parentUuid": "483a1aa2_2590697a",
+      "range": {
+        "startLine": 335,
+        "startChar": 63,
+        "endLine": 338,
+        "endChar": 29
+      },
+      "revId": "59afc898625bc2d62bdb1a5c36cb684e704c3d8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "925a2e91_81b01558",
         "filename": "docs/user_guides/tfm_secure_boot.rst",
         "patchSetId": 3
