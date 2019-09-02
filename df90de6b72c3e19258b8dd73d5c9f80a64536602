@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c29b2d7_d771b4f6",
+        "filename": "tools/iat-verifier/scripts/compile_token",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-09-02T14:36:03Z",
+      "side": 1,
+      "message": "Instead of this, you could use mutually exclusive groups:\n\"group \u003d parser.add_mutually_exclusive_group(required\u003dTrue)\nparser.add_argument(\u0027source\u0027, ...\ngroup.add_argument(\u0027-k\u0027, ...\n\"\nsee: https://docs.python.org/3/library/argparse.html#mutual-exclusion",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 19
+      },
+      "revId": "df90de6b72c3e19258b8dd73d5c9f80a64536602",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
