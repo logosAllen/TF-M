@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "48f790f6_cbc97963",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 4
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-02T08:26:19Z",
+      "side": 1,
+      "message": "As I tested, it could be better to remove this blank line since scatter file template doesn\u0027t contain this line.",
+      "revId": "7c0b7334a91521aad2636f771b314dff9f3a4905",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7cee2430_990273c5",
         "filename": "platform/ext/target/psoc6/smpu_config.h",
         "patchSetId": 4
