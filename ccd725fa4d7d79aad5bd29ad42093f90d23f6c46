@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "ceaa2708_3b28abaf",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 3
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-02T07:00:05Z",
+      "side": 1,
+      "message": "I\u0027d still suggest to ease the restriction of S_RAM_CODE_SIZE.\n`S_RAM_CODE_SIZE` is quite significant on PSoC 6 since Armv6-M MPU alignment and limited resource on PSoC 6. But on other platforms, with loose limitation or with more resource, ram code size can be very dynamic and flexible. If we require each platform to fix the ram code size prior to compiling, it may cost more to adjust the `S_RAM_CODE_SIZE` according to actual ram code size.\nInstead, we can define a symbol as the end of this RAM code section. Since the RAM code is fixed as the last region on PSoC 6, actually it is optional to specify the RAM code size. The symbol as the end of RAM code section can be used for platform to check if the RAM code section fits specific requirement, such as SMPU region limitation.",
+      "parentUuid": "e7ac62a5_b081b9cc",
+      "range": {
+        "startLine": 341,
+        "startChar": 43,
+        "endLine": 341,
+        "endChar": 68
+      },
+      "revId": "ccd725fa4d7d79aad5bd29ad42093f90d23f6c46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "49ce7d7d_3d72cae8",
         "filename": "platform/ext/target/psoc6/partition/region_defs.h",
         "patchSetId": 3
