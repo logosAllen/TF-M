@@ -114,6 +114,7 @@ static int parse_protected_headers(struct q_useful_buf_c protected_headers,
 }
 
 
+#ifdef INCLUDE_TEST_CODE_AND_KEY_ID /* Remove them from release build */
 /**
  * \brief Parse the unprotected COSE header to find the kid
  *
@@ -159,6 +160,7 @@ static int parse_unprotected_headers(QCBORDecodeContext *decode_context,
 Done:
     return return_value; /* have to get a kid, or is it fail */
 }
+#endif /* INCLUDE_TEST_CODE_AND_KEY_ID */
 
 
 /*
@@ -173,7 +175,7 @@ enum t_cose_err_t t_cose_sign1_verify(int32_t option_flags,
     QCBORItem                     item;
     struct q_useful_buf_c         protected_headers;
     int32_t                       cose_algorithm_id;
-    struct q_useful_buf_c         kid;
+    struct q_useful_buf_c         kid = NULL_Q_USEFUL_BUF_C;
     enum t_cose_err_t             return_value;
     int                           result;
     /* Buffer for the tbs hash. Only big enough for SHA256 */
@@ -193,8 +195,9 @@ enum t_cose_err_t t_cose_sign1_verify(int32_t option_flags,
 
     /* --  The array of four -- */
     QCBORDecode_GetNext(&decode_context, &item);
-    if(item.uDataType != QCBOR_TYPE_ARRAY || item.val.uCount != 4 ||
-       !QCBORDecode_IsTagged(&decode_context, &item, CBOR_TAG_COSE_SIGN1)) {
+    if(item.uDataType != QCBOR_TYPE_ARRAY ||
+       !QCBORDecode_IsTagged(&decode_context, &item, CBOR_TAG_COSE_SIGN1) ||
+       (item.val.uCount != 3 && item.val.uCount != 4)) {
         return_value = T_COSE_ERR_SIGN1_FORMAT;
         goto Done;
     }
@@ -218,6 +221,7 @@ enum t_cose_err_t t_cose_sign1_verify(int32_t option_flags,
         goto Done;
     }
 
+#ifdef INCLUDE_TEST_CODE_AND_KEY_ID /* Remove them from release build */
     /* --  Get the unprotected headers -- */
     result = parse_unprotected_headers(&decode_context, &kid);
     if(result == -1) {
@@ -227,7 +231,7 @@ enum t_cose_err_t t_cose_sign1_verify(int32_t option_flags,
         return_value = T_COSE_ERR_NO_KID;
         goto Done;
     }
-
+#endif /* INCLUDE_TEST_CODE_AND_KEY_ID */
 
     /* -- Get the payload -- */
     QCBORDecode_GetNext(&decode_context, &item);
