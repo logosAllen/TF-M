@@ -46,6 +46,30 @@
       "revId": "1a84f69f9ffde704c4fdf9cfbedd329b60599481",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42940c63_3494ef3e",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-09-03T07:18:12Z",
+      "side": 1,
+      "message": "Sorry I have lost in the latest code. I think it is wrong that the CORE_TEST control IPC test. IPC test should be enabled when the test framework is enabled. But currently, the test framework is controlled by REGRESSION and CORE_TEST.\nI think we can enable IPC test when TEST_FRAMEWORK_NS or TEST_FRAMEWORK_S is TRUE.\nFor 2nd, I think line 160 should be removed too.",
+      "parentUuid": "eac03fbb_d46a18f4",
+      "range": {
+        "startLine": 175,
+        "startChar": 5,
+        "endLine": 175,
+        "endChar": 34
+      },
+      "revId": "1a84f69f9ffde704c4fdf9cfbedd329b60599481",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
