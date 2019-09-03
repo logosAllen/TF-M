@@ -5,7 +5,7 @@ TF-M Secure Partition Runtime Library
 :Authors: Ken Liu
 :Organization: Arm Limited
 :Contact: ken.liu@arm.com
-:Status: Accepted
+:Status: Detailed
 
 ************
 Introduction
@@ -85,15 +85,54 @@ Most of the APIs are straight and have no requirement of global data. Below APIs
 have special requirements on design:
 
 - 'printf', which needs to access privileged STDIO driver.
-- Heap APIs, which needs caller to provide extra impiled parameters for instance.
+- Heap APIs, which needs caller to provide extra implied parameters for
+  instance.
+
+For the comparison APIs like 'memcmp', it should not return immediately when the
+fault case is detected. It needs to return after all elements have been checked
+to avoid the API time measurement attack.
 
 The implementation detail of these APIs are introduced in the `Implementation`_
 chapters.
 
 Developer APIs
 --------------
-The implementation of these APIs is under secure service design scope. They must
-follow the requirements at the start of `Design`_ chapter.
+The implementation of these APIs is under secure service design scope due to
+these service APIs are updated frequently and there is a big amount of the APIs.
+The motivation for designing these APIs is due to there are repeating
+psa_connect()/psa_call()/psa_close() calling to the service while a client is
+requesting for it:
+
+.. code-block:: c
+
+  caller_status_t psa_one_of_the_services(void)
+  {
+    ...
+    handle = psa_connect(SERVICE_SID, SERVICE_VERSION);
+    if (INVALID_HANDLE(handle))
+      return INVALID_RETURN;
+
+    status = psa_call(handle, type, invecs, inlen, outvecs, outlen);
+
+    psa_close(handle);
+
+    return TO_CALLER_STATUS(status);
+  }
+
+These code snips would be repeating if client Secure Partition involves this
+into its source space. After implementation these APIs into SPRTL, the caller
+would be happy because the invec/outvec is not necessary and the calling looks
+direct:
+
+.. code-block:: c
+
+  if (psa_one_of_the_services() != STATUS_GOOD)
+    /* do something */
+
+If specified Developer APIs does not contain internal Read-write data, they can
+be put into SPRTL directly, for example, some light crypto APIs or storage APIs.
+The implementation of Developer APIs must follow the requirements at the start
+of `Design`_ chapter.
 
 Privileged Access Supporting
 ============================
