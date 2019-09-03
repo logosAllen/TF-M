@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1797b08a_73d662f4",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-09-03T20:42:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "34fdecd2_94ec6ef7",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 63
+      },
+      "revId": "a358b094cb295de9637036b2a3ad2d88705b9ad0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d36afa5_d08debe6",
         "filename": "platform/ext/target/psoc6/smpu_config.h",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2019-09-03T19:40:59Z",
       "side": 1,
       "message": "I think the (new) SMPU11 definition should be under this check, and that this check should not use SMPU11_REGIONSIZE. S_DATA_SIZE excludes the RAM code, so this check just needs to take into account the subregion disable in SMPU10. Something like:\n#if S_DATA_SIZE !\u003d (REGIONSIZE_TO_BYTES(SMPU9_REGIONSIZE) + \\\n                    REGIONSIZE_TO_BYTES(SMPU10_REGIONSIZE)*7/8)",
+      "range": {
+        "startLine": 253,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 59
+      },
+      "revId": "a358b094cb295de9637036b2a3ad2d88705b9ad0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c858416e_a010ad69",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-09-03T20:42:59Z",
+      "side": 1,
+      "message": "Yeah, using SMPU11_REGIONSIZE that is not a part of S_DATA_SIZE is a bit confusing, but \"magic number\" 7/8 doubly so. Okay, lets put a comment explaining the magic number.",
+      "parentUuid": "8d36afa5_d08debe6",
       "range": {
         "startLine": 253,
         "startChar": 0,
