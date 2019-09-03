@@ -5,7 +5,7 @@ TF-M Secure Partition Runtime Library
 :Authors: Ken Liu
 :Organization: Arm Limited
 :Contact: ken.liu@arm.com
-:Status: Accepted
+:Status: Detailed
 
 ************
 Introduction
@@ -85,15 +85,67 @@ Most of the APIs are straight and have no requirement of global data. Below APIs
 have special requirements on design:
 
 - 'printf', which needs to access privileged STDIO driver.
-- Heap APIs, which needs caller to provide extra impiled parameters for instance.
+- Heap APIs, which need caller to provide extra implied parameters for instance.
+
+For the comparison APIs like 'memcmp', it should not return immediately when the
+fault case is detected. The implementation should execute in constant time to
+avoid execution timing attack. The invalid pointer needs to be considered during
+the comparison execution. A caller panic can be a valid proposal for this case.
 
 The implementation detail of these APIs are introduced in the `Implementation`_
 chapters.
 
 Developer APIs
 --------------
-The implementation of these APIs is under secure service design scope. They must
-follow the requirements at the start of `Design`_ chapter.
+The Developer API is a set of abstracted APIs for easying the secure service
+accessing for the application developers. The design and implementation of the
+Developer APIs are under secure service design scope due to the Developer APIs
+are updated frequently and there is a big amount of them. This chapter describes
+how the developer APIs are implemented and why they need to be put inside SPRTL.
+In general, a client needs to call PSA Client APIs to access a secure service
+in the following sequence:
+
+.. code-block:: c
+
+  caller_status_t psa_one_of_the_services(void)
+  {
+    ...
+    handle = psa_connect(SERVICE_SID, SERVICE_VERSION);
+    if (INVALID_HANDLE(handle))
+      return INVALID_RETURN;
+
+    status = psa_call(handle, type, invecs, inlen, outvecs, outlen);
+
+    psa_close(handle);
+
+    return TO_CALLER_STATUS(status);
+  }
+
+This sequence is necessary is for all the clients while accessing particular
+secure service, which means every client needs to contain a similar code snip.
+It makes sense to name this function with a fixed pattern to follow the
+Developer API design. And this code snip can be moved into SPRTL to make this
+Developer API can get called easily for all clients and save the storage. The
+example of a Developer API call:
+
+.. code-block:: c
+
+  if (psa_one_of_the_services() != STATUS_SUCCESS)
+    /* do something */
+
+NOTES:
+
+- Even the Developer APIs are provided in SPRTL for all clients, the SPM checks
+  the accessing rules finally and decides if the service accessing can be
+  processed.
+- For some services or clients have a specific accessing process which is not a
+  simple sequence of psa_connect()/psa_call()/psa_close(), the decision of
+  moving it into the SPRTL is decided by a) if there are library specfic private
+  data get involved during calling b) if the logic of calling is generic for all
+  clients.
+
+The implementation of Developer APIs must follow the requirements at the start
+of `Design`_ chapter.
 
 Privileged Access Supporting
 ============================
