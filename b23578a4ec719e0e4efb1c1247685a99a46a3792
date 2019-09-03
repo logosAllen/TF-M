@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81af8591_6097acba",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-09-03T19:03:55Z",
+      "side": 1,
+      "message": "Feels like maybe this should be in flash_layout.h as an absolute value rather than here, using REGIONSIZE_TO_BYTES().",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 66
+      },
+      "revId": "b23578a4ec719e0e4efb1c1247685a99a46a3792",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea5f408d_ff5f436b",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-09-03T19:03:55Z",
+      "side": 1,
+      "message": "Hmmm. This check belongs around line 170, surely? The sequence generally is:\nSMPUn definitions\nSMPUn base address alignment check\nOther SMPUn checks (e.g. base address)\nand this is effectively a check of the base address for SMPU5 (actually the base address, size, and subregion mask).",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 0
+      },
+      "revId": "b23578a4ec719e0e4efb1c1247685a99a46a3792",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3564787a_8c376c7e",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-09-03T19:03:55Z",
+      "side": 1,
+      "message": "Can we add a check here of the size of SMPU5?\nSomething like SECURE_IMAGE_MAIN_SIZE \u003d\u003d (SMPU5_REGIONSIZE - SMPU5_REGIONSIZE/2)\nalthough it would be nice to figure out that \"/2\" from the subregion mask, but that sounds a bit too complex for a preprocessor macro.",
+      "revId": "b23578a4ec719e0e4efb1c1247685a99a46a3792",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55e83d5c_8d9b2b37",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-09-03T19:03:55Z",
+      "side": 1,
+      "message": "I feel like the comment now doesn\u0027t help understand this check.\nHmmm. That\u0027s because the relationship between SMPU5 size and SECURE_IMAGE_MAIN_SIZE isn\u0027t obvious. If we can use the actual SMPU5_REGIONSIZE and subregion mask here, it would be clearer.",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 68
+      },
+      "revId": "b23578a4ec719e0e4efb1c1247685a99a46a3792",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b38ed80_39a4421c",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-09-03T19:03:55Z",
+      "side": 1,
+      "message": "It\u0027s not clear (to me) what this is verifying.",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 6
+      },
+      "revId": "b23578a4ec719e0e4efb1c1247685a99a46a3792",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "203ad6dc_0ee4bfcb",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-09-03T19:03:55Z",
+      "side": 1,
+      "message": "There\u0027s no longer a scratch area, correct?",
+      "range": {
+        "startLine": 254,
+        "startChar": 11,
+        "endLine": 254,
+        "endChar": 23
+      },
+      "revId": "b23578a4ec719e0e4efb1c1247685a99a46a3792",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6960a07b_67013dd9",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-09-03T19:03:55Z",
+      "side": 1,
+      "message": "This is the old SMPU9 definition by the looks of it.\nGiven the complexity of this change, I think it would be useful to split it into 2 patches - one that just moves existing SMPU configs to different SMPUs (SMPU9 -\u003e 10, SMPU10 -\u003e11, leave SMPU 9 unused) and then a second one that changes SMPU configs.",
+      "range": {
+        "startLine": 276,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 70
+      },
+      "revId": "b23578a4ec719e0e4efb1c1247685a99a46a3792",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
