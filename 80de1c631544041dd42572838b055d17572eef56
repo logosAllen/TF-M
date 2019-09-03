@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c5f68ef5_7c8364ea",
+        "filename": "platform/ext/target/psoc6/Device/Source/system_psoc6_cm0plus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-09-03T18:27:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "52dc919e_a2f56d01",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 16
+      },
+      "revId": "80de1c631544041dd42572838b055d17572eef56",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a34187e_63fd68d3",
         "filename": "platform/ext/target/psoc6/Device/Source/system_psoc6_cm0plus.c",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "It is referred from Cy_Platform_Init and I wanted to keep them closer as a logical block. May be I\u0027ll move it just above Cy_Platform_Init.",
       "parentUuid": "8a34187e_63fd68d3",
+      "range": {
+        "startLine": 719,
+        "startChar": 0,
+        "endLine": 731,
+        "endChar": 6
+      },
+      "revId": "80de1c631544041dd42572838b055d17572eef56",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "918d09ee_f428e192",
+        "filename": "platform/ext/target/psoc6/Device/Source/system_psoc6_cm0plus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-09-03T18:27:09Z",
+      "side": 1,
+      "message": "I\u0027d be inclined to just leave it where it is if possible, but not a big deal.",
+      "parentUuid": "72c60c4e_8b8a5edb",
       "range": {
         "startLine": 719,
         "startChar": 0,
