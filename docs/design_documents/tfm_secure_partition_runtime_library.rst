@@ -5,7 +5,7 @@ TF-M Secure Partition Runtime Library
 :Authors: Ken Liu
 :Organization: Arm Limited
 :Contact: ken.liu@arm.com
-:Status: Accepted
+:Status: Detailed
 
 ************
 Introduction
@@ -85,7 +85,12 @@ Most of the APIs are straight and have no requirement of global data. Below APIs
 have special requirements on design:
 
 - 'printf', which needs to access privileged STDIO driver.
-- Heap APIs, which needs caller to provide extra impiled parameters for instance.
+- Heap APIs, which needs caller to provide extra implied parameters for
+  instance.
+
+For the comparison APIs like 'memcmp', it should not return immediately when the
+fault case is detected. It needs to return after all elements have been checked
+to avoid the API time measurement attack.
 
 The implementation detail of these APIs are introduced in the `Implementation`_
 chapters.
