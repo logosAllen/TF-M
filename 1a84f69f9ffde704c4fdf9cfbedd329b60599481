@@ -22,6 +22,30 @@
       "revId": "1a84f69f9ffde704c4fdf9cfbedd329b60599481",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eac03fbb_d46a18f4",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-03T06:30:11Z",
+      "side": 1,
+      "message": "We cannot use CORE_TEST.\n1. In top-level, CORE_TEST can control both the pure core test and IPC test. If we simply set CORE_TEST in platform CMake config, IPC test will be impact. Thus it is necessary to add a dedicated control flag for pure core test.\n2. On the other hand, CORE_TEST cannot control pure core test in all confgis. Please refer to line 169. SERVICES_TEST_ENABLED will also enable core test while CORE_TEST cannot touch this control block. Thus we need another control flag to handle all the core test control.",
+      "parentUuid": "2443947c_68422026",
+      "range": {
+        "startLine": 175,
+        "startChar": 5,
+        "endLine": 175,
+        "endChar": 34
+      },
+      "revId": "1a84f69f9ffde704c4fdf9cfbedd329b60599481",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
