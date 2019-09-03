@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f3b903e6_a09bab14",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-09-03T06:40:03Z",
+      "side": 1,
+      "message": "One suggestion, what about naming it as \u0027tfm_core_svcall_\u003cmodel\u003e.c\u0027, it will not conflict with the file path.",
+      "range": {
+        "startLine": 12,
+        "startChar": 28,
+        "endLine": 12,
+        "endChar": 54
+      },
+      "revId": "f50da8443a30ff611159d84d9745ea3a4d1a2cbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93b896a7_75d56dd0",
         "filename": "secure_fw/core/tfm_core_ipc_svcalls.c",
         "patchSetId": 3
