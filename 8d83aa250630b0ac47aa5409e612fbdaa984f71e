@@ -70,6 +70,30 @@
       "revId": "8d83aa250630b0ac47aa5409e612fbdaa984f71e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbdd9127_c68d6b59",
+        "filename": "platform/ext/target/psoc6/Device/Source/armclang/startup_psoc6_s.s",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-09-03T21:36:37Z",
+      "side": 1,
+      "message": "No, it would work as well.\nHowever, earlier when we were discussing gcc startup files (https://review.trustedfirmware.org/c/trusted-firmware-m/+/1081) we decided that we wouldn\u0027t keep unused code in the source files and removed the weak handlers. I\u0027m just following the case :)",
+      "parentUuid": "9710072e_3af25f0c",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 0
+      },
+      "revId": "8d83aa250630b0ac47aa5409e612fbdaa984f71e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
