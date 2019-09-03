@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9592270_02dbccc8",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-03T06:17:44Z",
+      "side": 1,
+      "message": "need",
+      "range": {
+        "startLine": 88,
+        "startChar": 19,
+        "endLine": 88,
+        "endChar": 24
+      },
+      "revId": "130229a698eb4d0bf255ef09a09f8aa00b19e109",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae232026_f17afaba",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-03T06:17:44Z",
+      "side": 1,
+      "message": "Shall we make the requirement more general? `The implementation should execute in constant time to avoid execution timing attack`.\nIf the pointer passed is invalid, it may cause system fault if we force the function to continue execution with the invalid pointer.",
+      "range": {
+        "startLine": 92,
+        "startChar": 27,
+        "endLine": 92,
+        "endChar": 79
+      },
+      "revId": "130229a698eb4d0bf255ef09a09f8aa00b19e109",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
