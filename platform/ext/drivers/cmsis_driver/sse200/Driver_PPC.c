@@ -48,12 +48,13 @@ static int32_t AHB_PPC0_Uninitialize(void)
     return ARM_DRIVER_OK;
 }
 
-static int32_t AHB_PPC0_ConfigPeriph(uint8_t periph, ARM_PPC_SecAttr sec_attr,
+static int32_t AHB_PPC0_ConfigPeriph(uint32_t periph_mask,
+                                     ARM_PPC_SecAttr sec_attr,
                                      ARM_PPC_PrivAttr priv_attr)
 {
     enum ppc_sse200_error_t ret;
 
-    ret = ppc_sse200_config_peripheral(&AHB_PPC0_DEV, periph,
+    ret = ppc_sse200_config_peripheral(&AHB_PPC0_DEV, periph_mask,
                                        (enum ppc_sse200_sec_attr_t)sec_attr,
                                        (enum ppc_sse200_priv_attr_t)priv_attr);
     if (ret != PPC_SSE200_ERR_NONE) {
@@ -132,13 +133,13 @@ static int32_t AHB_PPCEXP0_Uninitialize(void)
     return ARM_DRIVER_OK;
 }
 
-static int32_t AHB_PPCEXP0_ConfigPeriph(uint8_t periph,
+static int32_t AHB_PPCEXP0_ConfigPeriph(uint32_t periph_mask,
                                         ARM_PPC_SecAttr sec_attr,
                                         ARM_PPC_PrivAttr priv_attr)
 {
     enum ppc_sse200_error_t ret;
 
-    ret = ppc_sse200_config_peripheral(&AHB_PPCEXP0_DEV, periph,
+    ret = ppc_sse200_config_peripheral(&AHB_PPCEXP0_DEV, periph_mask,
                                        (enum ppc_sse200_sec_attr_t)sec_attr,
                                        (enum ppc_sse200_priv_attr_t)priv_attr);
 
@@ -218,13 +219,13 @@ static int32_t AHB_PPCEXP1_Uninitialize(void)
     return ARM_DRIVER_OK;
 }
 
-static int32_t AHB_PPCEXP1_ConfigPeriph(uint8_t periph,
+static int32_t AHB_PPCEXP1_ConfigPeriph(uint32_t periph_mask,
                                         ARM_PPC_SecAttr sec_attr,
                                         ARM_PPC_PrivAttr priv_attr)
 {
     enum ppc_sse200_error_t ret;
 
-    ret = ppc_sse200_config_peripheral(&AHB_PPCEXP1_DEV, periph,
+    ret = ppc_sse200_config_peripheral(&AHB_PPCEXP1_DEV, periph_mask,
                                        (enum ppc_sse200_sec_attr_t)sec_attr,
                                        (enum ppc_sse200_priv_attr_t)priv_attr);
 
@@ -304,13 +305,13 @@ static int32_t AHB_PPCEXP2_Uninitialize(void)
     return ARM_DRIVER_OK;
 }
 
-static int32_t AHB_PPCEXP2_ConfigPeriph(uint8_t periph,
+static int32_t AHB_PPCEXP2_ConfigPeriph(uint32_t periph_mask,
                                         ARM_PPC_SecAttr sec_attr,
                                         ARM_PPC_PrivAttr priv_attr)
 {
     enum ppc_sse200_error_t ret;
 
-    ret = ppc_sse200_config_peripheral(&AHB_PPCEXP2_DEV, periph,
+    ret = ppc_sse200_config_peripheral(&AHB_PPCEXP2_DEV, periph_mask,
                                        (enum ppc_sse200_sec_attr_t)sec_attr,
                                        (enum ppc_sse200_priv_attr_t)priv_attr);
 
@@ -390,13 +391,13 @@ static int32_t AHB_PPCEXP3_Uninitialize(void)
     return ARM_DRIVER_OK;
 }
 
-static int32_t AHB_PPCEXP3_ConfigPeriph(uint8_t periph,
+static int32_t AHB_PPCEXP3_ConfigPeriph(uint32_t periph_mask,
                                         ARM_PPC_SecAttr sec_attr,
                                         ARM_PPC_PrivAttr priv_attr)
 {
     enum ppc_sse200_error_t ret;
 
-    ret = ppc_sse200_config_peripheral(&AHB_PPCEXP3_DEV, periph,
+    ret = ppc_sse200_config_peripheral(&AHB_PPCEXP3_DEV, periph_mask,
                                        (enum ppc_sse200_sec_attr_t)sec_attr,
                                        (enum ppc_sse200_priv_attr_t)priv_attr);
 
@@ -476,12 +477,13 @@ static int32_t APB_PPC0_Uninitialize(void)
     return ARM_DRIVER_OK;
 }
 
-static int32_t APB_PPC0_ConfigPeriph(uint8_t periph, ARM_PPC_SecAttr sec_attr,
+static int32_t APB_PPC0_ConfigPeriph(uint32_t periph_mask,
+                                     ARM_PPC_SecAttr sec_attr,
                                      ARM_PPC_PrivAttr priv_attr)
 {
     enum ppc_sse200_error_t ret;
 
-    ret = ppc_sse200_config_peripheral(&APB_PPC0_DEV, periph,
+    ret = ppc_sse200_config_peripheral(&APB_PPC0_DEV, periph_mask,
                                        (enum ppc_sse200_sec_attr_t)sec_attr,
                                        (enum ppc_sse200_priv_attr_t)priv_attr);
     if (ret != PPC_SSE200_ERR_NONE) {
@@ -560,12 +562,13 @@ static int32_t APB_PPC1_Uninitialize(void)
     return ARM_DRIVER_OK;
 }
 
-static int32_t APB_PPC1_ConfigPeriph(uint8_t periph, ARM_PPC_SecAttr sec_attr,
+static int32_t APB_PPC1_ConfigPeriph(uint32_t periph_mask,
+                                     ARM_PPC_SecAttr sec_attr,
                                      ARM_PPC_PrivAttr priv_attr)
 {
     enum ppc_sse200_error_t ret;
 
-    ret = ppc_sse200_config_peripheral(&APB_PPC1_DEV, periph,
+    ret = ppc_sse200_config_peripheral(&APB_PPC1_DEV, periph_mask,
                                        (enum ppc_sse200_sec_attr_t)sec_attr,
                                        (enum ppc_sse200_priv_attr_t)priv_attr);
     if (ret != PPC_SSE200_ERR_NONE) {
@@ -643,13 +646,13 @@ static int32_t APB_PPCEXP0_Uninitialize(void)
     return ARM_DRIVER_OK;
 }
 
-static int32_t APB_PPCEXP0_ConfigPeriph(uint8_t periph,
+static int32_t APB_PPCEXP0_ConfigPeriph(uint32_t periph_mask,
                                         ARM_PPC_SecAttr sec_attr,
                                         ARM_PPC_PrivAttr priv_attr)
 {
     enum ppc_sse200_error_t ret;
 
-    ret = ppc_sse200_config_peripheral(&APB_PPCEXP0_DEV, periph,
+    ret = ppc_sse200_config_peripheral(&APB_PPCEXP0_DEV, periph_mask,
                                        (enum ppc_sse200_sec_attr_t)sec_attr,
                                        (enum ppc_sse200_priv_attr_t)priv_attr);
     if (ret != PPC_SSE200_ERR_NONE) {
@@ -728,13 +731,13 @@ static int32_t APB_PPCEXP1_Uninitialize(void)
     return ARM_DRIVER_OK;
 }
 
-static int32_t APB_PPCEXP1_ConfigPeriph(uint8_t periph,
+static int32_t APB_PPCEXP1_ConfigPeriph(uint32_t periph_mask,
                                         ARM_PPC_SecAttr sec_attr,
                                         ARM_PPC_PrivAttr priv_attr)
 {
     enum ppc_sse200_error_t ret;
 
-    ret = ppc_sse200_config_peripheral(&APB_PPCEXP1_DEV, periph,
+    ret = ppc_sse200_config_peripheral(&APB_PPCEXP1_DEV, periph_mask,
                                        (enum ppc_sse200_sec_attr_t)sec_attr,
                                        (enum ppc_sse200_priv_attr_t)priv_attr);
     if (ret != PPC_SSE200_ERR_NONE) {
@@ -813,13 +816,13 @@ static int32_t APB_PPCEXP2_Uninitialize(void)
     return ARM_DRIVER_OK;
 }
 
-static int32_t APB_PPCEXP2_ConfigPeriph(uint8_t periph,
+static int32_t APB_PPCEXP2_ConfigPeriph(uint32_t periph_mask,
                                         ARM_PPC_SecAttr sec_attr,
                                         ARM_PPC_PrivAttr priv_attr)
 {
     enum ppc_sse200_error_t ret;
 
-    ret = ppc_sse200_config_peripheral(&APB_PPCEXP2_DEV, periph,
+    ret = ppc_sse200_config_peripheral(&APB_PPCEXP2_DEV, periph_mask,
                                        (enum ppc_sse200_sec_attr_t)sec_attr,
                                        (enum ppc_sse200_priv_attr_t)priv_attr);
 
@@ -895,13 +898,13 @@ static int32_t APB_PPCEXP3_Uninitialize(void)
     return ARM_DRIVER_OK;
 }
 
-static int32_t APB_PPCEXP3_ConfigPeriph(
-                                       uint8_t periph, ARM_PPC_SecAttr sec_attr,
-                                       ARM_PPC_PrivAttr priv_attr)
+static int32_t APB_PPCEXP3_ConfigPeriph(uint32_t periph_mask,
+                                        ARM_PPC_SecAttr sec_attr,
+                                        ARM_PPC_PrivAttr priv_attr)
 {
     enum ppc_sse200_error_t ret;
 
-    ret = ppc_sse200_config_peripheral(&APB_PPCEXP3_DEV, periph,
+    ret = ppc_sse200_config_peripheral(&APB_PPCEXP3_DEV, periph_mask,
                                        (enum ppc_sse200_sec_attr_t)sec_attr,
                                        (enum ppc_sse200_priv_attr_t)priv_attr);
 

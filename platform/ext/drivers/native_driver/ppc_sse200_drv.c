@@ -237,7 +237,7 @@ void ppc_sse200_init(struct ppc_sse200_dev_t* dev,
 
 enum ppc_sse200_error_t ppc_sse200_config_peripheral(
                                           struct ppc_sse200_dev_t* dev,
-                                          uint8_t periph,
+                                          uint32_t periph_mask,
                                           enum ppc_sse200_sec_attr_t sec_attr,
                                           enum ppc_sse200_priv_attr_t priv_attr)
 {
@@ -247,27 +247,27 @@ enum ppc_sse200_error_t ppc_sse200_config_peripheral(
 
     if(sec_attr == PPC_SSE200_SECURE_ONLY) {
         /* Sets secure attribute */
-        *(dev->data->p_ns_ppc) &= ~(1U << periph);
+        *(dev->data->p_ns_ppc) &= ~(periph_mask);
 
         /* Uses secure unprivileged access address (SPCTRL) to set privilege
          * attribute
          */
         if(priv_attr == PPC_SSE200_PRIV_ONLY) {
-            *(dev->data->p_sp_ppc) &= ~(1U << periph);
+            *(dev->data->p_sp_ppc) &= ~(periph_mask);
         } else {
-            *(dev->data->p_sp_ppc) |= (1U << periph);
+            *(dev->data->p_sp_ppc) |= (periph_mask);
         }
     } else {
         /* Sets secure attribute */
-        *(dev->data->p_ns_ppc) |= (1U << periph);
+        *(dev->data->p_ns_ppc) |= (periph_mask);
 
         /* Uses non-secure unprivileged access address (NSPCTRL) to set
          * privilege attribute
          */
         if(priv_attr == PPC_SSE200_PRIV_ONLY) {
-            *(dev->data->p_nsp_ppc) &= ~(1U << periph);
+            *(dev->data->p_nsp_ppc) &= ~(periph_mask);
         } else {
-            *(dev->data->p_nsp_ppc) |= (1U << periph);
+            *(dev->data->p_nsp_ppc) |= (periph_mask);
         }
     }
 

@@ -108,7 +108,7 @@ void ppc_sse200_init(struct ppc_sse200_dev_t* dev,
  * \brief Configures the PPC device.
  *
  * \param[in] dev        PPC device \ref ppc_sse200_dev_t
- * \param[in] periph     Peripheral position in the PPC.
+ * \param[in] periph     Peripheral position mask in the PPC.
  * \param[in] sec_attr   Secure attribute value.
  * \param[in] priv_attr  Privilege attribute value.
  *
@@ -118,7 +118,7 @@ void ppc_sse200_init(struct ppc_sse200_dev_t* dev,
  */
 enum ppc_sse200_error_t ppc_sse200_config_peripheral(
                                          struct ppc_sse200_dev_t* dev,
-                                         uint8_t periph,
+                                         uint32_t periph_mask,
                                          enum ppc_sse200_sec_attr_t sec_attr,
                                          enum ppc_sse200_priv_attr_t priv_attr);
 /**

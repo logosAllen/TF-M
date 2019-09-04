@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2016 ARM Limited
+ * Copyright (c) 2016-2019 Arm Limited
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -48,11 +48,12 @@ typedef enum _ARM_PPC_PrivAttr {
   \brief       De-initialize MPC Interface.
   \return      Returns ARM error code.
 
-  \fn          int32_t ARM_PPC_ConfigPeriph (uint8_t periph,
+  \fn          int32_t ARM_PPC_ConfigPeriph (uint32_t periph_mask,
                                             ARM_PPC_SecAttr sec_attr,
                                             ARM_PPC_PrivAttr priv_attr)
-  \brief       Configures a peripheral controlled by the given PPC.
-  \param[in]   periph:      Peripheral position in SPCTRL and NSPCTRL registers.
+  \brief       Configures peripherals controlled by the given PPC.
+  \param[in]   periph:     Peripheral positions mask for SPCTRL and NSPCTRL
+                           registers.
   \param[in]   sec_attr:   Secure attribute value.
   \param[in]   priv_attr:  Privilege attrivute value.
 
@@ -103,7 +104,7 @@ typedef struct _ARM_DRIVER_PPC {
   ARM_DRIVER_VERSION  (*GetVersion)       (void);            ///< Pointer to \ref ARM_PPC_GetVersion   : Get driver version.
   int32_t             (*Initialize)       (void);            ///< Pointer to \ref ARM_PPC_Initialize   : Initialize the PPC Interface.
   int32_t             (*Uninitialize)     (void);            ///< Pointer to \ref ARM_PPC_Uninitialize : De-initialize the PPC Interface.
-  int32_t             (*ConfigPeriph)     (uint8_t periph, ARM_PPC_SecAttr sec_attr, ARM_PPC_PrivAttr priv_attr);  ///< Pointer to \ref ARM_PPC_ConfigPeriph : Configure a peripheral controlled by the PPC.
+  int32_t             (*ConfigPeriph)     (uint32_t periph_mask, ARM_PPC_SecAttr sec_attr, ARM_PPC_PrivAttr priv_attr);  ///< Pointer to \ref ARM_PPC_ConfigPeriph : Configure a peripheral controlled by the PPC.
   uint32_t            (*IsPeriphSecure)   (uint8_t periph);  ///< Pointer to \ref IsPeriphSecure :   Check if the peripheral is configured to be secure.
   uint32_t            (*IsPeriphPrivOnly) (uint8_t periph);  ///< Pointer to \ref IsPeriphPrivOnly : Check if the peripheral is configured to be privilege only.
   int32_t             (*EnableInterrupt)  (void);            ///< Pointer to \ref ARM_PPC_EnableInterrupt  : Enable PPC interrupt.
@@ -113,4 +114,3 @@ typedef struct _ARM_DRIVER_PPC {
 } const ARM_DRIVER_PPC;
 
 #endif /* __CMSIS_PPC_DRV_H__ */
-

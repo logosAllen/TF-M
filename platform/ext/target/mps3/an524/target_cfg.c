@@ -445,42 +445,25 @@ int32_t ppc_init_cfg(void)
         return ret;
     }
 
-    ret = Driver_APB_PPC0.ConfigPeriph(CMSDK_TIMER0_APB_PPC_POS,
-                                    ARM_PPC_NONSECURE_ONLY,
-                                    ARM_PPC_PRIV_ONLY);
+    ret = Driver_APB_PPC0.ConfigPeriph((1U << CMSDK_TIMER0_APB_PPC_POS) |
+                                       (1U << CMSDK_TIMER1_APB_PPC_POS) |
+                                       (1U << CMSDK_DTIMER_APB_PPC_POS) |
+                                       (1U << CMSDK_MHU0_APB_PPC_POS) |
+                                       (1U << CMSDK_MHU0_APB_PPC_POS),
+                                       ARM_PPC_NONSECURE_ONLY,
+                                       ARM_PPC_PRIV_ONLY);
     if (ret != ARM_DRIVER_OK) {
         return ret;
     }
-    ret = Driver_APB_PPC0.ConfigPeriph(CMSDK_TIMER1_APB_PPC_POS,
-                                    ARM_PPC_NONSECURE_ONLY,
-                                    ARM_PPC_PRIV_ONLY);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = Driver_APB_PPC0.ConfigPeriph(CMSDK_DTIMER_APB_PPC_POS,
-                                    ARM_PPC_NONSECURE_ONLY,
-                                    ARM_PPC_PRIV_ONLY);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = Driver_APB_PPC0.ConfigPeriph(CMSDK_MHU0_APB_PPC_POS,
-                                    ARM_PPC_NONSECURE_ONLY,
-                                    ARM_PPC_PRIV_ONLY);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = Driver_APB_PPC0.ConfigPeriph(CMSDK_MHU0_APB_PPC_POS,
-                                    ARM_PPC_NONSECURE_ONLY,
-                                    ARM_PPC_PRIV_ONLY);
 
     /* Grant non-secure access to S32K Timer in PPC1*/
     ret = Driver_APB_PPC1.Initialize();
     if (ret != ARM_DRIVER_OK) {
         return ret;
     }
-    ret = Driver_APB_PPC1.ConfigPeriph(CMSDK_S32K_TIMER_PPC_POS,
-                                    ARM_PPC_NONSECURE_ONLY,
-                                    ARM_PPC_PRIV_ONLY);
+    ret = Driver_APB_PPC1.ConfigPeriph((1U << CMSDK_S32K_TIMER_PPC_POS),
+                                       ARM_PPC_NONSECURE_ONLY,
+                                       ARM_PPC_PRIV_ONLY);
     if (ret != ARM_DRIVER_OK) {
         return ret;
     }
@@ -498,51 +481,16 @@ int32_t ppc_init_cfg(void)
     if (ret != ARM_DRIVER_OK) {
         return ret;
     }
-    ret = Driver_APB_PPCEXP1.ConfigPeriph(CMSDK_I2C0_APB_PPC_POS,
-                                        ARM_PPC_NONSECURE_ONLY,
-                                        ARM_PPC_PRIV_ONLY);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = Driver_APB_PPCEXP1.ConfigPeriph(CMSDK_I2C1_APB_PPC_POS,
-                                        ARM_PPC_NONSECURE_ONLY,
-                                        ARM_PPC_PRIV_ONLY);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = Driver_APB_PPCEXP1.ConfigPeriph(CMSDK_SPI0_APB_PPC_POS,
-                                        ARM_PPC_NONSECURE_ONLY,
-                                        ARM_PPC_PRIV_ONLY);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = Driver_APB_PPCEXP1.ConfigPeriph(CMSDK_SPI1_APB_PPC_POS,
-                                        ARM_PPC_NONSECURE_ONLY,
-                                        ARM_PPC_PRIV_ONLY);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = Driver_APB_PPCEXP1.ConfigPeriph(CMSDK_SPI2_APB_PPC_POS,
-                                        ARM_PPC_NONSECURE_ONLY,
-                                        ARM_PPC_PRIV_ONLY);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = Driver_APB_PPCEXP1.ConfigPeriph(CMSDK_I2C2_APB_PPC_POS,
-                                        ARM_PPC_NONSECURE_ONLY,
-                                        ARM_PPC_PRIV_ONLY);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = Driver_APB_PPCEXP1.ConfigPeriph(CMSDK_I2C3_APB_PPC_POS,
-                                        ARM_PPC_NONSECURE_ONLY,
-                                        ARM_PPC_PRIV_ONLY);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = Driver_APB_PPCEXP1.ConfigPeriph(CMSDK_I2C4_APB_PPC_POS,
-                                        ARM_PPC_NONSECURE_ONLY,
-                                        ARM_PPC_PRIV_ONLY);
+    ret = Driver_APB_PPCEXP1.ConfigPeriph((1U << CMSDK_I2C0_APB_PPC_POS) |
+                                          (1U << CMSDK_I2C1_APB_PPC_POS) |
+                                          (1U << CMSDK_SPI0_APB_PPC_POS) |
+                                          (1U << CMSDK_SPI1_APB_PPC_POS) |
+                                          (1U << CMSDK_SPI2_APB_PPC_POS) |
+                                          (1U << CMSDK_I2C2_APB_PPC_POS) |
+                                          (1U << CMSDK_I2C3_APB_PPC_POS) |
+                                          (1U << CMSDK_I2C4_APB_PPC_POS),
+                                          ARM_PPC_NONSECURE_ONLY,
+                                          ARM_PPC_PRIV_ONLY);
     if (ret != ARM_DRIVER_OK) {
         return ret;
     }
@@ -552,69 +500,25 @@ int32_t ppc_init_cfg(void)
     if (ret != ARM_DRIVER_OK) {
         return ret;
     }
-    ret = Driver_APB_PPCEXP2.ConfigPeriph(CMSDK_FPGA_SCC_PPC_POS,
-                                        ARM_PPC_NONSECURE_ONLY,
-                                        ARM_PPC_PRIV_ONLY);
+    ret = Driver_APB_PPCEXP2.ConfigPeriph((1U << CMSDK_FPGA_SCC_PPC_POS) |
+                                          (1U << CMSDK_FPGA_AUDIO_PPC_POS) |
+                                          (1U << CMSDK_UART0_APB_PPC_POS) |
+                                          (1U << CMSDK_UART1_APB_PPC_POS) |
+                                          (1U << CMSDK_UART2_APB_PPC_POS) |
+                                          (1U << CMSDK_UART3_APB_PPC_POS) |
+                                          (1U << CMSDK_UART4_APB_PPC_POS) |
+                                          (1U << CMSDK_UART5_APB_PPC_POS) |
+                                          (1U << CMSDK_CLCD_APB_PPC_POS) |
+                                          (1U << CMSDK_RTC_APB_PPC_POS),
+                                          ARM_PPC_NONSECURE_ONLY,
+                                          ARM_PPC_PRIV_ONLY);
     if (ret != ARM_DRIVER_OK) {
         return ret;
     }
-    ret = Driver_APB_PPCEXP2.ConfigPeriph(CMSDK_FPGA_AUDIO_PPC_POS,
-                                        ARM_PPC_NONSECURE_ONLY,
-                                        ARM_PPC_PRIV_ONLY);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = Driver_APB_PPCEXP2.ConfigPeriph(CMSDK_FPGA_IO_PPC_POS,
-                                        ARM_PPC_NONSECURE_ONLY,
-                                        ARM_PPC_PRIV_AND_NONPRIV);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = Driver_APB_PPCEXP2.ConfigPeriph(CMSDK_UART0_APB_PPC_POS,
-                                        ARM_PPC_NONSECURE_ONLY,
-                                        ARM_PPC_PRIV_ONLY);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = Driver_APB_PPCEXP2.ConfigPeriph(CMSDK_UART1_APB_PPC_POS,
-                                        ARM_PPC_NONSECURE_ONLY,
-                                        ARM_PPC_PRIV_ONLY);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = Driver_APB_PPCEXP2.ConfigPeriph(CMSDK_UART2_APB_PPC_POS,
-                                        ARM_PPC_NONSECURE_ONLY,
-                                        ARM_PPC_PRIV_ONLY);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = Driver_APB_PPCEXP2.ConfigPeriph(CMSDK_UART3_APB_PPC_POS,
-                                        ARM_PPC_NONSECURE_ONLY,
-                                        ARM_PPC_PRIV_ONLY);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = Driver_APB_PPCEXP2.ConfigPeriph(CMSDK_UART4_APB_PPC_POS,
-                                        ARM_PPC_NONSECURE_ONLY,
-                                        ARM_PPC_PRIV_ONLY);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = Driver_APB_PPCEXP2.ConfigPeriph(CMSDK_UART5_APB_PPC_POS,
-                                        ARM_PPC_NONSECURE_ONLY,
-                                        ARM_PPC_PRIV_ONLY);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = Driver_APB_PPCEXP2.ConfigPeriph(CMSDK_CLCD_APB_PPC_POS,
-                                        ARM_PPC_NONSECURE_ONLY,
-                                        ARM_PPC_PRIV_ONLY);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = Driver_APB_PPCEXP2.ConfigPeriph(CMSDK_RTC_APB_PPC_POS,
-                                        ARM_PPC_NONSECURE_ONLY,
-                                        ARM_PPC_PRIV_ONLY);
+
+    ret = Driver_APB_PPCEXP2.ConfigPeriph((1U << CMSDK_FPGA_IO_PPC_POS),
+                                          ARM_PPC_NONSECURE_ONLY,
+                                          ARM_PPC_PRIV_AND_NONPRIV);
     if (ret != ARM_DRIVER_OK) {
         return ret;
     }
@@ -627,51 +531,16 @@ int32_t ppc_init_cfg(void)
     if (ret != ARM_DRIVER_OK) {
         return ret;
     }
-    ret = Driver_AHB_PPCEXP0.ConfigPeriph(CMSDK_GPIO0_PPC_POS,
-                                        ARM_PPC_NONSECURE_ONLY,
-                                        ARM_PPC_PRIV_ONLY);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = Driver_AHB_PPCEXP0.ConfigPeriph(CMSDK_GPIO1_PPC_POS,
-                                        ARM_PPC_NONSECURE_ONLY,
-                                        ARM_PPC_PRIV_ONLY);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = Driver_AHB_PPCEXP0.ConfigPeriph(CMSDK_GPIO2_PPC_POS,
-                                        ARM_PPC_NONSECURE_ONLY,
-                                        ARM_PPC_PRIV_ONLY);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = Driver_AHB_PPCEXP0.ConfigPeriph(CMSDK_GPIO3_PPC_POS,
-                                        ARM_PPC_NONSECURE_ONLY,
-                                        ARM_PPC_PRIV_ONLY);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = Driver_AHB_PPCEXP0.ConfigPeriph(CMSDK_USB_ETHERNET_PPC_POS,
-                                        ARM_PPC_NONSECURE_ONLY,
-                                        ARM_PPC_PRIV_ONLY);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = Driver_AHB_PPCEXP0.ConfigPeriph(CMSDK_USER0_PPC_POS,
-                                        ARM_PPC_NONSECURE_ONLY,
-                                        ARM_PPC_PRIV_ONLY);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = Driver_AHB_PPCEXP0.ConfigPeriph(CMSDK_USER1_PPC_POS,
-                                        ARM_PPC_NONSECURE_ONLY,
-                                        ARM_PPC_PRIV_ONLY);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = Driver_AHB_PPCEXP0.ConfigPeriph(CMSDK_USER2_PPC_POS,
-                                        ARM_PPC_NONSECURE_ONLY,
-                                        ARM_PPC_PRIV_ONLY);
+    ret = Driver_AHB_PPCEXP0.ConfigPeriph((1U << CMSDK_GPIO0_PPC_POS) |
+                                          (1U << CMSDK_GPIO1_PPC_POS) |
+                                          (1U << CMSDK_GPIO2_PPC_POS) |
+                                          (1U << CMSDK_GPIO3_PPC_POS) |
+                                          (1U << CMSDK_USB_ETHERNET_PPC_POS) |
+                                          (1U << CMSDK_USER0_PPC_POS) |
+                                          (1U << CMSDK_USER1_PPC_POS) |
+                                          (1U << CMSDK_USER2_PPC_POS),
+                                          ARM_PPC_NONSECURE_ONLY,
+                                          ARM_PPC_PRIV_ONLY);
     if (ret != ARM_DRIVER_OK) {
         return ret;
     }
