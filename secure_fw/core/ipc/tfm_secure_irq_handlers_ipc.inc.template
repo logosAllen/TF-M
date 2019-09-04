@@ -16,7 +16,8 @@
 {%- endmacro %}
 
 /* Definitions of the signals of the IRQs (if any) */
-const struct tfm_core_irq_signal_data_t tfm_core_irq_signals[] = {
+const struct tfm_core_irq_signal_data_t tfm_core_irq_signals[2] = {
+       {0},
 {% for manifest in manifests %}
     {% if manifest.manifest.irqs %}
         {% if manifest.attr.conditional %}
