@@ -94,6 +94,30 @@
       "revId": "8d83aa250630b0ac47aa5409e612fbdaa984f71e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04e52df8_b079efec",
+        "filename": "platform/ext/target/psoc6/Device/Source/armclang/startup_psoc6_s.s",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-04T02:34:13Z",
+      "side": 1,
+      "message": "Ah, it seems that we have a winner in that discussion.",
+      "parentUuid": "fbdd9127_c68d6b59",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 0
+      },
+      "revId": "8d83aa250630b0ac47aa5409e612fbdaa984f71e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
