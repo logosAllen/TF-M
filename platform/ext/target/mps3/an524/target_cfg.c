@@ -24,6 +24,8 @@
 #include "mpu_armv8m_drv.h"
 #include "tfm_plat_defs.h"
 
+#define ARRAY_SIZE(arr) (sizeof(arr)/sizeof(arr[0]))
+
 /* Macros to pick linker symbols */
 #define REGION(a, b, c) a##b##c
 #define REGION_NAME(a, b, c) REGION(a, b, c)
@@ -263,154 +265,147 @@ enum tfm_plat_err_t nvic_interrupt_enable(void)
 }
 
 /*------------------- SAU/IDAU configuration functions -----------------------*/
+struct sau_cfg_t {
+    uint32_t RNR;
+    uint32_t RBAR;
+    uint32_t RLAR;
+};
+
+const struct sau_cfg_t sau_cfg[] = {
+    {
+        TFM_NS_REGION_CODE,
+        ((uint32_t)&REGION_NAME(Load$$LR$$, LR_NS_PARTITION, $$Base)),
+        ((uint32_t)&REGION_NAME(Load$$LR$$, LR_NS_PARTITION, $$Base) +
+        NS_PARTITION_SIZE - 1)
+    },
+    {
+        TFM_NS_REGION_DATA,
+        NS_DATA_START,
+        NS_DATA_LIMIT
+    },
+    {
+        TFM_NS_REGION_VENEER,
+        (uint32_t)&REGION_NAME(Load$$LR$$, LR_VENEER, $$Base),
+        (uint32_t)&REGION_NAME(Load$$LR$$, LR_VENEER, $$Limit)
+    },
+    {
+        TFM_NS_REGION_PERIPH_1,
+        PERIPHERALS_BASE_NS_START,
+        PERIPHERALS_BASE_NS_END
+    }
+#ifdef BL2
+    ,
+    {
+        TFM_NS_SECONDARY_IMAGE_REGION,
+        (uint32_t)&REGION_NAME(Load$$LR$$, LR_SECONDARY_PARTITION, $$Base),
+        (uint32_t)&REGION_NAME(Load$$LR$$, LR_SECONDARY_PARTITION, $$Base) +
+        SECONDARY_PARTITION_SIZE - 1
+    }
+#endif
+};
+
 void sau_and_idau_cfg(void)
 {
     struct spctrl_def *spctrl = CMSDK_SPCTRL;
+    int32_t i;
 
     /* Enables SAU */
     TZ_SAU_Enable();
 
-    /* Configures SAU regions to be non-secure */
-    SAU->RNR  = TFM_NS_REGION_CODE;
-    SAU->RBAR = (memory_regions.non_secure_partition_base
-                 & SAU_RBAR_BADDR_Msk);
-    SAU->RLAR = (memory_regions.non_secure_partition_limit
-                  & SAU_RLAR_LADDR_Msk) | SAU_RLAR_ENABLE_Msk;
-
-    SAU->RNR  = TFM_NS_REGION_DATA;
-    SAU->RBAR = (NS_DATA_START & SAU_RBAR_BADDR_Msk);
-    SAU->RLAR = (NS_DATA_LIMIT & SAU_RLAR_LADDR_Msk) | SAU_RLAR_ENABLE_Msk;
-
-    /* Configures veneers region to be non-secure callable */
-    SAU->RNR  = TFM_NS_REGION_VENEER;
-    SAU->RBAR = (memory_regions.veneer_base & SAU_RBAR_BADDR_Msk);
-    SAU->RLAR = (memory_regions.veneer_limit & SAU_RLAR_LADDR_Msk)
-                 | SAU_RLAR_ENABLE_Msk | SAU_RLAR_NSC_Msk;
-
-    /* Configure the peripherals space */
-    SAU->RNR  = TFM_NS_REGION_PERIPH_1;
-    SAU->RBAR = (PERIPHERALS_BASE_NS_START & SAU_RBAR_BADDR_Msk);
-    SAU->RLAR = (PERIPHERALS_BASE_NS_END & SAU_RLAR_LADDR_Msk)
-                  | SAU_RLAR_ENABLE_Msk;
-#ifdef BL2
-    /* Secondary image partition */
-    SAU->RNR = TFM_NS_SECONDARY_IMAGE_REGION;
-    /* TODO */
-    SAU->RBAR = (memory_regions.secondary_partition_base
-                 & SAU_RBAR_BADDR_Msk);
-    SAU->RLAR = (memory_regions.secondary_partition_limit
-                 & SAU_RLAR_LADDR_Msk) | SAU_RLAR_ENABLE_Msk;
-#endif /* BL2 */
+    for (i = 0; i < ARRAY_SIZE(sau_cfg); i++) {
+        SAU->RNR = sau_cfg[i].RNR;
+        SAU->RBAR = sau_cfg[i].RBAR & SAU_RBAR_BADDR_Msk;
+        if (sau_cfg[i].RNR == TFM_NS_REGION_VENEER) {
+            SAU->RLAR = (sau_cfg[i].RLAR & SAU_RLAR_LADDR_Msk) |
+                        SAU_RLAR_ENABLE_Msk | SAU_RLAR_NSC_Msk;
+        } else {
+            SAU->RLAR = (sau_cfg[i].RLAR & SAU_RLAR_LADDR_Msk) |
+                        SAU_RLAR_ENABLE_Msk;
+        }
+    }
 
     /* Allows SAU to define the code region as a NSC */
     spctrl->nsccfg |= NSCCFG_CODENSC;
 }
 
 /*------------------- Memory configuration functions -------------------------*/
+struct mpc_cfg_t {
+    ARM_DRIVER_MPC *p_mpc;
+    uint32_t base;
+    uint32_t limit;
+    uint32_t attr;
+};
+
+const struct mpc_cfg_t mpc_cfg[] = {
+    {
+        &Driver_QSPI_MPC,
+        (uint32_t)&REGION_NAME(Load$$LR$$, LR_NS_PARTITION, $$Base),
+        (uint32_t)&REGION_NAME(Load$$LR$$, LR_NS_PARTITION, $$Base) +
+        NS_PARTITION_SIZE - 1,
+        ARM_MPC_ATTR_NONSECURE
+    },
+    /* SPE uses the first 96kB (3 ISRAM banks) for data */
+    {
+        &Driver_ISRAM0_MPC,
+        MPC_ISRAM0_RANGE_BASE_S,
+        MPC_ISRAM0_RANGE_LIMIT_S,
+        ARM_MPC_ATTR_SECURE
+    },
+    {
+        &Driver_ISRAM1_MPC,
+        MPC_ISRAM1_RANGE_BASE_S,
+        MPC_ISRAM1_RANGE_LIMIT_S,
+        ARM_MPC_ATTR_SECURE
+    },
+    {
+        &Driver_ISRAM2_MPC,
+        MPC_ISRAM2_RANGE_BASE_S,
+        MPC_ISRAM2_RANGE_LIMIT_S,
+        ARM_MPC_ATTR_SECURE
+    },
+    /* NSPE use the last 32KB (ISRAM 3) */
+    {
+        &Driver_ISRAM3_MPC,
+        MPC_ISRAM3_RANGE_BASE_NS,
+        MPC_ISRAM3_RANGE_LIMIT_NS,
+        ARM_MPC_ATTR_NONSECURE
+    }
+};
+
 int32_t mpc_init_cfg(void)
 {
     int32_t ret = ARM_DRIVER_OK;
+    int32_t i;
 
-    ret = Driver_QSPI_MPC.Initialize();
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
+    for (i = 0; i < ARRAY_SIZE(mpc_cfg); i++) {
+        ret = mpc_cfg[i].p_mpc->Initialize();
+        if (ret != ARM_DRIVER_OK) {
+            return ret;
+        }
 
-    ret = Driver_QSPI_MPC.ConfigRegion(
-                    memory_regions.non_secure_partition_base,
-                    memory_regions.non_secure_partition_limit,
-                    ARM_MPC_ATTR_NONSECURE);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
+        ret = mpc_cfg[i].p_mpc->ConfigRegion(mpc_cfg[i].base, mpc_cfg[i].limit,
+                                             mpc_cfg[i].attr);
+        if (ret != ARM_DRIVER_OK) {
+            return ret;
+        }
+
 #ifdef BL2
-    ret = Driver_QSPI_MPC.ConfigRegion(
-                    memory_regions.secondary_partition_base,
-                    memory_regions.secondary_partition_limit,
-                    ARM_MPC_ATTR_NONSECURE);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
+        if (mpc_cfg[i].p_mpc == &Driver_QSPI_MPC) {
+            ret = mpc_cfg[i].p_mpc->ConfigRegion(
+                            memory_regions.secondary_partition_base,
+                            memory_regions.secondary_partition_limit,
+                            ARM_MPC_ATTR_NONSECURE);
+            if (ret != ARM_DRIVER_OK) {
+                return ret;
+            }
+        }
 #endif /* BL2 */
 
-    /* SPE uses the first 96kB (3 ISRAM banks) for data */
-    ret = Driver_ISRAM0_MPC.Initialize();
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-
-    ret = Driver_ISRAM0_MPC.ConfigRegion(
-                        MPC_ISRAM0_RANGE_BASE_S,
-                        MPC_ISRAM0_RANGE_LIMIT_S,
-                        ARM_MPC_ATTR_SECURE);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-
-    ret = Driver_ISRAM1_MPC.Initialize();
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-
-    ret = Driver_ISRAM1_MPC.ConfigRegion(
-                        MPC_ISRAM1_RANGE_BASE_S,
-                        MPC_ISRAM1_RANGE_LIMIT_S,
-                        ARM_MPC_ATTR_SECURE);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-
-    ret = Driver_ISRAM2_MPC.Initialize();
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-
-    ret = Driver_ISRAM2_MPC.ConfigRegion(
-                        MPC_ISRAM2_RANGE_BASE_S,
-                        MPC_ISRAM2_RANGE_LIMIT_S,
-                        ARM_MPC_ATTR_SECURE);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-
-    /* NSPE use the last 32KB (ISRAM 3) */
-    ret = Driver_ISRAM3_MPC.Initialize();
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-
-    ret = Driver_ISRAM3_MPC.ConfigRegion(
-                        MPC_ISRAM3_RANGE_BASE_NS,
-                        MPC_ISRAM3_RANGE_LIMIT_NS,
-                        ARM_MPC_ATTR_NONSECURE);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-
-    /* Lock down the MPC configuration */
-    ret = Driver_QSPI_MPC.LockDown();
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-
-    ret = Driver_ISRAM0_MPC.LockDown();
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-
-    ret = Driver_ISRAM1_MPC.LockDown();
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-
-    ret = Driver_ISRAM2_MPC.LockDown();
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-
-    ret = Driver_ISRAM3_MPC.LockDown();
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
+        /* Lock down the MPC configuration */
+        ret = mpc_cfg[i].p_mpc->LockDown();
+        if (ret != ARM_DRIVER_OK) {
+            return ret;
+        }
     }
 
     /* Add barriers to assure the MPC configuration is done before continue
