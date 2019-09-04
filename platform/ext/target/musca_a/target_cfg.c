@@ -22,6 +22,8 @@
 #include "tfm_secure_api.h"
 #include "tfm_plat_defs.h"
 
+#define ARRAY_SIZE(arr) (sizeof(arr)/sizeof(arr[0]))
+
 #define MIN(A, B) (((A) < (B)) ? (A) : (B))
 #define MAX(A, B) (((A) > (B)) ? (A) : (B))
 
@@ -217,55 +219,107 @@ enum tfm_plat_err_t nvic_interrupt_enable(void)
     spctrl->secppcintclr = CMSDK_APB_PPC0_INT_POS_MASK;
 
     /* Enable PPC interrupts for APB PPC */
-    spctrl->secppcinten |= CMSDK_APB_PPC0_INT_POS_MASK;
-    spctrl->secppcinten |= CMSDK_APB_PPC1_INT_POS_MASK;
-    spctrl->secppcinten |= CMSDK_APB_PPCEXP0_INT_POS_MASK;
-    spctrl->secppcinten |= CMSDK_APB_PPCEXP1_INT_POS_MASK;
-    spctrl->secppcinten |= CMSDK_APB_PPCEXP2_INT_POS_MASK;
-    spctrl->secppcinten |= CMSDK_APB_PPCEXP3_INT_POS_MASK;
+    spctrl->secppcinten |= CMSDK_APB_PPC0_INT_POS_MASK |
+                           CMSDK_APB_PPC1_INT_POS_MASK |
+                           CMSDK_APB_PPCEXP0_INT_POS_MASK |
+                           CMSDK_APB_PPCEXP1_INT_POS_MASK |
+                           CMSDK_APB_PPCEXP2_INT_POS_MASK |
+                           CMSDK_APB_PPCEXP3_INT_POS_MASK;
     NVIC_EnableIRQ(S_PPC_COMBINED_IRQn);
 
     return TFM_PLAT_ERR_SUCCESS;
 }
 
 /*------------------- SAU/IDAU configuration functions -----------------------*/
+struct sau_cfg_t {
+    uint32_t RNR;
+    uint32_t RBAR;
+    uint32_t RLAR;
+};
+
+const struct sau_cfg_t sau_cfg[] = {
+    {
+        TFM_NS_REGION_CODE,
+        ((uint32_t)&REGION_NAME(Load$$LR$$, LR_NS_PARTITION, $$Base)),
+        ((uint32_t)&REGION_NAME(Load$$LR$$, LR_NS_PARTITION, $$Base) +
+        NS_PARTITION_SIZE - 1)
+    },
+    {
+        TFM_NS_REGION_DATA,
+        NS_DATA_START,
+        NS_DATA_LIMIT
+    },
+    {
+        TFM_NS_REGION_VENEER,
+        (uint32_t)&REGION_NAME(Load$$LR$$, LR_VENEER, $$Base),
+        (uint32_t)&REGION_NAME(Load$$LR$$, LR_VENEER, $$Limit)
+    },
+    {
+        TFM_NS_REGION_PERIPH_1,
+        PERIPHERALS_BASE_NS_START,
+        PERIPHERALS_BASE_NS_END
+    }
+};
 
 void sau_and_idau_cfg(void)
 {
+    struct spctrl_def* spctrl = CMSDK_SPCTRL;
+    int32_t i;
+
     /* Enables SAU */
     TZ_SAU_Enable();
 
-    /* Configures SAU regions to be non-secure */
-    SAU->RNR  = TFM_NS_REGION_CODE;
-    SAU->RBAR = (memory_regions.non_secure_partition_base
-                & SAU_RBAR_BADDR_Msk);
-    SAU->RLAR = (memory_regions.non_secure_partition_limit
-                & SAU_RLAR_LADDR_Msk)
-                | SAU_RLAR_ENABLE_Msk;
-
-    SAU->RNR  = TFM_NS_REGION_DATA;
-    SAU->RBAR = (NS_DATA_START & SAU_RBAR_BADDR_Msk);
-    SAU->RLAR = (NS_DATA_LIMIT & SAU_RLAR_LADDR_Msk) | SAU_RLAR_ENABLE_Msk;
-
-    /* Configures veneers region to be non-secure callable */
-    SAU->RNR  = TFM_NS_REGION_VENEER;
-    SAU->RBAR = (memory_regions.veneer_base  & SAU_RBAR_BADDR_Msk);
-    SAU->RLAR = (memory_regions.veneer_limit & SAU_RLAR_LADDR_Msk)
-                | SAU_RLAR_ENABLE_Msk
-                | SAU_RLAR_NSC_Msk;
-
-    /* Configure the peripherals space */
-    SAU->RNR  = TFM_NS_REGION_PERIPH_1;
-    SAU->RBAR = (PERIPHERALS_BASE_NS_START & SAU_RBAR_BADDR_Msk);
-    SAU->RLAR = (PERIPHERALS_BASE_NS_END & SAU_RLAR_LADDR_Msk)
-                | SAU_RLAR_ENABLE_Msk;
+    for (i = 0; i < ARRAY_SIZE(sau_cfg); i++) {
+        SAU->RNR = sau_cfg[i].RNR;
+        SAU->RBAR = sau_cfg[i].RBAR & SAU_RBAR_BADDR_Msk;
+        if (sau_cfg[i].RNR == TFM_NS_REGION_VENEER) {
+            SAU->RLAR = (sau_cfg[i].RLAR & SAU_RLAR_LADDR_Msk ) |
+                        SAU_RLAR_ENABLE_Msk | SAU_RLAR_NSC_Msk;
+        } else {
+            SAU->RLAR = (sau_cfg[i].RLAR & SAU_RLAR_LADDR_Msk) |
+                        SAU_RLAR_ENABLE_Msk;
+        }
+    }
 
     /* Allows SAU to define the code region as a NSC */
-    struct spctrl_def* spctrl = CMSDK_SPCTRL;
     spctrl->nsccfg |= NSCCFG_CODENSC;
 }
 
 /*------------------- Memory configuration functions -------------------------*/
+struct mpc_cfg_t {
+    ARM_DRIVER_MPC *p_mpc;
+    uint32_t base;
+    uint32_t limit;
+    uint32_t attr;
+};
+
+const struct mpc_cfg_t mpc_cfg[] = {
+    {
+        &Driver_CODE_SRAM_MPC,
+        (uint32_t)&REGION_NAME(Load$$LR$$, LR_NS_PARTITION, $$Base),
+        (uint32_t)&REGION_NAME(Load$$LR$$, LR_NS_PARTITION, $$Base) +
+        NS_PARTITION_SIZE - 1,
+        ARM_MPC_ATTR_NONSECURE
+    },
+    {
+        &Driver_ISRAM0_MPC,
+        MPC_ISRAM0_RANGE_BASE_S,
+        MPC_ISRAM0_RANGE_LIMIT_S,
+        ARM_MPC_ATTR_SECURE
+    },
+    {
+        &Driver_ISRAM1_MPC,
+        MPC_ISRAM1_RANGE_BASE_S,
+        MPC_ISRAM1_RANGE_LIMIT_S,
+        ARM_MPC_ATTR_SECURE
+    },
+    {
+        &Driver_ISRAM2_MPC,
+        MPC_ISRAM2_RANGE_BASE_S,
+        MPC_ISRAM2_RANGE_LIMIT_S,
+        ARM_MPC_ATTR_SECURE
+    }
+};
 
 int32_t mpc_init_region_with_attr(ARM_DRIVER_MPC *region,
                          uintptr_t region_base, uintptr_t region_limit,
@@ -287,10 +341,7 @@ int32_t mpc_init_region_with_attr(ARM_DRIVER_MPC *region,
 int32_t mpc_init_cfg(void)
 {
     int32_t ret = ARM_DRIVER_OK;
-
-    ARM_DRIVER_MPC* mpc_data_region0 = &Driver_ISRAM0_MPC;
-    ARM_DRIVER_MPC* mpc_data_region1 = &Driver_ISRAM1_MPC;
-    ARM_DRIVER_MPC* mpc_data_region2 = &Driver_ISRAM2_MPC;
+    int32_t i;
     ARM_DRIVER_MPC* mpc_data_region3 = &Driver_ISRAM3_MPC;
 
     ret = Driver_QSPI_MPC.Initialize();
@@ -298,49 +349,21 @@ int32_t mpc_init_cfg(void)
         return ret;
     }
 
-    ret = Driver_CODE_SRAM_MPC.Initialize();
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = Driver_CODE_SRAM_MPC.ConfigRegion(
-                                      memory_regions.non_secure_partition_base,
-                                      memory_regions.non_secure_partition_limit,
-                                      ARM_MPC_ATTR_NONSECURE);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
+    for (i = 0; i < ARRAY_SIZE(mpc_cfg); i++) {
+        ret = mpc_cfg[i].p_mpc->Initialize();
+        if (ret != ARM_DRIVER_OK) {
+            return ret;
+        }
 
-    ret = mpc_data_region0->Initialize();
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = mpc_data_region0->ConfigRegion(MPC_ISRAM0_RANGE_BASE_S,
-                                   MPC_ISRAM0_RANGE_LIMIT_S,
-                                   ARM_MPC_ATTR_SECURE);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
+        ret = mpc_cfg[i].p_mpc->ConfigRegion(mpc_cfg[i].base,
+                                             mpc_cfg[i].limit,
+                                             mpc_cfg[i].attr);
 
-    ret = mpc_data_region1->Initialize();
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = mpc_data_region1->ConfigRegion(MPC_ISRAM1_RANGE_BASE_S,
-                                   MPC_ISRAM1_RANGE_LIMIT_S,
-                                   ARM_MPC_ATTR_SECURE);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-
-    ret = mpc_data_region2->Initialize();
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = mpc_data_region2->ConfigRegion(MPC_ISRAM2_RANGE_BASE_S,
-                                   MPC_ISRAM2_RANGE_LIMIT_S,
-                                   ARM_MPC_ATTR_SECURE);
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
+        /* Lock down the MPC configuration */
+        ret = mpc_cfg[i].p_mpc->LockDown();
+        if (ret != ARM_DRIVER_OK) {
+            return ret;
+        }
     }
 
     /* Set MPC_ISRAM3 based on regions defined in region_defs.h */
@@ -349,43 +372,28 @@ int32_t mpc_init_cfg(void)
         return ret;
     }
     ret = mpc_init_region_with_attr(mpc_data_region3,
-                              MPC_ISRAM3_RANGE_BASE_S, MPC_ISRAM3_RANGE_LIMIT_S,
-                              S_DATA_START, S_DATA_LIMIT,
-                              ARM_MPC_ATTR_SECURE);
+                                    MPC_ISRAM3_RANGE_BASE_S,
+                                    MPC_ISRAM3_RANGE_LIMIT_S,
+                                    S_DATA_START, S_DATA_LIMIT,
+                                    ARM_MPC_ATTR_SECURE);
     if (ret != ARM_DRIVER_OK) {
         return ret;
     }
-    ret = mpc_init_region_with_attr(
-                            mpc_data_region3,
-                            MPC_ISRAM3_RANGE_BASE_NS, MPC_ISRAM3_RANGE_LIMIT_NS,
-                            NS_DATA_START, NS_DATA_LIMIT,
-                            ARM_MPC_ATTR_NONSECURE);
+    ret = mpc_init_region_with_attr(mpc_data_region3,
+                                    MPC_ISRAM3_RANGE_BASE_NS,
+                                    MPC_ISRAM3_RANGE_LIMIT_NS,
+                                    NS_DATA_START, NS_DATA_LIMIT,
+                                    ARM_MPC_ATTR_NONSECURE);
     if (ret != ARM_DRIVER_OK) {
         return ret;
     }
 
-    /* Lock down the MPC configuration */
-    ret = Driver_QSPI_MPC.LockDown();
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = Driver_CODE_SRAM_MPC.LockDown();
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = mpc_data_region0->LockDown();
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = mpc_data_region1->LockDown();
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
-    ret = mpc_data_region2->LockDown();
-    if (ret != ARM_DRIVER_OK) {
-        return ret;
-    }
     ret = mpc_data_region3->LockDown();
+    if (ret != ARM_DRIVER_OK) {
+        return ret;
+    }
+
+    ret = Driver_QSPI_MPC.LockDown();
     if (ret != ARM_DRIVER_OK) {
         return ret;
     }
@@ -409,11 +417,11 @@ void ppc_init_cfg(void)
     /* Grant non-secure access to peripherals in the PPC0
      * (timer0 and 1, dualtimer, watchdog, mhu 0 and 1)
      */
-    spctrl->apbnsppc0 |= (1U << CMSDK_TIMER0_APB_PPC_POS);
-    spctrl->apbnsppc0 |= (1U << CMSDK_TIMER1_APB_PPC_POS);
-    spctrl->apbnsppc0 |= (1U << CMSDK_DTIMER_APB_PPC_POS);
-    spctrl->apbnsppc0 |= (1U << CMSDK_MHU0_APB_PPC_POS);
-    spctrl->apbnsppc0 |= (1U << CMSDK_MHU1_APB_PPC_POS);
+    spctrl->apbnsppc0 |= (1U << CMSDK_TIMER0_APB_PPC_POS) |
+                         (1U << CMSDK_TIMER1_APB_PPC_POS) |
+                         (1U << CMSDK_DTIMER_APB_PPC_POS) |
+                         (1U << CMSDK_MHU0_APB_PPC_POS) |
+                         (1U << CMSDK_MHU1_APB_PPC_POS);
 
     /* Grant non-secure access to S32K Timer in PPC1*/
     spctrl->apbnsppc1 |= (1U << CMSDK_S32K_TIMER_PPC_POS);
