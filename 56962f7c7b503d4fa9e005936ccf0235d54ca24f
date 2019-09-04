@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7cc5dd0_23fa19fd",
+        "filename": "secure_fw/spm/spm_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-09-04T13:25:40Z",
+      "side": 1,
+      "message": "This should only be defined if TFM_PSA_API is not defined",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 46
+      },
+      "revId": "56962f7c7b503d4fa9e005936ccf0235d54ca24f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5482a515_7e6cb34d",
+        "filename": "secure_fw/spm/spm_api_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-09-04T13:25:40Z",
+      "side": 1,
+      "message": "is a single partition that is",
+      "range": {
+        "startLine": 567,
+        "startChar": 13,
+        "endLine": 567,
+        "endChar": 42
+      },
+      "revId": "56962f7c7b503d4fa9e005936ccf0235d54ca24f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b005d86d_02994755",
+        "filename": "secure_fw/spm/spm_api_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-09-04T13:25:40Z",
+      "side": 1,
+      "message": "This is",
+      "range": {
+        "startLine": 568,
+        "startChar": 7,
+        "endLine": 568,
+        "endChar": 16
+      },
+      "revId": "56962f7c7b503d4fa9e005936ccf0235d54ca24f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f496515_7bfcbd98",
+        "filename": "secure_fw/spm/spm_api_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-09-04T13:25:40Z",
+      "side": 1,
+      "message": "The init function needs to be set to NULL. The function tfm_nspm_thread_entry jumps to the non secure code, which is definitely not the thing do be done in library mode.",
+      "range": {
+        "startLine": 583,
+        "startChar": 4,
+        "endLine": 583,
+        "endChar": 40
+      },
+      "revId": "56962f7c7b503d4fa9e005936ccf0235d54ca24f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c771dca_f28387bb",
+        "filename": "secure_fw/spm/spm_api_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-09-04T13:25:40Z",
+      "side": 1,
+      "message": "memory_data is only used in Thread model",
+      "range": {
+        "startLine": 590,
+        "startChar": 14,
+        "endLine": 590,
+        "endChar": 25
+      },
+      "revId": "56962f7c7b503d4fa9e005936ccf0235d54ca24f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
