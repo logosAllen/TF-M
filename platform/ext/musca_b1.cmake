@@ -53,6 +53,7 @@ if (BL2)
 endif()
 
 embedded_include_directories(PATH "${PLATFORM_DIR}/cmsis" ABSOLUTE)
+embedded_include_directories(PATH "${PLATFORM_DIR}/drivers/native_driver" ABSOLUTE)
 embedded_include_directories(PATH "${PLATFORM_DIR}/target/musca_b1" ABSOLUTE)
 embedded_include_directories(PATH "${PLATFORM_DIR}/target/musca_b1/CMSIS_Driver/Config" ABSOLUTE)
 embedded_include_directories(PATH "${PLATFORM_DIR}/target/musca_b1/Device/Config" ABSOLUTE)
@@ -96,18 +97,17 @@ endif()
 if (NOT DEFINED BUILD_NATIVE_DRIVERS)
     message(FATAL_ERROR "Configuration variable BUILD_NATIVE_DRIVERS (true|false) is undefined!")
 elseif (BUILD_NATIVE_DRIVERS)
-    list(APPEND ALL_SRC_C "${PLATFORM_DIR}/target/musca_b1/Native_Driver/uart_pl011_drv.c"
+    list(APPEND ALL_SRC_C "${PLATFORM_DIR}/drivers/native_driver/uart_pl011_drv.c"
                           "${PLATFORM_DIR}/target/musca_b1/Native_Driver/musca_b1_scc_drv.c")
 
-    list(APPEND ALL_SRC_C_S "${PLATFORM_DIR}/target/musca_b1/Native_Driver/mpc_sie200_drv.c"
-                            "${PLATFORM_DIR}/target/musca_b1/Native_Driver/ppc_sse200_drv.c")
+    list(APPEND ALL_SRC_C_S "${PLATFORM_DIR}/drivers/native_driver/mpc_sie200_drv.c"
+                            "${PLATFORM_DIR}/drivers/native_driver/ppc_sse200_drv.c")
 endif()
 
 if (NOT DEFINED BUILD_TIME)
     message(FATAL_ERROR "Configuration variable BUILD_TIME (true|false) is undefined!")
 elseif (BUILD_TIME)
-    list(APPEND ALL_SRC_C "${PLATFORM_DIR}/target/musca_b1/Native_Driver/timer_cmsdk_drv.c")
-    embedded_include_directories(PATH "${PLATFORM_DIR}/target/musca_b1/Native_Driver" ABSOLUTE)
+    list(APPEND ALL_SRC_C "${PLATFORM_DIR}/drivers/native_driver/timer_cmsdk_drv.c")
 endif()
 
 if (NOT DEFINED BUILD_STARTUP)
@@ -134,7 +134,7 @@ elseif (BUILD_TARGET_CFG)
     list(APPEND ALL_SRC_C "${PLATFORM_DIR}/target/musca_b1/target_cfg.c")
     list(APPEND ALL_SRC_C_S "${PLATFORM_DIR}/target/musca_b1/spm_hal.c")
     list(APPEND ALL_SRC_C_S "${PLATFORM_DIR}/target/musca_b1/attest_hal.c")
-    list(APPEND ALL_SRC_C_S "${PLATFORM_DIR}/target/musca_b1/Native_Driver/mpu_armv8m_drv.c")
+    list(APPEND ALL_SRC_C_S "${PLATFORM_DIR}/drivers/native_driver/mpu_armv8m_drv.c")
     if (TFM_PARTITION_PLATFORM)
         list(APPEND ALL_SRC_C_S "${PLATFORM_DIR}/target/musca_b1/services/src/tfm_platform_system.c")
         list(APPEND ALL_SRC_C_S "${PLATFORM_DIR}/target/musca_b1/services/src/tfm_ioctl_s_api.c")
@@ -173,7 +173,7 @@ if (NOT DEFINED BUILD_CMSIS_DRIVERS)
     message(FATAL_ERROR "Configuration variable BUILD_CMSIS_DRIVERS (true|false) is undefined!")
 elseif (BUILD_CMSIS_DRIVERS)
     list(APPEND ALL_SRC_C_S "${PLATFORM_DIR}/target/musca_b1/CMSIS_Driver/Driver_MPC.c"
-                            "${PLATFORM_DIR}/target/musca_b1/CMSIS_Driver/Driver_PPC.c")
+                            "${PLATFORM_DIR}/drivers/cmsis_driver/sse200/Driver_PPC.c")
     list(APPEND ALL_SRC_C "${PLATFORM_DIR}/target/musca_b1/CMSIS_Driver/Driver_USART.c")
     embedded_include_directories(PATH "${PLATFORM_DIR}/target/musca_b1/CMSIS_Driver" ABSOLUTE)
     embedded_include_directories(PATH "${PLATFORM_DIR}/../include/driver" ABSOLUTE)
