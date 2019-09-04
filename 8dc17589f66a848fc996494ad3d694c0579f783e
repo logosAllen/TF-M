@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb31a9cb_7e085836",
+        "filename": "secure_fw/spm/spm_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-09-04T15:54:20Z",
+      "side": 1,
+      "message": "If I\u0027m correct, the if is not even necessary. The IRX ctx stack for the two internal partitions can be defined in the tfm_spm_db.inc, and can be added to ctx_stack_list. The other init values should work well with the internal partitions as well.",
+      "range": {
+        "startLine": 82,
+        "startChar": 8,
+        "endLine": 83,
+        "endChar": 54
+      },
+      "revId": "8dc17589f66a848fc996494ad3d694c0579f783e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
