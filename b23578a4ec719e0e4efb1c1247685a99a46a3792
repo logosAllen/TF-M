@@ -134,6 +134,30 @@
     },
     {
       "key": {
+        "uuid": "2f5944e8_86880058",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-04T11:00:50Z",
+      "side": 1,
+      "message": "Yep",
+      "parentUuid": "203ad6dc_0ee4bfcb",
+      "range": {
+        "startLine": 254,
+        "startChar": 11,
+        "endLine": 254,
+        "endChar": 23
+      },
+      "revId": "b23578a4ec719e0e4efb1c1247685a99a46a3792",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6960a07b_67013dd9",
         "filename": "platform/ext/target/psoc6/smpu_config.h",
         "patchSetId": 5
@@ -145,6 +169,30 @@
       "writtenOn": "2019-09-03T19:03:55Z",
       "side": 1,
       "message": "This is the old SMPU9 definition by the looks of it.\nGiven the complexity of this change, I think it would be useful to split it into 2 patches - one that just moves existing SMPU configs to different SMPUs (SMPU9 -\u003e 10, SMPU10 -\u003e11, leave SMPU 9 unused) and then a second one that changes SMPU configs.",
+      "range": {
+        "startLine": 276,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 70
+      },
+      "revId": "b23578a4ec719e0e4efb1c1247685a99a46a3792",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79ce93c6_0fa6ea75",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-04T11:00:50Z",
+      "side": 1,
+      "message": "Sure. Will update this patch after rebasing is done and Andrei\u0027s RAM code is merged.",
+      "parentUuid": "6960a07b_67013dd9",
       "range": {
         "startLine": 276,
         "startChar": 0,
