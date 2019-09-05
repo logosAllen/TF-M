@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "47657810_31fa7972",
+        "filename": "secure_fw/core/tfm_nspm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-09-05T03:28:23Z",
+      "side": 1,
+      "message": "will remove them.",
+      "parentUuid": "c307afd4_b707c765",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "911e785748e81c935dcf696a667deea5ebbd17ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4266e63c_8c802996",
         "filename": "secure_fw/core/tfm_nspm_ipc.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-09-04T14:24:28Z",
       "side": 1,
       "message": "unused defines",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 33
+      },
+      "revId": "911e785748e81c935dcf696a667deea5ebbd17ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bee6611d_f765c33d",
+        "filename": "secure_fw/core/tfm_nspm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-09-05T03:28:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4266e63c_8c802996",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "48a07007_b34aa177",
+        "filename": "secure_fw/core/tfm_nspm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-09-05T03:28:23Z",
+      "side": 1,
+      "message": "fixed.",
+      "parentUuid": "f639eeff_7d46dc3a",
+      "range": {
+        "startLine": 35,
+        "startChar": 11,
+        "endLine": 35,
+        "endChar": 12
+      },
+      "revId": "911e785748e81c935dcf696a667deea5ebbd17ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b80d8f7_3c5b0abb",
         "filename": "secure_fw/core/tfm_nspm_ipc.c",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2019-09-04T14:24:28Z",
       "side": 1,
       "message": "The comment is not in sync with the actual attribute (noinline)",
+      "range": {
+        "startLine": 57,
+        "startChar": 22,
+        "endLine": 57,
+        "endChar": 29
+      },
+      "revId": "911e785748e81c935dcf696a667deea5ebbd17ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00046e0f_cc236096",
+        "filename": "secure_fw/core/tfm_nspm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-09-05T03:28:23Z",
+      "side": 1,
+      "message": "Thanks for pointing it. had forgotten to modify the comment here.",
+      "parentUuid": "6b80d8f7_3c5b0abb",
       "range": {
         "startLine": 57,
         "startChar": 22,
