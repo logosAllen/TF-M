@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8c22946d_e6270df3",
+        "filename": "secure_fw/spm/spm_db.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-09-05T02:23:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a33f1ddc_df6fdf2a",
+      "range": {
+        "startLine": 54,
+        "startChar": 11,
+        "endLine": 54,
+        "endChar": 40
+      },
+      "revId": "09323a958b12915c132d3ffd270c85b0af86f6ee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3535ad1a_09f193ff",
         "filename": "secure_fw/spm/spm_db.h",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-09-02T05:29:18Z",
       "side": 1,
       "message": "This one can be const, and convert to the pointer.",
+      "range": {
+        "startLine": 55,
+        "startChar": 11,
+        "endLine": 55,
+        "endChar": 45
+      },
+      "revId": "09323a958b12915c132d3ffd270c85b0af86f6ee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2edb89e_aeea1617",
+        "filename": "secure_fw/spm/spm_db.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-09-05T02:23:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3535ad1a_09f193ff",
       "range": {
         "startLine": 55,
         "startChar": 11,
