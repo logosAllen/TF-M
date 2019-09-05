@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5a424aa_88cfd99f",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-09-05T13:04:27Z",
+      "side": 1,
+      "message": "Please update the related documentation in test/suites/sst/CMakeLists.inc at line 48.",
+      "range": {
+        "startLine": 119,
+        "startChar": 81,
+        "endLine": 119,
+        "endChar": 83
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc461c47_d50b5231",
+        "filename": "platform/ext/Mps2AN539.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-09-05T13:04:27Z",
+      "side": 1,
+      "message": "Could you explain why this is invalid, please?",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 86
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e5ee01ce_6a31a8c1",
+        "filename": "platform/ext/Mps2AN539.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-09-05T13:04:27Z",
+      "side": 1,
+      "message": "Please check this part on other platform (except AN524).\n(\"  if (TFM_PARTITION_PLATFORM)\n    list(APPEND ALL_SRC_C_S \"${AN539_DIR}/services/src/tfm_platform_system.c\")\n  endif()\") ?",
+      "range": {
+        "startLine": 125,
+        "startChar": 53,
+        "endLine": 125,
+        "endChar": 72
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5175eac_a29572fa",
+        "filename": "platform/ext/Mps2AN539.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-09-05T13:04:27Z",
+      "side": 1,
+      "message": "Please replace it with \"\"${AN539_DIR}\".",
+      "range": {
+        "startLine": 169,
+        "startChar": 26,
+        "endLine": 169,
+        "endChar": 59
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2db6f958_d168a41f",
+        "filename": "platform/ext/Mps2AN539.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-09-05T13:04:27Z",
+      "side": 1,
+      "message": "I would replace this sentence with this one: \"There is no real flash memory for code on MPS2 board. Instead a code SRAM is used for code storage: SSRAM1.\"",
+      "range": {
+        "startLine": 176,
+        "startChar": 4,
+        "endLine": 176,
+        "endChar": 45
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2db50774_d77ac23c",
+        "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-09-05T13:04:27Z",
+      "side": 1,
+      "message": "Add an extra space here (to be consistent).",
+      "range": {
+        "startLine": 22,
+        "startChar": 27,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5dbcf3e2_2a70390a",
+        "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-09-05T13:04:27Z",
+      "side": 1,
+      "message": "Add space after \"area\" and the scratch size is 0.5 MB (in case of multi image boot). Please update the below addresses accordingly.",
+      "range": {
+        "startLine": 27,
+        "startChar": 23,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "158dbe1f_9403b27d",
+        "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-09-05T13:04:27Z",
+      "side": 1,
+      "message": "space",
+      "range": {
+        "startLine": 28,
+        "startChar": 33,
+        "endLine": 28,
+        "endChar": 35
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a1de0154_8f5fc0b3",
+        "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-09-05T13:04:27Z",
+      "side": 1,
+      "message": "space",
+      "range": {
+        "startLine": 29,
+        "startChar": 30,
+        "endLine": 29,
+        "endChar": 32
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b9dec2f_05a93fb5",
+        "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-09-05T13:04:27Z",
+      "side": 1,
+      "message": "space",
+      "range": {
+        "startLine": 30,
+        "startChar": 20,
+        "endLine": 30,
+        "endChar": 22
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bd3d466_ff35ccae",
+        "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-09-05T13:04:27Z",
+      "side": 1,
+      "message": "539",
+      "range": {
+        "startLine": 46,
+        "startChar": 26,
+        "endLine": 46,
+        "endChar": 29
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e16a23a7_2e9b2793",
+        "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-09-05T13:04:27Z",
+      "side": 1,
+      "message": "Please apply indentation to be aligned with the \u0027#FLASH_DEV_NAME Driver_FLASH0\u0027 definition (or vice versa).",
+      "range": {
+        "startLine": 176,
+        "startChar": 27,
+        "endLine": 176,
+        "endChar": 40
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c323846f_37092aae",
+        "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-09-05T13:04:27Z",
+      "side": 1,
+      "message": "RW data?",
+      "range": {
+        "startLine": 203,
+        "startChar": 32,
+        "endLine": 203,
+        "endChar": 36
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20a3fa40_e64c0d3b",
+        "filename": "platform/ext/target/mps2/an539/partition/region_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-09-05T13:04:27Z",
+      "side": 1,
+      "message": "0x250 (It has been increased recently.)",
+      "range": {
+        "startLine": 37,
+        "startChar": 45,
+        "endLine": 37,
+        "endChar": 50
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f7827a3b_9833a927",
+        "filename": "platform/ext/target/mps2/an539/partition/region_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-09-05T13:04:27Z",
+      "side": 1,
+      "message": "Please check this again. It\u0027s 0x380 on other platforms (except AN524).",
+      "range": {
+        "startLine": 88,
+        "startChar": 37,
+        "endLine": 88,
+        "endChar": 42
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
