@@ -161,14 +161,14 @@
 #error "Flash layout has changed - SMPU8 needs updating"
 #endif
 
-/* SMPU9 - 128KB of unprivileged secure data at S_DATA_START in SRAM */
+/* SMPU9 - 16KB of unprivileged secure data in SRAM */
 #define SMPU9_BASE       S_DATA_START
-#define SMPU9_REGIONSIZE PROT_SIZE_128KB_BIT_SHIFT
+#define SMPU9_REGIONSIZE PROT_SIZE_16KB_BIT_SHIFT
 #define SMPU9_SLAVE_CONFIG {\
     .address = (void *)SMPU9_BASE, \
     .regionSize = SMPU9_REGIONSIZE, \
     .subregions = ALL_ENABLED, \
-    .userPermission = CY_PROT_PERM_DISABLED, \
+    .userPermission = CY_PROT_PERM_RW, \
     .privPermission = CY_PROT_PERM_RW, \
     .secure = true, \
     .pcMatch = false, \
@@ -181,14 +181,14 @@
 #error "Flash layout has changed - SMPU9 needs updating"
 #endif
 
-/* SMPU10 - 16KB of privileged secure data in SRAM */
-#define SMPU10_BASE       (SMPU9_BASE + REGIONSIZE_TO_BYTES(SMPU9_REGIONSIZE))
-#define SMPU10_REGIONSIZE PROT_SIZE_16KB_BIT_SHIFT
+/* SMPU10 - First 128KB of privileged secure data at S_DATA_PRIV_START in SRAM */
+#define SMPU10_BASE       S_DATA_START
+#define SMPU10_REGIONSIZE PROT_SIZE_128KB_BIT_SHIFT
 #define SMPU10_SLAVE_CONFIG {\
     .address = (void *)SMPU10_BASE, \
     .regionSize = SMPU10_REGIONSIZE, \
-    .subregions = ALL_ENABLED, \
-    .userPermission = CY_PROT_PERM_RW, \
+    .subregions = CY_PROT_SUBREGION_DIS0, \
+    .userPermission = CY_PROT_PERM_DISABLED, \
     .privPermission = CY_PROT_PERM_RW, \
     .secure = true, \
     .pcMatch = false, \
@@ -201,15 +201,46 @@
 #error "Flash layout has changed - SMPU10 needs updating"
 #endif
 
-/* S_DATA_UNPRIV_START must be set to the base address of SMPU10 */
-#if S_DATA_UNPRIV_START != SMPU10_BASE
-#error "S_DATA_UNPRIV_START isn't the base address of SMPU10"
+/*
+ * S_DATA_PRIV_START must equal to the base address of the second sub-region of
+ * SMPU10
+ */
+#if S_DATA_PRIV_START != (SMPU10_BASE + \
+                          (REGIONSIZE_TO_BYTES(SMPU10_REGIONSIZE) >> 3))
+#error "Flash layout has changed - S_DATA_PRIV_START doesn't fit the second sub-region of SMPU10"
 #endif
 
-/* SMPUs 9 and 10 should cover all the secure RAM */
+/* S_DATA_PRIV_START must not overlap with unprivileged data section */
+#if S_DATA_PRIV_START < (SMPU9_BASE + REGIONSIZE_TO_BYTES(SMPU9_REGIONSIZE))
+#error "S_DATA_PRIV_START overlaps with unprivileged data section"
+#endif
+
+/* SMPU11 - The remaining 16KB of privileged secure data in SRAM */
+#define SMPU11_BASE       (SMPU10_BASE + REGIONSIZE_TO_BYTES(SMPU10_REGIONSIZE))
+#define SMPU11_REGIONSIZE PROT_SIZE_16KB_BIT_SHIFT
+#define SMPU11_SLAVE_CONFIG {\
+    .address = (void *)SMPU11_BASE, \
+    .regionSize = SMPU11_REGIONSIZE, \
+    .subregions = ALL_ENABLED, \
+    .userPermission = CY_PROT_PERM_DISABLED, \
+    .privPermission = CY_PROT_PERM_RW, \
+    .secure = true, \
+    .pcMatch = false, \
+    .pcMask = SECURE_PCS_MASK, \
+}
+#define SMPU11_MASTER_CONFIG COMMON_SMPU_MASTER_CONFIG
+
+/* SMPU requires base address aligned to size */
+#if SMPU11_BASE % REGIONSIZE_TO_BYTES(SMPU11_REGIONSIZE)
+#error "Flash layout has changed - SMPU11 needs updating"
+#endif
+
+/* SMPUs 9, 10 and 11 should cover all the secure RAM */
 #if S_DATA_SIZE != (REGIONSIZE_TO_BYTES(SMPU9_REGIONSIZE) + \
-                    REGIONSIZE_TO_BYTES(SMPU10_REGIONSIZE))
-#error "Flash layout has changed - SMPU9/SMPU10 config needs updating"
+                    REGIONSIZE_TO_BYTES(SMPU10_REGIONSIZE) - \
+                    (REGIONSIZE_TO_BYTES(SMPU10_REGIONSIZE) >> 3) + \
+                    REGIONSIZE_TO_BYTES(SMPU11_REGIONSIZE))
+#error "Flash layout has changed - SMPU9/SMPU10/SMPU11 config needs updating"
 #endif
 
 #endif /* __SMPU_CONFIG_H__ */

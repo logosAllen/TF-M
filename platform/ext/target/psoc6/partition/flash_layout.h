@@ -132,15 +132,30 @@
 #define TFM_NV_COUNTERS_SECTOR_ADDR  FLASH_NV_COUNTERS_AREA_OFFSET
 #define TFM_NV_COUNTERS_SECTOR_SIZE  FLASH_AREA_IMAGE_SECTOR_SIZE
 
-/* FIXME: Use SRAM2 memory to store RW data */
+/* FIXME: Use SRAM to store RW data */
 #define S_RAM_ALIAS_BASE  (0x08000000)
 #define NS_RAM_ALIAS_BASE (0x08000000)
+
+/* We need the unprivileged data area to be aligned so that an SMPU
+ * region can cover it.
+ */
+/* TODO It would be nice to figure this out automatically.
+ * In theory, in the linker script, we could determine the amount
+ * of secure data space available after all the unprivileged data,
+ * round that down to a power of 2 to get the actual size we want
+ * to use for privileged data, and then determine this value from
+ * that. We'd also potentially have to update the configs for SMPU9
+ * SMPU9 and SMPU11.
+ * Leave the SMPU alignment check in SMPU configuration file.
+ */
+#define S_DATA_PRIV_OFFSET       0x4000
+#define S_DATA_PRIV_START        (S_RAM_ALIAS_BASE + 0x4000)
 
 /* Shared data area between bootloader and runtime firmware.
  * Shared data area is allocated at the beginning of the RAM, it is overlapping
  * with TF-M Secure code's MSP stack
  */
-#define BOOT_TFM_SHARED_DATA_BASE S_RAM_ALIAS_BASE
+#define BOOT_TFM_SHARED_DATA_BASE S_DATA_PRIV_START
 #define BOOT_TFM_SHARED_DATA_SIZE 0x400
 
 #endif /* __FLASH_LAYOUT_H__ */
