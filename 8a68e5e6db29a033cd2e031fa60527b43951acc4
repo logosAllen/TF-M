@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3f2ce96_78bb9359",
+        "filename": "platform/ext/target/psoc6/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-09-05T17:30:25Z",
+      "side": 1,
+      "message": "10?",
+      "range": {
+        "startLine": 148,
+        "startChar": 7,
+        "endLine": 148,
+        "endChar": 8
+      },
+      "revId": "8a68e5e6db29a033cd2e031fa60527b43951acc4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2ff9238_730a031e",
+        "filename": "platform/ext/target/psoc6/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-09-05T17:30:25Z",
+      "side": 1,
+      "message": "Hmmm. These really don\u0027t belong in this file, because they\u0027re unrelated to flash layout, but I guess we don\u0027t have a choice.",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 60
+      },
+      "revId": "8a68e5e6db29a033cd2e031fa60527b43951acc4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a9486d2_f4fa2a1e",
+        "filename": "platform/ext/target/psoc6/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-09-05T17:30:25Z",
+      "side": 1,
+      "message": "Needs updating...?",
+      "range": {
+        "startLine": 155,
+        "startChar": 3,
+        "endLine": 155,
+        "endChar": 60
+      },
+      "revId": "8a68e5e6db29a033cd2e031fa60527b43951acc4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e573435_8354ae8b",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-09-05T17:30:25Z",
+      "side": 1,
+      "message": "It\u0027s not actually 128KB",
+      "range": {
+        "startLine": 184,
+        "startChar": 12,
+        "endLine": 184,
+        "endChar": 23
+      },
+      "revId": "8a68e5e6db29a033cd2e031fa60527b43951acc4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bbce25c_cb569960",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-09-05T17:30:25Z",
+      "side": 1,
+      "message": "Either \"be equal to\" to just \"equal\"",
+      "range": {
+        "startLine": 205,
+        "startChar": 26,
+        "endLine": 205,
+        "endChar": 34
+      },
+      "revId": "8a68e5e6db29a033cd2e031fa60527b43951acc4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fd545b7_8b736c5e",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-09-05T17:30:25Z",
+      "side": 1,
+      "message": "I think \"/8\" is slightly clearer",
+      "range": {
+        "startLine": 209,
+        "startChar": 66,
+        "endLine": 209,
+        "endChar": 70
+      },
+      "revId": "8a68e5e6db29a033cd2e031fa60527b43951acc4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edac680a_a1a61dfd",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-09-05T17:30:25Z",
+      "side": 1,
+      "message": "Delete \"secure\".",
+      "range": {
+        "startLine": 238,
+        "startChar": 43,
+        "endLine": 238,
+        "endChar": 49
+      },
+      "revId": "8a68e5e6db29a033cd2e031fa60527b43951acc4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b495dd0_f19da2e0",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-09-05T17:30:25Z",
+      "side": 1,
+      "message": "Again, I\u0027d prefer \"/8\".",
+      "range": {
+        "startLine": 241,
+        "startChar": 60,
+        "endLine": 241,
+        "endChar": 64
+      },
+      "revId": "8a68e5e6db29a033cd2e031fa60527b43951acc4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
