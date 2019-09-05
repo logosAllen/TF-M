@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "54ecffb6_25239521",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-09-05T18:51:12Z",
+      "side": 1,
+      "message": "I guess bl2 linker scripts need to be updated to the new TFM_SHARED_DATA offset?",
+      "range": {
+        "startLine": 234,
+        "startChar": 4,
+        "endLine": 234,
+        "endChar": 19
+      },
+      "revId": "8a68e5e6db29a033cd2e031fa60527b43951acc4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e3f2ce96_78bb9359",
         "filename": "platform/ext/target/psoc6/partition/flash_layout.h",
         "patchSetId": 1
@@ -134,6 +157,23 @@
         "endLine": 209,
         "endChar": 70
       },
+      "revId": "8a68e5e6db29a033cd2e031fa60527b43951acc4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1158f7d9_30cc2733",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-09-05T18:51:12Z",
+      "side": 1,
+      "message": "Just a thought. An alternative to consuming yet another SMPu could be reserving of 32Kb for unpriv data and 128kb for privileged, if we could cut 32kb from NS. This way SMPU10 can be set to cover 256kb of data with first and last three sub-regions disabled.",
       "revId": "8a68e5e6db29a033cd2e031fa60527b43951acc4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
