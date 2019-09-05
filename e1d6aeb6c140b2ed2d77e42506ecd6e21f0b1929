@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "736bf303_415a126b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000191
+      },
+      "writtenOn": "2019-09-05T10:15:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c2d210d_dab2dae1",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 15
+      },
+      "revId": "e1d6aeb6c140b2ed2d77e42506ecd6e21f0b1929",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0819fe63_dae2a5ad",
         "filename": "CommonConfig.cmake",
         "patchSetId": 8
@@ -60,6 +84,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "0819fe63_dae2a5ad",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 340,
+        "endChar": 4
+      },
+      "revId": "e1d6aeb6c140b2ed2d77e42506ecd6e21f0b1929",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7244bb46_5c9791ea",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1000191
+      },
+      "writtenOn": "2019-09-05T10:15:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4d718c1_058cec53",
       "range": {
         "startLine": 340,
         "startChar": 0,
@@ -1024,6 +1072,30 @@
     },
     {
       "key": {
+        "uuid": "2f5fc7b3_d0bc0491",
+        "filename": "secure_fw/services/internal_trusted_storage/tfm_its_secure_api.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000191
+      },
+      "writtenOn": "2019-09-05T10:15:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bbc0c88_a01094e1",
+      "range": {
+        "startLine": 54,
+        "startChar": 7,
+        "endLine": 54,
+        "endChar": 33
+      },
+      "revId": "e1d6aeb6c140b2ed2d77e42506ecd6e21f0b1929",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d84016dd_53222378",
         "filename": "secure_fw/services/internal_trusted_storage/tfm_its_secure_api.c",
         "patchSetId": 8
@@ -1059,6 +1131,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "d84016dd_53222378",
+      "range": {
+        "startLine": 56,
+        "startChar": 18,
+        "endLine": 56,
+        "endChar": 45
+      },
+      "revId": "e1d6aeb6c140b2ed2d77e42506ecd6e21f0b1929",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2335bfc3_fe5f2d4d",
+        "filename": "secure_fw/services/internal_trusted_storage/tfm_its_secure_api.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000191
+      },
+      "writtenOn": "2019-09-05T10:15:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00f031a4_98a2edf3",
       "range": {
         "startLine": 56,
         "startChar": 18,
