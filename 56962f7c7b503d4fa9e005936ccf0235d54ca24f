@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "2d28bbbd_52af446f",
+        "filename": "secure_fw/spm/spm_api_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-09-05T14:43:07Z",
+      "side": 1,
+      "message": "You are totally right. I was thinking that I\u0027m looking at the Library model implementation",
+      "parentUuid": "21c83ec4_be9799f2",
+      "range": {
+        "startLine": 583,
+        "startChar": 4,
+        "endLine": 583,
+        "endChar": 40
+      },
+      "revId": "56962f7c7b503d4fa9e005936ccf0235d54ca24f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c771dca_f28387bb",
         "filename": "secure_fw/spm/spm_api_ipc.c",
         "patchSetId": 1
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "Do you mean... IPC model? It is the IPC SPM_DB init function here.",
       "parentUuid": "9c771dca_f28387bb",
+      "range": {
+        "startLine": 590,
+        "startChar": 14,
+        "endLine": 590,
+        "endChar": 25
+      },
+      "revId": "56962f7c7b503d4fa9e005936ccf0235d54ca24f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "722f5792_c075056f",
+        "filename": "secure_fw/spm/spm_api_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-09-05T14:43:07Z",
+      "side": 1,
+      "message": "Yes, I meant that. And you are totally right. I was thinking that I\u0027m looking at the Library model implementation",
+      "parentUuid": "d5ef6c2f_1430de16",
       "range": {
         "startLine": 590,
         "startChar": 14,
