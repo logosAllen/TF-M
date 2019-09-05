@@ -43,10 +43,11 @@ const struct tfm_core_irq_signal_data_t tfm_core_irq_signals[] = {
         {% endif %}
    {% endif %}
 {% endfor %}
+    {0, 0, 0, 0}
 };
 
-const size_t tfm_core_irq_signals_count = sizeof(tfm_core_irq_signals) /
-                                          sizeof(*tfm_core_irq_signals);
+const size_t tfm_core_irq_signals_count = (sizeof(tfm_core_irq_signals) /
+                                           sizeof(*tfm_core_irq_signals)) - 1;
 
 /* Definitions of privileged IRQ handlers (if any) */
 {% for manifest in manifests %}

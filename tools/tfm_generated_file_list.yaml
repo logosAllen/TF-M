@@ -37,6 +37,11 @@
         "output": "platform/ext/common/armclang/tfm_common_s.sct"
     },
     {
+        "name": "Common secure icf file",
+        "short_name": "tfm_common_s.icf",
+        "output": "platform/ext/common/iar/tfm_common_s.icf"
+    },
+    {
         "name": "Secure Veneers C file",
         "short_name": "tfm_veneers_c",
         "output": "secure_fw/ns_callable/tfm_veneers.c"

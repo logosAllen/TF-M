@@ -30,7 +30,7 @@ struct tfm_fault_context_s {
     uint32_t RETPSR;
 } tfm_fault_context;
 
-extern uint32_t SVCHandler_main(uint32_t *svc_args, uint32_t lr);
+extern uint32_t SVCHandler_main(uint32_t *svc_args, uint32_t lr, uint32_t *msp);
 
 #ifdef TFM_PSA_API
 /*
@@ -62,6 +62,10 @@ extern uint32_t SVCHandler_main(uint32_t *svc_args, uint32_t lr);
  * thread SP/SP_LIMIT. R2 holds dummy data due to stack operation is 8 bytes
  * aligned.
  */
+#if defined(__ICCARM__)
+#pragma required=tfm_pendsv_do_schedule
+#endif
+
 __attribute__((naked)) void PendSV_Handler(void)
 {
     __ASM volatile(
@@ -181,6 +185,10 @@ void SecureFault_Handler(void)
         ;
     }
 }
+
+#if defined(__ICCARM__)
+#pragma required=SVCHandler_main
+#endif
 
 __attribute__((naked)) void SVC_Handler(void)
 {

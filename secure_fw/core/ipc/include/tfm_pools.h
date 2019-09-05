@@ -22,10 +22,16 @@ struct tfm_pool_chunk_t {
     uint8_t data[0];                    /* Data indicator              */
 };
 
+/* tfm_pool_chunk_t minus the zero length "data" member, required for standards compliant C */
+struct tfm_pool_chunk_s_t {
+    struct tfm_list_node_t list;        /* Chunk list                  */
+    void *pool;                         /* Point to the parent pool    */
+};
+
 struct tfm_pool_instance_t {
     size_t chunksz;                     /* Chunks size of pool member   */
     struct tfm_list_node_t chunks_list; /* Chunk list head in pool      */
-    struct tfm_pool_chunk_t chunks[0];  /* Data indicator               */
+    struct tfm_pool_chunk_s_t chunks[0]; /* Data indicator              */
 };
 
 /*

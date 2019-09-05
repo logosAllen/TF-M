@@ -25,10 +25,11 @@ const struct tfm_core_irq_signal_data_t tfm_core_irq_signals[] = {
 #ifdef TFM_PARTITION_TEST_CORE
     { TFM_IRQ_TEST_1_ID, SPM_CORE_IRQ_TEST_1_SIGNAL_TIMER_0_IRQ, TFM_TIMER0_IRQ, 64 },
 #endif /* TFM_PARTITION_TEST_CORE */
+    {0, 0, 0, 0}
 };
 
-const size_t tfm_core_irq_signals_count = sizeof(tfm_core_irq_signals) /
-                                          sizeof(*tfm_core_irq_signals);
+const size_t tfm_core_irq_signals_count = (sizeof(tfm_core_irq_signals) /
+                                           sizeof(*tfm_core_irq_signals)) - 1;
 
 extern void priv_irq_handler_main(uint32_t partition_id,
                                   uint32_t unpriv_handler,
