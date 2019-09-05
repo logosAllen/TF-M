@@ -34,6 +34,17 @@ psa_handle_t psa_connect(uint32_t sid, uint32_t version)
                    : : "I" (TFM_SVC_PSA_CONNECT));
 }
 
+#if defined(__ICCARM__)
+/* iccarm refuses to compile a naked/stackless function that would require a stack */
+__attribute__((naked, section("SFN")))
+psa_status_t psa_call_dummy()
+{
+    __ASM volatile("psa_call:: \n"
+                   "SVC %0           \n"
+                   "BX LR            \n"
+                   : : "I" (TFM_SVC_PSA_CALL));
+}
+#else
 __attribute__((naked, section("SFN")))
 psa_status_t psa_call(psa_handle_t handle,
                       int32_t type,
@@ -46,6 +57,7 @@ psa_status_t psa_call(psa_handle_t handle,
                    "BX LR            \n"
                    : : "I" (TFM_SVC_PSA_CALL));
 }
+#endif
 
 __attribute__((naked, section("SFN")))
 void psa_close(psa_handle_t handle)
