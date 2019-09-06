@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc70375f_4d6b2515",
+        "filename": "secure_fw/core/tfm_nspm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-06T03:28:27Z",
+      "side": 1,
+      "message": "Better to add void in parameter list.",
+      "revId": "a0ac01abfa0afc0b1a14428d90788770923b2bf3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75d866b3_f16b02e7",
+        "filename": "secure_fw/core/tfm_nspm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-06T03:28:27Z",
+      "side": 1,
+      "message": "Better to add (void)module to avoid warning about unused input parameter.",
+      "revId": "a0ac01abfa0afc0b1a14428d90788770923b2bf3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84c1fc7b_31151c1a",
+        "filename": "secure_fw/core/tfm_nspm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-06T03:28:27Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "a0ac01abfa0afc0b1a14428d90788770923b2bf3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9fe61f5_be2fa361",
+        "filename": "secure_fw/core/tfm_nspm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-06T03:28:27Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "a0ac01abfa0afc0b1a14428d90788770923b2bf3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b10f99b2_1835926e",
+        "filename": "secure_fw/core/tfm_nspm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-06T03:28:27Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "a0ac01abfa0afc0b1a14428d90788770923b2bf3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd7631c8_590a04df",
+        "filename": "secure_fw/core/tfm_nspm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-06T03:28:27Z",
+      "side": 1,
+      "message": "Since TFM_NS_CLIENT_IDENTIFICATION is already disabled, why do we have to keep this function here?",
+      "revId": "a0ac01abfa0afc0b1a14428d90788770923b2bf3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
