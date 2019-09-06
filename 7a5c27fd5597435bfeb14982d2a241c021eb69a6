@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f9b86b2_c750d280",
+        "filename": "secure_fw/services/tfm_spm_db.inc.template",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-09-06T08:36:59Z",
+      "side": 1,
+      "message": "A context stack list is necessary for these partitions as well",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 9
+      },
+      "revId": "7a5c27fd5597435bfeb14982d2a241c021eb69a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
