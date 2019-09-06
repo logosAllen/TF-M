@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e74167da_9aa6c9fb",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-06T02:27:31Z",
+      "side": 1,
+      "message": "Yes. I\u0027m concerning about. I\u0027m think if it is better to assign boot shared data to different area in single-core and multi-core topologies respectively. Thus we can leave single-core implementation as it is and optimize multi-core alone.",
+      "parentUuid": "54ecffb6_25239521",
+      "range": {
+        "startLine": 234,
+        "startChar": 4,
+        "endLine": 234,
+        "endChar": 19
+      },
+      "revId": "8a68e5e6db29a033cd2e031fa60527b43951acc4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e3f2ce96_78bb9359",
         "filename": "platform/ext/target/psoc6/partition/flash_layout.h",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "83985b51_0928469d",
+        "filename": "platform/ext/target/psoc6/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-06T02:27:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e3f2ce96_78bb9359",
+      "range": {
+        "startLine": 148,
+        "startChar": 7,
+        "endLine": 148,
+        "endChar": 8
+      },
+      "revId": "8a68e5e6db29a033cd2e031fa60527b43951acc4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2ff9238_730a031e",
         "filename": "platform/ext/target/psoc6/partition/flash_layout.h",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2019-09-05T17:30:25Z",
       "side": 1,
       "message": "Hmmm. These really don\u0027t belong in this file, because they\u0027re unrelated to flash layout, but I guess we don\u0027t have a choice.",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 60
+      },
+      "revId": "8a68e5e6db29a033cd2e031fa60527b43951acc4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "040b2d1e_aa2b5905",
+        "filename": "platform/ext/target/psoc6/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-06T02:27:31Z",
+      "side": 1,
+      "message": "Yes. It is moved here for the following Boot shared memory space. I\u0027m trying to find out a better place to put those macros.",
+      "parentUuid": "a2ff9238_730a031e",
       "range": {
         "startLine": 151,
         "startChar": 0,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "1e2f5cd9_8431de05",
+        "filename": "platform/ext/target/psoc6/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-06T02:27:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2a9486d2_f4fa2a1e",
+      "range": {
+        "startLine": 155,
+        "startChar": 3,
+        "endLine": 155,
+        "endChar": 60
+      },
+      "revId": "8a68e5e6db29a033cd2e031fa60527b43951acc4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e573435_8354ae8b",
         "filename": "platform/ext/target/psoc6/smpu_config.h",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "8a68e5e6db29a033cd2e031fa60527b43951acc4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd782332_86d4f4c1",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-06T02:27:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7e573435_8354ae8b",
+      "range": {
+        "startLine": 184,
+        "startChar": 12,
+        "endLine": 184,
+        "endChar": 23
+      },
+      "revId": "8a68e5e6db29a033cd2e031fa60527b43951acc4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "a379c3a1_5fedb839",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-06T02:27:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3bbce25c_cb569960",
+      "range": {
+        "startLine": 205,
+        "startChar": 26,
+        "endLine": 205,
+        "endChar": 34
+      },
+      "revId": "8a68e5e6db29a033cd2e031fa60527b43951acc4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8fd545b7_8b736c5e",
         "filename": "platform/ext/target/psoc6/smpu_config.h",
         "patchSetId": 1
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "917f4f3a_68b0d6e6",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-06T02:27:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8fd545b7_8b736c5e",
+      "range": {
+        "startLine": 209,
+        "startChar": 66,
+        "endLine": 209,
+        "endChar": 70
+      },
+      "revId": "8a68e5e6db29a033cd2e031fa60527b43951acc4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1158f7d9_30cc2733",
         "filename": "platform/ext/target/psoc6/smpu_config.h",
         "patchSetId": 1
@@ -174,6 +342,24 @@
       "writtenOn": "2019-09-05T18:51:12Z",
       "side": 1,
       "message": "Just a thought. An alternative to consuming yet another SMPu could be reserving of 32Kb for unpriv data and 128kb for privileged, if we could cut 32kb from NS. This way SMPU10 can be set to cover 256kb of data with first and last three sub-regions disabled.",
+      "revId": "8a68e5e6db29a033cd2e031fa60527b43951acc4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e62e8002_3e543367",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-06T02:27:31Z",
+      "side": 1,
+      "message": "Good idea. Let me have a try!",
+      "parentUuid": "1158f7d9_30cc2733",
       "revId": "8a68e5e6db29a033cd2e031fa60527b43951acc4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "bf8cc48a_918e7acd",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-06T02:27:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "edac680a_a1a61dfd",
+      "range": {
+        "startLine": 238,
+        "startChar": 43,
+        "endLine": 238,
+        "endChar": 49
+      },
+      "revId": "8a68e5e6db29a033cd2e031fa60527b43951acc4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b495dd0_f19da2e0",
         "filename": "platform/ext/target/psoc6/smpu_config.h",
         "patchSetId": 1
@@ -223,6 +433,30 @@
       "revId": "8a68e5e6db29a033cd2e031fa60527b43951acc4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f7e16e7_fccc52c7",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-06T02:27:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4b495dd0_f19da2e0",
+      "range": {
+        "startLine": 241,
+        "startChar": 60,
+        "endLine": 241,
+        "endChar": 64
+      },
+      "revId": "8a68e5e6db29a033cd2e031fa60527b43951acc4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
