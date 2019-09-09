@@ -16,6 +16,16 @@ and ensure that it is able to communicate with the PSoC 6 board.
 Please also make sure that all the source code are fetched by following
 :doc:`general building instruction </docs/user_guides/tfm_build_instruction>`.
 
+.. note::
+
+   Multi-core TF-M should be built with ``mbed-crypto`` version *1.0.0*.
+   Execute the following commands to swtich to expected ``mbed-crypto`` version
+   if ``mbed-crypto`` was built with single-core TF-M.
+
+   .. code-block:: bash
+
+      cd mbed-crypto
+      git checkout mbedcrypto-1.0.0
 
 Configuring the build
 =====================
@@ -37,8 +47,10 @@ line arguments:
 
            - IPC model without regression test suites
              ``ConfigCoreIPC.cmake``
-           - IPC model with regression test suites
+           - IPC model with regression test suites in Isolation Level 1
              ``ConfigRegressionIPC.cmake``
+           - IPC model with regression test suites in Isolation Level 2
+             ``ConfigRegressionIPCTfmLevel2.cmake``
 
    * - -DTARGET_PLATFORM=psoc6
      - Specifies target platform name ``psoc6``
@@ -78,7 +90,7 @@ listed above.
     cmake --build <build folder> -- -j VERBOSE=1
 
 The following instructions build multi-core TF-M with regression test suites
-enabled on Linux.
+in Isolation Level 1 on Linux.
 Both the compiler and the debugging type can be changed to other configurations
 listed above.
 
@@ -93,6 +105,21 @@ listed above.
     popd
     cmake --build <build folder> -- -j VERBOSE=1
 
+The following instructions build multi-core TF-M with regression test suites
+in Isolation Level 2 on Linux.
+Both the compiler and the debugging type can be changed to other configurations
+listed above.
+
+.. code-block:: bash
+
+    cd <TF-M base folder>
+    cd <trusted-firmware-m folder>
+
+    mkdir <build folder>
+    pushd <build folder>
+    cmake -G"Unix Makefiles" -DPROJ_CONFIG=`readlink -f ../configs/ConfigRegressionIPCTfmLevel2.cmake` -DTARGET_PLATFORM=psoc6 -DCOMPILER=ARMCLANG -DCMAKE_BUILD_TYPE=Debug ../
+    popd
+    cmake --build <build folder> -- -j VERBOSE=1
 
 **********************
 Programming the Device
