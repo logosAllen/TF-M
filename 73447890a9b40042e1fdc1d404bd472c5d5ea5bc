@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d52e0c5d_e263be2a",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2019-09-09T14:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5a424aa_88cfd99f",
+      "range": {
+        "startLine": 119,
+        "startChar": 81,
+        "endLine": 119,
+        "endChar": 83
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc461c47_d50b5231",
         "filename": "platform/ext/Mps2AN539.cmake",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2019-09-05T13:04:27Z",
       "side": 1,
       "message": "Could you explain why this is invalid, please?",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 86
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1657cd7c_3f13e888",
+        "filename": "platform/ext/Mps2AN539.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2019-09-09T14:25:54Z",
+      "side": 1,
+      "message": "UART1 is not used any more, but these lines was not deleted. Now deleted it.",
+      "parentUuid": "fc461c47_d50b5231",
       "range": {
         "startLine": 76,
         "startChar": 4,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c3e2cc2f_16de43f2",
+        "filename": "platform/ext/Mps2AN539.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2019-09-09T14:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5ee01ce_6a31a8c1",
+      "range": {
+        "startLine": 125,
+        "startChar": 53,
+        "endLine": 125,
+        "endChar": 72
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5175eac_a29572fa",
         "filename": "platform/ext/Mps2AN539.cmake",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2019-09-05T13:04:27Z",
       "side": 1,
       "message": "Please replace it with \"\"${AN539_DIR}\".",
+      "range": {
+        "startLine": 169,
+        "startChar": 26,
+        "endLine": 169,
+        "endChar": 59
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1af17d6e_99bd2e2e",
+        "filename": "platform/ext/Mps2AN539.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2019-09-09T14:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5175eac_a29572fa",
       "range": {
         "startLine": 169,
         "startChar": 26,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "e42edee4_f78aee67",
+        "filename": "platform/ext/Mps2AN539.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2019-09-09T14:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2db6f958_d168a41f",
+      "range": {
+        "startLine": 176,
+        "startChar": 4,
+        "endLine": 176,
+        "endChar": 45
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2db50774_d77ac23c",
         "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
         "patchSetId": 4
@@ -128,6 +248,30 @@
       "writtenOn": "2019-09-05T13:04:27Z",
       "side": 1,
       "message": "Add an extra space here (to be consistent).",
+      "range": {
+        "startLine": 22,
+        "startChar": 27,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b90c7964_f8b7ec06",
+        "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2019-09-09T14:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2db50774_d77ac23c",
       "range": {
         "startLine": 22,
         "startChar": 27,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "600bb21a_f811881f",
+        "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2019-09-09T14:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dbcf3e2_2a70390a",
+      "range": {
+        "startLine": 27,
+        "startChar": 23,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "158dbe1f_9403b27d",
         "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
         "patchSetId": 4
@@ -174,6 +342,30 @@
       "writtenOn": "2019-09-05T13:04:27Z",
       "side": 1,
       "message": "space",
+      "range": {
+        "startLine": 28,
+        "startChar": 33,
+        "endLine": 28,
+        "endChar": 35
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89827439_ccd73710",
+        "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2019-09-09T14:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "158dbe1f_9403b27d",
       "range": {
         "startLine": 28,
         "startChar": 33,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "e31cf08e_b16de331",
+        "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2019-09-09T14:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1de0154_8f5fc0b3",
+      "range": {
+        "startLine": 29,
+        "startChar": 30,
+        "endLine": 29,
+        "endChar": 32
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b9dec2f_05a93fb5",
         "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
         "patchSetId": 4
@@ -220,6 +436,30 @@
       "writtenOn": "2019-09-05T13:04:27Z",
       "side": 1,
       "message": "space",
+      "range": {
+        "startLine": 30,
+        "startChar": 20,
+        "endLine": 30,
+        "endChar": 22
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d72ef763_e1008637",
+        "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2019-09-09T14:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b9dec2f_05a93fb5",
       "range": {
         "startLine": 30,
         "startChar": 20,
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "d9455040_d7a800eb",
+        "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2019-09-09T14:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bd3d466_ff35ccae",
+      "range": {
+        "startLine": 46,
+        "startChar": 26,
+        "endLine": 46,
+        "endChar": 29
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8820df4_3504681a",
         "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
         "patchSetId": 4
@@ -266,6 +530,30 @@
       "writtenOn": "2019-09-09T06:04:50Z",
       "side": 1,
       "message": "I think it\u0027s still 0.5KB.",
+      "range": {
+        "startLine": 48,
+        "startChar": 33,
+        "endLine": 48,
+        "endChar": 37
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a58dbe16_40f6dfd2",
+        "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2019-09-09T14:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8820df4_3504681a",
       "range": {
         "startLine": 48,
         "startChar": 33,
@@ -301,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "dc3e11a7_3935c4d7",
+        "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2019-09-09T14:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e16a23a7_2e9b2793",
+      "range": {
+        "startLine": 176,
+        "startChar": 27,
+        "endLine": 176,
+        "endChar": 40
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c323846f_37092aae",
         "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
         "patchSetId": 4
@@ -312,6 +624,30 @@
       "writtenOn": "2019-09-05T13:04:27Z",
       "side": 1,
       "message": "RW data?",
+      "range": {
+        "startLine": 203,
+        "startChar": 32,
+        "endLine": 203,
+        "endChar": 36
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30885cf3_8a70d132",
+        "filename": "platform/ext/target/mps2/an539/partition/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2019-09-09T14:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c323846f_37092aae",
       "range": {
         "startLine": 203,
         "startChar": 32,
@@ -347,6 +683,30 @@
     },
     {
       "key": {
+        "uuid": "908b3fc1_0ec0adec",
+        "filename": "platform/ext/target/mps2/an539/partition/region_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2019-09-09T14:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20a3fa40_e64c0d3b",
+      "range": {
+        "startLine": 37,
+        "startChar": 45,
+        "endLine": 37,
+        "endChar": 50
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7827a3b_9833a927",
         "filename": "platform/ext/target/mps2/an539/partition/region_defs.h",
         "patchSetId": 4
@@ -358,6 +718,30 @@
       "writtenOn": "2019-09-05T13:04:27Z",
       "side": 1,
       "message": "Please check this again. It\u0027s 0x380 on other platforms (except AN524).",
+      "range": {
+        "startLine": 88,
+        "startChar": 37,
+        "endLine": 88,
+        "endChar": 42
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5aa99824_0efe0893",
+        "filename": "platform/ext/target/mps2/an539/partition/region_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2019-09-09T14:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7827a3b_9833a927",
       "range": {
         "startLine": 88,
         "startChar": 37,
@@ -393,6 +777,30 @@
     },
     {
       "key": {
+        "uuid": "af48cb8f_2396c1f6",
+        "filename": "platform/ext/target/mps2/an539/spm_hal.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2019-09-09T14:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb8d47a0_114f97a5",
+      "range": {
+        "startLine": 61,
+        "startChar": 37,
+        "endLine": 61,
+        "endChar": 41
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "da11962b_cb5019d7",
         "filename": "platform/ext/target/mps2/an539/spm_hal.c",
         "patchSetId": 4
@@ -404,6 +812,30 @@
       "writtenOn": "2019-09-09T06:04:50Z",
       "side": 1,
       "message": "STACK",
+      "range": {
+        "startLine": 73,
+        "startChar": 22,
+        "endLine": 73,
+        "endChar": 26
+      },
+      "revId": "73447890a9b40042e1fdc1d404bd472c5d5ea5bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d2fb838_0f9362f7",
+        "filename": "platform/ext/target/mps2/an539/spm_hal.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2019-09-09T14:25:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da11962b_cb5019d7",
       "range": {
         "startLine": 73,
         "startChar": 22,
