@@ -24,9 +24,13 @@ if(NOT DEFINED TFM_ROOT_DIR)
 endif()
 
 if (TFM_PSA_API)
-	set (SS_NS_CALLABLE_C_SRC "${CMAKE_CURRENT_LIST_DIR}/tfm_psa_api_veneers.c")
+	set (SS_NS_CALLABLE_C_SRC
+			"${CMAKE_CURRENT_LIST_DIR}/tfm_psa_api_veneers.c"
+			"${CMAKE_CURRENT_LIST_DIR}/tfm_nsc_nspm_ipc.c")
 else()
-	set (SS_NS_CALLABLE_C_SRC "${CMAKE_CURRENT_LIST_DIR}/tfm_veneers.c")
+	set (SS_NS_CALLABLE_C_SRC
+			"${CMAKE_CURRENT_LIST_DIR}/tfm_veneers.c"
+			"${CMAKE_CURRENT_LIST_DIR}/tfm_nsc_nspm_func.c")
 endif()
 
 #Append all our source files to global lists.
