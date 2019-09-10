@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39d34257_2146fa17",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-09-10T13:41:18Z",
+      "side": 1,
+      "message": "this part needs updating",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 50
+      },
+      "revId": "b45d318699384a3f697810bebc63ad3565828948",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7463845e_a625e64f",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-09-10T13:41:18Z",
+      "side": 1,
+      "message": "needs updating",
+      "range": {
+        "startLine": 505,
+        "startChar": 9,
+        "endLine": 505,
+        "endChar": 30
+      },
+      "revId": "b45d318699384a3f697810bebc63ad3565828948",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbf2285c_0665032c",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-09-10T13:41:18Z",
+      "side": 1,
+      "message": "blank line here",
+      "revId": "b45d318699384a3f697810bebc63ad3565828948",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6397929_d523b44a",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-09-10T13:41:18Z",
+      "side": 1,
+      "message": "needs updating",
+      "range": {
+        "startLine": 517,
+        "startChar": 9,
+        "endLine": 517,
+        "endChar": 30
+      },
+      "revId": "b45d318699384a3f697810bebc63ad3565828948",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b07c9dec_cb58b20e",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-09-10T13:41:18Z",
+      "side": 1,
+      "message": "May as well have void return type if it cannot fail. That would save casting to void when calling from the object system as well",
+      "range": {
+        "startLine": 520,
+        "startChar": 2,
+        "endLine": 520,
+        "endChar": 24
+      },
+      "revId": "b45d318699384a3f697810bebc63ad3565828948",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73283150_90dc904a",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-09-10T13:41:18Z",
+      "side": 1,
+      "message": "I think it would be clearer to say something like\n\"Takes an input buffer containing asset data and writes its contents to the client iovec\"\nSomething similar for sst_req_mngr_read_asset_data() as well",
+      "range": {
+        "startLine": 102,
+        "startChar": 10,
+        "endLine": 102,
+        "endChar": 73
+      },
+      "revId": "b45d318699384a3f697810bebc63ad3565828948",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7d93e03_6dc2245e",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-09-10T13:41:18Z",
+      "side": 1,
+      "message": "needs aligning with above",
+      "range": {
+        "startLine": 112,
+        "startChar": 46,
+        "endLine": 112,
+        "endChar": 47
+      },
+      "revId": "b45d318699384a3f697810bebc63ad3565828948",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
