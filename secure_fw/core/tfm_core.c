@@ -24,6 +24,7 @@
 #include "tfm_thread.h"
 #include "tfm_wait.h"
 #include "tfm_message_queue.h"
+#include "spm_db.h"
 #endif
 
 /*
@@ -211,8 +212,28 @@ static int32_t tfm_core_set_secure_exception_priorities(void)
 void tfm_core_spm_request_handler(const struct tfm_state_context_t *svc_ctx)
 {
     uint32_t *res_ptr = (uint32_t *)&svc_ctx->r0;
+    uint32_t running_partition_flags = 0;
 
-    /* FixMe: check if caller partition is permitted to make an SPM request */
+    #ifdef TFM_PSA_API
+        const struct spm_partition_desc_t *partition =
+                                                tfm_spm_get_running_partition();
+        if (!partition) {
+            tfm_panic();
+        }
+        running_partition_flags = partition->static_data->partition_flags;
+    #else
+        uint32_t running_partition_idx =
+            tfm_spm_partition_get_running_partition_idx();
+        running_partition_flags = tfm_spm_partition_get_flags(
+                                                         running_partition_idx);
+    #endif
+
+    /* Currently only PSA Root of Trust services are allowed to make SPM
+     * request
+     */
+    if ((running_partition_flags & SPM_PART_FLAG_PSA_ROT) == 0) {
+        *res_ptr = (uint32_t)TFM_ERROR_GENERIC;
+    }
 
     switch (svc_ctx->r0) {
     case TFM_SPM_REQUEST_RESET_VOTE:
