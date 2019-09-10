@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89ae0771_0cf362c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-09-10T03:18:01Z",
+      "side": 1,
+      "message": "R",
+      "range": {
+        "startLine": 7,
+        "startChar": 6,
+        "endLine": 7,
+        "endChar": 7
+      },
+      "revId": "b89bd64ae94e0f7d32fef324f26d3ba37e27d1bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "afeb14af_cd45a08d",
+        "filename": "secure_fw/core/include/tfm_secure_api.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-09-10T03:18:01Z",
+      "side": 1,
+      "message": "had better to align the backslash",
+      "range": {
+        "startLine": 122,
+        "startChar": 50,
+        "endLine": 122,
+        "endChar": 51
+      },
+      "revId": "b89bd64ae94e0f7d32fef324f26d3ba37e27d1bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ef8a9d4b_e4ae9d1b",
+        "filename": "secure_fw/core/tfm_func_api.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-09-10T03:18:01Z",
+      "side": 1,
+      "message": "check if it can put in same line with iovec_args, otherwise align with i.",
+      "range": {
+        "startLine": 409,
+        "startChar": 36,
+        "endLine": 409,
+        "endChar": 67
+      },
+      "revId": "b89bd64ae94e0f7d32fef324f26d3ba37e27d1bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3e65658_e100fe4b",
+        "filename": "secure_fw/core/tfm_func_api.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-09-10T03:18:01Z",
+      "side": 1,
+      "message": "I think this can refine.\n$$ZI$$Limit can put into the same line with upper line.",
+      "range": {
+        "startLine": 532,
+        "startChar": 12,
+        "endLine": 534,
+        "endChar": 41
+      },
+      "revId": "b89bd64ae94e0f7d32fef324f26d3ba37e27d1bd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
