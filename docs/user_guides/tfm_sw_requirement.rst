@@ -206,13 +206,12 @@ Ubuntu
 - Git tools v2.10.0
 - CMake (see the "Supported CMake versions" chapter)
 - GNU Make (see the "Supported make versions" chapter)
-- Python3, with the following libraries:
-- cryptography
-- pyasn1
-- yaml
-- jinja2 v2.10
-- sudo apt-get install python3-crypto python3-pyasn1 python3-yaml
-  python3-jinja2
+- Python3 and pip, with the following libraries:
+    - cryptography
+    - pyasn1
+    - pyyaml
+    - jinja2 v2.10
+    - pip3 install --user cryptography pyasn1 pyyaml jinja2
 - SRecord v1.58 (for Musca test chip boards)
 
 Setup a shell to enable compiler toolchain and CMake after installation.
