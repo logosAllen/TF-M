@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2853f1cf_07e7491e",
+        "filename": "secure_fw/services/secure_storage/sst_object_system.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-09-11T13:54:12Z",
+      "side": 1,
+      "message": "g_sst_object.data + offset",
+      "range": {
+        "startLine": 425,
+        "startChar": 43,
+        "endLine": 425,
+        "endChar": 60
+      },
+      "revId": "b36056f334d14e4920983eb06e7b91bd0704826a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caa73e61_61f9e28d",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-09-11T13:54:12Z",
+      "side": 1,
+      "message": "missing a *",
+      "range": {
+        "startLine": 103,
+        "startChar": 1,
+        "endLine": 103,
+        "endChar": 2
+      },
+      "revId": "b36056f334d14e4920983eb06e7b91bd0704826a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
