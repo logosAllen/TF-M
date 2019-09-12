@@ -305,6 +305,13 @@ LR_CODE S_CODE_START {
     TFM_PSA_RW_STACK_END +0 ALIGN 32 EMPTY 0x0 {
     }
 
+#if defined (S_RAM_CODE_START)
+    /* Executable code allocated in RAM */
+    TFM_RAM_CODE S_RAM_CODE_START {
+        * (.*_ramfunc)
+    }
+#endif
+
     /* This empty, zero long execution region is here to mark the limit address
      * of the last execution region that is allocated in SRAM.
      */
@@ -314,7 +321,12 @@ LR_CODE S_CODE_START {
     /* Make sure that the sections allocated in the SRAM does not exceed the
      * size of the SRAM available.
      */
+#if defined (S_RAM_CODE_START)
+    ScatterAssert(ImageLimit(SRAM_WATERMARK) <= S_DATA_START + S_DATA_SIZE + \
+                                                S_RAM_CODE_SIZE)
+#else
     ScatterAssert(ImageLimit(SRAM_WATERMARK) <= S_DATA_START + S_DATA_SIZE)
+#endif
 }
 
 #if !TFM_MULTI_CORE_TOPOLOGY

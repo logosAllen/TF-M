@@ -113,7 +113,8 @@
 
 #define S_DATA_START    (S_RAM_ALIAS(0x0))
 #define S_UNPRIV_DATA_SIZE  0x8000
-#define S_PRIV_DATA_SIZE    0x20000
+#define S_RAM_CODE_SIZE     0x8000
+#define S_PRIV_DATA_SIZE    0x18000
 /* Unprivileged data area + privileged data area */
 #define S_DATA_SIZE     (S_UNPRIV_DATA_SIZE + S_PRIV_DATA_SIZE)
 #define S_DATA_LIMIT    (S_DATA_START + S_DATA_SIZE - 1)
@@ -133,6 +134,9 @@
 #define S_DATA_PRIV_OFFSET       S_UNPRIV_DATA_SIZE
 #define S_DATA_PRIV_START        S_RAM_ALIAS(S_DATA_PRIV_OFFSET)
 
+/* Reserve 32KB for RAM-based executable code */
+#define S_RAM_CODE_START (S_DATA_START + S_DATA_SIZE)
+
 /* Non-secure regions */
 #define NS_IMAGE_PRIMARY_AREA_OFFSET \
                         (NS_IMAGE_PRIMARY_PARTITION_OFFSET + BL2_HEADER_SIZE)
@@ -140,9 +144,9 @@
 #define NS_CODE_SIZE    IMAGE_NS_CODE_SIZE
 #define NS_CODE_LIMIT   (NS_CODE_START + NS_CODE_SIZE - 1)
 
-#define NS_DATA_START   (NS_RAM_ALIAS(S_DATA_SIZE))
-#define NS_DATA_SIZE    (TOTAL_RAM_SIZE - S_DATA_SIZE)
-#define NS_DATA_LIMIT   (NS_DATA_START + NS_DATA_SIZE - 1)
+#define NS_DATA_START   (NS_RAM_ALIAS(S_DATA_SIZE + S_RAM_CODE_SIZE))
+#define NS_DATA_SIZE    (TOTAL_RAM_SIZE - S_DATA_SIZE - S_RAM_CODE_SIZE)
+#define NS_DATA_LIMIT   (NS_DATA_START + NS_DATA_SIZE - S_RAM_CODE_SIZE - 1)
 
 /* NS partition information is used for MPC and SAU configuration */
 #define NS_PARTITION_START \
