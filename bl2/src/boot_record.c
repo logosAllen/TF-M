@@ -8,11 +8,13 @@
 #include "boot_record.h"
 #include "tfm_boot_status.h"
 #include "target.h"
+#include "../ext/mcuboot/bootutil/src/bootutil_priv.h"
 #include "../ext/mcuboot/bootutil/include/bootutil/image.h"
 #include "../ext/mcuboot/include/flash_map/flash_map.h"
 #include <stdint.h>
 #include <string.h>
 #include <stdio.h>
+#include <limits.h>
 
 /*!
  * \var shared_memory_init_done
@@ -313,6 +315,11 @@ boot_add_data_to_shared_area(uint8_t        major_type,
     /* Add TLV entry */
     tlv_entry.tlv_type = SET_TLV_TYPE(major_type, minor_type);
     tlv_entry.tlv_len  = SHARED_DATA_ENTRY_SIZE(size);
+
+    /* Verify integer overflow */
+    BOOT_ADD_UINT16_OVERFLOW_CHECK(tlv_entry.tlv_len,
+                                   boot_data->header.tlv_tot_len,
+                                   SHARED_MEMORY_GEN_ERROR);
 
     /* Verify overflow of shared area */
     if ((boot_data->header.tlv_tot_len + tlv_entry.tlv_len) >

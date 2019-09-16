@@ -695,3 +695,23 @@ boot_is_version_sufficient(struct image_version *req,
     return 0;
 }
 #endif /* BOOT_IMAGE_NUMBER > 1 */
+
+int
+boot_add_uint32_overflow_check(uint32_t a, uint32_t b)
+{
+    if (a > UINT32_MAX - b) {
+        return 1;
+    }
+
+    return 0;
+}
+
+int
+boot_add_uint16_overflow_check(uint16_t a, uint16_t b)
+{
+    if (a > UINT16_MAX - b) {
+        return 1;
+    }
+
+    return 0;
+}
