@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "ece587f0_bb5fad37",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-09-16T12:40:19Z",
+      "side": 1,
+      "message": "Double negation :)",
+      "range": {
+        "startLine": 9,
+        "startChar": 19,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "7058e4c22af6d29c2622a6d617a13ab14c0fed3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19656abc_bbf86159",
         "filename": "bl2/ext/mcuboot/CMakeLists.txt",
         "patchSetId": 1
@@ -25,6 +48,75 @@
     },
     {
       "key": {
+        "uuid": "96d4cde8_8c93a890",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-09-16T12:40:19Z",
+      "side": 1,
+      "message": "What is this comment for? We don\u0027t seem to restore the register in this function",
+      "range": {
+        "startLine": 76,
+        "startChar": 48,
+        "endLine": 76,
+        "endChar": 77
+      },
+      "revId": "7058e4c22af6d29c2622a6d617a13ab14c0fed3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f0eb714f_425af744",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-09-16T12:40:19Z",
+      "side": 1,
+      "message": "Should this jump be protected against single fault injection?",
+      "range": {
+        "startLine": 77,
+        "startChar": 9,
+        "endLine": 77,
+        "endChar": 40
+      },
+      "revId": "7058e4c22af6d29c2622a6d617a13ab14c0fed3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3a7db98_2c7050c6",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-09-16T12:40:19Z",
+      "side": 1,
+      "message": "typo: except",
+      "range": {
+        "startLine": 79,
+        "startChar": 48,
+        "endLine": 79,
+        "endChar": 54
+      },
+      "revId": "7058e4c22af6d29c2622a6d617a13ab14c0fed3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae4a0d77_14afbd59",
         "filename": "bl2/ext/mcuboot/bl2_main.c",
         "patchSetId": 1
@@ -39,6 +131,29 @@
       "revId": "7058e4c22af6d29c2622a6d617a13ab14c0fed3a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1efa6b94_a183213c",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-09-16T12:40:19Z",
+      "side": 1,
+      "message": "This clobber list seems to be incomplete (as all the registers are cleared). \n\nThis can be important, as although in normal operation this function doesn\u0027t return, there is C code executing after this, if returns for some reasons, which would work unpredictably with the unrestored registers.",
+      "range": {
+        "startLine": 91,
+        "startChar": 16,
+        "endLine": 91,
+        "endChar": 18
+      },
+      "revId": "7058e4c22af6d29c2622a6d617a13ab14c0fed3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
