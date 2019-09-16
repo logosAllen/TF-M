@@ -210,6 +210,7 @@ bootutil_check_hash_after_loading(struct image_header *hdr)
     if (info.it_magic != IMAGE_TLV_INFO_MAGIC) {
         return BOOT_EBADMAGIC;
     }
+    BOOT_CHECK_UINT32_ADD_OVERFLOW(off, (info.it_tlv_tot + sizeof(info)), -1);
     end = off + info.it_tlv_tot;
     off += sizeof(info);
 
@@ -218,6 +219,7 @@ bootutil_check_hash_after_loading(struct image_header *hdr)
      * and are able to do.
      */
     while (off < end) {
+        BOOT_CHECK_UINT32_ADD_OVERFLOW(load_address, off, -1);
         tlv = *((struct image_tlv *)(load_address + off));
         tlv_sz = sizeof(tlv);
 
@@ -238,7 +240,7 @@ bootutil_check_hash_after_loading(struct image_header *hdr)
         }
 
         /* Avoid integer overflow. */
-        if ((UINT32_MAX - off) < (sizeof(tlv) + tlv.it_len)) {
+        if (boot_uint32_add_bound_check(off, (sizeof(tlv) + tlv.it_len)) != 0) {
             /* Potential overflow. */
             break;
         } else {
@@ -329,7 +331,8 @@ bootutil_get_img_security_cnt(struct image_header *hdr,
             }
 
             /* Avoid integer overflow. */
-            if ((UINT32_MAX - off) < (sizeof(tlv) + tlv.it_len)) {
+            if (boot_uint32_add_bound_check(off, (sizeof(tlv) + tlv.it_len))
+                != 0) {
                 /* Potential overflow. */
                 break;
             } else {
@@ -394,6 +397,7 @@ bootutil_img_validate(struct image_header *hdr, const struct flash_area *fap,
     if (info.it_magic != IMAGE_TLV_INFO_MAGIC) {
         return BOOT_EBADMAGIC;
     }
+    BOOT_CHECK_UINT32_ADD_OVERFLOW(off, (info.it_tlv_tot + sizeof(info)), -1);
     end = off + info.it_tlv_tot;
     off += sizeof(info);
 
@@ -512,7 +516,7 @@ bootutil_img_validate(struct image_header *hdr, const struct flash_area *fap,
         }
 
         /* Avoid integer overflow. */
-        if ((UINT32_MAX - off) < (sizeof(tlv) + tlv.it_len)) {
+        if (boot_uint32_add_bound_check(off, (sizeof(tlv) + tlv.it_len)) != 0) {
             /* Potential overflow. */
             break;
         } else {

@@ -695,3 +695,13 @@ boot_is_version_sufficient(struct image_version *req,
     return 0;
 }
 #endif /* BOOT_IMAGE_NUMBER > 1 */
+
+int
+boot_uint32_add_bound_check(uint32_t a, uint32_t b)
+{
+    if (a > UINT32_MAX - b) {
+        return 1;
+    }
+
+    return 0;
+}

@@ -13,6 +13,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <stdio.h>
+#include <limits.h>
 
 /*!
  * \var shared_memory_init_done
@@ -314,6 +315,10 @@ boot_add_data_to_shared_area(uint8_t        major_type,
     tlv_entry.tlv_type = SET_TLV_TYPE(major_type, minor_type);
     tlv_entry.tlv_len  = SHARED_DATA_ENTRY_SIZE(size);
 
+    /* Verify integer overflow */
+    if (tlv_entry.tlv_len > UINT16_MAX - boot_data->header.tlv_tot_len) {
+        return SHARED_MEMORY_GEN_ERROR;
+    }
     /* Verify overflow of shared area */
     if ((boot_data->header.tlv_tot_len + tlv_entry.tlv_len) >
          BOOT_TFM_SHARED_DATA_SIZE){

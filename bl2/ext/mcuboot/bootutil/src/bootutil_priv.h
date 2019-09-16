@@ -229,6 +229,15 @@ int boot_read_swap_size(uint32_t *swap_size);
 int boot_is_version_sufficient(struct image_version *req,
                                struct image_version *ver);
 #endif
+int boot_uint32_add_bound_check(uint32_t a, uint32_t b);
+
+/* Integer overflow checker */
+#define BOOT_CHECK_UINT32_ADD_OVERFLOW(a, b, ret) \
+{ \
+    if (boot_uint32_add_bound_check((uint32_t)a, (uint32_t)b) != 0) { \
+        return ret; \
+    } \
+}
 
 /*
  * Accessors for the contents of struct boot_loader_state.

@@ -155,6 +155,41 @@ static const struct boot_status_table boot_status_tables[] = {
                  (state)->image_ok)
 #endif /* !MCUBOOT_NO_SWAP && !MCUBOOT_RAM_LOADING */
 
+/*
+ * \brief Verifies the image header: magic value, flags, integer overflow.
+ *
+ * \retval 0
+ * \retval BOOT_EBADIMAGE
+ */
+static int
+boot_verify_image_header(struct image_header *hdr)
+{
+    int rc = BOOT_EBADIMAGE;
+    uint32_t tmp;
+
+    if (hdr->ih_magic != IMAGE_MAGIC) {
+        return rc;
+    }
+
+    /* Check input parameters against integer overflow */
+    BOOT_CHECK_UINT32_ADD_OVERFLOW(hdr->ih_hdr_size, hdr->ih_img_size, rc);
+
+    tmp = hdr->ih_hdr_size + hdr->ih_img_size;
+    BOOT_CHECK_UINT32_ADD_OVERFLOW(tmp, hdr->ih_protect_tlv_size, rc);
+
+
+#if MCUBOOT_RAM_LOADING
+    if (!(hdr->ih_flags & IMAGE_F_RAM_LOAD)) {
+        return rc;
+    }
+
+    /* Check input parameters against integer overflow */
+    tmp = hdr->ih_hdr_size + hdr->ih_img_size;
+    BOOT_CHECK_UINT32_ADD_OVERFLOW(tmp, hdr->ih_load_addr, rc);
+#endif
+
+    return 0;
+}
 
 static int
 boot_read_image_header(int slot, struct image_header *out_hdr)
@@ -173,6 +208,11 @@ boot_read_image_header(int slot, struct image_header *out_hdr)
     rc = flash_area_read(fap, 0, out_hdr, sizeof(*out_hdr));
     if (rc != 0) {
         rc = BOOT_EFLASH;
+        goto done;
+    }
+
+    rc = boot_verify_image_header(out_hdr);
+    if (rc != 0) {
         goto done;
     }
 
@@ -1569,11 +1609,12 @@ boot_verify_all_dependency(uint32_t slot)
         rc = BOOT_EBADIMAGE;
         goto done;
     }
+    BOOT_CHECK_UINT32_ADD_OVERFLOW(off, (info.it_tlv_tot + sizeof(info)), -1);
     end = off + info.it_tlv_tot;
     off += sizeof(info);
 
     /* Traverse through all of the TLVs to find the dependency TLVs. */
-    for (; off < end; off += sizeof(tlv) + tlv.it_len) {
+    while(off < end) {
         rc = flash_area_read(fap, off, &tlv, sizeof(tlv));
         if (rc != 0) {
              rc = BOOT_EFLASH;
@@ -1613,6 +1654,13 @@ boot_verify_all_dependency(uint32_t slot)
              * The search can be finished.
              */
             break;
+        }
+        /* Avoid integer overflow. */
+        if (boot_uint32_add_bound_check(off, (sizeof(tlv) + tlv.it_len)) != 0) {
+            /* Potential overflow. */
+            break;
+        } else {
+            off += sizeof(tlv) + tlv.it_len;
         }
     }
 
