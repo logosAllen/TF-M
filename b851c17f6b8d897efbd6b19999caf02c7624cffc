@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8a95cc16_3b44b212",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 7
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-09-17T23:02:57Z",
+      "side": 1,
+      "message": "Yes, this is a good point. As long as there is no definition that would really specify the end of Secure RAM region (I see only S_DATA_LIMIT which currently excludes S_RAM_CODE), I\u0027m going to define S_RAM_LIMIT which will include both S_DATA_SIZE and S_RAM_CODE_SIZE, and compare SRAM_WATERMARK against it.",
+      "parentUuid": "c6c4d96d_a847c310",
+      "range": {
+        "startLine": 325,
+        "startChar": 2,
+        "endLine": 326,
+        "endChar": 64
+      },
+      "revId": "b851c17f6b8d897efbd6b19999caf02c7624cffc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1479c530_3fea5bcc",
         "filename": "platform/ext/common/gcc/tfm_common_s.ld.template",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2019-09-17T09:30:36Z",
       "side": 1,
       "message": "I\u0027d like to know if we really requires a dedicated memory region for RAM_CODE.\nMaybe we can specify the region information when defining the RAM code section.\n\n```\n.RAM_CODE S_RAM_CODE_START :\n{\n    KEEP(*(.*_ramfunc*))\n} \u003e RAM_CODE AT\u003e FLASH\n```\n\nThus we can skip specifying the `S_RAM_CODE_SIZE` which may vary with different code version.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 6
+      },
+      "revId": "b851c17f6b8d897efbd6b19999caf02c7624cffc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2ea81bb_bf8f9426",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld.template",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-09-17T23:02:57Z",
+      "side": 1,
+      "message": "Yes, this was my my first way to implement it, but it did not work, so I had to define it as a new region.",
+      "parentUuid": "1479c530_3fea5bcc",
       "range": {
         "startLine": 31,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "bd752bb6_58b0f0a7",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-09-17T23:02:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5db75d25_4afca06c",
+      "range": {
+        "startLine": 184,
+        "startChar": 12,
+        "endLine": 184,
+        "endChar": 18
+      },
+      "revId": "b851c17f6b8d897efbd6b19999caf02c7624cffc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02ba3fd7_ef7bdf8a",
         "filename": "platform/ext/target/psoc6/smpu_config.h",
         "patchSetId": 7
@@ -82,6 +154,30 @@
       "writtenOn": "2019-09-17T09:30:36Z",
       "side": 1,
       "message": "I wonder if it is necessary to check if S_RAM_CODE_SIZE \u003c\u003d REGIONSIZE_TO_BYTES(PROT_SIZE_32KB_BIT_SHIFT).",
+      "range": {
+        "startLine": 212,
+        "startChar": 26,
+        "endLine": 212,
+        "endChar": 50
+      },
+      "revId": "b851c17f6b8d897efbd6b19999caf02c7624cffc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2652e5e_d1e78590",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-09-17T23:02:57Z",
+      "side": 1,
+      "message": "Yes, but I\u0027m planning to reduce RAM_CODE size down to 4KB by disabling the rest of sub-regions and return this memory back to NS memory area.\nAlso I\u0027m thinking to brake this commit in two: one part will be introducing RAM_CODE region, and the second one will contain all PSoC6 specifics.",
+      "parentUuid": "02ba3fd7_ef7bdf8a",
       "range": {
         "startLine": 212,
         "startChar": 26,
