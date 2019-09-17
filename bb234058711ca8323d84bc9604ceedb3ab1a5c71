@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c3701c49_2abc6415",
+        "filename": "platform/ext/target/psoc6/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-17T03:39:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "37ed6e78_f0e9d78b",
+      "range": {
+        "startLine": 33,
+        "startChar": 10,
+        "endLine": 33,
+        "endChar": 14
+      },
+      "revId": "bb234058711ca8323d84bc9604ceedb3ab1a5c71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f640816d_e3b1692e",
         "filename": "platform/ext/target/psoc6/partition/flash_layout.h",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "9e6e099f_5344802d",
+        "filename": "platform/ext/target/psoc6/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-17T03:39:39Z",
+      "side": 1,
+      "message": "`FLASH_PARTITION_SIZE` was used very frequently in the following definitions.\nAlthough it looks like that it is only used under `MCUBOOT_IMAGE_NUMBER \u003d\u003d 1` condition, I\u0027d like to keep it here as a common definition in case it is used in other general places, such as in region_defs.h.",
+      "parentUuid": "f640816d_e3b1692e",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 65
+      },
+      "revId": "bb234058711ca8323d84bc9604ceedb3ab1a5c71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "78e4d4b4_1d69d3a6",
         "filename": "platform/ext/target/psoc6/partition/region_defs.h",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2019-09-16T19:48:07Z",
       "side": 1,
       "message": "Other platforms all seem to have \"(FLASH_S_PARTITION_SIZE + \\\n                                  FLASH_NS_PARTITION_SIZE)\"",
+      "range": {
+        "startLine": 153,
+        "startChar": 35,
+        "endLine": 153,
+        "endChar": 55
+      },
+      "revId": "bb234058711ca8323d84bc9604ceedb3ab1a5c71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1aeb507a_bdc825cc",
+        "filename": "platform/ext/target/psoc6/partition/region_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-17T03:39:39Z",
+      "side": 1,
+      "message": "`FLASH_PARTITION_SIZE` is defined as `(FLASH_S_PARTITION_SIZE + \\ FLASH_NS_PARTITION_SIZE)` in flash_layout.h.\nJust try to avoid repeating `(FLASH_S_PARTITION_SIZE + \\ FLASH_NS_PARTITION_SIZE)`.",
+      "parentUuid": "78e4d4b4_1d69d3a6",
       "range": {
         "startLine": 153,
         "startChar": 35,
