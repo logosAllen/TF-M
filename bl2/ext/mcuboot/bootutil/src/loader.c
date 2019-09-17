@@ -2125,14 +2125,14 @@ boot_go(struct boot_rsp *rsp)
             }
         }
 
-        /* Save boot status to shared memory area */
+        /* Copy measured boot record to shared memory area */
 #if (BOOT_IMAGE_NUMBER > 1)
-        rc = boot_save_boot_status((current_image == 0) ? SW_SPE : SW_NSPE,
+        rc = boot_copy_boot_record((current_image == 0) ? SW_SPE : SW_NSPE,
                                    boot_img_hdr(&boot_data, BOOT_PRIMARY_SLOT),
                                    BOOT_IMG_AREA(&boot_data, BOOT_PRIMARY_SLOT)
                                   );
 #else
-        rc = boot_save_boot_status(SW_S_NS,
+        rc = boot_copy_boot_record(SW_S_NS,
                                    boot_img_hdr(&boot_data, BOOT_PRIMARY_SLOT),
                                    BOOT_IMG_AREA(&boot_data, BOOT_PRIMARY_SLOT)
                                   );
@@ -2490,8 +2490,8 @@ boot_go(struct boot_rsp *rsp)
         goto out;
     }
 
-    /* Save boot status to shared memory area */
-    rc = boot_save_boot_status(SW_S_NS,
+    /* Copy measured boot record to shared memory area */
+    rc = boot_copy_boot_record(SW_S_NS,
                                rsp->br_hdr,
                                BOOT_IMG_AREA(&boot_data, slot));
     if (rc) {

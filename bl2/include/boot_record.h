@@ -60,21 +60,6 @@ boot_add_data_to_shared_area(uint8_t        major_type,
                              const uint8_t *data);
 
 /*!
- * \brief Add an image's all boot status information to the shared data area
- *        between bootloader and runtime SW
- *
- * \param[in]  sw_module  Identifier of the SW component
- * \param[in]  hdr        Pointer to the image header stored in RAM
- * \param[in]  fap        Pointer to the flash area where image is stored
- *
- * \return Returns error code as specified in \ref boot_status_err_t
- */
-enum boot_status_err_t
-boot_save_boot_status(uint8_t sw_module,
-                      const struct image_header *hdr,
-                      const struct flash_area *fap);
-
-/*!
  * \brief Copy an image's all boot status information from the image manifest
  *        to the shared data area between bootloader and runtime SW
  *
