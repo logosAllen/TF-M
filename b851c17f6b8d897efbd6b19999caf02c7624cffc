@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "1ba02347_81529ce8",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld.template",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-18T03:20:32Z",
+      "side": 1,
+      "message": "I tried once without specifying RAM_CODE region. It worked. So I guess the linker script or SMPU configuration didn\u0027t fit well when you had a first try. :)\n\nBut I\u0027d like we shall rebase this patch and merge it soon to improve Flash ops and also for other following enhancement on PSoC 6. We can propose dedicated patches later to enhance RAM_Code feature.",
+      "parentUuid": "e2ea81bb_bf8f9426",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 6
+      },
+      "revId": "b851c17f6b8d897efbd6b19999caf02c7624cffc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5db75d25_4afca06c",
         "filename": "platform/ext/target/psoc6/smpu_config.h",
         "patchSetId": 7
@@ -178,6 +202,30 @@
       "side": 1,
       "message": "Yes, but I\u0027m planning to reduce RAM_CODE size down to 4KB by disabling the rest of sub-regions and return this memory back to NS memory area.\nAlso I\u0027m thinking to brake this commit in two: one part will be introducing RAM_CODE region, and the second one will contain all PSoC6 specifics.",
       "parentUuid": "02ba3fd7_ef7bdf8a",
+      "range": {
+        "startLine": 212,
+        "startChar": 26,
+        "endLine": 212,
+        "endChar": 50
+      },
+      "revId": "b851c17f6b8d897efbd6b19999caf02c7624cffc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acddcdeb_ba821ccf",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-18T03:20:32Z",
+      "side": 1,
+      "message": "Sure. Just please pay attention to leave enough margin in S data areas for future features.",
+      "parentUuid": "c2652e5e_d1e78590",
       "range": {
         "startLine": 212,
         "startChar": 26,
