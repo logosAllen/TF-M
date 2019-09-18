@@ -117,6 +117,11 @@ SECTIONS
         LONG (ADDR(.TFM_SP_IPC_CLIENT_TEST_DATA))
         LONG (SIZEOF(.TFM_SP_IPC_CLIENT_TEST_DATA))
 #endif /* TFM_PARTITION_TEST_CORE_IPC */
+#if defined (S_RAM_CODE_START)
+        LONG (LOADADDR(.TFM_RAM_CODE))
+        LONG (ADDR(.TFM_RAM_CODE))
+        LONG (SIZEOF(.TFM_RAM_CODE))
+#endif
         __copy_table_end__ = .;
     } > FLASH
 
@@ -215,7 +220,6 @@ SECTIONS
         __zero_table_end__ = .;
     } > FLASH
 
-#if TFM_LVL != 1
     .TFM_UNPRIV_CODE : ALIGN(32)
     {
         *libc_nano*:*(.text*)
@@ -241,7 +245,6 @@ SECTIONS
     } > FLASH
     Image$$TFM_UNPRIV_CODE$$RO$$Base = ADDR(.TFM_UNPRIV_CODE);
     Image$$TFM_UNPRIV_CODE$$RO$$Limit = ADDR(.TFM_UNPRIV_CODE) + SIZEOF(.TFM_UNPRIV_CODE);
-#endif /* TFM_LVL != 1 */
 
     /**** PSA RoT RO part (CODE + RODATA) start here */
     Image$$TFM_PSA_CODE_START$$Base = .;
@@ -1026,6 +1029,14 @@ SECTIONS
 
     Image$$ER_TFM_DATA$$Base = ADDR(.TFM_DATA);
     Image$$ER_TFM_DATA$$Limit = ADDR(.TFM_DATA) + SIZEOF(.TFM_DATA) + SIZEOF(.TFM_BSS);
+
+#if defined (S_RAM_CODE_START)
+    /* Code executed from RAM */
+    .TFM_RAM_CODE S_RAM_CODE_START :
+    {
+        KEEP(*(.*_ramfunc*))
+    } > RAM AT> FLASH
+#endif
 
 #if !TFM_MULTI_CORE_TOPOLOGY
     /*
