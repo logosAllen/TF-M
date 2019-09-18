@@ -552,11 +552,11 @@ void tfm_pendsv_do_schedule(struct tfm_state_context_ext *ctxb)
         tfm_spm_partition_change_privilege(is_privileged);
 #endif
         /* Increase the secure lock, if we enter secure from non-secure */
-        if ((void *)pth_curr->pfn == (void *)tfm_nspm_thread_entry) {
+        if (pth_curr->pfn == (tfm_thrd_func_t)tfm_nspm_thread_entry) {
             ++tfm_secure_lock;
         }
         /* Decrease the secure lock, if we return from secure to non-secure */
-        if ((void *)pth_next->pfn == (void *)tfm_nspm_thread_entry) {
+        if (pth_next->pfn == (tfm_thrd_func_t)tfm_nspm_thread_entry) {
             --tfm_secure_lock;
         }
 

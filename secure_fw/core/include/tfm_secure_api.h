@@ -115,14 +115,14 @@ void tfm_disable_irq(psa_signal_t irq_signal);
                 (int32_t)a, (int32_t)b, (int32_t)c, (int32_t)d)
 
 __attribute__ ((always_inline)) __STATIC_INLINE
-int32_t tfm_core_partition_request(uint32_t id, void *fn,
+int32_t tfm_core_partition_request(uint32_t id, sfn_t fn,
             int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4)
 {
     int32_t args[4] = {arg1, arg2, arg3, arg4};
     struct tfm_sfn_req_s desc, *desc_ptr = &desc;
 
     desc.sp_id = id;
-    desc.sfn = (sfn_t) fn;
+    desc.sfn = fn;
     desc.args = args;
     /*
      * This preprocessor condition checks if a version of GCC smaller than
