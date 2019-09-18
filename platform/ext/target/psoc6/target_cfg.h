@@ -59,4 +59,9 @@ void ppu_init_cfg(void);
  */
 void bus_masters_cfg(void);
 
+/**
+ * \brief Performs platform specific hw initialization.
+ */
+void platform_init(void);
+
 #endif /* __TARGET_CFG_H__ */

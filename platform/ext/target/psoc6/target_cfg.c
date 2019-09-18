@@ -91,6 +91,16 @@ void tfm_spm_hal_init_debug(void)
     printf("%s()\n", __func__);
 }
 
+extern void Cy_Platform_Init(void);
+void platform_init(void)
+{
+    /* make sure CM4 is disabled */
+    if (CY_SYS_CM4_STATUS_ENABLED == Cy_SysGetCM4Status()) {
+        Cy_SysDisableCM4();
+    }
+    Cy_Platform_Init();
+}
+
 void nvic_interrupt_target_state_cfg(void)
 {
     printf("%s()\n", __func__);

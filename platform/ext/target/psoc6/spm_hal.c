@@ -335,3 +335,8 @@ void tfm_spm_hal_get_ns_access_attr(const void *p, size_t s,
      */
     tfm_get_ns_mem_region_attr(p, s, p_attr);
 }
+
+void tfm_spm_hal_platform_init(void)
+{
+    platform_init();
+}
