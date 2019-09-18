@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "35bd2558_08c50b9b",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld.template",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-09-18T20:58:48Z",
+      "side": 1,
+      "message": "Tried it once again - you\u0027re right, it works. Apparently it didn\u0027t work because at the time I tried it, I yet had to figure out to add an entry to the copy_table, and I added it along with the new region definition. Anyway, will update it, thank you!",
+      "parentUuid": "1ba02347_81529ce8",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 6
+      },
+      "revId": "b851c17f6b8d897efbd6b19999caf02c7624cffc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5db75d25_4afca06c",
         "filename": "platform/ext/target/psoc6/smpu_config.h",
         "patchSetId": 7
