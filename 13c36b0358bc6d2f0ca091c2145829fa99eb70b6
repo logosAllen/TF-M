@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8fe83fd8_b3189b10",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-09-18T14:08:18Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "237aaa95_ab0a1342",
+      "range": {
+        "startLine": 9,
+        "startChar": 34,
+        "endLine": 11,
+        "endChar": 63
+      },
+      "revId": "13c36b0358bc6d2f0ca091c2145829fa99eb70b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4919431_5e38dc8b",
         "filename": "docs/user_guides/services/tfm_attestation_integration_guide.rst",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2019-09-18T13:15:21Z",
       "side": 1,
       "message": "Wrong word order? Should be \u0027is a defined set\u0027",
+      "range": {
+        "startLine": 427,
+        "startChar": 6,
+        "endLine": 427,
+        "endChar": 23
+      },
+      "revId": "13c36b0358bc6d2f0ca091c2145829fa99eb70b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "307c7507_b2025eab",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-09-18T14:08:18Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "c4919431_5e38dc8b",
       "range": {
         "startLine": 427,
         "startChar": 6,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3f2252de_43f7d76a",
+        "filename": "secure_fw/services/initial_attestation/CMakeLists.inc",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-09-18T14:08:18Z",
+      "side": 1,
+      "message": "I removed the ENABLE_INITIAL_ATTESTATION variable, therefore the next if block is removed.",
+      "parentUuid": "5d147e21_26abeed5",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 7
+      },
+      "revId": "13c36b0358bc6d2f0ca091c2145829fa99eb70b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87d6901c_4bfc8ab9",
         "filename": "secure_fw/services/initial_attestation/CMakeLists.inc",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2019-09-18T13:15:21Z",
       "side": 1,
       "message": "Files are not added to a global list anymore. please update comment",
+      "range": {
+        "startLine": 38,
+        "startChar": 33,
+        "endLine": 38,
+        "endChar": 45
+      },
+      "revId": "13c36b0358bc6d2f0ca091c2145829fa99eb70b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c0ef021_e74f0aa0",
+        "filename": "secure_fw/services/initial_attestation/CMakeLists.inc",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-09-18T14:08:18Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "87d6901c_4bfc8ab9",
       "range": {
         "startLine": 38,
         "startChar": 33,
