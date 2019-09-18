@@ -30,7 +30,6 @@
 #include "cy_ipc_pipe.h"
 #include "cy_device.h"
 
-
 /***************************************
 * Data Structure definitions
 ***************************************/
