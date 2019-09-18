@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2cb5d4d_e1f8bc3b",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_priv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-09-18T14:30:13Z",
+      "side": 1,
+      "message": "Multi-line macros are often included in a do {} while (0) block. I saw this used in BL2 (BOOT_STATUS_ASSERT), it might be a good idea to use here as well.",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 3
+      },
+      "revId": "14c9578484ec7d45e05b8f2ceeec481b22913544",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ccf586c7_4dcb9eed",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-09-18T14:30:13Z",
+      "side": 1,
+      "message": "This check could be moved outside the while, and \u0027load_address + end\u0027 could be checked for overflow",
+      "range": {
+        "startLine": 222,
+        "startChar": 8,
+        "endLine": 222,
+        "endChar": 62
+      },
+      "revId": "14c9578484ec7d45e05b8f2ceeec481b22913544",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66aabb1c_bd2ccf2d",
+        "filename": "bl2/ext/mcuboot/bootutil/src/loader.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-09-18T14:30:13Z",
+      "side": 1,
+      "message": "There are multiple places left in the code, where hdr-\u003eih_magic is checked against IMAGE_MAGIC. Are those checks still necessary?",
+      "range": {
+        "startLine": 170,
+        "startChar": 8,
+        "endLine": 170,
+        "endChar": 36
+      },
+      "revId": "14c9578484ec7d45e05b8f2ceeec481b22913544",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a7f30ed_d1b40eb0",
+        "filename": "bl2/ext/mcuboot/bootutil/src/loader.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-09-18T14:30:13Z",
+      "side": 1,
+      "message": "This amount is calculated twice, and makes a bit difficult to read. Can tmp be renamed to \u0027image_limit\u0027, \u0027image_end\u0027, or something similar, and calculated only once?",
+      "range": {
+        "startLine": 177,
+        "startChar": 4,
+        "endLine": 177,
+        "endChar": 46
+      },
+      "revId": "14c9578484ec7d45e05b8f2ceeec481b22913544",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
