@@ -24,7 +24,7 @@
  */
 struct ecc_public_key_t {
     const uint8_t a;
-    uint8_t public_key[]; /* X-coordinate || Y-coordinate */
+    uint8_t public_key[64]; /* X-coordinate || Y-coordinate */
 };
 
 /*!
