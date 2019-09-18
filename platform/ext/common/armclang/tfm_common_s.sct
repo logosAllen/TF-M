@@ -414,6 +414,13 @@ LR_CODE S_CODE_START {
     }
 #endif
 
+#if defined (S_RAM_SHAREDMEM_START)
+    /* Shared SPE data. Be careful not to expose secure data! */
+    TFM_SHARED_MEM S_RAM_SHAREDMEM_START {
+        * (.*_sharedmem*)
+    }
+#endif
+
     /* This empty, zero long execution region is here to mark the limit address
      * of the last execution region that is allocated in SRAM.
      */

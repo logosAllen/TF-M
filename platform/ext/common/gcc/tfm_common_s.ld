@@ -1098,6 +1098,15 @@ SECTIONS
     } > RAM AT> FLASH
 #endif
 
+#if defined (S_RAM_SHAREDMEM_START)
+    /* SPE shared data. Be careful not to expose secure data! */
+    .TFM_SHAREDMEM S_RAM_SHAREDMEM_START (NOLOAD) :
+    {
+        . = ALIGN(4);
+        KEEP(*(.*_sharedmem*))
+    } > RAM
+#endif
+
 #if !TFM_MULTI_CORE_TOPOLOGY
     /*
      * Place the CMSE Veneers (containing the SG instruction) after the code, in a
