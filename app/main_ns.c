@@ -107,6 +107,17 @@ static osStatus_t     status;
 static osThreadId_t   thread_id;
 static osThreadFunc_t thread_func;
 
+__WEAK int32_t platform_init(void)
+{
+    int32_t status;
+
+    status = NS_DRIVER_STDIO.Initialize(NULL);
+    if (status == ARM_DRIVER_OK) {
+        status = NS_DRIVER_STDIO.Control(ARM_USART_MODE_ASYNCHRONOUS, 115200);
+    }
+    return status;
+}
+
 /**
  * \brief main() function
  */
@@ -115,8 +126,10 @@ __attribute__((noreturn))
 #endif
 int main(void)
 {
-    (void)NS_DRIVER_STDIO.Initialize(NULL);
-    NS_DRIVER_STDIO.Control(ARM_USART_MODE_ASYNCHRONOUS, 115200);
+    if (platform_init() != ARM_DRIVER_OK) {
+        /* Avoid undefined behavior if platform init failed */
+        while(1);
+    }
 
     status = osKernelInitialize();
 
