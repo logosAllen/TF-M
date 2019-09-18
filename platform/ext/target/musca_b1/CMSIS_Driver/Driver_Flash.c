@@ -292,7 +292,7 @@ static int32_t ARM_Flash_EraseSector(uint32_t addr)
 
     } else {
         /* Flash interface just emulated over SRAM, use memset */
-        memset((void *)mem_base + addr,
+        memset((void *)(mem_base + addr),
                FLASH0_DEV->data->erased_value,
                FLASH0_DEV->data->sector_size);
     }

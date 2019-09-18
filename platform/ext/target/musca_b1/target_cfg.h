@@ -20,6 +20,7 @@
 #include "platform/ext/common/uart_stdout.h"
 #include "tfm_peripherals_def.h"
 #include "uart_pl011_drv.h"
+#include "tfm_plat_defs.h"
 
 #ifdef __cplusplus
 extern "C" {
