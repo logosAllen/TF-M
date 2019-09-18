@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81a04022_a069fc7f",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_misc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-09-18T14:25:18Z",
+      "side": 1,
+      "message": "A different style of Doxygen comment block is used in MCUBoot.\nPlease modify the comment accordingly.\n\"/**\n  * @brief ... \"",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 4
+      },
+      "revId": "47b4c6d96f21c1bb0a202b49a69793b73665a67e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d5247d3d_146f77e5",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_misc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-09-18T14:25:18Z",
+      "side": 1,
+      "message": "please remove this extra space",
+      "range": {
+        "startLine": 117,
+        "startChar": 29,
+        "endLine": 117,
+        "endChar": 30
+      },
+      "revId": "47b4c6d96f21c1bb0a202b49a69793b73665a67e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4dadcdd8_64749798",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_misc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-09-18T14:25:18Z",
+      "side": 1,
+      "message": "\"void *s2\"",
+      "range": {
+        "startLine": 117,
+        "startChar": 53,
+        "endLine": 117,
+        "endChar": 61
+      },
+      "revId": "47b4c6d96f21c1bb0a202b49a69793b73665a67e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55bc2895_afb6ff5b",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_misc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-09-18T14:25:18Z",
+      "side": 1,
+      "message": "\"void *s1\" to be consistent",
+      "range": {
+        "startLine": 117,
+        "startChar": 37,
+        "endLine": 117,
+        "endChar": 45
+      },
+      "revId": "47b4c6d96f21c1bb0a202b49a69793b73665a67e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b08a06a_c31b89f6",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_misc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-09-18T14:25:18Z",
+      "side": 1,
+      "message": "Please remove these extra lines.",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 0
+      },
+      "revId": "47b4c6d96f21c1bb0a202b49a69793b73665a67e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d585ae1_a857de2d",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_priv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-09-18T14:25:18Z",
+      "side": 1,
+      "message": "please remove the extra whitespace",
+      "range": {
+        "startLine": 207,
+        "startChar": 29,
+        "endLine": 207,
+        "endChar": 30
+      },
+      "revId": "47b4c6d96f21c1bb0a202b49a69793b73665a67e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
