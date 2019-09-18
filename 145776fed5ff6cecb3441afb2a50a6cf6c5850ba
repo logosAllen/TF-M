@@ -34,6 +34,24 @@
       "revId": "145776fed5ff6cecb3441afb2a50a6cf6c5850ba",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b6d601b_c8c8b3f0",
+        "filename": "secure_fw/spm/spm_api_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-18T06:37:24Z",
+      "side": 1,
+      "message": "It is easy to get the base address of pool. Since we don\u0027t implement random memory allocation yet, the assignment of pools is fixed. An attack can build and program the TF-M on his board and read out the base address of pools. Then these address information can be taken as references during attack.\n\nRandom factor is generated during init process. It is fixed during the mapping between two handler values. Thus it won\u0027t be more difficult than using fixed factor.",
+      "parentUuid": "ca1c4386_220e3846",
+      "revId": "145776fed5ff6cecb3441afb2a50a6cf6c5850ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
