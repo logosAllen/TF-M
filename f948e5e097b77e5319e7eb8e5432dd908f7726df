@@ -45,6 +45,52 @@
       "revId": "f948e5e097b77e5319e7eb8e5432dd908f7726df",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89db4de3_ad098e26",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-09-19T08:33:22Z",
+      "side": 1,
+      "message": "put in the beginning.",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 4
+      },
+      "revId": "f948e5e097b77e5319e7eb8e5432dd908f7726df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bdb33ac3_e189edb2",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-09-19T08:33:22Z",
+      "side": 1,
+      "message": "align.\nsame for the rest.",
+      "range": {
+        "startLine": 218,
+        "startChar": 4,
+        "endLine": 218,
+        "endChar": 8
+      },
+      "revId": "f948e5e097b77e5319e7eb8e5432dd908f7726df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
