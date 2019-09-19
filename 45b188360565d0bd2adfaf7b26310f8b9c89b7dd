@@ -22,6 +22,30 @@
       "revId": "45b188360565d0bd2adfaf7b26310f8b9c89b7dd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8514a9a_c7bbccca",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_misc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000230
+      },
+      "writtenOn": "2019-09-19T13:36:13Z",
+      "side": 1,
+      "message": "Since the whole thing will get zeroed at the start, and assuming that it casts up to a uint32 then I think this way is okay",
+      "parentUuid": "75240019_7c22c2eb",
+      "range": {
+        "startLine": 124,
+        "startChar": 12,
+        "endLine": 124,
+        "endChar": 14
+      },
+      "revId": "45b188360565d0bd2adfaf7b26310f8b9c89b7dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
