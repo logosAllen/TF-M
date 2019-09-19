@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0e8275d9_d38b37f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-09-19T14:21:25Z",
+      "side": 1,
+      "message": "You are right, it seems to be more correct to decide on a per request basis. I moved the check, and rephrased the commit message",
+      "parentUuid": "a70f971e_a46d6b2b",
+      "range": {
+        "startLine": 7,
+        "startChar": 6,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "f948e5e097b77e5319e7eb8e5432dd908f7726df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "806eacf4_f76ed17d",
         "filename": "secure_fw/core/tfm_core.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-09-19T08:20:10Z",
       "side": 1,
       "message": "Now, this function only is used in the library model. So first, we should decide if need to add support in IPC mode. Secondly, I think this function can be moved to SPM folder.",
+      "range": {
+        "startLine": 212,
+        "startChar": 5,
+        "endLine": 212,
+        "endChar": 33
+      },
+      "revId": "f948e5e097b77e5319e7eb8e5432dd908f7726df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0deb1b0e_cf5ccbba",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-09-19T14:21:25Z",
+      "side": 1,
+      "message": "You are right, I\u0027ll remove the IPC model implementation.\n\nI\u0027m not sure about the reasons why this function have been put here, although it doesn\u0027t really belong to SPM as it is not actually \u0027managing\u0027 partitions (at least the current reset functionality). Either way, I wouldn\u0027t move it in this commit, as it would definitely be out of the scope.",
+      "parentUuid": "806eacf4_f76ed17d",
       "range": {
         "startLine": 212,
         "startChar": 5,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "61b2e9f6_c8d08689",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-09-19T14:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89db4de3_ad098e26",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 4
+      },
+      "revId": "f948e5e097b77e5319e7eb8e5432dd908f7726df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bdb33ac3_e189edb2",
         "filename": "secure_fw/core/tfm_core.c",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2019-09-19T08:33:22Z",
       "side": 1,
       "message": "align.\nsame for the rest.",
+      "range": {
+        "startLine": 218,
+        "startChar": 4,
+        "endLine": 218,
+        "endChar": 8
+      },
+      "revId": "f948e5e097b77e5319e7eb8e5432dd908f7726df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "140d3097_f8acbbe1",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-09-19T14:21:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdb33ac3_e189edb2",
       "range": {
         "startLine": 218,
         "startChar": 4,
