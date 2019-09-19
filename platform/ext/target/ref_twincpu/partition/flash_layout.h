@@ -111,14 +111,16 @@
  */
 #define SST_FLASH_AREA_ADDR  FLASH_SST_AREA_OFFSET
 #define SST_SECTOR_SIZE      FLASH_AREA_IMAGE_SECTOR_SIZE
-/* The sectors must be in consecutive memory location */
-#define SST_NBR_OF_SECTORS  (FLASH_SST_AREA_SIZE / SST_SECTOR_SIZE)
+/* Number of SST_SECTOR_SIZE per block */
+#define SST_SECTORS_PER_BLOCK   (0x1)
 /* Specifies the smallest flash programmable unit in bytes */
 #define SST_FLASH_PROGRAM_UNIT  0x1
 /* The maximum asset size to be stored in the SST area */
 #define SST_MAX_ASSET_SIZE      2048
 /* The maximum number of assets to be stored in the SST area */
 #define SST_NUM_ASSETS          10
+/* Dedicated flash area for SST */
+#define SST_FLASH_AREA_SIZE     FLASH_SST_AREA_SIZE
 
 /* NV Counters definitions */
 #define TFM_NV_COUNTERS_AREA_ADDR    FLASH_NV_COUNTERS_AREA_OFFSET
