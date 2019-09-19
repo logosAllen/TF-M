@@ -12,7 +12,17 @@
 #include "tfm_svc.h"
 #include "tfm_svcalls.h"
 
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+__STATIC_INLINE void tfm_psa_ipc_request_handler(const uint32_t svc_args[])
+{
+    (void)svc_args;
+
+    /* Should not recieve any request from ns-callable in multi-core topology */
+    TFM_ASSERT(false);
+}
+#else
 extern void tfm_psa_ipc_request_handler(const uint32_t svc_args[]);
+#endif
 
 uint32_t tfm_core_svc_handler(uint32_t *svc_args, uint32_t exc_return)
 {
