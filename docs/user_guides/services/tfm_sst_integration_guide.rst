@@ -179,15 +179,13 @@ Flash Interface
   The CMSIS flash interface **must** be implemented for each target based on
   its flash controller.
 
-The block size (``SST_SECTOR_SIZE``) and number of blocks
-(``SST_NBR_OF_SECTORS``) used by the secure storage area, are defined in
-``flash_layout.h`` located in ``platform/ext/target/<TARGET_NAME>/partition``.
-Those values **must** be defined in that header file based on flash
+The sector size (``SST_SECTOR_SIZE``), sectors per block
+(``SST_SECTORS_PER_BLOCK``) and flash area (``SST_FLASH_AREA_SIZE``)
+are used by the secure storage area. They **must** be defined in
+``platform/ext/target/<TARGET_NAME>/partition/flash_layout.h`` based on flash
 specifications and vendor specific considerations.
 It is also required to define the ``SST_FLASH_AREA_ADDR`` which defines the
-address of the first sector to be used as secure storage. The sectors reserved
-to be used as secure storage **must** be contiguous sectors starting at
-``SST_FLASH_AREA_ADDR``.
+address of the first sector to be used as secure storage.
 
 Cryptographic Interface
 =======================
@@ -235,9 +233,13 @@ The SST service requires the following platform definitions:
 
 - ``SST_FLASH_AREA_ADDR`` - Defines the flash address where the secure store
   area starts.
+- ``SST_FLASH_AREA_SIZE`` - Defines the dedicated flash area for secure
+  storage.
+- ``SST_FLASH_AREA_SECTOR_IMAGE_SIZE`` - Defines the sector size of the
+  flash hardware.
 - ``SST_SECTOR_SIZE`` - Defines the size of the flash sectors.
-- ``SST_NBR_OF_SECTORS`` - Defines the number of sectors available for the
-  secure area. The sectors must be consecutive.
+- ``SST_SECTORS_PER_BLOCK`` - Defines number of SST_SECTOR_SIZE to form
+  a SST_BLOCK_SIZE.
 - ``SST_FLASH_DEV_NAME`` - Specifies the flash device used by SST to store the
   data.
 - ``SST_FLASH_PROGRAM_UNIT`` - Defines the smallest flash programmable unit in
@@ -254,7 +256,8 @@ The SST service requires the following platform definitions:
 
 Target must provide a header file, called ``flash_layout.h``, which defines the
 information explained above. The defines must be named as they are specified
-above.
+above. The sectors reserved to be used as secure storage **must** be contiguous
+sectors starting at ``SST_FLASH_AREA_ADDR``.
 
 More information about the ``flash_layout.h`` content, not SST related, is
 available in :doc:`platform readme </platform/ext/readme>` along with other
