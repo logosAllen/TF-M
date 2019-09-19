@@ -159,7 +159,9 @@
  * address instead of the full memory address.
  */
 #define SST_FLASH_AREA_ADDR     FLASH_SST_AREA_OFFSET
-#define SST_SECTOR_SIZE         FLASH_AREA_IMAGE_SECTOR_SIZE
+/* Number of FLASH_AREA_IMAGE_SECTOR_SIZE per sector */
+#define SST_NBR_FAISS_PER_SECTOR    0x1
+#define SST_SECTOR_SIZE             (SST_NBR_FAISS_PER_SECTOR * FLASH_AREA_IMAGE_SECTOR_SIZE)
 /* The sectors must be in consecutive memory location */
 #define SST_NBR_OF_SECTORS      (FLASH_SST_AREA_SIZE / SST_SECTOR_SIZE)
 /* Specifies the smallest flash programmable unit in bytes */
