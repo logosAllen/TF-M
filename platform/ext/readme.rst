@@ -151,6 +151,10 @@ The SST service requires the following definitions:
 
 - ``SST_FLASH_AREA_ADDR`` - Defines the flash area address where the secure
   store area starts.
+- ``SST_FLASH_AREA_SECTOR_IMAGE_SIZE`` - Defines the sector size of the
+  flash hardware.
+- ``SST_NBR_FAISS_PER_BLOCK`` - Defines number of
+  SST_FLASH_AREA_SECTOR_IMAGE_SIZE to form a SST_SECTOR_SIZE.
 - ``SST_SECTOR_SIZE`` - Defines the size of the flash sectors.
 - ``SST_NBR_OF_SECTORS`` - Defines the number of sectors available for the
   secure area.
