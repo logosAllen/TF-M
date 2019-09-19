@@ -22,6 +22,30 @@
       "revId": "89659fa496d63c2acb60028c0aba40e3b2a38789",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "daf06638_6304a0f7",
+        "filename": "secure_fw/services/initial_attestation/CMakeLists.inc",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-09-19T14:51:02Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "29c45570_1ffb7244",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 78
+      },
+      "revId": "89659fa496d63c2acb60028c0aba40e3b2a38789",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
