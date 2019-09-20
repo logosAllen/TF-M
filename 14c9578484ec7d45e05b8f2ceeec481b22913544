@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a652bbe2_32dbb526",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_misc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-09-20T13:15:07Z",
+      "side": 1,
+      "message": "I modified it to boot_add_uint32_overflow_check()  for me the _p suffix was a bit strange.",
+      "parentUuid": "8bc65795_01ec59a4",
+      "range": {
+        "startLine": 700,
+        "startChar": 0,
+        "endLine": 700,
+        "endChar": 27
+      },
+      "revId": "14c9578484ec7d45e05b8f2ceeec481b22913544",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cbd5f36_6877d58f",
         "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_priv.h",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-09-20T07:34:59Z",
       "side": 1,
       "message": "I am not sure about the interest of such a macro. If it is a common scheme of the project then ok otherwise, I\u0027d do it without it. Without it to understand the code you just need to understand what the function boot_uint32_add_bound_check90 is doing. With the macro, you also have to understand what the macro is doing.",
+      "range": {
+        "startLine": 235,
+        "startChar": 8,
+        "endLine": 235,
+        "endChar": 38
+      },
+      "revId": "14c9578484ec7d45e05b8f2ceeec481b22913544",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c7a8bd64_94eb8473",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_priv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-09-20T13:15:07Z",
+      "side": 1,
+      "message": "The intention is to have more concise C code, where the same pattern would be repeated.\n\nThere are macros in mcuboot I think due to similar reason (i.e: BOOT_*).",
+      "parentUuid": "1cbd5f36_6877d58f",
       "range": {
         "startLine": 235,
         "startChar": 8,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c849c72b_462b3f7e",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_priv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-09-20T13:15:07Z",
+      "side": 1,
+      "message": "Added",
+      "parentUuid": "d2cb5d4d_e1f8bc3b",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 3
+      },
+      "revId": "14c9578484ec7d45e05b8f2ceeec481b22913544",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ccf586c7_4dcb9eed",
         "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2019-09-18T14:30:13Z",
       "side": 1,
       "message": "This check could be moved outside the while, and \u0027load_address + end\u0027 could be checked for overflow",
+      "range": {
+        "startLine": 222,
+        "startChar": 8,
+        "endLine": 222,
+        "endChar": 62
+      },
+      "revId": "14c9578484ec7d45e05b8f2ceeec481b22913544",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a53ebef_e067aab5",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-09-20T13:15:07Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "ccf586c7_4dcb9eed",
       "range": {
         "startLine": 222,
         "startChar": 8,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "98d76828_1b02db78",
+        "filename": "bl2/ext/mcuboot/bootutil/src/loader.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-09-20T13:15:07Z",
+      "side": 1,
+      "message": "I introduced a new flag in the boot_data structure which indicates the result of image header validity check. \nIn some cases I removed the IMAGE_MAGIC check, because the  check happens after the image signature validation, which implies that image has a valid header. In other cases I turned the IMAGE_MAGIC check to check the value of is_hdr_valid flag.",
+      "parentUuid": "66aabb1c_bd2ccf2d",
+      "range": {
+        "startLine": 170,
+        "startChar": 8,
+        "endLine": 170,
+        "endChar": 36
+      },
+      "revId": "14c9578484ec7d45e05b8f2ceeec481b22913544",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a7f30ed_d1b40eb0",
         "filename": "bl2/ext/mcuboot/bootutil/src/loader.c",
         "patchSetId": 1
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "6fefab70_28be9fc5",
+        "filename": "bl2/ext/mcuboot/bootutil/src/loader.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-09-20T13:15:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a7f30ed_d1b40eb0",
+      "range": {
+        "startLine": 177,
+        "startChar": 4,
+        "endLine": 177,
+        "endChar": 46
+      },
+      "revId": "14c9578484ec7d45e05b8f2ceeec481b22913544",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ec6f4e2_b92496f6",
         "filename": "bl2/src/boot_record.c",
         "patchSetId": 1
@@ -151,6 +295,30 @@
       "writtenOn": "2019-09-20T07:34:59Z",
       "side": 1,
       "message": "I think the idea of introducing functions to check addition overflows is to code those tricky checks only once to avoid mistakes. Thus here, what about to rather define a boot_uint16_add_overflow_p() function and use it. With uint32_t, uint16_t and size_t types we should cover most of our needs.",
+      "range": {
+        "startLine": 319,
+        "startChar": 8,
+        "endLine": 319,
+        "endChar": 70
+      },
+      "revId": "14c9578484ec7d45e05b8f2ceeec481b22913544",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e9a8778d_76b2196c",
+        "filename": "bl2/src/boot_record.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-09-20T13:15:07Z",
+      "side": 1,
+      "message": "Ok. \nI added a function to check uint16 overflow and replaced the code with that one.",
+      "parentUuid": "4ec6f4e2_b92496f6",
       "range": {
         "startLine": 319,
         "startChar": 8,
