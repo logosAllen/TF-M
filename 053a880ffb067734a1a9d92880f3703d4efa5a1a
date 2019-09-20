@@ -42,6 +42,48 @@
     },
     {
       "key": {
+        "uuid": "6b973074_3f6c2b44",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-09-20T17:24:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eddb7a72_c65954c0",
+      "range": {
+        "startLine": 12,
+        "startChar": 18,
+        "endLine": 12,
+        "endChar": 28
+      },
+      "revId": "053a880ffb067734a1a9d92880f3703d4efa5a1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad3724ff_f7463134",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-09-20T17:24:10Z",
+      "side": 1,
+      "message": "We\u0027ve discussed this. Implementing this shared memory on the non-secure side means:\n- Shared variables would need to be statically allocated by SPE in this region at hardcoded addresses\n- We\u0027d need to modify PDL driver code, which we were trying to avoid for keeping easily upgradable.\n\nThe proposed region is the data that belongs to SPE and sits within S_DATA area, but is public.",
+      "parentUuid": "6d0e313d_f8a2489a",
+      "revId": "053a880ffb067734a1a9d92880f3703d4efa5a1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46ff97e7_069cb62a",
         "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
         "patchSetId": 3
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "66cb2390_045cdc0b",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 3
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-09-20T17:24:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "46ff97e7_069cb62a",
+      "range": {
+        "startLine": 314,
+        "startChar": 7,
+        "endLine": 314,
+        "endChar": 61
+      },
+      "revId": "053a880ffb067734a1a9d92880f3703d4efa5a1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2904f5e0_4a7ce322",
         "filename": "platform/ext/common/gcc/tfm_common_s.ld.template",
         "patchSetId": 3
@@ -79,6 +145,24 @@
       "revId": "053a880ffb067734a1a9d92880f3703d4efa5a1a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c83d7bba_02632697",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld.template",
+        "patchSetId": 3
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-09-20T17:24:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2904f5e0_4a7ce322",
+      "revId": "053a880ffb067734a1a9d92880f3703d4efa5a1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
