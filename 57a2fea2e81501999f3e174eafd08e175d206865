@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f08ac474_8b8948a1",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 12
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-09-20T07:10:42Z",
+      "side": 1,
+      "message": "This is a standalone line not in the bullets.",
+      "parentUuid": "d7b81192_c4422221",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 2
+      },
+      "revId": "57a2fea2e81501999f3e174eafd08e175d206865",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92ee10d1_de89c675",
         "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
         "patchSetId": 12
@@ -36,6 +60,30 @@
       "writtenOn": "2019-09-20T05:45:06Z",
       "side": 1,
       "message": "what about this:\nIt needs to consider the invalid pointer check during the compare execution, which will cause a caller panic.",
+      "range": {
+        "startLine": 92,
+        "startChar": 31,
+        "endLine": 93,
+        "endChar": 79
+      },
+      "revId": "57a2fea2e81501999f3e174eafd08e175d206865",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "419f388c_b46945d1",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 12
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-09-20T07:10:42Z",
+      "side": 1,
+      "message": "Because of SPRTL is proposed by TFM not FF, so I applied a loose solution here (can panic not must panic). Let\u0027s make it strict here then as your proposal.",
+      "parentUuid": "92ee10d1_de89c675",
       "range": {
         "startLine": 92,
         "startChar": 31,
@@ -151,6 +199,30 @@
       "writtenOn": "2019-09-20T05:45:06Z",
       "side": 1,
       "message": "2 more blanks are needed before it.",
+      "range": {
+        "startLine": 123,
+        "startChar": 6,
+        "endLine": 123,
+        "endChar": 28
+      },
+      "revId": "57a2fea2e81501999f3e174eafd08e175d206865",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cdf8fdc_19989e98",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 12
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-09-20T07:10:42Z",
+      "side": 1,
+      "message": "pseudo code in a restructed format is not that strict.",
+      "parentUuid": "2b72fa39_dfb80615",
       "range": {
         "startLine": 123,
         "startChar": 6,
