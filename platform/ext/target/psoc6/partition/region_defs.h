@@ -20,7 +20,9 @@
 #include "flash_layout.h"
 
 #define TOTAL_ROM_SIZE FLASH_TOTAL_SIZE
-#define TOTAL_RAM_SIZE (0x00048000) /* CY_SRAM0_SIZE */
+/* 2KB of RAM (at the end of the SRAM) are reserved for system use. Using
+ * this memory region for other purposes will lead to unexpected behavior.*/
+#define TOTAL_RAM_SIZE (0x00047800) /* CY_SRAM0_SIZE - 2KB*/
 
 #define BL2_HEAP_SIZE           0x0001000
 #define BL2_MSP_STACK_SIZE      0x0001000
