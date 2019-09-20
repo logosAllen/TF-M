@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "6d0e313d_f8a2489a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-20T06:51:04Z",
+      "side": 1,
+      "message": "It is a bit confusing according to commit message and actual implementation.\nIn the commit, the shared memory is specified in Secure Data area. Thus conceptually, everything inside this shared memory should be considered as SECURE, which should not be shared with Non-secure side. It doesn\u0027t make sense to require that \"SPE should not put any secure or privilaged data in this region.\".\nI\u0027d suggest to mark this shared memory as non-secure and implement it in non-secure files.",
+      "revId": "053a880ffb067734a1a9d92880f3703d4efa5a1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2904f5e0_4a7ce322",
         "filename": "platform/ext/common/gcc/tfm_common_s.ld.template",
         "patchSetId": 3
