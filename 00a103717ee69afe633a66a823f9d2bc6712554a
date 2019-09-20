@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43fea062_cdef3a25",
+        "filename": "platform/ext/target/psoc6/partition/region_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-09-20T16:25:30Z",
+      "side": 1,
+      "message": "I don\u0027t think the shared memory can be considered \"secure data\".",
+      "range": {
+        "startLine": 130,
+        "startChar": 40,
+        "endLine": 130,
+        "endChar": 63
+      },
+      "revId": "00a103717ee69afe633a66a823f9d2bc6712554a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
