@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "43b08d16_39fbd52a",
+        "filename": "secure_fw/core/secure_utilities.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-09-20T07:18:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30f6ca41_100e1892",
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3c702640_375003e2",
         "filename": "secure_fw/core/secure_utilities.h",
         "patchSetId": 3
@@ -30,6 +48,30 @@
       "writtenOn": "2019-08-01T07:13:35Z",
       "side": 1,
       "message": "It concerns me a lot that how we prevent stack overflow attack.",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 29
+      },
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ca44222_7a626449",
+        "filename": "secure_fw/core/secure_utilities.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-09-20T07:18:47Z",
+      "side": 1,
+      "message": "will consider it in the future since will modify some structure to ensure the absolute secure.",
+      "parentUuid": "3c702640_375003e2",
       "range": {
         "startLine": 38,
         "startChar": 12,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "d6c5c501_e638d363",
+        "filename": "secure_fw/core/secure_utilities.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-09-20T07:18:47Z",
+      "side": 1,
+      "message": "tried, but some build errors since MSG is variable for function tfm_core_log_puts.",
+      "parentUuid": "fe9dcb65_8b35981d",
+      "range": {
+        "startLine": 37,
+        "startChar": 12,
+        "endLine": 39,
+        "endChar": 38
+      },
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a00eb34_5154c235",
         "filename": "secure_fw/core/secure_utilities.h",
         "patchSetId": 3
@@ -76,6 +142,24 @@
       "writtenOn": "2019-08-01T07:13:35Z",
       "side": 1,
       "message": "Why keep two identical copies?",
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "021dbf70_c816a737",
+        "filename": "secure_fw/core/secure_utilities.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-09-20T07:18:47Z",
+      "side": 1,
+      "message": "we will refine the log message logic in the next stage. For this patch, only replace the printf with core log function.",
+      "parentUuid": "5a00eb34_5154c235",
       "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -176,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "bce0841c_e9277f7a",
+        "filename": "secure_fw/core/secure_utilities.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-09-20T07:18:47Z",
+      "side": 1,
+      "message": "not SEC_HDLR_STR, need to define another macro.",
+      "parentUuid": "da6b1282_3c9b8f87",
+      "range": {
+        "startLine": 54,
+        "startChar": 41,
+        "endLine": 54,
+        "endChar": 53
+      },
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "059252ed_5afbbb7d",
         "filename": "secure_fw/core/secure_utilities.h",
         "patchSetId": 3
@@ -187,6 +295,30 @@
       "writtenOn": "2019-09-20T02:03:39Z",
       "side": 1,
       "message": "I was thinking if this ifdef could be merged with one at line 34?",
+      "range": {
+        "startLine": 59,
+        "startChar": 7,
+        "endLine": 59,
+        "endChar": 21
+      },
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5f50909_3e3aeb0b",
+        "filename": "secure_fw/core/secure_utilities.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-09-20T07:18:47Z",
+      "side": 1,
+      "message": "I think put it here is okay. other situations for TFM_CORE_DEBUG are for the same macros. like:\n#ifdef TFM_CORE_DEBUG\n#define LOG_MSG_HDLR(MSG) xxxx\n#else\n#define LOG_MSG_HDLR(MSG) xxxx\n#endif\n\nTFM_LVL_MSG macro is special, it has no !TFM_CORE_DEBUG situation.",
+      "parentUuid": "059252ed_5afbbb7d",
       "range": {
         "startLine": 59,
         "startChar": 7,
@@ -269,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "58b54ed9_c42e1609",
+        "filename": "secure_fw/core/tfm_core_log.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-09-20T07:18:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf712253_745f643a",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 19
+      },
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a089767_484f7bcb",
         "filename": "secure_fw/core/tfm_core_log.c",
         "patchSetId": 3
@@ -286,6 +442,24 @@
     },
     {
       "key": {
+        "uuid": "93f46a74_471d8d82",
+        "filename": "secure_fw/core/tfm_core_log.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-09-20T07:18:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a089767_484f7bcb",
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "430c2df3_e59b1576",
         "filename": "secure_fw/core/tfm_core_log.c",
         "patchSetId": 3
@@ -297,6 +471,30 @@
       "writtenOn": "2019-08-01T07:50:46Z",
       "side": 1,
       "message": "what about using a do-while loop? Then we do not need variable \u0027pos\u0027 anymore.\nIf so, it should be noted that when num is 0, the output will be \u00270\u0027 not \u002700000000\u0027.\n\ndo {\n    UART_PUTC(HEX_DIGITS[(num \u0026 0xF0000000) \u003e\u003e 28]);\n    num \u003c\u003c\u003d 4;\n} while (num);",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 46
+      },
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fb19c4e_bc4a87b3",
+        "filename": "secure_fw/core/tfm_core_log.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-09-20T07:18:47Z",
+      "side": 1,
+      "message": "need 8 bit align here, also for 0. but also good advice!",
+      "parentUuid": "430c2df3_e59b1576",
       "range": {
         "startLine": 55,
         "startChar": 4,
@@ -379,6 +577,30 @@
     },
     {
       "key": {
+        "uuid": "afeba34e_d4b96d17",
+        "filename": "secure_fw/core/tfm_core_log.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-09-20T07:18:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9df92b48_fc1edf0e",
+      "range": {
+        "startLine": 16,
+        "startChar": 32,
+        "endLine": 16,
+        "endChar": 53
+      },
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "425da4cb_d95683e7",
         "filename": "secure_fw/core/tfm_core_log.h",
         "patchSetId": 3
@@ -390,6 +612,30 @@
       "writtenOn": "2019-08-01T07:13:35Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 34,
+        "startChar": 32,
+        "endLine": 34,
+        "endChar": 53
+      },
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b4dea2a_f65dc2de",
+        "filename": "secure_fw/core/tfm_core_log.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-09-20T07:18:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "425da4cb_d95683e7",
       "range": {
         "startLine": 34,
         "startChar": 32,
@@ -419,6 +665,24 @@
     },
     {
       "key": {
+        "uuid": "9190e92a_5af49e16",
+        "filename": "secure_fw/core/tfm_core_log.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-09-20T07:18:47Z",
+      "side": 1,
+      "message": "I think it doesn\u0027t matter whether include \u0027\\0\u0027, and it won\u0027t cause any accessing over the border.",
+      "parentUuid": "7a4460d0_2d153be0",
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1b3f9b23_f6a6dcd9",
         "filename": "secure_fw/core/tfm_core_log.h",
         "patchSetId": 3
@@ -442,6 +706,30 @@
     },
     {
       "key": {
+        "uuid": "f82c8157_2f421ea8",
+        "filename": "secure_fw/core/tfm_core_log.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-09-20T07:18:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b3f9b23_f6a6dcd9",
+      "range": {
+        "startLine": 42,
+        "startChar": 10,
+        "endLine": 42,
+        "endChar": 14
+      },
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "347ddd66_adb0c8bb",
         "filename": "secure_fw/core/tfm_core_log.h",
         "patchSetId": 3
@@ -453,6 +741,30 @@
       "writtenOn": "2019-08-01T07:13:35Z",
       "side": 1,
       "message": "It could be more clear to highlight that the original `num` should be HEX.",
+      "range": {
+        "startLine": 44,
+        "startChar": 32,
+        "endLine": 44,
+        "endChar": 39
+      },
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87379e8a_828be715",
+        "filename": "secure_fw/core/tfm_core_log.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-09-20T07:18:47Z",
+      "side": 1,
+      "message": "the original num doesn\u0027t must be HEX, we just print out the num as hex format here.",
+      "parentUuid": "347ddd66_adb0c8bb",
       "range": {
         "startLine": 44,
         "startChar": 32,
