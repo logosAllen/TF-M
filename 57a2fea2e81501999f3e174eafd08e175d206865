@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7b81192_c4422221",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 12
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-09-20T05:45:06Z",
+      "side": 1,
+      "message": "Is there need a \u0027-\u0027 to align with above.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 2
+      },
+      "revId": "57a2fea2e81501999f3e174eafd08e175d206865",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "92ee10d1_de89c675",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 12
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-09-20T05:45:06Z",
+      "side": 1,
+      "message": "what about this:\nIt needs to consider the invalid pointer check during the compare execution, which will cause a caller panic.",
+      "range": {
+        "startLine": 92,
+        "startChar": 31,
+        "endLine": 93,
+        "endChar": 79
+      },
+      "revId": "57a2fea2e81501999f3e174eafd08e175d206865",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b86178f3_a3863d39",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 12
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-09-20T05:45:06Z",
+      "side": 1,
+      "message": ", and",
+      "range": {
+        "startLine": 107,
+        "startChar": 40,
+        "endLine": 107,
+        "endChar": 44
+      },
+      "revId": "57a2fea2e81501999f3e174eafd08e175d206865",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0abe2c7_b65be1b5",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 12
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-09-20T05:45:06Z",
+      "side": 1,
+      "message": "According to the SPEC file name, it should be PSA Storage API",
+      "range": {
+        "startLine": 107,
+        "startChar": 18,
+        "endLine": 107,
+        "endChar": 40
+      },
+      "revId": "57a2fea2e81501999f3e174eafd08e175d206865",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3449b44f_fcc0a7eb",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 12
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-09-20T05:45:06Z",
+      "side": 1,
+      "message": "What about like this?\nThose APIs have a large amount and they are the main part for SPRTL.",
+      "range": {
+        "startLine": 108,
+        "startChar": 32,
+        "endLine": 109,
+        "endChar": 19
+      },
+      "revId": "57a2fea2e81501999f3e174eafd08e175d206865",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85c84226_c87ed5d0",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 12
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-09-20T05:45:06Z",
+      "side": 1,
+      "message": "Add {} after it.",
+      "range": {
+        "startLine": 122,
+        "startChar": 30,
+        "endLine": 122,
+        "endChar": 31
+      },
+      "revId": "57a2fea2e81501999f3e174eafd08e175d206865",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b72fa39_dfb80615",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 12
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-09-20T05:45:06Z",
+      "side": 1,
+      "message": "2 more blanks are needed before it.",
+      "range": {
+        "startLine": 123,
+        "startChar": 6,
+        "endLine": 123,
+        "endChar": 28
+      },
+      "revId": "57a2fea2e81501999f3e174eafd08e175d206865",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eddebe19_26871db0",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 12
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-09-20T05:45:06Z",
+      "side": 1,
+      "message": "It can use \".. Note::\" here.",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 6
+      },
+      "revId": "57a2fea2e81501999f3e174eafd08e175d206865",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "23559c36_3d8ea22a",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 12
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-09-20T05:45:06Z",
+      "side": 1,
+      "message": "I think it is better to add only before it.",
+      "range": {
+        "startLine": 152,
+        "startChar": 29,
+        "endLine": 152,
+        "endChar": 60
+      },
+      "revId": "57a2fea2e81501999f3e174eafd08e175d206865",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
