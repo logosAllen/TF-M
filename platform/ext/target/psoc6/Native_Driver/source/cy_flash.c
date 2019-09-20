@@ -30,7 +30,6 @@
 #include "cy_ipc_pipe.h"
 #include "cy_device.h"
 
-
 /***************************************
 * Data Structure definitions
 ***************************************/
@@ -326,6 +325,7 @@ static volatile cy_stc_flash_context_t flashContext;
 void Cy_Flash_Init(void)
 {
     #if !defined(CY_FLASH_RWW_DRV_SUPPORT_DISABLED)    
+        CY_SECTION(".cy_sharedmem")
         CY_ALIGN(4) static cy_stc_flash_notify_t ipcWaitMessageStc;
         
         Cy_Flash_InitExt(&ipcWaitMessageStc);
