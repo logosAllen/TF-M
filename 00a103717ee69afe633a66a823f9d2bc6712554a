@@ -22,6 +22,30 @@
       "revId": "00a103717ee69afe633a66a823f9d2bc6712554a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f0ad3ed_1a085ab7",
+        "filename": "platform/ext/target/psoc6/partition/region_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-09-20T16:53:08Z",
+      "side": 1,
+      "message": "As I understand S_ prefix, it is \"secure side\" data. In other words, this is data allocated for SPE core.\nMoving S_RAM_SHAREDMEM outside of S_DATA would make all calculations and definitions way more complicated. For example NS_DATA would need to take S_RAM_SHAREDMEM in account, as well as many SMPU calculations... resulting in a way less lightweight changes.",
+      "parentUuid": "43fea062_cdef3a25",
+      "range": {
+        "startLine": 130,
+        "startChar": 40,
+        "endLine": 130,
+        "endChar": 63
+      },
+      "revId": "00a103717ee69afe633a66a823f9d2bc6712554a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
