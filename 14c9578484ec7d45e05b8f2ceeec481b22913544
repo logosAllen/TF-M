@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "ba69ac56_f5482348",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_misc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2019-09-20T14:13:30Z",
+      "side": 1,
+      "message": "I\u0027d say that _p in the GCC builtin functions stands for \"probe\" as the addition in not actually done. The function just probes/checks if the addition would overflow. But _check is fine by me.",
+      "parentUuid": "a652bbe2_32dbb526",
+      "range": {
+        "startLine": 700,
+        "startChar": 0,
+        "endLine": 700,
+        "endChar": 27
+      },
+      "revId": "14c9578484ec7d45e05b8f2ceeec481b22913544",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cbd5f36_6877d58f",
         "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_priv.h",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "The intention is to have more concise C code, where the same pattern would be repeated.\n\nThere are macros in mcuboot I think due to similar reason (i.e: BOOT_*).",
       "parentUuid": "1cbd5f36_6877d58f",
+      "range": {
+        "startLine": 235,
+        "startChar": 8,
+        "endLine": 235,
+        "endChar": 38
+      },
+      "revId": "14c9578484ec7d45e05b8f2ceeec481b22913544",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1f8d356_21841ac8",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_priv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2019-09-20T14:13:30Z",
+      "side": 1,
+      "message": "I agree this is more concise but I don\u0027t think that being concise is a goal in itself. The goal to me is for the code to be easy to read and this does not go in that direction IMHO: two symbols almost identical doing different things instead of one.",
+      "parentUuid": "c7a8bd64_94eb8473",
       "range": {
         "startLine": 235,
         "startChar": 8,
