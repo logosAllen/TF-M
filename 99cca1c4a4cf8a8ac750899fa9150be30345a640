@@ -105,6 +105,30 @@
     },
     {
       "key": {
+        "uuid": "c3ec8601_f287a663",
+        "filename": "secure_fw/core/secure_utilities.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-09-20T02:03:39Z",
+      "side": 1,
+      "message": "There is no strlen available at current, and there is no reason to add this function -- the debug log is removed in final shipbuilding and in debug mode this function is get called with a very clear intention - if the developer does not input a string as a parameter it would be a disgrace.",
+      "parentUuid": "cf54c137_25fdc0d3",
+      "range": {
+        "startLine": 53,
+        "startChar": 42,
+        "endLine": 53,
+        "endChar": 62
+      },
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "04edaf0b_cd4eed8a",
         "filename": "secure_fw/core/secure_utilities.h",
         "patchSetId": 3
@@ -128,6 +152,53 @@
     },
     {
       "key": {
+        "uuid": "da6b1282_3c9b8f87",
+        "filename": "secure_fw/core/secure_utilities.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-09-20T02:03:39Z",
+      "side": 1,
+      "message": "SEC_HDLR_STR",
+      "parentUuid": "04edaf0b_cd4eed8a",
+      "range": {
+        "startLine": 54,
+        "startChar": 41,
+        "endLine": 54,
+        "endChar": 53
+      },
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "059252ed_5afbbb7d",
+        "filename": "secure_fw/core/secure_utilities.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-09-20T02:03:39Z",
+      "side": 1,
+      "message": "I was thinking if this ifdef could be merged with one at line 34?",
+      "range": {
+        "startLine": 59,
+        "startChar": 7,
+        "endLine": 59,
+        "endChar": 21
+      },
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b9b480ff_a552b7c7",
         "filename": "secure_fw/core/secure_utilities.h",
         "patchSetId": 3
@@ -139,6 +210,30 @@
       "writtenOn": "2019-08-01T07:13:35Z",
       "side": 1,
       "message": "1. May I know why keep two identical code here?\n2. Why not just #define ERROR_MSG(MSG)   LOG_MSG_HDLR(MSG) ?\n   It looks exactly the same as `LOG_MSG_HDLR(MSG)`.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 19
+      },
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "954d0c3e_ae6573eb",
+        "filename": "secure_fw/core/secure_utilities.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-09-20T02:03:39Z",
+      "side": 1,
+      "message": "A straightforward inherit caused this un-comfortable conversion. Let\u0027s try to refine it.",
+      "parentUuid": "b9b480ff_a552b7c7",
       "range": {
         "startLine": 83,
         "startChar": 0,
@@ -225,6 +320,30 @@
       "writtenOn": "2019-08-01T07:13:35Z",
       "side": 1,
       "message": "Prefix `0x` should be dumped at first.",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 17
+      },
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f61da94e_1323da0b",
+        "filename": "secure_fw/core/tfm_core_log.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-09-20T02:03:39Z",
+      "side": 1,
+      "message": "Let user define if they need a 0x. In exception dump case we dont need 0x:\n\naaaaaaa bbbbbb cccccc ddddddd\neeeeeee ffffff 1111111 2222222",
+      "parentUuid": "91564476_dd076aba",
       "range": {
         "startLine": 56,
         "startChar": 8,
