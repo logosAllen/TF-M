@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "8bc65795_01ec59a4",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_misc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2019-09-20T07:34:59Z",
+      "side": 1,
+      "message": "The name is a bit confusing to me as the function returns 1 if out of bound. What about to follow the naming scheme used by the compiler toolchains, see https://gcc.gnu.org/onlinedocs/gcc/Integer-Overflow-Builtins.html. Thus here is would be something like boot_uint32_add_overflow_p() or boot_add_uint32_overflow_p(), returning true/1 when the addition would overflow.",
+      "range": {
+        "startLine": 700,
+        "startChar": 0,
+        "endLine": 700,
+        "endChar": 27
+      },
+      "revId": "14c9578484ec7d45e05b8f2ceeec481b22913544",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cbd5f36_6877d58f",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_priv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2019-09-20T07:34:59Z",
+      "side": 1,
+      "message": "I am not sure about the interest of such a macro. If it is a common scheme of the project then ok otherwise, I\u0027d do it without it. Without it to understand the code you just need to understand what the function boot_uint32_add_bound_check90 is doing. With the macro, you also have to understand what the macro is doing.",
+      "range": {
+        "startLine": 235,
+        "startChar": 8,
+        "endLine": 235,
+        "endChar": 38
+      },
+      "revId": "14c9578484ec7d45e05b8f2ceeec481b22913544",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2cb5d4d_e1f8bc3b",
         "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_priv.h",
         "patchSetId": 1
@@ -87,6 +133,29 @@
         "startChar": 4,
         "endLine": 177,
         "endChar": 46
+      },
+      "revId": "14c9578484ec7d45e05b8f2ceeec481b22913544",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ec6f4e2_b92496f6",
+        "filename": "bl2/src/boot_record.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2019-09-20T07:34:59Z",
+      "side": 1,
+      "message": "I think the idea of introducing functions to check addition overflows is to code those tricky checks only once to avoid mistakes. Thus here, what about to rather define a boot_uint16_add_overflow_p() function and use it. With uint32_t, uint16_t and size_t types we should cover most of our needs.",
+      "range": {
+        "startLine": 319,
+        "startChar": 8,
+        "endLine": 319,
+        "endChar": 70
       },
       "revId": "14c9578484ec7d45e05b8f2ceeec481b22913544",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
