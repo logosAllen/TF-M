@@ -22,6 +22,53 @@
       "revId": "dd126b8d306c657d9f8983b2f7cec996e2ff2356",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73f13735_428426dd",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-09-20T17:29:52Z",
+      "side": 1,
+      "message": "Yes, it was introduced by this change: https://git.trustedfirmware.org/trusted-firmware-m.git/commit/platform/ext/common/armclang/tfm_common_s.sct?id\u003dfd4b4ecec41172aa05ff68f2f2631aa76066a785\n\nHowever, it causes conflict with RAM CODE area (wildcard * puts everything in ER_TFM_CODE).",
+      "parentUuid": "b6e702b5_09f2c30d",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 12
+      },
+      "revId": "dd126b8d306c657d9f8983b2f7cec996e2ff2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb37c914_a6c1605c",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 10
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-09-20T17:29:52Z",
+      "side": 1,
+      "message": "David, in your rebasing patches you didn\u0027t update this .ANY to \"*\". May I know why?",
+      "range": {
+        "startLine": 299,
+        "startChar": 8,
+        "endLine": 299,
+        "endChar": 12
+      },
+      "revId": "dd126b8d306c657d9f8983b2f7cec996e2ff2356",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
