@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "e81d3e63_456a6bbd",
+        "filename": "platform/ext/target/psoc6/partition/region_defs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-09-20T16:55:15Z",
+      "side": 1,
+      "message": "Probably makes sense to flag the region reserved by romboot here.",
+      "range": {
+        "startLine": 77,
+        "startChar": 3,
+        "endLine": 77,
+        "endChar": 25
+      },
+      "revId": "188b2454ec33eff8e02629fe2079d0d9fa0cbcd3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8905475c_244cb1dd",
         "filename": "platform/ext/target/psoc6/smpu_config.h",
         "patchSetId": 5
@@ -13,6 +36,30 @@
       "writtenOn": "2019-09-20T06:25:36Z",
       "side": 1,
       "message": "May I suggest to rephrase this note? It seems like the 4KB is independent to 96KB SMPU11 region?",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 54
+      },
+      "revId": "188b2454ec33eff8e02629fe2079d0d9fa0cbcd3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42d19483_63fe0065",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-09-20T16:55:15Z",
+      "side": 1,
+      "message": "Agreed. You could maybe say that it corresponds to subregion 4 of SMPU 10.",
+      "parentUuid": "8905475c_244cb1dd",
       "range": {
         "startLine": 210,
         "startChar": 0,
