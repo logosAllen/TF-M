@@ -245,10 +245,12 @@
 #error "S_DATA_PRIV_START overlaps with unprivileged data section"
 #endif
 
-/* SMPUs 9, 10, 11 should cover the whole secure data area in the RAM */
+/* SMPUs 9, 10, 11 should cover the whole secure data area in the RAM
+ * minus shared mem area */
 #if S_DATA_SIZE != (REGIONSIZE_TO_BYTES(SMPU9_REGIONSIZE) + \
                     3*REGIONSIZE_TO_BYTES(SMPU10_REGIONSIZE)/8 + \
-                    REGIONSIZE_TO_BYTES(SMPU11_REGIONSIZE) )
+                    REGIONSIZE_TO_BYTES(SMPU11_REGIONSIZE) + \
+                    S_RAM_SHAREDMEM_SIZE )
 #error "Flash layout has changed - SMPU9/SMPU10 config needs updating"
 #endif
 
