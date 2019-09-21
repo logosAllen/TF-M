@@ -620,6 +620,30 @@
     },
     {
       "key": {
+        "uuid": "8b11e178_380e62c4",
+        "filename": "secure_fw/core/tfm_core_log.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-09-21T03:50:29Z",
+      "side": 1,
+      "message": "Depends on the context.\nThe intention of this design is for some cases like hexdump things with a trim list, and if user wants to use a 0x they can add a string 0x before printing.\n\nBut...your idea is reasonable, let\u0027s add a \u00270x\u0027 even my OCD keeps glitching.",
+      "parentUuid": "3b6e7248_ca17bb0c",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 17
+      },
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9df92b48_fc1edf0e",
         "filename": "secure_fw/core/tfm_core_log.h",
         "patchSetId": 3
