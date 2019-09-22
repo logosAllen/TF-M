@@ -35,7 +35,7 @@ enum shared_memory_err_t {
 /*!
  * \enum boot_status_err_t
  *
- * \brief Return values for saving boot status information to shared memory are
+ * \brief Return values for saving boot status information to shared memory area
  */
 enum boot_status_err_t {
     BOOT_STATUS_OK,
@@ -71,6 +71,25 @@ boot_add_data_to_shared_area(uint8_t        major_type,
  */
 enum boot_status_err_t
 boot_save_boot_status(uint8_t sw_module,
+                      const struct image_header *hdr,
+                      const struct flash_area *fap);
+
+/*!
+ * \brief Copy an image's all boot status information from the image manifest
+ *        to the shared data area between bootloader and runtime SW
+ *
+ * Read an image's boot status information from the boot record TLV in the
+ * image manifest and update it with the hash of the image (read from the
+ * SHA256 TLV) and then write it to the shared data area.
+ *
+ * \param[in]  sw_module  Identifier of the SW component
+ * \param[in]  hdr        Pointer to the image header stored in RAM
+ * \param[in]  fap        Pointer to the flash area where image is stored
+ *
+ * \return Returns error code as specified in \ref boot_status_err_t
+ */
+enum boot_status_err_t
+boot_copy_boot_record(uint8_t sw_module,
                       const struct image_header *hdr,
                       const struct flash_area *fap);
 
