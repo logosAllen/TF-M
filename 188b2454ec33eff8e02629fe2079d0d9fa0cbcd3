@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "13f03cfe_4cd7f032",
+        "filename": "platform/ext/target/psoc6/partition/region_defs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-09-23T16:30:28Z",
+      "side": 1,
+      "message": "Right. I\u0027ll update https://review.trustedfirmware.org/c/trusted-firmware-m/+/1994.",
+      "parentUuid": "e81d3e63_456a6bbd",
+      "range": {
+        "startLine": 77,
+        "startChar": 3,
+        "endLine": 77,
+        "endChar": 25
+      },
+      "revId": "188b2454ec33eff8e02629fe2079d0d9fa0cbcd3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8905475c_244cb1dd",
         "filename": "platform/ext/target/psoc6/smpu_config.h",
         "patchSetId": 5
@@ -69,6 +93,30 @@
       "revId": "188b2454ec33eff8e02629fe2079d0d9fa0cbcd3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4b2f30c_c60051cc",
+        "filename": "platform/ext/target/psoc6/smpu_config.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-09-23T16:30:28Z",
+      "side": 1,
+      "message": "Subregion 4 of SMPU10 is 32KB, and SMPU11 covers just a 4KB portion of it. May be\n\"Region resides in subregion 4 of SMPU 10\"?",
+      "parentUuid": "42d19483_63fe0065",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 54
+      },
+      "revId": "188b2454ec33eff8e02629fe2079d0d9fa0cbcd3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
