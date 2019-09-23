@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3373bd24_7597b8ec",
+        "filename": "secure_fw/spm/spm_api_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2019-09-23T10:26:30Z",
+      "side": 1,
+      "message": "This looks like it can return 0 (PSA_NULL_HANDLE), in the case that the internal handle points to the first element of the conn_handle_pool array. This would be broken.",
+      "revId": "f0ad96bda3cd6402193a898c7d5817368145f6a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23a3262f_188b93b1",
+        "filename": "secure_fw/spm/spm_api_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000267
+      },
+      "writtenOn": "2019-09-23T10:26:30Z",
+      "side": 1,
+      "message": "This will return (int32_t)\u0026conn_handle_pool[0] when called with PSA_NULL_HANDLE. This breaks the required behaviour of psa_close(PSA_NULL_HANDLE), and psa_call(PSA_NULL_HANDLE).",
+      "revId": "f0ad96bda3cd6402193a898c7d5817368145f6a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
