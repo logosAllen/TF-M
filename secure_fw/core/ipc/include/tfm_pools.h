@@ -7,6 +7,8 @@
 #ifndef __TFM_POOLS_H__
 #define __TFM_POOLS_H__
 
+#include <stdbool.h>
+
 /*
  * Resource pool - few known size resources allocation/free is required,
  * so pool is more applicable than heap.
@@ -35,13 +37,37 @@ struct tfm_pool_instance_t {
  *  chunksz     -   chunk size in bytes
  *  num         -   Number of chunks
  */
-#define TFM_POOL_DECLARE(name, chunksz, num)                                \
-    static uint8_t name##_pool_buf[((chunksz) +                             \
-                                   sizeof(struct tfm_pool_chunk_t)) * (num) \
-                                   + sizeof(struct tfm_pool_instance_t)]    \
-                                   __attribute__((aligned(4)));            \
-    static struct tfm_pool_instance_t *name =                               \
-                            (struct tfm_pool_instance_t *)name##_pool_buf
+#define TFM_POOL_DECLARE(name, chunksz, num)                                   \
+    static uint8_t name##_pool_buf[((chunksz) +                                \
+                                   sizeof(struct tfm_pool_chunk_t)) * (num)    \
+                                   + sizeof(struct tfm_pool_instance_t)]       \
+                                   __attribute__((aligned(4)));                \
+    static struct tfm_pool_instance_t *name =                                  \
+                            (struct tfm_pool_instance_t *)name##_pool_buf;     \
+                                                                               \
+    static inline bool is_valid_chunk_data_in_##name(uint8_t *data)            \
+    {                                                                          \
+        const uintptr_t chunks_start = (uintptr_t)(name->chunks);              \
+        const size_t chunks_size = chunksz + sizeof(struct tfm_pool_chunk_t);  \
+        const uintptr_t chunks_end = chunks_start + chunks_size * num;         \
+        uintptr_t pool_chunk_address = 0;                                      \
+                                                                               \
+        /* Check that the message was allocated from the pool. */              \
+        if ((uintptr_t)data < chunks_start || (uintptr_t)data >= chunks_end) { \
+            return false;                                                      \
+        }                                                                      \
+                                                                               \
+        pool_chunk_address =                                                   \
+        (uint32_t)TFM_GET_CONTAINER_PTR(data, struct tfm_pool_chunk_t, data);  \
+                                                                               \
+        /* Make sure that the chunk containing the message is aligned on */    \
+        /* chunk boundary in the pool. */                                      \
+        if ((pool_chunk_address - chunks_start) % chunks_size != 0) {          \
+            return false;                                                      \
+        }                                                                      \
+        return true;                                                           \
+    }
+
 
 /* Get the head size of memory pool */
 #define POOL_HEAD_SIZE (sizeof(struct tfm_pool_instance_t) +                \
