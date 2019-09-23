@@ -104,6 +104,21 @@ static const osThreadAttr_t thread_attr = {
 #endif
 
 /**
+ * \brief Platform peripherals and devices initialization.
+ *        Can be overridden for platform specific initialization.
+ */
+__WEAK int32_t tfm_platform_init(void)
+{
+    int32_t status;
+
+    status = NS_DRIVER_STDIO.Initialize(NULL);
+    if (status == ARM_DRIVER_OK) {
+        status = NS_DRIVER_STDIO.Control(ARM_USART_MODE_ASYNCHRONOUS, 115200);
+    }
+    return status;
+}
+
+/**
  * \brief Static globals to hold RTOS related quantities,
  *        main thread
  */
@@ -138,8 +153,10 @@ __attribute__((noreturn))
 #endif
 int main(void)
 {
-    (void)NS_DRIVER_STDIO.Initialize(NULL);
-    NS_DRIVER_STDIO.Control(ARM_USART_MODE_ASYNCHRONOUS, 115200);
+    if (tfm_platform_init() != ARM_DRIVER_OK) {
+        /* Avoid undefined behavior if platform init failed */
+        while(1);
+    }
 
 #if TFM_MULTI_CORE_TOPOLOGY
     tfm_ns_multi_core_boot();

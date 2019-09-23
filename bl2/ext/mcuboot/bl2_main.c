@@ -110,6 +110,11 @@ static void do_boot(struct boot_rsp *rsp)
     ((void (*)(void))vt->reset)();
 }
 
+__WEAK uint32_t bl2_platform_init(void)
+{
+    return FLASH_DEV_NAME.Initialize(NULL);
+}
+
 int main(void)
 {
 #if defined(__ARM_ARCH_8M_MAIN__) || defined(__ARM_ARCH_8M_BASE__)
@@ -127,17 +132,15 @@ int main(void)
 
     BOOT_LOG_INF("Starting bootloader");
 
+    /* Performs platform specific initialization */
+    if (bl2_platform_init() != ARM_DRIVER_OK) {
+        while (1)
+            ;
+    }
     /* Initialise the mbedtls static memory allocator so that mbedtls allocates
      * memory from the provided static buffer instead of from the heap.
      */
     mbedtls_memory_buffer_alloc_init(mbedtls_mem_buf, BL2_MBEDTLS_MEM_BUF_LEN);
-
-    rc = FLASH_DEV_NAME.Initialize(NULL);
-    if(rc != ARM_DRIVER_OK) {
-        BOOT_LOG_ERR("Error while initializing Flash Interface");
-        while (1)
-            ;
-    }
 
     rc = boot_nv_security_counter_init();
     if (rc != 0) {
