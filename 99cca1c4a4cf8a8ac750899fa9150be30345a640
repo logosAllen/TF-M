@@ -208,6 +208,24 @@
     },
     {
       "key": {
+        "uuid": "0d73cd34_cc35a87e",
+        "filename": "secure_fw/core/secure_utilities.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-09-23T07:54:03Z",
+      "side": 1,
+      "message": "check with Mate, the second case should be replaced with an audit log call, or something that writes to secure memory, or flash.\nso, keep it",
+      "parentUuid": "3032eeaa_987bcc81",
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cf54c137_25fdc0d3",
         "filename": "secure_fw/core/secure_utilities.h",
         "patchSetId": 3
@@ -632,6 +650,30 @@
       "side": 1,
       "message": "Depends on the context.\nThe intention of this design is for some cases like hexdump things with a trim list, and if user wants to use a 0x they can add a string 0x before printing.\n\nBut...your idea is reasonable, let\u0027s add a \u00270x\u0027 even my OCD keeps glitching.",
       "parentUuid": "3b6e7248_ca17bb0c",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 17
+      },
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25436c80_e8d1f80c",
+        "filename": "secure_fw/core/tfm_core_log.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-09-23T07:54:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b11e178_380e62c4",
       "range": {
         "startLine": 56,
         "startChar": 8,
