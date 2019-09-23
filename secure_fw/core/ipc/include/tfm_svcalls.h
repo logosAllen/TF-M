@@ -49,7 +49,7 @@ uint32_t tfm_svcall_psa_version(uint32_t *args, int32_t ns_caller);
  *                              supported, or the caller is not permitted to
  *                              access the service.
  */
-psa_handle_t tfm_svcall_psa_connect(uint32_t *args, int32_t ns_caller);
+psa_status_t tfm_svcall_psa_connect(uint32_t *args, int32_t ns_caller);
 
 /**
  * \brief SVC handler for \ref psa_call.
