@@ -791,6 +791,24 @@
     },
     {
       "key": {
+        "uuid": "e3708337_e4c3de1a",
+        "filename": "secure_fw/core/tfm_core_log.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-09-23T00:55:44Z",
+      "side": 1,
+      "message": "This function prints numbered characters into screen. There is a chance that the buffer contains several strings, or I am not sure if you worry about the \\0 itself, \\0 at the end of the string or buffer overflow. For example:\n\"This is the first string\\0 And this is the seco\" can possibly be an input.",
+      "parentUuid": "04213d2a_7abc9fb3",
+      "revId": "99cca1c4a4cf8a8ac750899fa9150be30345a640",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1b3f9b23_f6a6dcd9",
         "filename": "secure_fw/core/tfm_core_log.h",
         "patchSetId": 3
