@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c0b99123_66cb596e",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_misc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-09-23T09:58:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f107c489_f7af183b",
+      "range": {
+        "startLine": 699,
+        "startChar": 0,
+        "endLine": 699,
+        "endChar": 3
+      },
+      "revId": "ac0a922f587ec73ef5b29acb4ce28f8e70f1e953",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76ae7949_f82d21ad",
         "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_misc.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-09-20T14:13:30Z",
       "side": 1,
       "message": "Just \"return (a \u003e UINT32_MAX - b);\" if returning a boolean?",
+      "range": {
+        "startLine": 702,
+        "startChar": 4,
+        "endLine": 704,
+        "endChar": 5
+      },
+      "revId": "ac0a922f587ec73ef5b29acb4ce28f8e70f1e953",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1fdea8e_ec3edf90",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_misc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-09-23T09:58:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "76ae7949_f82d21ad",
       "range": {
         "startLine": 702,
         "startChar": 4,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "dfda7b40_945a694b",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_misc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-09-23T09:58:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "38fe99f7_0cfbc1cb",
+      "range": {
+        "startLine": 709,
+        "startChar": 0,
+        "endLine": 709,
+        "endChar": 3
+      },
+      "revId": "ac0a922f587ec73ef5b29acb4ce28f8e70f1e953",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2050706f_598c0aa1",
         "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_misc.c",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2019-09-20T14:13:30Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 712,
+        "startChar": 4,
+        "endLine": 714,
+        "endChar": 5
+      },
+      "revId": "ac0a922f587ec73ef5b29acb4ce28f8e70f1e953",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fbacbd9f_266eddf8",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_misc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-09-23T09:58:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2050706f_598c0aa1",
       "range": {
         "startLine": 712,
         "startChar": 4,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "89298334_f9ab0d9a",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-09-23T09:58:16Z",
+      "side": 1,
+      "message": "Current format is correct, the return value will determined whether the check of hash TLV was successful or not. But agree, immediate return with error also would correct.",
+      "parentUuid": "c348af46_eee0df06",
+      "range": {
+        "startLine": 245,
+        "startChar": 12,
+        "endLine": 245,
+        "endChar": 18
+      },
+      "revId": "ac0a922f587ec73ef5b29acb4ce28f8e70f1e953",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0df5306_344a1737",
         "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
         "patchSetId": 2
@@ -128,6 +248,30 @@
       "writtenOn": "2019-09-20T14:13:30Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 337,
+        "startChar": 16,
+        "endLine": 337,
+        "endChar": 22
+      },
+      "revId": "ac0a922f587ec73ef5b29acb4ce28f8e70f1e953",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4966d374_83e07c98",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-09-23T09:58:16Z",
+      "side": 1,
+      "message": "Current format is correct, the return value will determined whether the check of security counter TLV was successful or not. But agree, immediate return with error also would correct.",
+      "parentUuid": "a0df5306_344a1737",
       "range": {
         "startLine": 337,
         "startChar": 16,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "8a210335_b5fcc49a",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-09-23T09:58:16Z",
+      "side": 1,
+      "message": "Current format is correct, the return value will determined whether the check of hash, signature and sec_cnt TLV was successful or not. But agree, immediate return with error also would correct.",
+      "parentUuid": "6db833ee_d34fc7d3",
+      "range": {
+        "startLine": 521,
+        "startChar": 12,
+        "endLine": 521,
+        "endChar": 18
+      },
+      "revId": "ac0a922f587ec73ef5b29acb4ce28f8e70f1e953",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92d0f0c3_dd4af6af",
         "filename": "bl2/ext/mcuboot/bootutil/src/loader.c",
         "patchSetId": 2
@@ -174,6 +342,30 @@
       "writtenOn": "2019-09-20T14:13:30Z",
       "side": 1,
       "message": "BOOT_IMG_HDR_IS_VALID(\u0026boot_data, slot) \u003d (rc \u003d\u003d 0); ?",
+      "range": {
+        "startLine": 214,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 5
+      },
+      "revId": "ac0a922f587ec73ef5b29acb4ce28f8e70f1e953",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "787002f8_d11620ac",
+        "filename": "bl2/ext/mcuboot/bootutil/src/loader.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-09-23T09:58:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "92d0f0c3_dd4af6af",
       "range": {
         "startLine": 214,
         "startChar": 4,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "3c71ffdd_84925f60",
+        "filename": "bl2/ext/mcuboot/bootutil/src/loader.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1660,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-09-23T09:58:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "517ba04e_b8fdbc52",
+      "range": {
+        "startLine": 1660,
+        "startChar": 12,
+        "endLine": 1660,
+        "endChar": 18
+      },
+      "revId": "ac0a922f587ec73ef5b29acb4ce28f8e70f1e953",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cdbbbf3f_5d8b4cd8",
         "filename": "bl2/src/boot_record.c",
         "patchSetId": 2
@@ -220,6 +436,30 @@
       "writtenOn": "2019-09-20T14:13:30Z",
       "side": 1,
       "message": "not needed anymore I think",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "ac0a922f587ec73ef5b29acb4ce28f8e70f1e953",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "216f475c_2148b540",
+        "filename": "bl2/src/boot_record.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-09-23T09:58:16Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "cdbbbf3f_5d8b4cd8",
       "range": {
         "startLine": 17,
         "startChar": 0,
