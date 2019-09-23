@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "73b58fc8_a89f232e",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_priv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-09-23T09:58:16Z",
+      "side": 1,
+      "message": "Ack, fair enough.",
+      "parentUuid": "d1f8d356_21841ac8",
+      "range": {
+        "startLine": 235,
+        "startChar": 8,
+        "endLine": 235,
+        "endChar": 38
+      },
+      "revId": "14c9578484ec7d45e05b8f2ceeec481b22913544",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2cb5d4d_e1f8bc3b",
         "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_priv.h",
         "patchSetId": 1
