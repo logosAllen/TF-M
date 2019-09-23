@@ -59,6 +59,12 @@ void tfm_spm_hal_configure_default_isolation(
     }
 }
 
+/* platform-specific hw initialization */
+enum tfm_plat_err_t tfm_spm_hal_post_init_platform(void)
+{
+    return TFM_PLAT_ERR_SUCCESS;
+}
+
 #if TFM_LVL != 1
 
 #define MPU_REGION_VENEERS           0
