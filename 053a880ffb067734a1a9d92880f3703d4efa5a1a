@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "7e2a21bc_10305306",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-23T05:44:16Z",
+      "side": 1,
+      "message": "Hi Andrei, I know that the current patch is an easier implementation. However, putting a shared memory with NS in S side (by defining it in Secure linker script) violates the security requirement of PSA. NS is prohibit to directly fetch data from S side, even if the data itself doesn\u0027t contain any sensitive information. \nAlthough the shared area is not actually defined as secured, putting it in secure linker script and naming it as `S_MEM_SHAREDMEM_SIZE` will provide an incorrect concept and confusing information, especially when it is defined in the common linker script.\n\nAs a result, I\u0027d suggest to define the starting address and size of shared memory area in NS secure memory in PSoC 6 region_def.h, and export it to NS side. It is actually very similar to your current patch in implementation.",
+      "parentUuid": "ad3724ff_f7463134",
+      "revId": "053a880ffb067734a1a9d92880f3703d4efa5a1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46ff97e7_069cb62a",
         "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
         "patchSetId": 3
