@@ -62,6 +62,11 @@ REGION_DECLARE(Image$$, TFM_UNPRIV_SCRATCH, $$ZI$$Limit);
 
 REGION_DECLARE(Image$$, ARM_LIB_STACK_MSP,  $$ZI$$Base);
 
+__WEAK enum tfm_plat_err_t tfm_spm_hal_post_platform_init(void)
+{
+    return TFM_PLAT_ERR_SUCCESS;
+}
+
 int32_t tfm_core_init(void)
 {
     size_t i;
@@ -82,6 +87,12 @@ int32_t tfm_core_init(void)
 
     /* Configures debug authentication */
     plat_err = tfm_spm_hal_init_debug();
+    if (plat_err != TFM_PLAT_ERR_SUCCESS) {
+        return TFM_ERROR_GENERIC;
+    }
+
+    /* Performs platform specific initialization */
+    plat_err = tfm_spm_hal_post_platform_init();
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
         return TFM_ERROR_GENERIC;
     }
