@@ -22,6 +22,30 @@
       "revId": "70895c1878517e5a47ff834ecb52cba0b690dac5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3cbff7e_d98d1a7f",
+        "filename": "platform/ext/target/psoc6/Native_Driver/source/cy_flash.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-09-24T16:27:50Z",
+      "side": 1,
+      "message": "Intention was to isolate and mark the changes made specifically for TFM support, to make future updates easier. Any idea for a better define is welcome!",
+      "parentUuid": "a4173dfe_cdeea4fb",
+      "range": {
+        "startLine": 32,
+        "startChar": 7,
+        "endLine": 32,
+        "endChar": 30
+      },
+      "revId": "70895c1878517e5a47ff834ecb52cba0b690dac5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
