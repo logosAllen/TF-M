@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "935178aa_dabaad9a",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-24T02:19:56Z",
+      "side": 1,
+      "message": "Do you think if it will be more clear to name it as `tfm_spm_hal_post_platform_init()`? *post* can emphasize that it is a init after SystemInit()/C library init.",
+      "range": {
+        "startLine": 95,
+        "startChar": 15,
+        "endLine": 95,
+        "endChar": 40
+      },
+      "revId": "da588345f5bfdeeb15cf96ed7d1800f1ca94739f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
