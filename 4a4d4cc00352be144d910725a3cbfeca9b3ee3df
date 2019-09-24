@@ -22,6 +22,30 @@
       "revId": "4a4d4cc00352be144d910725a3cbfeca9b3ee3df",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbb20b34_60d1fb1e",
+        "filename": "secure_fw/core/ipc/tfm_spe_mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-24T02:51:53Z",
+      "side": 1,
+      "message": "Yeah. I\u0027d prefer to rely on TFM_ASSERT() and remove this block",
+      "parentUuid": "82961129_459f84f7",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "4a4d4cc00352be144d910725a3cbfeca9b3ee3df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
