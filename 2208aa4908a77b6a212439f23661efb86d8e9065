@@ -46,6 +46,30 @@
       "revId": "2208aa4908a77b6a212439f23661efb86d8e9065",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de8f362e_8a6d94cd",
+        "filename": "secure_fw/core/ipc/tfm_rpc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-09-24T18:22:43Z",
+      "side": 1,
+      "message": "That also works.",
+      "parentUuid": "02716172_f2195431",
+      "range": {
+        "startLine": 97,
+        "startChar": 10,
+        "endLine": 97,
+        "endChar": 17
+      },
+      "revId": "2208aa4908a77b6a212439f23661efb86d8e9065",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
