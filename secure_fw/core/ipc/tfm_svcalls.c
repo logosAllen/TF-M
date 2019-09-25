@@ -33,6 +33,9 @@ void tfm_irq_handler(uint32_t partition_id, psa_signal_t signal,
 
 #include "tfm_secure_irq_handlers_ipc.inc"
 
+/* LSB in LR register */
+#define LR_LSB  0x1
+
 /************************* SVC handler for PSA Client APIs *******************/
 
 uint32_t tfm_svcall_psa_framework_version(void)
@@ -123,8 +126,8 @@ psa_status_t tfm_svcall_psa_call(uint32_t *args, uint32_t lr)
          * memory reference for buffer is invalid or not readable.
          */
         if (tfm_memory_check((const void *)args[1],
-            sizeof(struct tfm_control_parameter_t), ns_caller, TFM_MEMORY_ACCESS_RW,
-            privileged) != IPC_SUCCESS) {
+            sizeof(struct tfm_control_parameter_t), ns_caller,
+            TFM_MEMORY_ACCESS_RW, privileged) != IPC_SUCCESS) {
             tfm_panic();
         }
         type = ((struct tfm_control_parameter_t *)args[1])->type;
@@ -958,6 +961,28 @@ void tfm_svcall_disable_irq(uint32_t *args)
 
 int32_t SVC_Handler_IPC(tfm_svc_number_t svc_num, uint32_t *ctx, uint32_t lr)
 {
+    struct spm_partition_desc_t *partition = NULL;
+    bool ns_caller = false;
+
+    partition = tfm_spm_get_running_partition();
+    if (!partition) {
+        tfm_panic();
+    }
+
+    if (ctx[5] & LR_LSB) {
+        ns_caller = false;
+    } else {
+        ns_caller = true;
+    }
+
+    /* FixMe: Prevent NS caller re-enter */
+    if ((ns_caller == false &&
+        partition->static_data->partition_id == TFM_SP_NON_SECURE_ID) ||
+        (ns_caller == true &&
+        partition->static_data->partition_id > TFM_SP_NON_SECURE_ID)) {
+        tfm_panic();
+    }
+
     switch (svc_num) {
     case TFM_SVC_EXIT_THRD:
         tfm_svcall_thrd_exit();
