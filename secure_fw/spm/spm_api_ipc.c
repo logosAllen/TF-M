@@ -40,9 +40,6 @@ extern const struct tfm_spm_service_db_t service_db[];
 /* Extern SPM variable */
 extern struct spm_partition_db_t g_spm_partition_db;
 
-/* Extern secure lock variable */
-extern int32_t tfm_secure_lock;
-
 /* Pools */
 TFM_POOL_DECLARE(conn_handle_pool, sizeof(struct tfm_conn_handle_t),
                  TFM_CONN_HANDLE_MAX_NUM);
@@ -589,10 +586,6 @@ void tfm_spm_init(void)
 
         if (partition->static_data->partition_id == TFM_SP_NON_SECURE_ID) {
             p_ns_entry_thread = pth;
-        }
-
-        /* NS jumping thread needs extra parameter */
-        if (partition->static_data->partition_id == TFM_SP_NON_SECURE_ID) {
             pth->param = (void *)tfm_spm_hal_get_ns_entry_point();
         }
 
@@ -661,14 +654,6 @@ void tfm_pendsv_do_schedule(struct tfm_state_context_ext *ctxb)
 
         tfm_spm_partition_change_privilege(is_privileged);
 #endif
-        /* Increase the secure lock, if we enter secure from non-secure */
-        if ((void *)pth_curr->pfn == (void *)tfm_nspm_thread_entry) {
-            ++tfm_secure_lock;
-        }
-        /* Decrease the secure lock, if we return from secure to non-secure */
-        if ((void *)pth_next->pfn == (void *)tfm_nspm_thread_entry) {
-            --tfm_secure_lock;
-        }
 
         tfm_thrd_context_switch(ctxb, pth_curr, pth_next);
     }
