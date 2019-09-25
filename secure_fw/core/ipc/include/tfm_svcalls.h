@@ -112,4 +112,11 @@ int32_t SVC_Handler_IPC(tfm_svc_number_t svc_num, uint32_t *ctx, uint32_t lr);
  */
 uint32_t tfm_core_svc_handler(uint32_t *svc_args, uint32_t exc_return);
 
+/**
+ * \brief                      SPM initialization implementation
+ *
+ * \details                    This function must be called under handler mode.
+ */
+void tfm_spm_ipc_handler(void);
+
 #endif

@@ -675,13 +675,6 @@ int32_t tfm_memory_check(const void *buffer, size_t len, bool ns_caller,
  */
 void tfm_spm_init(void);
 
-/**
- * \brief                      SPM initialization implementation
- *
- * \details                    This function must be called under handler mode.
- */
-void tfm_spm_ipc_init(void);
-
 /*
  * PendSV specified function.
  *
