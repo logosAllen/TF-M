@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5432c942_d09a6797",
+        "filename": "docs/user_guides/tfm_sw_requirement.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-09-25T02:38:40Z",
+      "side": 1,
+      "message": "good idea. also, highlight the word \u0027NOT\u0027.",
+      "parentUuid": "d8f541ae_590b72c9",
+      "revId": "c14a2420aed7667be0aa37e58e4f8e1f804c1e38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9a54494_90b3ef9a",
         "filename": "docs/user_guides/tfm_sw_requirement.rst",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2019-09-24T08:11:14Z",
       "side": 1,
       "message": "Please use the same wording here and at line 262-263.",
+      "range": {
+        "startLine": 255,
+        "startChar": 9,
+        "endLine": 255,
+        "endChar": 40
+      },
+      "revId": "c14a2420aed7667be0aa37e58e4f8e1f804c1e38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "67319878_9ab74637",
+        "filename": "docs/user_guides/tfm_sw_requirement.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-09-25T02:38:40Z",
+      "side": 1,
+      "message": "okay. looks better.",
+      "parentUuid": "e9a54494_90b3ef9a",
       "range": {
         "startLine": 255,
         "startChar": 9,
