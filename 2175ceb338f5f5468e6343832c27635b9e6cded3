@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b11faa37_877973e5",
+        "filename": "secure_fw/core/ipc/include/tfm_multi_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-09-25T18:20:50Z",
+      "side": 1,
+      "message": "We should probably #include stdbool.h here as the files uses bool.",
+      "revId": "2175ceb338f5f5468e6343832c27635b9e6cded3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
