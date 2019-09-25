@@ -22,6 +22,30 @@
       "revId": "dedee1f55bce8334fb81853d4a4d2f819eab67bc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a8dd53a_6a27be86",
+        "filename": "platform/ext/target/psoc6/partition/region_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-09-25T18:42:55Z",
+      "side": 1,
+      "message": "This is a very valid point. This area is expected to be protected by SMPU 15 set by Flashboot loader. For some reason, on our dev boards SMPU 15 is disabled. It requires some investigation. Meanwhile, lets treat this region protection as a separate issue.",
+      "parentUuid": "74481fbe_3a062ffc",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 60
+      },
+      "revId": "dedee1f55bce8334fb81853d4a4d2f819eab67bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
