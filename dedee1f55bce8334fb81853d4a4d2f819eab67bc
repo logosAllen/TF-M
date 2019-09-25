@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74481fbe_3a062ffc",
+        "filename": "platform/ext/target/psoc6/partition/region_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-25T01:54:46Z",
+      "side": 1,
+      "message": "Append a comment: is it necessary to add any protection to the last 2KB? Otherwise, an attacker may attack this area for Denial of Service.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 60
+      },
+      "revId": "dedee1f55bce8334fb81853d4a4d2f819eab67bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
