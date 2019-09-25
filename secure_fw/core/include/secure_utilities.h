@@ -10,6 +10,7 @@
 
 #include <stdbool.h>
 #include "tfm_hal_device_header.h"
+#include "cmsis.h"
 #include "cmsis_compiler.h"
 #include "tfm_core_log.h"
 
