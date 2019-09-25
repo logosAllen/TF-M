@@ -127,8 +127,8 @@ psa_status_t tfm_svcall_psa_call(uint32_t *args, bool ns_caller, uint32_t lr)
          * memory reference for buffer is invalid or not readable.
          */
         if (tfm_memory_check((const void *)args[1],
-            sizeof(struct tfm_control_parameter_t), ns_caller, TFM_MEMORY_ACCESS_RW,
-            privileged) != IPC_SUCCESS) {
+            sizeof(struct tfm_control_parameter_t), ns_caller,
+            TFM_MEMORY_ACCESS_RW, privileged) != IPC_SUCCESS) {
             tfm_panic();
         }
         type = ((struct tfm_control_parameter_t *)args[1])->type;
