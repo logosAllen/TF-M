@@ -122,18 +122,22 @@ struct image_tlv {
 _Static_assert(sizeof(struct image_header) == IMAGE_HEADER_SIZE,
                "struct image_header not required size");
 
+#ifdef MCUBOOT_RAM_LOADING
+int bootutil_img_validate_in_ram(struct image_header *hdr,
+                          const struct flash_area *fap,
+                          uint8_t *tmp_buf, uint32_t tmp_buf_sz,
+                          uint8_t *seed, int seed_len, uint8_t *out_hash);
+#else
 int bootutil_img_validate(struct image_header *hdr,
                           const struct flash_area *fap,
                           uint8_t *tmp_buf, uint32_t tmp_buf_sz,
                           uint8_t *seed, int seed_len, uint8_t *out_hash);
+#endif /* MCUBOOT_RAM_LOADING */
 
 int32_t bootutil_get_img_security_cnt(struct image_header *hdr,
                                       const struct flash_area *fap,
                                       uint32_t *security_cnt);
 
-#ifdef MCUBOOT_RAM_LOADING
-int bootutil_check_hash_after_loading(struct image_header *hdr);
-#endif
 
 #ifdef __cplusplus
 }

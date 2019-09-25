@@ -178,89 +178,6 @@ bootutil_find_key(uint8_t *keyhash, uint8_t keyhash_len)
 #endif
 #endif
 
-#ifdef MCUBOOT_RAM_LOADING
-/* Check the hash of an image after it has been copied to SRAM */
-int
-bootutil_check_hash_after_loading(struct image_header *hdr)
-{
-    uint32_t off;
-    uint32_t end;
-    int sha256_valid = 0;
-    struct image_tlv_info info;
-    struct image_tlv tlv;
-    uint8_t tmp_buf[BOOT_TMPBUF_SZ];
-    uint8_t hash[32] = {0};
-    int rc;
-    uint32_t load_address;
-    uint32_t tlv_sz;
-
-    rc = bootutil_img_hash(hdr, NULL, tmp_buf, BOOT_TMPBUF_SZ, hash, NULL, 0);
-
-    if (rc) {
-        return rc;
-    }
-
-    load_address = (uint32_t) hdr->ih_load_addr;
-
-    /* The TLVs come after the image. */
-    off = hdr->ih_img_size + hdr->ih_hdr_size;
-
-    info = *((struct image_tlv_info *)(load_address + off));
-
-    if (info.it_magic != IMAGE_TLV_INFO_MAGIC) {
-        return BOOT_EBADMAGIC;
-    }
-    if (boot_add_uint32_overflow_check(off, (info.it_tlv_tot + sizeof(info)))) {
-        return -1;
-    }
-    end = off + info.it_tlv_tot;
-    off += sizeof(info);
-
-    /*
-     * Traverse through all of the TLVs, performing any checks we know
-     * and are able to do.
-     */
-    if (boot_add_uint32_overflow_check(load_address, end)) {
-        return -1;
-    }
-    while (off < end) {
-        tlv = *((struct image_tlv *)(load_address + off));
-        tlv_sz = sizeof(tlv);
-
-        if (tlv.it_type == IMAGE_TLV_SHA256) {
-            /*
-             * Verify the SHA256 image hash. This must always be present.
-             */
-            if (tlv.it_len != sizeof(hash)) {
-                return -1;
-            }
-
-            if (boot_secure_memequal(hash, (uint32_t *)(load_address + off + tlv_sz),
-                       sizeof(hash))) {
-                return -1;
-            }
-
-            sha256_valid = 1;
-            break;
-        }
-
-        /* Avoid integer overflow. */
-        if (boot_add_uint32_overflow_check(off, (sizeof(tlv) + tlv.it_len))) {
-            /* Potential overflow. */
-            break;
-        } else {
-            off += sizeof(tlv) + tlv.it_len;
-        }
-    }
-
-    if (!sha256_valid) {
-        return -1;
-    }
-
-    return 0;
-}
-#endif /* MCUBOOT_RAM_LOADING */
-
 /**
  * Reads the value of an image's security counter.
  *
@@ -353,8 +270,180 @@ bootutil_get_img_security_cnt(struct image_header *hdr,
     return -1;
 }
 
+#ifdef MCUBOOT_RAM_LOADING
 /*
- * Verify the integrity of the image.
+ * Verify the integrity of an image that has been loaded to ram.
+ * Return non-zero if image could not be validated/does not validate.
+ */
+int
+bootutil_img_validate_in_ram(struct image_header *hdr,
+                             const struct flash_area *fap, uint8_t *tmp_buf,
+                             uint32_t tmp_buf_sz, uint8_t *seed, int seed_len,
+                             uint8_t *out_hash)
+{
+    uint32_t off;
+    uint32_t end;
+    int sha256_valid = 0;
+    struct image_tlv_info info;
+#ifdef EXPECTED_SIG_TLV
+    int valid_signature = 0;
+    int key_id = -1;
+#ifdef MCUBOOT_HW_KEY
+    /* Few extra bytes for encoding and for public exponent */
+    uint8_t key_buf[SIG_BUF_SIZE + 24];
+#endif
+#endif
+    uint32_t dst = (uint32_t) hdr->ih_load_addr;
+    struct image_tlv tlv;
+    uint8_t buf[SIG_BUF_SIZE];
+    uint8_t hash[32] = {0};
+    uint32_t security_cnt;
+    uint32_t img_security_cnt;
+    int32_t security_counter_valid = 0;
+    int rc;
+
+    rc = bootutil_img_hash(hdr, fap, tmp_buf, tmp_buf_sz, hash, seed, seed_len);
+    if (rc) {
+        return rc;
+    }
+
+    if (out_hash) {
+        memcpy(out_hash, hash, 32);
+    }
+
+    /* The TLVs come after the image. */
+    off = hdr->ih_img_size + hdr->ih_hdr_size;
+
+    memcpy(&info, (void*)(dst + off), sizeof(info));
+    if (info.it_magic != IMAGE_TLV_INFO_MAGIC) {
+        return BOOT_EBADMAGIC;
+    }
+    if (boot_add_uint32_overflow_check(off, (info.it_tlv_tot + sizeof(info)))) {
+        return -1;
+    }
+    end = off + info.it_tlv_tot;
+    off += sizeof(info);
+
+    /*
+     * Traverse through all of the TLVs, performing any checks we know
+     * and are able to do.
+     */
+    while (off < end) {
+        memcpy(&tlv, (void*)(dst + off), sizeof(tlv));
+
+        if (tlv.it_type == IMAGE_TLV_SHA256) {
+            /*
+             * Verify the SHA256 image hash.  This must always be
+             * present.
+             */
+            if (tlv.it_len != sizeof(hash)) {
+                return -1;
+            }
+            memcpy(buf, (void*)(dst + off + sizeof(tlv)), sizeof(hash));
+            if (memcmp(hash, buf, sizeof(hash))) {
+                return -1;
+            }
+
+            sha256_valid = 1;
+#ifdef EXPECTED_SIG_TLV
+#ifndef MCUBOOT_HW_KEY
+        } else if (tlv.it_type == IMAGE_TLV_KEYHASH) {
+            /*
+             * Determine which key we should be checking.
+             */
+            if (tlv.it_len > 32) {
+                return -1;
+            }
+            memcpy(buf, (void*)(dst + off + sizeof(tlv)), sizeof(tlv.it_len));
+            key_id = bootutil_find_key(buf, tlv.it_len);
+            /*
+             * The key may not be found, which is acceptable.  There
+             * can be multiple signatures, each preceded by a key.
+             */
+#else
+        } else if (tlv.it_type == IMAGE_TLV_KEY) {
+            /*
+             * Determine which key we should be checking.
+             */
+            if (tlv.it_len > sizeof(key_buf)) {
+                return -1;
+            }
+            memcpy(key_buf, (void*)(dst + off + sizeof(tlv)), tlv.it_len);
+            key_id = bootutil_find_key(key_buf, tlv.it_len);
+            /*
+             * The key may not be found, which is acceptable.  There
+             * can be multiple signatures, each preceded by a key.
+             */
+#endif /* MCUBOOT_HW_KEY */
+        } else if (tlv.it_type == EXPECTED_SIG_TLV) {
+            /* Ignore this signature if it is out of bounds. */
+            if (key_id >= 0 && key_id < bootutil_key_cnt) {
+                if (!EXPECTED_SIG_LEN(tlv.it_len) || tlv.it_len > sizeof(buf)) {
+                    return -1;
+                }
+                memcpy(buf, (void*)(dst + off + sizeof(tlv)), tlv.it_len);
+                rc = bootutil_verify_sig(hash, sizeof(hash), buf, tlv.it_len,
+                                         key_id);
+                if (rc == 0) {
+                    valid_signature = 1;
+                }
+            }
+            key_id = -1;
+#endif
+        } else if (tlv.it_type == IMAGE_TLV_SEC_CNT) {
+            /*
+             * Verify the image's security counter.
+             * This must always be present.
+             */
+            if (tlv.it_len != sizeof(img_security_cnt)) {
+                /* Security counter is not valid. */
+                return -1;
+            }
+
+            memcpy(&img_security_cnt, (void*)(dst + off + sizeof(tlv)),
+                   tlv.it_len);
+
+            rc = boot_nv_security_counter_get(0, &security_cnt);
+            if (rc) {
+                return rc;
+            }
+
+            /* Compare the new image's security counter value against the
+             * stored security counter value.
+             */
+            if (img_security_cnt < security_cnt) {
+                /* The image's security counter is not accepted. */
+                return -1;
+            }
+
+            /* The image's security counter has been successfully verified. */
+            security_counter_valid = 1;
+        }
+
+        /* Avoid integer overflow. */
+        if (boot_add_uint32_overflow_check(off, (sizeof(tlv) + tlv.it_len))) {
+            /* Potential overflow. */
+            break;
+        } else {
+            off += sizeof(tlv) + tlv.it_len;
+        }
+    }
+
+    if (!sha256_valid || !security_counter_valid) {
+        return -1;
+    }
+
+#ifdef EXPECTED_SIG_TLV
+    if (!valid_signature) {
+        return -1;
+    }
+#endif
+
+    return 0;
+}
+#else
+/*
+ * Verify the integrity of the image
  * Return non-zero if image could not be validated/does not validate.
  */
 int
@@ -543,3 +632,4 @@ bootutil_img_validate(struct image_header *hdr, const struct flash_area *fap,
 
     return 0;
 }
+#endif /* MCUBOOT_RAM_LOADING */
