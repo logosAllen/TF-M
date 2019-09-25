@@ -9,6 +9,7 @@
 #define __TFM_MEMORY_UTILS_H__
 
 #include <string.h>
+#include "cmsis.h"
 #include "cmsis_compiler.h"
 
 #ifdef __cplusplus
