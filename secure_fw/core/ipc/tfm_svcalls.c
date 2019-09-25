@@ -33,6 +33,9 @@ void tfm_irq_handler(uint32_t partition_id, psa_signal_t signal,
 
 #include "tfm_secure_irq_handlers_ipc.inc"
 
+/* LSB in LR register */
+#define LR_LSB  0x1
+
 /************************* SVC handler for PSA Client APIs *******************/
 
 uint32_t tfm_svcall_psa_framework_version(void)
@@ -81,6 +84,11 @@ psa_status_t tfm_svcall_psa_call(uint32_t *args, int32_t ns_caller, uint32_t lr)
     }
     privileged = tfm_spm_partition_get_privileged_mode(
         partition->static_data->partition_flags);
+    if (args[5] & LR_LSB) {
+        ns_caller = 0;
+    } else {
+        ns_caller = 1;
+    }
 
     if (!ns_caller) {
         type = (int32_t)args[1];
@@ -119,8 +127,8 @@ psa_status_t tfm_svcall_psa_call(uint32_t *args, int32_t ns_caller, uint32_t lr)
          * memory reference for buffer is invalid or not readable.
          */
         if (tfm_memory_check((const void *)args[1],
-            sizeof(struct tfm_control_parameter_t), ns_caller, TFM_MEMORY_ACCESS_RW,
-            privileged) != IPC_SUCCESS) {
+            sizeof(struct tfm_control_parameter_t), ns_caller,
+            TFM_MEMORY_ACCESS_RW, privileged) != IPC_SUCCESS) {
             tfm_panic();
         }
         type = ((struct tfm_control_parameter_t *)args[1])->type;
