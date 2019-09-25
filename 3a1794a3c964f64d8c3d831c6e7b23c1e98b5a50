@@ -22,6 +22,30 @@
       "revId": "3a1794a3c964f64d8c3d831c6e7b23c1e98b5a50",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1de630e4_55e39f60",
+        "filename": "docs/design_documents/secure_boot_hw_key_integration.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-09-25T13:03:34Z",
+      "side": 1,
+      "message": "Yes, this function copies the hash to the provided buffer and the caller responsible for comparing them.\n\nThe reason to choose this option:\n- Hash of pub key is not a secret\n- Bootloader code is executed on that processing element which has access to immutable memory. So basically your suggestion (pass in address and size) is implemented by the booloader itself.\n-The intention is that this API will be available by bootloader code.",
+      "parentUuid": "17f231a3_7c6d4bc4",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 33
+      },
+      "revId": "3a1794a3c964f64d8c3d831c6e7b23c1e98b5a50",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
