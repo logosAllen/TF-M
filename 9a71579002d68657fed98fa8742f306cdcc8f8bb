@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "072cae80_fd520b6d",
+        "filename": "secure_fw/core/tfm_core_utils.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-26T03:33:49Z",
+      "side": 1,
+      "message": "sizeof(uint32_t) are called several times below. Do you think it may be better to add a macro here:\n#define UINT32_LEN           4 /* It must be 4 bytes in a uint32_t */\nOr define a value to contain sizeof(uint32_t) before execution starts in the functions.",
+      "revId": "9a71579002d68657fed98fa8742f306cdcc8f8bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4aa34bcd_1e28328a",
+        "filename": "secure_fw/core/tfm_core_utils.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-26T03:33:49Z",
+      "side": 1,
+      "message": "Please think about the following cases to see if they should be taken care of during TF-M core running:\n1. dest overlaps with src\n2. one of the buffers exceeds the memory limitation.\n3. dest \u003d\u003d src",
+      "revId": "9a71579002d68657fed98fa8742f306cdcc8f8bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e947177_b3d66909",
+        "filename": "secure_fw/core/tfm_core_utils.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-26T03:33:49Z",
+      "side": 1,
+      "message": "It could be better to add a comment to describe this check.",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 69
+      },
+      "revId": "9a71579002d68657fed98fa8742f306cdcc8f8bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1dc1cef_2bab10ef",
+        "filename": "secure_fw/core/tfm_core_utils.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-26T03:33:49Z",
+      "side": 1,
+      "message": "Please think about the following cases to see if they should be taken care of during TF-M core running:\n1. dest overlaps with src\n2. one of the buffers exceeds the memory limitation.\n3. dest \u003d\u003d src",
+      "revId": "9a71579002d68657fed98fa8742f306cdcc8f8bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd69ab69_f89767e0",
+        "filename": "secure_fw/core/tfm_core_utils.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-26T03:33:49Z",
+      "side": 1,
+      "message": "It can be better to rename it as `quad_pattern`",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 12
+      },
+      "revId": "9a71579002d68657fed98fa8742f306cdcc8f8bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
