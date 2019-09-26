@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d583abd7_d043e213",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-09-26T02:21:49Z",
+      "side": 1,
+      "message": "could you align with \"The amount of indices....\", like other descriptions do?",
+      "range": {
+        "startLine": 783,
+        "startChar": 20,
+        "endLine": 783,
+        "endChar": 27
+      },
+      "revId": "2d7f048f984254d982f611e5d63bfe0cf19df801",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4eb3ce77_b7e65129",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-09-26T02:21:49Z",
+      "side": 1,
+      "message": "delete this blank line.",
+      "revId": "2d7f048f984254d982f611e5d63bfe0cf19df801",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8291dc08_cff3915d",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-09-26T02:21:49Z",
+      "side": 1,
+      "message": "align with \"Amount of file ....\"",
+      "range": {
+        "startLine": 73,
+        "startChar": 22,
+        "endLine": 73,
+        "endChar": 29
+      },
+      "revId": "2d7f048f984254d982f611e5d63bfe0cf19df801",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
