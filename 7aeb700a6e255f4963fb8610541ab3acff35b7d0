@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a4dbeac_8fa0c890",
+        "filename": "secure_fw/core/ipc/include/tfm_pools.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-26T02:42:39Z",
+      "side": 1,
+      "message": "May I know why each pool requires a dedicated check function? Those functions look exactly the same.\nWhy not just defining a generic pool check function for all pools? It can save a lot of code space.\n\nBesides, if a pool is assigned dynamically in future, such a definition of check function may break.",
+      "range": {
+        "startLine": 48,
+        "startChar": 23,
+        "endLine": 48,
+        "endChar": 52
+      },
+      "revId": "7aeb700a6e255f4963fb8610541ab3acff35b7d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
