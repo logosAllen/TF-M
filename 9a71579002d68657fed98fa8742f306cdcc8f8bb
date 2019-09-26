@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d2840525_e60c4f0c",
+        "filename": "secure_fw/core/tfm_core_utils.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-09-26T07:05:21Z",
+      "side": 1,
+      "message": "I think 32bit should be 4 bytes always?",
+      "parentUuid": "072cae80_fd520b6d",
+      "revId": "9a71579002d68657fed98fa8742f306cdcc8f8bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4aa34bcd_1e28328a",
         "filename": "secure_fw/core/tfm_core_utils.c",
         "patchSetId": 1
@@ -70,6 +88,24 @@
       "writtenOn": "2019-09-26T03:33:49Z",
       "side": 1,
       "message": "Please think about the following cases to see if they should be taken care of during TF-M core running:\n1. dest overlaps with src\n2. one of the buffers exceeds the memory limitation.\n3. dest \u003d\u003d src",
+      "revId": "9a71579002d68657fed98fa8742f306cdcc8f8bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cffe09d5_584a98da",
+        "filename": "secure_fw/core/tfm_core_utils.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-09-26T07:05:21Z",
+      "side": 1,
+      "message": "1. For core usage, overlapping is not considered.\n2. Good point, let\u0027s mention somewhere (commit message or comments) to mention this function is for copying same-sized object copy.\n3. Good point, check it in assert (let\u0027s do things aggressive)",
+      "parentUuid": "a1dc1cef_2bab10ef",
       "revId": "9a71579002d68657fed98fa8742f306cdcc8f8bb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
