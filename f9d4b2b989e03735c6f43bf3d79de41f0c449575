@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cae4b24a_a4daebbe",
+        "filename": "docs/user_guides/tfm_sw_requirement.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-09-26T08:31:49Z",
+      "side": 1,
+      "message": "This looks ugly in the rendered documentation (see http://10.45.25.69/~gyorgy/2095_2_1/docs/user_guides/tfm_sw_requirement.html#supported-build-environments).\nPlease either use bold style as described here: http://docutils.sourceforge.net/docs/user/rst/quickstart.html#text-styles or use the \".. note::\" directive as described here: https://www.sphinx-doc.org/en/master/usage/restructuredtext/directives.html",
+      "range": {
+        "startLine": 123,
+        "startChar": 6,
+        "endLine": 123,
+        "endChar": 8
+      },
+      "revId": "f9d4b2b989e03735c6f43bf3d79de41f0c449575",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
