@@ -93,7 +93,6 @@ embedded_include_directories(PATH "${TFM_ROOT_DIR}/secure_fw/core/ipc/include" A
 list(APPEND ALL_SRC_C "${PLATFORM_DIR}/target/psoc62/mailbox/platform_multicore.c")
 list(APPEND ALL_SRC_C_S "${PLATFORM_DIR}/target/psoc62/mailbox/mailbox_ipc_intr.c")
 list(APPEND ALL_SRC_C_NS "${PLATFORM_DIR}/target/psoc62/mailbox/platform_ns_mailbox.c")
-list(APPEND ALL_SRC_C_S "${PLATFORM_DIR}/target/psoc62/mailbox/mailbox_ipc_intr.c")
 list(APPEND ALL_SRC_C_S "${PLATFORM_DIR}/target/psoc62/mailbox/platform_spe_mailbox.c")
 
 install(FILES ${PLATFORM_DIR}/target/psoc62/mailbox/ns_ipc_config.h
