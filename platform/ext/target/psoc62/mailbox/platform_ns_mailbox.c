@@ -8,6 +8,7 @@
 /* -------------------------------------- Includes ----------------------------------- */
 #include <limits.h>
 #include <string.h>
+#include <stdio.h>
 
 #include "cmsis_compiler.h"
 
@@ -27,6 +28,13 @@ static void mailbox_ipc_init(void)
 {
     Cy_IPC_Drv_SetInterruptMask(Cy_IPC_Drv_GetIntrBaseAddr(IPC_RX_INTR_STRUCT),
                                 0, IPC_RX_INT_MASK);
+}
+
+static void mailbox_ipc_config(void)
+{
+    NVIC_SetPriority(PSA_CLIENT_REPLY_NVIC_IRQn, PSA_CLIENT_REPLY_IRQ_PRIORITY);
+
+    NVIC_EnableIRQ(PSA_CLIENT_REPLY_NVIC_IRQn);
 }
 
 int32_t mailbox_notify_peer(void)
@@ -104,6 +112,8 @@ int32_t mailbox_hal_init(struct ns_mailbox_queue_t *queue)
             break;
         }
     }
+
+    mailbox_ipc_config();
 
     return MAILBOX_SUCCESS;
 }
@@ -218,4 +228,33 @@ void mailbox_enter_critical_isr(void)
 void mailbox_exit_critical_isr(void)
 {
     mailbox_raw_spin_unlock(CY_IPC_CHAN_SEMA, MAILBOX_SEMAPHORE_NUM);
+}
+
+static bool mailbox_clear_intr(void)
+{
+    uint32_t status;
+
+    status = Cy_IPC_Drv_GetInterruptStatusMasked(
+                            Cy_IPC_Drv_GetIntrBaseAddr(IPC_RX_INTR_STRUCT));
+    status >>= CY_IPC_NOTIFY_SHIFT;
+    if ((status & IPC_RX_INT_MASK) == 0) {
+        return false;
+    }
+
+    Cy_IPC_Drv_ClearInterrupt(Cy_IPC_Drv_GetIntrBaseAddr(IPC_RX_INTR_STRUCT),
+                              0, IPC_RX_INT_MASK);
+    return true;
+}
+
+void cpuss_interrupts_ipc_5_IRQHandler(void)
+{
+    uint32_t magic;
+
+    if (!mailbox_clear_intr())
+        return;
+
+    platform_mailbox_fetch_msg_data(&magic);
+    if (magic != PSA_CLIENT_CALL_REPLY_MAGIC) {
+        printf("Warning: NS mailbox received an invalid message\n");
+    }
 }
