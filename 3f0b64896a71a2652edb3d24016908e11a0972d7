@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6cd4d81_f368396a",
+        "filename": "platform/ext/target/psoc6/cypress_psoc_6_spec.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-27T02:08:17Z",
+      "side": 1,
+      "message": "Although there is a simple description in build instruction doc, I\u0027d suggest to add more description here to specify how to build PSA API test suite, since apparently, PSA API test suite requires additional models.",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 13
+      },
+      "revId": "3f0b64896a71a2652edb3d24016908e11a0972d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e867a523_d0791177",
+        "filename": "platform/ext/target/psoc6/cypress_psoc_6_spec.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-27T02:08:17Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 30
+      },
+      "revId": "3f0b64896a71a2652edb3d24016908e11a0972d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
