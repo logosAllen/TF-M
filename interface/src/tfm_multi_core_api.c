@@ -5,7 +5,7 @@
  *
  */
 
-#include "os_wrapper/mutex.h"
+#include "os_wrapper/semaphore.h"
 
 #include "tfm_api.h"
 #include "tfm_multi_core_api.h"
@@ -15,7 +15,9 @@ static void *ns_lock_handle = NULL;
 __attribute__((weak))
 enum tfm_status_e tfm_ns_interface_init(void)
 {
-    ns_lock_handle = os_wrapper_mutex_create();
+    ns_lock_handle = os_wrapper_semaphore_create(MAX_SEMAPHORE_COUNT,
+                                                 MAX_SEMAPHORE_COUNT,
+                                                 "TFM-multi-core-semaphore");
     if (!ns_lock_handle) {
         return TFM_ERROR_GENERIC;
     }
@@ -30,10 +32,11 @@ int tfm_ns_wait_for_s_cpu_ready(void)
 
 uint32_t tfm_ns_multi_core_lock_acquire(void)
 {
-    return os_wrapper_mutex_acquire(ns_lock_handle, OS_WRAPPER_WAIT_FOREVER);
+    return os_wrapper_semaphore_acquire(ns_lock_handle,
+                                        OS_WRAPPER_WAIT_FOREVER);
 }
 
 uint32_t tfm_ns_multi_core_lock_release(void)
 {
-    return os_wrapper_mutex_release(ns_lock_handle);
+    return os_wrapper_semaphore_release(ns_lock_handle);
 }
