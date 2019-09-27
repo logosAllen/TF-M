@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "97b88b92_d89e6a5d",
+        "filename": "secure_fw/core/include/tfm_core_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-09-27T02:53:41Z",
+      "side": 1,
+      "message": "I think the first description character should be in uppercase, same for the parameter and return value.",
+      "range": {
+        "startLine": 15,
+        "startChar": 12,
+        "endLine": 15,
+        "endChar": 13
+      },
+      "revId": "9a71579002d68657fed98fa8742f306cdcc8f8bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "af6e83a9_47b11a9a",
+        "filename": "secure_fw/core/include/tfm_core_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-09-27T02:53:41Z",
+      "side": 1,
+      "message": "out?",
+      "range": {
+        "startLine": 17,
+        "startChar": 10,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "9a71579002d68657fed98fa8742f306cdcc8f8bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da55d50e_c47d2c1d",
+        "filename": "secure_fw/core/include/tfm_core_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-09-27T02:53:41Z",
+      "side": 1,
+      "message": "in/out ?",
+      "range": {
+        "startLine": 28,
+        "startChar": 10,
+        "endLine": 28,
+        "endChar": 12
+      },
+      "revId": "9a71579002d68657fed98fa8742f306cdcc8f8bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "acb54bb3_1ad07e6c",
+        "filename": "secure_fw/core/include/tfm_core_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-09-27T02:53:41Z",
+      "side": 1,
+      "message": "#endif /* __TFM_CORE_UTILS_H__ */",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 6
+      },
+      "revId": "9a71579002d68657fed98fa8742f306cdcc8f8bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "072cae80_fd520b6d",
         "filename": "secure_fw/core/tfm_core_utils.c",
         "patchSetId": 1
