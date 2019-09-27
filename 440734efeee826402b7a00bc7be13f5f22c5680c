@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8104fba8_9f92dce5",
+        "filename": "secure_fw/core/tfm_boot_data.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-09-27T10:24:45Z",
+      "side": 1,
+      "message": "I removed the one-to-one relation comment, because might happen that one partition must be access to more than one major_type or different partitions can have access to the same major_type.",
+      "parentUuid": "1616b430_42c12c28",
+      "range": {
+        "startLine": 67,
+        "startChar": 38,
+        "endLine": 67,
+        "endChar": 68
+      },
+      "revId": "440734efeee826402b7a00bc7be13f5f22c5680c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db9711a1_4967dde3",
         "filename": "secure_fw/core/tfm_boot_data.c",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5c484f99_878ce6b3",
+        "filename": "secure_fw/core/tfm_boot_data.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-09-27T10:24:45Z",
+      "side": 1,
+      "message": "Thanks for suggestion, I replaced it.",
+      "parentUuid": "db9711a1_4967dde3",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 56
+      },
+      "revId": "440734efeee826402b7a00bc7be13f5f22c5680c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02f1f353_ade6c2be",
         "filename": "secure_fw/core/tfm_boot_data.c",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2019-09-27T09:17:44Z",
       "side": 1,
       "message": "This \u0027break\u0027 adds no value here, should be moved to the inner block",
+      "range": {
+        "startLine": 109,
+        "startChar": 12,
+        "endLine": 109,
+        "endChar": 18
+      },
+      "revId": "440734efeee826402b7a00bc7be13f5f22c5680c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1058d0a0_aa70265b",
+        "filename": "secure_fw/core/tfm_boot_data.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-09-27T10:24:45Z",
+      "side": 1,
+      "message": "It was intended to force the one-to-one relation, but since I removed it, therefore I also move the break to the inner loop.",
+      "parentUuid": "02f1f353_ade6c2be",
       "range": {
         "startLine": 109,
         "startChar": 12,
