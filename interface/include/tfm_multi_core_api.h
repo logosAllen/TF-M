@@ -13,6 +13,9 @@ extern "C" {
 #endif
 
 #include <stdint.h>
+#include "tfm_mailbox.h"
+
+#define MAX_SEMAPHORE_COUNT            NUM_MAILBOX_QUEUE_SLOT
 
 /**
  * \brief Called on the non-secure CPU.
