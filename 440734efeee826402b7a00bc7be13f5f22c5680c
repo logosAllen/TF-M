@@ -140,6 +140,30 @@
       "revId": "440734efeee826402b7a00bc7be13f5f22c5680c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8f2b0dc_80c0bd56",
+        "filename": "secure_fw/core/tfm_boot_data.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-09-27T14:11:02Z",
+      "side": 1,
+      "message": "Ok",
+      "parentUuid": "1058d0a0_aa70265b",
+      "range": {
+        "startLine": 109,
+        "startChar": 12,
+        "endLine": 109,
+        "endChar": 18
+      },
+      "revId": "440734efeee826402b7a00bc7be13f5f22c5680c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
