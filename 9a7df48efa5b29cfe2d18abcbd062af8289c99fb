@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55018492_d14c15b9",
+        "filename": "platform/ext/target/mps2/an519/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-09-27T10:52:44Z",
+      "side": 1,
+      "message": "Better to define SST_SECTORS_PER_BLOCK. That way SST_SECTOR_SIZE can be set to the actual size of a flash sector as was the original intention, and the calculation\n\n    #define SST_BLOCK_SIZE (SST_SECTOR_SIZE * SST_SECTORS_PER_BLOCK)\n\ncan be done inside the SST flash layer instead of duplicated for each platform.",
+      "range": {
+        "startLine": 185,
+        "startChar": 8,
+        "endLine": 185,
+        "endChar": 32
+      },
+      "revId": "9a7df48efa5b29cfe2d18abcbd062af8289c99fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
