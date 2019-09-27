@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "63ac8861_399c767c",
+        "filename": "secure_fw/core/tfm_core_utils.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-09-27T00:44:08Z",
+      "side": 1,
+      "message": "Ah, I misunderstand your meaning. This definition is unnecessary since sizeof(uint32_t) itself is a marco already (It is converted to 4 after compiling), define another macro to indicate this looks redundancy.",
+      "parentUuid": "d2840525_e60c4f0c",
+      "revId": "9a71579002d68657fed98fa8742f306cdcc8f8bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4aa34bcd_1e28328a",
         "filename": "secure_fw/core/tfm_core_utils.c",
         "patchSetId": 1
