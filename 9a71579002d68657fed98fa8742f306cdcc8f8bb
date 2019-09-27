@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "af17e20a_36098b06",
+        "filename": "secure_fw/core/include/tfm_core_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-09-27T08:07:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97b88b92_d89e6a5d",
+      "range": {
+        "startLine": 15,
+        "startChar": 12,
+        "endLine": 15,
+        "endChar": 13
+      },
+      "revId": "9a71579002d68657fed98fa8742f306cdcc8f8bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "af6e83a9_47b11a9a",
         "filename": "secure_fw/core/include/tfm_core_utils.h",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-09-27T02:53:41Z",
       "side": 1,
       "message": "out?",
+      "range": {
+        "startLine": 17,
+        "startChar": 10,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "9a71579002d68657fed98fa8742f306cdcc8f8bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "16caba77_d7e1335e",
+        "filename": "secure_fw/core/include/tfm_core_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-09-27T08:07:52Z",
+      "side": 1,
+      "message": "yeah, should be \u0027out\u0027",
+      "parentUuid": "af6e83a9_47b11a9a",
       "range": {
         "startLine": 17,
         "startChar": 10,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "aee3f1d7_c52dad92",
+        "filename": "secure_fw/core/include/tfm_core_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-09-27T08:07:52Z",
+      "side": 1,
+      "message": "out",
+      "parentUuid": "da55d50e_c47d2c1d",
+      "range": {
+        "startLine": 28,
+        "startChar": 10,
+        "endLine": 28,
+        "endChar": 12
+      },
+      "revId": "9a71579002d68657fed98fa8742f306cdcc8f8bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "acb54bb3_1ad07e6c",
         "filename": "secure_fw/core/include/tfm_core_utils.h",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2019-09-27T02:53:41Z",
       "side": 1,
       "message": "#endif /* __TFM_CORE_UTILS_H__ */",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 6
+      },
+      "revId": "9a71579002d68657fed98fa8742f306cdcc8f8bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9002c895_3428d411",
+        "filename": "secure_fw/core/include/tfm_core_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-09-27T08:07:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acb54bb3_1ad07e6c",
       "range": {
         "startLine": 36,
         "startChar": 0,
@@ -147,6 +243,42 @@
     },
     {
       "key": {
+        "uuid": "8fe9de4d_805f253f",
+        "filename": "secure_fw/core/tfm_core_utils.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-09-27T08:07:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63ac8861_399c767c",
+      "revId": "9a71579002d68657fed98fa8742f306cdcc8f8bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92a25de8_ba7927a1",
+        "filename": "secure_fw/core/tfm_core_utils.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-09-27T08:07:52Z",
+      "side": 1,
+      "message": "after discussion, keep it as it is.",
+      "parentUuid": "072cae80_fd520b6d",
+      "revId": "9a71579002d68657fed98fa8742f306cdcc8f8bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4aa34bcd_1e28328a",
         "filename": "secure_fw/core/tfm_core_utils.c",
         "patchSetId": 1
@@ -175,6 +307,30 @@
       "writtenOn": "2019-09-26T03:33:49Z",
       "side": 1,
       "message": "It could be better to add a comment to describe this check.",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 69
+      },
+      "revId": "9a71579002d68657fed98fa8742f306cdcc8f8bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe850dc9_905a7697",
+        "filename": "secure_fw/core/tfm_core_utils.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-09-27T08:07:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e947177_b3d66909",
       "range": {
         "startLine": 27,
         "startChar": 4,
@@ -222,6 +378,42 @@
     },
     {
       "key": {
+        "uuid": "07474ea2_5ee51778",
+        "filename": "secure_fw/core/tfm_core_utils.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-09-27T08:07:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cffe09d5_584a98da",
+      "revId": "9a71579002d68657fed98fa8742f306cdcc8f8bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4da51eec_d1df5002",
+        "filename": "secure_fw/core/tfm_core_utils.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-09-27T08:07:52Z",
+      "side": 1,
+      "message": "add assert for \"dest \u003d\u003d src\"",
+      "parentUuid": "a1dc1cef_2bab10ef",
+      "revId": "9a71579002d68657fed98fa8742f306cdcc8f8bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd69ab69_f89767e0",
         "filename": "secure_fw/core/tfm_core_utils.c",
         "patchSetId": 1
@@ -233,6 +425,30 @@
       "writtenOn": "2019-09-26T03:33:49Z",
       "side": 1,
       "message": "It can be better to rename it as `quad_pattern`",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 12
+      },
+      "revId": "9a71579002d68657fed98fa8742f306cdcc8f8bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f6094ec_b4347000",
+        "filename": "secure_fw/core/tfm_core_utils.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-09-27T08:07:52Z",
+      "side": 1,
+      "message": "good",
+      "parentUuid": "fd69ab69_f89767e0",
       "range": {
         "startLine": 47,
         "startChar": 4,
