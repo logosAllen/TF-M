@@ -13,6 +13,7 @@ extern "C" {
 #endif
 
 #include <stdint.h>
+#include "tfm_mailbox.h"
 
 /**
  * \brief Called on the non-secure CPU.
