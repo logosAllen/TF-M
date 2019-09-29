@@ -42,6 +42,7 @@ uint32_t tfm_psa_version(uint32_t sid, int32_t ns_caller);
  * \param[in] minor_version     The minor version of the RoT Service.
  * \param[in] ns_caller         If 'non-zero', call from non-secure client.
  *                              Or from secure client.
+ * \param[in] owner_data        Pointer to the private data of client call owner
  *
  * \retval PSA_SUCCESS          Success.
  * \retval PSA_ERROR_CONNECTION_REFUSED The SPM or RoT Service has refused the
@@ -53,7 +54,7 @@ uint32_t tfm_psa_version(uint32_t sid, int32_t ns_caller);
  *                              access the service.
  */
 psa_status_t tfm_psa_connect(uint32_t sid, uint32_t minor_version,
-                             int32_t ns_caller);
+                             int32_t ns_caller, void *owner_data);
 
 /**
  * \brief handler for \ref psa_call.
@@ -75,6 +76,7 @@ psa_status_t tfm_psa_connect(uint32_t sid, uint32_t minor_version,
  * \param[in] privileged        Privileged mode or unprivileged mode:
  *                              \ref TFM_PARTITION_UNPRIVILEGED_MODE
  *                              \ref TFM_PARTITION_PRIVILEGED_MODE
+ * \param[in] owner_data        Pointer to the private data of client call owner
  *
  * \retval PSA_SUCCESS          Success.
  * \retval "Does not return"    The call is invalid, one or more of the
@@ -89,7 +91,8 @@ psa_status_t tfm_psa_connect(uint32_t sid, uint32_t minor_version,
 psa_status_t tfm_psa_call(psa_handle_t handle, int32_t type,
                           const psa_invec *inptr, size_t in_num,
                           psa_outvec *outptr, size_t out_num,
-                          int32_t ns_caller, uint32_t privileged);
+                          int32_t ns_caller, uint32_t privileged,
+                          void *owner_data);
 
 /**
  * \brief handler for \ref psa_close.
@@ -98,6 +101,7 @@ psa_status_t tfm_psa_call(psa_handle_t handle, int32_t type,
  *                              \ref psa_handle_t
  * \param[in] ns_caller         If 'non-zero', call from non-secure client.
  *                              Or from secure client.
+ * \param[in] owner_data        Pointer to the private data of client call owner
  *
  * \retval void                 Success.
  * \retval "Does not return"    The call is invalid, one or more of the
@@ -106,6 +110,6 @@ psa_status_t tfm_psa_call(psa_handle_t handle, int32_t type,
  *                                the null handle.
  * \arg                           The connection is handling a request.
  */
-void tfm_psa_close(psa_handle_t handle, int32_t ns_caller);
+void tfm_psa_close(psa_handle_t handle, int32_t ns_caller, void *owner_data);
 
 #endif
