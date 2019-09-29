@@ -287,7 +287,8 @@ void tfm_spm_fill_msg(struct tfm_msg_body_t *msg,
                       int32_t type, int32_t ns_caller,
                       psa_invec *invec, size_t in_len,
                       psa_outvec *outvec, size_t out_len,
-                      psa_outvec *caller_outvec)
+                      psa_outvec *caller_outvec,
+                      void *owner_data)
 {
     uint32_t i;
 
@@ -336,6 +337,9 @@ void tfm_spm_fill_msg(struct tfm_msg_body_t *msg,
     if (handle != PSA_NULL_HANDLE) {
         msg->msg.rhandle = tfm_spm_get_rhandle(service, handle);
     }
+
+    /* Set the private data of message owner */
+    msg->owner_data = owner_data;
 }
 
 int32_t tfm_spm_send_event(struct tfm_spm_service_t *service,

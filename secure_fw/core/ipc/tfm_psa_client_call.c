@@ -45,7 +45,7 @@ uint32_t tfm_psa_version(uint32_t sid, int32_t ns_caller)
 }
 
 psa_status_t tfm_psa_connect(uint32_t sid, uint32_t minor_version,
-                             int32_t ns_caller)
+                             int32_t ns_caller, void *owner_data)
 {
     struct tfm_spm_service_t *service;
     struct tfm_msg_body_t *msg;
@@ -90,7 +90,7 @@ psa_status_t tfm_psa_connect(uint32_t sid, uint32_t minor_version,
 
     /* No input or output needed for connect message */
     tfm_spm_fill_msg(msg, service, connect_handle, PSA_IPC_CONNECT,
-                     ns_caller, NULL, 0, NULL, 0, NULL);
+                     ns_caller, NULL, 0, NULL, 0, NULL, owner_data);
 
     /*
      * Send message and wake up the SP who is waiting on message queue,
@@ -104,7 +104,8 @@ psa_status_t tfm_psa_connect(uint32_t sid, uint32_t minor_version,
 psa_status_t tfm_psa_call(psa_handle_t handle, int32_t type,
                           const psa_invec *inptr, size_t in_num,
                           psa_outvec *outptr, size_t out_num,
-                          int32_t ns_caller, uint32_t privileged)
+                          int32_t ns_caller, uint32_t privileged,
+                          void *owner_data)
 {
     psa_invec invecs[PSA_MAX_IOVEC];
     psa_outvec outvecs[PSA_MAX_IOVEC];
@@ -182,7 +183,7 @@ psa_status_t tfm_psa_call(psa_handle_t handle, int32_t type,
     }
 
     tfm_spm_fill_msg(msg, service, handle, type, ns_caller, invecs,
-                     in_num, outvecs, out_num, outptr);
+                     in_num, outvecs, out_num, outptr, owner_data);
 
     /*
      * Send message and wake up the SP who is waiting on message queue,
@@ -195,7 +196,7 @@ psa_status_t tfm_psa_call(psa_handle_t handle, int32_t type,
     return PSA_SUCCESS;
 }
 
-void tfm_psa_close(psa_handle_t handle, int32_t ns_caller)
+void tfm_psa_close(psa_handle_t handle, int32_t ns_caller, void *owner_data)
 {
     struct tfm_spm_service_t *service;
     struct tfm_msg_body_t *msg;
@@ -223,7 +224,7 @@ void tfm_psa_close(psa_handle_t handle, int32_t ns_caller)
 
     /* No input or output needed for close message */
     tfm_spm_fill_msg(msg, service, handle, PSA_IPC_DISCONNECT, ns_caller,
-                     NULL, 0, NULL, 0, NULL);
+                     NULL, 0, NULL, 0, NULL, owner_data);
 
     /*
      * Send message and wake up the SP who is waiting on message queue,
