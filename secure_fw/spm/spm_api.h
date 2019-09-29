@@ -581,6 +581,7 @@ struct tfm_msg_body_t *
  * \param[in] outvec        Array of output \ref psa_outvec structures
  * \param[in] out_len       Number of output \ref psa_outvec structures
  * \param[in] caller_outvec Array of caller output \ref psa_outvec structures
+ * \param[in] owner_data    Pointer to private data of message owner.
  */
 void tfm_spm_fill_msg(struct tfm_msg_body_t *msg,
                       struct tfm_spm_service_t *service,
@@ -588,7 +589,8 @@ void tfm_spm_fill_msg(struct tfm_msg_body_t *msg,
                       int32_t type, int32_t ns_caller,
                       psa_invec *invec, size_t in_len,
                       psa_outvec *outvec, size_t out_len,
-                      psa_outvec *caller_outvec);
+                      psa_outvec *caller_outvec,
+                      void *owner_data);
 
 /**
  * \brief                   Send message and wake up the SP who is waiting on

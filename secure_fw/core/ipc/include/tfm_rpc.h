@@ -89,6 +89,7 @@ uint32_t tfm_rpc_psa_version(const struct client_call_params_t *params,
  * \param[in] params            Base address of parameters
  * \param[in] ns_caller         A non-zero value to indicate
  *                              the non-secure caller
+ * \param[in] owner_data        Pointer to the private data of client call owner
  *
  * \retval PSA_SUCCESS          Success.
  * \retval PSA_CONNECTION_BUSY  The SPM cannot make the connection
@@ -98,7 +99,7 @@ uint32_t tfm_rpc_psa_version(const struct client_call_params_t *params,
  *                              access the service.
  */
 psa_status_t tfm_rpc_psa_connect(const struct client_call_params_t *params,
-                                 int32_t ns_caller);
+                                 int32_t ns_caller, void *owner_data);
 
 /**
  * \brief RPC handler for \ref psa_call.
@@ -106,6 +107,7 @@ psa_status_t tfm_rpc_psa_connect(const struct client_call_params_t *params,
  * \param[in] params            Base address of parameters
  * \param[in] ns_caller         A non-zero value to indicate
  *                              the non-secure caller
+ * \param[in] owner_data        Pointer to the private data of client call owner
  *
  * \retval PSA_SUCCESS          Success.
  * \retval "Does not return"    The call is invalid, one or more of the
@@ -118,7 +120,7 @@ psa_status_t tfm_rpc_psa_connect(const struct client_call_params_t *params,
  *                                incorrectly formatted.
  */
 psa_status_t tfm_rpc_psa_call(const struct client_call_params_t *params,
-                              int32_t ns_caller);
+                              int32_t ns_caller, void *owner_data);
 
 /**
  * \brief RPC handler for \ref psa_close.
@@ -126,6 +128,7 @@ psa_status_t tfm_rpc_psa_call(const struct client_call_params_t *params,
  * \param[in] params            Base address of parameters
  * \param[in] ns_caller         A non-zero value to indicate
  *                              the non-secure caller
+ * \param[in] owner_data        Pointer to the private data of client call owner
  *
  * \retval void                 Success.
  * \retval "Does not return"    The call is invalid, one or more of the
@@ -134,7 +137,7 @@ psa_status_t tfm_rpc_psa_call(const struct client_call_params_t *params,
  *                                the null handle..
  */
 void tfm_rpc_psa_close(const struct client_call_params_t *params,
-                       int32_t ns_caller);
+                       int32_t ns_caller, void *owner_data);
 
 /**
  * \brief Register underlying mailbox communication operations.

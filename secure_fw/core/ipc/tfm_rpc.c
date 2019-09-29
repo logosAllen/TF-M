@@ -44,30 +44,31 @@ uint32_t tfm_rpc_psa_version(const struct client_call_params_t *params,
 }
 
 psa_status_t tfm_rpc_psa_connect(const struct client_call_params_t *params,
-                                 int32_t ns_caller)
+                                 int32_t ns_caller, void *owner_data)
 {
     TFM_ASSERT(params != NULL);
 
-    return tfm_psa_connect(params->sid, params->minor_version, ns_caller);
+    return tfm_psa_connect(params->sid, params->minor_version, ns_caller,
+                           owner_data);
 }
 
 psa_status_t tfm_rpc_psa_call(const struct client_call_params_t *params,
-                              int32_t ns_caller)
+                              int32_t ns_caller, void *owner_data)
 {
     TFM_ASSERT(params != NULL);
 
     return tfm_psa_call(params->handle, params->type,
                         params->in_vec, params->in_len,
                         params->out_vec, params->out_len, ns_caller,
-                        TFM_PARTITION_UNPRIVILEGED_MODE);
+                        TFM_PARTITION_UNPRIVILEGED_MODE, owner_data);
 }
 
 void tfm_rpc_psa_close(const struct client_call_params_t *params,
-                       int32_t ns_caller)
+                       int32_t ns_caller, void *owner_data)
 {
     TFM_ASSERT(params != NULL);
 
-    tfm_psa_close(params->handle, ns_caller);
+    tfm_psa_close(params->handle, ns_caller, owner_data);
 }
 
 int32_t tfm_rpc_register_ops(const struct tfm_rpc_ops_t *ops_ptr)

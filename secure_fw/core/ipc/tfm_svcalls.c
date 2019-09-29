@@ -58,7 +58,7 @@ psa_status_t tfm_svcall_psa_connect(uint32_t *args, int32_t ns_caller)
     sid = (uint32_t)args[0];
     minor_version = (uint32_t)args[1];
 
-    return tfm_psa_connect(sid, minor_version, ns_caller);
+    return tfm_psa_connect(sid, minor_version, ns_caller, NULL);
 }
 
 psa_status_t tfm_svcall_psa_call(uint32_t *args, int32_t ns_caller, uint32_t lr)
@@ -136,7 +136,7 @@ psa_status_t tfm_svcall_psa_call(uint32_t *args, int32_t ns_caller, uint32_t lr)
     }
 
     return tfm_psa_call(handle, type, inptr, in_num, outptr, out_num, ns_caller,
-                        privileged);
+                        privileged, NULL);
 }
 
 void tfm_svcall_psa_close(uint32_t *args, int32_t ns_caller)
@@ -146,7 +146,7 @@ void tfm_svcall_psa_close(uint32_t *args, int32_t ns_caller)
     TFM_ASSERT(args != NULL);
     handle = args[0];
 
-    return tfm_psa_close(handle, ns_caller);
+    return tfm_psa_close(handle, ns_caller, NULL);
 }
 
 /*********************** SVC handler for PSA Service APIs ********************/
@@ -696,7 +696,7 @@ static void tfm_svcall_psa_reply(uint32_t *args)
     }
 
     if (is_tfm_rpc_msg(msg)) {
-        tfm_rpc_client_call_reply(NULL, ret);
+        tfm_rpc_client_call_reply(msg->owner_data, ret);
     } else {
         tfm_event_wake(&msg->ack_evnt, ret);
     }
