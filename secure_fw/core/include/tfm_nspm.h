@@ -32,6 +32,17 @@ int32_t tfm_nspm_get_current_client_id(void);
  * Note: This function should not return back.
  */
 psa_status_t tfm_nspm_thread_entry(void);
+
+/**
+ * \brief Get the private data of the NS client caller specified by client_id.
+ *        The private data is used to identify the NS client caller when its
+ *        client call is completed.
+ *
+ * \param[in] client_id         The client ID of the NS client caller
+ *
+ * \return The pointer to the private data of the NS client caller
+ */
+const void *tfm_nspm_get_client_data(int32_t client_id);
 #endif
 
 #ifdef TFM_MULTI_CORE_TOPOLOGY

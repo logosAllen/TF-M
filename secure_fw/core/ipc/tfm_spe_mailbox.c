@@ -235,12 +235,6 @@ int32_t tfm_mailbox_handle_msg(void)
             mailbox_clean_queue_slot(idx);
             continue;
         }
-
-        /*
-         * FIXME
-         * Although SPE mailbox message handle is set, it is not used currently
-         * since multiple ongoing NSPE PSA client calls are not supported yet.
-         */
         get_spe_mailbox_msg_handle(idx,
                                    &spe_mailbox_queue.queue[idx].msg_handle);
 

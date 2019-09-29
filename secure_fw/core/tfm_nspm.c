@@ -332,6 +332,13 @@ psa_status_t tfm_nspm_thread_entry(void)
     TFM_ASSERT(false);
     return PSA_SUCCESS;
 }
+
+const void *tfm_nspm_get_client_data(int32_t client_id)
+{
+    (void)client_id;
+
+    return NULL;
+}
 #endif
 
 void configure_ns_code(void)

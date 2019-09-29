@@ -11,6 +11,7 @@
 #include "tfm_internal_defines.h"
 #include "tfm_memory_utils.h"
 #include "tfm_message_queue.h"
+#include "tfm_nspm.h"
 #include "tfm_psa_client_call.h"
 #include "tfm_utils.h"
 #include "tfm_wait.h"
@@ -50,6 +51,7 @@ psa_status_t tfm_psa_connect(uint32_t sid, uint32_t minor_version,
     struct tfm_spm_service_t *service;
     struct tfm_msg_body_t *msg;
     psa_handle_t connect_handle;
+    const void *caller_data = NULL;
 
     /* It is a fatal error if the RoT Service does not exist on the platform */
     service = tfm_spm_get_service_by_sid(sid);
@@ -74,6 +76,11 @@ psa_status_t tfm_psa_connect(uint32_t sid, uint32_t minor_version,
         tfm_panic();
     }
 
+    /* Fetch NS client caller private data */
+    if (ns_caller) {
+        caller_data = tfm_nspm_get_client_data(ns_caller);
+    }
+
     /*
      * It is a fatal error if the version of the RoT Service requested is not
      * supported on the platform.
@@ -90,7 +97,7 @@ psa_status_t tfm_psa_connect(uint32_t sid, uint32_t minor_version,
 
     /* No input or output needed for connect message */
     tfm_spm_fill_msg(msg, service, connect_handle, PSA_IPC_CONNECT,
-                     ns_caller, NULL, 0, NULL, 0, NULL);
+                     ns_caller, NULL, 0, NULL, 0, NULL, caller_data);
 
     /*
      * Send message and wake up the SP who is waiting on message queue,
@@ -110,6 +117,7 @@ psa_status_t tfm_psa_call(psa_handle_t handle, int32_t type,
     psa_outvec outvecs[PSA_MAX_IOVEC];
     struct tfm_spm_service_t *service;
     struct tfm_msg_body_t *msg;
+    const void *caller_data = NULL;
     int i;
 
     /* It is a fatal error if in_len + out_len > PSA_MAX_IOVEC. */
@@ -171,6 +179,11 @@ psa_status_t tfm_psa_call(psa_handle_t handle, int32_t type,
         }
     }
 
+    /* Fetch NS client caller private data */
+    if (ns_caller) {
+        caller_data = tfm_nspm_get_client_data(ns_caller);
+    }
+
     /*
      * FixMe: Need to check if the message is unrecognized by the RoT
      * Service or incorrectly formatted.
@@ -182,7 +195,7 @@ psa_status_t tfm_psa_call(psa_handle_t handle, int32_t type,
     }
 
     tfm_spm_fill_msg(msg, service, handle, type, ns_caller, invecs,
-                     in_num, outvecs, out_num, outptr);
+                     in_num, outvecs, out_num, outptr, caller_data);
 
     /*
      * Send message and wake up the SP who is waiting on message queue,
@@ -199,6 +212,7 @@ void tfm_psa_close(psa_handle_t handle, int32_t ns_caller)
 {
     struct tfm_spm_service_t *service;
     struct tfm_msg_body_t *msg;
+    const void *caller_data = NULL;
 
     /* It will have no effect if called with the NULL handle */
     if (handle == PSA_NULL_HANDLE) {
@@ -215,6 +229,11 @@ void tfm_psa_close(psa_handle_t handle, int32_t ns_caller)
         tfm_panic();
     }
 
+    /* Fetch NS client caller private data */
+    if (ns_caller) {
+        caller_data = tfm_nspm_get_client_data(ns_caller);
+    }
+
     msg = tfm_spm_get_msg_buffer_from_conn_handle(handle);
     if (!msg) {
         /* FixMe: Need to implement one mechanism to resolve this failure. */
@@ -223,7 +242,7 @@ void tfm_psa_close(psa_handle_t handle, int32_t ns_caller)
 
     /* No input or output needed for close message */
     tfm_spm_fill_msg(msg, service, handle, PSA_IPC_DISCONNECT, ns_caller,
-                     NULL, 0, NULL, 0, NULL);
+                     NULL, 0, NULL, 0, NULL, caller_data);
 
     /*
      * Send message and wake up the SP who is waiting on message queue,
