@@ -90,6 +90,14 @@ static uint8_t acquire_empty_slot(const struct ns_mailbox_queue_t *queue)
     return idx;
 }
 
+/* Set the owner field for multiple outstanding PSA client call feature */
+static void mailbox_set_msg_owner(uint8_t idx, void *owner)
+{
+    if (idx < NUM_MAILBOX_QUEUE_SLOT) {
+        mailbox_queue_ptr->queue[idx].owner = owner;
+    }
+}
+
 mailbox_msg_handle_t mailbox_tx_client_call_req(uint32_t call_type,
                                     const struct psa_client_params_t *params,
                                     int32_t client_id)
@@ -97,6 +105,7 @@ mailbox_msg_handle_t mailbox_tx_client_call_req(uint32_t call_type,
     uint8_t idx;
     struct mailbox_msg_t *msg_ptr;
     mailbox_msg_handle_t handle;
+    void *task_handle;
 
     if (!mailbox_queue_ptr) {
         return MAILBOX_MSG_NULL_HANDLE;
@@ -117,6 +126,13 @@ mailbox_msg_handle_t mailbox_tx_client_call_req(uint32_t call_type,
     msg_ptr->call_type = call_type;
     memcpy(&msg_ptr->params, params, sizeof(msg_ptr->params));
     msg_ptr->client_id = client_id;
+
+    /*
+     * Fetch the current task handle. The task will be woken up according the
+     * handle value set in the owner field.
+     */
+    task_handle = mailbox_get_task_handle();
+    mailbox_set_msg_owner(idx, task_handle);
 
     get_mailbox_msg_handle(idx, &handle);
 
@@ -149,6 +165,9 @@ int32_t mailbox_rx_client_call_reply(mailbox_msg_handle_t handle,
     }
 
     *reply = mailbox_queue_ptr->queue[idx].reply.return_val;
+
+    /* Clear up the owner field */
+    mailbox_queue_ptr->queue[idx].owner = NULL;
 
     mailbox_enter_critical();
     set_queue_slot_empty(idx);
@@ -214,4 +233,31 @@ int32_t mailbox_init(struct ns_mailbox_queue_t *queue)
     ret = mailbox_hal_init(queue);
 
     return ret;
+}
+
+ __attribute__((weak))
+void *mailbox_get_task_handle(void)
+{
+    return NULL;
+}
+
+void *mailbox_get_msg_owner(mailbox_msg_handle_t handle)
+{
+    uint8_t idx;
+    int32_t ret;
+
+    if (!mailbox_queue_ptr) {
+        return NULL;
+    }
+
+    if (handle == MAILBOX_MSG_NULL_HANDLE) {
+        return NULL;
+    }
+
+    ret = get_mailbox_msg_idx(handle, &idx);
+    if (ret != MAILBOX_SUCCESS) {
+        return NULL;
+    }
+
+    return mailbox_queue_ptr->queue[idx].owner;
 }

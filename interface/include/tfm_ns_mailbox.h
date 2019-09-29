@@ -93,4 +93,28 @@ void mailbox_enter_critical(void);
  */
 void mailbox_exit_critical(void);
 
+/**
+ * \brief Get the handle of the current Non-secure task executing mailbox
+ *        functionalities
+ *
+ * \note To support multiple outstanding PSA client call from Non-secure, this
+ *       function should be implemented according to platform, Non-secure OS
+ *       and actual use scenario.
+ *       This function can be ignored if multiple outstanding PSA client call
+ *       feature is not required.
+ *
+ * \return Return the handle of task.
+ */
+void *mailbox_get_task_handle(void);
+
+/**
+ * \brief Return the owner information of a mailbox message according to the
+ *        \ref mailbox_msg_handle_t
+ *
+ * \param[in] handle            The handle of mailbox message.
+ *
+ * \return Return the owner value.
+ */
+void *mailbox_get_msg_owner(mailbox_msg_handle_t handle);
+
 #endif
