@@ -68,6 +68,19 @@ bool tfm_ns_mailbox_is_msg_replied(mailbox_msg_handle_t handle);
 int32_t tfm_ns_mailbox_init(struct ns_mailbox_queue_t *queue);
 
 /**
+ * \brief Get the handle of the current non-secure task executing mailbox
+ *        functionalities
+ *
+ * \note This function should be implemented according to platform, NS OS
+ *       and actual use scenario.
+ *       This function can be ignored or return NULL if sleep/wake-up mechanism
+ *       is not required in PSA Client API implementation.
+ *
+ * \return Return the handle of task.
+ */
+const void *tfm_ns_mailbox_get_task_handle(void);
+
+/**
  * \brief Platform specific NSPE mailbox initialization.
  *        Invoked by \ref tfm_ns_mailbox_init().
  *
