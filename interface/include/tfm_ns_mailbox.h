@@ -93,4 +93,26 @@ void mailbox_enter_critical(void);
  */
 void mailbox_exit_critical(void);
 
+/**
+ * \brief Set the owner of a mailbox message according to the
+ *        \ref mailbox_msg_handle_t
+ *
+ * \param[in] handle            The handle of mailbox message to be set.
+ * \param[in] owner             The pointer to the owner information.
+ *
+ * \retval MAILBOX_SUCCESS      Operation succeeded.
+ * \retval Other return code    Operation failed with an error code.
+ */
+int32_t mailbox_set_msg_owner(mailbox_msg_handle_t handle, void *owner);
+
+/**
+ * \brief Return the owner information of a mailbox message according to the
+ *        \ref mailbox_msg_handle_t
+ *
+ * \param[in] handle            The handle of mailbox message.
+ *
+ * \return Return the owner value.
+ */
+void *mailbox_get_msg_owner(mailbox_msg_handle_t handle);
+
 #endif
