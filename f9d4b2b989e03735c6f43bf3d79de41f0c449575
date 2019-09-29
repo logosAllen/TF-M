@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9de6cca6_1651e73f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-09-29T06:07:34Z",
+      "side": 1,
+      "message": "fixed.",
+      "parentUuid": "2724677a_a15c2356",
+      "range": {
+        "startLine": 10,
+        "startChar": 50,
+        "endLine": 10,
+        "endChar": 62
+      },
+      "revId": "f9d4b2b989e03735c6f43bf3d79de41f0c449575",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cae4b24a_a4daebbe",
         "filename": "docs/user_guides/tfm_sw_requirement.rst",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-09-26T08:31:49Z",
       "side": 1,
       "message": "This looks ugly in the rendered documentation (see http://10.45.25.69/~gyorgy/2095_2_1/docs/user_guides/tfm_sw_requirement.html#supported-build-environments).\nPlease either use bold style as described here: http://docutils.sourceforge.net/docs/user/rst/quickstart.html#text-styles or use the \".. note::\" directive as described here: https://www.sphinx-doc.org/en/master/usage/restructuredtext/directives.html",
+      "range": {
+        "startLine": 123,
+        "startChar": 6,
+        "endLine": 123,
+        "endChar": 8
+      },
+      "revId": "f9d4b2b989e03735c6f43bf3d79de41f0c449575",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90a87d8f_7c40930a",
+        "filename": "docs/user_guides/tfm_sw_requirement.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-09-29T06:07:34Z",
+      "side": 1,
+      "message": "thank you, the websites are very helpful.\nuse a \".. note::\" here.",
+      "parentUuid": "cae4b24a_a4daebbe",
       "range": {
         "startLine": 123,
         "startChar": 6,
