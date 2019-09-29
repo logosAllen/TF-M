@@ -24,6 +24,12 @@ struct tfm_msg_body_t {
                                      * Save caller outvec pointer for
                                      * write length update
                                      */
+    void *owner_data;               /*
+                                     * Pointer to the private data of
+                                     * the owner of this message.
+                                     * It can be used to identify the
+                                     * owner in multi-core topology.
+                                     */
     struct tfm_msg_body_t *next;    /* List operators                   */
 };
 
