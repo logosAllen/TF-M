@@ -97,12 +97,13 @@ psa_handle_t tfm_psa_connect_veneer(uint32_t sid, uint32_t version)
 }
 
 __tfm_secure_gateway_attributes__
-psa_status_t tfm_psa_call_veneer(psa_handle_t handle, int32_t type,
+psa_status_t tfm_psa_call_veneer(psa_handle_t handle,
+                                 struct tfm_control_parameter_t *ctrl_param,
                                  const psa_invec *in_vecs,
                                  const psa_invec *out_vecs)
 {
-    TFM_CORE_NS_IPC_REQUEST_VENEER(tfm_svcall_psa_call, handle, type, in_vecs,
-                                   out_vecs);
+    TFM_CORE_NS_IPC_REQUEST_VENEER(tfm_svcall_psa_call, handle, ctrl_param,
+                                   in_vecs, out_vecs);
 }
 
 __tfm_secure_gateway_attributes__
