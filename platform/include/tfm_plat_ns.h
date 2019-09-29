@@ -21,6 +21,14 @@ extern "C" {
 */
 int32_t tfm_ns_platform_init(void);
 
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+__attribute__((weak))
+const void *tfm_ns_mailbox_get_task_handle(void)
+{
+    return NULL;
+}
+#endif
+
 #ifdef __cplusplus
 }
 #endif
