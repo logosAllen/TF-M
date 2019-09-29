@@ -150,6 +150,9 @@ int32_t mailbox_rx_client_call_reply(mailbox_msg_handle_t handle,
 
     *reply = mailbox_queue_ptr->queue[idx].reply.return_val;
 
+    /* Clear up the owner field */
+    mailbox_queue_ptr->queue[idx].owner = NULL;
+
     mailbox_enter_critical();
     set_queue_slot_empty(idx);
     clear_queue_slot_replied(idx);
@@ -186,6 +189,56 @@ bool mailbox_is_msg_replied(mailbox_msg_handle_t handle)
     }
 
     return false;
+}
+
+int32_t mailbox_set_msg_owner(mailbox_msg_handle_t handle, void *owner)
+{
+    uint8_t idx;
+    int32_t ret;
+
+    if (!mailbox_queue_ptr || !owner) {
+        return MAILBOX_INVAL_PARAMS;
+    }
+
+    if (handle == MAILBOX_MSG_NULL_HANDLE) {
+        return MAILBOX_INVAL_PARAMS;
+    }
+
+    ret = get_mailbox_msg_idx(handle, &idx);
+    if (ret != MAILBOX_SUCCESS) {
+        return ret;
+    }
+
+    /*
+     * Skip the critical section protection.
+     * The owner information is only touched on non-secure core.
+     * Besides, setting owner, checking owner and cleaning owner are always
+     * sequential.
+     */
+    mailbox_queue_ptr->queue[idx].owner = owner;
+
+    return MAILBOX_SUCCESS;
+}
+
+void *mailbox_get_msg_owner(mailbox_msg_handle_t handle)
+{
+    uint8_t idx;
+    int32_t ret;
+
+    if (!mailbox_queue_ptr) {
+        return NULL;
+    }
+
+    if (handle == MAILBOX_MSG_NULL_HANDLE) {
+        return NULL;
+    }
+
+    ret = get_mailbox_msg_idx(handle, &idx);
+    if (ret != MAILBOX_SUCCESS) {
+        return NULL;
+    }
+
+    return mailbox_queue_ptr->queue[idx].owner;
 }
 
 int32_t mailbox_init(struct ns_mailbox_queue_t *queue)
