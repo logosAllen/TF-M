@@ -168,3 +168,24 @@ void os_wrapper_thread_exit(void)
 {
     osThreadExit();
 }
+
+uint32_t os_wrapper_thread_set_flag(void *handle, uint32_t flags)
+{
+    return osThreadFlagsSet((osThreadId_t)handle, flags);
+}
+
+/*
+ * According to the description of CMSIS-RTOS v2 Thread Flags,
+ * osThreadFlagsSet() can be called inside Interrupt Service Routine.
+ */
+uint32_t os_wrapper_thread_set_flag_isr(void *handle, uint32_t flags)
+{
+    return osThreadFlagsSet((osThreadId_t)handle, flags);
+}
+
+uint32_t os_wrapper_thread_wait_flag(uint32_t flags, uint32_t timeout)
+{
+    return osThreadFlagsWait(flags, osFlagsWaitAll,
+                             (timeout == OS_WRAPPER_WAIT_FOREVER) ?
+                             osWaitForever : timeout);
+}
