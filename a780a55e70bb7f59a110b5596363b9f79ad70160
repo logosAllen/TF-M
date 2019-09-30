@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c5434f9_855c2f0f",
+        "filename": "secure_fw/core/arch/CMakeLists.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-30T06:13:53Z",
+      "side": 1,
+      "message": "No newline at end of file.",
+      "revId": "a780a55e70bb7f59a110b5596363b9f79ad70160",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27ee0c7a_784e7442",
+        "filename": "secure_fw/include/tfm_core_svc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-09-30T06:13:53Z",
+      "side": 1,
+      "message": "Please update this.",
+      "range": {
+        "startLine": 8,
+        "startChar": 8,
+        "endLine": 8,
+        "endChar": 21
+      },
+      "revId": "a780a55e70bb7f59a110b5596363b9f79ad70160",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
