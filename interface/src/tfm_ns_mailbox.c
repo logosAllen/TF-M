@@ -36,7 +36,7 @@ static inline int32_t get_mailbox_msg_handle(uint8_t idx,
                                              mailbox_msg_handle_t *handle)
 {
     if ((idx >= NUM_MAILBOX_QUEUE_SLOT) || !handle) {
-        return MAILBOX_MSG_NULL_HANDLE;
+        return MAILBOX_INVAL_PARAMS;
     }
 
     *handle = (mailbox_msg_handle_t)(idx + 1);
@@ -222,6 +222,45 @@ bool mailbox_is_msg_replied(mailbox_msg_handle_t handle)
     return is_replied;
 }
 
+mailbox_msg_handle_t mailbox_fetch_notified_msg_handle_isr(void)
+{
+    uint8_t idx;
+    int32_t ret;
+    mailbox_msg_handle_t handle;
+    mailbox_queue_status_t status;
+
+    if (!mailbox_queue_ptr) {
+        return MAILBOX_INVAL_PARAMS;
+    }
+
+    mailbox_enter_critical_isr();
+    status = mailbox_queue_ptr->notified_slots;
+    mailbox_exit_critical_isr();
+
+    if (!status) {
+        return MAILBOX_MSG_NULL_HANDLE;
+    }
+
+    for (idx = 0; idx < NUM_MAILBOX_QUEUE_SLOT; idx++) {
+        /* Find the first notified message in queue */
+        if (status & (0x1 << idx)) {
+            mailbox_enter_critical_isr();
+            clear_queue_slot_notified(idx);
+            set_queue_slot_replied(idx);
+            mailbox_exit_critical_isr();
+
+            break;
+        }
+    }
+
+    ret = get_mailbox_msg_handle(idx, &handle);
+    if (ret == MAILBOX_SUCCESS) {
+        return handle;
+    }
+
+    return MAILBOX_MSG_NULL_HANDLE;
+}
+
 int32_t mailbox_init(struct ns_mailbox_queue_t *queue)
 {
     int32_t ret;
@@ -275,4 +314,37 @@ void *mailbox_get_msg_owner(mailbox_msg_handle_t handle)
     }
 
     return mailbox_queue_ptr->queue[idx].owner;
+}
+
+int32_t mailbox_wait_spe_reply_event(mailbox_msg_handle_t handle)
+{
+    uint8_t idx;
+    int32_t ret;
+    uint32_t status;
+
+    if (!mailbox_queue_ptr) {
+        return MAILBOX_INVAL_PARAMS;
+    }
+
+    if (handle == MAILBOX_MSG_NULL_HANDLE) {
+        return MAILBOX_INVAL_PARAMS;
+    }
+
+    while (1) {
+        mailbox_wait_reply_event(handle);
+
+        ret = get_mailbox_msg_idx(handle, &idx);
+        if (ret != MAILBOX_SUCCESS) {
+            continue;
+        }
+
+        mailbox_enter_critical();
+        status = mailbox_queue_ptr->replied_slots;
+        mailbox_exit_critical();
+
+        if (status & (1 << idx))
+            break;
+    }
+
+    return MAILBOX_SUCCESS;
 }

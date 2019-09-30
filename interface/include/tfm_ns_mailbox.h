@@ -131,4 +131,38 @@ void *mailbox_get_task_handle(void);
  */
 void *mailbox_get_msg_owner(mailbox_msg_handle_t handle);
 
+/**
+ * \brief Fetch the first replied mailbox message in the NSPE mailbox queue
+ *        during processing in IRQ handler
+ *
+ * \note The notified flag of that fetched mailbox message is cleared.
+ *
+ * \return Return the \ref mailbox_msg_handle_t of the first notified mailbox
+ *         message in the queue.
+ *         Otherwise, return \ref MAILBOX_MSG_NULL_HANDLE
+ */
+mailbox_msg_handle_t mailbox_fetch_notified_msg_handle_isr(void);
+
+/**
+ * \brief Wait for the notification of reply returned from SPE to the mailbox
+ *        message specified by \ref mailbox_msg_handle_t
+ *
+ * \param[in] handle            The handle of mailbox message.
+ *
+ * \retval MAILBOX_SUCCESS      Return from waiting successfully.
+ * \retval Other return code    Failed to wait with an error code.
+ */
+int32_t mailbox_wait_spe_reply_event(mailbox_msg_handle_t handle);
+
+/**
+ * \brief Wait for the event/flag of reply arrival. The underlying waiting
+ *        mechcanism is implemented by platform support and NS OS.
+ *
+ * \note The wait mechanism implementation depends on the actual use scenario
+ *       and NS OS implementation.
+ *
+ * \param[in] handle            The handle of mailbox message.
+ */
+void mailbox_wait_reply_event(mailbox_msg_handle_t handle);
+
 #endif

@@ -38,10 +38,21 @@
  */
 #define PSA_INTER_CORE_COMM_ERR         (INT32_MIN + 0xFF)
 
-static void mailbox_wait_reply(mailbox_msg_handle_t handle)
+static inline void wait_reply(mailbox_msg_handle_t handle)
 {
+    /*
+     * If the system can support multiple outstanding PSA Client calls, call
+     * mailbox_wait_spe_reply_event() to sleep and wait for notification when
+     * PSA Client reply is returned.
+     * Otherwise, simply looping the reply status of the mailbox message of
+     * current thread.
+     */
+#ifdef TFM_MULTI_CORE_MULTI_CLIENT_CALL
+    mailbox_wait_spe_reply_event(handle);
+#else
     while (!mailbox_is_msg_replied(handle)) {
     }
+#endif
 }
 
 /**** API functions ****/
@@ -64,7 +75,7 @@ uint32_t psa_framework_version(void)
         return PSA_VERSION_NONE;
     }
 
-    mailbox_wait_reply(handle);
+    wait_reply(handle);
 
     ret = mailbox_rx_client_call_reply(handle, (int32_t *)&version);
     if (ret != MAILBOX_SUCCESS) {
@@ -98,7 +109,7 @@ uint32_t psa_version(uint32_t sid)
         return PSA_VERSION_NONE;
     }
 
-    mailbox_wait_reply(handle);
+    wait_reply(handle);
 
     ret = mailbox_rx_client_call_reply(handle, (int32_t *)&version);
     if (ret != MAILBOX_SUCCESS) {
@@ -133,7 +144,7 @@ psa_handle_t psa_connect(uint32_t sid, uint32_t minor_version)
         return PSA_NULL_HANDLE;
     }
 
-    mailbox_wait_reply(handle);
+    wait_reply(handle);
 
     ret = mailbox_rx_client_call_reply(handle, (int32_t *)&psa_handle);
     if (ret != MAILBOX_SUCCESS) {
@@ -174,7 +185,7 @@ psa_status_t psa_call(psa_handle_t handle, int32_t type,
         return PSA_INTER_CORE_COMM_ERR;
     }
 
-    mailbox_wait_reply(msg_handle);
+    wait_reply(msg_handle);
 
     ret = mailbox_rx_client_call_reply(msg_handle, (int32_t *)&status);
     if (ret != MAILBOX_SUCCESS) {
@@ -207,7 +218,7 @@ void psa_close(psa_handle_t handle)
         return;
     }
 
-    mailbox_wait_reply(msg_handle);
+    wait_reply(msg_handle);
 
     (void)mailbox_rx_client_call_reply(msg_handle, &reply);
 

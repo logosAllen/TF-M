@@ -12,6 +12,8 @@ include("Common/MultiCore")
 
 # Select configuration of multi-core topology
 enable_multi_core_topology_config()
+# Enable multiple outstanding PSA client call feature
+set(TFM_MULTI_CORE_MULTI_CLIENT_CALL ON)
 
 set(TFM_NS_CLIENT_IDENTIFICATION OFF)
 

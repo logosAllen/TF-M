@@ -8,7 +8,6 @@
 /* -------------------------------------- Includes ----------------------------------- */
 #include <limits.h>
 #include <string.h>
-#include <stdio.h>
 
 #include "cmsis_compiler.h"
 
@@ -17,6 +16,7 @@
 #include "cy_ipc_sema.h"
 
 #include "ns_ipc_config.h"
+#include "os_wrapper/thread.h"
 #include "tfm_ns_mailbox.h"
 #include "platform_multicore.h"
 
@@ -65,6 +65,16 @@ static int32_t mailbox_sema_init(void)
     }
 #endif
     return PLATFORM_MAILBOX_SUCCESS;
+}
+
+void *mailbox_get_task_handle(void)
+{
+    return os_wrapper_thread_get_handle();
+}
+
+void mailbox_wait_reply_event(mailbox_msg_handle_t handle)
+{
+    os_wrapper_thread_wait_flag((uint32_t)handle, OS_WRAPPER_WAIT_FOREVER);
 }
 
 int32_t mailbox_hal_init(struct ns_mailbox_queue_t *queue)
@@ -248,13 +258,24 @@ static bool mailbox_clear_intr(void)
 
 void cpuss_interrupts_ipc_5_IRQHandler(void)
 {
+    mailbox_msg_handle_t handle;
+    void *thread_handle;
     uint32_t magic;
 
     if (!mailbox_clear_intr())
         return;
 
     platform_mailbox_fetch_msg_data(&magic);
-    if (magic != PSA_CLIENT_CALL_REPLY_MAGIC) {
-        printf("Warning: NS mailbox received an invalid message\n");
+    if (magic == PSA_CLIENT_CALL_REPLY_MAGIC) {
+        /* Handle all the pending replies */
+        while (1) {
+            handle = mailbox_fetch_notified_msg_handle_isr();
+            if (handle == MAILBOX_MSG_NULL_HANDLE) {
+                break;
+            }
+
+            thread_handle = mailbox_get_msg_owner(handle);
+            os_wrapper_thread_set_flag(thread_handle, (uint32_t)handle);
+        }
     }
 }
