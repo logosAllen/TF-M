@@ -7,7 +7,7 @@
 
 #include <inttypes.h>
 #include <stdio.h>
-#include "tfm_svc.h"
+#include "tfm_core_svc.h"
 #include "psa/client.h"
 #include "psa/service.h"
 

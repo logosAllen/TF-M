@@ -9,7 +9,7 @@
 #include <stdlib.h>
 #include "psa/client.h"
 #include "psa/service.h"
-#include "tfm_svc.h"
+#include "tfm_core_svc.h"
 #include "tfm_svcalls.h"
 #include "tfm_thread.h"
 #include "tfm_wait.h"
