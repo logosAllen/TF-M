@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2fb9a41e_b507a06c",
+        "filename": "bl2/src/boot_record.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-09-30T18:29:25Z",
+      "side": 0,
+      "message": "I suggest to introduce a compile time switch, to keep backward compatibility for a while but mark the individual claim passing as deprecated.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 3
+      },
+      "revId": "981061e763261ec125757cea4c3e253f151852d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46ef6f57_154f056b",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-09-30T18:29:25Z",
+      "side": 0,
+      "message": "I suggest to introduce a compile time switch, to keep backward compatibility for a while but mark the individual claim passing as deprecated.",
+      "revId": "981061e763261ec125757cea4c3e253f151852d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}

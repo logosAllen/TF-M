@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3934231_8d4ec0eb",
+        "filename": "bl2/ext/mcuboot/bootutil/src/loader.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2130,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-09-30T18:29:25Z",
+      "side": 1,
+      "message": "see comments in previous commit about preserving old interface name",
+      "range": {
+        "startLine": 2130,
+        "startChar": 13,
+        "endLine": 2130,
+        "endChar": 34
+      },
+      "revId": "d2bcfc7142065dfaeda53a23890ae181242b4af7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de1d0e67_bf07e683",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-09-30T18:29:25Z",
+      "side": 1,
+      "message": "Could you just introduce a local variable for this?",
+      "range": {
+        "startLine": 275,
+        "startChar": 20,
+        "endLine": 276,
+        "endChar": 76
+      },
+      "revId": "d2bcfc7142065dfaeda53a23890ae181242b4af7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
