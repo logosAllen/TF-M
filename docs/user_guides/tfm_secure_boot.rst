@@ -1,5 +1,5 @@
 ##############################
-Trusted Firmware M secure boot
+Secure boot
 ##############################
 For secure devices it is security critical to enforce firmware authenticity to
 protect against execution of malicious software. This is implemented by building

@@ -1,4 +1,4 @@
-Trusted Firmware M - Maintainers
+Maintainers
 ================================
 
 Trusted Firmware M is a community maintained project. Contributions can only

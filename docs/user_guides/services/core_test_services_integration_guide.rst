@@ -1,5 +1,5 @@
 ################################
-TF-M Core Test integration guide
+Core Test integration guide
 ################################
 
 ************

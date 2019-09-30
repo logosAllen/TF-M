@@ -1,5 +1,5 @@
 ########################################
-TF-M glossary of terms and abbreviations
+Glossary of terms and abbreviations
 ########################################
 
 ************
