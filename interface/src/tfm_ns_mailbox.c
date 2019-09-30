@@ -36,7 +36,7 @@ static inline int32_t get_mailbox_msg_handle(uint8_t idx,
                                              mailbox_msg_handle_t *handle)
 {
     if ((idx >= NUM_MAILBOX_QUEUE_SLOT) || !handle) {
-        return MAILBOX_MSG_NULL_HANDLE;
+        return MAILBOX_INVAL_PARAMS;
     }
 
     *handle = (mailbox_msg_handle_t)(idx + 1);
@@ -155,7 +155,6 @@ int32_t mailbox_rx_client_call_reply(mailbox_msg_handle_t handle,
 
     mailbox_enter_critical();
     set_queue_slot_empty(idx);
-    clear_queue_slot_replied(idx);
     mailbox_exit_critical();
 
     return MAILBOX_SUCCESS;
@@ -239,6 +238,44 @@ void *mailbox_get_msg_owner(mailbox_msg_handle_t handle)
     }
 
     return mailbox_queue_ptr->queue[idx].owner;
+}
+
+mailbox_msg_handle_t mailbox_fetch_replied_msg_handle(void)
+{
+    uint8_t idx;
+    int32_t ret;
+    mailbox_msg_handle_t handle;
+    mailbox_queue_status_t status;
+
+    if (!mailbox_queue_ptr) {
+        return MAILBOX_INVAL_PARAMS;
+    }
+
+    mailbox_enter_critical();
+    status = mailbox_queue_ptr->replied_slots;
+    mailbox_exit_critical();
+
+    if (!status) {
+        return MAILBOX_MSG_NULL_HANDLE;
+    }
+
+    for (idx = 0; idx < NUM_MAILBOX_QUEUE_SLOT; idx++) {
+        /* Find the first replied message in queue */
+        if (status & (0x1 << idx)) {
+            mailbox_enter_critical();
+            clear_queue_slot_replied(idx);
+            mailbox_exit_critical();
+
+            break;
+        }
+    }
+
+    ret = get_mailbox_msg_handle(idx, &handle);
+    if (ret == MAILBOX_SUCCESS) {
+        return handle;
+    }
+
+    return MAILBOX_MSG_NULL_HANDLE;
 }
 
 int32_t mailbox_init(struct ns_mailbox_queue_t *queue)
