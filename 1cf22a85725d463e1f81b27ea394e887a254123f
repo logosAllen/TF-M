@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c09a672c_18279bea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-09-30T19:31:29Z",
+      "side": 1,
+      "message": "\"mismatch\", perhaps?",
+      "range": {
+        "startLine": 7,
+        "startChar": 23,
+        "endLine": 7,
+        "endChar": 31
+      },
+      "revId": "1cf22a85725d463e1f81b27ea394e887a254123f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc674661_053c3d1d",
         "filename": "platform/ext/target/musca_b1/CMSIS_Driver/Driver_Flash.c",
         "patchSetId": 1
@@ -96,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c89ed6c4_61dfd75c",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-09-30T19:31:29Z",
+      "side": 1,
+      "message": "You missed my main point - did you check that ((uintptr_t)p + s - 1) gives the same number as, say ((char *)p + s - 1) ? Because I think you\u0027ll find that you\u0027ve broken this test with this change.\n\nTo demonstrate:\n$ cat test.c\n#include \u003cstdio.h\u003e\n#include \u003cstdint.h\u003e\n\nvoid main(void)\n{\n        void *a \u003d 0x10000000;\n        uintptr_t *b \u003d (uintptr_t *)a;\n        char *c \u003d (char *)a;\n        uint32_t *d \u003d (uint32_t *)a;\n\n        printf(\"a+1 \u003d %#x\\n\", (unsigned int)(a + 1));\n        printf(\"b+1 \u003d %#x\\n\", (unsigned int)(b + 1));\n        printf(\"c+1 \u003d %#x\\n\", (unsigned int)(c + 1));\n        printf(\"d+1 \u003d %#x\\n\", (unsigned int)(d + 1));\n}\n$ gcc test.c\ntest.c: In function ‘main’:\ntest.c:6:12: warning: initialization makes pointer from integer without a cast [-Wint-conversion]\n  void *a \u003d 0x10000000;\n            ^~~~~~~~~~\ntest.c:11:24: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]\n  printf(\"a+1 \u003d %#x\\n\", (unsigned int)(a + 1));\n                        ^\ntest.c:12:24: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]\n  printf(\"b+1 \u003d %#x\\n\", (unsigned int)(b + 1));\n                        ^\ntest.c:13:24: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]\n  printf(\"c+1 \u003d %#x\\n\", (unsigned int)(c + 1));\n                        ^\ntest.c:14:24: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]\n  printf(\"d+1 \u003d %#x\\n\", (unsigned int)(d + 1));\n                        ^\n$ ./a.out\na+1 \u003d 0x10000001\nb+1 \u003d 0x10000008\nc+1 \u003d 0x10000001\nd+1 \u003d 0x10000004\n\nNote that a+1 \u003d\u003d c+1 but !\u003d b+1 and !\u003d d+1. If you don\u0027t understand why that is, you probably shouldn\u0027t be making this kind of change without a regression test to ensure that your changes don\u0027t break anything.",
+      "parentUuid": "6ba4406a_806786f1",
+      "range": {
+        "startLine": 47,
+        "startChar": 24,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "1cf22a85725d463e1f81b27ea394e887a254123f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0dabfaec_64021870",
         "filename": "secure_fw/spm/spm_api_ipc.c",
         "patchSetId": 1
@@ -131,6 +178,30 @@
       "side": 1,
       "message": "After I remove this type-casting (tfm_thid_func_t), it will raised an error:  comparison of distinct pointer types lacks a cast.",
       "parentUuid": "0dabfaec_64021870",
+      "range": {
+        "startLine": 555,
+        "startChar": 29,
+        "endLine": 555,
+        "endChar": 46
+      },
+      "revId": "1cf22a85725d463e1f81b27ea394e887a254123f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2214488_01f81805",
+        "filename": "secure_fw/spm/spm_api_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-09-30T19:31:29Z",
+      "side": 1,
+      "message": "I\u0027ll re-iterate the key part of my question - why isn\u0027t tfm_nspm_thread_entry already a tfm_thrd_func_t?\nChanging the type of tfm_nspm_thread_entry seems like a better fix to the issue you\u0027re trying to fix.\n\nHonestly, this looks like the typecasts are hiding a bug:\npsa_status_t tfm_nspm_thread_entry(void);\ntypedef void *(*tfm_thrd_func_t)(void *);\nSo the two function prototypes are quite different, and it looks like tfm_nspm_thread_entry isn\u0027t suitable for use as a tfm_thrd_func_t. Rather, it seems to be intended for use as a sp_init_function.",
+      "parentUuid": "a11a760f_1686d288",
       "range": {
         "startLine": 555,
         "startChar": 29,
