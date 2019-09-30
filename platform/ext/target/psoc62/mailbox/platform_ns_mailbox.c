@@ -8,7 +8,6 @@
 /* -------------------------------------- Includes ----------------------------------- */
 #include <limits.h>
 #include <string.h>
-#include <stdio.h>
 
 #include "cmsis_compiler.h"
 
@@ -17,8 +16,14 @@
 #include "cy_ipc_sema.h"
 
 #include "ns_ipc_config.h"
+#include "os_wrapper/thread.h"
 #include "tfm_ns_mailbox.h"
 #include "platform_multicore.h"
+
+#define REPLY_THREAD_PRIORITY      32
+#define REPLY_EVENT_FLAG           0x1
+
+static void *reply_thread_handle = NULL;
 
 /* -------------------------------------- HAL API ------------------------------------ */
 
@@ -61,6 +66,35 @@ static int32_t mailbox_sema_init(void)
         return PLATFORM_MAILBOX_INIT_ERROR;
     }
     return PLATFORM_MAILBOX_SUCCESS;
+}
+
+void mailbox_wait_reply(mailbox_msg_handle_t handle)
+{
+    void *task_handle = os_wrapper_thread_get_handle();
+
+    mailbox_set_msg_owner(handle, task_handle);
+
+    os_wrapper_thread_wait_flag((uint32_t)handle, OS_WRAPPER_WAIT_FOREVER);
+}
+
+static void reply_dispatch_thread(void *queue)
+{
+    mailbox_msg_handle_t handle;
+    void *thread_handle;
+
+    while (1) {
+        while (1) {
+            handle = mailbox_fetch_replied_msg_handle();
+            if (handle == MAILBOX_MSG_NULL_HANDLE) {
+                break;
+            }
+
+            thread_handle = mailbox_get_msg_owner(handle);
+            os_wrapper_thread_set_flag(thread_handle, (uint32_t)handle);
+        }
+
+        os_wrapper_thread_wait_flag(REPLY_EVENT_FLAG, OS_WRAPPER_WAIT_FOREVER);
+    }
 }
 
 int32_t mailbox_hal_init(struct ns_mailbox_queue_t *queue)
@@ -109,6 +143,15 @@ int32_t mailbox_hal_init(struct ns_mailbox_queue_t *queue)
         }
     }
 
+    /*
+     * Create a thread to dispatch the replies from SPE and wake up the
+     * correspoding sleeping caller threads
+     */
+    reply_thread_handle = os_wrapper_thread_new("Mailbox Reply Dispatch Thread",
+                                                OS_WRAPPER_DEFAULT_STACK_SIZE,
+                                                reply_dispatch_thread, queue,
+                                                REPLY_THREAD_PRIORITY);
+
     mailbox_ipc_config();
 
     return MAILBOX_SUCCESS;
@@ -152,7 +195,8 @@ void cpuss_interrupts_ipc_5_IRQHandler(void)
         return;
 
     platform_mailbox_fetch_msg_data(&magic);
-    if (magic != PSA_CLIENT_CALL_REPLY_MAGIC) {
-        printf("Warning: NS mailbox received an invalid message\n");
+    if (magic == PSA_CLIENT_CALL_REPLY_MAGIC) {
+        /* Trigger reply dispatch thread to handle the replied message */
+        os_wrapper_thread_set_flag_isr(reply_thread_handle, REPLY_EVENT_FLAG);
     }
 }
