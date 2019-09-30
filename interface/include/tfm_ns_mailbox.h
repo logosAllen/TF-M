@@ -115,4 +115,25 @@ int32_t mailbox_set_msg_owner(mailbox_msg_handle_t handle, void *owner);
  */
 void *mailbox_get_msg_owner(mailbox_msg_handle_t handle);
 
+/**
+ * \brief Fetch the first replied mailbox message in the NSPE mailbox queue.
+ *
+ * \note The replied flag of that fetched mailbox message is cleared.
+ *
+ * \return Return the \ref mailbox_msg_handle_t if a reply exists.
+ *         Otherwise, return \ref MAILBOX_MSG_NULL_HANDLE
+ */
+mailbox_msg_handle_t mailbox_fetch_replied_msg_handle(void);
+
+/**
+ * \brief Wait for the reply to the mailbox message specified by
+ *        \ref mailbox_msg_handle_t
+ *
+ * \note The wait mechanism implementation depends on the actual use scenario
+ *       and NS OS implementation.
+ *
+ * \param[in] handle            The handle of mailbox message.
+ */
+void mailbox_wait_reply(mailbox_msg_handle_t handle);
+
 #endif

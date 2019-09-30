@@ -38,10 +38,9 @@
  */
 #define PSA_INTER_CORE_COMM_ERR         (INT32_MIN + 0xFF)
 
-static void mailbox_wait_reply(mailbox_msg_handle_t handle)
+static void wait_reply(mailbox_msg_handle_t handle)
 {
-    while (!mailbox_is_msg_replied(handle)) {
-    }
+    mailbox_wait_reply(handle);
 }
 
 /**** API functions ****/
@@ -64,7 +63,7 @@ uint32_t psa_framework_version(void)
         return PSA_VERSION_NONE;
     }
 
-    mailbox_wait_reply(handle);
+    wait_reply(handle);
 
     ret = mailbox_rx_client_call_reply(handle, (int32_t *)&version);
     if (ret != MAILBOX_SUCCESS) {
@@ -98,7 +97,7 @@ uint32_t psa_version(uint32_t sid)
         return PSA_VERSION_NONE;
     }
 
-    mailbox_wait_reply(handle);
+    wait_reply(handle);
 
     ret = mailbox_rx_client_call_reply(handle, (int32_t *)&version);
     if (ret != MAILBOX_SUCCESS) {
@@ -133,7 +132,7 @@ psa_handle_t psa_connect(uint32_t sid, uint32_t minor_version)
         return PSA_NULL_HANDLE;
     }
 
-    mailbox_wait_reply(handle);
+    wait_reply(handle);
 
     ret = mailbox_rx_client_call_reply(handle, (int32_t *)&psa_handle);
     if (ret != MAILBOX_SUCCESS) {
@@ -174,7 +173,7 @@ psa_status_t psa_call(psa_handle_t handle, int32_t type,
         return PSA_INTER_CORE_COMM_ERR;
     }
 
-    mailbox_wait_reply(msg_handle);
+    wait_reply(msg_handle);
 
     ret = mailbox_rx_client_call_reply(msg_handle, (int32_t *)&status);
     if (ret != MAILBOX_SUCCESS) {
@@ -207,7 +206,7 @@ void psa_close(psa_handle_t handle)
         return;
     }
 
-    mailbox_wait_reply(msg_handle);
+    wait_reply(msg_handle);
 
     (void)mailbox_rx_client_call_reply(msg_handle, &reply);
 
