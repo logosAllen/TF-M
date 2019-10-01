@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "990f976a_dafcb022",
+        "filename": "platform/ext/target/mps2/an519/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-10-01T16:52:14Z",
+      "side": 1,
+      "message": "Can we move this to immediately after SST_FLASH_AREA_ADDR, please? The addr and size are a pair, by the looks of it...\n(applies to all the flash_layout.h files).",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 51
+      },
+      "revId": "3018697af4140e553b786644f7d715a0a6f50925",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "701d1090_51565bcd",
+        "filename": "platform/ext/target/psoc6/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-10-01T16:52:14Z",
+      "side": 1,
+      "message": "Let\u0027s avoid the useless parentheses here, because they aren\u0027t present on other #defines in this file.",
+      "range": {
+        "startLine": 184,
+        "startChar": 32,
+        "endLine": 184,
+        "endChar": 37
+      },
+      "revId": "3018697af4140e553b786644f7d715a0a6f50925",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8277b598_ae739558",
+        "filename": "platform/ext/target/ref_twincpu/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-10-01T16:52:14Z",
+      "side": 1,
+      "message": "Again, drop the parentheses.",
+      "range": {
+        "startLine": 115,
+        "startChar": 32,
+        "endLine": 115,
+        "endChar": 37
+      },
+      "revId": "3018697af4140e553b786644f7d715a0a6f50925",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
