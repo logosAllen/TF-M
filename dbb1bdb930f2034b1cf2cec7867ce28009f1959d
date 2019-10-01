@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48119a4f_ec056546",
+        "filename": "docs/user_guides/services/tfm_sst_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-10-01T17:05:04Z",
+      "side": 1,
+      "message": "The code looks like it requires SST_SECTORS_PER_BLOCK, too, so I\u0027d expect to see that mentioned here.\nActually, in light of my comment below, I\u0027d prefer to see this paragraph removed altogether because it\u0027s redundant with the list at lines 234-255.",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 77
+      },
+      "revId": "dbb1bdb930f2034b1cf2cec7867ce28009f1959d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cec2f3d_0210f77d",
+        "filename": "docs/user_guides/services/tfm_sst_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-10-01T17:05:04Z",
+      "side": 1,
+      "message": "Why add this sentence? It seems redundant with the final sentence of this paragraph.",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 77
+      },
+      "revId": "dbb1bdb930f2034b1cf2cec7867ce28009f1959d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99b58aca_47409c3e",
+        "filename": "docs/user_guides/services/tfm_sst_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-10-01T17:05:04Z",
+      "side": 1,
+      "message": "I\u0027d prefer to see this restriction mentioned in the list at lines 234-255 instead of here.",
+      "range": {
+        "startLine": 188,
+        "startChar": 58,
+        "endLine": 190,
+        "endChar": 24
+      },
+      "revId": "dbb1bdb930f2034b1cf2cec7867ce28009f1959d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68d0df70_5640d9a3",
+        "filename": "docs/user_guides/services/tfm_sst_integration_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-10-01T17:05:04Z",
+      "side": 1,
+      "message": "Above, you say that SST_FLASH_AREA_SIZE is required, but you don\u0027t list it here...\n\nOverall, I find it confusing to have some, but not all, of these mentioned above. Can we have just one complete list? It should be easy enough to identify all the #defines that are used in sst_flash.c...",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 59
+      },
+      "revId": "dbb1bdb930f2034b1cf2cec7867ce28009f1959d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
