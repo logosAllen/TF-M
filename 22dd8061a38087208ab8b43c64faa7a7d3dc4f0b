@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a77fabe_1693bcaf",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 14
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-10-02T07:36:22Z",
+      "side": 1,
+      "message": "This should actually be linear time, but not the function of the first non-matching byte index, but the function of the input length",
+      "range": {
+        "startLine": 90,
+        "startChar": 67,
+        "endLine": 90,
+        "endChar": 80
+      },
+      "revId": "22dd8061a38087208ab8b43c64faa7a7d3dc4f0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cea433c0_c0735bc1",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 14
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-10-02T07:36:22Z",
+      "side": 1,
+      "message": "execution time side channel attack",
+      "range": {
+        "startLine": 91,
+        "startChar": 11,
+        "endLine": 91,
+        "endChar": 34
+      },
+      "revId": "22dd8061a38087208ab8b43c64faa7a7d3dc4f0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "311a57ad_ab04958d",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 14
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-10-02T07:36:22Z",
+      "side": 1,
+      "message": "Should veneers for library model be mentioned as well?",
+      "range": {
+        "startLine": 105,
+        "startChar": 51,
+        "endLine": 105,
+        "endChar": 63
+      },
+      "revId": "22dd8061a38087208ab8b43c64faa7a7d3dc4f0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2916d911_edf989a5",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 14
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-10-02T07:36:22Z",
+      "side": 1,
+      "message": "The API context could be allocated by the secure service caller, and could be passed to the API for each call. In this case the API implementation wouldn\u0027t need to have static data, and isolation would not be broken.",
+      "range": {
+        "startLine": 149,
+        "startChar": 52,
+        "endLine": 149,
+        "endChar": 79
+      },
+      "revId": "22dd8061a38087208ab8b43c64faa7a7d3dc4f0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
