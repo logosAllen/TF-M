@@ -377,6 +377,16 @@ enum tfm_plat_err_t tfm_spm_hal_init_debug(void)
 enum tfm_plat_err_t tfm_spm_hal_post_platform_init(void)
 {
     platform_init();
+
+    if (cy_access_port_control(CY_CM4_AP, CY_AP_EN) == 0) {
+        /* The delay is required after Access port was enabled for
+        * debugger/programmer to connect and set TEST BIT */
+        Cy_SysLib_Delay(100);
+    }
+    else {
+        printf("Could not enable CY_CM4_AP DAP control\n");
+    }
+
     __enable_irq();
     stdio_init();
     return TFM_PLAT_ERR_SUCCESS;
