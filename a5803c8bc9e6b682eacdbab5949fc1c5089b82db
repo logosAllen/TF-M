@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "37f37c83_a0362913",
+        "filename": "readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-10-02T14:43:39Z",
+      "side": 1,
+      "message": "Can you please add a configure_file() call to cmake, and let it fill in this value?",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 29
+      },
+      "revId": "a5803c8bc9e6b682eacdbab5949fc1c5089b82db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15825128_ff1f2dc5",
         "filename": "readme.rst",
         "patchSetId": 1
