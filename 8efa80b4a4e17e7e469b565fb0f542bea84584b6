@@ -70,6 +70,30 @@
       "revId": "8efa80b4a4e17e7e469b565fb0f542bea84584b6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c7a03575_f55aeacf",
+        "filename": "platform/ext/target/musca_a/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-10-02T19:42:57Z",
+      "side": 1,
+      "message": "I think TOTAL_RAM_SIZE refers to the data RAM, but SRAM, where code is copied and executed is bigger. But have to double check. If you check the comment in the top of the file, which describes the code SRAM layout, then it indicates the same, that image has 1MB allocated memory.",
+      "parentUuid": "e33ab3b9_ac104498",
+      "range": {
+        "startLine": 155,
+        "startChar": 41,
+        "endLine": 156,
+        "endChar": 64
+      },
+      "revId": "8efa80b4a4e17e7e469b565fb0f542bea84584b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
