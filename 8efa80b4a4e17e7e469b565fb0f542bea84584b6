@@ -22,6 +22,30 @@
       "revId": "8efa80b4a4e17e7e469b565fb0f542bea84584b6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45e6a21e_df83e84d",
+        "filename": "platform/ext/target/musca_a/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000230
+      },
+      "writtenOn": "2019-10-02T14:28:18Z",
+      "side": 1,
+      "message": "So my understanding of this patch was that it was about keeping images within preset bounds in the bootloader. So the max size of the image is defined to be 512k+512k, and we leave a 1M spot in ram where images can be loaded (and I guess avoid using this for other things?). This means you can\u0027t create an image that would overwrite the bootloader image that is in ram (which would allow you to control the boot process).",
+      "parentUuid": "726483c5_b2fcec1f",
+      "range": {
+        "startLine": 155,
+        "startChar": 41,
+        "endLine": 156,
+        "endChar": 64
+      },
+      "revId": "8efa80b4a4e17e7e469b565fb0f542bea84584b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
