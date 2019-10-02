@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "726483c5_b2fcec1f",
+        "filename": "platform/ext/target/musca_a/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-10-02T14:16:40Z",
+      "side": 1,
+      "message": "I\u0027m not an expert on the flash_layout.h of TF-M, so I might be wrong, but taking a quick look I see the following:\n  TOTAL_RAM_SIZE is 128k\n\n  FLASH_S_PARTITION_SIZE is 512k\n  FLASH_NS_PARTITION_SIZE is 512k\n\nSo this means that using the flash sizes to calculate the limit will not prevent overrflowing the RAM. Do I miss something?",
+      "range": {
+        "startLine": 155,
+        "startChar": 41,
+        "endLine": 156,
+        "endChar": 64
+      },
+      "revId": "8efa80b4a4e17e7e469b565fb0f542bea84584b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
