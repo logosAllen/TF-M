@@ -13,6 +13,7 @@
 #include "tfm_memory_utils.h"
 #include "psa/protected_storage.h"
 #include "test/framework/test_framework_helpers.h"
+#include "flash_layout.h"
 
 /* Test UIDs */
 #define WRITE_ONCE_UID  1U /* Cannot be modified or deleted once created */
@@ -38,6 +39,13 @@
 #define READ_DATA                "_________________________________________"
 #define RESULT_DATA              ("____" WRITE_DATA "____")
 
+#define UID_DATA_SIZE_1          SST_MAX_ASSET_SIZE >> 2
+#define UID_DATA_SIZE_2          SST_MAX_ASSET_SIZE >> 1
+#define UID_DATA_SIZE_3          SST_MAX_ASSET_SIZE
+
+static const uint8_t write_asset_data[SST_MAX_ASSET_SIZE] = {0xBF};
+static uint8_t read_assest_data[SST_MAX_ASSET_SIZE] = {0};
+
 /* List of tests */
 static void tfm_sst_test_2001(struct test_result_t *ret);
 static void tfm_sst_test_2002(struct test_result_t *ret);
@@ -60,6 +68,9 @@ static void tfm_sst_test_2018(struct test_result_t *ret);
 static void tfm_sst_test_2019(struct test_result_t *ret);
 static void tfm_sst_test_2020(struct test_result_t *ret);
 static void tfm_sst_test_2021(struct test_result_t *ret);
+static void tfm_sst_test_2022(struct test_result_t *ret);
+static void tfm_sst_test_2023(struct test_result_t *ret);
+static void tfm_sst_test_2024(struct test_result_t *ret);
 
 static struct test_t psa_ps_s_tests[] = {
     {&tfm_sst_test_2001, "TFM_SST_TEST_2001",
@@ -104,6 +115,12 @@ static struct test_t psa_ps_s_tests[] = {
      "Multiple sets to same UID from same thread"},
     {&tfm_sst_test_2021, "TFM_SST_TEST_2021",
      "Get support interface"},
+    {&tfm_sst_test_2022, "TFM_SST_TEST_2022",
+     "Set, get and remove interface with quarter of asset size"},
+    {&tfm_sst_test_2023, "TFM_SST_TEST_2023",
+     "Set, get and remove interface with half of asset size"},
+    {&tfm_sst_test_2024, "TFM_SST_TEST_2024",
+     "Set, get and remove interface with max asset size"},
 };
 
 void register_testsuite_s_psa_ps_interface(struct test_suite_t *p_test_suite)
@@ -1078,6 +1095,183 @@ static void tfm_sst_test_2021(struct test_result_t *ret)
     support_flags = psa_ps_get_support();
     if (support_flags != 0) {
         TEST_FAIL("Support flags should be 0");
+        return;
+    }
+
+    ret->val = TEST_PASSED;
+}
+
+/**
+ * \brief Tests set function with quarter of asset size.
+ */
+static void tfm_sst_test_2022(struct test_result_t *ret)
+{
+    psa_ps_status_t status;
+    const psa_ps_uid_t uid = TEST_UID_1;
+    struct psa_ps_info_t info = {0};
+
+    memset(read_assest_data, 0x00, sizeof(read_assest_data));
+
+    /* Set with data and no flags and a valid UID */
+    status = psa_ps_set(uid, UID_DATA_SIZE_1, write_asset_data, PSA_PS_FLAG_NONE);
+    if (status != PSA_PS_SUCCESS) {
+        TEST_FAIL("Set should not fail with valid UID");
+        return;
+    }
+
+    /* Get info for valid UID */
+    status = psa_ps_get_info(uid, &info);
+    if (status != PSA_PS_SUCCESS) {
+        TEST_FAIL("Get info should not fail with valid UID");
+        return;
+    }
+
+    /* Check that the info struct contains the correct values */
+    if (info.size != UID_DATA_SIZE_1) {
+        TEST_FAIL("Size incorrect for valid UID");
+        return;
+    }
+
+    if (info.flags != PSA_PS_FLAG_NONE) {
+        TEST_FAIL("Flags incorrect for valid UID");
+        return;
+    }
+
+    /* Check that thread can still get UID */
+    status = psa_ps_get(uid, 0, UID_DATA_SIZE_1, read_assest_data);
+    if (status != PSA_PS_SUCCESS) {
+        TEST_FAIL("Get should not fail with valid UID");
+        return;
+    }
+
+    /* Check that thread's UID data has not been modified */
+    if (memcmp(read_assest_data, write_asset_data, UID_DATA_SIZE_1) != 0) {
+        TEST_FAIL("Read data should be equal to original write data");
+        return;
+    }
+
+    /* Call remove to clean up storage for the next test */
+    status = psa_ps_remove(uid);
+    if (status != PSA_PS_SUCCESS) {
+        TEST_FAIL("Remove should not fail with valid UID");
+        return;
+    }
+
+    ret->val = TEST_PASSED;
+}
+
+/**
+ * \brief Tests set function with half of asset size.
+ */
+static void tfm_sst_test_2023(struct test_result_t *ret)
+{
+    psa_ps_status_t status;
+    const psa_ps_uid_t uid = TEST_UID_2;
+    struct psa_ps_info_t info = {0};
+
+    memset(read_assest_data, 0x00, sizeof(read_assest_data));
+
+    /* Set with data and no flags and a valid UID */
+    status = psa_ps_set(uid, UID_DATA_SIZE_2, write_asset_data, PSA_PS_FLAG_NONE);
+    if (status != PSA_PS_SUCCESS) {
+        TEST_FAIL("Set should not fail with valid UID");
+        return;
+    }
+
+    /* Get info for valid UID */
+    status = psa_ps_get_info(uid, &info);
+    if (status != PSA_PS_SUCCESS) {
+        TEST_FAIL("Get info should not fail with valid UID");
+        return;
+    }
+
+    /* Check that the info struct contains the correct values */
+    if (info.size != UID_DATA_SIZE_2) {
+        TEST_FAIL("Size incorrect for valid UID");
+        return;
+    }
+
+    if (info.flags != PSA_PS_FLAG_NONE) {
+        TEST_FAIL("Flags incorrect for valid UID");
+        return;
+    }
+
+    /* Check that thread can still get UID */
+    status = psa_ps_get(uid, 0, UID_DATA_SIZE_2, read_assest_data);
+    if (status != PSA_PS_SUCCESS) {
+        TEST_FAIL("Get should not fail with valid UID");
+        return;
+    }
+
+    /* Check that thread's UID data has not been modified */
+    if (memcmp(read_assest_data, write_asset_data, UID_DATA_SIZE_2) != 0) {
+        TEST_FAIL("Read data should be equal to original write data");
+        return;
+    }
+
+    /* Call remove to clean up storage for the next test */
+    status = psa_ps_remove(uid);
+    if (status != PSA_PS_SUCCESS) {
+        TEST_FAIL("Remove should not fail with valid UID");
+        return;
+    }
+
+    ret->val = TEST_PASSED;
+}
+
+/**
+ * \brief Tests set function with max asset size.
+ */
+static void tfm_sst_test_2024(struct test_result_t *ret)
+{
+    psa_ps_status_t status;
+    const psa_ps_uid_t uid = TEST_UID_3;
+    struct psa_ps_info_t info = {0};
+
+    memset(read_assest_data, 0x00, sizeof(read_assest_data));
+
+    /* Set with data and no flags and a valid UID */
+    status = psa_ps_set(uid, UID_DATA_SIZE_3, write_asset_data, PSA_PS_FLAG_NONE);
+    if (status != PSA_PS_SUCCESS) {
+        TEST_FAIL("Set should not fail with valid UID");
+        return;
+    }
+
+    /* Get info for valid UID */
+    status = psa_ps_get_info(uid, &info);
+    if (status != PSA_PS_SUCCESS) {
+        TEST_FAIL("Get info should not fail with valid UID");
+        return;
+    }
+
+    /* Check that the info struct contains the correct values */
+    if (info.size != UID_DATA_SIZE_3) {
+        TEST_FAIL("Size incorrect for valid UID");
+        return;
+    }
+
+    if (info.flags != PSA_PS_FLAG_NONE) {
+        TEST_FAIL("Flags incorrect for valid UID");
+        return;
+    }
+
+    /* Check that thread can still get UID */
+    status = psa_ps_get(uid, 0, UID_DATA_SIZE_3, read_assest_data);
+    if (status != PSA_PS_SUCCESS) {
+        TEST_FAIL("Get should not fail with valid UID");
+        return;
+    }
+
+    /* Check that thread's UID data has not been modified */
+    if (memcmp(read_assest_data, write_asset_data, UID_DATA_SIZE_3) != 0) {
+        TEST_FAIL("Read data should be equal to original write data");
+        return;
+    }
+
+    /* Call remove to clean up storage for the next test */
+    status = psa_ps_remove(uid);
+    if (status != PSA_PS_SUCCESS) {
+        TEST_FAIL("Remove should not fail with valid UID");
         return;
     }
 
