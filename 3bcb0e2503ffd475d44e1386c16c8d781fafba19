@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e1fcb6a_f7f52cb9",
+        "filename": "secure_fw/core/ipc/include/tfm_pools.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-10-03T12:40:14Z",
+      "side": 1,
+      "message": "TF-M coding guide:\n\"Add \"extern C \" definition for C++ support in the header files.\"",
+      "revId": "3bcb0e2503ffd475d44e1386c16c8d781fafba19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "40fbf3a4_6e052ac0",
+        "filename": "secure_fw/core/ipc/include/tfm_pools.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-10-03T12:40:14Z",
+      "side": 1,
+      "message": "capitalize",
+      "range": {
+        "startLine": 95,
+        "startChar": 32,
+        "endLine": 95,
+        "endChar": 33
+      },
+      "revId": "3bcb0e2503ffd475d44e1386c16c8d781fafba19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0f042c4_41589c1c",
+        "filename": "secure_fw/core/ipc/include/tfm_pools.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-10-03T12:40:14Z",
+      "side": 1,
+      "message": "w",
+      "range": {
+        "startLine": 96,
+        "startChar": 37,
+        "endLine": 96,
+        "endChar": 38
+      },
+      "revId": "3bcb0e2503ffd475d44e1386c16c8d781fafba19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
