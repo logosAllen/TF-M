@@ -46,6 +46,30 @@
       "revId": "3595593bace8f26c3f27e604501831592dc04854",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fbbd37ba_32873497",
+        "filename": "bl2/ext/mcuboot/bootutil/src/loader.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2376,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-10-03T06:40:36Z",
+      "side": 1,
+      "message": "Hmm, in your rational in itself seems to be true, but I think it is not helping to assess the situation, as in it you are comparing two things of different kind: start address+size with an \u0027end\u0027 index (where end has the meaning of \u0027the first element that cannot be indexed\u0027).\n\nInstead consider the following case:\nLet\u0027s say that the function is called like\n\n    boot_verify_ram_loading_address(IMAGE_EXECUTABLE_RAM_START, IMAGE_EXECUTABLE_RAM_SIZE)\n\nIn this case the image location is valid, it will fill the whole available region, but the condition in your code will return BOOT_EBADIMAGE for it.",
+      "parentUuid": "9ac46166_a350ab69",
+      "range": {
+        "startLine": 2376,
+        "startChar": 25,
+        "endLine": 2376,
+        "endChar": 27
+      },
+      "revId": "3595593bace8f26c3f27e604501831592dc04854",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
