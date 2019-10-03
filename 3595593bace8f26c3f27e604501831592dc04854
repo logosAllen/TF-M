@@ -70,6 +70,30 @@
       "revId": "3595593bace8f26c3f27e604501831592dc04854",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a1f98c2_29fac6f2",
+        "filename": "bl2/ext/mcuboot/bootutil/src/loader.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2376,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-10-03T07:45:47Z",
+      "side": 1,
+      "message": "if you stores five bytes from address 10 then they are stored on bytes 10-14 and byte 15 is not written.",
+      "parentUuid": "fbbd37ba_32873497",
+      "range": {
+        "startLine": 2376,
+        "startChar": 25,
+        "endLine": 2376,
+        "endChar": 27
+      },
+      "revId": "3595593bace8f26c3f27e604501831592dc04854",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
