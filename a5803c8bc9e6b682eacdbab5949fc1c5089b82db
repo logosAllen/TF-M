@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b7df9348_504e4e42",
+        "filename": "readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-10-04T08:07:56Z",
+      "side": 1,
+      "message": "True that is a better approach and a planned feature for a future patch. It should not hold back this patch though.",
+      "parentUuid": "e9978d69_32095233",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 29
+      },
+      "revId": "a5803c8bc9e6b682eacdbab5949fc1c5089b82db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15825128_ff1f2dc5",
         "filename": "readme.rst",
         "patchSetId": 1
