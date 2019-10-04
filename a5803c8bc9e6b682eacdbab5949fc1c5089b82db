@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e9978d69_32095233",
+        "filename": "readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-10-04T07:16:35Z",
+      "side": 1,
+      "message": "I suggest using the following method described here: https://stackoverflow.com/questions/10030149/how-do-i-output-a-config-value-in-a-sphinx-rst-file/10042061#10042061\nto get the version string matching the conf.py settings.",
+      "parentUuid": "37f37c83_a0362913",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 29
+      },
+      "revId": "a5803c8bc9e6b682eacdbab5949fc1c5089b82db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15825128_ff1f2dc5",
         "filename": "readme.rst",
         "patchSetId": 1
