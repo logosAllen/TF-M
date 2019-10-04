@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdcc6dc4_d4f89525",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-10-04T12:41:32Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 780,
+        "startChar": 14,
+        "endLine": 780,
+        "endChar": 16
+      },
+      "revId": "39a53d26434065bec5de7c662c843f13bc33c53a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9482be57_d34c5335",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 803,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-10-04T12:41:32Z",
+      "side": 1,
+      "message": "could just directly use am_reserved in the loop, the original value is not used again",
+      "range": {
+        "startLine": 803,
+        "startChar": 4,
+        "endLine": 803,
+        "endChar": 24
+      },
+      "revId": "39a53d26434065bec5de7c662c843f13bc33c53a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1533cf3e_f3fc0866",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-10-04T12:41:32Z",
+      "side": 1,
+      "message": "\"num\" would be easier to understand at first glance",
+      "range": {
+        "startLine": 69,
+        "startChar": 18,
+        "endLine": 69,
+        "endChar": 20
+      },
+      "revId": "39a53d26434065bec5de7c662c843f13bc33c53a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
