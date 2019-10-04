@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7847d765_881ce366",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-10-04T06:35:20Z",
+      "side": 1,
+      "message": "Please remove the semicolon",
+      "range": {
+        "startLine": 53,
+        "startChar": 71,
+        "endLine": 53,
+        "endChar": 72
+      },
+      "revId": "71dd7253957b2878f453eecc2d4ba34b6f8cbd36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1dbd9ed3_1dbd83d6",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-10-04T06:35:20Z",
+      "side": 1,
+      "message": "Macro parameters should be enclosed in brackets.",
+      "range": {
+        "startLine": 53,
+        "startChar": 12,
+        "endLine": 53,
+        "endChar": 18
+      },
+      "revId": "71dd7253957b2878f453eecc2d4ba34b6f8cbd36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "788a4d7f_cfbeb07a",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-10-04T06:35:20Z",
+      "side": 1,
+      "message": "Please remove the semicolon",
+      "range": {
+        "startLine": 56,
+        "startChar": 45,
+        "endLine": 56,
+        "endChar": 46
+      },
+      "revId": "71dd7253957b2878f453eecc2d4ba34b6f8cbd36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
