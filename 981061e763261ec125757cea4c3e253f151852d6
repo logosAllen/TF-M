@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5405e23a_eb4d6fb8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-10-05T17:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8430f2a_5ee197be",
+      "range": {
+        "startLine": 7,
+        "startChar": 16,
+        "endLine": 7,
+        "endChar": 37
+      },
+      "revId": "981061e763261ec125757cea4c3e253f151852d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65900e77_e15b11dc",
         "filename": "bl2/include/boot_record.h",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-09-30T18:24:33Z",
       "side": 1,
       "message": "I think it not necessary to change the name of the interface, just because the underlying implementation will change, but the functionality remains the same. \n\nI suggest to introduce a compiler switch in CommonConfig.txt in the attestation section (i.e: ATTEST_BOOT_INTERFACE \u003cINDIVIDUAL_CLAIMS |  CBOR_ENCODED_CLAIMS\u003e)\n\nSet it in this change to work the old way and  the next commit can set to the new value. Because this interface change is a not backward compatible (new firmware cannot create token if works together with old mcuboot code). I suggest to send a notification to the tf-m mailing list and for a while keep the old behaviour within #ifdef block but marked as deprecated.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 21
+      },
+      "revId": "981061e763261ec125757cea4c3e253f151852d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d3d81a6_799336a0",
+        "filename": "bl2/include/boot_record.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-10-05T17:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65900e77_e15b11dc",
       "range": {
         "startLine": 92,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9cadd1a8_34f98344",
+        "filename": "bl2/src/boot_record.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-10-05T17:37:16Z",
+      "side": 1,
+      "message": "multi images / S  image: 91 Bytes\nmulti images / NS image: 92 Bytes\nsingle image: 96 Bytes",
+      "parentUuid": "9d2cd594_153aa8ce",
+      "range": {
+        "startLine": 333,
+        "startChar": 12,
+        "endLine": 333,
+        "endChar": 15
+      },
+      "revId": "981061e763261ec125757cea4c3e253f151852d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "efcf3fe6_5ed4c267",
         "filename": "bl2/src/boot_record.c",
         "patchSetId": 1
@@ -82,6 +154,24 @@
       "writtenOn": "2019-09-30T18:24:33Z",
       "side": 1,
       "message": "Suggets to introduce a hash_found flag as well",
+      "revId": "981061e763261ec125757cea4c3e253f151852d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11b405b6_c374528c",
+        "filename": "bl2/src/boot_record.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-10-05T17:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efcf3fe6_5ed4c267",
       "revId": "981061e763261ec125757cea4c3e253f151852d6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
@@ -105,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "69b48e19_abd2271f",
+        "filename": "bl2/src/boot_record.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-10-05T17:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "190cc767_aa41e42d",
+      "revId": "981061e763261ec125757cea4c3e253f151852d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a1474a44_3b32cd4b",
         "filename": "bl2/src/boot_record.c",
         "patchSetId": 1
@@ -116,6 +224,24 @@
       "writtenOn": "2019-09-30T18:24:33Z",
       "side": 1,
       "message": "one more sentence why the final value cannot be included at compile time in the cbor struct",
+      "revId": "981061e763261ec125757cea4c3e253f151852d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "12bdd716_25fa696e",
+        "filename": "bl2/src/boot_record.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-10-05T17:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1474a44_3b32cd4b",
       "revId": "981061e763261ec125757cea4c3e253f151852d6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
