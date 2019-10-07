@@ -22,6 +22,30 @@
       "revId": "07a11a24099c4bff735e2c90471e59663288f514",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20a573b3_2a18e2d1",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1000230
+      },
+      "writtenOn": "2019-10-07T12:31:36Z",
+      "side": 0,
+      "message": "I honestly don\u0027t know how that got lost...",
+      "parentUuid": "0c0e3e2d_55145d6e",
+      "range": {
+        "startLine": 357,
+        "startChar": 36,
+        "endLine": 357,
+        "endChar": 37
+      },
+      "revId": "07a11a24099c4bff735e2c90471e59663288f514",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
