@@ -595,7 +595,7 @@ static size_t tfm_svcall_psa_read(uint32_t *args)
     tfm_core_util_memcpy(buffer, msg->invec[invec_idx].base, bytes);
 
     /* There maybe some remaining data */
-    msg->invec[invec_idx].base += bytes;
+    msg->invec[invec_idx].base = (char *) msg->invec[invec_idx].base + bytes;
     msg->msg.in_size[invec_idx] -= bytes;
 
     return bytes;
@@ -666,7 +666,7 @@ static size_t tfm_svcall_psa_skip(uint32_t *args)
     }
 
     /* There maybe some remaining data */
-    msg->invec[invec_idx].base += num_bytes;
+    msg->invec[invec_idx].base = (char *) msg->invec[invec_idx].base + num_bytes;
     msg->msg.in_size[invec_idx] -= num_bytes;
 
     return num_bytes;
@@ -750,7 +750,7 @@ static void tfm_svcall_psa_write(uint32_t *args)
         tfm_panic();
     }
 
-    tfm_core_util_memcpy(msg->outvec[outvec_idx].base +
+    tfm_core_util_memcpy((char *) msg->outvec[outvec_idx].base +
                          msg->outvec[outvec_idx].len, buffer, num_bytes);
 
     /* Update the write number */
@@ -933,7 +933,7 @@ static void tfm_svcall_psa_notify(uint32_t *args)
     TFM_ASSERT(args != NULL);
     partition_id = (int32_t)args[0];
 
-    return notify_with_signal(partition_id, PSA_DOORBELL);
+    notify_with_signal(partition_id, PSA_DOORBELL);
 }
 
 /**
