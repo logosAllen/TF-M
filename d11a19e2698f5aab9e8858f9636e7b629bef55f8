@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "febb4ec4_e33ebe61",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-10-07T13:13:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83a45d46_b7397b52",
+      "range": {
+        "startLine": 12,
+        "startChar": 56,
+        "endLine": 12,
+        "endChar": 62
+      },
+      "revId": "d11a19e2698f5aab9e8858f9636e7b629bef55f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1db78ff_1dedc746",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2019-10-07T09:21:57Z",
       "side": 1,
       "message": "full public key",
+      "revId": "d11a19e2698f5aab9e8858f9636e7b629bef55f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "408f27de_65d32be6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-10-07T13:13:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1db78ff_1dedc746",
       "revId": "d11a19e2698f5aab9e8858f9636e7b629bef55f8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "40617f59_449fbba4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-10-07T13:13:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "339e0c15_ba8c8136",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 8
+      },
+      "revId": "d11a19e2698f5aab9e8858f9636e7b629bef55f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08777efd_bc5aee5c",
         "filename": "bl2/src/boot_record.c",
         "patchSetId": 1
@@ -76,6 +142,30 @@
       "writtenOn": "2019-10-07T09:21:57Z",
       "side": 1,
       "message": "SHA256_HASH_SIZE",
+      "range": {
+        "startLine": 20,
+        "startChar": 8,
+        "endLine": 20,
+        "endChar": 20
+      },
+      "revId": "d11a19e2698f5aab9e8858f9636e7b629bef55f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3461d28e_f1303cc6",
+        "filename": "bl2/src/boot_record.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-10-07T13:13:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08777efd_bc5aee5c",
       "range": {
         "startLine": 20,
         "startChar": 8,
