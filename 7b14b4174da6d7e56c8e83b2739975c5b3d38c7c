@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a0b988f_dbd7682d",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-10-07T08:05:57Z",
+      "side": 1,
+      "message": "This function is also critical please replace with macro.",
+      "range": {
+        "startLine": 210,
+        "startChar": 9,
+        "endLine": 210,
+        "endChar": 24
+      },
+      "revId": "7b14b4174da6d7e56c8e83b2739975c5b3d38c7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d19a7ba5_db8ef965",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-10-07T08:05:57Z",
+      "side": 1,
+      "message": "same as above",
+      "range": {
+        "startLine": 228,
+        "startChar": 17,
+        "endLine": 228,
+        "endChar": 32
+      },
+      "revId": "7b14b4174da6d7e56c8e83b2739975c5b3d38c7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "57470537_1eba2797",
+        "filename": "bl2/ext/mcuboot/bootutil/src/image_validate.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-10-07T08:05:57Z",
+      "side": 1,
+      "message": "same as above",
+      "range": {
+        "startLine": 240,
+        "startChar": 21,
+        "endLine": 240,
+        "endChar": 36
+      },
+      "revId": "7b14b4174da6d7e56c8e83b2739975c5b3d38c7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
