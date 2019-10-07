@@ -42,6 +42,7 @@ int32_t tfm_secure_client_service_init(void)
             break;
         }
     }
+    /* NOTREACHED */
 #endif
     return 0;
 }

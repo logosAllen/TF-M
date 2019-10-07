@@ -400,6 +400,7 @@ int32_t tfm_irq_test_1_init(void)
             ; /* do nothing */
         }
     }
+    /* NOTREACHED */
 #endif /* TFM_PSA_API */
 
     return TFM_SUCCESS;

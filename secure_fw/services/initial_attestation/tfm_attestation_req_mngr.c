@@ -155,6 +155,7 @@ enum psa_attest_err_t attest_partition_init(void)
             tfm_abort();
         }
     }
+    /* NOTREACHED */
 #endif
     return err;
 }

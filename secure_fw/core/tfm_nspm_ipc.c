@@ -97,6 +97,7 @@ psa_status_t tfm_nspm_thread_entry(void)
 
     /* Should not run here */
     TFM_ASSERT(false);
+    /* NOTREACHED */
     return PSA_SUCCESS;
 }
 

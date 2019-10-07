@@ -488,6 +488,7 @@ psa_status_t core_test_2_init(void)
             ; /* do nothing */
         }
     }
+    /* NOTREACHED */
 #endif /* defined(TFM_PSA_API) */
     return CORE_TEST_ERRNO_SUCCESS;
 }
