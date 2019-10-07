@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0d7c718_91bfd799",
+        "filename": "bl2/ext/mcuboot/bootutil/src/loader.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2420,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-10-07T11:52:47Z",
+      "side": 1,
+      "message": "Please make this static.",
+      "range": {
+        "startLine": 2420,
+        "startChar": 0,
+        "endLine": 2420,
+        "endChar": 3
+      },
+      "revId": "6819b8ef1d822bf5852ba19707e6294f625f995d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b411762_e31e014e",
+        "filename": "bl2/ext/mcuboot/bootutil/src/loader.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2495,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-10-07T11:52:47Z",
+      "side": 1,
+      "message": "Please declare this at the begining of the function, initialize it to zero and surround it with \"#ifdef MCUBOOT_RAM_LOADING\".\n(TF-M coding guide: \"Declare local variables at the beginning of the function.\")",
+      "range": {
+        "startLine": 2495,
+        "startChar": 12,
+        "endLine": 2495,
+        "endChar": 28
+      },
+      "revId": "6819b8ef1d822bf5852ba19707e6294f625f995d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5acda30c_0c9b961d",
+        "filename": "bl2/ext/mcuboot/bootutil/src/loader.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2518,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-10-07T11:52:47Z",
+      "side": 1,
+      "message": "delete it",
+      "range": {
+        "startLine": 2518,
+        "startChar": 44,
+        "endLine": 2518,
+        "endChar": 48
+      },
+      "revId": "6819b8ef1d822bf5852ba19707e6294f625f995d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a6c284f5_65d0276c",
+        "filename": "bl2/ext/mcuboot/bootutil/src/loader.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2525,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-10-07T11:52:47Z",
+      "side": 1,
+      "message": "slot",
+      "range": {
+        "startLine": 2525,
+        "startChar": 36,
+        "endLine": 2525,
+        "endChar": 52
+      },
+      "revId": "6819b8ef1d822bf5852ba19707e6294f625f995d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d79894c_af20ca8f",
+        "filename": "bl2/ext/mcuboot/bootutil/src/loader.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 2536,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-10-07T11:52:47Z",
+      "side": 1,
+      "message": "RAM",
+      "range": {
+        "startLine": 2536,
+        "startChar": 19,
+        "endLine": 2536,
+        "endChar": 22
+      },
+      "revId": "6819b8ef1d822bf5852ba19707e6294f625f995d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
