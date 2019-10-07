@@ -768,9 +768,13 @@ const struct tfm_spm_partition_memory_data_t memory_data_list[] =
 /**************************************************************************/
 static struct spm_partition_desc_t partition_list [] =
 {
-    {{}}, /* placeholder for Non-secure internal partition */
+#ifdef TFM_PSA_API
+    {{{0}}}, /* placeholder for Non-secure internal partition */
+#else
+    {{0}}, /* placeholder for Non-secure internal partition */
+#endif
 #ifndef TFM_PSA_API
-    {{}}, /* placeholder for TF-M Core internal partition */
+    {{0}}, /* placeholder for TF-M Core internal partition */
 #endif /* !ifndefined(TFM_PSA_API) */
 
     /* -----------------------------------------------------------------------*/
@@ -778,7 +782,11 @@ static struct spm_partition_desc_t partition_list [] =
     /* -----------------------------------------------------------------------*/
     {
     /* Runtime data */
-        .runtime_data             = {},
+#ifdef TFM_PSA_API
+        .runtime_data             = {{0}},
+#else
+        .runtime_data             = {0},
+#endif
         .static_data              = NULL,
         .platform_data            = NULL,
 
@@ -790,7 +798,11 @@ static struct spm_partition_desc_t partition_list [] =
 #ifdef TFM_PARTITION_AUDIT_LOG
     {
     /* Runtime data */
-        .runtime_data             = {},
+#ifdef TFM_PSA_API
+        .runtime_data             = {{0}},
+#else
+        .runtime_data             = {0},
+#endif
         .static_data              = NULL,
         .platform_data            = NULL,
 
@@ -802,7 +814,11 @@ static struct spm_partition_desc_t partition_list [] =
     /* -----------------------------------------------------------------------*/
     {
     /* Runtime data */
-        .runtime_data             = {},
+#ifdef TFM_PSA_API
+        .runtime_data             = {{0}},
+#else
+        .runtime_data             = {0},
+#endif
         .static_data              = NULL,
         .platform_data            = NULL,
 
@@ -814,7 +830,11 @@ static struct spm_partition_desc_t partition_list [] =
 #ifdef TFM_PARTITION_PLATFORM
     {
     /* Runtime data */
-        .runtime_data             = {},
+#ifdef TFM_PSA_API
+        .runtime_data             = {{0}},
+#else
+        .runtime_data             = {0},
+#endif
         .static_data              = NULL,
         .platform_data            = NULL,
 
@@ -826,7 +846,11 @@ static struct spm_partition_desc_t partition_list [] =
     /* -----------------------------------------------------------------------*/
     {
     /* Runtime data */
-        .runtime_data             = {},
+#ifdef TFM_PSA_API
+        .runtime_data             = {{0}},
+#else
+        .runtime_data             = {0},
+#endif
         .static_data              = NULL,
         .platform_data            = NULL,
 
@@ -838,7 +862,11 @@ static struct spm_partition_desc_t partition_list [] =
 #ifdef TFM_PARTITION_TEST_CORE
     {
     /* Runtime data */
-        .runtime_data             = {},
+#ifdef TFM_PSA_API
+        .runtime_data             = {{0}},
+#else
+        .runtime_data             = {0},
+#endif
         .static_data              = NULL,
         .platform_data            = NULL,
 
@@ -851,7 +879,11 @@ static struct spm_partition_desc_t partition_list [] =
 #ifdef TFM_PARTITION_TEST_CORE
     {
     /* Runtime data */
-        .runtime_data             = {},
+#ifdef TFM_PSA_API
+        .runtime_data             = {{0}},
+#else
+        .runtime_data             = {0},
+#endif
         .static_data              = NULL,
         .platform_data            = NULL,
 
@@ -864,7 +896,11 @@ static struct spm_partition_desc_t partition_list [] =
 #ifdef TFM_PARTITION_TEST_SECURE_SERVICES
     {
     /* Runtime data */
-        .runtime_data             = {},
+#ifdef TFM_PSA_API
+        .runtime_data             = {{0}},
+#else
+        .runtime_data             = {0},
+#endif
         .static_data              = NULL,
         .platform_data            = NULL,
 
@@ -877,7 +913,11 @@ static struct spm_partition_desc_t partition_list [] =
 #ifdef TFM_PARTITION_TEST_CORE_IPC
     {
     /* Runtime data */
-        .runtime_data             = {},
+#ifdef TFM_PSA_API
+        .runtime_data             = {{0}},
+#else
+        .runtime_data             = {0},
+#endif
         .static_data              = NULL,
         .platform_data            = NULL,
 
@@ -890,7 +930,11 @@ static struct spm_partition_desc_t partition_list [] =
 #ifdef TFM_PARTITION_TEST_CORE_IPC
     {
     /* Runtime data */
-        .runtime_data             = {},
+#ifdef TFM_PSA_API
+        .runtime_data             = {{0}},
+#else
+        .runtime_data             = {0},
+#endif
         .static_data              = NULL,
         .platform_data            = NULL,
 
@@ -903,7 +947,11 @@ static struct spm_partition_desc_t partition_list [] =
 #ifdef TFM_ENABLE_IRQ_TEST
     {
     /* Runtime data */
-        .runtime_data             = {},
+#ifdef TFM_PSA_API
+        .runtime_data             = {{0}},
+#else
+        .runtime_data             = {0},
+#endif
         .static_data              = NULL,
         .platform_data            = NULL,
 

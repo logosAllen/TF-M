@@ -486,6 +486,7 @@ psa_ps_status_t tfm_sst_req_mngr_init(void)
             tfm_abort();
         }
     }
+    /* NOTREACHED */
 #endif
     /* In library mode, initialisation is delayed until the first secure
      * function call, as calls to the Crypto service are required for
