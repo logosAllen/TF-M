@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "117d273d_b905c063",
+        "filename": "platform/ext/target/psoc6/spm_hal.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-10-07T23:12:40Z",
+      "side": 1,
+      "message": "Perhaps add a \"FIXME\"-style comment here to make it clear that this is a work-around and we need to come up with a proper fix.",
+      "range": {
+        "startLine": 424,
+        "startChar": 4,
+        "endLine": 424,
+        "endChar": 27
+      },
+      "revId": "e75735985546cb9510594167d67226b2f0bdaec9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
