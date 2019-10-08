@@ -62,20 +62,20 @@ uint32_t tfm_svcall_psa_version(uint32_t *args, int32_t ns_caller)
         return PSA_VERSION_NONE;
     }
 
-    return service->service_db->minor_version;
+    return service->service_db->version;
 }
 
 psa_handle_t tfm_svcall_psa_connect(uint32_t *args, int32_t ns_caller)
 {
     uint32_t sid;
-    uint32_t minor_version;
+    uint32_t version;
     struct tfm_spm_service_t *service;
     struct tfm_msg_body_t *msg;
     psa_handle_t connect_handle;
 
     TFM_ASSERT(args != NULL);
     sid = (uint32_t)args[0];
-    minor_version = (uint32_t)args[1];
+    version = (uint32_t)args[1];
 
     /* It is a fatal error if the RoT Service does not exist on the platform */
     service = tfm_spm_get_service_by_sid(sid);
@@ -104,7 +104,7 @@ psa_handle_t tfm_svcall_psa_connect(uint32_t *args, int32_t ns_caller)
      * It is a fatal error if the version of the RoT Service requested is not
      * supported on the platform.
      */
-    if (tfm_spm_check_client_version(service, minor_version) != IPC_SUCCESS) {
+    if (tfm_spm_check_client_version(service, version) != IPC_SUCCESS) {
         tfm_panic();
     }
 

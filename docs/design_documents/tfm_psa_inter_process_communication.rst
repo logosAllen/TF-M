@@ -152,7 +152,7 @@ caller.
 .. code-block:: c
 
     uint32_t psa_version(uint32_t sid);
-    psa_handle_t psa_connect(uint32_t sid, uint32_t minor_version);
+    psa_handle_t psa_connect(uint32_t sid, uint32_t version);
     psa_status_t psa_call(psa_handle_t handle, const psa_invec *in_vec,
                           size_t in_len, psa_outvec *out_vec, size_t out_len);
     void psa_close(psa_handle_t handle);
