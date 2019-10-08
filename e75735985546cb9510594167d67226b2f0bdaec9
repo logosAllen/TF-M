@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "1fe82d35_2828374c",
+        "filename": "platform/ext/target/psoc6/spm_hal.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-08T04:50:36Z",
+      "side": 1,
+      "message": "Could you please give a simple description to following data block?\nWill this data block vary when code or version changes?\n\nIf it is possible, besides marking it as FIXME as Chris suggested, it can be more clear to split this big data block into separated smaller ones and add some comments.",
+      "revId": "e75735985546cb9510594167d67226b2f0bdaec9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2012fa8f_ad72be56",
+        "filename": "platform/ext/target/psoc6/spm_hal.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-08T04:50:36Z",
+      "side": 1,
+      "message": "Alignment.",
+      "revId": "e75735985546cb9510594167d67226b2f0bdaec9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "117d273d_b905c063",
         "filename": "platform/ext/target/psoc6/spm_hal.c",
         "patchSetId": 4
