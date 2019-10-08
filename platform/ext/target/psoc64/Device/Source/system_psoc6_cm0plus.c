@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file system_psoc6_cm0plus.c
-* \version 2.30
+* \version 2.60
 *
 * The device system-source file.
 *
@@ -164,16 +164,14 @@ uint32_t cy_delay32kMs    = CY_DELAY_MS_OVERFLOW_THRESHOLD *
 * Initializes the system:
 * - Restores FLL registers to the default state.
 * - Unlocks and disables WDT.
+* - Calls Cy_PDL_Init() function to define the driver library.
 * - Calls the Cy_SystemInit() function, if compiled from PSoC Creator.
 * - Calls \ref SystemCoreClockUpdate().
 *
 *******************************************************************************/
 void SystemInit(void)
 {
-#if defined (__VTOR_PRESENT) && (__VTOR_PRESENT == 1U)
-    extern const cy_israddress __Vectors[]; /* Vector Table in flash */;
-    SCB->VTOR = (uint32_t) &__Vectors;
-#endif
+    Cy_PDL_Init(CY_DEVICE_CFG);
 
     /* Restore FLL registers to the default state as they are not restored by the ROM code */
     uint32_t copy = SRSS->CLK_FLL_CONFIG;
@@ -208,6 +206,7 @@ void SystemInit(void)
 
 #if !defined(CY_IPC_DEFAULT_CFG_DISABLE)
     /* Allocate and initialize semaphores for the system operations. */
+    CY_SECTION(".cy_sharedmem")
     static uint32_t ipcSemaArray[CY_IPC_SEMA_COUNT / CY_IPC_SEMA_PER_WORD];
 
     (void) Cy_IPC_Sema_Init(CY_IPC_CHAN_SEMA, CY_IPC_SEMA_COUNT, ipcSemaArray);
@@ -642,6 +641,7 @@ void Cy_SysIpcPipeIsrCm0(void)
 }
 #endif
 
+
 /*******************************************************************************
 * Function Name: Cy_MemorySymbols
 ****************************************************************************//**
@@ -651,7 +651,7 @@ void Cy_SysIpcPipeIsrCm0(void)
 * linker configuration files. The following symbols used by the cymcuelftool.
 *
 *******************************************************************************/
-#if defined (__ARMCC_VERSION)  && (__ARMCC_VERSION < 6010050)
+#if defined (__ARMCC_VERSION) && (__ARMCC_VERSION < 6010050)
 __asm void Cy_MemorySymbols(void)
 {
     /* Flash */
@@ -678,7 +678,6 @@ __asm void Cy_MemorySymbols(void)
     EXPORT __cy_memory_4_start
     EXPORT __cy_memory_4_length
     EXPORT __cy_memory_4_row_size
-
 
     /* Flash */
 __cy_memory_0_start     EQU __cpp(CY_FLASH_BASE)
