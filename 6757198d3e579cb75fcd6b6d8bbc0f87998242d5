@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "522689e6_b3af2430",
+        "filename": "platform/ext/target/psoc6/partition/region_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-10-08T18:09:54Z",
+      "side": 1,
+      "message": "Let\u0027s just say that 96KB is reserved. The split isn\u0027t really meaningful to TFM.",
+      "range": {
+        "startLine": 23,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 65
+      },
+      "revId": "6757198d3e579cb75fcd6b6d8bbc0f87998242d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25c121da_612264fb",
+        "filename": "platform/ext/target/psoc6/partition/region_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-10-08T18:09:54Z",
+      "side": 1,
+      "message": "Something doesn\u0027t seem to add up here - 1KB \u003d 0x400. 0800ec00+400\u003d0800f000, not 08010000.",
+      "range": {
+        "startLine": 76,
+        "startChar": 51,
+        "endLine": 77,
+        "endChar": 14
+      },
+      "revId": "6757198d3e579cb75fcd6b6d8bbc0f87998242d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "430df6af_a2cef952",
+        "filename": "platform/ext/target/psoc6/partition/region_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-10-08T18:09:54Z",
+      "side": 1,
+      "message": "Makes sense to just merge these two together",
+      "range": {
+        "startLine": 80,
+        "startChar": 3,
+        "endLine": 81,
+        "endChar": 43
+      },
+      "revId": "6757198d3e579cb75fcd6b6d8bbc0f87998242d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
