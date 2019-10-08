@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45673966_90921bf2",
+        "filename": "platform/ext/psoc6.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-08T04:42:44Z",
+      "side": 1,
+      "message": "Not sure whether there is a flag to distinguish PSoC 64 and PSoC 62.\nIn my very own opinion, it sounds more reasonable to set BL2 ON/OFF according to PSoC 6x platform selection.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 7
+      },
+      "revId": "2d43c8767faee6145e8da3b487612237b477b462",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de9c0499_9aaee7a9",
+        "filename": "platform/ext/target/psoc6/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-08T04:42:44Z",
+      "side": 1,
+      "message": "I guess it would be also necessary to update the layout with BL2 enabled.",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 50
+      },
+      "revId": "2d43c8767faee6145e8da3b487612237b477b462",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f535b750_e72c1549",
+        "filename": "platform/ext/target/psoc6/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-08T04:42:44Z",
+      "side": 1,
+      "message": "I guess only two definitions: Non-secure image and Secure image are enough. May I know why there is a secondary image and shared by Secure/Non-secure?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 48
+      },
+      "revId": "2d43c8767faee6145e8da3b487612237b477b462",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cfb7701_4d36579a",
+        "filename": "platform/ext/target/psoc6/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-08T04:42:44Z",
+      "side": 1,
+      "message": "If NS Partition size is increased to 256KB, it will run out of Flash area (1M KB right?) on PSoC 62 with BL2 enabled.",
+      "range": {
+        "startLine": 60,
+        "startChar": 40,
+        "endLine": 60,
+        "endChar": 53
+      },
+      "revId": "2d43c8767faee6145e8da3b487612237b477b462",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08a12003_4d8a3e91",
+        "filename": "platform/ext/target/psoc6/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-08T04:42:44Z",
+      "side": 1,
+      "message": "Shall we define the scratch offset according to Secure and Non-Secure partition layout.",
+      "range": {
+        "startLine": 162,
+        "startChar": 41,
+        "endLine": 162,
+        "endChar": 48
+      },
+      "revId": "2d43c8767faee6145e8da3b487612237b477b462",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d47d3f5_9931d2f9",
+        "filename": "platform/ext/target/psoc6/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-08T04:42:44Z",
+      "side": 1,
+      "message": "Would it be better to define this offset according to image size defined above?",
+      "range": {
+        "startLine": 178,
+        "startChar": 40,
+        "endLine": 178,
+        "endChar": 48
+      },
+      "revId": "2d43c8767faee6145e8da3b487612237b477b462",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8504fd0_d9994e9e",
+        "filename": "platform/ext/target/psoc6/partition/region_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-08T04:42:44Z",
+      "side": 1,
+      "message": "Additional space.",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 9
+      },
+      "revId": "2d43c8767faee6145e8da3b487612237b477b462",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3941f415_ee18d5dd",
+        "filename": "platform/ext/target/psoc6/spm_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-08T04:42:44Z",
+      "side": 1,
+      "message": "Is this also part of Flash layout change or another change topic?",
+      "revId": "2d43c8767faee6145e8da3b487612237b477b462",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
