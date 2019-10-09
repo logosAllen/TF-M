@@ -11,6 +11,7 @@
 #include "psa/initial_attestation.h"
 #include "platform/include/tfm_plat_defs.h"
 #include "platform/include/tfm_plat_crypto_keys.h"
+#include "attestation.h"
 
 /**
  * Global key handle for the attestation key. Used to prevent keys having to be
