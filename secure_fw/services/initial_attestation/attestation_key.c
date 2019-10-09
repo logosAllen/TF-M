@@ -7,6 +7,7 @@
  */
 
 #include "attestation_key.h"
+#include "attestation.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "platform/include/tfm_plat_defs.h"
