@@ -46,6 +46,30 @@
       "revId": "df7faee3a565396cb5fe0803267aba34084249a2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "312e13d7_20eab2f3",
+        "filename": "test/suites/sst/non_secure/psa_ps_ns_interface_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1691,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-10-09T14:29:43Z",
+      "side": 1,
+      "message": "Using different UIDs is nice but not essential, you could loop through them as well or just use the same one, either is fine from my PoV.\nIn terms of maintenance, I just mean that if these tests need to be updated, then probably the same change will have to be made three times. If they are combined, then any update only has to be done once.",
+      "parentUuid": "545a82e2_d18590bd",
+      "range": {
+        "startLine": 1691,
+        "startChar": 0,
+        "endLine": 1691,
+        "endChar": 33
+      },
+      "revId": "df7faee3a565396cb5fe0803267aba34084249a2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
