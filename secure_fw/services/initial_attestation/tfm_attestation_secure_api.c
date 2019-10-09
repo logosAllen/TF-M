@@ -18,7 +18,7 @@
 #define IOVEC_LEN(x) (sizeof(x)/sizeof(x[0]))
 
 __attribute__((section("SFN")))
-enum psa_attest_err_t
+psa_status_t
 psa_initial_attest_get_token(const uint8_t *challenge_obj,
                              uint32_t       challenge_size,
                              uint8_t       *token,
@@ -37,17 +37,13 @@ psa_initial_attest_get_token(const uint8_t *challenge_obj,
     handle = psa_connect(TFM_ATTEST_GET_TOKEN_SID,
                          TFM_ATTEST_GET_TOKEN_VERSION);
     if (handle <= 0) {
-        return PSA_ATTEST_ERR_GENERAL;
+        return PSA_ERROR_GENERIC_ERROR;
     }
 
     status = psa_call(handle, PSA_IPC_CALL,
                       in_vec, IOVEC_LEN(in_vec),
                       out_vec, IOVEC_LEN(out_vec));
     psa_close(handle);
-
-    if (status < PSA_SUCCESS) {
-        return PSA_ATTEST_ERR_GENERAL;
-    }
 
     if (status == PSA_SUCCESS) {
         *token_size = out_vec[0].len;
@@ -57,11 +53,11 @@ psa_initial_attest_get_token(const uint8_t *challenge_obj,
                                                  out_vec, IOVEC_LEN(out_vec));
 #endif
 
-    return (enum psa_attest_err_t)status;
+    return status;
 }
 
 __attribute__((section("SFN")))
-enum psa_attest_err_t
+psa_status_t
 psa_initial_attest_get_token_size(uint32_t challenge_size,
                                   uint32_t *token_size)
 {
@@ -78,7 +74,7 @@ psa_initial_attest_get_token_size(uint32_t challenge_size,
     handle = psa_connect(TFM_ATTEST_GET_TOKEN_SIZE_SID,
                          TFM_ATTEST_GET_TOKEN_SIZE_VERSION);
     if (handle <= 0) {
-        return PSA_ATTEST_ERR_GENERAL;
+        return PSA_ERROR_GENERIC_ERROR;
     }
 
     status = psa_call(handle, PSA_IPC_CALL,
@@ -87,7 +83,7 @@ psa_initial_attest_get_token_size(uint32_t challenge_size,
     psa_close(handle);
 
     if (status < PSA_SUCCESS) {
-        return PSA_ATTEST_ERR_GENERAL;
+        return PSA_ERROR_GENERIC_ERROR;
     }
 #else
 
@@ -95,5 +91,5 @@ psa_initial_attest_get_token_size(uint32_t challenge_size,
                                                    out_vec, IOVEC_LEN(out_vec));
 #endif
 
-    return (enum psa_attest_err_t)status;
+    return status;
 }

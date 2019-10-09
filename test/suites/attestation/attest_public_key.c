@@ -9,6 +9,7 @@
 #include "psa/initial_attestation.h"
 #include "psa/crypto.h"
 #include <stdint.h>
+#include "attestation.h"
 
 /*!
  * \def ECC_CURVE_SECP256R1_PULBIC_KEY_LENGTH

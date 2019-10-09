@@ -12,7 +12,7 @@
 
 #define IOVEC_LEN(x) (sizeof(x)/sizeof(x[0]))
 
-enum psa_attest_err_t
+psa_status_t
 psa_initial_attest_get_token(const uint8_t *challenge_obj,
                              uint32_t       challenge_size,
                              uint8_t       *token,
@@ -33,14 +33,14 @@ psa_initial_attest_get_token(const uint8_t *challenge_obj,
                                (uint32_t)in_vec,  IOVEC_LEN(in_vec),
                                (uint32_t)out_vec, IOVEC_LEN(out_vec));
 
-    if (res == (int32_t)PSA_ATTEST_ERR_SUCCESS) {
+    if (res == (int32_t)PSA_SUCCESS) {
         *token_size = out_vec[0].len;
     }
 
-    return (enum psa_attest_err_t)res;
+    return res;
 }
 
-enum psa_attest_err_t
+psa_status_t
 psa_initial_attest_get_token_size(uint32_t  challenge_size,
                                   uint32_t *token_size)
 {
@@ -51,7 +51,7 @@ psa_initial_attest_get_token_size(uint32_t  challenge_size,
         {token_size, sizeof(uint32_t)}
     };
 
-    return (enum psa_attest_err_t)tfm_ns_interface_dispatch(
+    return tfm_ns_interface_dispatch(
                             (veneer_fn)tfm_initial_attest_get_token_size_veneer,
                             (uint32_t)in_vec,  IOVEC_LEN(in_vec),
                             (uint32_t)out_vec, IOVEC_LEN(out_vec));
