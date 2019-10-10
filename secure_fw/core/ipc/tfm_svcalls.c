@@ -38,6 +38,9 @@ void tfm_irq_handler(uint32_t partition_id, psa_signal_t signal,
 
 #include "tfm_secure_irq_handlers_ipc.inc"
 
+/* LSB in LR register */
+#define LR_LSB  0x1
+
 /************************* SVC handler for PSA Client APIs *******************/
 
 uint32_t tfm_svcall_psa_framework_version(void)
@@ -45,7 +48,7 @@ uint32_t tfm_svcall_psa_framework_version(void)
     return tfm_psa_framework_version();
 }
 
-uint32_t tfm_svcall_psa_version(uint32_t *args, int32_t ns_caller)
+uint32_t tfm_svcall_psa_version(uint32_t *args, bool ns_caller)
 {
     uint32_t sid;
 
@@ -55,7 +58,7 @@ uint32_t tfm_svcall_psa_version(uint32_t *args, int32_t ns_caller)
     return tfm_psa_version(sid, ns_caller);
 }
 
-psa_status_t tfm_svcall_psa_connect(uint32_t *args, int32_t ns_caller)
+psa_status_t tfm_svcall_psa_connect(uint32_t *args, bool ns_caller)
 {
     uint32_t sid;
     uint32_t version;
@@ -67,7 +70,7 @@ psa_status_t tfm_svcall_psa_connect(uint32_t *args, int32_t ns_caller)
     return tfm_psa_connect(sid, version, ns_caller);
 }
 
-psa_status_t tfm_svcall_psa_call(uint32_t *args, int32_t ns_caller, uint32_t lr)
+psa_status_t tfm_svcall_psa_call(uint32_t *args, bool ns_caller, uint32_t lr)
 {
     psa_handle_t handle;
     psa_invec *inptr;
@@ -144,7 +147,7 @@ psa_status_t tfm_svcall_psa_call(uint32_t *args, int32_t ns_caller, uint32_t lr)
                         privileged);
 }
 
-void tfm_svcall_psa_close(uint32_t *args, int32_t ns_caller)
+void tfm_svcall_psa_close(uint32_t *args, bool ns_caller)
 {
     psa_handle_t handle;
 
@@ -967,6 +970,14 @@ void tfm_svcall_disable_irq(uint32_t *args)
 
 int32_t SVC_Handler_IPC(tfm_svc_number_t svc_num, uint32_t *ctx, uint32_t lr)
 {
+    bool ns_caller = false;
+
+    if (ctx[5] & LR_LSB) {
+        ns_caller = false;
+    } else {
+        ns_caller = true;
+    }
+
     switch (svc_num) {
     case TFM_SVC_EXIT_THRD:
         tfm_svcall_thrd_exit();
@@ -974,13 +985,13 @@ int32_t SVC_Handler_IPC(tfm_svc_number_t svc_num, uint32_t *ctx, uint32_t lr)
     case TFM_SVC_PSA_FRAMEWORK_VERSION:
         return tfm_svcall_psa_framework_version();
     case TFM_SVC_PSA_VERSION:
-        return tfm_svcall_psa_version(ctx, 0);
+        return tfm_svcall_psa_version(ctx, ns_caller);
     case TFM_SVC_PSA_CONNECT:
-        return tfm_svcall_psa_connect(ctx, 0);
+        return tfm_svcall_psa_connect(ctx, ns_caller);
     case TFM_SVC_PSA_CALL:
-        return tfm_svcall_psa_call(ctx, 0, lr);
+        return tfm_svcall_psa_call(ctx, ns_caller, lr);
     case TFM_SVC_PSA_CLOSE:
-        tfm_svcall_psa_close(ctx, 0);
+        tfm_svcall_psa_close(ctx, ns_caller);
         break;
     case TFM_SVC_PSA_WAIT:
         return tfm_svcall_psa_wait(ctx);
