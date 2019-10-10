@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3756e687_8c8fbff5",
+        "filename": "app/main_ns.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-10-10T05:49:31Z",
+      "side": 1,
+      "message": "What about to move the queue into mailbox_init() which means let mailbox declare and maintain it.",
+      "range": {
+        "startLine": 129,
+        "startChar": 18,
+        "endLine": 129,
+        "endChar": 34
+      },
+      "revId": "657fd939d63a2852f95b362813530b0c322b18c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
