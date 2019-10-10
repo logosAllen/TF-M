@@ -22,6 +22,30 @@
       "revId": "657fd939d63a2852f95b362813530b0c322b18c7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3d335a4_9bebdff5",
+        "filename": "app/main_ns.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-10T05:55:45Z",
+      "side": 1,
+      "message": "It is very platform specific to allocate NS mailbox queue and share the address between NS and S. Thus it is more flexible to let platform/use case to define how this queue is assigned and shared. mailbox_init() just defines the general init operations on common fields.",
+      "parentUuid": "3756e687_8c8fbff5",
+      "range": {
+        "startLine": 129,
+        "startChar": 18,
+        "endLine": 129,
+        "endChar": 34
+      },
+      "revId": "657fd939d63a2852f95b362813530b0c322b18c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
