@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c74f8dc5_dc218778",
+        "filename": "secure_fw/core/ipc/tfm_spe_mailbox.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-10-10T02:43:19Z",
+      "side": 1,
+      "message": "Looks like this parameter is unused here. Is it necessary?",
+      "range": {
+        "startLine": 33,
+        "startChar": 50,
+        "endLine": 33,
+        "endChar": 60
+      },
+      "revId": "19ef3393a3e5a25caeab84a7d77304280ff76d06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b6b88f8_fcc6d71b",
+        "filename": "secure_fw/core/ipc/tfm_spe_mailbox.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-10-10T02:43:19Z",
+      "side": 1,
+      "message": "Looks like missing \"else\".",
+      "range": {
+        "startLine": 263,
+        "startChar": 7,
+        "endLine": 263,
+        "endChar": 9
+      },
+      "revId": "19ef3393a3e5a25caeab84a7d77304280ff76d06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
