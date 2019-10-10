@@ -33,7 +33,32 @@ void register_testsuite_multi_core_ns_interface(
  */
 static void tfm_multi_core_dummy_test(struct test_result_t *ret)
 {
-    TEST_LOG("A fake test and of course it succeeds\r\n");
+    psa_handle_t handle;
+    psa_status_t status;
+    uint32_t nr_calls;
+    struct psa_outvec outvec = {&nr_calls, sizeof(nr_calls)};
+
+    handle = psa_connect(MULTI_CORE_TEST_DUMMY_SID,
+                         MULTI_CORE_TEST_DUMMY_VERSION);
+    if (handle > 0) {
+        TEST_LOG("Connect success!\r\n");
+    } else {
+        TEST_FAIL("Fail to connect multi-core dummy test service failed!\r\n");
+        return;
+    }
+
+    status = psa_call(handle, PSA_IPC_CALL, NULL, 0, &outvec, 1);
+    if (status >= 0) {
+        TEST_LOG("Successfully call multi-core dummy test function\r\n");
+    } else {
+        TEST_FAIL("Fail to call multi-core statistics function\r\n");
+        return;
+    }
+
+    TEST_LOG("Multi-core test service records %d NS PSA client calls\r\n",
+             nr_calls);
+
+    psa_close(handle);
 
     ret->val = TEST_PASSED;
 }
