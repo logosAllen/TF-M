@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "29b4b534_516bc3e2",
+        "filename": "interface/include/tfm_mailbox.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-10T02:39:07Z",
+      "side": 1,
+      "message": "It is unnecessary. 0x1 won\u0027t touch the unsigned limit of char/short/int.",
+      "parentUuid": "78da3f1e_233ef2cc",
+      "range": {
+        "startLine": 30,
+        "startChar": 45,
+        "endLine": 30,
+        "endChar": 48
+      },
+      "revId": "c30096c58eba7dfbe1d80a71c9c6345f2ec4b209",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d791377c_c0a9ca4c",
         "filename": "interface/include/tfm_mailbox.h",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2019-10-10T02:32:49Z",
       "side": 1,
       "message": "It is better to upper case it. And same for below.",
+      "range": {
+        "startLine": 117,
+        "startChar": 51,
+        "endLine": 117,
+        "endChar": 52
+      },
+      "revId": "c30096c58eba7dfbe1d80a71c9c6345f2ec4b209",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a705d201_985cb7d1",
+        "filename": "interface/include/tfm_mailbox.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-10T02:39:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d791377c_c0a9ca4c",
       "range": {
         "startLine": 117,
         "startChar": 51,
