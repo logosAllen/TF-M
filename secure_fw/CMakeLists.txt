@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2017-2019, Arm Limited. All rights reserved.
+# Copyright (c) 2017-2020, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -304,6 +304,11 @@ function(set_up_secure_fw_build)
 
 	if (TFM_ENABLE_IRQ_TEST)
 		embedded_set_target_link_defines(TARGET ${EXE_NAME} DEFINES "TFM_ENABLE_IRQ_TEST")
+	endif()
+
+	if (TFM_MULTI_CORE_TEST)
+		add_definitions(-DTFM_MULTI_CORE_TEST)
+		embedded_set_target_link_defines(TARGET ${EXE_NAME} DEFINES "TFM_MULTI_CORE_TEST")
 	endif()
 
 	#Generate binary file from executable
