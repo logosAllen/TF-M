@@ -44,6 +44,9 @@ include(${CMAKE_CURRENT_LIST_DIR}/suites/ipc/CMakeLists.inc)
 if (ENABLE_AUDIT_LOGGING_SERVICE_TESTS)
 	include(${CMAKE_CURRENT_LIST_DIR}/suites/audit/CMakeLists.inc)
 endif()
+if (DEFINED TFM_MULTI_CORE_TEST AND TFM_MULTI_CORE_TEST)
+	include(${CMAKE_CURRENT_LIST_DIR}/suites/multi_core/CMakeLists.inc)
+endif()
 
 # Include the test partitions
 include(${CMAKE_CURRENT_LIST_DIR}/test_services/CMakeLists.inc)
