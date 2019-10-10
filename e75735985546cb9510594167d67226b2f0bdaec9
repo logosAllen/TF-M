@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1555f53c_cb3ac2d7",
+        "filename": "platform/ext/target/psoc6/spm_hal.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-10-10T19:43:16Z",
+      "side": 1,
+      "message": "Description is given in the commit\u0027s message, but sure - I\u0027ll add it here too.\nThis data was copied from running PSoC62 shared memory area. Potentially it changes as long as mcuboot tlv data changes, but it is not critical in this case as this just emulating mcuboot data. Once we figure out mcuboot on psoc64, this will be gone.\nNot sure what you mean by splitting this data into smaller blocks - it is not intended to be read, this should be treated as just some raw data.",
+      "parentUuid": "1fe82d35_2828374c",
+      "revId": "e75735985546cb9510594167d67226b2f0bdaec9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2012fa8f_ad72be56",
         "filename": "platform/ext/target/psoc6/spm_hal.c",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "e75735985546cb9510594167d67226b2f0bdaec9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f919c2a_538b8dff",
+        "filename": "platform/ext/target/psoc6/spm_hal.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-10-10T19:43:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2012fa8f_ad72be56",
+      "revId": "e75735985546cb9510594167d67226b2f0bdaec9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -56,6 +92,30 @@
       "revId": "e75735985546cb9510594167d67226b2f0bdaec9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e99358d_737ca16a",
+        "filename": "platform/ext/target/psoc6/spm_hal.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-10-10T19:43:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "117d273d_b905c063",
+      "range": {
+        "startLine": 424,
+        "startChar": 4,
+        "endLine": 424,
+        "endChar": 27
+      },
+      "revId": "e75735985546cb9510594167d67226b2f0bdaec9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
