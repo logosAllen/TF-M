@@ -561,7 +561,7 @@ struct tfm_msg_body_t *
 void tfm_spm_fill_msg(struct tfm_msg_body_t *msg,
                       struct tfm_spm_service_t *service,
                       psa_handle_t handle,
-                      int32_t type, int32_t ns_caller,
+                      int32_t type, bool ns_caller,
                       psa_invec *invec, size_t in_len,
                       psa_outvec *outvec, size_t out_len,
                       psa_outvec *caller_outvec);
@@ -614,7 +614,7 @@ int32_t tfm_spm_check_client_version(struct tfm_spm_service_t *service,
  * \retval IPC_ERROR_BAD_PARAMETERS  Bad parameters input
  * \retval IPC_ERROR_MEMORY_CHECK    Check failed
  */
-int32_t tfm_memory_check(const void *buffer, size_t len, int32_t ns_caller,
+int32_t tfm_memory_check(const void *buffer, size_t len, bool ns_caller,
                          enum tfm_memory_access_e access,
                          uint32_t privileged);
 
