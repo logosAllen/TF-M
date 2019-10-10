@@ -5,14 +5,77 @@
  *
  */
 
+#include <stdint.h>
 #include "psa/client.h"
 #include "psa/service.h"
 #include "psa_manifest/tfm_multi_core_test.h"
 
+static uint32_t nr_psa_call;
+
+/*
+ * Fixme: Temporarily implement abort as infinite loop,
+ * will replace it later.
+ */
+static void tfm_abort(void)
+{
+    while (1)
+        ;
+}
+
+static void multi_core_test_dummy(void)
+{
+    psa_msg_t msg;
+    psa_status_t status;
+
+    status = psa_get(MULTI_CORE_TEST_DUMMY_SIGNAL, &msg);
+    if (status != PSA_SUCCESS) {
+        return;
+    }
+
+    switch(msg.type) {
+    case PSA_IPC_CONNECT:
+        psa_reply(msg.handle, PSA_SUCCESS);
+        break;
+    case PSA_IPC_CALL:
+        if (msg.out_size[0] == 0) {
+            psa_reply(msg.handle, PSA_ERROR_INVALID_ARGUMENT);
+            break;
+        }
+
+        nr_psa_call++;
+        /*
+         * Write current number of calls to outvec.
+         */
+        psa_write(msg.handle, 0, &nr_psa_call, sizeof(nr_psa_call));
+        psa_reply(msg.handle, PSA_SUCCESS);
+        break;
+    case PSA_IPC_DISCONNECT:
+        psa_reply(msg.handle, PSA_SUCCESS);
+        break;
+    default:
+        /* Unsupported operations */
+        tfm_abort();
+    }
+}
+
 /* Test thread */
 void multi_core_test_main(void *param)
 {
+    uint32_t signals = 0;
+
     (void)param;
 
-    /* Do nothing */
+    /* Clear up the record of number of PSA client call */
+    nr_psa_call = 0;
+
+    while (1) {
+        signals = psa_wait(PSA_WAIT_ANY, PSA_BLOCK);
+
+        if (signals & MULTI_CORE_TEST_DUMMY_SIGNAL) {
+            multi_core_test_dummy();
+        } else {
+            /* Should not come here */
+            tfm_abort();
+        }
+    }
 }
