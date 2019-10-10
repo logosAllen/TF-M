@@ -22,6 +22,30 @@
       "revId": "5c8979d7f2df8abf8486cf2bd339cdaefaf1b103",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63c340b9_08a387ef",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-10-10T21:17:55Z",
+      "side": 1,
+      "message": "oops, these are leftovers from the previous implementations.",
+      "parentUuid": "37c2d4e1_e633de7b",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 24
+      },
+      "revId": "5c8979d7f2df8abf8486cf2bd339cdaefaf1b103",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
