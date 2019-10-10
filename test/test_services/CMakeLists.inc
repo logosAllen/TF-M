@@ -64,6 +64,10 @@ elseif (TFM_PARTITION_TEST_CORE_IPC)
 		)
 endif()
 
+if (DEFINED TFM_MULTI_CORE_TEST AND TFM_MULTI_CORE_TEST)
+	list(APPEND ALL_SRC_C_S "${CORE_TEST_DIR}/tfm_multi_core_test/tfm_multi_core_test.c")
+endif()
+
 embedded_include_directories(PATH ${TFM_ROOT_DIR} ABSOLUTE)
 embedded_include_directories(PATH ${TFM_ROOT_DIR}/interface/include ABSOLUTE)
 embedded_include_directories(PATH ${TFM_ROOT_DIR}/platform/include ABSOLUTE)
