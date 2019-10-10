@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4359fea7_535d11e2",
+        "filename": "interface/src/tfm_ns_mailbox.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-10T03:38:46Z",
+      "side": 1,
+      "message": "Yeah. Thx for pointing it out.",
+      "parentUuid": "8fd714fc_2821c48d",
+      "range": {
+        "startLine": 38,
+        "startChar": 44,
+        "endLine": 38,
+        "endChar": 50
+      },
+      "revId": "ef885f3b4ec6db97df61af82a115193b260f1b6e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ef40eed_af47a7f4",
         "filename": "interface/src/tfm_ns_mailbox.c",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2019-10-10T03:30:21Z",
       "side": 1,
       "message": "Does it should be MAILBOX_INVAL_PARAMS?",
+      "range": {
+        "startLine": 102,
+        "startChar": 15,
+        "endLine": 102,
+        "endChar": 38
+      },
+      "revId": "ef885f3b4ec6db97df61af82a115193b260f1b6e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84991da7_fd228245",
+        "filename": "interface/src/tfm_ns_mailbox.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-10T03:38:46Z",
+      "side": 1,
+      "message": "The return type is `handle`. Thus it should be NULL_HANDLE",
+      "parentUuid": "5ef40eed_af47a7f4",
       "range": {
         "startLine": 102,
         "startChar": 15,
