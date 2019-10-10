@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include "psa/service.h"
 #include "spm_api.h"
+#include "spm_db.h"
 #include "tfm_core_utils.h"
 #include "tfm_internal_defines.h"
 #include "tfm_memory_utils.h"
@@ -21,9 +22,10 @@ uint32_t tfm_psa_framework_version(void)
     return PSA_FRAMEWORK_VERSION;
 }
 
-uint32_t tfm_psa_version(uint32_t sid, int32_t ns_caller)
+uint32_t tfm_psa_version(uint32_t sid)
 {
     struct tfm_spm_service_t *service;
+    bool ns_caller = false;
 
     /*
      * It should return PSA_VERSION_NONE if the RoT Service is not
@@ -32,6 +34,10 @@ uint32_t tfm_psa_version(uint32_t sid, int32_t ns_caller)
     service = tfm_spm_get_service_by_sid(sid);
     if (!service) {
         return PSA_VERSION_NONE;
+    }
+
+    if (service->partition->static_data->partition_id == TFM_SP_NON_SECURE_ID) {
+        ns_caller = true;
     }
 
     /*
@@ -45,17 +51,21 @@ uint32_t tfm_psa_version(uint32_t sid, int32_t ns_caller)
     return service->service_db->minor_version;
 }
 
-psa_status_t tfm_psa_connect(uint32_t sid, uint32_t minor_version,
-                             int32_t ns_caller)
+psa_status_t tfm_psa_connect(uint32_t sid, uint32_t minor_version)
 {
     struct tfm_spm_service_t *service;
     struct tfm_msg_body_t *msg;
     psa_handle_t connect_handle;
+    bool ns_caller = false;
 
     /* It is a fatal error if the RoT Service does not exist on the platform */
     service = tfm_spm_get_service_by_sid(sid);
     if (!service) {
         tfm_panic();
+    }
+
+    if (service->partition->static_data->partition_id == TFM_SP_NON_SECURE_ID) {
+        ns_caller = true;
     }
 
     /*
@@ -198,10 +208,11 @@ psa_status_t tfm_psa_call(psa_handle_t handle, int32_t type,
     return PSA_SUCCESS;
 }
 
-void tfm_psa_close(psa_handle_t handle, int32_t ns_caller)
+void tfm_psa_close(psa_handle_t handle)
 {
     struct tfm_spm_service_t *service;
     struct tfm_msg_body_t *msg;
+    bool ns_caller = false;
 
     /* It will have no effect if called with the NULL handle */
     if (handle == PSA_NULL_HANDLE) {
@@ -216,6 +227,10 @@ void tfm_psa_close(psa_handle_t handle, int32_t ns_caller)
     if (!service) {
         /* FixMe: Need to implement one mechanism to resolve this failure. */
         tfm_panic();
+    }
+
+    if (service->partition->static_data->partition_id == TFM_SP_NON_SECURE_ID) {
+        ns_caller = true;
     }
 
     msg = tfm_spm_get_msg_buffer_from_conn_handle(handle);
