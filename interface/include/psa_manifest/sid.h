@@ -122,6 +122,12 @@ extern "C" {
 #define SPM_CORE_IRQ_TEST_1_EXECUTE_TEST_SCENARIO_VERSION          (1U)
 #endif /* TFM_ENABLE_IRQ_TEST */
 
+#ifdef TFM_MULTI_CORE_TEST
+/******** TFM_SP_MULTI_CORE_TEST ********/
+#define MULTI_CORE_TEST_DUMMY_SID                                  (0x0000F100U)
+#define MULTI_CORE_TEST_DUMMY_VERSION                              (1U)
+#endif /* TFM_MULTI_CORE_TEST */
+
 #ifdef __cplusplus
 }
 #endif
