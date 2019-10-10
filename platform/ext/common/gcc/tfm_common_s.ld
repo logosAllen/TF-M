@@ -122,6 +122,11 @@ SECTIONS
         LONG (ADDR(.TFM_IRQ_TEST_1_DATA))
         LONG (SIZEOF(.TFM_IRQ_TEST_1_DATA))
 #endif /* TFM_ENABLE_IRQ_TEST */
+#ifdef TFM_MULTI_CORE_TEST
+        LONG (LOADADDR(.TFM_SP_MULTI_CORE_TEST_DATA))
+        LONG (ADDR(.TFM_SP_MULTI_CORE_TEST_DATA))
+        LONG (SIZEOF(.TFM_SP_MULTI_CORE_TEST_DATA))
+#endif /* TFM_MULTI_CORE_TEST */
 #if defined (S_RAM_CODE_START)
         LONG (LOADADDR(.TFM_RAM_CODE))
         LONG (ADDR(.TFM_RAM_CODE))
@@ -221,6 +226,14 @@ SECTIONS
         LONG (SIZEOF(.TFM_IRQ_TEST_1_STACK))
 #endif
 #endif /* TFM_ENABLE_IRQ_TEST */
+#ifdef TFM_MULTI_CORE_TEST
+        LONG (ADDR(.TFM_SP_MULTI_CORE_TEST_BSS))
+        LONG (SIZEOF(.TFM_SP_MULTI_CORE_TEST_BSS))
+#if defined(TFM_PSA_API)
+        LONG (ADDR(.TFM_SP_MULTI_CORE_TEST_STACK))
+        LONG (SIZEOF(.TFM_SP_MULTI_CORE_TEST_STACK))
+#endif
+#endif /* TFM_MULTI_CORE_TEST */
 #if !defined(TFM_PSA_API)
         LONG (ADDR(.TFM_UNPRIV_SCRATCH))
         LONG (SIZEOF(.TFM_UNPRIV_SCRATCH))
@@ -428,6 +441,20 @@ SECTIONS
     Image$$TFM_IRQ_TEST_1$$Base = ADDR(.TFM_IRQ_TEST_1);
     Image$$TFM_IRQ_TEST_1$$Limit = ADDR(.TFM_IRQ_TEST_1) + SIZEOF(.TFM_IRQ_TEST_1);
 #endif /* TFM_ENABLE_IRQ_TEST */
+
+#ifdef TFM_MULTI_CORE_TEST
+    .TFM_SP_MULTI_CORE_TEST : ALIGN(32)
+    {
+        *multi_core_test.*(.text*)
+        *multi_core_test.*(.rodata*)
+        *(TFM_SP_MULTI_CORE_TEST_ATTR_FN)
+        . = ALIGN(32);
+    } > FLASH
+    Image$$TFM_SP_MULTI_CORE_TEST$$RO$$Base = ADDR(.TFM_SP_MULTI_CORE_TEST);
+    Image$$TFM_SP_MULTI_CORE_TEST$$RO$$Limit = ADDR(.TFM_SP_MULTI_CORE_TEST) + SIZEOF(.TFM_SP_MULTI_CORE_TEST);
+    Image$$TFM_SP_MULTI_CORE_TEST$$Base = ADDR(.TFM_SP_MULTI_CORE_TEST);
+    Image$$TFM_SP_MULTI_CORE_TEST$$Limit = ADDR(.TFM_SP_MULTI_CORE_TEST) + SIZEOF(.TFM_SP_MULTI_CORE_TEST);
+#endif /* TFM_MULTI_CORE_TEST */
 
     /**** APPLICATION RoT RO part (CODE + RODATA) end here */
     Image$$TFM_APP_CODE_END$$Base = .;
@@ -720,6 +747,39 @@ SECTIONS
 #endif
 
 #endif /* TFM_ENABLE_IRQ_TEST */
+
+#ifdef TFM_MULTI_CORE_TEST
+    .TFM_SP_MULTI_CORE_TEST_DATA : ALIGN(32)
+    {
+        *multi_core_test.*(.data*)
+        *(TFM_SP_MULTI_CORE_TEST_ATTR_RW)
+        . = ALIGN(32);
+    } > RAM AT> FLASH
+    Image$$TFM_SP_MULTI_CORE_TEST_DATA$$RW$$Base = ADDR(.TFM_SP_MULTI_CORE_TEST_DATA);
+    Image$$TFM_SP_MULTI_CORE_TEST_DATA$$RW$$Limit = ADDR(.TFM_SP_MULTI_CORE_TEST_DATA) + SIZEOF(.TFM_SP_MULTI_CORE_TEST_DATA);
+
+    .TFM_SP_MULTI_CORE_TEST_BSS : ALIGN(32)
+    {
+        start_of_TFM_SP_MULTI_CORE_TEST = .;
+        *multi_core_test.*(.bss*)
+        *multi_core_test.*(COMMON)
+        *(TFM_SP_MULTI_CORE_TEST_ATTR_ZI)
+        . += (. - start_of_TFM_SP_MULTI_CORE_TEST) ? 0 : 4;
+        . = ALIGN(32);
+    } > RAM AT> RAM
+    Image$$TFM_SP_MULTI_CORE_TEST_DATA$$ZI$$Base = ADDR(.TFM_SP_MULTI_CORE_TEST_BSS);
+    Image$$TFM_SP_MULTI_CORE_TEST_DATA$$ZI$$Limit = ADDR(.TFM_SP_MULTI_CORE_TEST_BSS) + SIZEOF(.TFM_SP_MULTI_CORE_TEST_BSS);
+
+#if defined (TFM_PSA_API)
+    .TFM_SP_MULTI_CORE_TEST_STACK : ALIGN(128)
+    {
+        . += 0x0220;
+    } > RAM
+    Image$$TFM_SP_MULTI_CORE_TEST_STACK$$ZI$$Base = ADDR(.TFM_SP_MULTI_CORE_TEST_STACK);
+    Image$$TFM_SP_MULTI_CORE_TEST_STACK$$ZI$$Limit = ADDR(.TFM_SP_MULTI_CORE_TEST_STACK) + SIZEOF(.TFM_SP_MULTI_CORE_TEST_STACK);
+#endif
+
+#endif /* TFM_MULTI_CORE_TEST */
 
     /**** APPLICATION RoT DATA end here */
     Image$$TFM_APP_RW_STACK_END$$Base = .;
