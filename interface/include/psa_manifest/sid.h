@@ -130,6 +130,10 @@ extern "C" {
 #define TFM_SST_TEST_PREPARE_SID                                   (0x0000F0C0U)
 #define TFM_SST_TEST_PREPARE_VERSION                               (1U)
 
+/******** TFM_SP_MULTI_CORE_TEST ********/
+#define MULTI_CORE_TEST_DUMMY_SID                                  (0x0000F100U)
+#define MULTI_CORE_TEST_DUMMY_VERSION                              (1U)
+
 #ifdef __cplusplus
 }
 #endif
