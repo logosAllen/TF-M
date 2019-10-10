@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "52d7f803_1587e000",
+        "filename": "secure_fw/core/ipc/include/tfm_pools.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2019-10-10T14:00:25Z",
+      "side": 1,
+      "message": "See comment below.",
+      "parentUuid": "55402ae9_096b75a2",
+      "range": {
+        "startLine": 28,
+        "startChar": 17,
+        "endLine": 28,
+        "endChar": 18
+      },
+      "revId": "6c829fdfe5220b366fe706f48708a48c9ccfee1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "772e6a30_9529295b",
         "filename": "secure_fw/core/ipc/include/tfm_pools.h",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "6c829fdfe5220b366fe706f48708a48c9ccfee1f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6a797e7_268070d2",
+        "filename": "secure_fw/core/ipc/include/tfm_pools.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2019-10-10T14:00:25Z",
+      "side": 1,
+      "message": "Apparently the problem is having a struct of unknown size within another struct. We already have vla enabled and it makes no difference.\nI agree that it is ugly, but ugly beats not building.",
+      "parentUuid": "772e6a30_9529295b",
+      "range": {
+        "startLine": 41,
+        "startChar": 37,
+        "endLine": 41,
+        "endChar": 38
+      },
+      "revId": "6c829fdfe5220b366fe706f48708a48c9ccfee1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -114,6 +162,30 @@
       "revId": "6c829fdfe5220b366fe706f48708a48c9ccfee1f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f1e7a46_b4b2783f",
+        "filename": "test/suites/core/non_secure/core_test_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2019-10-10T14:00:25Z",
+      "side": 1,
+      "message": "Changed the type of fn_ptr to suit the argument",
+      "parentUuid": "aa46ce64_01fb76cb",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 75
+      },
+      "revId": "6c829fdfe5220b366fe706f48708a48c9ccfee1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
