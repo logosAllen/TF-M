@@ -83,6 +83,9 @@ if (DEFINED TFM_MULTI_CORE_TOPOLOGY AND TFM_MULTI_CORE_TOPOLOGY)
 else ()
 	set (CMSE_FLAGS "-mcmse")
 	set (ARM_FEATURE_CMSE 3)
+
+	# Clear multi-core test setting
+	set (TFM_MULTI_CORE_TEST OFF)
 endif()
 
 if(${COMPILER} STREQUAL "ARMCLANG")
@@ -280,6 +283,11 @@ if (PSA_API_TEST)
 	if (NOT DEFINED PSA_API_TEST_ATTESTATION)
 		set(PSA_API_TEST_ATTESTATION OFF)
 	endif()
+endif()
+
+# If multi-core test cases are explicitly required by the platform
+if (DEFINED TFM_MULTI_CORE_TEST AND TFM_MULTI_CORE_TEST)
+	add_definitions(-DTFM_MULTI_CORE_TEST)
 endif()
 
 # This flag indicates if the non-secure OS is capable of identify the non-secure clients
