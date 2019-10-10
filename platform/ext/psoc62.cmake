@@ -22,6 +22,8 @@ add_definitions(-DNDEBUG=1)
 set(CORE_TEST OFF)
 # Skip peripheral access test
 set(TFM_ENABLE_PERIPH_ACCESS_TEST OFF)
+# Enable multi-core specific test cases
+set(TFM_MULTI_CORE_TEST ON)
 
 # Set Cortex-M0plus as secure core
 set_secure_cpu_type("CpuM0p")
