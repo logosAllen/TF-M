@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8fd714fc_2821c48d",
+        "filename": "interface/src/tfm_ns_mailbox.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-10-10T03:30:21Z",
+      "side": 1,
+      "message": "MAILBOX_INVAL_PARAMS for NULL handle?",
+      "range": {
+        "startLine": 38,
+        "startChar": 44,
+        "endLine": 38,
+        "endChar": 50
+      },
+      "revId": "ef885f3b4ec6db97df61af82a115193b260f1b6e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ef40eed_af47a7f4",
+        "filename": "interface/src/tfm_ns_mailbox.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-10-10T03:30:21Z",
+      "side": 1,
+      "message": "Does it should be MAILBOX_INVAL_PARAMS?",
+      "range": {
+        "startLine": 102,
+        "startChar": 15,
+        "endLine": 102,
+        "endChar": 38
+      },
+      "revId": "ef885f3b4ec6db97df61af82a115193b260f1b6e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
