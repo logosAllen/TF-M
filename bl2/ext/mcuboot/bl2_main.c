@@ -24,10 +24,10 @@
 #include "bootutil/bootutil_log.h"
 #include "bootutil/image.h"
 #include "bootutil/bootutil.h"
-#include "flash_map/flash_map.h"
 #include "bl2/include/boot_record.h"
 #include "security_cnt.h"
 #include "bl2/include/boot_hal.h"
+#include "tfm_plat_bl2.h"
 #if BOOT_LOG_LEVEL > BOOT_LOG_LEVEL_OFF
 #include "uart_stdout.h"
 #endif
@@ -168,17 +168,15 @@ int main(void)
 
     BOOT_LOG_INF("Starting bootloader");
 
+    /* Performs platform specific initialization */
+    if (bl2_platform_init() != ARM_DRIVER_OK) {
+        while (1)
+            ;
+    }
     /* Initialise the mbedtls static memory allocator so that mbedtls allocates
      * memory from the provided static buffer instead of from the heap.
      */
     mbedtls_memory_buffer_alloc_init(mbedtls_mem_buf, BL2_MBEDTLS_MEM_BUF_LEN);
-
-    rc = FLASH_DEV_NAME.Initialize(NULL);
-    if(rc != ARM_DRIVER_OK) {
-        BOOT_LOG_ERR("Error while initializing Flash Interface");
-        while (1)
-            ;
-    }
 
     rc = boot_nv_security_counter_init();
     if (rc != 0) {
