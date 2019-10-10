@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d26d0f35_219dce32",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-10-10T02:13:38Z",
+      "side": 1,
+      "message": "The topic should be \"Platform\". And it is better to upper case the first word.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "aeda76052b777af02ba06b6c2fba71728dd3fcb4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "523b3026_cb18719e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-10-10T02:13:38Z",
+      "side": 1,
+      "message": "IRQ?",
+      "range": {
+        "startLine": 18,
+        "startChar": 7,
+        "endLine": 18,
+        "endChar": 10
+      },
+      "revId": "aeda76052b777af02ba06b6c2fba71728dd3fcb4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f83aa6f0_cae199c1",
+        "filename": "platform/ext/common/tfm_platform.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-10-10T02:13:38Z",
+      "side": 1,
+      "message": "Delete the more line.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "aeda76052b777af02ba06b6c2fba71728dd3fcb4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
