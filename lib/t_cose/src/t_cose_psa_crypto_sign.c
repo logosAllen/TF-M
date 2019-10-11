@@ -37,6 +37,9 @@ t_cose_crypto_pub_key_sign(int32_t cose_alg_id,
      *        Later Crypto service is going to get the attestation key from
      *        platform layer.
      */
+    /* If the key has already been registered this just returns the handle to
+     * that key.
+     */
     attest_ret = attest_register_initial_attestation_private_key(&private_key);
     if (attest_ret != PSA_ATTEST_ERR_SUCCESS) {
         return T_COSE_ERR_FAIL;
@@ -56,6 +59,9 @@ t_cose_crypto_pub_key_sign(int32_t cose_alg_id,
         signature->ptr = signature_buffer.ptr;
     }
 
+    /* This is the last time the key is used, so it is unregistered to save
+     * memory.
+     */
     attest_ret = attest_unregister_initial_attestation_private_key(private_key);
     if (attest_ret != PSA_ATTEST_ERR_SUCCESS) {
         cose_ret =  T_COSE_ERR_FAIL;
@@ -71,8 +77,6 @@ t_cose_crypto_pub_key_sign(int32_t cose_alg_id,
  *            (COSE).
  *
  * \param[in] psa_curve PSA curve type definition \ref psa_ecc_curve_t.
- *
- * \note      Sibling function to \ref attest_map_elliptic_curve_type.
  *
  * \return    Return COSE curve type according to \ref ecc_curve_t. If
  *            mapping is not possible then return with -1.
@@ -126,7 +130,9 @@ t_cose_crypto_get_ec_pub_key(int32_t key_select,
 
     ARG_UNUSED(key_select);
 
-    /* Get the initial attestation key */
+    /* If the key has already been registered this just returns the handle to
+     * that key.
+     */
     attest_res = attest_register_initial_attestation_private_key(&handle);
     if (attest_res != PSA_ATTEST_ERR_SUCCESS) {
         return T_COSE_ERR_FAIL;
@@ -146,12 +152,6 @@ t_cose_crypto_get_ec_pub_key(int32_t key_select,
     }
     *cose_curve_id = cose_map_psa_elliptic_curve_type(
         PSA_KEY_TYPE_GET_CURVE(key_type));
-
-    /* Free the key to reclaim memory */
-    attest_res = attest_unregister_initial_attestation_private_key(handle);
-    if (attest_res != PSA_ATTEST_ERR_SUCCESS) {
-        return T_COSE_ERR_FAIL;
-    }
 
     /* Key is made up of a 0x4 byte and two coordinates */
     key_coord_len = (key_len - 1) / 2;

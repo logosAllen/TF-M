@@ -554,6 +554,9 @@ attest_add_instance_id_claim(struct attest_token_ctx *token_ctx)
     psa_key_handle_t handle;
     psa_hash_operation_t hash = psa_hash_operation_init();
 
+    /* If the key has already been registered this just returns the handle to
+     * that key.
+     */
     attest_res = attest_register_initial_attestation_private_key(&handle);
     if (attest_res != PSA_ATTEST_ERR_SUCCESS) {
         return PSA_ATTEST_ERR_CLAIM_UNAVAILABLE;
@@ -562,11 +565,6 @@ attest_add_instance_id_claim(struct attest_token_ctx *token_ctx)
     crypto_res = psa_export_public_key(handle, public_key,
                                        ECC_P_256_KEY_SIZE, &key_len);
     if (crypto_res != PSA_SUCCESS) {
-        return PSA_ATTEST_ERR_CLAIM_UNAVAILABLE;
-    }
-
-    attest_res = attest_unregister_initial_attestation_private_key(handle);
-    if (attest_res != PSA_ATTEST_ERR_SUCCESS) {
         return PSA_ATTEST_ERR_CLAIM_UNAVAILABLE;
     }
 

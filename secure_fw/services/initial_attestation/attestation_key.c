@@ -12,21 +12,18 @@
 #include "platform/include/tfm_plat_defs.h"
 #include "platform/include/tfm_plat_crypto_keys.h"
 
-/*!
- * \var private_key_registered
- *
- * \brief Indicates whether the private part of the attestation key pair was
- *        registered to Crypto service or not.
+/**
+ * Global key handle for the attestation key. Used to prevent keys having to be
+ * reloaded multiple times during a single token operation. psa_key_handle_t
+ * specifies that 0 is an invalid value, so it is a good default.
  */
-static uint32_t private_key_registered = 0;
+static psa_key_handle_t attest_key_handle = 0;
 
 /**
  * \brief     Map the curve type definition by RFC8152 (COSE) to PSA curve
  *            types.
  *
  * \param[in] cose_curve  COSE curve type definition \ref ecc_curve_t.
- *
- * \notes     Sibling function to \ref cose_map_psa_elliptic_curve_type.
  *
  * \return    Return PSA curve type according to \ref psa_ecc_curve_t. If
  *            mapping is not possible then return with USHRT_MAX.
@@ -72,9 +69,10 @@ attest_register_initial_attestation_private_key(psa_key_handle_t *private_key)
     psa_status_t crypto_res;
     psa_key_policy_t policy = psa_key_policy_init();
 
-    /* Private key should be unregistered at this point */
-    if (private_key_registered != 0) {
-        return PSA_ATTEST_ERR_GENERAL;
+    /* If it's already loaded then just return the handle */
+    if (attest_key_handle != 0) {
+        *private_key = attest_key_handle;
+        return PSA_ATTEST_ERR_SUCCESS;
     }
 
     /* Allocate a transient key for the private key in the Crypto service */
@@ -119,7 +117,8 @@ attest_register_initial_attestation_private_key(psa_key_handle_t *private_key)
     if (crypto_res != PSA_SUCCESS) {
         return PSA_ATTEST_ERR_GENERAL;
     }
-    private_key_registered = 1;
+
+    attest_key_handle = *private_key;
 
     return PSA_ATTEST_ERR_SUCCESS;
 }
@@ -129,16 +128,16 @@ attest_unregister_initial_attestation_private_key(psa_key_handle_t private_key)
 {
     psa_status_t crypto_res;
 
-    /* Private key must be registered at this point */
-    if (private_key_registered != 1) {
-        return PSA_ATTEST_ERR_GENERAL;
+    if (attest_key_handle == 0) {
+        return PSA_ATTEST_ERR_SUCCESS;
     }
 
     crypto_res = psa_destroy_key(private_key);
     if (crypto_res != PSA_SUCCESS) {
         return PSA_ATTEST_ERR_GENERAL;
     }
-    private_key_registered = 0;
+
+    attest_key_handle = 0;
 
     return PSA_ATTEST_ERR_SUCCESS;
 }
