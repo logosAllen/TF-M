@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "497302b4_5417d32c",
+        "filename": "test/suites/sst/non_secure/psa_ps_ns_interface_testsuite.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1692,
+      "author": {
+        "id": 1000230
+      },
+      "writtenOn": "2019-10-11T07:40:13Z",
+      "side": 1,
+      "message": "I\u0027d be tempted to use division here - and decent compiler will optimize a division by a multiple of 2 to a bit shift anyway and it\u0027s a bit more readable.",
+      "range": {
+        "startLine": 1692,
+        "startChar": 83,
+        "endLine": 1692,
+        "endChar": 87
+      },
+      "revId": "54569736ab9d18cd0582d6148a3f35b51b27db29",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b12c462_3635831b",
+        "filename": "test/suites/sst/non_secure/psa_ps_ns_interface_testsuite.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1693,
+      "author": {
+        "id": 1000230
+      },
+      "writtenOn": "2019-10-11T07:40:13Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 1693,
+        "startChar": 83,
+        "endLine": 1693,
+        "endChar": 87
+      },
+      "revId": "54569736ab9d18cd0582d6148a3f35b51b27db29",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbdb9856_7c0adb0a",
+        "filename": "test/suites/sst/non_secure/psa_ps_ns_interface_testsuite.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 1000230
+      },
+      "writtenOn": "2019-10-11T07:40:13Z",
+      "side": 1,
+      "message": "As below.",
+      "range": {
+        "startLine": 1697,
+        "startChar": 34,
+        "endLine": 1697,
+        "endChar": 48
+      },
+      "revId": "54569736ab9d18cd0582d6148a3f35b51b27db29",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d513f4c_c29d2513",
+        "filename": "test/suites/sst/non_secure/psa_ps_ns_interface_testsuite.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1701,
+      "author": {
+        "id": 1000230
+      },
+      "writtenOn": "2019-10-11T07:40:13Z",
+      "side": 1,
+      "message": "Could be replaced with sizeof(array) / sizeof(array[0]). Something like:\n\n#define TEST_1027_ASSETS {...}\n#define TEST_1027_ASSET_SIZES (sizeof(TEST_1027_ASSETS) / sizeof(SST_MAX_ASSET_SIZE)",
+      "range": {
+        "startLine": 1701,
+        "startChar": 40,
+        "endLine": 1701,
+        "endChar": 61
+      },
+      "revId": "54569736ab9d18cd0582d6148a3f35b51b27db29",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
