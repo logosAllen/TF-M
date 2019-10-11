@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81d6cc62_67a9fc1a",
+        "filename": "secure_fw/services/initial_attestation/CMakeLists.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-10-11T14:42:24Z",
+      "side": 1,
+      "message": "Please also print out in line 57",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 25
+      },
+      "revId": "7406dffe6410c228cfe08467e1396c46598f3fbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd87cf3f_9526b645",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-10-11T14:42:24Z",
+      "side": 1,
+      "message": "i just would turn this to #ifdef, for me always harder to understand the negated logic",
+      "range": {
+        "startLine": 456,
+        "startChar": 0,
+        "endLine": 456,
+        "endChar": 7
+      },
+      "revId": "7406dffe6410c228cfe08467e1396c46598f3fbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "510a9bc0_b7ec9d50",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-10-11T14:42:24Z",
+      "side": 1,
+      "message": "same as above",
+      "range": {
+        "startLine": 487,
+        "startChar": 1,
+        "endLine": 487,
+        "endChar": 7
+      },
+      "revId": "7406dffe6410c228cfe08467e1396c46598f3fbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
