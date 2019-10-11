@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3791dda9_3e12386c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-10-11T12:55:48Z",
+      "side": 1,
+      "message": "don\u0027t think this change is included",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "d46fb2982ee0d3f2da989c40221a40cf6426c8ee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40c08ab3_92ab91ce",
+        "filename": "secure_fw/core/ipc/include/tfm_pools.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-10-11T12:55:48Z",
+      "side": 1,
+      "message": "line is too long, please make a multi-line comment like line 16",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 94
+      },
+      "revId": "d46fb2982ee0d3f2da989c40221a40cf6426c8ee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10ab7733_628b7c9a",
+        "filename": "secure_fw/services/crypto/crypto_init.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-10-11T12:55:48Z",
+      "side": 1,
+      "message": "seems like this may as well be removed? no need to return at the end of a void return-type function anyway",
+      "range": {
+        "startLine": 258,
+        "startChar": 4,
+        "endLine": 258,
+        "endChar": 10
+      },
+      "revId": "d46fb2982ee0d3f2da989c40221a40cf6426c8ee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be8d85d9_92323ed9",
+        "filename": "test/suites/core/non_secure/core_test_api.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-10-11T12:55:48Z",
+      "side": 1,
+      "message": "more than 80 chars",
+      "range": {
+        "startLine": 11,
+        "startChar": 80,
+        "endLine": 11,
+        "endChar": 87
+      },
+      "revId": "d46fb2982ee0d3f2da989c40221a40cf6426c8ee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
