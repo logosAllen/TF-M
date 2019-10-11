@@ -1,0 +1,29 @@
+/*
+ * Copyright (c) 2019, Arm Limited. All rights reserved.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ *
+ */
+
+{{utilities.donotedit_warning}}
+
+#ifndef __PSA_MANIFEST_PID_H__
+#define __PSA_MANIFEST_PID_H__
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+{% set ns = namespace(iterator_counter=0) %}
+{% for manifest in manifests %}
+#define {{"%-53s"|format(manifest.manifest.name)}} (TFM_SP_BASE + {{ns.iterator_counter}})
+    {% set ns.iterator_counter = ns.iterator_counter + 1 %}
+{% endfor %}
+
+#define {{"%-53s"|format("TFM_MAX_USER_PARTITIONS")}} ({{manifests | length()}})
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* __PSA_MANIFEST_PID_H__ */
