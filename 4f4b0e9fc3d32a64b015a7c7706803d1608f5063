@@ -22,6 +22,30 @@
       "revId": "4f4b0e9fc3d32a64b015a7c7706803d1608f5063",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c7875b5_7f8f81e9",
+        "filename": "platform/ext/target/psoc6/partition/region_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-10-11T19:01:37Z",
+      "side": 0,
+      "message": "In the PSoC64 case, the Cypress bootloader that runs before TFM still expects the same size header and trailer that BL2 expects.",
+      "parentUuid": "d80c30ca_c8c604fa",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 36
+      },
+      "revId": "4f4b0e9fc3d32a64b015a7c7706803d1608f5063",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
