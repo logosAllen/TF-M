@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ab6d8fec_33421b58",
+        "filename": "test/suites/sst/non_secure/psa_ps_ns_interface_testsuite.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000213
+      },
+      "writtenOn": "2019-10-11T14:31:38Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "74b2861e_e7f6763e",
+      "range": {
+        "startLine": 46,
+        "startChar": 20,
+        "endLine": 46,
+        "endChar": 26
+      },
+      "revId": "4b75a2d7d2c109358e1bc31a45905ac6474da6eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f8f8f513_a23433a9",
         "filename": "test/suites/sst/non_secure/psa_ps_ns_interface_testsuite.c",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2019-10-11T13:33:17Z",
       "side": 1,
       "message": "line length more than 80 chars, applies to S testsuite as well",
+      "range": {
+        "startLine": 1694,
+        "startChar": 80,
+        "endLine": 1694,
+        "endChar": 84
+      },
+      "revId": "4b75a2d7d2c109358e1bc31a45905ac6474da6eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bbed162_e709ff84",
+        "filename": "test/suites/sst/non_secure/psa_ps_ns_interface_testsuite.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1694,
+      "author": {
+        "id": 1000213
+      },
+      "writtenOn": "2019-10-11T14:31:38Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "f8f8f513_a23433a9",
       "range": {
         "startLine": 1694,
         "startChar": 80,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8612bfb0_d1f17bcc",
+        "filename": "test/suites/sst/non_secure/psa_ps_ns_interface_testsuite.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1701,
+      "author": {
+        "id": 1000213
+      },
+      "writtenOn": "2019-10-11T14:31:38Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "c52db097_a8ed20da",
+      "range": {
+        "startLine": 1696,
+        "startChar": 0,
+        "endLine": 1701,
+        "endChar": 77
+      },
+      "revId": "4b75a2d7d2c109358e1bc31a45905ac6474da6eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8abf53b3_31fef86c",
         "filename": "test/suites/sst/non_secure/psa_ps_ns_interface_testsuite.c",
         "patchSetId": 7
@@ -82,6 +154,24 @@
       "writtenOn": "2019-10-11T13:33:17Z",
       "side": 1,
       "message": "please restore the newline at end of file, applies to S testsuite as well",
+      "revId": "4b75a2d7d2c109358e1bc31a45905ac6474da6eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d299d02d_475e9b83",
+        "filename": "test/suites/sst/non_secure/psa_ps_ns_interface_testsuite.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1758,
+      "author": {
+        "id": 1000213
+      },
+      "writtenOn": "2019-10-11T14:31:38Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "8abf53b3_31fef86c",
       "revId": "4b75a2d7d2c109358e1bc31a45905ac6474da6eb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "ad55c67b_d2d20626",
+        "filename": "test/suites/sst/secure/psa_ps_s_interface_testsuite.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1000213
+      },
+      "writtenOn": "2019-10-11T14:31:38Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "f381f21e_96115449",
+      "range": {
+        "startLine": 1124,
+        "startChar": 12,
+        "endLine": 1124,
+        "endChar": 18
+      },
+      "revId": "4b75a2d7d2c109358e1bc31a45905ac6474da6eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "332ed74a_74bb45c0",
         "filename": "test/suites/sst/secure/psa_ps_s_interface_testsuite.c",
         "patchSetId": 7
@@ -122,6 +236,30 @@
       "writtenOn": "2019-10-11T13:33:17Z",
       "side": 1,
       "message": "tfm_memcmp",
+      "range": {
+        "startLine": 1162,
+        "startChar": 16,
+        "endLine": 1162,
+        "endChar": 22
+      },
+      "revId": "4b75a2d7d2c109358e1bc31a45905ac6474da6eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea709c79_66dd7d7d",
+        "filename": "test/suites/sst/secure/psa_ps_s_interface_testsuite.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 1000213
+      },
+      "writtenOn": "2019-10-11T14:31:38Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "332ed74a_74bb45c0",
       "range": {
         "startLine": 1162,
         "startChar": 16,
