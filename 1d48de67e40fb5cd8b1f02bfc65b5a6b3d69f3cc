@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb04867f_0ed3ff5b",
+        "filename": "bl2/src/boot_record.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-10-11T14:42:42Z",
+      "side": 1,
+      "message": "/* SHA256 - 32 bytes */",
+      "revId": "1d48de67e40fb5cd8b1f02bfc65b5a6b3d69f3cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0762aacb_861605c4",
+        "filename": "bl2/src/boot_record.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-10-11T14:42:42Z",
+      "side": 1,
+      "message": "how much extra code is generated with this initialisation? I\u0027m wondering is it really necessary.",
+      "range": {
+        "startLine": 350,
+        "startChar": 23,
+        "endLine": 350,
+        "endChar": 26
+      },
+      "revId": "1d48de67e40fb5cd8b1f02bfc65b5a6b3d69f3cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "32effd85_0c07bd65",
+        "filename": "bl2/src/boot_record.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-10-11T14:42:42Z",
+      "side": 1,
+      "message": "please introduce a macro and add some description how to scale this array",
+      "range": {
+        "startLine": 350,
+        "startChar": 16,
+        "endLine": 350,
+        "endChar": 19
+      },
+      "revId": "1d48de67e40fb5cd8b1f02bfc65b5a6b3d69f3cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
