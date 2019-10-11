@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5c35fe97_3e7d5058",
+        "filename": "platform/ext/psoc64.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-10-11T19:11:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1468eb04_5d9a70e8",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 6
+      },
+      "revId": "f21a1e682e38bda0348101913f5664d5d19cb46e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a2db940_6172ded0",
         "filename": "platform/ext/target/psoc64/partition/flash_layout.h",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c92eb859_4927fc7e",
+        "filename": "platform/ext/target/psoc64/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-10-11T19:11:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a2db940_6172ded0",
+      "range": {
+        "startLine": 21,
+        "startChar": 35,
+        "endLine": 21,
+        "endChar": 36
+      },
+      "revId": "f21a1e682e38bda0348101913f5664d5d19cb46e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc67101c_1b92cc07",
         "filename": "platform/ext/target/psoc64/partition/flash_layout.h",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "f21a1e682e38bda0348101913f5664d5d19cb46e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68f13889_29fdb163",
+        "filename": "platform/ext/target/psoc64/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-10-11T19:11:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc67101c_1b92cc07",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "f21a1e682e38bda0348101913f5664d5d19cb46e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "0e1090f3_4e02a7c7",
+        "filename": "platform/ext/target/psoc64/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-10-11T19:11:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8a6b732_2a24487f",
+      "range": {
+        "startLine": 178,
+        "startChar": 40,
+        "endLine": 178,
+        "endChar": 48
+      },
+      "revId": "f21a1e682e38bda0348101913f5664d5d19cb46e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "036d7aa4_78aa5eff",
         "filename": "platform/ext/target/psoc64/partition/region_defs.h",
         "patchSetId": 3
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "69223131_8ee2d79e",
+        "filename": "platform/ext/target/psoc64/partition/region_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-10-11T19:11:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "036d7aa4_78aa5eff",
+      "range": {
+        "startLine": 71,
+        "startChar": 23,
+        "endLine": 71,
+        "endChar": 24
+      },
+      "revId": "f21a1e682e38bda0348101913f5664d5d19cb46e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70e51d91_e7f29d87",
         "filename": "platform/ext/target/psoc64/partition/region_defs.h",
         "patchSetId": 3
@@ -151,6 +271,30 @@
       "writtenOn": "2019-10-11T03:30:48Z",
       "side": 1,
       "message": "Why keep those two area in No-BL2?",
+      "range": {
+        "startLine": 94,
+        "startChar": 8,
+        "endLine": 94,
+        "endChar": 29
+      },
+      "revId": "f21a1e682e38bda0348101913f5664d5d19cb46e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be6df980_4dd9a298",
+        "filename": "platform/ext/target/psoc64/partition/region_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-10-11T19:11:25Z",
+      "side": 1,
+      "message": "Because the Cypress bootloader still expects to see this same sized header and footer on the image.",
+      "parentUuid": "70e51d91_e7f29d87",
       "range": {
         "startLine": 94,
         "startChar": 8,
