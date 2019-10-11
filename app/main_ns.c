@@ -14,10 +14,6 @@
 #include "tfm_integ_test.h"
 #include "tfm_ns_svc.h"
 #include "tfm_ns_interface.h"
-#if TFM_MULTI_CORE_TOPOLOGY
-#include "tfm_multi_core_api.h"
-#include "tfm_ns_mailbox.h"
-#endif
 #ifdef TEST_FRAMEWORK_NS
 #include "test/framework/test_framework_integ_test.h"
 #endif
@@ -111,25 +107,6 @@ static osStatus_t     status;
 static osThreadId_t   thread_id;
 static osThreadFunc_t thread_func;
 
-#if TFM_MULTI_CORE_TOPOLOGY
-static struct ns_mailbox_queue_t ns_mailbox_queue;
-
-static void tfm_ns_multi_core_boot(void)
-{
-    LOG_MSG("Non-secure code running on non-secure core.");
-
-    if (tfm_ns_wait_for_s_cpu_ready()) {
-        LOG_MSG("Error sync'ing with secure core.");
-
-        /* Avoid undefined behavior after multi-core sync-up failed */
-        for (;;) {
-        }
-    }
-
-    mailbox_init(&ns_mailbox_queue);
-}
-#endif
-
 /**
  * \brief main() function
  */
@@ -140,10 +117,6 @@ int main(void)
 {
     (void)NS_DRIVER_STDIO.Initialize(NULL);
     NS_DRIVER_STDIO.Control(ARM_USART_MODE_ASYNCHRONOUS, 115200);
-
-#if TFM_MULTI_CORE_TOPOLOGY
-    tfm_ns_multi_core_boot();
-#endif
 
     status = osKernelInitialize();
 
