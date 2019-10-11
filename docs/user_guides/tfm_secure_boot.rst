@@ -359,6 +359,13 @@ Compile time switches:
       key-hash (it can have more public keys embedded in and it may have to look
       for the matching one). All the public key(s) must be known at MCUBoot
       build time.
+- MCUBOOT_LOGGING:
+    The logging in MCUBoot can be disabled and thus the code size can be reduced
+    if it is False. Its value depends on the build type. If the build type is
+    ``Debug`` and a value has been provided (e.g. through the command line or
+    the CMake GUI) then that value will be used, otherwise it is True (the
+    logging is enabled) by default. In case of different kinds of ``Release``
+    builds its value is False.
 
 Image versioning
 ================

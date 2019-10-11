@@ -27,6 +27,15 @@ if (BL2)
 
 	set(MCUBOOT_HW_KEY On CACHE BOOL "Configure to use HW key for image verification. Otherwise key is embedded in MCUBoot image.")
 
+	#Enable/Disable logging in MCUBoot.
+	if (CMAKE_BUILD_TYPE STREQUAL "Debug")
+		if (NOT DEFINED MCUBOOT_LOGGING)
+			set(MCUBOOT_LOGGING On)
+		endif()
+	else()
+		set(MCUBOOT_LOGGING Off)
+	endif()
+
 	if ((${MCUBOOT_UPGRADE_STRATEGY} STREQUAL "NO_SWAP" OR
 		 ${MCUBOOT_UPGRADE_STRATEGY} STREQUAL "RAM_LOADING") AND
 		NOT (MCUBOOT_IMAGE_NUMBER EQUAL 1))
@@ -40,12 +49,14 @@ else() #BL2 is turned off
 	if (DEFINED MCUBOOT_IMAGE_NUMBER OR
 		DEFINED MCUBOOT_UPGRADE_STRATEGY OR
 		DEFINED MCUBOOT_SIGNATURE_TYPE OR
-		DEFINED MCUBOOT_HW_KEY)
+		DEFINED MCUBOOT_HW_KEY OR
+		DEFINED MCUBOOT_LOGGING)
 		message(WARNING "Ignoring the values of MCUBOOT_* variables as BL2 option is set to False.")
 		set(MCUBOOT_IMAGE_NUMBER "")
 		set(MCUBOOT_UPGRADE_STRATEGY "")
 		set(MCUBOOT_SIGNATURE_TYPE "")
 		set(MCUBOOT_HW_KEY "")
+		set(MCUBOOT_LOGGING "")
 	endif()
 
 	if (DEFINED SECURITY_COUNTER OR
