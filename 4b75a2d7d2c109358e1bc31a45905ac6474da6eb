@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74b2861e_e7f6763e",
+        "filename": "test/suites/sst/non_secure/psa_ps_ns_interface_testsuite.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-10-11T13:33:17Z",
+      "side": 1,
+      "message": "typo: asset, applies to S testsuite as well",
+      "range": {
+        "startLine": 46,
+        "startChar": 20,
+        "endLine": 46,
+        "endChar": 26
+      },
+      "revId": "4b75a2d7d2c109358e1bc31a45905ac6474da6eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8f8f513_a23433a9",
+        "filename": "test/suites/sst/non_secure/psa_ps_ns_interface_testsuite.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1694,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-10-11T13:33:17Z",
+      "side": 1,
+      "message": "line length more than 80 chars, applies to S testsuite as well",
+      "range": {
+        "startLine": 1694,
+        "startChar": 80,
+        "endLine": 1694,
+        "endChar": 84
+      },
+      "revId": "4b75a2d7d2c109358e1bc31a45905ac6474da6eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c52db097_a8ed20da",
+        "filename": "test/suites/sst/non_secure/psa_ps_ns_interface_testsuite.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1701,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-10-11T13:33:17Z",
+      "side": 1,
+      "message": "I don\u0027t see the need to test every combination of size and UID, and it adds unnecessary runtime to the tests. The same iterator could be used for both uid and asset size in one loop, testing one size per uid",
+      "range": {
+        "startLine": 1696,
+        "startChar": 0,
+        "endLine": 1701,
+        "endChar": 77
+      },
+      "revId": "4b75a2d7d2c109358e1bc31a45905ac6474da6eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8abf53b3_31fef86c",
+        "filename": "test/suites/sst/non_secure/psa_ps_ns_interface_testsuite.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1758,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-10-11T13:33:17Z",
+      "side": 1,
+      "message": "please restore the newline at end of file, applies to S testsuite as well",
+      "revId": "4b75a2d7d2c109358e1bc31a45905ac6474da6eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f381f21e_96115449",
+        "filename": "test/suites/sst/secure/psa_ps_s_interface_testsuite.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-10-11T13:33:17Z",
+      "side": 1,
+      "message": "tfm_memset",
+      "range": {
+        "startLine": 1124,
+        "startChar": 12,
+        "endLine": 1124,
+        "endChar": 18
+      },
+      "revId": "4b75a2d7d2c109358e1bc31a45905ac6474da6eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "332ed74a_74bb45c0",
+        "filename": "test/suites/sst/secure/psa_ps_s_interface_testsuite.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-10-11T13:33:17Z",
+      "side": 1,
+      "message": "tfm_memcmp",
+      "range": {
+        "startLine": 1162,
+        "startChar": 16,
+        "endLine": 1162,
+        "endChar": 22
+      },
+      "revId": "4b75a2d7d2c109358e1bc31a45905ac6474da6eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
