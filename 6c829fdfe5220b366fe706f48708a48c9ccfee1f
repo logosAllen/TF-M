@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "154a11c5_ed85e37e",
+        "filename": "secure_fw/core/ipc/include/tfm_pools.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-10-11T12:55:48Z",
+      "side": 1,
+      "message": "Fair enough, seems like *nested* flexible array members are still a GCC extension. Will leave it to Ken to decide if we should also come up with a design change to be standards compliant in the first place",
+      "parentUuid": "f6a797e7_268070d2",
+      "range": {
+        "startLine": 41,
+        "startChar": 37,
+        "endLine": 41,
+        "endChar": 38
+      },
+      "revId": "6c829fdfe5220b366fe706f48708a48c9ccfee1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d42cc28_ec059aa2",
         "filename": "secure_fw/core/ipc/tfm_svcalls.c",
         "patchSetId": 3
