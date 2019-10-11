@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1468eb04_5d9a70e8",
+        "filename": "platform/ext/psoc64.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-11T03:30:48Z",
+      "side": 1,
+      "message": "Do we still need PSoC 62 definition here?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 6
+      },
+      "revId": "f21a1e682e38bda0348101913f5664d5d19cb46e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a2db940_6172ded0",
+        "filename": "platform/ext/target/psoc64/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-11T03:30:48Z",
+      "side": 1,
+      "message": "64?",
+      "range": {
+        "startLine": 21,
+        "startChar": 35,
+        "endLine": 21,
+        "endChar": 36
+      },
+      "revId": "f21a1e682e38bda0348101913f5664d5d19cb46e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc67101c_1b92cc07",
+        "filename": "platform/ext/target/psoc64/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-11T03:30:48Z",
+      "side": 1,
+      "message": "The layout is not aligned with the following setting. Shall we temporarily hide the layout with BL2 or add a note here?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "f21a1e682e38bda0348101913f5664d5d19cb46e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5e02ad2_61f483ab",
+        "filename": "platform/ext/target/psoc64/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-11T03:30:48Z",
+      "side": 1,
+      "message": "May I know the purpose of this area?",
+      "range": {
+        "startLine": 39,
+        "startChar": 15,
+        "endLine": 39,
+        "endChar": 57
+      },
+      "revId": "f21a1e682e38bda0348101913f5664d5d19cb46e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8a6b732_2a24487f",
+        "filename": "platform/ext/target/psoc64/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-11T03:30:48Z",
+      "side": 1,
+      "message": "Can we define it as Non-secure image size + Non-secure/Secure secondary image size?",
+      "range": {
+        "startLine": 178,
+        "startChar": 40,
+        "endLine": 178,
+        "endChar": 48
+      },
+      "revId": "f21a1e682e38bda0348101913f5664d5d19cb46e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "036d7aa4_78aa5eff",
+        "filename": "platform/ext/target/psoc64/partition/region_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-11T03:30:48Z",
+      "side": 1,
+      "message": "64",
+      "range": {
+        "startLine": 71,
+        "startChar": 23,
+        "endLine": 71,
+        "endChar": 24
+      },
+      "revId": "f21a1e682e38bda0348101913f5664d5d19cb46e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70e51d91_e7f29d87",
+        "filename": "platform/ext/target/psoc64/partition/region_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-11T03:30:48Z",
+      "side": 1,
+      "message": "Why keep those two area in No-BL2?",
+      "range": {
+        "startLine": 94,
+        "startChar": 8,
+        "endLine": 94,
+        "endChar": 29
+      },
+      "revId": "f21a1e682e38bda0348101913f5664d5d19cb46e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
