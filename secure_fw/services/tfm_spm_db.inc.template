@@ -131,6 +131,7 @@ uint32_t *ctx_stack_list[] =
 const struct spm_partition_static_data_t static_data_list[] =
 {
     {
+        .psa_framework_version = 0x0100,
         .partition_id         = TFM_SP_NON_SECURE_ID,
 #ifdef TFM_PSA_API
 #if TFM_MULTI_CORE_TOPOLOGY
@@ -147,6 +148,7 @@ const struct spm_partition_static_data_t static_data_list[] =
 
 #ifndef TFM_PSA_API
     {
+        .psa_framework_version = 0x0100,
         .partition_id         = TFM_SP_CORE_ID,
         .partition_flags      = SPM_PART_FLAG_APP_ROT | SPM_PART_FLAG_PSA_ROT,
     },
@@ -157,6 +159,11 @@ const struct spm_partition_static_data_t static_data_list[] =
 #ifdef {{manifest.attr.conditional}}
     {% endif %}
     {{'{'}}
+    {% if manifest.manifest.psa_framework_version == 1.0 %}
+        .psa_framework_version = 0x0100,
+    {% else %}
+        .psa_framework_version = 0,
+    {% endif %}
         .partition_id         = {{manifest.manifest.name}}_ID,
     {% if manifest.attr.tfm_partition_ipc %}
         .partition_flags      = SPM_PART_FLAG_IPC

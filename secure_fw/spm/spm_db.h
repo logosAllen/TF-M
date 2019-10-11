@@ -34,6 +34,7 @@ typedef psa_status_t(*sp_init_function)(void);
  * phase.
  */
 struct spm_partition_static_data_t {
+    uint32_t psa_framework_version;
     uint32_t partition_id;
     uint32_t partition_flags;
     uint32_t partition_priority;
