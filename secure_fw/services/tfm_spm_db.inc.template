@@ -20,9 +20,9 @@
 #ifdef {{manifest.attr.conditional}}
     {% endif %}
     {% if manifest.manifest.irqs %}
-#define TFM_PARTITION_{{manifest.manifest.name}}_IRQ_COUNT {{manifest.manifest.irqs | length() }}
+#define TFM_PARTITION_{{manifest.manifest.name}}_LD_IRQ_COUNT {{manifest.manifest.irqs | length() }}
     {% else %}
-#define TFM_PARTITION_{{manifest.manifest.name}}_IRQ_COUNT 0
+#define TFM_PARTITION_{{manifest.manifest.name}}_LD_IRQ_COUNT 0
     {% endif %}
     {% if manifest.attr.conditional %}
 #endif /* {{manifest.attr.conditional}} */
@@ -57,16 +57,16 @@ REGION_DECLARE(Image$$, ARM_LIB_STACK, $$ZI$$Limit);
     {% if manifest.attr.conditional %}
 #ifdef {{manifest.attr.conditional}}
     {% endif %}
-REGION_DECLARE(Image$$, {{manifest.manifest.name}}, $$Base);
-REGION_DECLARE(Image$$, {{manifest.manifest.name}}, $$Limit);
-REGION_DECLARE(Image$$, {{manifest.manifest.name}}, $$RO$$Base);
-REGION_DECLARE(Image$$, {{manifest.manifest.name}}, $$RO$$Limit);
-REGION_DECLARE(Image$$, {{manifest.manifest.name}}, _DATA$$RW$$Base);
-REGION_DECLARE(Image$$, {{manifest.manifest.name}}, _DATA$$RW$$Limit);
-REGION_DECLARE(Image$$, {{manifest.manifest.name}}, _DATA$$ZI$$Base);
-REGION_DECLARE(Image$$, {{manifest.manifest.name}}, _DATA$$ZI$$Limit);
-REGION_DECLARE(Image$$, {{manifest.manifest.name}}, _STACK$$ZI$$Base);
-REGION_DECLARE(Image$$, {{manifest.manifest.name}}, _STACK$$ZI$$Limit);
+REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LD, $$Base);
+REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LD, $$Limit);
+REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LD, $$RO$$Base);
+REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LD, $$RO$$Limit);
+REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LD, _DATA$$RW$$Base);
+REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LD, _DATA$$RW$$Limit);
+REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LD, _DATA$$ZI$$Base);
+REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LD, _DATA$$ZI$$Limit);
+REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LD, _STACK$$ZI$$Base);
+REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LD, _STACK$$ZI$$Limit);
     {% if manifest.attr.conditional %}
 #endif /* {{manifest.attr.conditional}} */
     {% endif %}
@@ -97,9 +97,9 @@ static uint32_t tfm_core_interrupt_ctx_stack[
     {% if manifest.attr.conditional %}
 #ifdef {{manifest.attr.conditional}}
     {% endif %}
-static uint32_t ctx_stack_{{manifest.manifest.name}}[
+static uint32_t ctx_stack_{{manifest.manifest.name}}_LD[
         (sizeof(struct interrupted_ctx_stack_frame_t) +
-            (TFM_PARTITION_{{manifest.manifest.name}}_IRQ_COUNT) * (
+            (TFM_PARTITION_{{manifest.manifest.name}}_LD_IRQ_COUNT) * (
                 sizeof(struct interrupted_ctx_stack_frame_t) +
                 sizeof(struct handler_ctx_stack_frame_t)
         )) / sizeof(uint32_t)];
@@ -117,7 +117,7 @@ uint32_t *ctx_stack_list[] =
     {% if manifest.attr.conditional %}
 #ifdef {{manifest.attr.conditional}}
     {% endif %}
-    ctx_stack_{{manifest.manifest.name}},
+    ctx_stack_{{manifest.manifest.name}}_LD,
     {% if manifest.attr.conditional %}
 #endif /* {{manifest.attr.conditional}} */
     {% endif %}
@@ -164,7 +164,7 @@ const struct spm_partition_static_data_t static_data_list[] =
     {% else %}
         .psa_framework_version = 0,
     {% endif %}
-        .partition_id         = {{manifest.manifest.name}}_ID,
+        .partition_id         = {{manifest.manifest.name}},
     {% if manifest.attr.tfm_partition_ipc %}
         .partition_flags      = SPM_PART_FLAG_IPC
     {% else %}
@@ -244,16 +244,16 @@ const struct tfm_spm_partition_memory_data_t memory_data_list[] =
 #ifdef {{manifest.attr.conditional}}
     {% endif %}
     {{'{'}}
-        .code_start           = PART_REGION_ADDR({{manifest.manifest.name}}, $$Base),
-        .code_limit           = PART_REGION_ADDR({{manifest.manifest.name}}, $$Limit),
-        .ro_start             = PART_REGION_ADDR({{manifest.manifest.name}}, $$RO$$Base),
-        .ro_limit             = PART_REGION_ADDR({{manifest.manifest.name}}, $$RO$$Limit),
-        .rw_start             = PART_REGION_ADDR({{manifest.manifest.name}}, _DATA$$RW$$Base),
-        .rw_limit             = PART_REGION_ADDR({{manifest.manifest.name}}, _DATA$$RW$$Limit),
-        .zi_start             = PART_REGION_ADDR({{manifest.manifest.name}}, _DATA$$ZI$$Base),
-        .zi_limit             = PART_REGION_ADDR({{manifest.manifest.name}}, _DATA$$ZI$$Limit),
-        .stack_bottom         = PART_REGION_ADDR({{manifest.manifest.name}}, _STACK$$ZI$$Base),
-        .stack_top            = PART_REGION_ADDR({{manifest.manifest.name}}, _STACK$$ZI$$Limit),
+        .code_start           = PART_REGION_ADDR({{manifest.manifest.name}}_LD, $$Base),
+        .code_limit           = PART_REGION_ADDR({{manifest.manifest.name}}_LD, $$Limit),
+        .ro_start             = PART_REGION_ADDR({{manifest.manifest.name}}_LD, $$RO$$Base),
+        .ro_limit             = PART_REGION_ADDR({{manifest.manifest.name}}_LD, $$RO$$Limit),
+        .rw_start             = PART_REGION_ADDR({{manifest.manifest.name}}_LD, _DATA$$RW$$Base),
+        .rw_limit             = PART_REGION_ADDR({{manifest.manifest.name}}_LD, _DATA$$RW$$Limit),
+        .zi_start             = PART_REGION_ADDR({{manifest.manifest.name}}_LD, _DATA$$ZI$$Base),
+        .zi_limit             = PART_REGION_ADDR({{manifest.manifest.name}}_LD, _DATA$$ZI$$Limit),
+        .stack_bottom         = PART_REGION_ADDR({{manifest.manifest.name}}_LD, _STACK$$ZI$$Base),
+        .stack_top            = PART_REGION_ADDR({{manifest.manifest.name}}_LD, _STACK$$ZI$$Limit),
     {{'},'}}
     {% if manifest.attr.conditional %}
 #endif /* {{manifest.attr.conditional}} */

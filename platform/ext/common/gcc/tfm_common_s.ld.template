@@ -68,9 +68,9 @@ SECTIONS
     {% if manifest.attr.conditional %}
 #ifdef {{manifest.attr.conditional}}
     {% endif %}
-        LONG (LOADADDR(.{{manifest.manifest.name}}_DATA))
-        LONG (ADDR(.{{manifest.manifest.name}}_DATA))
-        LONG (SIZEOF(.{{manifest.manifest.name}}_DATA))
+        LONG (LOADADDR(.{{manifest.manifest.name}}_LD_DATA))
+        LONG (ADDR(.{{manifest.manifest.name}}_LD_DATA))
+        LONG (SIZEOF(.{{manifest.manifest.name}}_LD_DATA))
     {% if manifest.attr.conditional %}
 #endif /* {{manifest.attr.conditional}} */
     {% endif %}
@@ -91,11 +91,11 @@ SECTIONS
     {% if manifest.attr.conditional %}
 #ifdef {{manifest.attr.conditional}}
     {% endif %}
-        LONG (ADDR(.{{manifest.manifest.name}}_BSS))
-        LONG (SIZEOF(.{{manifest.manifest.name}}_BSS))
+        LONG (ADDR(.{{manifest.manifest.name}}_LD_BSS))
+        LONG (SIZEOF(.{{manifest.manifest.name}}_LD_BSS))
 #if defined(TFM_PSA_API)
-        LONG (ADDR(.{{manifest.manifest.name}}_STACK))
-        LONG (SIZEOF(.{{manifest.manifest.name}}_STACK))
+        LONG (ADDR(.{{manifest.manifest.name}}_LD_STACK))
+        LONG (SIZEOF(.{{manifest.manifest.name}}_LD_STACK))
 #endif
         {% if manifest.attr.conditional %}
 #endif /* {{manifest.attr.conditional}} */
@@ -138,7 +138,7 @@ SECTIONS
     {% if manifest.attr.conditional %}
 #ifdef {{manifest.attr.conditional}}
     {% endif %}
-    .{{manifest.manifest.name}} : ALIGN(32)
+    .{{manifest.manifest.name}}_LD : ALIGN(32)
     {
     {% if manifest.manifest.linker_pattern.library_list %}
         {% for pattern in manifest.manifest.linker_pattern.library_list %}
@@ -152,13 +152,13 @@ SECTIONS
         {{pattern}}(.rodata*)
         {% endfor %}
     {% endif %}
-        *({{manifest.manifest.name}}_ATTR_FN)
+        *({{manifest.manifest.name}}_LD_ATTR_FN)
         . = ALIGN(32);
     } > FLASH
-    Image$${{manifest.manifest.name}}$$RO$$Base = ADDR(.{{manifest.manifest.name}});
-    Image$${{manifest.manifest.name}}$$RO$$Limit = ADDR(.{{manifest.manifest.name}}) + SIZEOF(.{{manifest.manifest.name}});
-    Image$${{manifest.manifest.name}}$$Base = ADDR(.{{manifest.manifest.name}});
-    Image$${{manifest.manifest.name}}$$Limit = ADDR(.{{manifest.manifest.name}}) + SIZEOF(.{{manifest.manifest.name}});
+    Image$${{manifest.manifest.name}}_LD$$RO$$Base = ADDR(.{{manifest.manifest.name}}_LD);
+    Image$${{manifest.manifest.name}}_LD$$RO$$Limit = ADDR(.{{manifest.manifest.name}}_LD) + SIZEOF(.{{manifest.manifest.name}}_LD);
+    Image$${{manifest.manifest.name}}_LD$$Base = ADDR(.{{manifest.manifest.name}}_LD);
+    Image$${{manifest.manifest.name}}_LD$$Limit = ADDR(.{{manifest.manifest.name}}_LD) + SIZEOF(.{{manifest.manifest.name}}_LD);
     {% if manifest.attr.conditional %}
 #endif /* {{manifest.attr.conditional}} */
     {% endif %}
@@ -176,7 +176,7 @@ SECTIONS
     {% if manifest.attr.conditional %}
 #ifdef {{manifest.attr.conditional}}
     {% endif %}
-    .{{manifest.manifest.name}} : ALIGN(32)
+    .{{manifest.manifest.name}}_LD : ALIGN(32)
     {
     {% if manifest.manifest.linker_pattern.library_list %}
         {% for pattern in manifest.manifest.linker_pattern.library_list %}
@@ -190,13 +190,13 @@ SECTIONS
         {{pattern}}(.rodata*)
         {% endfor %}
     {% endif %}
-        *({{manifest.manifest.name}}_ATTR_FN)
+        *({{manifest.manifest.name}}_LD_ATTR_FN)
         . = ALIGN(32);
     } > FLASH
-    Image$${{manifest.manifest.name}}$$RO$$Base = ADDR(.{{manifest.manifest.name}});
-    Image$${{manifest.manifest.name}}$$RO$$Limit = ADDR(.{{manifest.manifest.name}}) + SIZEOF(.{{manifest.manifest.name}});
-    Image$${{manifest.manifest.name}}$$Base = ADDR(.{{manifest.manifest.name}});
-    Image$${{manifest.manifest.name}}$$Limit = ADDR(.{{manifest.manifest.name}}) + SIZEOF(.{{manifest.manifest.name}});
+    Image$${{manifest.manifest.name}}_LD$$RO$$Base = ADDR(.{{manifest.manifest.name}}_LD);
+    Image$${{manifest.manifest.name}}_LD$$RO$$Limit = ADDR(.{{manifest.manifest.name}}_LD) + SIZEOF(.{{manifest.manifest.name}}_LD);
+    Image$${{manifest.manifest.name}}_LD$$Base = ADDR(.{{manifest.manifest.name}}_LD);
+    Image$${{manifest.manifest.name}}_LD$$Limit = ADDR(.{{manifest.manifest.name}}_LD) + SIZEOF(.{{manifest.manifest.name}}_LD);
     {% if manifest.attr.conditional %}
 #endif /* {{manifest.attr.conditional}} */
     {% endif %}
@@ -336,7 +336,7 @@ SECTIONS
     {% if manifest.attr.conditional %}
 #ifdef {{manifest.attr.conditional}}
     {% endif %}
-    .{{manifest.manifest.name}}_DATA : ALIGN(32)
+    .{{manifest.manifest.name}}_LD_DATA : ALIGN(32)
     {
     {% if manifest.manifest.linker_pattern.library_list %}
         {% for pattern in manifest.manifest.linker_pattern.library_list %}
@@ -348,15 +348,15 @@ SECTIONS
         {{pattern}}(.data*)
         {% endfor %}
     {% endif %}
-        *({{manifest.manifest.name}}_ATTR_RW)
+        *({{manifest.manifest.name}}_LD_ATTR_RW)
         . = ALIGN(32);
     } > RAM AT> FLASH
-    Image$${{manifest.manifest.name}}_DATA$$RW$$Base = ADDR(.{{manifest.manifest.name}}_DATA);
-    Image$${{manifest.manifest.name}}_DATA$$RW$$Limit = ADDR(.{{manifest.manifest.name}}_DATA) + SIZEOF(.{{manifest.manifest.name}}_DATA);
+    Image$${{manifest.manifest.name}}_LD_DATA$$RW$$Base = ADDR(.{{manifest.manifest.name}}_LD_DATA);
+    Image$${{manifest.manifest.name}}_LD_DATA$$RW$$Limit = ADDR(.{{manifest.manifest.name}}_LD_DATA) + SIZEOF(.{{manifest.manifest.name}}_LD_DATA);
 
-    .{{manifest.manifest.name}}_BSS : ALIGN(32)
+    .{{manifest.manifest.name}}_LD_BSS : ALIGN(32)
     {
-        start_of_{{manifest.manifest.name}} = .;
+        start_of_{{manifest.manifest.name}}_LD = .;
     {% if manifest.manifest.linker_pattern.library_list %}
         {% for pattern in manifest.manifest.linker_pattern.library_list %}
         {{pattern}}:*(.bss*)
@@ -369,21 +369,21 @@ SECTIONS
         {{pattern}}(COMMON)
         {% endfor %}
     {% endif %}
-        *({{manifest.manifest.name}}_ATTR_ZI)
-        . += (. - start_of_{{manifest.manifest.name}}) ? 0 : 4;
+        *({{manifest.manifest.name}}_LD_ATTR_ZI)
+        . += (. - start_of_{{manifest.manifest.name}}_LD) ? 0 : 4;
         . = ALIGN(32);
     } > RAM AT> RAM
-    Image$${{manifest.manifest.name}}_DATA$$ZI$$Base = ADDR(.{{manifest.manifest.name}}_BSS);
-    Image$${{manifest.manifest.name}}_DATA$$ZI$$Limit = ADDR(.{{manifest.manifest.name}}_BSS) + SIZEOF(.{{manifest.manifest.name}}_BSS);
+    Image$${{manifest.manifest.name}}_LD_DATA$$ZI$$Base = ADDR(.{{manifest.manifest.name}}_LD_BSS);
+    Image$${{manifest.manifest.name}}_LD_DATA$$ZI$$Limit = ADDR(.{{manifest.manifest.name}}_LD_BSS) + SIZEOF(.{{manifest.manifest.name}}_LD_BSS);
 
     {% if manifest.attr.tfm_partition_ipc %}
 #if defined (TFM_PSA_API)
-    .{{manifest.manifest.name}}_STACK : ALIGN(128)
+    .{{manifest.manifest.name}}_LD_STACK : ALIGN(128)
     {
         . += {{manifest.manifest.stack_size}};
     } > RAM
-    Image$${{manifest.manifest.name}}_STACK$$ZI$$Base = ADDR(.{{manifest.manifest.name}}_STACK);
-    Image$${{manifest.manifest.name}}_STACK$$ZI$$Limit = ADDR(.{{manifest.manifest.name}}_STACK) + SIZEOF(.{{manifest.manifest.name}}_STACK);
+    Image$${{manifest.manifest.name}}_LD_STACK$$ZI$$Base = ADDR(.{{manifest.manifest.name}}_LD_STACK);
+    Image$${{manifest.manifest.name}}_LD_STACK$$ZI$$Limit = ADDR(.{{manifest.manifest.name}}_LD_STACK) + SIZEOF(.{{manifest.manifest.name}}_LD_STACK);
 #endif
     {% endif %}
 
@@ -404,7 +404,7 @@ SECTIONS
     {% if manifest.attr.conditional %}
 #ifdef {{manifest.attr.conditional}}
     {% endif %}
-    .{{manifest.manifest.name}}_DATA : ALIGN(32)
+    .{{manifest.manifest.name}}_LD_DATA : ALIGN(32)
     {
     {% if manifest.manifest.linker_pattern.library_list %}
         {% for pattern in manifest.manifest.linker_pattern.library_list %}
@@ -416,15 +416,15 @@ SECTIONS
         {{pattern}}(.data*)
         {% endfor %}
     {% endif %}
-        *({{manifest.manifest.name}}_ATTR_RW)
+        *({{manifest.manifest.name}}_LD_ATTR_RW)
         . = ALIGN(32);
     } > RAM AT> FLASH
-    Image$${{manifest.manifest.name}}_DATA$$RW$$Base = ADDR(.{{manifest.manifest.name}}_DATA);
-    Image$${{manifest.manifest.name}}_DATA$$RW$$Limit = ADDR(.{{manifest.manifest.name}}_DATA) + SIZEOF(.{{manifest.manifest.name}}_DATA);
+    Image$${{manifest.manifest.name}}_LD_DATA$$RW$$Base = ADDR(.{{manifest.manifest.name}}_LD_DATA);
+    Image$${{manifest.manifest.name}}_LD_DATA$$RW$$Limit = ADDR(.{{manifest.manifest.name}}_LD_DATA) + SIZEOF(.{{manifest.manifest.name}}_LD_DATA);
 
-    .{{manifest.manifest.name}}_BSS : ALIGN(32)
+    .{{manifest.manifest.name}}_LD_BSS : ALIGN(32)
     {
-        start_of_{{manifest.manifest.name}} = .;
+        start_of_{{manifest.manifest.name}}_LD = .;
     {% if manifest.manifest.linker_pattern.library_list %}
         {% for pattern in manifest.manifest.linker_pattern.library_list %}
         {{pattern}}:*(.bss*)
@@ -437,21 +437,21 @@ SECTIONS
         {{pattern}}(COMMON)
         {% endfor %}
     {% endif %}
-        *({{manifest.manifest.name}}_ATTR_ZI)
-        . += (. - start_of_{{manifest.manifest.name}}) ? 0 : 4;
+        *({{manifest.manifest.name}}_LD_ATTR_ZI)
+        . += (. - start_of_{{manifest.manifest.name}}_LD) ? 0 : 4;
         . = ALIGN(32);
     } > RAM AT> RAM
-    Image$${{manifest.manifest.name}}_DATA$$ZI$$Base = ADDR(.{{manifest.manifest.name}}_BSS);
-    Image$${{manifest.manifest.name}}_DATA$$ZI$$Limit = ADDR(.{{manifest.manifest.name}}_BSS) + SIZEOF(.{{manifest.manifest.name}}_BSS);
+    Image$${{manifest.manifest.name}}_LD_DATA$$ZI$$Base = ADDR(.{{manifest.manifest.name}}_LD_BSS);
+    Image$${{manifest.manifest.name}}_LD_DATA$$ZI$$Limit = ADDR(.{{manifest.manifest.name}}_LD_BSS) + SIZEOF(.{{manifest.manifest.name}}_LD_BSS);
 
     {% if manifest.attr.tfm_partition_ipc %}
 #if defined (TFM_PSA_API)
-    .{{manifest.manifest.name}}_STACK : ALIGN(128)
+    .{{manifest.manifest.name}}_LD_STACK : ALIGN(128)
     {
         . += {{manifest.manifest.stack_size}};
     } > RAM
-    Image$${{manifest.manifest.name}}_STACK$$ZI$$Base = ADDR(.{{manifest.manifest.name}}_STACK);
-    Image$${{manifest.manifest.name}}_STACK$$ZI$$Limit = ADDR(.{{manifest.manifest.name}}_STACK) + SIZEOF(.{{manifest.manifest.name}}_STACK);
+    Image$${{manifest.manifest.name}}_LD_STACK$$ZI$$Base = ADDR(.{{manifest.manifest.name}}_LD_STACK);
+    Image$${{manifest.manifest.name}}_LD_STACK$$ZI$$Limit = ADDR(.{{manifest.manifest.name}}_LD_STACK) + SIZEOF(.{{manifest.manifest.name}}_LD_STACK);
 #endif
     {% endif %}
 
