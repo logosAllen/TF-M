@@ -27,7 +27,7 @@ const struct tfm_spm_service_db_t service_db[] =
     {{'{'}}
         .name = "{{service.name}}",
         .partition_id = {{manifest.manifest.name}},
-        .signal = {{service.signal}},
+        .signal = {{service.name}}_SIGNAL,
         .sid = {{service.sid}},
             {% if service.non_secure_clients is sameas true %}
         .non_secure_client = true,
