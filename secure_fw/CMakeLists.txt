@@ -319,19 +319,35 @@ function(set_up_secure_fw_build)
 						${INTERFACE_INC_DIR}/tfm_sst_defs.h
 						${INTERFACE_INC_DIR}/tfm_veneers.h
 			DESTINATION ${EXPORT_INC_DIR})
+	if (DEFINED TFM_MULTI_CORE_TOPOLOGY AND TFM_MULTI_CORE_TOPOLOGY)
+		install(FILES       ${INTERFACE_INC_DIR}/tfm_multi_core_api.h
+						${INTERFACE_INC_DIR}/tfm_mailbox.h
+						${INTERFACE_INC_DIR}/tfm_ns_mailbox.h
+			DESTINATION ${EXPORT_INC_DIR})
+	endif()
 
 	#Sources
-	install(FILES       ${INTERFACE_SRC_DIR}/tfm_ns_interface.c
-						${INTERFACE_SRC_DIR}/tfm_nspm_api.c
-						${INTERFACE_SRC_DIR}/tfm_nspm_svc_handler.c
+	if (DEFINED TFM_MULTI_CORE_TOPOLOGY AND TFM_MULTI_CORE_TOPOLOGY)
+		install(FILES       ${INTERFACE_SRC_DIR}/tfm_ns_mailbox.c
+				${INTERFACE_SRC_DIR}/tfm_multi_core_api.c
+				${INTERFACE_SRC_DIR}/tfm_multi_core_psa_ns_api.c
 			DESTINATION ${EXPORT_SRC_DIR})
+	else()
+		install(FILES       ${INTERFACE_SRC_DIR}/tfm_ns_interface.c
+				${INTERFACE_SRC_DIR}/tfm_nspm_api.c
+				${INTERFACE_SRC_DIR}/tfm_nspm_svc_handler.c
+			DESTINATION ${EXPORT_SRC_DIR})
+	endif()
 
 	if(TFM_PSA_API)
-		install(FILES       ${INTERFACE_SRC_DIR}/tfm_psa_ns_api.c
-							${INTERFACE_SRC_DIR}/tfm_crypto_ipc_api.c
+		install(FILES       ${INTERFACE_SRC_DIR}/tfm_crypto_ipc_api.c
 							${INTERFACE_SRC_DIR}/tfm_initial_attestation_ipc_api.c
 							${INTERFACE_SRC_DIR}/tfm_sst_ipc_api.c
 				DESTINATION ${EXPORT_SRC_DIR})
+		if (NOT DEFINED TFM_MULTI_CORE_TOPOLOGY OR NOT TFM_MULTI_CORE_TOPOLOGY)
+			install(FILES       ${INTERFACE_SRC_DIR}/tfm_psa_ns_api.c
+			DESTINATION ${EXPORT_SRC_DIR})
+		endif()
 	else()
 		install(FILES       ${INTERFACE_SRC_DIR}/tfm_crypto_func_api.c
 							${INTERFACE_SRC_DIR}/tfm_initial_attestation_func_api.c
