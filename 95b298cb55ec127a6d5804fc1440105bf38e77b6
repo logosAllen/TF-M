@@ -22,6 +22,30 @@
       "revId": "95b298cb55ec127a6d5804fc1440105bf38e77b6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1fd9b17_541b3ae7",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 17
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-10-12T05:33:36Z",
+      "side": 1,
+      "message": "well, libxxxx.a is an common naming style for the linker (ld -l). The goal of a prefix is used to avoid naming convention collapse. In your question:\n- provide a tfm as part of name is reasonable.\n- but not as a prefix in library naming case.\n\nSo let me change the proposal there as libtfmsprt.a. And changed \u0027crt\u0027 to \u0027rt\u0027, because even this folder is put with all c runtime sources, the output library contains other functionalities like PSA Client APIs, so it is not a crt library only.",
+      "parentUuid": "d1e2c846_efd2b9db",
+      "range": {
+        "startLine": 254,
+        "startChar": 56,
+        "endLine": 254,
+        "endChar": 64
+      },
+      "revId": "95b298cb55ec127a6d5804fc1440105bf38e77b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
