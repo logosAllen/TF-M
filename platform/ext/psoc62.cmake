@@ -98,7 +98,7 @@ list(APPEND ALL_SRC_C_S "${PLATFORM_DIR}/target/psoc62/mailbox/platform_spe_mail
 
 install(FILES ${PLATFORM_DIR}/target/psoc62/mailbox/ns_ipc_config.h
         ${PLATFORM_DIR}/target/psoc62/mailbox/platform_multicore.h
-        DESTINATION export/tfm/inc)
+        DESTINATION export/tfm/include)
 
 install(FILES ${PLATFORM_DIR}/target/psoc62/mailbox/platform_multicore.c
         ${PLATFORM_DIR}/target/psoc62/mailbox/platform_ns_mailbox.c
