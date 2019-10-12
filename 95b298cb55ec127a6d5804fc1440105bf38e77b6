@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1e2c846_efd2b9db",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 17
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-10-12T03:33:39Z",
+      "side": 1,
+      "message": "does it need a \"tfm_\" prefix?\nsince other source codes are built with a name like \"tfm_crypto\", \"tfm_attest\" ...",
+      "range": {
+        "startLine": 254,
+        "startChar": 56,
+        "endLine": 254,
+        "endChar": 64
+      },
+      "revId": "95b298cb55ec127a6d5804fc1440105bf38e77b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
