@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "88cc161f_8fb9b403",
+        "filename": "platform/ext/target/psoc6/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-12T03:30:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b5a38435_3b48b3f8",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 48
+      },
+      "revId": "2d43c8767faee6145e8da3b487612237b477b462",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8cfb7701_4d36579a",
         "filename": "platform/ext/target/psoc6/partition/flash_layout.h",
         "patchSetId": 2
