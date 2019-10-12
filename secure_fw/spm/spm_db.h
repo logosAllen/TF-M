@@ -37,6 +37,7 @@ struct spm_partition_static_data_t {
     uint32_t psa_framework_version;
     uint32_t partition_id;
     uint32_t partition_flags;
+    const char *description;
     uint32_t partition_priority;
     sp_init_function partition_init;
 };

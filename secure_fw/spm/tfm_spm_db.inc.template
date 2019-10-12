@@ -178,6 +178,11 @@ const struct spm_partition_static_data_t static_data_list[] =
 #error "Unsupported type '{{manifest.manifest.type}}' for partition '{{manifest.manifest.name}}'!"
     {% endif %}
                               ,
+    {% if manifest.manifest.description %}
+        .description          = "{{manifest.manifest.description}}",
+    {% else %}
+        .description          = NULL,
+    {% endif %}
         .partition_priority   = TFM_PRIORITY({{manifest.manifest.priority}}),
         .partition_init       = {{manifest.manifest.entry_point}},
     {{'},'}}

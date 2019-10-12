@@ -449,6 +449,7 @@ const struct spm_partition_static_data_t static_data_list[] =
         .partition_flags      = SPM_PART_FLAG_IPC
                               | SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_APP_ROT
                               ,
+        .description          = NULL,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = tfm_sst_req_mngr_init,
     },
@@ -459,6 +460,7 @@ const struct spm_partition_static_data_t static_data_list[] =
         .partition_flags      = SPM_PART_FLAG_IPC
                               | SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_APP_ROT
                               ,
+        .description          = NULL,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = tfm_its_req_mngr_init,
     },
@@ -470,6 +472,7 @@ const struct spm_partition_static_data_t static_data_list[] =
         .partition_flags      = 0
                               | SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_APP_ROT
                               ,
+        .description          = NULL,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = audit_core_init,
     },
@@ -481,6 +484,7 @@ const struct spm_partition_static_data_t static_data_list[] =
         .partition_flags      = SPM_PART_FLAG_IPC
                               | SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_APP_ROT
                               ,
+        .description          = NULL,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = tfm_crypto_init,
     },
@@ -492,6 +496,7 @@ const struct spm_partition_static_data_t static_data_list[] =
         .partition_flags      = 0
                               | SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_APP_ROT
                               ,
+        .description          = NULL,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = platform_sp_init,
     },
@@ -503,6 +508,7 @@ const struct spm_partition_static_data_t static_data_list[] =
         .partition_flags      = SPM_PART_FLAG_IPC
                               | SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_APP_ROT
                               ,
+        .description          = NULL,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = attest_partition_init,
     },
@@ -514,6 +520,7 @@ const struct spm_partition_static_data_t static_data_list[] =
         .partition_flags      = SPM_PART_FLAG_IPC
                               | SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_APP_ROT
                               ,
+        .description          = NULL,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = core_test_init,
     },
@@ -526,6 +533,7 @@ const struct spm_partition_static_data_t static_data_list[] =
         .partition_flags      = SPM_PART_FLAG_IPC
                               | SPM_PART_FLAG_APP_ROT
                               ,
+        .description          = NULL,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = core_test_2_init,
     },
@@ -538,6 +546,7 @@ const struct spm_partition_static_data_t static_data_list[] =
         .partition_flags      = SPM_PART_FLAG_IPC
                               | SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_APP_ROT
                               ,
+        .description          = NULL,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = tfm_secure_client_service_init,
     },
@@ -550,6 +559,7 @@ const struct spm_partition_static_data_t static_data_list[] =
         .partition_flags      = SPM_PART_FLAG_IPC
                               | SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_APP_ROT
                               ,
+        .description          = NULL,
         .partition_priority   = TFM_PRIORITY(HIGH),
         .partition_init       = ipc_service_test_main,
     },
@@ -562,6 +572,7 @@ const struct spm_partition_static_data_t static_data_list[] =
         .partition_flags      = SPM_PART_FLAG_IPC
                               | SPM_PART_FLAG_APP_ROT
                               ,
+        .description          = NULL,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = ipc_client_test_main,
     },
@@ -574,6 +585,7 @@ const struct spm_partition_static_data_t static_data_list[] =
         .partition_flags      = SPM_PART_FLAG_IPC
                               | SPM_PART_FLAG_APP_ROT
                               ,
+        .description          = NULL,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = tfm_irq_test_1_init,
     },
