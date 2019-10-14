@@ -212,6 +212,7 @@ static void tfm_crypto_test_5033(struct test_result_t *ret)
  */
 static void tfm_crypto_test_5034(struct test_result_t *ret)
 {
+#if 0
     psa_status_t status;
     psa_key_handle_t key_handle;
     psa_key_policy_t policy = PSA_KEY_POLICY_INIT;
@@ -245,4 +246,6 @@ static void tfm_crypto_test_5034(struct test_result_t *ret)
     if (status != PSA_SUCCESS) {
         TEST_FAIL("Error destroying a key");
     }
+#endif
+    return;
 }
