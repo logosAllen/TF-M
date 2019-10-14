@@ -248,18 +248,6 @@ SECTIONS
     /**** PSA RoT RO part (CODE + RODATA) start here */
     Image$$TFM_PSA_CODE_START$$Base = .;
 
-    .TFM_SP_STORAGE : ALIGN(32)
-    {
-        *tfm_storage*:*(.text*)
-        *tfm_storage*:*(.rodata*)
-        *(TFM_SP_STORAGE_ATTR_FN)
-        . = ALIGN(32);
-    } > FLASH
-    Image$$TFM_SP_STORAGE$$RO$$Base = ADDR(.TFM_SP_STORAGE);
-    Image$$TFM_SP_STORAGE$$RO$$Limit = ADDR(.TFM_SP_STORAGE) + SIZEOF(.TFM_SP_STORAGE);
-    Image$$TFM_SP_STORAGE$$Base = ADDR(.TFM_SP_STORAGE);
-    Image$$TFM_SP_STORAGE$$Limit = ADDR(.TFM_SP_STORAGE) + SIZEOF(.TFM_SP_STORAGE);
-
     .TFM_SP_ITS : ALIGN(32)
     {
         *tfm_internal_trusted_storage*:*(.text*)
@@ -387,6 +375,18 @@ SECTIONS
 
     /**** APPLICATION RoT RO part (CODE + RODATA) start here */
     Image$$TFM_APP_CODE_START$$Base = .;
+
+    .TFM_SP_STORAGE : ALIGN(32)
+    {
+        *tfm_storage*:*(.text*)
+        *tfm_storage*:*(.rodata*)
+        *(TFM_SP_STORAGE_ATTR_FN)
+        . = ALIGN(32);
+    } > FLASH
+    Image$$TFM_SP_STORAGE$$RO$$Base = ADDR(.TFM_SP_STORAGE);
+    Image$$TFM_SP_STORAGE$$RO$$Limit = ADDR(.TFM_SP_STORAGE) + SIZEOF(.TFM_SP_STORAGE);
+    Image$$TFM_SP_STORAGE$$Base = ADDR(.TFM_SP_STORAGE);
+    Image$$TFM_SP_STORAGE$$Limit = ADDR(.TFM_SP_STORAGE) + SIZEOF(.TFM_SP_STORAGE);
 
 #ifdef TFM_PARTITION_TEST_CORE
     .TFM_SP_CORE_TEST_2 : ALIGN(32)
@@ -559,37 +559,6 @@ SECTIONS
 
     /**** PSA RoT DATA start here */
     Image$$TFM_PSA_RW_STACK_START$$Base = .;
-
-    .TFM_SP_STORAGE_DATA : ALIGN(32)
-    {
-        *tfm_storage*:*(.data*)
-        *(TFM_SP_STORAGE_ATTR_RW)
-        . = ALIGN(32);
-    } > RAM AT> FLASH
-    Image$$TFM_SP_STORAGE_DATA$$RW$$Base = ADDR(.TFM_SP_STORAGE_DATA);
-    Image$$TFM_SP_STORAGE_DATA$$RW$$Limit = ADDR(.TFM_SP_STORAGE_DATA) + SIZEOF(.TFM_SP_STORAGE_DATA);
-
-    .TFM_SP_STORAGE_BSS : ALIGN(32)
-    {
-        start_of_TFM_SP_STORAGE = .;
-        *tfm_storage*:*(.bss*)
-        *tfm_storage*:*(COMMON)
-        *(TFM_SP_STORAGE_ATTR_ZI)
-        . += (. - start_of_TFM_SP_STORAGE) ? 0 : 4;
-        . = ALIGN(32);
-    } > RAM AT> RAM
-    Image$$TFM_SP_STORAGE_DATA$$ZI$$Base = ADDR(.TFM_SP_STORAGE_BSS);
-    Image$$TFM_SP_STORAGE_DATA$$ZI$$Limit = ADDR(.TFM_SP_STORAGE_BSS) + SIZEOF(.TFM_SP_STORAGE_BSS);
-
-#if defined (TFM_PSA_API)
-    .TFM_SP_STORAGE_STACK : ALIGN(128)
-    {
-        . += 0xA00;
-    } > RAM
-    Image$$TFM_SP_STORAGE_STACK$$ZI$$Base = ADDR(.TFM_SP_STORAGE_STACK);
-    Image$$TFM_SP_STORAGE_STACK$$ZI$$Limit = ADDR(.TFM_SP_STORAGE_STACK) + SIZEOF(.TFM_SP_STORAGE_STACK);
-#endif
-
 
     .TFM_SP_ITS_DATA : ALIGN(32)
     {
@@ -862,6 +831,37 @@ SECTIONS
 
     /**** APPLICATION RoT DATA start here */
     Image$$TFM_APP_RW_STACK_START$$Base = .;
+
+    .TFM_SP_STORAGE_DATA : ALIGN(32)
+    {
+        *tfm_storage*:*(.data*)
+        *(TFM_SP_STORAGE_ATTR_RW)
+        . = ALIGN(32);
+    } > RAM AT> FLASH
+    Image$$TFM_SP_STORAGE_DATA$$RW$$Base = ADDR(.TFM_SP_STORAGE_DATA);
+    Image$$TFM_SP_STORAGE_DATA$$RW$$Limit = ADDR(.TFM_SP_STORAGE_DATA) + SIZEOF(.TFM_SP_STORAGE_DATA);
+
+    .TFM_SP_STORAGE_BSS : ALIGN(32)
+    {
+        start_of_TFM_SP_STORAGE = .;
+        *tfm_storage*:*(.bss*)
+        *tfm_storage*:*(COMMON)
+        *(TFM_SP_STORAGE_ATTR_ZI)
+        . += (. - start_of_TFM_SP_STORAGE) ? 0 : 4;
+        . = ALIGN(32);
+    } > RAM AT> RAM
+    Image$$TFM_SP_STORAGE_DATA$$ZI$$Base = ADDR(.TFM_SP_STORAGE_BSS);
+    Image$$TFM_SP_STORAGE_DATA$$ZI$$Limit = ADDR(.TFM_SP_STORAGE_BSS) + SIZEOF(.TFM_SP_STORAGE_BSS);
+
+#if defined (TFM_PSA_API)
+    .TFM_SP_STORAGE_STACK : ALIGN(128)
+    {
+        . += 0xA00;
+    } > RAM
+    Image$$TFM_SP_STORAGE_STACK$$ZI$$Base = ADDR(.TFM_SP_STORAGE_STACK);
+    Image$$TFM_SP_STORAGE_STACK$$ZI$$Limit = ADDR(.TFM_SP_STORAGE_STACK) + SIZEOF(.TFM_SP_STORAGE_STACK);
+#endif
+
 
 #ifdef TFM_PARTITION_TEST_CORE
     .TFM_SP_CORE_TEST_2_DATA : ALIGN(32)

@@ -49,11 +49,6 @@ LR_CODE S_CODE_START {
     TFM_PSA_CODE_START +0 ALIGN 32 EMPTY 0x0 {
     }
 
-    TFM_SP_STORAGE +0 ALIGN 32 {
-        *tfm_storage* (+RO)
-        *(TFM_SP_STORAGE_ATTR_FN)
-    }
-
     TFM_SP_ITS +0 ALIGN 32 {
         *tfm_internal_trusted_storage* (+RO)
         *(TFM_SP_ITS_ATTR_FN)
@@ -127,6 +122,11 @@ LR_CODE S_CODE_START {
     TFM_APP_CODE_START +0 ALIGN 32 EMPTY 0x0 {
     }
 
+    TFM_SP_STORAGE +0 ALIGN 32 {
+        *tfm_storage* (+RO)
+        *(TFM_SP_STORAGE_ATTR_FN)
+    }
+
 #ifdef TFM_PARTITION_TEST_CORE
     TFM_SP_CORE_TEST_2 +0 ALIGN 32 {
         *tfm_ss_core_test_2.* (+RO)
@@ -197,17 +197,6 @@ LR_CODE S_CODE_START {
      */
     TFM_PSA_RW_STACK_START +0 ALIGN 32 EMPTY 0x0 {
     }
-
-    TFM_SP_STORAGE_DATA +0 ALIGN 32 {
-        *tfm_storage* (+RW +ZI)
-        *(TFM_SP_STORAGE_ATTR_RW)
-        *(TFM_SP_STORAGE_ATTR_ZI)
-    }
-
-#if defined (TFM_PSA_API)
-    TFM_SP_STORAGE_STACK +0 ALIGN 128 EMPTY 0xA00 {
-    }
-#endif
 
     TFM_SP_ITS_DATA +0 ALIGN 32 {
         *tfm_internal_trusted_storage* (+RW +ZI)
@@ -329,6 +318,17 @@ LR_CODE S_CODE_START {
      */
     TFM_APP_RW_STACK_START +0 ALIGN 32 EMPTY 0x0 {
     }
+
+    TFM_SP_STORAGE_DATA +0 ALIGN 32 {
+        *tfm_storage* (+RW +ZI)
+        *(TFM_SP_STORAGE_ATTR_RW)
+        *(TFM_SP_STORAGE_ATTR_ZI)
+    }
+
+#if defined (TFM_PSA_API)
+    TFM_SP_STORAGE_STACK +0 ALIGN 128 EMPTY 0xA00 {
+    }
+#endif
 
 #ifdef TFM_PARTITION_TEST_CORE
     TFM_SP_CORE_TEST_2_DATA +0 ALIGN 32 {
