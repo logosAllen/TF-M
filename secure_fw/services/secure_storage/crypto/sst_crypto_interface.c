@@ -21,7 +21,7 @@
 #define SST_CRYPTO_ALG \
     PSA_ALG_AEAD_WITH_TAG_LENGTH(PSA_ALG_GCM, SST_TAG_LEN_BYTES)
 
-static const uint8_t sst_key_label[] = "storage_key";
+//static const uint8_t sst_key_label[] = "storage_key";
 static psa_key_handle_t sst_key_handle;
 static uint8_t sst_crypto_iv_buf[SST_IV_LEN_BYTES];
 
@@ -35,7 +35,9 @@ psa_status_t sst_crypto_init(void)
 
 psa_status_t sst_crypto_setkey(void)
 {
-    psa_status_t status;
+#if 0
+	/* TODO fixme */
+	psa_status_t status;
     psa_key_handle_t huk_key_handle;
     psa_key_policy_t key_policy = PSA_KEY_POLICY_INIT;
     psa_crypto_generator_t sst_key_generator = PSA_CRYPTO_GENERATOR_INIT;
@@ -54,11 +56,15 @@ psa_status_t sst_crypto_setkey(void)
     }
 
     /* Open a handle to the HUK */
-    status = psa_open_key(PSA_KEY_LIFETIME_PERSISTENT, TFM_CRYPTO_KEY_ID_HUK,
+    status = psa_open_key(TFM_CRYPTO_KEY_ID_HUK,
                           &huk_key_handle);
+
     if (status != PSA_SUCCESS) {
         goto release_sst_key;
     }
+
+
+    psa_crypto_generator_t sst_key_generator = PSA_CRYPTO_GENERATOR_INIT;
 
     /* Set up a key derivation operation with the HUK as the input key */
     status = psa_key_derivation(&sst_key_generator,
@@ -94,15 +100,20 @@ psa_status_t sst_crypto_setkey(void)
 
     return PSA_SUCCESS;
 
+#if 0
 release_generator:
     (void)psa_generator_abort(&sst_key_generator);
-
+#endif
 release_huk:
     (void)psa_close_key(huk_key_handle);
 
 release_sst_key:
     (void)psa_destroy_key(sst_key_handle);
 
+
+    return PSA_ERROR_GENERIC_ERROR;
+
+#endif
     return PSA_ERROR_GENERIC_ERROR;
 }
 

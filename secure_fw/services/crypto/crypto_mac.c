@@ -328,4 +328,22 @@ psa_status_t tfm_crypto_mac_abort(psa_invec in_vec[],
     return status;
 #endif /* TFM_CRYPTO_MAC_MODULE_DISABLED */
 }
+
+psa_status_t tfm_crypto_mac_compute(psa_invec in_vec[],
+                                    size_t in_len,
+                                    psa_outvec out_vec[],
+                                    size_t out_len)
+{
+    /* FixMe: To be implemented */
+    return PSA_ERROR_NOT_SUPPORTED;
+}
+
+psa_status_t tfm_crypto_mac_verify(psa_invec in_vec[],
+                                   size_t in_len,
+                                   psa_outvec out_vec[],
+                                   size_t out_len)
+{
+    /* FixMe: To be implemented */
+    return PSA_ERROR_NOT_SUPPORTED;
+}
 /*!@}*/
