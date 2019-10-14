@@ -253,9 +253,6 @@ static void tfm_crypto_ipc_handler(void)
             }
         }
     }
-
-    /* NOTREACHED */
-    return;
 }
 #endif /* TFM_PSA_API */
 
