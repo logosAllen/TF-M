@@ -59,22 +59,14 @@ psa_ps_status_t sst_crypto_getkey(uint32_t key_len, uint8_t *key)
 psa_ps_status_t sst_crypto_setkey(uint32_t key_len, const uint8_t *key)
 {
     psa_status_t status;
-    psa_key_policy_t key_policy = PSA_KEY_POLICY_INIT;
-
-    /* Allocate a transient key handle for SST */
-    status = psa_allocate_key(&sst_key_handle);
-    if (status != PSA_SUCCESS) {
-        return PSA_PS_ERROR_OPERATION_FAILED;
-    }
+    psa_key_attributes_t key_attributes = PSA_KEY_ATTRIBUTES_INIT;
 
     /* Set the key policy */
-    psa_key_policy_set_usage(&key_policy, SST_KEY_USAGE, SST_CRYPTO_ALG);
-    status = psa_set_key_policy(sst_key_handle, &key_policy);
-    if (status != PSA_SUCCESS) {
-        return PSA_PS_ERROR_OPERATION_FAILED;
-    }
+    psa_set_key_usage_flags(&key_attributes, SST_KEY_USAGE);
+    psa_set_key_type(&key_attributes, SST_KEY_TYPE);
+    psa_set_key_algorithm(&key_attributes, SST_CRYPTO_ALG);
 
-    status = psa_import_key(sst_key_handle, SST_KEY_TYPE, key, key_len);
+    status = psa_import_key(&key_attributes, key, key_len, &sst_key_handle);
     if (status != PSA_SUCCESS) {
         return PSA_PS_ERROR_OPERATION_FAILED;
     }

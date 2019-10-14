@@ -65,18 +65,11 @@ attest_register_initial_attestation_private_key(psa_key_handle_t *private_key)
     enum ecc_curve_t cose_curve;
     struct ecc_key_t attest_key = {0};
     uint8_t  key_buf[ECC_P_256_KEY_SIZE];
-    psa_key_type_t attest_key_type;
     psa_status_t crypto_res;
-    psa_key_policy_t policy = psa_key_policy_init();
+    psa_key_attributes_t key_attributes = psa_key_attributes_init();
 
     /* Private key should be unregistered at this point */
     if (private_key_registered != 0) {
-        return PSA_ATTEST_ERR_GENERAL;
-    }
-
-    /* Allocate a transient key for the private key in the Crypto service */
-    crypto_res = psa_allocate_key(private_key);
-    if (crypto_res != PSA_SUCCESS) {
         return PSA_ATTEST_ERR_GENERAL;
     }
 
@@ -96,22 +89,15 @@ attest_register_initial_attestation_private_key(psa_key_handle_t *private_key)
     }
 
     /* Setup the key policy for private key */
-    psa_key_policy_set_usage(&policy,
-                             PSA_KEY_USAGE_SIGN,
-                             PSA_ALG_ECDSA(PSA_ALG_SHA_256));
-    crypto_res = psa_set_key_policy(*private_key, &policy);
-    if (crypto_res != PSA_SUCCESS) {
-        return PSA_ATTEST_ERR_GENERAL;
-    }
-
-    /* Set key type for private key */
-    attest_key_type = PSA_KEY_TYPE_ECC_KEYPAIR(psa_curve);
+    psa_set_key_usage_flags(&key_attributes, PSA_KEY_USAGE_SIGN);
+    psa_set_key_algorithm(&key_attributes, PSA_ALG_ECDSA(PSA_ALG_SHA_256));
+    psa_set_key_type(&key_attributes, PSA_KEY_TYPE_ECC_KEY_PAIR(psa_curve));
 
     /* Register private key to Crypto service */
-    crypto_res = psa_import_key(*private_key,
-                                attest_key_type,
-                                attest_key.priv_key,
-                                attest_key.priv_key_size);
+    crypto_res = psa_import_key(&key_attributes,
+			        attest_key.priv_key,
+                                attest_key.priv_key_size,
+		                private_key);
 
     if (crypto_res != PSA_SUCCESS) {
         return PSA_ATTEST_ERR_GENERAL;

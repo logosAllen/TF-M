@@ -70,28 +70,76 @@ psa_status_t tfm_crypto_check_handle_owner(psa_key_handle_t handle,
 #endif /* TFM_CRYPTO_KEY_MODULE_DISABLED */
 }
 
-psa_status_t tfm_crypto_allocate_key(psa_invec in_vec[],
-                                     size_t in_len,
-                                     psa_outvec out_vec[],
-                                     size_t out_len)
+psa_status_t tfm_crypto_open_key(psa_invec in_vec[],
+                                 size_t in_len,
+                                 psa_outvec out_vec[],
+                                 size_t out_len)
+{
+    /* FixMe: To be implemented */
+    return PSA_ERROR_NOT_SUPPORTED;
+}
+
+psa_status_t tfm_crypto_close_key(psa_invec in_vec[],
+                                  size_t in_len,
+                                  psa_outvec out_vec[],
+                                  size_t out_len)
+{
+    /* FixMe: To be implemented */
+    return PSA_ERROR_NOT_SUPPORTED;
+}
+
+psa_status_t tfm_crypto_set_key_domain_parameters(psa_invec in_vec[],
+                                   size_t in_len,
+                                   psa_outvec out_vec[],
+                                   size_t out_len)
 {
 #if (TFM_CRYPTO_KEY_MODULE_DISABLED != 0)
     return PSA_ERROR_NOT_SUPPORTED;
 #else
-    if ((in_len != 1) || (out_len != 1)) {
+    /* FixMe: To be implemented */
+    return PSA_ERROR_NOT_SUPPORTED;
+#endif /* TFM_CRYPTO_KEY_MODULE_DISABLED */
+}
+
+psa_status_t tfm_crypto_get_key_domain_parameters(psa_invec in_vec[],
+                                   size_t in_len,
+                                   psa_outvec out_vec[],
+                                   size_t out_len)
+{
+#if (TFM_CRYPTO_KEY_MODULE_DISABLED != 0)
+    return PSA_ERROR_NOT_SUPPORTED;
+#else
+    /* FixMe: To be implemented */
+    return PSA_ERROR_NOT_SUPPORTED;
+#endif /* TFM_CRYPTO_KEY_MODULE_DISABLED */
+}
+
+psa_status_t tfm_crypto_import_key(psa_invec in_vec[],
+                                   size_t in_len,
+                                   psa_outvec out_vec[],
+                                   size_t out_len)
+{
+#if (TFM_CRYPTO_KEY_MODULE_DISABLED != 0)
+    return PSA_ERROR_NOT_SUPPORTED;
+#else
+
+    if ((in_len != 3) || (out_len != 1)) {
         return PSA_ERROR_CONNECTION_REFUSED;
     }
 
     if ((in_vec[0].len != sizeof(struct tfm_crypto_pack_iovec)) ||
-        (out_vec[0].len != sizeof(psa_key_handle_t))) {
+        (in_vec[1].len != sizeof(psa_key_attributes_t)) ||
+	(out_vec[0].len != sizeof(psa_key_handle_t))) {
         return PSA_ERROR_CONNECTION_REFUSED;
     }
-
+    const psa_key_attributes_t *key_attributes = in_vec[1].base;
+    const uint8_t *data = in_vec[2].base;
+    size_t data_length = in_vec[2].len;
     psa_key_handle_t *key_handle = out_vec[0].base;
+    psa_status_t status;
     uint32_t i = 0;
     int32_t partition_id = 0;
     bool empty_found = false;
-    psa_status_t status;
 
     for (i = 0; i < TFM_CRYPTO_MAX_KEY_HANDLES; i++) {
         if (handle_owner[i].in_use == TFM_CRYPTO_NOT_IN_USE) {
@@ -109,7 +157,7 @@ psa_status_t tfm_crypto_allocate_key(psa_invec in_vec[],
         return status;
     }
 
-    status = psa_allocate_key(key_handle);
+    status =  psa_import_key(key_attributes, data, data_length, key_handle);
 
     if (status == PSA_SUCCESS) {
         handle_owner[i].owner = partition_id;
@@ -118,39 +166,6 @@ psa_status_t tfm_crypto_allocate_key(psa_invec in_vec[],
     }
 
     return status;
-#endif /* TFM_CRYPTO_KEY_MODULE_DISABLED */
-}
-
-psa_status_t tfm_crypto_import_key(psa_invec in_vec[],
-                                   size_t in_len,
-                                   psa_outvec out_vec[],
-                                   size_t out_len)
-{
-#if (TFM_CRYPTO_KEY_MODULE_DISABLED != 0)
-    return PSA_ERROR_NOT_SUPPORTED;
-#else
-    (void)out_vec;
-
-    if ((in_len != 2) || (out_len != 0)) {
-        return PSA_ERROR_CONNECTION_REFUSED;
-    }
-
-    if (in_vec[0].len != sizeof(struct tfm_crypto_pack_iovec)) {
-        return PSA_ERROR_CONNECTION_REFUSED;
-    }
-    const struct tfm_crypto_pack_iovec *iov = in_vec[0].base;
-
-    psa_key_handle_t key = iov->key_handle;
-    psa_key_type_t type = iov->type;
-    const uint8_t *data = in_vec[1].base;
-    size_t data_length = in_vec[1].len;
-    psa_status_t status = tfm_crypto_check_handle_owner(key, NULL);
-
-    if (status != PSA_SUCCESS) {
-        return status;
-    }
-
-    return psa_import_key(key, type, data, data_length);
 #endif /* TFM_CRYPTO_KEY_MODULE_DISABLED */
 }
 
@@ -193,30 +208,54 @@ psa_status_t tfm_crypto_destroy_key(psa_invec in_vec[],
 #endif /* TFM_CRYPTO_KEY_MODULE_DISABLED */
 }
 
-psa_status_t tfm_crypto_get_key_information(psa_invec in_vec[],
-                                            size_t in_len,
-                                            psa_outvec out_vec[],
-                                            size_t out_len)
+psa_status_t tfm_crypto_get_key_attributes(psa_invec in_vec[],
+                                           size_t in_len,
+                                           psa_outvec out_vec[],
+                                           size_t out_len)
 {
 #if (TFM_CRYPTO_KEY_MODULE_DISABLED != 0)
     return PSA_ERROR_NOT_SUPPORTED;
 #else
-    if ((in_len != 1) || (out_len != 2)) {
+    if ((in_len != 1) || (out_len != 1)) {
         return PSA_ERROR_CONNECTION_REFUSED;
     }
 
     if ((in_vec[0].len != sizeof(struct tfm_crypto_pack_iovec)) ||
-        (out_vec[0].len != sizeof(psa_key_type_t)) ||
-        (out_vec[1].len != sizeof(size_t))) {
+        (out_vec[0].len != sizeof(psa_key_attributes_t))) {
         return PSA_ERROR_CONNECTION_REFUSED;
     }
     const struct tfm_crypto_pack_iovec *iov = in_vec[0].base;
 
     psa_key_handle_t key = iov->key_handle;
-    psa_key_type_t *type = out_vec[0].base;
-    size_t *bits = out_vec[1].base;
+    psa_key_attributes_t *key_attributes = out_vec[0].base;
 
-    return psa_get_key_information(key, type, bits);
+    return psa_get_key_attributes(key, key_attributes);
+#endif /* TFM_CRYPTO_KEY_MODULE_DISABLED */
+}
+
+psa_status_t tfm_crypto_reset_key_attributes(psa_invec in_vec[],
+                                             size_t in_len,
+                                             psa_outvec out_vec[],
+                                             size_t out_len)
+{
+#if (TFM_CRYPTO_KEY_MODULE_DISABLED != 0)
+    return PSA_ERROR_NOT_SUPPORTED;
+#else
+    if ((in_len != 1) || (out_len != 1)) {
+        return PSA_ERROR_CONNECTION_REFUSED;
+    }
+
+    if ((in_vec[0].len != sizeof(struct tfm_crypto_pack_iovec)) ||
+        (out_vec[0].len != sizeof(psa_key_attributes_t))) {
+        return PSA_ERROR_CONNECTION_REFUSED;
+    }
+
+    psa_key_attributes_t *key_attributes = out_vec[0].base;
+
+    psa_reset_key_attributes(key_attributes);
+
+    /* psa_reset_key_attributes() doesn't report any error */
+    return PSA_SUCCESS;
 #endif /* TFM_CRYPTO_KEY_MODULE_DISABLED */
 }
 
@@ -280,104 +319,102 @@ psa_status_t tfm_crypto_copy_key(psa_invec in_vec[],
 #else
     (void)out_vec;
 
-    if ((in_len != 3) || (out_len != 0)) {
+    if ((in_len != 2) || (out_len != 1)) {
         return PSA_ERROR_CONNECTION_REFUSED;
     }
 
     if ((in_vec[0].len != sizeof(struct tfm_crypto_pack_iovec)) ||
-        (in_vec[1].len != sizeof(psa_key_handle_t)) ||
-        (in_vec[2].len != sizeof(psa_key_policy_t))) {
+        (out_vec[0].len != sizeof(psa_key_handle_t)) ||
+        (in_vec[1].len != sizeof(psa_key_attributes_t))) {
         return PSA_ERROR_CONNECTION_REFUSED;
     }
     const struct tfm_crypto_pack_iovec *iov = in_vec[0].base;
 
     psa_key_handle_t source_handle = iov->key_handle;
-    psa_key_handle_t target_handle = *((psa_key_handle_t *)in_vec[1].base);
-    const psa_key_policy_t *policy = in_vec[2].base;
+    psa_key_handle_t *target_handle = out_vec[0].base;
+    const psa_key_attributes_t *key_attributes = in_vec[1].base;
+    psa_status_t status;
+    uint32_t i = 0;
+    int32_t partition_id = 0;
+    bool empty_found = false;
 
-    return psa_copy_key(source_handle, target_handle, policy);
-#endif /* TFM_CRYPTO_KEY_MODULE_DISABLED */
-}
-
-psa_status_t tfm_crypto_set_key_policy(psa_invec in_vec[],
-                                       size_t in_len,
-                                       psa_outvec out_vec[],
-                                       size_t out_len)
-{
-#if (TFM_CRYPTO_KEY_MODULE_DISABLED != 0)
-    return PSA_ERROR_NOT_SUPPORTED;
-#else
-    (void)out_vec;
-
-    if ((in_len != 2) || (out_len != 0)) {
-        return PSA_ERROR_CONNECTION_REFUSED;
+    for (i = 0; i < TFM_CRYPTO_MAX_KEY_HANDLES; i++) {
+        if (handle_owner[i].in_use == TFM_CRYPTO_NOT_IN_USE) {
+            empty_found = true;
+            break;
+        }
     }
 
-    if ((in_vec[0].len != sizeof(struct tfm_crypto_pack_iovec)) ||
-        (in_vec[1].len != sizeof(psa_key_policy_t))) {
-        return PSA_ERROR_CONNECTION_REFUSED;
+    if (!empty_found) {
+        return PSA_ERROR_INSUFFICIENT_MEMORY;
     }
-    const struct tfm_crypto_pack_iovec *iov = in_vec[0].base;
 
-    psa_key_handle_t key = iov->key_handle;
-    const psa_key_policy_t *policy = in_vec[1].base;
-    psa_status_t status = tfm_crypto_check_handle_owner(key, NULL);
-
-    if (status == PSA_SUCCESS) {
-        return psa_set_key_policy(key, policy);
-    } else {
+    status = tfm_crypto_get_caller_id(&partition_id);
+    if (status != PSA_SUCCESS) {
         return status;
     }
+
+    status = psa_copy_key(source_handle, key_attributes, target_handle);
+
+    if (status == PSA_SUCCESS) {
+        handle_owner[i].owner = partition_id;
+        handle_owner[i].handle = *target_handle;
+        handle_owner[i].in_use = TFM_CRYPTO_IN_USE;
+    }
+
+    return status;
 #endif /* TFM_CRYPTO_KEY_MODULE_DISABLED */
 }
 
-psa_status_t tfm_crypto_get_key_policy(psa_invec in_vec[],
-                                       size_t in_len,
-                                       psa_outvec out_vec[],
-                                       size_t out_len)
+psa_status_t tfm_crypto_generate_key(psa_invec in_vec[],
+                                     size_t in_len,
+                                     psa_outvec out_vec[],
+                                     size_t out_len)
 {
 #if (TFM_CRYPTO_KEY_MODULE_DISABLED != 0)
     return PSA_ERROR_NOT_SUPPORTED;
 #else
-    if ((in_len != 1) || (out_len != 1)) {
+    if ((in_len != 2) || (out_len != 1)) {
         return PSA_ERROR_CONNECTION_REFUSED;
     }
 
     if ((in_vec[0].len != sizeof(struct tfm_crypto_pack_iovec)) ||
-        (out_vec[0].len != sizeof(psa_key_policy_t))) {
+	(in_vec[1].len != sizeof(psa_key_attributes_t)) ||
+        (out_vec[0].len != sizeof(psa_key_handle_t))) {
         return PSA_ERROR_CONNECTION_REFUSED;
     }
-    const struct tfm_crypto_pack_iovec *iov = in_vec[0].base;
+    psa_key_handle_t *key_handle = out_vec[0].base;
+    const psa_key_attributes_t *key_attributes = in_vec[1].base;
+    psa_status_t status;
+    uint32_t i = 0;
+    int32_t partition_id = 0;
+    bool empty_found = false;
 
-    psa_key_handle_t key = iov->key_handle;
-    psa_key_policy_t *policy = out_vec[0].base;
-
-    return psa_get_key_policy(key, policy);
-#endif /* TFM_CRYPTO_KEY_MODULE_DISABLED */
-}
-
-psa_status_t tfm_crypto_get_key_lifetime(psa_invec in_vec[],
-                                         size_t in_len,
-                                         psa_outvec out_vec[],
-                                         size_t out_len)
-{
-#if (TFM_CRYPTO_KEY_MODULE_DISABLED != 0)
-    return PSA_ERROR_NOT_SUPPORTED;
-#else
-    if ((in_len != 1) || (out_len != 1)) {
-        return PSA_ERROR_CONNECTION_REFUSED;
+    for (i = 0; i < TFM_CRYPTO_MAX_KEY_HANDLES; i++) {
+        if (handle_owner[i].in_use == TFM_CRYPTO_NOT_IN_USE) {
+            empty_found = true;
+            break;
+        }
     }
 
-    if ((in_vec[0].len != sizeof(struct tfm_crypto_pack_iovec)) ||
-        (out_vec[0].len != sizeof(psa_key_lifetime_t))) {
-        return PSA_ERROR_CONNECTION_REFUSED;
+    if (!empty_found) {
+        return PSA_ERROR_INSUFFICIENT_MEMORY;
     }
-    const struct tfm_crypto_pack_iovec *iov = in_vec[0].base;
 
-    psa_key_handle_t key = iov->key_handle;
-    psa_key_lifetime_t *lifetime = out_vec[0].base;
+    status = tfm_crypto_get_caller_id(&partition_id);
+    if (status != PSA_SUCCESS) {
+        return status;
+    }
 
-    return psa_get_key_lifetime(key, lifetime);
+    status = psa_generate_key(key_attributes, key_handle);
+
+    if (status == PSA_SUCCESS) {
+        handle_owner[i].owner = partition_id;
+        handle_owner[i].handle = *key_handle;
+        handle_owner[i].in_use = TFM_CRYPTO_IN_USE;
+    }
+
+    return status;
 #endif /* TFM_CRYPTO_KEY_MODULE_DISABLED */
 }
 /*!@}*/

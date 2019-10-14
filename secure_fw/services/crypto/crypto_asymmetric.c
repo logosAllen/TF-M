@@ -121,6 +121,7 @@ psa_status_t tfm_crypto_asymmetric_encrypt(psa_invec in_vec[],
     size_t output_size = out_vec[0].len;
     psa_key_type_t type;
     size_t key_bits;
+    psa_key_attributes_t key_attributes = PSA_KEY_ATTRIBUTES_INIT;
 
     if (in_len == 3) {
         salt = in_vec[2].base;
@@ -132,10 +133,15 @@ psa_status_t tfm_crypto_asymmetric_encrypt(psa_invec in_vec[],
         return status;
     }
 
-    status = psa_get_key_information(handle, &type, &key_bits);
+    status = psa_get_key_attributes(handle, &key_attributes);
     if (status != PSA_SUCCESS) {
         return status;
     }
+
+    key_bits = psa_get_key_bits(&key_attributes);
+    type = psa_get_key_type(&key_attributes);
+
+    psa_reset_key_attributes(&key_attributes);
 
     /* Check that the output buffer is large enough */
     if (output_size < PSA_ASYMMETRIC_ENCRYPT_OUTPUT_SIZE(type, key_bits, alg)) {
