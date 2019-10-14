@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bb7a99b_059190ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-10-14T12:55:25Z",
+      "side": 1,
+      "message": "Could you cleanup this list a bit to contain valid elements only for this change?",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 61
+      },
+      "revId": "d90d211385085b8decbbfb735339b811975bb102",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c174832d_a4e2bd7e",
+        "filename": "platform/ext/target/musca_a/CMSIS_Driver/Driver_QSPI_Flash.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-10-14T12:55:25Z",
+      "side": 1,
+      "message": "unnecessary space",
+      "range": {
+        "startLine": 253,
+        "startChar": 44,
+        "endLine": 253,
+        "endChar": 45
+      },
+      "revId": "d90d211385085b8decbbfb735339b811975bb102",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4ba4ea1_10ed5681",
+        "filename": "platform/ext/target/musca_a/boot_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-10-14T12:55:25Z",
+      "side": 1,
+      "message": "not valid",
+      "range": {
+        "startLine": 10,
+        "startChar": 46,
+        "endLine": 10,
+        "endChar": 77
+      },
+      "revId": "d90d211385085b8decbbfb735339b811975bb102",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e86e3f4d_7e45542d",
+        "filename": "platform/ext/target/musca_a/boot_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-10-14T12:55:25Z",
+      "side": 1,
+      "message": "Is it required to declare these here because IAR do some checking  whether symbol does exists?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 53
+      },
+      "revId": "d90d211385085b8decbbfb735339b811975bb102",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dafead3d_1e14abb9",
+        "filename": "platform/ext/target/musca_a/boot_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-10-14T12:55:25Z",
+      "side": 1,
+      "message": "more than 80 char",
+      "range": {
+        "startLine": 30,
+        "startChar": 55,
+        "endLine": 30,
+        "endChar": 108
+      },
+      "revId": "d90d211385085b8decbbfb735339b811975bb102",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d139e2f_e5024da8",
+        "filename": "platform/ext/target/musca_a/boot_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-10-14T12:55:25Z",
+      "side": 1,
+      "message": "Why only in Musca-A boot_hal.c are these changes required? Other pltforms wont be supported by IAR?",
+      "revId": "d90d211385085b8decbbfb735339b811975bb102",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b2834ff_0e714e80",
+        "filename": "secure_fw/core/tfm_func_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-10-14T12:55:25Z",
+      "side": 1,
+      "message": "This can be removed entirely.",
+      "range": {
+        "startLine": 350,
+        "startChar": 3,
+        "endLine": 350,
+        "endChar": 54
+      },
+      "revId": "d90d211385085b8decbbfb735339b811975bb102",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
