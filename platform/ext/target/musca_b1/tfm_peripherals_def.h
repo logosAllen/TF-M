@@ -12,7 +12,7 @@
 extern "C" {
 #endif
 
-#define TFM_TIMER0_IRQ    (3)
+#define TFM_TIMER0_IRQ    ((IRQn_Type) 3)
 
 struct tfm_spm_partition_platform_data_t;
 
