@@ -49,7 +49,8 @@ TFM_POOL_DECLARE(conn_handle_pool, sizeof(struct tfm_conn_handle_t),
 /********************** SPM functions for handler mode ***********************/
 
 /* Service handle management functions */
-psa_handle_t tfm_spm_create_conn_handle(struct tfm_spm_service_t *service)
+psa_handle_t tfm_spm_create_conn_handle(struct tfm_spm_service_t *service,
+                                        int32_t caller_id)
 {
     struct tfm_conn_handle_t *p_handle;
 
@@ -62,11 +63,29 @@ psa_handle_t tfm_spm_create_conn_handle(struct tfm_spm_service_t *service)
     }
 
     p_handle->service = service;
+    p_handle->caller_id = caller_id;
 
     /* Add handle node to list for next psa functions */
     tfm_list_add_tail(&service->handle_list, &p_handle->list);
 
     return (psa_handle_t)p_handle;
+}
+
+int32_t tfm_spm_validate_conn_handle(psa_handle_t conn_handle,
+                                     int32_t caller_id)
+{
+    /* Check the handle address is validated */
+    if (is_valid_chunk_data_in_pool(conn_handle_pool,
+                                    (uint8_t *)conn_handle) != true) {
+        return IPC_ERROR_GENERIC;
+    }
+
+    /* Check the handle caller is correct */
+    if (((struct tfm_conn_handle_t *)conn_handle)->caller_id != caller_id) {
+        return IPC_ERROR_GENERIC;
+    }
+
+    return IPC_SUCCESS;
 }
 
 static struct tfm_conn_handle_t *
