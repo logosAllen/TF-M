@@ -325,7 +325,6 @@ static enum tfm_status_e tfm_start_partition(
     uint32_t partition_psp, partition_psplim;
     uint32_t partition_state;
     uint32_t caller_partition_state;
-    uint32_t partition_flags;
     struct tfm_state_context_t *svc_ctx;
     uint32_t caller_partition_id;
     int32_t client_id;
@@ -348,7 +347,7 @@ static enum tfm_status_e tfm_start_partition(
     caller_part_data = tfm_spm_partition_get_runtime_data(caller_partition_idx);
     partition_state = curr_part_data->partition_state;
     caller_partition_state = caller_part_data->partition_state;
-    partition_flags = tfm_spm_partition_get_flags(partition_idx);
+    (void) tfm_spm_partition_get_flags(partition_idx);
     caller_partition_id = tfm_spm_partition_get_partition_id(
                                                           caller_partition_idx);
 
@@ -420,7 +419,7 @@ static enum tfm_status_e tfm_start_partition_for_irq_handling(
     uint32_t handler_partition_id = svc_ctx->r0;
     sfn_t unpriv_handler = (sfn_t)svc_ctx->r1;
     uint32_t irq_signal = svc_ctx->r2;
-    uint32_t irq_line = svc_ctx->r3;
+    IRQn_Type irq_line = (IRQn_Type) svc_ctx->r3;
     enum tfm_status_e res;
     uint32_t psp = __get_PSP();
     uint32_t handler_partition_psp;
@@ -476,7 +475,6 @@ static enum tfm_status_e tfm_return_from_partition(uint32_t *excReturn)
     uint32_t current_partition_idx =
             tfm_spm_partition_get_running_partition_idx();
     const struct spm_partition_runtime_data_t *curr_part_data, *ret_part_data;
-    uint32_t current_partition_flags;
     uint32_t return_partition_idx;
     uint32_t return_partition_flags;
     uint32_t psp = __get_PSP();
@@ -498,7 +496,7 @@ static enum tfm_status_e tfm_return_from_partition(uint32_t *excReturn)
     ret_part_data = tfm_spm_partition_get_runtime_data(return_partition_idx);
 
     return_partition_flags = tfm_spm_partition_get_flags(return_partition_idx);
-    current_partition_flags = tfm_spm_partition_get_flags(
+    (void) tfm_spm_partition_get_flags(
             current_partition_idx);
 
     tfm_secure_lock--;
@@ -1014,7 +1012,7 @@ uint32_t tfm_core_depriv_return_handler(uint32_t *irq_svc_args, uint32_t lr)
  * \retval >=0     The IRQ line number associated with a signal in the partition
  * \retval <0      error
  */
-static int32_t get_irq_line_for_signal(int32_t partition_id,
+static IRQn_Type get_irq_line_for_signal(int32_t partition_id,
                                        psa_signal_t signal)
 {
     size_t i;
@@ -1025,7 +1023,7 @@ static int32_t get_irq_line_for_signal(int32_t partition_id,
             return tfm_core_irq_signals[i].irq_line;
         }
     }
-    return -1;
+    return (IRQn_Type) -1;
 }
 
 /* FIXME: tfm_core_psa_eoi, tfm_core_enable_irq_handler and
@@ -1042,7 +1040,7 @@ void tfm_core_enable_irq_handler(uint32_t *svc_args)
                       tfm_spm_partition_get_running_partition_idx();
     uint32_t running_partition_id =
                       tfm_spm_partition_get_partition_id(running_partition_idx);
-    int32_t irq_line;
+    IRQn_Type irq_line;
 
     /* Only a single signal is allowed */
     if (!tfm_is_one_bit_set(irq_signal)) {
@@ -1068,7 +1066,7 @@ void tfm_core_disable_irq_handler(uint32_t *svc_args)
                       tfm_spm_partition_get_running_partition_idx();
     uint32_t running_partition_id =
                       tfm_spm_partition_get_partition_id(running_partition_idx);
-    int32_t irq_line;
+    IRQn_Type irq_line;
 
     /* Only a single signal is allowed */
     if (!tfm_is_one_bit_set(irq_signal)) {
@@ -1124,7 +1122,7 @@ void tfm_core_psa_eoi(uint32_t *svc_args)
     uint32_t running_partition_idx;
     uint32_t running_partition_id;
     const struct spm_partition_runtime_data_t *curr_part_data;
-    int32_t irq_line;
+    IRQn_Type irq_line;
 
     running_partition_idx = tfm_spm_partition_get_running_partition_idx();
     running_partition_id =
