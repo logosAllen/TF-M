@@ -364,7 +364,10 @@ if (NOT DEFINED ATTEST_INCLUDE_OPTIONAL_CLAIMS)
 	set(ATTEST_INCLUDE_OPTIONAL_CLAIMS ON)
 endif()
 
-if (CMAKE_BUILD_TYPE STREQUAL "Debug")
+#As `debug` and `Debug` are both valid values for CMAKE_BUILD_TYPE it is
+#   reasonable to allow both to toggle the test key inclusion.
+string(TOLOWER ${CMAKE_BUILD_TYPE} CMAKE_BUILD_TYPE_LOWERCASE)
+if (CMAKE_BUILD_TYPE_LOWERCASE STREQUAL "debug")
 	set(ATTEST_INCLUDE_TEST_CODE_AND_KEY_ID ON)
 else()
 	set(ATTEST_INCLUDE_TEST_CODE_AND_KEY_ID OFF)
