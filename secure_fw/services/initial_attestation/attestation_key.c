@@ -21,9 +21,12 @@
 static uint32_t private_key_registered = 0;
 
 /**
- * \brief Map the curve type definition by RFC8152 (COSE) to PSA curve types
+ * \brief     Map the curve type definition by RFC8152 (COSE) to PSA curve
+ *            types.
  *
- * \param[in]  cose_curve  COSE curve type definition \ref ecc_curve_t.
+ * \param[in] cose_curve  COSE curve type definition \ref ecc_curve_t.
+ *
+ * \notes     Sibling function to \ref cose_map_psa_elliptic_curve_type.
  *
  * \return    Return PSA curve type according to \ref psa_ecc_curve_t. If
  *            mapping is not possible then return with USHRT_MAX.
