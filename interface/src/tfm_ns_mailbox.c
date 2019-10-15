@@ -63,6 +63,20 @@ static inline void clear_queue_slot_replied(uint8_t idx)
     }
 }
 
+static inline void set_queue_slot_replied(uint8_t idx)
+{
+    if (idx < NUM_MAILBOX_QUEUE_SLOT) {
+        mailbox_queue_ptr->replied_slots |= (1 << idx);
+    }
+}
+
+static inline void clear_queue_slot_notified(uint8_t idx)
+{
+    if (idx < NUM_MAILBOX_QUEUE_SLOT) {
+        mailbox_queue_ptr->notified_slots &= ~(1 << idx);
+    }
+}
+
 static uint8_t acquire_empty_slot(const struct ns_mailbox_queue_t *queue)
 {
     uint8_t idx;
@@ -181,7 +195,7 @@ bool mailbox_is_msg_replied(mailbox_msg_handle_t handle)
 {
     uint8_t idx;
     int32_t ret;
-    mailbox_queue_status_t status;
+    bool is_replied = false;
 
     if (!mailbox_queue_ptr) {
         return false;
@@ -197,14 +211,15 @@ bool mailbox_is_msg_replied(mailbox_msg_handle_t handle)
     }
 
     mailbox_enter_critical();
-    status = mailbox_queue_ptr->replied_slots;
+    if (mailbox_queue_ptr->notified_slots & (1 << idx)) {
+        clear_queue_slot_notified(idx);
+        set_queue_slot_replied(idx);
+
+        is_replied = true;
+    }
     mailbox_exit_critical();
 
-    if (status & (1 << idx)) {
-        return true;
-    }
-
-    return false;
+    return is_replied;
 }
 
 int32_t mailbox_init(struct ns_mailbox_queue_t *queue)

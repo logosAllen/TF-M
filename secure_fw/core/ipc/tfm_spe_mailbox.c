@@ -100,11 +100,11 @@ __STATIC_INLINE mailbox_queue_status_t get_nspe_queue_pend_status(
     return ns_queue->pend_slots;
 }
 
-__STATIC_INLINE void set_nspe_queue_replied_status(
+__STATIC_INLINE void set_nspe_queue_notified_status(
                                             struct ns_mailbox_queue_t *ns_queue,
                                             mailbox_queue_status_t mask)
 {
-    ns_queue->replied_slots |= mask;
+    ns_queue->notified_slots |= mask;
 }
 
 __STATIC_INLINE void clear_nspe_queue_pend_status(
@@ -276,8 +276,8 @@ int32_t tfm_mailbox_handle_msg(void)
     /* Clean the NSPE mailbox pending status. */
     clear_nspe_queue_pend_status(ns_queue, pend_slots);
 
-    /* Set the NSPE mailbox replied status */
-    set_nspe_queue_replied_status(ns_queue, reply_slots);
+    /* Set the NSPE mailbox notified status */
+    set_nspe_queue_notified_status(ns_queue, reply_slots);
 
     tfm_mailbox_exit_critical();
 
@@ -320,8 +320,8 @@ int32_t tfm_mailbox_reply_msg(mailbox_msg_handle_t handle, int32_t reply)
 
     tfm_mailbox_enter_critical();
 
-    /* Set the NSPE mailbox replied status */
-    set_nspe_queue_replied_status(ns_queue, (1 << idx));
+    /* Set the NSPE mailbox notified status */
+    set_nspe_queue_notified_status(ns_queue, (1 << idx));
 
     tfm_mailbox_exit_critical();
 

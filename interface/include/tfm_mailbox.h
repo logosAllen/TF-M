@@ -122,6 +122,10 @@ struct ns_mailbox_queue_t {
                                                  * containing PSA client call
                                                  * return result
                                                  */
+    mailbox_queue_status_t   notified_slots;    /* Bitmask of active slots which
+                                                 * got notification from SPE
+                                                 * mailbox.
+                                                 */
 
     struct ns_mailbox_slot_t queue[NUM_MAILBOX_QUEUE_SLOT];
 };
