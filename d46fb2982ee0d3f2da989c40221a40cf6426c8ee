@@ -22,6 +22,30 @@
       "revId": "d46fb2982ee0d3f2da989c40221a40cf6426c8ee",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "932289fd_967cc546",
+        "filename": "secure_fw/services/crypto/crypto_init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2019-10-15T06:29:11Z",
+      "side": 0,
+      "message": "Jamie Fox thought this could be removed in an earlier patch set.\n\nHis comment was:\nseems like this may as well be removed? no need to return at the end of a void return-type function anyway",
+      "parentUuid": "16de4c66_27e16e88",
+      "range": {
+        "startLine": 257,
+        "startChar": 2,
+        "endLine": 258,
+        "endChar": 11
+      },
+      "revId": "d46fb2982ee0d3f2da989c40221a40cf6426c8ee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
