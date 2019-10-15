@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82d7ff57_7ade71f7",
+        "filename": "test/test_services/CMakeLists.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-10-15T06:21:14Z",
+      "side": 1,
+      "message": "Can this replaced by \nif (TFM_MULTI_CORE_TEST)  ?",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 56
+      },
+      "revId": "021e470086a1f799e856da91a591db579437f520",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
