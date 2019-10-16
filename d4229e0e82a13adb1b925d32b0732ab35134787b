@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f072ca01_fb62b720",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-10-16T14:57:22Z",
+      "side": 1,
+      "message": "Platform: Add",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "d4229e0e82a13adb1b925d32b0732ab35134787b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e0b9dc3_9f31ea0d",
+        "filename": "platform/include/tfm_plat_bl2.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-10-16T14:57:22Z",
+      "side": 1,
+      "message": "Is it intentional? Date and ARM copyright?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 3
+      },
+      "revId": "d4229e0e82a13adb1b925d32b0732ab35134787b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9381966e_671a04ea",
+        "filename": "platform/include/tfm_plat_bl2.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-10-16T14:57:22Z",
+      "side": 1,
+      "message": "There is a thread on mailing list about the usage of weak symbols, as I know there is still no conclusion whether to introduce them to TF-M:\nhttps://lists.trustedfirmware.org/pipermail/tf-m/2019-October/000432.html",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 6
+      },
+      "revId": "d4229e0e82a13adb1b925d32b0732ab35134787b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
