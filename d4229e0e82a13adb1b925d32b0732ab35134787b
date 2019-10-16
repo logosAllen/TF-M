@@ -68,6 +68,30 @@
       "revId": "d4229e0e82a13adb1b925d32b0732ab35134787b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c03cfd58_f61ac0ea",
+        "filename": "platform/include/tfm_plat_bl2.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-10-16T22:27:59Z",
+      "side": 1,
+      "message": "TFM already uses weak symbols fairly extensively. A quick grep shows two instances under \"interface\":\ninterface/src/tfm_ns_interface.c:__attribute__((weak))\ninterface/src/tfm_ns_interface.c:__attribute__((weak))\nand several hundred under \"platform\":\n$ grep -ri weak platform/ --exclude\u003dtfm_mbedcrypto_config.h --exclude\u003dcmsis_\\*.h | wc\n    747    5902  109938\n\nSo I\u0027d say that horse is already over the horizon :-)",
+      "parentUuid": "9381966e_671a04ea",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 6
+      },
+      "revId": "d4229e0e82a13adb1b925d32b0732ab35134787b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
