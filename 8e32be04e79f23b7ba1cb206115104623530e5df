@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2cfd51d3_fc6edac7",
+        "filename": "interface/src/tfm_multi_core_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000197
+      },
+      "writtenOn": "2019-10-16T02:26:57Z",
+      "side": 1,
+      "message": "Would be easier for OS integration by hiding TFM specific variable in TFM API?",
+      "parentUuid": "6b62502a_2b26cba9",
+      "range": {
+        "startLine": 16,
+        "startChar": 29,
+        "endLine": 16,
+        "endChar": 78
+      },
+      "revId": "8e32be04e79f23b7ba1cb206115104623530e5df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "afc09647_14fad1a8",
         "filename": "interface/src/tfm_multi_core_api.c",
         "patchSetId": 2
@@ -60,6 +84,30 @@
       "side": 1,
       "message": "I\u0027d like to take my comments back (partially). I find out that it is required to move `mailbox_init()` after kernel initialization, since `mailbox_init()` may start threads.\nBut I\u0027m not sure if `tfm_platform_ns_wait_for_s_cpu_ready()` should be put into `ns_interface_init()`. I\u0027d prefer to let it stay in *booting* functionalities.",
       "parentUuid": "afc09647_14fad1a8",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 5
+      },
+      "revId": "8e32be04e79f23b7ba1cb206115104623530e5df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75195cd6_8a2c8626",
+        "filename": "interface/src/tfm_multi_core_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000197
+      },
+      "writtenOn": "2019-10-16T02:26:57Z",
+      "side": 1,
+      "message": "what is your concern?",
+      "parentUuid": "d8cde597_9b486e76",
       "range": {
         "startLine": 20,
         "startChar": 0,
