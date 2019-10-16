@@ -200,6 +200,24 @@
     },
     {
       "key": {
+        "uuid": "c0ed8fa1_e3de3267",
+        "filename": "platform/ext/target/musca_a/boot_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-10-16T14:40:52Z",
+      "side": 1,
+      "message": "I think if it works for armclang/gnuarm/iar then we should propagate this change to all platform to keep them consistent.",
+      "parentUuid": "80f0fa9a_2f7f6bfe",
+      "revId": "d90d211385085b8decbbfb735339b811975bb102",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b2834ff_0e714e80",
         "filename": "secure_fw/core/tfm_func_api.c",
         "patchSetId": 2
