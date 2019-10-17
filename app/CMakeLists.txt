@@ -283,6 +283,12 @@ function(set_up_app_build)
 		embedded_set_target_link_defines(TARGET ${EXE_NAME} DEFINES "TFM_PARTITION_TEST_CORE_IPC")
 	endif()
 
+	if (NOT DEFINED TFM_PARTITION_TEST_PSOC)
+		message(FATAL_ERROR "Incomplete build configuration: TFM_PARTITION_TEST_PSOC is undefined.")
+	elseif (TFM_PARTITION_TEST_PSOC)
+		embedded_set_target_link_defines(TARGET ${EXE_NAME} DEFINES "TFM_PARTITION_TEST_PSOC")
+	endif()
+
 	if (NOT DEFINED TFM_PARTITION_TEST_SECURE_SERVICES)
 		message(FATAL_ERROR "Incomplete build configuration: TFM_PARTITION_TEST_SECURE_SERVICES is undefined. ")
 	elseif (TFM_PARTITION_TEST_SECURE_SERVICES)
