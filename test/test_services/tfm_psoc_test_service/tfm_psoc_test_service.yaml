@@ -1,0 +1,73 @@
+#-------------------------------------------------------------------------------
+# Copyright (c) 2019, Cypress Semiconductor Corporation
+#
+# SPDX-License-Identifier: BSD-3-Clause
+#
+#-------------------------------------------------------------------------------
+
+{
+  "name": "TFM_SP_PSOC_SERVICE_TEST",
+  "type": "PSA-ROT",
+  "priority": "HIGH",
+  "id": "0x00000011",
+  "entry_point": "psoc_service_test_main",
+  "stack_size": "0x0200",
+  "heap_size": "0",
+  "secure_functions": [
+  ],
+  "services" : [
+    {
+      "name": "PSOC_SERVICE_TEST_PSA_INIT_WD",
+      "sid": "0x00002001",
+      "signal": "PSOC_SERVICE_TEST_PSA_INIT_WD_SIGNAL",
+      "non_secure_clients": true,
+      "minor_version": 1,
+      "minor_policy": "STRICT"
+    },
+    {
+      "name": "PSOC_SERVICE_TEST_PSA_POKE_WD",
+      "sid": "0x00002002",
+      "signal": "PSOC_SERVICE_TEST_PSA_POKE_WD_SIGNAL",
+      "non_secure_clients": true,
+      "minor_version": 1,
+      "minor_policy": "STRICT"
+    },
+    {
+      "name": "PSOC_SERVICE_TEST_PSA_KILL_WD",
+      "sid": "0x00002003",
+      "signal": "PSOC_SERVICE_TEST_PSA_KILL_WD_SIGNAL",
+      "non_secure_clients": true,
+      "minor_version": 1,
+      "minor_policy": "STRICT"
+    },
+    {
+      "name": "PSOC_SERVICE_TEST_PSA_WRITE_FLASH",
+      "sid": "0x00002004",
+      "signal": "PSOC_SERVICE_TEST_PSA_WRITE_FLASH_SIGNAL",
+      "non_secure_clients": true,
+      "minor_version": 1,
+      "minor_policy": "STRICT"
+    },
+    {
+      "name": "PSOC_SERVICE_TEST_PSA_READ_FLASH",
+      "sid": "0x00002005",
+      "signal": "PSOC_SERVICE_TEST_PSA_READ_FLASH_SIGNAL",
+      "non_secure_clients": true,
+      "minor_version": 1,
+      "minor_policy": "STRICT"
+    },
+    {
+      "name": "PSOC_SERVICE_TEST_PSA_GET_REBOOT_REASON",
+      "sid": "0x00002006",
+      "signal": "PSOC_SERVICE_TEST_PSA_GET_REBOOT_REASON_SIGNAL",
+      "non_secure_clients": true,
+      "minor_version": 1,
+      "minor_policy": "STRICT"
+    },
+  ],
+  "linker_pattern": {
+    "object_list": [
+      "*psoc_service_test.*"
+    ]
+  }
+}

@@ -18,6 +18,8 @@
 #include "test/test_services/tfm_ipc_service/psa_manifest/tfm_ipc_service_partition.h"
 #include "test/test_services/tfm_ipc_client/psa_manifest/tfm_ipc_client_partition.h"
 #include "test/test_services/tfm_irq_test_service_1/psa_manifest/tfm_irq_test_service_1.h"
+#include "test/test_services/tfm_psoc_test_service/psa_manifest/tfm_psoc_test_service.h"
+#include "test/test_services/tfm_psoc_test_client/psa_manifest/tfm_psoc_test_client.h"
 #include "secure_fw/services/tfm_partition_defs.inc"
 
 /* Definitions of the signals of the IRQs */

@@ -142,6 +142,7 @@ set (TEST_FRAMEWORK_S  OFF)
 set (TEST_FRAMEWORK_NS OFF)
 set (TFM_PSA_API OFF)
 set (TFM_LEGACY_API ON)
+set(TFM_PARTITION_TEST_PSOC OFF)
 
 option(TFM_PARTITION_AUDIT_LOG "Enable the TF-M Audit Log partition" ON)
 option(TFM_PARTITION_PLATFORM "Enable the TF-M Platform partition" ON)
@@ -223,6 +224,12 @@ if (IPC_TEST)
 	set(TFM_PARTITION_TEST_CORE_IPC ON)
 endif()
 
+if (PSOC_TEST)
+	add_definitions(-DENABLE_PSOC_TEST)
+	set(TEST_FRAMEWORK_NS ON)
+	set(TFM_PARTITION_TEST_PSOC ON)
+endif()
+
 if (SERVICE_TEST_S)
 	add_definitions(-DSERVICES_TEST_S)
 	set(TEST_FRAMEWORK_S ON)
@@ -262,6 +269,10 @@ endif()
 
 if (TFM_PARTITION_TEST_CORE_IPC)
 	add_definitions(-DTFM_PARTITION_TEST_CORE_IPC)
+endif()
+
+if (TFM_PARTITION_TEST_PSOC)
+	add_definitions(-DTFM_PARTITION_TEST_PSOC)
 endif()
 
 if (TFM_PARTITION_TEST_SECURE_SERVICES)

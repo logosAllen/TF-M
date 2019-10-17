@@ -18,6 +18,7 @@
 #include "test/suites/invert/non_secure/invert_ns_tests.h"
 #include "test/suites/core/non_secure/core_ns_tests.h"
 #include "test/suites/ipc/non_secure/ipc_ns_tests.h"
+#include "test/suites/psoc/psoc_ns_tests.h"
 
 static struct test_suite_t test_suites[] = {
 #ifdef SERVICES_TEST_NS
@@ -69,6 +70,11 @@ static struct test_suite_t test_suites[] = {
     /* Non-secure IPC test cases */
     {&register_testsuite_ns_ipc_interface, 0, 0, 0},
 #endif
+
+#ifdef ENABLE_PSOC_TEST
+    /* Non-secure IPC test cases */
+    {&register_testsuite_ns_psoc_interface, 0, 0, 0},
+#endif /* ENABLE_PSOC_TEST */
     /* End of test suites */
     {0, 0, 0, 0}
 };

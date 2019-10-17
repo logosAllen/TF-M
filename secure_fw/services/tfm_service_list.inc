@@ -21,6 +21,8 @@
 #include "test/test_services/tfm_ipc_service/psa_manifest/tfm_ipc_service_partition.h"
 #include "test/test_services/tfm_ipc_client/psa_manifest/tfm_ipc_client_partition.h"
 #include "test/test_services/tfm_irq_test_service_1/psa_manifest/tfm_irq_test_service_1.h"
+#include "test/test_services/tfm_psoc_test_service/psa_manifest/tfm_psoc_test_service.h"
+#include "test/test_services/tfm_psoc_test_client/psa_manifest/tfm_psoc_test_client.h"
 
 const struct tfm_spm_service_db_t service_db[] =
 {
@@ -405,6 +407,77 @@ const struct tfm_spm_service_db_t service_db[] =
     },
 #endif /* TFM_ENABLE_IRQ_TEST */
 
+#ifdef TFM_PARTITION_TEST_PSOC
+    /******** TFM_SP_PSOC_SERVICE_TEST ********/
+    {
+        .name = "PSOC_SERVICE_TEST_PSA_INIT_WD",
+        .partition_id = TFM_SP_PSOC_SERVICE_TEST_ID,
+        .signal = PSOC_SERVICE_TEST_PSA_INIT_WD_SIGNAL,
+        .sid = 0x00002001,
+        .non_secure_client = true,
+        .minor_version = 1,
+        .minor_policy = TFM_VERSION_POLICY_STRICT
+    },
+    {
+        .name = "PSOC_SERVICE_TEST_PSA_POKE_WD",
+        .partition_id = TFM_SP_PSOC_SERVICE_TEST_ID,
+        .signal = PSOC_SERVICE_TEST_PSA_POKE_WD_SIGNAL,
+        .sid = 0x00002002,
+        .non_secure_client = true,
+        .minor_version = 1,
+        .minor_policy = TFM_VERSION_POLICY_STRICT
+    },
+    {
+        .name = "PSOC_SERVICE_TEST_PSA_KILL_WD",
+        .partition_id = TFM_SP_PSOC_SERVICE_TEST_ID,
+        .signal = PSOC_SERVICE_TEST_PSA_KILL_WD_SIGNAL,
+        .sid = 0x00002003,
+        .non_secure_client = true,
+        .minor_version = 1,
+        .minor_policy = TFM_VERSION_POLICY_STRICT
+    },
+    {
+        .name = "PSOC_SERVICE_TEST_PSA_WRITE_FLASH",
+        .partition_id = TFM_SP_PSOC_SERVICE_TEST_ID,
+        .signal = PSOC_SERVICE_TEST_PSA_WRITE_FLASH_SIGNAL,
+        .sid = 0x00002004,
+        .non_secure_client = true,
+        .minor_version = 1,
+        .minor_policy = TFM_VERSION_POLICY_STRICT
+    },
+    {
+        .name = "PSOC_SERVICE_TEST_PSA_READ_FLASH",
+        .partition_id = TFM_SP_PSOC_SERVICE_TEST_ID,
+        .signal = PSOC_SERVICE_TEST_PSA_READ_FLASH_SIGNAL,
+        .sid = 0x00002005,
+        .non_secure_client = true,
+        .minor_version = 1,
+        .minor_policy = TFM_VERSION_POLICY_STRICT
+    },
+    {
+        .name = "PSOC_SERVICE_TEST_PSA_GET_REBOOT_REASON",
+        .partition_id = TFM_SP_PSOC_SERVICE_TEST_ID,
+        .signal = PSOC_SERVICE_TEST_PSA_GET_REBOOT_REASON_SIGNAL,
+        .sid = 0x00002006,
+        .non_secure_client = true,
+        .minor_version = 1,
+        .minor_policy = TFM_VERSION_POLICY_STRICT
+    },
+#endif /* TFM_PARTITION_TEST_PSOC */
+
+#ifdef TFM_PARTITION_TEST_PSOC
+    /******** TFM_PSOC_CLIENT_TEST ********/
+    {
+        .name = "PSOC_CLIENT_TEST_LVL2",
+        .partition_id = TFM_PSOC_CLIENT_TEST_ID,
+        .signal = PSOC_CLIENT_TEST_LVL2_SIGNAL,
+        .sid = 0x00002000,
+        .non_secure_client = true,
+        .minor_version = 1,
+        .minor_policy = TFM_VERSION_POLICY_STRICT
+    },
+#endif /* TFM_PARTITION_TEST_PSOC */
+
 };
 
 /**************************************************************************/
@@ -714,6 +787,63 @@ struct tfm_spm_service_t service[] =
         .list = {0},
     },
 #endif /* TFM_ENABLE_IRQ_TEST */
+
+#ifdef TFM_PARTITION_TEST_PSOC
+    /******** TFM_SP_PSOC_SERVICE_TEST ********/
+    {
+        .service_db = NULL,
+        .partition = NULL,
+        .handle_list = {0},
+        .msg_queue = {0},
+        .list = {0},
+    },
+    {
+        .service_db = NULL,
+        .partition = NULL,
+        .handle_list = {0},
+        .msg_queue = {0},
+        .list = {0},
+    },
+    {
+        .service_db = NULL,
+        .partition = NULL,
+        .handle_list = {0},
+        .msg_queue = {0},
+        .list = {0},
+    },
+    {
+        .service_db = NULL,
+        .partition = NULL,
+        .handle_list = {0},
+        .msg_queue = {0},
+        .list = {0},
+    },
+    {
+        .service_db = NULL,
+        .partition = NULL,
+        .handle_list = {0},
+        .msg_queue = {0},
+        .list = {0},
+    },
+    {
+        .service_db = NULL,
+        .partition = NULL,
+        .handle_list = {0},
+        .msg_queue = {0},
+        .list = {0},
+    },
+#endif /* TFM_PARTITION_TEST_PSOC */
+
+#ifdef TFM_PARTITION_TEST_PSOC
+    /******** TFM_PSOC_CLIENT_TEST ********/
+    {
+        .service_db = NULL,
+        .partition = NULL,
+        .handle_list = {0},
+        .msg_queue = {0},
+        .list = {0},
+    },
+#endif /* TFM_PARTITION_TEST_PSOC */
 
 };
 

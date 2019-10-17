@@ -117,6 +117,26 @@
       "conditional": "TFM_ENABLE_IRQ_TEST",
       "version_major": 0,
       "version_minor": 1
+    },
+    {
+      "name": "TFM PSoC Test Service",
+      "short_name": "TFM_PSoC_Service",
+      "manifest": "test/test_services/tfm_psoc_test_service/tfm_psoc_test_service.yaml",
+      "tfm_extensions": true,
+      "tfm_partition_ipc": true,
+      "conditional": "TFM_PARTITION_TEST_PSOC",
+      "version_major": 0,
+      "version_minor": 1
+    },
+    {
+      "name": "TFM PSoC Test Service",
+      "short_name": "TFM_PSoC_Client",
+      "manifest": "test/test_services/tfm_psoc_test_client/tfm_psoc_test_client.yaml",
+      "tfm_extensions": true,
+      "tfm_partition_ipc": true,
+      "conditional": "TFM_PARTITION_TEST_PSOC",
+      "version_major": 0,
+      "version_minor": 1
     }
   ]
 }
