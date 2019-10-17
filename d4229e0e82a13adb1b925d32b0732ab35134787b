@@ -92,6 +92,30 @@
       "revId": "d4229e0e82a13adb1b925d32b0732ab35134787b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dce5e45_0a75de4a",
+        "filename": "platform/include/tfm_plat_bl2.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-10-17T06:57:45Z",
+      "side": 1,
+      "message": "Indeed, in the startup files, for IRQ handlers.",
+      "parentUuid": "c03cfd58_f61ac0ea",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 6
+      },
+      "revId": "d4229e0e82a13adb1b925d32b0732ab35134787b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
