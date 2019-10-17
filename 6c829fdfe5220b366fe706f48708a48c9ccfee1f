@@ -168,6 +168,30 @@
     },
     {
       "key": {
+        "uuid": "ca2aa018_b5fefcbb",
+        "filename": "secure_fw/core/ipc/include/tfm_pools.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2019-10-17T07:59:04Z",
+      "side": 1,
+      "message": "It doesn\u0027t matter if you have \"[]\" or \"[0]\", it is not accepted in either form. That was the first thing I tested.",
+      "parentUuid": "0692d426_4a90b5cf",
+      "range": {
+        "startLine": 41,
+        "startChar": 37,
+        "endLine": 41,
+        "endChar": 38
+      },
+      "revId": "6c829fdfe5220b366fe706f48708a48c9ccfee1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d42cc28_ec059aa2",
         "filename": "secure_fw/core/ipc/tfm_svcalls.c",
         "patchSetId": 3
