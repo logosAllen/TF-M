@@ -64,6 +64,14 @@ elseif (TFM_PARTITION_TEST_CORE_IPC)
 		)
 endif()
 
+if (NOT DEFINED TFM_PARTITION_TEST_PSOC)
+	message(FATAL_ERROR "Incomplete build configuration: TFM_PARTITION_TEST_PSOC is undefined. ")
+elseif (TFM_PARTITION_TEST_PSOC)
+	list(APPEND ALL_SRC_C_S "${CORE_TEST_DIR}/tfm_psoc_test_service/tfm_psoc_service_test.c"
+		"${CORE_TEST_DIR}/tfm_psoc_test_client/tfm_psoc_client_test.c"
+		)
+endif()
+
 embedded_include_directories(PATH ${TFM_ROOT_DIR} ABSOLUTE)
 embedded_include_directories(PATH ${TFM_ROOT_DIR}/interface/include ABSOLUTE)
 embedded_include_directories(PATH ${TFM_ROOT_DIR}/platform/include ABSOLUTE)

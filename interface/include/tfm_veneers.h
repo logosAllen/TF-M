@@ -123,6 +123,14 @@ psa_status_t tfm_spm_irq_test_1_prepare_test_scenario_veneer(psa_invec *in_vec, 
 psa_status_t tfm_spm_irq_test_1_execute_test_scenario_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
 #endif /* TFM_ENABLE_IRQ_TEST */
 
+#ifdef TFM_PARTITION_TEST_PSOC
+/******** TFM_SP_PSOC_SERVICE_TEST ********/
+#endif /* TFM_PARTITION_TEST_PSOC */
+
+#ifdef TFM_PARTITION_TEST_PSOC
+/******** TFM_PSOC_CLIENT_TEST ********/
+#endif /* TFM_PARTITION_TEST_PSOC */
+
 #ifdef __cplusplus
 }
 #endif
