@@ -122,6 +122,28 @@ extern "C" {
 #define SPM_CORE_IRQ_TEST_1_EXECUTE_TEST_SCENARIO_VERSION          (1U)
 #endif /* TFM_ENABLE_IRQ_TEST */
 
+#ifdef TFM_PARTITION_TEST_PSOC
+/******** TFM_SP_PSOC_SERVICE_TEST ********/
+#define PSOC_SERVICE_TEST_PSA_INIT_WD_SID                          (0x00002001U)
+#define PSOC_SERVICE_TEST_PSA_INIT_WD_VERSION                      (1U)
+#define PSOC_SERVICE_TEST_PSA_POKE_WD_SID                          (0x00002002U)
+#define PSOC_SERVICE_TEST_PSA_POKE_WD_VERSION                      (1U)
+#define PSOC_SERVICE_TEST_PSA_KILL_WD_SID                          (0x00002003U)
+#define PSOC_SERVICE_TEST_PSA_KILL_WD_VERSION                      (1U)
+#define PSOC_SERVICE_TEST_PSA_WRITE_FLASH_SID                      (0x00002004U)
+#define PSOC_SERVICE_TEST_PSA_WRITE_FLASH_VERSION                  (1U)
+#define PSOC_SERVICE_TEST_PSA_READ_FLASH_SID                       (0x00002005U)
+#define PSOC_SERVICE_TEST_PSA_READ_FLASH_VERSION                   (1U)
+#define PSOC_SERVICE_TEST_PSA_GET_REBOOT_REASON_SID                (0x00002006U)
+#define PSOC_SERVICE_TEST_PSA_GET_REBOOT_REASON_VERSION            (1U)
+#endif /* TFM_PARTITION_TEST_PSOC */
+
+#ifdef TFM_PARTITION_TEST_PSOC
+/******** TFM_PSOC_CLIENT_TEST ********/
+#define PSOC_CLIENT_TEST_LVL2_SID                                  (0x00002000U)
+#define PSOC_CLIENT_TEST_LVL2_VERSION                              (1U)
+#endif /* TFM_PARTITION_TEST_PSOC */
+
 #ifdef __cplusplus
 }
 #endif
