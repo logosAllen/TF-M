@@ -1,0 +1,33 @@
+#-------------------------------------------------------------------------------
+# Copyright (c) 2019, Cypress Semiconductor Corporation
+#
+# SPDX-License-Identifier: BSD-3-Clause
+#
+#-------------------------------------------------------------------------------
+
+{
+  "name": "TFM_PSOC_CLIENT_TEST",
+  "type": "APPLICATION-ROT",
+  "priority": "NORMAL",
+  "id": "0x00000010",
+  "entry_point": "psoc_client_test_main",
+  "stack_size": "0x0200",
+  "heap_size": "0",
+  "secure_functions": [
+  ],
+  "services" : [
+    {
+      "name": "PSOC_CLIENT_TEST_LVL2",
+      "sid": "0x00002000",
+      "signal": "PSOC_CLIENT_TEST_LVL2_SIGNAL",
+      "non_secure_clients": true,
+      "minor_version": 1,
+      "minor_policy": "STRICT"
+    }
+  ],
+  "linker_pattern": {
+    "object_list": [
+      "*psoc_client_test.*"
+    ]
+  }
+}
