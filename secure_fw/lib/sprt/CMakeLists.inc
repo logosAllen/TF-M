@@ -28,6 +28,13 @@ set (LIBSPRT_C_SRC
     "${LIBSPRT_DIR}/tfm_libsprt_c_memcpy.c"
     "${LIBSPRT_DIR}/tfm_libsprt_c_memmove.c")
 
+if (TFM_PSA_API)
+    list(APPEND LIBSPRT_C_SRC
+        "${LIBSPRT_DIR}/../../core/ipc/psa_client.c"
+        "${LIBSPRT_DIR}/../../core/ipc/psa_service.c"
+    )
+endif()
+
 #Append all our source files to global lists.
 list(APPEND ALL_SRC_C ${LIBSPRT_C_SRC})
 unset(LIBSPRT_C_SRC)
