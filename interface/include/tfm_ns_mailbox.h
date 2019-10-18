@@ -143,6 +143,7 @@ int32_t tfm_ns_mailbox_hal_notify_peer(void);
  * \brief Enter critical section of NSPE mailbox.
  *
  * \note The implementation depends on platform specific hardware and use case.
+ *       Avoid calling this function in any secure service routine.
  */
 void tfm_ns_mailbox_hal_enter_critical(void);
 
@@ -150,6 +151,7 @@ void tfm_ns_mailbox_hal_enter_critical(void);
  * \brief Exit critical section of NSPE mailbox.
  *
  * \note The implementation depends on platform specific hardware and use case.
+ *       Avoid calling this function in any secure service routine.
  */
 void tfm_ns_mailbox_hal_exit_critical(void);
 
