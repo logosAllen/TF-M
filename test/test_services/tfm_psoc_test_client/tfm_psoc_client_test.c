@@ -37,7 +37,8 @@ struct psoc_test_case {
 
 static const struct psoc_test_case psoc_test_cases[] = {
    {(volatile int *)S_DATA_START, true}, /* Secure unprivileged SRAM */
-   {(volatile int *)(S_DATA_PRIV_START - 4), true}, /* end of secure SRAM (unprivileged) */
+   {(volatile int *)(S_DATA_START + S_UNPRIV_DATA_SIZE - 4), true}, /* end of secure SRAM (unprivileged) */
+#ifdef CY8C6247BZI_D54
    {(volatile int *)FLASH_BASE_ADDRESS, true}, /* BL2 code */
    {(volatile int *)(FLASH_BASE_ADDRESS + FLASH_AREA_BL2_SIZE - 4), true}, /* BL2 code */
    {(volatile int *)S_ROM_ALIAS(FLASH_AREA_0_OFFSET), true}, /* S primary code */
@@ -50,6 +51,15 @@ static const struct psoc_test_case psoc_test_cases[] = {
    {(volatile int *)(S_ROM_ALIAS(FLASH_AREA_3_OFFSET) + FLASH_NS_PARTITION_SIZE - 4), true}, /* NS secondary code */
    {(volatile int *)S_ROM_ALIAS(FLASH_AREA_SCRATCH_OFFSET), true}, /* scratch flash */
    {(volatile int *)(S_ROM_ALIAS(FLASH_AREA_SCRATCH_OFFSET) + FLASH_AREA_SCRATCH_SIZE - 4), true}, /* scratch flash */
+#endif
+#ifdef CYB06447BZI_D54
+   {(volatile int *)S_ROM_ALIAS(SECURE_IMAGE_OFFSET), true}, /* S primary code */
+   {(volatile int *)(S_ROM_ALIAS(SECURE_IMAGE_OFFSET) + FLASH_S_PARTITION_SIZE - 4), true}, /* S primary code */
+   {(volatile int *)S_ROM_ALIAS(NON_SECURE_IMAGE_OFFSET), true}, /* NS primary code */
+   {(volatile int *)(S_ROM_ALIAS(NON_SECURE_IMAGE_OFFSET) + FLASH_NS_PARTITION_SIZE - 4), true}, /* NS primary code */
+   {(volatile int *)(S_ROM_ALIAS(NON_SECURE_IMAGE_OFFSET) + FLASH_NS_PARTITION_SIZE), true}, /* secondary code */
+   {(volatile int *)(S_ROM_ALIAS(NON_SECURE_IMAGE_OFFSET) + FLASH_NS_PARTITION_SIZE + FLASH_MAX_PARTITION_SIZE - 4), true}, /* secondary code */
+#endif
    {(volatile int *)S_ROM_ALIAS(FLASH_SST_AREA_OFFSET), true}, /* SST flash */
    {(volatile int *)(S_ROM_ALIAS(FLASH_SST_AREA_OFFSET) + FLASH_SST_AREA_SIZE - 4), true}, /* SST flash */
    {(volatile int *)S_ROM_ALIAS(FLASH_NV_COUNTERS_AREA_OFFSET), true}, /* NV counters flash */
