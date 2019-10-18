@@ -85,13 +85,27 @@ int32_t mailbox_hal_init(struct ns_mailbox_queue_t *queue);
 
 /**
  * \brief Enter critical section of NSPE mailbox
+ *
+ * \note Do not call this function in IRQ handler.
  */
 void mailbox_enter_critical(void);
 
 /**
  * \brief Exit critical section of NSPE mailbox
+ *
+ * \note Do not call this function in IRQ handler.
  */
 void mailbox_exit_critical(void);
+
+/**
+ * \brief Enter critical section of NSPE mailbox in IRQ handler
+ */
+void mailbox_enter_critical_isr(void);
+
+/**
+ * \brief Enter critical section of NSPE mailbox in IRQ handler
+ */
+void mailbox_exit_critical_isr(void);
 
 /**
  * \brief Get the handle of the current Non-secure task executing mailbox
