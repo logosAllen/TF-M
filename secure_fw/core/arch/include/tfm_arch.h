@@ -84,6 +84,8 @@ __STATIC_INLINE void __set_CONTROL_SPSEL(uint32_t SPSEL)
     __ISB();
 }
 
+uint32_t __GET_CONTROL_NS_NPRIV(void);
+
 /*
  * Initialize CPU architecture specific thread context extension
  */

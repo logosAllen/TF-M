@@ -137,3 +137,10 @@ __attribute__((naked)) void UsageFault_Handler(void)
 void tfm_arch_prioritize_secure_exception(void)
 {
 }
+
+__attribute__ ((always_inline))
+uint32_t __GET_CONTROL_NS_NPRIV(void)
+{
+    /* Assume privileged execution for NS client */
+    return 0;
+}

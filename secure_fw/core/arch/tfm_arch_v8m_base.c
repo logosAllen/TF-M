@@ -234,3 +234,11 @@ void tfm_arch_prioritize_secure_exception(void)
                  VECTKEY |
                  (AIRCR & ~SCB_AIRCR_VECTKEY_Msk);
 }
+
+uint32_t __GET_CONTROL_NS_NPRIV(void)
+{
+    CONTROL_Type ctrl;
+
+    ctrl.w = __TZ_get_CONTROL_NS();
+    return ctrl.b.nPRIV;
+}
