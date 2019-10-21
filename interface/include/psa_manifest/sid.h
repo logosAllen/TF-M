@@ -124,8 +124,10 @@ extern "C" {
 
 #ifdef TFM_MULTI_CORE_TEST
 /******** TFM_SP_MULTI_CORE_TEST ********/
-#define MULTI_CORE_TEST_DUMMY_SID                                  (0x0000F100U)
-#define MULTI_CORE_TEST_DUMMY_VERSION                              (1U)
+#define MULTI_CORE_MULTI_CLIENT_CALL_TEST_0_SID                    (0x0000F100U)
+#define MULTI_CORE_MULTI_CLIENT_CALL_TEST_0_VERSION                (1U)
+#define MULTI_CORE_MULTI_CLIENT_CALL_TEST_1_SID                    (0x0000F101U)
+#define MULTI_CORE_MULTI_CLIENT_CALL_TEST_1_VERSION                (1U)
 #endif /* TFM_MULTI_CORE_TEST */
 
 #ifdef __cplusplus
