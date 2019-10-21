@@ -5,16 +5,57 @@
  *
  */
 
+#include <stdint.h>
+#include "os_wrapper/thread.h"
 #include "psa/client.h"
 #include "psa_manifest/sid.h"
 #include "test/framework/test_framework_helpers.h"
+#include "tfm_ns_mailbox.h"
+
+/* Number of child threads for multiple outstanding PSA client call test */
+#define NR_MULTI_CALL_CHILD            NUM_MAILBOX_QUEUE_SLOT
+
+/* The event flag to sync up between parent thread and child threads */
+#define TEST_CHILD_EVENT_FLAG(x)       (uint32_t)(0x1UL << (x))
+
+/* Max number of test rounds */
+#define MAX_NR_TEST_ROUND               0x100
+
+/* Default stack size for child thread */
+#define MULTI_CORE_TEST_STACK_SIZE      0x300
+
+/* Structure passed to test threads */
+struct test_params {
+    void *parent_handle;            /* The thread handle of parent thread */
+    uint32_t child_idx;             /* The index of current child thread */
+    uint32_t nr_rounds;             /* The number of test rounds */
+    enum test_status_t ret;         /* The test result */
+};
+
+/* Multiple outstanding PSA client call test secure service SID and version */
+struct multi_call_service_info {
+    uint32_t sid;
+    uint32_t version;
+};
+
+/*
+ * If not enough secure services are defined for multiple outstanding PSA
+ * client call test, the definitions below will trigger compiling error.
+ */
+const static struct multi_call_service_info multi_call_service_list[] = {
+    {MULTI_CORE_MULTI_CLIENT_CALL_TEST_0_SID,
+     MULTI_CORE_MULTI_CLIENT_CALL_TEST_0_VERSION},
+    {MULTI_CORE_MULTI_CLIENT_CALL_TEST_1_SID,
+     MULTI_CORE_MULTI_CLIENT_CALL_TEST_1_VERSION}
+};
 
 /* List of tests */
-static void tfm_multi_core_dummy_test(struct test_result_t *ret);
+static void tfm_multi_core_multi_client_call_test(struct test_result_t *ret);
 
 static struct test_t multi_core_tests[] = {
-    {&tfm_multi_core_dummy_test, "TFM_MULTI_CORE_TEST_DUMMY_TEST",
-     "A dummy test in multi-core test service", {0}},
+    {&tfm_multi_core_multi_client_call_test,
+     "TFM_MULTI_CORE_MULTI_CLIENT_CALL_TEST",
+     "Multiple outstanding NS PSA client calls test", {0}},
 };
 
 void register_testsuite_multi_core_ns_interface(
@@ -28,37 +69,114 @@ void register_testsuite_multi_core_ns_interface(
                   multi_core_tests, list_size, p_test_suite);
 }
 
-/**
- * \brief A dummy test case. It will be replaced by actual test cases.
- */
-static void tfm_multi_core_dummy_test(struct test_result_t *ret)
+static void multi_client_call_runner(void *argument)
 {
     psa_handle_t handle;
     psa_status_t status;
-    uint32_t nr_calls;
+    uint32_t nr_calls, i, nr_service, sid, version;
+    struct test_params *params = (struct test_params *)argument;
     struct psa_outvec outvec = {&nr_calls, sizeof(nr_calls)};
 
-    handle = psa_connect(MULTI_CORE_TEST_DUMMY_SID,
-                         MULTI_CORE_TEST_DUMMY_VERSION);
-    if (handle > 0) {
-        TEST_LOG("Connect success!\r\n");
-    } else {
-        TEST_FAIL("Fail to connect multi-core dummy test service failed!\r\n");
+    /* Wait for the signal to kick-off the test */
+    os_wrapper_thread_wait_flag(TEST_CHILD_EVENT_FLAG(params->child_idx),
+                                OS_WRAPPER_WAIT_FOREVER);
+
+    nr_service = sizeof(multi_call_service_list) /
+                 sizeof(multi_call_service_list[0]);
+    /* Determine the secure service ID and version */
+    sid = multi_call_service_list[params->child_idx % nr_service].sid;
+    version = multi_call_service_list[params->child_idx % nr_service].version;
+
+    params->ret = TEST_PASSED;
+
+    for (i = 0; i < params->nr_rounds; i++) {
+        handle = psa_connect(sid, version);
+        if (handle <= 0) {
+            TEST_LOG("Fail to connect test service!\r\n");
+            params->ret = TEST_FAILED;
+            break;
+        }
+
+        status = psa_call(handle, PSA_IPC_CALL, NULL, 0, &outvec, 1);
+        if (status < 0) {
+            TEST_LOG("Fail to call test service\r\n");
+            params->ret = TEST_FAILED;
+            break;
+        }
+
+        psa_close(handle);
+    }
+
+    /* Notify the parent thread that the task is compelted */
+    os_wrapper_thread_set_flag(params->parent_handle,
+                               TEST_CHILD_EVENT_FLAG(params->child_idx));
+}
+
+/**
+ * \brief NS interface to verify multiple outstanding PSA client calls feature.
+ */
+static void tfm_multi_core_multi_client_call_test(struct test_result_t *ret)
+{
+    uint8_t i, nr_child;
+    void *current_thread_handle;
+    uint32_t current_thread_priority;
+    uint32_t err;
+    uint32_t wait_end_flags = 0;
+    void *child_ids[NR_MULTI_CALL_CHILD];
+    struct test_params params[NR_MULTI_CALL_CHILD];
+
+    current_thread_handle = os_wrapper_thread_get_handle();
+    if (!current_thread_handle) {
+        TEST_FAIL("Failed to get current thread ID\r\n");
         return;
     }
 
-    status = psa_call(handle, PSA_IPC_CALL, NULL, 0, &outvec, 1);
-    if (status >= 0) {
-        TEST_LOG("Successfully call multi-core dummy test function\r\n");
-    } else {
-        TEST_FAIL("Fail to call multi-core statistics function\r\n");
+    err = os_wrapper_thread_get_priority(current_thread_handle,
+                                         &current_thread_priority);
+    if (err == OS_WRAPPER_ERROR) {
+        TEST_FAIL("Failed to get current thread priority\r\n");
         return;
     }
 
-    TEST_LOG("Multi-core test service records %d NS PSA client calls\r\n",
-             nr_calls);
+    /* Create test threads one by one */
+    for (i = 0; i < NR_MULTI_CALL_CHILD; i++) {
+        params[i].parent_handle = current_thread_handle;
+        params[i].child_idx = i;
+        params[i].nr_rounds = MAX_NR_TEST_ROUND;
 
-    psa_close(handle);
+        child_ids[i] = os_wrapper_thread_new(NULL,
+                                             MULTI_CORE_TEST_STACK_SIZE,
+                                             multi_client_call_runner,
+                                             &params[i],
+                                             current_thread_priority);
+        if (!child_ids[i]) {
+            break;
+        }
+    }
+
+    nr_child = i;
+    TEST_LOG("%d child threads for test start\r\n", nr_child);
+    TEST_LOG("Each child thread run 0x%x rounds tests\r\n", MAX_NR_TEST_ROUND);
+
+    /*
+     * Activate test threads one by one.
+     * Try to make test threads to run together.
+     */
+    for (i = 0; i < nr_child; i++) {
+        os_wrapper_thread_set_flag(child_ids[i], TEST_CHILD_EVENT_FLAG(i));
+        wait_end_flags |= TEST_CHILD_EVENT_FLAG(i);
+    }
+
+    /* Wait for all the test threads completes */
+    os_wrapper_thread_wait_flag(wait_end_flags, OS_WRAPPER_WAIT_FOREVER);
+
+    /* Check the test result of each child thread */
+    for (i = 0; i < nr_child; i++) {
+        if (params[i].ret != TEST_PASSED) {
+            ret->val = TEST_FAILED;
+            return;
+        }
+    }
 
     ret->val = TEST_PASSED;
 }

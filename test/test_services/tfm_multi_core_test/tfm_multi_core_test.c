@@ -22,12 +22,12 @@ static void tfm_abort(void)
         ;
 }
 
-static void multi_core_test_dummy(void)
+static void multi_core_multi_client_call_test(uint32_t signal)
 {
     psa_msg_t msg;
     psa_status_t status;
 
-    status = psa_get(MULTI_CORE_TEST_DUMMY_SIGNAL, &msg);
+    status = psa_get(signal, &msg);
     if (status != PSA_SUCCESS) {
         return;
     }
@@ -65,14 +65,15 @@ void multi_core_test_main(void *param)
 
     (void)param;
 
-    /* Clear up the record of number of PSA client call */
-    nr_psa_call = 0;
-
     while (1) {
         signals = psa_wait(PSA_WAIT_ANY, PSA_BLOCK);
 
-        if (signals & MULTI_CORE_TEST_DUMMY_SIGNAL) {
-            multi_core_test_dummy();
+        if (signals & MULTI_CORE_MULTI_CLIENT_CALL_TEST_0_SIGNAL) {
+            multi_core_multi_client_call_test(
+                                    MULTI_CORE_MULTI_CLIENT_CALL_TEST_0_SIGNAL);
+        } else if (signals & MULTI_CORE_MULTI_CLIENT_CALL_TEST_1_SIGNAL) {
+            multi_core_multi_client_call_test(
+                                    MULTI_CORE_MULTI_CLIENT_CALL_TEST_1_SIGNAL);
         } else {
             /* Should not come here */
             tfm_abort();
