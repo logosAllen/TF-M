@@ -15,7 +15,8 @@ extern "C" {
 #endif
 
 #ifdef TFM_MULTI_CORE_TEST
-#define MULTI_CORE_TEST_DUMMY_SIGNAL                            (1U << ( 0 + 4))
+#define MULTI_CORE_MULTI_CLIENT_CALL_TEST_0_SIGNAL              (1U << ( 0 + 4))
+#define MULTI_CORE_MULTI_CLIENT_CALL_TEST_1_SIGNAL              (1U << ( 1 + 4))
 
 #endif /* TFM_MULTI_CORE_TEST */
 #ifdef __cplusplus
