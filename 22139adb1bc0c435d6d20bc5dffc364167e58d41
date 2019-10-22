@@ -82,6 +82,30 @@
     },
     {
       "key": {
+        "uuid": "05341729_9c7bb269",
+        "filename": "tools/tfm_dependency_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000169
+      },
+      "writtenOn": "2019-10-22T15:37:06Z",
+      "side": 1,
+      "message": "This method is intended to be called by external scripts and they are not supposed to know the location of rst file which contains dependency info. The location of the file should be contained within the script. Therefore I\u0027d prefer not to convert rst file location to a function param. I\u0027m happy to move this variable to the beginning of the file for better clarity.",
+      "parentUuid": "a7da89be_dfadac2e",
+      "range": {
+        "startLine": 58,
+        "startChar": 15,
+        "endLine": 58,
+        "endChar": 78
+      },
+      "revId": "22139adb1bc0c435d6d20bc5dffc364167e58d41",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e322a758_6deb13c6",
         "filename": "tools/tfm_dependency_generator.py",
         "patchSetId": 1
@@ -102,6 +126,30 @@
       "revId": "22139adb1bc0c435d6d20bc5dffc364167e58d41",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b86c5bc4_dd8ec15c",
+        "filename": "tools/tfm_dependency_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000169
+      },
+      "writtenOn": "2019-10-22T15:37:06Z",
+      "side": 1,
+      "message": "As explained above, I\u0027d prefer to contain the location of rst file to within this script. I\u0027ll update the script to accept the destination json file as parameter.",
+      "parentUuid": "e322a758_6deb13c6",
+      "range": {
+        "startLine": 72,
+        "startChar": 14,
+        "endLine": 72,
+        "endChar": 65
+      },
+      "revId": "22139adb1bc0c435d6d20bc5dffc364167e58d41",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
