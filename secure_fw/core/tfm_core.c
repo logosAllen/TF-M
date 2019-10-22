@@ -87,7 +87,9 @@ int32_t tfm_core_init(void)
     TFM_LVL_MSG(TFM_LVL);
 #endif
 
+#ifdef TFM_PARTITION_INITIAL_ATTESTATION
     tfm_core_validate_boot_data();
+#endif
 
     plat_err = tfm_spm_hal_init_isolation_hw();
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {

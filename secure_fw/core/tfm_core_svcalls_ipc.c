@@ -41,9 +41,11 @@ uint32_t tfm_core_svc_handler(uint32_t *svc_args, uint32_t exc_return)
     case TFM_SVC_PRINT:
         TFM_CORE_MSG((char *)svc_args[0]);
         break;
+#ifdef TFM_PARTITION_INITIAL_ATTESTATION
     case TFM_SVC_GET_BOOT_DATA:
         tfm_core_get_boot_data_handler(svc_args);
         break;
+#endif
     default:
         svc_args[0] = SVC_Handler_IPC(svc_number, svc_args, exc_return);
         break;
