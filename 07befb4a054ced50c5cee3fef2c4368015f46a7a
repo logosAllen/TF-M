@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1060e27_cd52f7cc",
+        "filename": "secure_fw/core/include/secure_utilities.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-22T06:12:27Z",
+      "side": 1,
+      "message": "Why cmsis.h is required here?",
+      "range": {
+        "startLine": 12,
+        "startChar": 10,
+        "endLine": 12,
+        "endChar": 15
+      },
+      "revId": "07befb4a054ced50c5cee3fef2c4368015f46a7a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea17c4c2_91f9f3de",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-22T06:12:27Z",
+      "side": 1,
+      "message": "Do you mind also sorting the sequence of \"core/tfm_core_svc.h\" include? We can leave other includes as they are but put the new change at the correct place.",
+      "range": {
+        "startLine": 12,
+        "startChar": 10,
+        "endLine": 12,
+        "endChar": 30
+      },
+      "revId": "07befb4a054ced50c5cee3fef2c4368015f46a7a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37d2d6af_6e9d90f1",
+        "filename": "secure_fw/include/core/tfm_core_svc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-22T06:12:27Z",
+      "side": 1,
+      "message": "Why cmsis.h is required here?",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "07befb4a054ced50c5cee3fef2c4368015f46a7a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
