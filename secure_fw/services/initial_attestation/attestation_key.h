@@ -27,8 +27,8 @@ extern "C" {
  * \retval  PSA_ATTEST_ERR_SUCCESS   Key(s) was registered.
  * \retval  PSA_ATTEST_ERR_GENERAL   Key(s) could not be registered.
  */
-enum psa_attest_err_t attest_register_initial_attestation_private_key(
-                                          psa_key_handle_t *key_handle_private);
+enum psa_attest_err_t
+attest_register_initial_attestation_key();
 
 /**
  * \brief Unregister the initial attestation private key from Crypto service
@@ -39,8 +39,35 @@ enum psa_attest_err_t attest_register_initial_attestation_private_key(
  * \retval  PSA_ATTEST_ERR_SUCCESS   Key(s) was unregistered.
  * \retval  PSA_ATTEST_ERR_GENERAL   Key(s) could not be unregistered.
  */
-enum psa_attest_err_t attest_unregister_initial_attestation_private_key(
-                                           psa_key_handle_t key_handle_private);
+enum psa_attest_err_t
+attest_unregister_initial_attestation_key();
+
+/**
+ * \brief Get the initial attestation private key.
+ *
+ * \param[out] key_handle Key handle for private key
+ *
+ * \retval  PSA_ATTEST_ERR_SUCCESS   Private key was successfully returned.
+ * \retval  PSA_ATTEST_ERR_GENERAL   Private key could not be returned.
+ */
+
+enum psa_attest_err_t
+attest_get_initial_attestation_private_key(psa_key_handle_t *key_handle);
+
+/**
+ * \brief Get the public key derived from the initial attestation private key.
+ *
+ * \param[out] public_key Pointer to public key buffer.
+ * \param[out] public_key Size of public key.
+ *
+ * \retval  PSA_ATTEST_ERR_SUCCESS   Public key was successfully returned.
+ * \retval  PSA_ATTEST_ERR_GENERAL   Public key could not be returned.
+ */
+
+enum psa_attest_err_t
+attest_get_initial_attestation_public_key(uint8_t **public_key,
+                                          size_t *public_key_len,
+                                          psa_ecc_curve_t *public_key_curve);
 #ifdef __cplusplus
 }
 #endif
