@@ -116,6 +116,30 @@
       "revId": "d4229e0e82a13adb1b925d32b0732ab35134787b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3737e85_bafdd2c5",
+        "filename": "platform/include/tfm_plat_bl2.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-10-22T22:16:45Z",
+      "side": 1,
+      "message": "Mostly, yes, but also the other two I noted above:\n__attribute__((weak))\nint32_t tfm_ns_interface_dispatch(veneer_fn fn,\n                                  uint32_t arg0, uint32_t arg1,\n                                  uint32_t arg2, uint32_t arg3)\nand\n__attribute__((weak))\nenum tfm_status_e tfm_ns_interface_init(void)\n\nWhile a discussion about whether or not we want to use weak symbols in TFM does seem worth having, that feels like something that should take place independently of this patch review. The addition of one more weak symbol doesn\u0027t seem like a reason to hold back this patch. If we decide to get rid of weak symbols in TFM, this can be changed at that time.",
+      "parentUuid": "8dce5e45_0a75de4a",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 6
+      },
+      "revId": "d4229e0e82a13adb1b925d32b0732ab35134787b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
