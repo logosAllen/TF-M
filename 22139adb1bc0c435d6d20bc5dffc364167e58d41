@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "85884c4e_fe576b5b",
+        "filename": "tools/tfm_dependency_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000169
+      },
+      "writtenOn": "2019-10-22T15:48:13Z",
+      "side": 1,
+      "message": "\u003e Please add a \"shebang\": \n\u003e #!/usr/bin/env python3\n\nFixed",
+      "parentUuid": "3d3d79f7_544b7af3",
+      "revId": "22139adb1bc0c435d6d20bc5dffc364167e58d41",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b826b20_0c89e978",
         "filename": "tools/tfm_dependency_generator.py",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "27357db5_87164902",
+        "filename": "tools/tfm_dependency_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000169
+      },
+      "writtenOn": "2019-10-22T15:48:13Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "1b826b20_0c89e978",
+      "range": {
+        "startLine": 2,
+        "startChar": 1,
+        "endLine": 6,
+        "endChar": 80
+      },
+      "revId": "22139adb1bc0c435d6d20bc5dffc364167e58d41",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "752c7fec_b91c77c1",
         "filename": "tools/tfm_dependency_generator.py",
         "patchSetId": 1
@@ -53,6 +95,24 @@
       "writtenOn": "2019-10-21T14:47:34Z",
       "side": 1,
       "message": "Please top-level documentation telling in a few lines what this script does.",
+      "revId": "22139adb1bc0c435d6d20bc5dffc364167e58d41",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcd85a32_a55b5451",
+        "filename": "tools/tfm_dependency_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000169
+      },
+      "writtenOn": "2019-10-22T15:48:13Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "752c7fec_b91c77c1",
       "revId": "22139adb1bc0c435d6d20bc5dffc364167e58d41",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
