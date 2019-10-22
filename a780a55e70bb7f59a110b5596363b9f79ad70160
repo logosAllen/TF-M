@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ab63e842_58e7dd64",
+        "filename": "secure_fw/core/arch/CMakeLists.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-10-22T02:22:52Z",
+      "side": 1,
+      "message": "Strange, I can\u0027t see new line in local... let me check it.",
+      "parentUuid": "5c5434f9_855c2f0f",
+      "revId": "a780a55e70bb7f59a110b5596363b9f79ad70160",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "27ee0c7a_784e7442",
         "filename": "secure_fw/include/tfm_core_svc.h",
         "patchSetId": 1
