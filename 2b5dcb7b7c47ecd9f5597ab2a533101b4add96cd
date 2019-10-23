@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d946c63b_6b4dea1b",
+        "filename": "platform/ext/psoc62.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-10-23T18:11:49Z",
+      "side": 0,
+      "message": "Isn\u0027t removing NDEBUG flag turns debugging on? For example, I\u0027m looking at Cy_SysLib_AssertFailed(), when NDEBUG is not defined, it stores some debugging info in RAM.",
+      "range": {
+        "startLine": 19,
+        "startChar": 18,
+        "endLine": 19,
+        "endChar": 24
+      },
+      "revId": "2b5dcb7b7c47ecd9f5597ab2a533101b4add96cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
