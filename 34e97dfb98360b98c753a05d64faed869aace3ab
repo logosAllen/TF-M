@@ -1,0 +1,543 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c75a8eb_0ddbe67c",
+        "filename": "test/suites/psoc/psoc_lvl2_testsuite.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-23T03:03:44Z",
+      "side": 1,
+      "message": "TF-M test framework provides `TEST_FAIL()` to print error log and set error return value *together*.\nAlthough I don\u0027t think it could provide any actual convenience, it may be better to call `TEST_FAIL()` just to keep alignment with other implementation. :)",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 31
+      },
+      "revId": "34e97dfb98360b98c753a05d64faed869aace3ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32d8aafc_2277a92b",
+        "filename": "test/test_services/tfm_psoc_test_client/tfm_psoc_client_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-23T03:03:44Z",
+      "side": 1,
+      "message": "I\u0027m interested if you are going to add more memory types for test. such as read/write?",
+      "revId": "34e97dfb98360b98c753a05d64faed869aace3ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55332377_327946ad",
+        "filename": "test/test_services/tfm_psoc_test_client/tfm_psoc_client_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-23T03:03:44Z",
+      "side": 1,
+      "message": "Please insert a blank line.",
+      "revId": "34e97dfb98360b98c753a05d64faed869aace3ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d86f367_16b53701",
+        "filename": "test/test_services/tfm_psoc_test_client/tfm_psoc_client_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-23T03:03:44Z",
+      "side": 1,
+      "message": "A blank line if you don\u0027t mind.",
+      "revId": "34e97dfb98360b98c753a05d64faed869aace3ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26f8a2c5_0fbd2ffe",
+        "filename": "test/test_services/tfm_psoc_test_client/tfm_psoc_client_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-23T03:03:44Z",
+      "side": 1,
+      "message": "Do we need to check the return status of psa_call()?",
+      "revId": "34e97dfb98360b98c753a05d64faed869aace3ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b7ad794_bae221bd",
+        "filename": "test/test_services/tfm_psoc_test_client/tfm_psoc_client_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-23T03:03:44Z",
+      "side": 1,
+      "message": "Do we care about the return status?",
+      "range": {
+        "startLine": 100,
+        "startChar": 8,
+        "endLine": 100,
+        "endChar": 15
+      },
+      "revId": "34e97dfb98360b98c753a05d64faed869aace3ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63ac89d6_b1082e80",
+        "filename": "test/test_services/tfm_psoc_test_client/tfm_psoc_client_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-23T03:03:44Z",
+      "side": 1,
+      "message": "tab",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 1
+      },
+      "revId": "34e97dfb98360b98c753a05d64faed869aace3ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "759908cb_fa882f15",
+        "filename": "test/test_services/tfm_psoc_test_client/tfm_psoc_client_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-23T03:03:44Z",
+      "side": 1,
+      "message": "Cannot help using tab :)",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 1
+      },
+      "revId": "34e97dfb98360b98c753a05d64faed869aace3ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83294f5e_588d9a3f",
+        "filename": "test/test_services/tfm_psoc_test_client/tfm_psoc_client_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-23T03:03:44Z",
+      "side": 1,
+      "message": "Do we need a DMB here?",
+      "revId": "34e97dfb98360b98c753a05d64faed869aace3ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8135010_11703e70",
+        "filename": "test/test_services/tfm_psoc_test_client/tfm_psoc_client_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-23T03:03:44Z",
+      "side": 1,
+      "message": "Do we need a DMB here?",
+      "revId": "34e97dfb98360b98c753a05d64faed869aace3ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "237d6815_7b736286",
+        "filename": "test/test_services/tfm_psoc_test_client/tfm_psoc_client_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-23T03:03:44Z",
+      "side": 1,
+      "message": "Since we only define a single function to service PSA client call from NS, I\u0027d suggest to directly call `psoc_client_lvl2_test()`, instead of passing a function pointer in.\nI understand that other test cases love such an function pointer parameter very much. ;P In my very own opinion, `posc_client_handler_ser_req` is a static \"dispatch\" function inside PSoC level 2 test case. It is unnecessary to make it so general...\nEven if the number of service functions grows, I\u0027d prefer to distinguish diverse service requests in the top level `psoc_client_test_main` according to signal value, or select the callback function here according to the psa_call type parameter, instead of passing a function pointer here and there.",
+      "range": {
+        "startLine": 191,
+        "startChar": 39,
+        "endLine": 191,
+        "endChar": 54
+      },
+      "revId": "34e97dfb98360b98c753a05d64faed869aace3ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "160c473d_cc132c49",
+        "filename": "test/test_services/tfm_psoc_test_service/tfm_psoc_service_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-23T03:03:44Z",
+      "side": 1,
+      "message": "tab :)",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 1
+      },
+      "revId": "34e97dfb98360b98c753a05d64faed869aace3ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c2f4447_c6304b92",
+        "filename": "test/test_services/tfm_psoc_test_service/tfm_psoc_service_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-23T03:03:44Z",
+      "side": 1,
+      "message": "tab",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 1
+      },
+      "revId": "34e97dfb98360b98c753a05d64faed869aace3ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01c362c7_5ca0ebee",
+        "filename": "test/test_services/tfm_psoc_test_service/tfm_psoc_service_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-23T03:03:44Z",
+      "side": 1,
+      "message": "tab",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 1
+      },
+      "revId": "34e97dfb98360b98c753a05d64faed869aace3ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83deee67_3252bfec",
+        "filename": "test/test_services/tfm_psoc_test_service/tfm_psoc_service_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-23T03:03:44Z",
+      "side": 1,
+      "message": "Can we share the test case structure in a header file?\nBesides, do we have to check if FLASH_LOC can hold such a buffer?",
+      "range": {
+        "startLine": 119,
+        "startChar": 20,
+        "endLine": 119,
+        "endChar": 22
+      },
+      "revId": "34e97dfb98360b98c753a05d64faed869aace3ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8db49ff_fd14beb1",
+        "filename": "test/test_services/tfm_psoc_test_service/tfm_psoc_service_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-23T03:03:44Z",
+      "side": 1,
+      "message": "Shall we just write the data as much as the buffer can hold and return the actual written data size in the psa_reply()?",
+      "range": {
+        "startLine": 128,
+        "startChar": 5,
+        "endLine": 128,
+        "endChar": 36
+      },
+      "revId": "34e97dfb98360b98c753a05d64faed869aace3ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7302d08b_96d8f04b",
+        "filename": "test/test_services/tfm_psoc_test_service/tfm_psoc_service_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-23T03:03:44Z",
+      "side": 1,
+      "message": "tab",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 1
+      },
+      "revId": "34e97dfb98360b98c753a05d64faed869aace3ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16eca954_1ee1bcfb",
+        "filename": "test/test_services/tfm_psoc_test_service/tfm_psoc_service_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-23T03:03:44Z",
+      "side": 1,
+      "message": "I should not argue how to describe buffer is too small in English. :)\nBut it feels like PSA_ERROR_BUFFER_TOO_SMALL indicates that the buffer of caller is too small. `PSA_ERROR_BUFFER_OVERFLOW` can tell caller that the callee buffer is out of space.",
+      "range": {
+        "startLine": 129,
+        "startChar": 16,
+        "endLine": 129,
+        "endChar": 42
+      },
+      "revId": "34e97dfb98360b98c753a05d64faed869aace3ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abece561_06bfdad7",
+        "filename": "test/test_services/tfm_psoc_test_service/tfm_psoc_service_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-23T03:03:44Z",
+      "side": 1,
+      "message": "If we can arrive here, does it imply that this condition is always satisfied. Otherwise it should already failed when checking (msg.in_size[0] \u003e sizeof(buffer))",
+      "range": {
+        "startLine": 131,
+        "startChar": 8,
+        "endLine": 131,
+        "endChar": 32
+      },
+      "revId": "34e97dfb98360b98c753a05d64faed869aace3ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85dde52c_9c584627",
+        "filename": "test/test_services/tfm_psoc_test_service/tfm_psoc_service_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-23T03:03:44Z",
+      "side": 1,
+      "message": "tab for this block",
+      "range": {
+        "startLine": 138,
+        "startChar": 1,
+        "endLine": 138,
+        "endChar": 5
+      },
+      "revId": "34e97dfb98360b98c753a05d64faed869aace3ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4772960e_e85eab83",
+        "filename": "test/test_services/tfm_psoc_test_service/tfm_psoc_service_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-23T03:03:44Z",
+      "side": 1,
+      "message": "tab",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 1
+      },
+      "revId": "34e97dfb98360b98c753a05d64faed869aace3ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e19a7ddd_4065535e",
+        "filename": "test/test_services/tfm_psoc_test_service/tfm_psoc_service_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-23T03:03:44Z",
+      "side": 1,
+      "message": "tab",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 1
+      },
+      "revId": "34e97dfb98360b98c753a05d64faed869aace3ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53777878_0a546bf2",
+        "filename": "test/test_services/tfm_psoc_test_service/tfm_psoc_service_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-23T03:03:44Z",
+      "side": 1,
+      "message": "tab",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 5
+      },
+      "revId": "34e97dfb98360b98c753a05d64faed869aace3ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79e27b0d_8627015c",
+        "filename": "test/test_services/tfm_psoc_test_service/tfm_psoc_service_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-23T03:03:44Z",
+      "side": 1,
+      "message": "tab",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 1
+      },
+      "revId": "34e97dfb98360b98c753a05d64faed869aace3ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e731d1a_8f72c3e5",
+        "filename": "test/test_services/tfm_psoc_test_service/tfm_psoc_service_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-23T03:03:44Z",
+      "side": 1,
+      "message": "It is a quite special hardware feature. Shall we wrap this a little so diverse platforms can provide their specific way to record reboot reason?",
+      "range": {
+        "startLine": 221,
+        "startChar": 21,
+        "endLine": 221,
+        "endChar": 45
+      },
+      "revId": "34e97dfb98360b98c753a05d64faed869aace3ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
