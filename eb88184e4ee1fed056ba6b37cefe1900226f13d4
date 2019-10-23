@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "497686e9_e086ead4",
+        "filename": "platform/ext/target/psoc62/Device/Source/system_psoc6_cm0plus.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-10-23T22:08:37Z",
+      "side": 1,
+      "message": "Unfortunately, it is hard to avoid calling Cy_PDL_Init twice. SystemInit is called from startup asm code, bl2_platform_init is called from mcuboot\u0027s main (same for platform_init in tfm_core\u0027s main).",
+      "parentUuid": "bff5e703_5f850372",
+      "range": {
+        "startLine": 177,
+        "startChar": 4,
+        "endLine": 177,
+        "endChar": 31
+      },
+      "revId": "eb88184e4ee1fed056ba6b37cefe1900226f13d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "283689f0_6f3c47dd",
         "filename": "platform/ext/target/psoc64/Device/Source/system_psoc6_cm0plus.c",
         "patchSetId": 1
