@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba21a5b6_d6514c8a",
+        "filename": "platform/ext/target/psoc64/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-10-23T01:59:04Z",
+      "side": 1,
+      "message": "May I know what is purpose of `#` here?\nDo we need to add prefix and options, such as \u0027%0x08x`?",
+      "range": {
+        "startLine": 168,
+        "startChar": 53,
+        "endLine": 168,
+        "endChar": 54
+      },
+      "revId": "30bd70d88511441d1dc87676e4e996634ed0a0c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
