@@ -43,6 +43,7 @@ set(INTERNAL_TRUSTED_STORAGE_C_SRC
     "${INTERNAL_TRUSTED_STORAGE_DIR}/tfm_internal_trusted_storage.c"
     "${INTERNAL_TRUSTED_STORAGE_DIR}/its_utils.c"
     "${INTERNAL_TRUSTED_STORAGE_DIR}/flash/its_flash.c"
+    "${INTERNAL_TRUSTED_STORAGE_DIR}/flash/its_flash_info_internal.c"
     "${INTERNAL_TRUSTED_STORAGE_DIR}/flash_fs/its_flash_fs.c"
     "${INTERNAL_TRUSTED_STORAGE_DIR}/flash_fs/its_flash_fs_dblock.c"
     "${INTERNAL_TRUSTED_STORAGE_DIR}/flash_fs/its_flash_fs_mblock.c"
