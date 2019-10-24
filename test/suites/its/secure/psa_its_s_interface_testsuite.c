@@ -53,6 +53,8 @@ static struct test_t psa_its_s_tests[] = {
      "Multiple partial gets"},
     {&tfm_its_test_common_018, "TFM_ITS_TEST_2018",
      "Multiple sets to same UID from same thread"},
+    {&tfm_its_test_common_019, "TFM_ITS_TEST_1019",
+     "Set, get and remove interface with different asset sizes"},
     {&tfm_its_test_2019, "TFM_ITS_TEST_2019",
      "Set interface with invalid data length"},
     {&tfm_its_test_2020, "TFM_ITS_TEST_2020",
