@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "084d7efe_8fa321c7",
+        "filename": "docs/contributing.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-10-24T08:36:26Z",
+      "side": 1,
+      "message": "Should be formatted as a note:\n\n    .. Note::\n\n        Please contact :doc:`maintainers\u003cmaintainers\u003e` for any questions.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 74
+      },
+      "revId": "dd21c32aabfb9329a368398a8f40400e7919b493",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b14aa61_3a2523ed",
         "filename": "docs/contributing.rst",
         "patchSetId": 2
@@ -41,6 +64,98 @@
         "startChar": 0,
         "endLine": 23,
         "endChar": 36
+      },
+      "revId": "dd21c32aabfb9329a368398a8f40400e7919b493",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9f0c695_6dc1f923",
+        "filename": "docs/contributing.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-10-24T08:36:26Z",
+      "side": 1,
+      "message": "Single colon should be enough",
+      "range": {
+        "startLine": 36,
+        "startChar": 18,
+        "endLine": 36,
+        "endChar": 19
+      },
+      "revId": "dd21c32aabfb9329a368398a8f40400e7919b493",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09d3e4e3_55ca20bd",
+        "filename": "docs/contributing.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-10-24T08:36:26Z",
+      "side": 1,
+      "message": "it seems that it is automatically formatted as code, but better be explicit:\n\n    .. code-block::\n\n        Author: Full Name \u003cemail address\u003e\n        Signed-off-by: Full Name \u003cemail address\u003e",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 39,
+        "endChar": 47
+      },
+      "revId": "dd21c32aabfb9329a368398a8f40400e7919b493",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a6da4d73_443691eb",
+        "filename": "docs/contributing.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-10-24T08:36:26Z",
+      "side": 1,
+      "message": "Should not be part of the code block, but a separate note:\n\n    .. Note::\n\n        Sign off authority needs to adhere to the [DCO](./dco.txt) rules.",
+      "range": {
+        "startLine": 41,
+        "startChar": 7,
+        "endLine": 41,
+        "endChar": 78
+      },
+      "revId": "dd21c32aabfb9329a368398a8f40400e7919b493",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bb034a2_de223907",
+        "filename": "docs/contributing.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-10-24T08:36:26Z",
+      "side": 1,
+      "message": "This would look nicer using a code block:\n\n    .. code-block::\n\n        git push ssh://review.trustedfirmware.org:29418/trusted-firmware-m.git  HEAD:refs/for/master",
+      "range": {
+        "startLine": 45,
+        "startChar": 5,
+        "endLine": 45,
+        "endChar": 97
       },
       "revId": "dd21c32aabfb9329a368398a8f40400e7919b493",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
