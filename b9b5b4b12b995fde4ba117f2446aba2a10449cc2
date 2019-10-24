@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ceaec50_25695a92",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-10-24T12:21:51Z",
+      "side": 1,
+      "message": "along with the hardcoded public key",
+      "revId": "b9b5b4b12b995fde4ba117f2446aba2a10449cc2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82c455ae_bfb1ed87",
+        "filename": "platform/ext/common/tfm_initial_attestation_key_material.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-10-24T12:21:51Z",
+      "side": 1,
+      "message": "Please update the path to: platform/ext/common/",
+      "range": {
+        "startLine": 14,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 19
+      },
+      "revId": "b9b5b4b12b995fde4ba117f2446aba2a10449cc2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b84c9e7_8536aea5",
+        "filename": "platform/ext/common/tfm_initial_attestation_key_material.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-10-24T12:21:51Z",
+      "side": 1,
+      "message": "Please add extra space after \"form\"",
+      "range": {
+        "startLine": 24,
+        "startChar": 65,
+        "endLine": 24,
+        "endChar": 71
+      },
+      "revId": "b9b5b4b12b995fde4ba117f2446aba2a10449cc2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dccdb833_a85ecef5",
+        "filename": "platform/ext/common/tfm_initial_attestation_key_material.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-10-24T12:21:51Z",
+      "side": 1,
+      "message": "Since you\u0027ve already modified this file, could you please fix this comment too?\n\"It MUST be present on the device.\"\nThanks!",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 33
+      },
+      "revId": "b9b5b4b12b995fde4ba117f2446aba2a10449cc2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e46a7ece_ae329f95",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-10-24T12:21:51Z",
+      "side": 1,
+      "message": "\"it\" missing ?",
+      "range": {
+        "startLine": 565,
+        "startChar": 31,
+        "endLine": 565,
+        "endChar": 33
+      },
+      "revId": "b9b5b4b12b995fde4ba117f2446aba2a10449cc2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
