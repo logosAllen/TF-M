@@ -51,7 +51,9 @@ line arguments:
          - ``Relwithdebinfo``
          - ``Minsizerel``
    * - -DMBEDCRYPTO_DEBUG=<ON|OFF>
-     - Enables debug symbols for Mbed Crypto libraries.
+     - Enables debug symbols for Mbed Crypto libraries. If a cryptographic
+       accelerator is enabled then this will also enable debug symbols and
+       logging for any accelerator libraries.
    * - -DBUILD_DWARF_VERSION=<dwarf version>
      - Configures DWARF version.
        The possible values are:
