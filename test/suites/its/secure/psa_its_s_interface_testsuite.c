@@ -59,6 +59,8 @@ static struct test_t psa_its_s_tests[] = {
      "Get interface with invalid data lengths and offsets"},
     {&tfm_its_test_2021, "TFM_ITS_TEST_2021",
      "Get info interface with NULL info pointer"},
+    {&tfm_its_test_common_019, "TFM_ITS_TEST_2022",
+     "Set, get and remove interface with different asset sizes"},
 };
 
 void register_testsuite_s_psa_its_interface(struct test_suite_t *p_test_suite)
