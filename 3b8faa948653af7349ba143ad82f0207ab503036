@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f95bd68_ff4b153c",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_sign.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-10-24T10:33:03Z",
+      "side": 1,
+      "message": "Please remove this trailing whitespace.",
+      "range": {
+        "startLine": 120,
+        "startChar": 72,
+        "endLine": 120,
+        "endChar": 73
+      },
+      "revId": "3b8faa948653af7349ba143ad82f0207ab503036",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7b6e784_0292a6db",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_sign.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-10-24T10:33:03Z",
+      "side": 1,
+      "message": "Please align this parameter to the others.",
+      "range": {
+        "startLine": 136,
+        "startChar": 36,
+        "endLine": 136,
+        "endChar": 51
+      },
+      "revId": "3b8faa948653af7349ba143ad82f0207ab503036",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ddba3a74_2022918a",
+        "filename": "lib/t_cose/src/t_cose_psa_crypto_sign.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-10-24T10:33:03Z",
+      "side": 1,
+      "message": "Please align this parameter to the others.",
+      "range": {
+        "startLine": 140,
+        "startChar": 36,
+        "endLine": 140,
+        "endChar": 67
+      },
+      "revId": "3b8faa948653af7349ba143ad82f0207ab503036",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
