@@ -71,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "c8c9b65f_3e225e56",
+        "filename": "docs/contributing.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-10-24T09:14:15Z",
+      "side": 1,
+      "message": "It would be nice to somehow refer to the \u0027SW requirements\u0027 and \u0027build instructions\u0027 documents (the last one includes the step of cloning the required repositories).",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "dd21c32aabfb9329a368398a8f40400e7919b493",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9f0c695_6dc1f923",
         "filename": "docs/contributing.rst",
         "patchSetId": 2
