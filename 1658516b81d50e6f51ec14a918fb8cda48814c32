@@ -161,6 +161,30 @@
       "revId": "1658516b81d50e6f51ec14a918fb8cda48814c32",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80e8e49f_03bb64a5",
+        "filename": "platform/ext/common/tfm_platform.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-10-25T02:12:21Z",
+      "side": 1,
+      "message": "“I don\u0027t feel it\u0027s a good idea to add any platform-specific code in the common directory.” But you just did it. There is the tfm_spm_\u0027hal\u0027_post_platform_init implementation in the \u0027common\u0027/tfm_platform.c.\nWhat I was trying to say is that although the post platform init is platform specific, there still could be some common part and could be put here.",
+      "parentUuid": "3d4705f7_a4b57983",
+      "range": {
+        "startLine": 25,
+        "startChar": 27,
+        "endLine": 25,
+        "endChar": 57
+      },
+      "revId": "1658516b81d50e6f51ec14a918fb8cda48814c32",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
