@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f5a9a25e_6808cffe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-10-25T06:01:29Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "c47fa4e9_39debe6e",
+      "range": {
+        "startLine": 9,
+        "startChar": 26,
+        "endLine": 9,
+        "endChar": 29
+      },
+      "revId": "6524c0424d9c9f08c0ac9383cf66b8ae8d365eff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3c3543e_8909c2d3",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-10-24T13:08:48Z",
       "side": 1,
       "message": "I think this is a bit too compact, I would suggest \n\n    Change signal macro names\u0027 postfix from \"_SIG\" to \"_SIGNAL\" \n\nor similar",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 27
+      },
+      "revId": "6524c0424d9c9f08c0ac9383cf66b8ae8d365eff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b719326_0ba9fade",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-10-25T06:01:29Z",
+      "side": 1,
+      "message": "Good suggest. I will update it.",
+      "parentUuid": "b3c3543e_8909c2d3",
       "range": {
         "startLine": 11,
         "startChar": 2,
