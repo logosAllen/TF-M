@@ -265,6 +265,7 @@ void smpu_init_cfg(void)
     __ISB();
 }
 
+#if !DISABLE_PROTECTION
 void ppu_init_cfg(void)
 {
     cy_en_prot_status_t ret;
@@ -760,3 +761,4 @@ void ppu_init_cfg(void)
     __DSB();
     __ISB();
 }
+#endif /* !DISABLE_PROTECTION */
