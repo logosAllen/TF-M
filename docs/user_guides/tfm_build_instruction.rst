@@ -39,7 +39,7 @@ line arguments:
             refer to target platform name in
             :doc:`Cypress PSoC 6 platform specifics
             </platform/ext/target/psoc62/cypress_psoc_6_spec>`.
-          - Cypress PSoC 64 platform
+          - Cypress PSoC 64 platforms
             refer to target platform name in
             :doc:`Cypress PSoC 6 platform specifics
             </platform/ext/target/psoc64/cypress_psoc_6_spec>`.
