@@ -39,6 +39,7 @@ endif()
 
 #BL2 bootloader (MCUBoot) related settings
 include(${CMAKE_CURRENT_LIST_DIR}/bl2/ext/mcuboot/MCUBootConfig.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/test/TestConfig.cmake)
 
 set(BUILD_CMSIS_CORE Off)
 set(BUILD_RETARGET Off)
@@ -343,7 +344,7 @@ if (NOT DEFINED SST_RAM_FS)
 endif()
 
 if (NOT DEFINED SST_TEST_NV_COUNTERS)
-	if (REGRESSION AND (TFM_LVL EQUAL 1))
+	if (REGRESSION AND ENABLE_SECURE_STORAGE_SERVICE_TESTS)
 		set(SST_TEST_NV_COUNTERS ON)
 	else()
 		set(SST_TEST_NV_COUNTERS OFF)
