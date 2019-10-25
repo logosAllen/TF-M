@@ -34,6 +34,7 @@ extern const struct memory_region_limits memory_regions;
 
 enum tfm_plat_err_t tfm_spm_hal_init_isolation_hw(void)
 {
+#if !DISABLE_PROTECTION
     cy_en_prot_status_t ret;
 
     /* Ensure that CM0+ is in secure mode */
@@ -44,7 +45,9 @@ enum tfm_plat_err_t tfm_spm_hal_init_isolation_hw(void)
     smpu_init_cfg();
     ppu_init_cfg();
     bus_masters_cfg();
-
+#else
+    printf("\r\nWarning: protection is disabled!\r\n\n");
+#endif
     return TFM_PLAT_ERR_SUCCESS;
 }
 
