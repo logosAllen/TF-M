@@ -2,6 +2,144 @@
   "comments": [
     {
       "key": {
+        "uuid": "495f087f_6ad44faa",
+        "filename": "secure_fw/lib/sprt/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-10-25T08:44:34Z",
+      "side": 1,
+      "message": "One \"#\" is enough.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 3
+      },
+      "revId": "f5ef2b919ecc7a65bd272cec23a752e1a4f5767a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "51d13744_93f63e9f",
+        "filename": "secure_fw/lib/sprt/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-10-25T08:44:34Z",
+      "side": 1,
+      "message": "Does it need in secure partition library?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 7
+      },
+      "revId": "f5ef2b919ecc7a65bd272cec23a752e1a4f5767a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e315b75c_b0a2041e",
+        "filename": "secure_fw/lib/sprt/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-10-25T08:44:34Z",
+      "side": 1,
+      "message": "secure partition runtime library",
+      "range": {
+        "startLine": 32,
+        "startChar": 32,
+        "endLine": 32,
+        "endChar": 48
+      },
+      "revId": "f5ef2b919ecc7a65bd272cec23a752e1a4f5767a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6ab786f_bcd10cf5",
+        "filename": "secure_fw/lib/sprt/tfm_libsprt_c.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-10-25T08:44:34Z",
+      "side": 1,
+      "message": "update it.",
+      "range": {
+        "startLine": 35,
+        "startChar": 54,
+        "endLine": 35,
+        "endChar": 70
+      },
+      "revId": "f5ef2b919ecc7a65bd272cec23a752e1a4f5767a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9938e163_d3a1e456",
+        "filename": "secure_fw/lib/sprt/tfm_libsprt_c_memcpy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-10-25T08:44:34Z",
+      "side": 1,
+      "message": "I think we can remove them.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 3
+      },
+      "revId": "f5ef2b919ecc7a65bd272cec23a752e1a4f5767a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6cf070b2_f70e6a37",
+        "filename": "secure_fw/lib/sprt/tfm_libsprt_c_memmove.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-10-25T08:44:34Z",
+      "side": 1,
+      "message": "Suggest change the name to tfm_mem_addr_type_t to avoid conflict with others.",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 21
+      },
+      "revId": "f5ef2b919ecc7a65bd272cec23a752e1a4f5767a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ca69456_9517c227",
         "filename": "secure_fw/lib/sprt/tfm_libsprt_c_memmove.c",
         "patchSetId": 1
