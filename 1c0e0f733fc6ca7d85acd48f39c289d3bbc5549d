@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc515721_0026a486",
+        "filename": "secure_fw/spm/spm_api_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-10-25T11:41:04Z",
+      "side": 1,
+      "message": "assigned_signals doesn\u0027t contain the IRQ signals. One of the IRQ tests can be modified to test this. (currently they use the PSA_WAIT_ANY macro)",
+      "range": {
+        "startLine": 528,
+        "startChar": 32,
+        "endLine": 528,
+        "endChar": 48
+      },
+      "revId": "1c0e0f733fc6ca7d85acd48f39c289d3bbc5549d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
