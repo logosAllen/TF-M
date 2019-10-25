@@ -9,6 +9,7 @@
 #define __TFM_CC312_H__
 
 #include "cc312_log.h"
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -34,6 +35,15 @@ int crypto_hw_accelerator_init(void);
  * \return 0 on success, non-zero otherwise
  */
 int crypto_hw_accelerator_finish(void);
+
+/**
+ * \brief Retrieve the device lifecycle
+ *
+ * \param[out]  lcs  Pointer to store lifecycle state
+ *
+ * \return 0 on success, non-zero otherwise
+ */
+int crypto_hw_accelerator_get_lcs(uint32_t *lcs);
 
 #ifdef __cplusplus
 }
