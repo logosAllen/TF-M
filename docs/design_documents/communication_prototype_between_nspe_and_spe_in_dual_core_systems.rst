@@ -138,6 +138,11 @@ If the support of multiple ongoing PSA client call requests in TF-M is required
 in future, an optional queue can be maintained in TF-M core to store multiple
 mailbox objects copied from NSPE, such as mailbox messages.
 
+Note that even with just a single outstanding PSA client call, multiple NSPE OS
+threads can make concurrent PSA calls - the first one in will be processed
+first, and any calls made before the first has been completed will be blocked
+until that time.
+
 *************************************
 PSA client call handling flow in TF-M
 *************************************
