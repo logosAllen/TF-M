@@ -126,6 +126,16 @@
       "conditional": "TFM_ENABLE_IRQ_TEST",
       "version_major": 0,
       "version_minor": 1
+    },
+    {
+      "name": "TF-M SST Test Service",
+      "short_name": "TFM_SST_Test",
+      "manifest": "test/test_services/tfm_sst_test_service/tfm_sst_test_service.yaml",
+      "tfm_extensions": true,
+      "tfm_partition_ipc": true,
+      "conditional": "TFM_PARTITION_TEST_SST",
+      "version_major": 0,
+      "version_minor": 1
     }
   ]
 }

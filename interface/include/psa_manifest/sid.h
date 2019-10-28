@@ -130,6 +130,12 @@ extern "C" {
 #define SPM_CORE_IRQ_TEST_1_EXECUTE_TEST_SCENARIO_VERSION          (1U)
 #endif /* TFM_ENABLE_IRQ_TEST */
 
+#ifdef TFM_PARTITION_TEST_SST
+/******** TFM_SP_SST_TEST ********/
+#define TFM_SST_TEST_PREPARE_SID                                   (0x0000F0C0U)
+#define TFM_SST_TEST_PREPARE_VERSION                               (1U)
+#endif /* TFM_PARTITION_TEST_SST */
+
 #ifdef __cplusplus
 }
 #endif
