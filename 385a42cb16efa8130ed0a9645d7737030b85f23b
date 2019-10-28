@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5099dc85_3411a2ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-10-28T10:25:01Z",
+      "side": 1,
+      "message": "punctuation is no needed in the commit message.",
+      "range": {
+        "startLine": 7,
+        "startChar": 73,
+        "endLine": 7,
+        "endChar": 74
+      },
+      "revId": "385a42cb16efa8130ed0a9645d7737030b85f23b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "299e4009_1451b74d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-10-28T10:25:01Z",
+      "side": 1,
+      "message": "This is better not to exceed 72 columns for description.",
+      "range": {
+        "startLine": 11,
+        "startChar": 71,
+        "endLine": 11,
+        "endChar": 97
+      },
+      "revId": "385a42cb16efa8130ed0a9645d7737030b85f23b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc7b3e35_e4607cfb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-10-28T10:25:01Z",
+      "side": 1,
+      "message": "This segment is separate from above so that looks like it is mandatory to add the implementation. So suggest aligning those two segments together. Actually, it only needed when PLATFOM_SVC_HANDLERS is defined.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 39
+      },
+      "revId": "385a42cb16efa8130ed0a9645d7737030b85f23b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b7e8b34c_6360f339",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-10-28T10:25:01Z",
+      "side": 1,
+      "message": "Actually, the task is not needed to commit message. You need to add the task link in the patch comment.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 17
+      },
+      "revId": "385a42cb16efa8130ed0a9645d7737030b85f23b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b54e0ede_2d3d217b",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-10-28T10:25:01Z",
+      "side": 1,
+      "message": "Please use a table to replace the blanks.",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 8
+      },
+      "revId": "385a42cb16efa8130ed0a9645d7737030b85f23b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "060e49d0_7fd85f4b",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-10-28T10:25:01Z",
+      "side": 1,
+      "message": "Please align with 80 columns.",
+      "range": {
+        "startLine": 32,
+        "startChar": 78,
+        "endLine": 32,
+        "endChar": 91
+      },
+      "revId": "385a42cb16efa8130ed0a9645d7737030b85f23b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb48f9a0_ec437425",
+        "filename": "secure_fw/core/tfm_core_svcalls_func.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-10-28T10:25:01Z",
+      "side": 1,
+      "message": "Please align with 80 columns.",
+      "range": {
+        "startLine": 23,
+        "startChar": 63,
+        "endLine": 23,
+        "endChar": 96
+      },
+      "revId": "385a42cb16efa8130ed0a9645d7737030b85f23b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
