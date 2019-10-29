@@ -22,6 +22,30 @@
       "revId": "41d72e4e11eabc8d118bf751b4b21a76dd8fb71e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24faac93_33135491",
+        "filename": "test/suites/its/secure/psa_its_s_interface_testsuite.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000213
+      },
+      "writtenOn": "2019-10-29T10:00:56Z",
+      "side": 1,
+      "message": "I have aligned with respect to \"TFM_ITS_TEST_2021\". And \"tfm_its_test_common_019\" is the last common test.\n\nIf it needs to follow a proper alignment, it would require name changes to \"tfm_its_test_2019\", \"tfm_its_test_2020\" and \"tfm_its_test_2021\"",
+      "parentUuid": "30a6472f_2011a8f8",
+      "range": {
+        "startLine": 62,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 49
+      },
+      "revId": "41d72e4e11eabc8d118bf751b4b21a76dd8fb71e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
