@@ -23,6 +23,10 @@
  */
 
 /*
+ * Git SHA of the original version: 4f0ea747c314547daa6b6299ccbd77ae4dee6758
+ */
+
+/*
  * Minimal configuration for using TLS in the bootloader
  *
  * - RSA signature verification
