@@ -1,9 +1,8 @@
 /*
  *  Minimal configuration for using TLS in the bootloader
  *
- *  Copyright (C) 2006-2015, ARM Limited, All Rights Reserved
+ *  Copyright (C) 2006-2019, Arm Limited. All rights reserved.
  *  Copyright (C) 2016, Linaro Ltd
- *  Copyright (c) 2019, Arm Limited.
  *
  *  SPDX-License-Identifier: Apache-2.0
  *
@@ -20,6 +19,10 @@
  *  limitations under the License.
  *
  *  This file is part of mbed TLS (https://tls.mbed.org)
+ */
+
+/*
+ * Git SHA of the original version: 4f0ea747c314547daa6b6299ccbd77ae4dee6758
  */
 
 /*
