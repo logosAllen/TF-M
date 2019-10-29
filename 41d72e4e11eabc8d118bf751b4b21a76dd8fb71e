@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "94f89ada_ae4221d0",
+        "filename": "test/suites/its/its_tests_common.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000213
+      },
+      "writtenOn": "2019-10-29T12:31:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57e02a68_37e4e36c",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 24
+      },
+      "revId": "41d72e4e11eabc8d118bf751b4b21a76dd8fb71e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15db12a0_774bcd56",
+        "filename": "test/suites/its/its_tests_common.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000213
+      },
+      "writtenOn": "2019-10-29T12:31:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20869aae_08c10e72",
+      "range": {
+        "startLine": 17,
+        "startChar": 25,
+        "endLine": 17,
+        "endChar": 33
+      },
+      "revId": "41d72e4e11eabc8d118bf751b4b21a76dd8fb71e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e50f14bb_a11753ef",
         "filename": "test/suites/its/its_tests_common.c",
         "patchSetId": 4
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4e5f57de_e05a4562",
+        "filename": "test/suites/its/its_tests_common.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1000213
+      },
+      "writtenOn": "2019-10-29T12:31:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e50f14bb_a11753ef",
+      "range": {
+        "startLine": 965,
+        "startChar": 10,
+        "endLine": 965,
+        "endChar": 18
+      },
+      "revId": "41d72e4e11eabc8d118bf751b4b21a76dd8fb71e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "14b5d258_692f46e7",
         "filename": "test/suites/its/its_tests_common.c",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2019-10-29T11:27:59Z",
       "side": 1,
       "message": "size_t",
+      "range": {
+        "startLine": 972,
+        "startChar": 8,
+        "endLine": 972,
+        "endChar": 16
+      },
+      "revId": "41d72e4e11eabc8d118bf751b4b21a76dd8fb71e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f9a447e_b5b685f2",
+        "filename": "test/suites/its/its_tests_common.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1000213
+      },
+      "writtenOn": "2019-10-29T12:31:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14b5d258_692f46e7",
       "range": {
         "startLine": 972,
         "startChar": 8,
@@ -153,6 +249,30 @@
       "side": 1,
       "message": "I think it\u0027s best to insert the new test as TFM_ITS_TEST_2019 and then shift the current tests up by 1, to keep the naming consistent between NS and S tests",
       "parentUuid": "24faac93_33135491",
+      "range": {
+        "startLine": 62,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 49
+      },
+      "revId": "41d72e4e11eabc8d118bf751b4b21a76dd8fb71e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a58a297_bba18556",
+        "filename": "test/suites/its/secure/psa_its_s_interface_testsuite.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000213
+      },
+      "writtenOn": "2019-10-29T12:31:35Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "c7ef12a3_271f3dad",
       "range": {
         "startLine": 62,
         "startChar": 6,
