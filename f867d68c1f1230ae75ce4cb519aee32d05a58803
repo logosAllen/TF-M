@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bba7e57d_42ab0a2d",
+        "filename": "platform/ext/target/psoc64_02/partition/region_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-10-30T16:05:26Z",
+      "side": 1,
+      "message": "This doesn\u0027t look right. The start address should still be 0x0801_0000 unless the NS_DATA_SHARED_SIZE is increased.\n\nLooks like it should look like this:\n * 0x0800_0000 Non-secure data (NS_DATA_SIZE, 767KB) \u003c--- size changed\n * 0x080B_FC00 Shared memory (NS_DATA_SHARED_SIZE, 1KB) \u003c---- start address changed\n * 0x080C_0000 Secure unprivileged data (S_UNPRIV_DATA_SIZE, 64KB)",
+      "range": {
+        "startLine": 78,
+        "startChar": 3,
+        "endLine": 78,
+        "endChar": 14
+      },
+      "revId": "f867d68c1f1230ae75ce4cb519aee32d05a58803",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
