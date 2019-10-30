@@ -142,16 +142,22 @@ def main():
     manifest_header_list = generate_manifestfilename(env)
     utilities = {}
     context = {}
+    mappings = {}
 
     with open(manifest_list_yaml_file_path) as manifest_list_yaml_file:
         # Read manifest list file, build database
         db = load_manifest_list(manifest_list_yaml_file)
+
+        mapping_file_path = os.path.join('tools', 'tfm_mapping_list.yaml')
+        mapping_file = open(mapping_file_path)
+        mappings = yaml.load(mapping_file)
 
         utilities['donotedit_warning']=donotedit_warning
         utilities['manifest_header_list']=manifest_header_list
 
         context['manifests'] = db
         context['utilities'] = utilities
+        context['mappings'] = mappings
 
     with open(os.path.join('tools', 'tfm_generated_file_list.yaml')) \
                                                     as file_list_yaml_file:

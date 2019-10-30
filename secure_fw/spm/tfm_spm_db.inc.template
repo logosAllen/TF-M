@@ -161,10 +161,22 @@ const struct spm_partition_static_data_t static_data_list[] =
     {% endif %}
     {{'{'}}
 #ifdef TFM_PSA_API
-    {% if manifest.manifest.psa_framework_version == 1.0 %}
-        .psa_framework_version = 0x0100,
-    {% else %}
-        .psa_framework_version = 0,
+    {% set ns = namespace(version_found=false) %}
+    {% for framework_version_list in mappings.framework_version_list %}
+        {% if framework_version_list.type == "value" %}
+            {% if manifest.manifest.psa_framework_version == framework_version_list.psa_framework_version %}
+        .psa_framework_version = {{"0x0%0x" | format(framework_version_list.mapping | int)}},
+                {% set ns.version_found = true %}
+            {% endif %}
+        {% else %}
+            {% if manifest.manifest.psa_framework_version == framework_version_list.psa_framework_version %}
+        .psa_framework_version = {{"0x0%0x" | format(framework_version_list.mapping | int)}},
+                {% set ns.version_found = true %}
+            {% endif %}
+        {% endif %}
+    {% endfor %}
+    {% if ns.version_found == false %}
+#error "Unsupported framework version '{{manifest.manifest.psa_framework_version}}' for partition '{{manifest.manifest.name}}'!"
     {% endif %}
 #endif /* defined(TFM_PSA_API) */
         .partition_id         = {{manifest.manifest.name}},

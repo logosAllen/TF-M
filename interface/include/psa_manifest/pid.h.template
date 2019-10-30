@@ -14,10 +14,17 @@
 extern "C" {
 #endif
 
-{% set ns = namespace(iterator_counter=0) %}
 {% for manifest in manifests %}
-#define {{"%-53s"|format(manifest.manifest.name)}} (TFM_SP_BASE + {{ns.iterator_counter}})
-    {% set ns.iterator_counter = ns.iterator_counter + 1 %}
+    {% set ns = namespace(found=false) %}
+    {% for pid_list in mappings.pid_list %}
+        {% if manifest.manifest.name == pid_list.name %}
+#define {{"%-53s"|format(manifest.manifest.name)}} (TFM_SP_BASE + {{pid_list.id}})
+            {% set ns.found = true %}
+        {% endif %}
+    {% endfor %}
+    {% if ns.found != true %}
+#error "Cannot find pid for partition '{{manifest.manifest.name}}'!"
+    {% endif %}
 {% endfor %}
 
 #define {{"%-53s"|format("TFM_MAX_USER_PARTITIONS")}} ({{manifests | length()}})
