@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2affa3ba_f9dd0fb3",
+        "filename": "platform/include/tfm_plat_ns.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-01T08:50:11Z",
+      "side": 1,
+      "message": "Do we really need this here? It may be RTOS/platform specific to define the printf callbacks.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 6
+      },
+      "revId": "d3b924a4af6d6dfb8054a764a0c72e9bd76daf6c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2fdda86_aac27cb7",
+        "filename": "platform/include/tfm_plat_ns.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-01T08:50:11Z",
+      "side": 1,
+      "message": "In my very own opinion, it could be more flexible to declare tfm_ns_platform_init() here and implement a weak one in main_ns.c.\n\nIt is likely that HW init sequence varies in diverse RTOS. It may be more flexible to let RTOS to fill the weak implementation.",
+      "revId": "d3b924a4af6d6dfb8054a764a0c72e9bd76daf6c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
