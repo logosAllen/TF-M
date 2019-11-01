@@ -79,10 +79,12 @@ string(APPEND CC312_C_FLAGS   " -I ${CC312_INSTALL_DIR}/include")
 
 string(APPEND MBEDCRYPTO_C_FLAGS " -I ${PLATFORM_DIR}/common/cc312")
 string(APPEND MBEDCRYPTO_C_FLAGS " -DMBEDTLS_ECDH_LEGACY_CONTEXT")
+string(APPEND MBEDCRYPTO_C_FLAGS " -DCC_IOT")
 
 string(APPEND CC312_C_FLAGS " -DMBEDTLS_CONFIG_FILE=\'\\\\\\\"${MBEDTLS_CONFIG_FILE}\\\\\\\"\'")
 string(APPEND CC312_C_FLAGS " -I ${MBEDTLS_CONFIG_PATH}")
 string(APPEND CC312_C_FLAGS " -I ${PLATFORM_DIR}/common/cc312")
+string(APPEND CC312_C_FLAGS " -DCC_IOT")
 
 #need to include platform specific registers, but the platform cmake file
 #doesn't know CC312_SOURCE_DIR so it gets set here instead.
