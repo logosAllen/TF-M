@@ -230,15 +230,10 @@ if (CRYPTO_HW_ACCELERATOR_OTP_STATE STREQUAL "PROVISIONING")
     add_definitions("-DCRYPTO_HW_ACCELERATOR_OTP_PROVISIONING")
     add_definitions("-DCRYPTO_HW_ACCELERATOR_HEADER=\"cc312_provisioning.h\"")
 
-    #Get the hash of public key from OTP
     add_definitions("-DCC_IOT")
-    embedded_include_directories(PATH "${CC312_SOURCE_DIR}/host/src/cc_mng" ABSOLUTE)
-    embedded_include_directories(PATH "${CC312_SOURCE_DIR}/host/src/hal" ABSOLUTE)
-    embedded_include_directories(PATH "${CC312_SOURCE_DIR}/shared/hw/include" ABSOLUTE)
-    embedded_include_directories(PATH "${CC312_SOURCE_DIR}/shared/include" ABSOLUTE)
-    embedded_include_directories(PATH "${CC312_SOURCE_DIR}/shared/include/proj/cc3x" ABSOLUTE)
-    embedded_include_directories(PATH "${CC312_SOURCE_DIR}/host/src/cc3x_productionlib/cmpu" ABSOLUTE)
-    embedded_include_directories(PATH "${CC312_SOURCE_DIR}/host/src/cc3x_productionlib/common" ABSOLUTE)
+    #Everything in tfm_s links against the crypto CC312
+    embedded_include_directories(PATH "${CMAKE_CURRENT_BINARY_DIR}/services/crypto/cryptocell/install/include" ABSOLUTE)
+    embedded_include_directories(PATH "${PLATFORM_DIR}/common/cc312/" ABSOLUTE)
 elseif (CRYPTO_HW_ACCELERATOR_OTP_STATE STREQUAL "ENABLED")
     set(CRYPTO_HW_ACCELERATOR ON)
     set(CRYPTO_HW_ACCELERATOR ON PARENT_SCOPE)
