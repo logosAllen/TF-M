@@ -228,6 +228,10 @@ if (CRYPTO_HW_ACCELERATOR_OTP_STATE STREQUAL "PROVISIONING")
 
     get_filename_component(CC312_SOURCE_DIR "${PLATFORM_DIR}/../../lib/ext/cryptocell-312-runtime" ABSOLUTE)
     add_definitions("-DCRYPTO_HW_ACCELERATOR_OTP_PROVISIONING")
+
+    add_definitions("-DCC_IOT")
+    embedded_include_directories(PATH "${CMAKE_CURRENT_BINARY_DIR}/services/crypto/cryptocell/install/include" ABSOLUTE)
+    embedded_include_directories(PATH "${PLATFORM_DIR}/common/cc312/" ABSOLUTE)
 elseif (CRYPTO_HW_ACCELERATOR_OTP_STATE STREQUAL "ENABLED")
     set(CRYPTO_HW_ACCELERATOR ON)
     set(CRYPTO_HW_ACCELERATOR ON PARENT_SCOPE)
