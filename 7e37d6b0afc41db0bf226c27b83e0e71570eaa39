@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "beda111f_e46fd3eb",
+        "filename": "interface/include/psa/initial_attestation.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-04T15:07:37Z",
+      "side": 0,
+      "message": "Please check the token_main_alt() function and update its return value documentation in attest_token_test.c where this function is used. Please also check how the token_main_alt() function\u0027s return value is handled throughout the project.",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 28
+      },
+      "revId": "7e37d6b0afc41db0bf226c27b83e0e71570eaa39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}

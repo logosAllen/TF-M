@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3bbe3428_ff50fe9f",
+        "filename": "secure_fw/services/initial_attestation/attestation_key.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-04T15:07:37Z",
+      "side": 1,
+      "message": "This include can be removed.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 36
+      },
+      "revId": "f11d338e09712b4c5eb54b1db84a23f69b53cd87",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8231ac9a_be94bc8c",
+        "filename": "test/suites/attestation/attest_public_key.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-04T15:07:37Z",
+      "side": 1,
+      "message": "This include can be removed.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 35
+      },
+      "revId": "f11d338e09712b4c5eb54b1db84a23f69b53cd87",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
