@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d472f00_5b23d95c",
+        "filename": "interface/include/psa/initial_attestation.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-04T16:02:13Z",
+      "side": 1,
+      "message": "(0x400)",
+      "range": {
+        "startLine": 49,
+        "startChar": 42,
+        "endLine": 49,
+        "endChar": 47
+      },
+      "revId": "64501d9e233c05e27e716ee1c7fab3400a35e259",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ec5b78ea_27b987a7",
+        "filename": "interface/include/psa/initial_attestation.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-04T16:02:13Z",
+      "side": 1,
+      "message": "token_buf",
+      "range": {
+        "startLine": 172,
+        "startChar": 18,
+        "endLine": 172,
+        "endChar": 23
+      },
+      "revId": "64501d9e233c05e27e716ee1c7fab3400a35e259",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d870c77_a000392a",
+        "filename": "interface/include/psa/initial_attestation.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-04T16:02:13Z",
+      "side": 1,
+      "message": "\"bytes.\" (+full stop)",
+      "range": {
+        "startLine": 176,
+        "startChar": 34,
+        "endLine": 176,
+        "endChar": 39
+      },
+      "revId": "64501d9e233c05e27e716ee1c7fab3400a35e259",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68a2b9e5_a1c03161",
+        "filename": "interface/src/tfm_initial_attestation_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-04T16:02:13Z",
+      "side": 1,
+      "message": "sizeof(token_size) or sizeof(size_t)",
+      "range": {
+        "startLine": 52,
+        "startChar": 21,
+        "endLine": 52,
+        "endChar": 37
+      },
+      "revId": "64501d9e233c05e27e716ee1c7fab3400a35e259",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7900d85e_4e44afde",
+        "filename": "test/suites/attestation/attestation_tests_common.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-04T16:02:13Z",
+      "side": 1,
+      "message": "Thanks for fixing this.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 51
+      },
+      "revId": "64501d9e233c05e27e716ee1c7fab3400a35e259",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
