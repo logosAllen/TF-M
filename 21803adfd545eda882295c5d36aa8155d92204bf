@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e45ccf33_93a56021",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-05T08:54:41Z",
+      "side": 1,
+      "message": "just remove this then it fit to single line comment",
+      "range": {
+        "startLine": 998,
+        "startChar": 11,
+        "endLine": 998,
+        "endChar": 22
+      },
+      "revId": "21803adfd545eda882295c5d36aa8155d92204bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f84c133_e8ef3e53",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-05T08:54:41Z",
+      "side": 1,
+      "message": "Cast it explicit to void to indicate that ignoring of return value is deliberate and to avoid warning from static code analyser:\n(void)attest_unregister_initial_attestation_key();",
+      "revId": "21803adfd545eda882295c5d36aa8155d92204bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3835684c_15328697",
+        "filename": "secure_fw/services/initial_attestation/attestation_key.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-05T08:54:41Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 2
+      },
+      "revId": "21803adfd545eda882295c5d36aa8155d92204bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb831362_1ee9c6dc",
+        "filename": "secure_fw/services/initial_attestation/attestation_key.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-05T08:54:41Z",
+      "side": 1,
+      "message": "/*",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 2
+      },
+      "revId": "21803adfd545eda882295c5d36aa8155d92204bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a137e73_4357dfb8",
+        "filename": "secure_fw/services/initial_attestation/attestation_key.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-05T08:54:41Z",
+      "side": 1,
+      "message": "typo: attestaion-\u003eattestation",
+      "revId": "21803adfd545eda882295c5d36aa8155d92204bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
