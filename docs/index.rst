@@ -17,42 +17,12 @@ Trusted Firmware-M Documentation
     :hidden:
 
     Home<self>
-    docs/lic
-    docs/dco
-    docs/maintainers
+    docs/about/index
+    docs/design_documents/index
+    docs/user_guides/index
+    docs/processes/index
     docs/glossary
-    docs/contributing
-    docs/user_guides/tfm_sw_requirement
-    docs/user_guides/tfm_build_instruction
-    docs/user_guides/tfm_user_guide
-    docs/user_guides/tfm_integration_guide
-    docs/coding_guide
-
-.. toctree::
-    :maxdepth: 2
-    :caption: Guides Contd
-    :hidden:
-
-    docs/user_guides/os_migration_guide_armv8m
-    docs/user_guides/tfm_ns_client_identification
-    docs/user_guides/tfm_secure_boot
-    docs/user_guides/tfm_secure_irq_handling
-
-.. toctree::
-    :caption: Processes
-    :maxdepth: 2
-    :glob:
-    :hidden:
-
-    docs/processes/**
-
-.. toctree::
-    :caption: Secure services
-    :maxdepth: 2
-    :glob:
-    :hidden:
-
-    docs/user_guides/services/*
+    docs/lic
 
 .. toctree::
     :caption: Components
@@ -69,30 +39,6 @@ Trusted Firmware-M Documentation
     :hidden:
 
     platform/**
-
-.. toctree::
-    :caption: Design documents
-    :maxdepth: 2
-    :glob:
-    :hidden:
-
-    @ACCEPTED_DD_LIST@
-
-.. toctree::
-    :caption: Draft design documents
-    :maxdepth: 2
-    :glob:
-    :hidden:
-
-    @DRAFT_DD_LIST@
-
-.. toctree::
-    :caption: Rejected design documents
-    :maxdepth: 2
-    :glob:
-    :hidden:
-
-    @REJECTED_DD_LIST@
 
 .. toctree::
     :caption: Tools
@@ -123,7 +69,7 @@ License
 #######
 The software is provided under a BSD-3-Clause :doc:`License <docs/lic>`.
 Contributions to this project are accepted under the same license with developer
-sign-off as described in the :doc:`Contributing Guidelines </docs/contributing>`.
+sign-off as described in the :doc:`Contributing Guidelines </docs/processes/contributing>`.
 
 This project contains code from other projects as listed below. The code from
 external projects is limited to ``app`` and ``platform`` folders.
@@ -224,7 +170,7 @@ To port TF-M to a another system or OS, follow the
 
 Please also see the :doc:`glossary </docs/glossary>` of terms used in the project.
 
-:doc:`Contributing Guidelines </docs/contributing>` contains guidance on how to
+:doc:`Contributing Guidelines </docs/processes/contributing>` contains guidance on how to
 contribute to this project.
 
 Further documents can be found in the ``docs`` folder.
