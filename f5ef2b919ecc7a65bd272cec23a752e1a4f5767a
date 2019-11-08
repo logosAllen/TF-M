@@ -308,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "b4be9267_ef0b2a93",
+        "filename": "secure_fw/lib/sprt/tfm_libsprt_c_memmove.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-11-08T02:36:08Z",
+      "side": 1,
+      "message": "remoted",
+      "parentUuid": "12b96685_8dc4f190",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 21
+      },
+      "revId": "f5ef2b919ecc7a65bd272cec23a752e1a4f5767a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1cf6fb4_81ff7f03",
         "filename": "secure_fw/lib/sprt/tfm_libsprt_c_memmove.c",
         "patchSetId": 1
@@ -331,6 +355,30 @@
     },
     {
       "key": {
+        "uuid": "8afba4df_2e4da609",
+        "filename": "secure_fw/lib/sprt/tfm_libsprt_c_memmove.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-11-08T02:36:08Z",
+      "side": 1,
+      "message": "use a macro definition instead.",
+      "parentUuid": "e1cf6fb4_81ff7f03",
+      "range": {
+        "startLine": 38,
+        "startChar": 64,
+        "endLine": 38,
+        "endChar": 67
+      },
+      "revId": "f5ef2b919ecc7a65bd272cec23a752e1a4f5767a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8769d2c2_964503fc",
         "filename": "secure_fw/lib/sprt/tfm_libsprt_c_memmove.c",
         "patchSetId": 1
@@ -342,6 +390,30 @@
       "writtenOn": "2019-10-29T08:17:27Z",
       "side": 1,
       "message": "16bits seems half word in 32bits system I think.",
+      "range": {
+        "startLine": 43,
+        "startChar": 7,
+        "endLine": 43,
+        "endChar": 12
+      },
+      "revId": "f5ef2b919ecc7a65bd272cec23a752e1a4f5767a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9543677d_e08061b8",
+        "filename": "secure_fw/lib/sprt/tfm_libsprt_c_memmove.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-11-08T02:36:08Z",
+      "side": 1,
+      "message": "to avoid confusion, let\u0027s use double bytes to describe it.",
+      "parentUuid": "8769d2c2_964503fc",
       "range": {
         "startLine": 43,
         "startChar": 7,
