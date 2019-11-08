@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8103e9c_20864e00",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-11-08T01:49:02Z",
+      "side": 1,
+      "message": "Sorry for some confuse. The commit message should be in one line.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 12
+      },
+      "revId": "5076b561207634c23741b613286a866e6c5b6407",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5f62c759_5dea4386",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-11-08T01:49:02Z",
+      "side": 1,
+      "message": "The build error is caused by the quote. The type is should be ASCII. You need to change to \"-DPLATFORM_SVC_HANDLERS\u003dTrue\".",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 30
+      },
+      "revId": "5076b561207634c23741b613286a866e6c5b6407",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bede15b_a8fe0eed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-11-08T01:49:02Z",
+      "side": 1,
+      "message": "Please move the \"Change-ID\" in front of \"Signed-off-by\" to align with others.\nBy the way, the email should be included by \u003c\u003e, like this:\nSigned-off-by: Alan DeMars \u003cademars@ti.com\u003e",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 52
+      },
+      "revId": "5076b561207634c23741b613286a866e6c5b6407",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
