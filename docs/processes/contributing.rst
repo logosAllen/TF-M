@@ -3,7 +3,7 @@ Contributing
 
 Contributions to TF-M project need to follow the process below.
 
-``Note`` Please contact :doc:`/docs/maintainers` for any questions.
+``Note`` Please contact :doc:`/docs/about/maintainers` for any questions.
 
 -  Create an issue in http://issues.trustedfirmware.org
    to keep others informed about your ongoing work.
@@ -11,13 +11,13 @@ Contributions to TF-M project need to follow the process below.
    maintainers.
 -  Clone the TF-M code on your own machine from
    http://git.trustedfirmware.org/trusted-firmware-m.git
--  Follow the :doc:`Coding Guide </docs/coding_guide>` for the TF-M
+-  Follow the :doc:`Coding Guide </docs/about/coding_guide>` for the TF-M
    project.
 -  Make your changes in logical chunks to help reviewers.
 -  Update relevant documentation.
 -  Test your changes and add details to the commit description.
 -  Add the issue number and details to commit description as well.
--  The code is accepted under :doc:`DCO </docs/dco>`, Developer
+-  The code is accepted under :doc:`DCO </docs/about/dco>`, Developer
    Certificate of Origin, so you must add following fields to your commit
    description.::
 
