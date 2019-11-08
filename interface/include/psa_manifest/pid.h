@@ -14,20 +14,32 @@
 extern "C" {
 #endif
 
-#define TFM_SP_STORAGE                                        (TFM_SP_BASE + 0)
-#define TFM_SP_ITS                                            (TFM_SP_BASE + 1)
-#define TFM_SP_AUDIT_LOG                                      (TFM_SP_BASE + 2)
-#define TFM_SP_CRYPTO                                         (TFM_SP_BASE + 3)
-#define TFM_SP_PLATFORM                                       (TFM_SP_BASE + 4)
-#define TFM_SP_INITIAL_ATTESTATION                            (TFM_SP_BASE + 5)
-#define TFM_SP_CORE_TEST                                      (TFM_SP_BASE + 6)
-#define TFM_SP_CORE_TEST_2                                    (TFM_SP_BASE + 7)
-#define TFM_SP_SECURE_TEST_PARTITION                          (TFM_SP_BASE + 8)
-#define TFM_SP_IPC_SERVICE_TEST                               (TFM_SP_BASE + 9)
-#define TFM_SP_IPC_CLIENT_TEST                                (TFM_SP_BASE + 10)
-#define TFM_IRQ_TEST_1                                        (TFM_SP_BASE + 11)
+#define TFM_SP_STORAGE                                                 (256)
 
-#define TFM_MAX_USER_PARTITIONS                               (12)
+#define TFM_SP_ITS                                                     (257)
+
+#define TFM_SP_AUDIT_LOG                                               (258)
+
+#define TFM_SP_CRYPTO                                                  (259)
+
+#define TFM_SP_PLATFORM                                                (260)
+
+#define TFM_SP_INITIAL_ATTESTATION                                     (261)
+
+#define TFM_SP_CORE_TEST                                               (262)
+
+#define TFM_SP_CORE_TEST_2                                             (263)
+
+#define TFM_SP_SECURE_TEST_PARTITION                                   (264)
+
+#define TFM_SP_IPC_SERVICE_TEST                                        (265)
+
+#define TFM_SP_IPC_CLIENT_TEST                                         (266)
+
+#define TFM_IRQ_TEST_1                                                 (267)
+
+
+#define TFM_MAX_USER_PARTITIONS                                        (12)
 
 #ifdef __cplusplus
 }
