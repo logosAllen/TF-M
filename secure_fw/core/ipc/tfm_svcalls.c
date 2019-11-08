@@ -27,6 +27,7 @@
 #include "tfm_core_utils.h"
 #include "tfm_psa_client_call.h"
 #include "tfm_rpc.h"
+#include "tfm_internal.h"
 
 void tfm_irq_handler(uint32_t partition_id, psa_signal_t signal,
                      int32_t irq_line);
@@ -1001,6 +1002,9 @@ int32_t SVC_Handler_IPC(tfm_svc_number_t svc_num, uint32_t *ctx, uint32_t lr)
         break;
     case TFM_SVC_DISABLE_IRQ:
         tfm_svcall_disable_irq(ctx);
+        break;
+    case TFM_SVC_SPM_REQUEST:
+        tfm_core_spm_request_handler((const struct tfm_state_context_t *)ctx);
         break;
 
     default:

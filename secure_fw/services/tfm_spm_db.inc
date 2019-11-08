@@ -482,7 +482,7 @@ const struct spm_partition_static_data_t static_data_list[] =
 #ifdef TFM_PARTITION_PLATFORM
     {
         .partition_id         = TFM_SP_PLATFORM_ID,
-        .partition_flags      = 0
+        .partition_flags      = SPM_PART_FLAG_IPC
                               | SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_APP_ROT
                               ,
         .partition_priority   = TFM_PRIORITY(NORMAL),
