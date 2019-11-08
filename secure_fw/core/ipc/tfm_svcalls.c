@@ -146,10 +146,6 @@ void tfm_svcall_psa_close(uint32_t *args, int32_t ns_caller)
 
     TFM_ASSERT(args != NULL);
     handle = args[0];
-    /* It will have no effect if called with the NULL handle */
-    if (handle == PSA_NULL_HANDLE) {
-        return;
-    }
 
     return tfm_psa_close(handle, ns_caller);
 }
@@ -279,7 +275,7 @@ static psa_status_t tfm_svcall_psa_get(uint32_t *args)
     }
 
     /*
-     * Get Rot service by signal from partition. It is a fatal error if geting
+     * Get Rot service by signal from partition. It is a fatal error if getting
      * failed which mean the input signal is not correspond to a RoT service.
      */
     service = tfm_spm_get_service_by_signal(partition, signal);
@@ -295,7 +291,7 @@ static psa_status_t tfm_svcall_psa_get(uint32_t *args)
     tfm_core_util_memcpy(msg, &tmp_msg->msg, sizeof(psa_msg_t));
 
     /*
-     * There may be mutiple messages for this RoT Service signal, do not clear
+     * There may be multiple messages for this RoT Service signal, do not clear
      * its mask until no remaining message.
      */
     if (tfm_msg_queue_is_empty(&service->msg_queue)) {
