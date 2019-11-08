@@ -15,6 +15,8 @@ extern "C" {
 #endif
 
 #ifdef TFM_PARTITION_PLATFORM
+#define PLATFORM_SP_SYSTEM_RESET_SIG                            (1U << ( 0 + 4))
+#define PLATFORM_SP_IOCTL_SIG                                   (1U << ( 1 + 4))
 
 #endif /* TFM_PARTITION_PLATFORM */
 #ifdef __cplusplus
