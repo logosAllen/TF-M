@@ -97,3 +97,41 @@ psa_initial_attest_get_token_size(uint32_t challenge_size,
 
     return (enum psa_attest_err_t)status;
 }
+
+__attribute__((section("SFN")))
+enum psa_attest_err_t
+tfm_initial_attest_get_public_key(uint8_t         *public_key,
+                                  size_t           key_buf_size,
+                                  size_t          *public_key_len,
+                                  psa_ecc_curve_t *public_key_curve)
+{
+    psa_status_t status;
+
+    psa_outvec out_vec[] = {
+        {.base = public_key,       .len = key_buf_size},
+        {.base = public_key_curve, .len = sizeof(psa_ecc_curve_t)}
+    };
+
+#ifdef TFM_PSA_API
+    psa_handle_t handle = PSA_NULL_HANDLE;
+
+    handle = psa_connect(TFM_ATTEST_GET_PUBLIC_KEY_SID,
+                         TFM_ATTEST_GET_PUBLIC_KEY_VERSION);
+    if (!PSA_HANDLE_IS_VALID(handle)) {
+        return PSA_HANDLE_TO_ERROR(handle);
+    }
+
+    status = psa_call(handle, PSA_IPC_CALL,
+                      NULL, 0,
+                      out_vec, IOVEC_LEN(out_vec));
+    psa_close(handle);
+#else
+    status = tfm_initial_attest_get_public_key_veneer(NULL, 0,
+                                                out_vec, IOVEC_LEN(out_vec));
+#endif
+    if (status == PSA_SUCCESS) {
+        *public_key_len = out_vec[0].len;
+    }
+
+    return (enum psa_attest_err_t)status;
+}

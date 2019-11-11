@@ -9,6 +9,7 @@
 #include "tfm_veneers.h"
 #include "tfm_ns_interface.h"
 #include "psa/client.h"
+#include "psa/crypto_types.h"
 #include "psa_manifest/sid.h"
 
 #define IOVEC_LEN(x) (sizeof(x)/sizeof(x[0]))
@@ -77,6 +78,38 @@ psa_initial_attest_get_token_size(uint32_t  challenge_size,
 
     if (status < PSA_SUCCESS) {
         return PSA_ATTEST_ERR_GENERAL;
+    }
+
+    return (enum psa_attest_err_t)status;
+}
+
+enum psa_attest_err_t
+tfm_initial_attest_get_public_key(uint8_t         *public_key,
+                                  size_t           key_buf_size,
+                                  size_t          *public_key_len,
+                                  psa_ecc_curve_t *public_key_curve)
+{
+    psa_handle_t handle = PSA_NULL_HANDLE;
+    psa_status_t status;
+
+    psa_outvec out_vec[] = {
+        {.base = public_key,       .len = key_buf_size},
+        {.base = public_key_curve, .len = sizeof(psa_ecc_curve_t)}
+    };
+
+    handle = psa_connect(TFM_ATTEST_GET_PUBLIC_KEY_SID,
+                         TFM_ATTEST_GET_PUBLIC_KEY_VERSION);
+    if (!PSA_HANDLE_IS_VALID(handle)) {
+        return PSA_HANDLE_TO_ERROR(handle);
+    }
+
+    status = psa_call(handle, PSA_IPC_CALL,
+                      NULL, 0,
+                      out_vec, IOVEC_LEN(out_vec));
+    psa_close(handle);
+
+    if (status == PSA_SUCCESS) {
+        *public_key_len = out_vec[0].len;
     }
 
     return (enum psa_attest_err_t)status;
