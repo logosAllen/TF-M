@@ -7,6 +7,7 @@
 
 #include <string.h>
 #include "psa/initial_attestation.h"
+#include "psa/crypto_types.h"
 #include "attestation.h"
 
 #ifdef TFM_PSA_API
@@ -14,6 +15,7 @@
 #include "tfm_client.h"
 #include "psa/service.h"
 #include "region_defs.h"
+#include "tfm_plat_crypto_keys.h"
 
 #define IOVEC_LEN(x) (sizeof(x)/sizeof(x[0]))
 
@@ -97,6 +99,36 @@ static enum psa_attest_err_t psa_attest_get_token_size(const psa_msg_t *msg)
     return status;
 }
 
+static enum psa_attest_err_t tfm_attest_get_public_key(const psa_msg_t *msg)
+{
+    enum psa_attest_err_t status = PSA_ATTEST_ERR_SUCCESS;
+    uint8_t key_buf[ECC_P_256_KEY_SIZE];
+    psa_ecc_curve_t curve_type;
+
+    psa_outvec out_vec[] = {
+        {.base = key_buf,     .len = msg->out_size[0]},
+        {.base = &curve_type, .len = msg->out_size[1]}
+    };
+
+    if (msg->out_size[0] == 0 ||
+        msg->out_size[1] != sizeof(psa_ecc_curve_t)) {
+        return PSA_ERROR_PROGRAMMER_ERROR;
+    }
+
+    /* Store the client ID here for later use in service. */
+    g_attest_caller_id = msg->client_id;
+
+    status = initial_attest_get_public_key(NULL, 0,
+                                           out_vec, IOVEC_LEN(out_vec));
+
+    if (status == PSA_ATTEST_ERR_SUCCESS) {
+        psa_write(msg->handle, 0, out_vec[0].base, out_vec[0].len);
+        psa_write(msg->handle, 1, out_vec[1].base, out_vec[1].len);
+    }
+
+    return status;
+}
+
 /*
  * Fixme: Temporarily implement abort as infinite loop,
  * will replace it later.
@@ -151,6 +183,9 @@ enum psa_attest_err_t attest_partition_init(void)
         } else if (signals & PSA_ATTEST_GET_TOKEN_SIZE_SIG) {
             attest_signal_handle(PSA_ATTEST_GET_TOKEN_SIZE_SIG,
                                  psa_attest_get_token_size);
+        } else if (signals & TFM_ATTEST_GET_PUBLIC_KEY_SIG) {
+            attest_signal_handle(TFM_ATTEST_GET_PUBLIC_KEY_SIG,
+                                 tfm_attest_get_public_key);
         } else {
             tfm_abort();
         }
