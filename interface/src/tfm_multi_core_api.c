@@ -30,3 +30,13 @@ int tfm_ns_wait_for_s_cpu_ready(void)
 {
     return tfm_platform_ns_wait_for_s_cpu_ready();
 }
+
+uint32_t tfm_ns_multi_core_lock_acquire(void)
+{
+    return os_wrapper_mutex_acquire(ns_lock_handle, OS_WRAPPER_WAIT_FOREVER);
+}
+
+uint32_t tfm_ns_multi_core_lock_release(void)
+{
+    return os_wrapper_mutex_release(ns_lock_handle);
+}
