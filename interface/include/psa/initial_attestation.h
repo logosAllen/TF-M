@@ -17,6 +17,8 @@
 
 #include <limits.h>
 #include <stdint.h>
+#include <stddef.h>
+#include "psa/crypto.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -216,6 +218,27 @@ psa_initial_attest_get_token(const uint8_t *challenge_obj,
 enum psa_attest_err_t
 psa_initial_attest_get_token_size(uint32_t  challenge_size,
                                   uint32_t *token_size);
+
+/**
+ * \brief Get the initial attestation public key.
+ *
+ * \param[out]  public_key        Pointer to the buffer where the public key
+ *                                will be stored.
+ * \param[in]   key_buf_size      Size of allocated buffer for key, in bytes.
+ * \param[out]  public_key_len    Size of public key in bytes.
+ * \param[out]  public_key_curve  Type of the curve that is used in
+ *                                the public key.
+ *
+ * \note Currently only the provisioning of 256-bit elliptic curve public keys
+ *       is supported.
+ *
+ * \return Returns error code as specified in \ref psa_attest_err_t
+ */
+enum psa_attest_err_t
+tfm_initial_attest_get_public_key(uint8_t         *public_key,
+                                  size_t           key_buf_size,
+                                  size_t          *public_key_len,
+                                  psa_ecc_curve_t *public_key_curve);
 
 #ifdef __cplusplus
 }
