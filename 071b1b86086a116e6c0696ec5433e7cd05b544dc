@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59307a0c_20b00c0c",
+        "filename": "interface/include/tfm_multi_core_api.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-11-11T05:42:42Z",
+      "side": 1,
+      "message": "Nibs: it is better to align with others in this file.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 47
+      },
+      "revId": "071b1b86086a116e6c0696ec5433e7cd05b544dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cd60c42c_31ad0a9f",
+        "filename": "interface/src/tfm_multi_core_api.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-11-11T05:42:42Z",
+      "side": 1,
+      "message": "It looks like returning the result to the caller directly. So this is why the return type is \"uint32_t\".\nWhat about changing the return type to \"int32_t\", and change OS_ to TFM_ return status. So that those core APIs are the same type.",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 35
+      },
+      "revId": "071b1b86086a116e6c0696ec5433e7cd05b544dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
