@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "377e5287_e7188ae9",
+        "filename": "interface/src/tfm_platform_ipc_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000213
+      },
+      "writtenOn": "2019-11-12T16:17:59Z",
+      "side": 1,
+      "message": "Would it be good to reset this structure before use?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 31
+      },
+      "revId": "b2499b25e915e407c36461524ef9146ab09b83dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e933e1b5_3f0384f9",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000213
+      },
+      "writtenOn": "2019-11-12T16:17:59Z",
+      "side": 1,
+      "message": "Are we expecting more cases here? I see only one tfm_spm_request_type_t in tfm_spm_services_api.h",
+      "revId": "b2499b25e915e407c36461524ef9146ab09b83dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be3d07dd_dd9989a3",
+        "filename": "secure_fw/services/platform/platform_sp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000213
+      },
+      "writtenOn": "2019-11-12T16:17:59Z",
+      "side": 1,
+      "message": "Reset the buffers, please.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 46
+      },
+      "revId": "b2499b25e915e407c36461524ef9146ab09b83dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da1412cd_3a6129ec",
+        "filename": "secure_fw/services/platform/platform_sp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000213
+      },
+      "writtenOn": "2019-11-12T16:17:59Z",
+      "side": 1,
+      "message": "Is it implementation pending in the near future?",
+      "revId": "b2499b25e915e407c36461524ef9146ab09b83dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e193a13d_b871a7b1",
+        "filename": "secure_fw/services/platform/platform_sp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000213
+      },
+      "writtenOn": "2019-11-12T16:17:59Z",
+      "side": 1,
+      "message": "Is this to be called if #ifdef TFM_PSA_API is not enabled?",
+      "revId": "b2499b25e915e407c36461524ef9146ab09b83dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32b45068_7c03aec0",
+        "filename": "secure_fw/services/platform/platform_sp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000213
+      },
+      "writtenOn": "2019-11-12T16:17:59Z",
+      "side": 1,
+      "message": "Same as above",
+      "revId": "b2499b25e915e407c36461524ef9146ab09b83dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
