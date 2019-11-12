@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "42247c04_6422475e",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-11-12T17:50:09Z",
+      "side": 1,
+      "message": "One of the options is to move stdio_init in bl2_platform_init, so the platform can initialize uart earlier, and start printing messages as soon as possible.",
+      "parentUuid": "d4f00643_f1a5bd69",
+      "revId": "f165f2cfdb8cb5dbd1e0370c02c05fb00c7e8d2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8e8f74b9_5297423a",
         "filename": "bl2/ext/mcuboot/bl2_main.c",
         "patchSetId": 2
