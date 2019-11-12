@@ -11,7 +11,7 @@
 include("Common/MultiCore")
 
 # Select configuration of multi-core topology
-enable_multi_core_topology_config()
+enable_multi_core_topology_config(OFF)
 
 set(TFM_NS_CLIENT_IDENTIFICATION OFF)
 
