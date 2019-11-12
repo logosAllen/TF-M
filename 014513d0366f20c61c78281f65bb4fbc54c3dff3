@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7d7bc335_1adcc85a",
+        "filename": "configs/ConfigCoreIPC.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000286
+      },
+      "writtenOn": "2019-11-12T11:59:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c01f3d48_b1a12905",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 4
+      },
+      "revId": "014513d0366f20c61c78281f65bb4fbc54c3dff3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "999ad35c_66145d53",
         "filename": "platform/ext/target/musca_s1/CMSIS_Driver/Driver_Flash_MRAM.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-11-12T11:26:24Z",
       "side": 1,
       "message": "This comment doesn\u0027t seem to belong here",
+      "range": {
+        "startLine": 40,
+        "startChar": 45,
+        "endLine": 40,
+        "endChar": 49
+      },
+      "revId": "014513d0366f20c61c78281f65bb4fbc54c3dff3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15f0c502_0a0e6468",
+        "filename": "platform/ext/target/musca_s1/CMSIS_Driver/Driver_Flash_MRAM.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000286
+      },
+      "writtenOn": "2019-11-12T11:59:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "999ad35c_66145d53",
       "range": {
         "startLine": 40,
         "startChar": 45,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e29e60f4_f9498ce2",
+        "filename": "platform/ext/target/musca_s1/CMSIS_Driver/Driver_Flash_MRAM.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000286
+      },
+      "writtenOn": "2019-11-12T11:59:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c34780d_e602dae5",
+      "range": {
+        "startLine": 189,
+        "startChar": 42,
+        "endLine": 189,
+        "endChar": 46
+      },
+      "revId": "014513d0366f20c61c78281f65bb4fbc54c3dff3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab5533c4_54bf68fa",
         "filename": "platform/ext/target/musca_s1/partition/flash_layout.h",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2019-11-12T11:26:24Z",
       "side": 1,
       "message": "is this MRAM?",
+      "range": {
+        "startLine": 20,
+        "startChar": 47,
+        "endLine": 20,
+        "endChar": 53
+      },
+      "revId": "014513d0366f20c61c78281f65bb4fbc54c3dff3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73513487_c07327cf",
+        "filename": "platform/ext/target/musca_s1/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000286
+      },
+      "writtenOn": "2019-11-12T11:59:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab5533c4_54bf68fa",
       "range": {
         "startLine": 20,
         "startChar": 47,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "c02c6132_c17da571",
+        "filename": "platform/ext/target/musca_s1/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000286
+      },
+      "writtenOn": "2019-11-12T11:59:09Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "82c39b73_9a9d724d",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 52
+      },
+      "revId": "014513d0366f20c61c78281f65bb4fbc54c3dff3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a9427e4_fd472384",
         "filename": "platform/ext/target/musca_s1/partition/region_defs.h",
         "patchSetId": 1
@@ -128,6 +248,30 @@
       "writtenOn": "2019-11-12T11:26:24Z",
       "side": 1,
       "message": "Is this number correct?",
+      "range": {
+        "startLine": 40,
+        "startChar": 22,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "014513d0366f20c61c78281f65bb4fbc54c3dff3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "186b6b65_0680bc94",
+        "filename": "platform/ext/target/musca_s1/partition/region_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000286
+      },
+      "writtenOn": "2019-11-12T11:59:09Z",
+      "side": 1,
+      "message": "Changed to 4KB",
+      "parentUuid": "5a9427e4_fd472384",
       "range": {
         "startLine": 40,
         "startChar": 22,
