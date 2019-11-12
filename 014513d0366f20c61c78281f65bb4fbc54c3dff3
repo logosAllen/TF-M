@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ce6a6b6f_2909c746",
+        "filename": "platform/ext/target/musca_s1/CMSIS_Driver/Config/cmsis_driver_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000286
+      },
+      "writtenOn": "2019-11-12T13:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60e2b795_14279ee5",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 46
+      },
+      "revId": "014513d0366f20c61c78281f65bb4fbc54c3dff3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "999ad35c_66145d53",
         "filename": "platform/ext/target/musca_s1/CMSIS_Driver/Driver_Flash_MRAM.c",
         "patchSetId": 1
