@@ -111,7 +111,7 @@ psa_status_t tfm_psa_call(psa_handle_t handle, int32_t type,
     psa_outvec outvecs[PSA_MAX_IOVEC];
     struct tfm_spm_service_t *service;
     struct tfm_msg_body_t *msg;
-    int i;
+    int i, j;
 
     /* It is a fatal error if in_len + out_len > PSA_MAX_IOVEC. */
     if ((in_num > PSA_MAX_IOVEC) ||
@@ -136,6 +136,25 @@ psa_status_t tfm_psa_call(psa_handle_t handle, int32_t type,
         TFM_MEMORY_ACCESS_RO, privileged) != IPC_SUCCESS) {
         tfm_panic();
     }
+
+    /*
+     * Clients must never overlap input parameters because of the risk of a
+     * double-fetch inconsistency.
+     */
+    if (in_num > 1) {
+        for (i = 0; i < in_num - 1; i++) {
+            if (inptr[i].len != 0) {
+                for (j = i+1; j < in_num; j++) {
+                    if (inptr[j].len != 0 &&
+                        !(inptr[j].base + inptr[j].len <= inptr[i].base ||
+                        inptr[j].base >= inptr[i].base + inptr[i].len)) {
+                            tfm_panic();
+                    }
+                }
+            }
+        }
+    }
+
     /*
      * Read client outvecs from the wrap output vector and will update the
      * actual length later. It is a fatal error if the memory reference for
