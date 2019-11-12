@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "850cc3fb_c95159e9",
+        "filename": "platform/include/tfm_plat_ns.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-11-12T21:20:06Z",
+      "side": 1,
+      "message": "Currently all this redirect-related code is in app/main_ns.c. Moving it to here cleaned the main_ns.c file, and allowed to get rid of bringing in NS_DRIVER_STDIO details in main_ns.c.\nMoving the weak implementation to main_ns.c per your comment below makes these changes obsolete.",
+      "parentUuid": "2affa3ba_f9dd0fb3",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 6
+      },
+      "revId": "d3b924a4af6d6dfb8054a764a0c72e9bd76daf6c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b2fdda86_aac27cb7",
         "filename": "platform/include/tfm_plat_ns.h",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "d3b924a4af6d6dfb8054a764a0c72e9bd76daf6c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7f37079_4a81536e",
+        "filename": "platform/include/tfm_plat_ns.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-11-12T21:20:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b2fdda86_aac27cb7",
+      "revId": "d3b924a4af6d6dfb8054a764a0c72e9bd76daf6c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
