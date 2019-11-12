@@ -10,8 +10,15 @@ cmake_minimum_required(VERSION 3.7)
 
 # Platform specific cmake script calls this function to select and enable
 # building configuration in mulit-core scenario
-function(enable_multi_core_topology_config)
+# Argument MULTI_CLIENT_CALL_ENABLE set it to ON if multiple outstanding NS PSA
+# Client calls feature is supported and required on the platform. Otherwise, the
+# feature is disabled.
+function(enable_multi_core_topology_config MULTI_CLIENT_CALL_ENABLE)
 	set(TFM_MULTI_CORE_TOPOLOGY ON PARENT_SCOPE)
+
+	if (MULTI_CLIENT_CALL_ENABLE)
+		add_definitions(-DTFM_MULTI_CORE_MULTI_CLIENT_CALL=1)
+	endif ()
 endfunction(enable_multi_core_topology_config)
 
 # Platform specific cmake script calls this function to set secure core cpu type
