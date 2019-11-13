@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0476818_73d7c666",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-13T06:21:35Z",
+      "side": 1,
+      "message": "Really sorry for the nitpicking. :) The platform folders actually sit under platform/ext/target/\u003cplatform\u003e.\nI also believe that most of developers know where their platform drivers are. So I wonder if we can just remove this line. :)",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 74
+      },
+      "revId": "eda22d21fa09d2de1916760ddc193ad35ef0972c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
