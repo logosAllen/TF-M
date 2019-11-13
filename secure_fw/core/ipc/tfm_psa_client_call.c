@@ -224,6 +224,14 @@ void tfm_psa_close(psa_handle_t handle, int32_t ns_caller)
         tfm_panic();
     }
 
+    /*
+     * It is a fatal error if the connection is currently handling a request.
+     */
+    if(((struct tfm_conn_handle_t *)handle)->handle_status ==
+                                                     TFM_HANDLE_STATUS_ACTIVE) {
+        tfm_panic();
+    }
+
     /* No input or output needed for close message */
     tfm_spm_fill_msg(msg, service, handle, PSA_IPC_DISCONNECT, ns_caller,
                      NULL, 0, NULL, 0, NULL);

@@ -48,6 +48,9 @@ enum spm_err_t {
 #define SPM_PART_FLAG_PSA_ROT 0x02
 #define SPM_PART_FLAG_IPC     0x04
 
+#define TFM_HANDLE_STATUS_IDLE          0
+#define TFM_HANDLE_STATUS_ACTIVE        1
+
 #ifndef TFM_PSA_API
 /**
  * \brief Holds the iovec parameters that are passed to a service
@@ -118,6 +121,13 @@ struct tfm_conn_handle_t {
     struct tfm_msg_body_t internal_msg; /* Internal message for message queue */
     struct tfm_spm_service_t *service;  /* RoT service pointer               */
     struct tfm_list_node_t list;        /* list node                         */
+    uint32_t handle_status;             /*
+                                         * Record the status of the
+                                         * handle. There are two
+                                         * status:
+                                         * TFM_HANDLE_STATUS_ACTIVE and
+                                         * TFM_HANDLE_STATUS_IDLE
+                                         */
 };
 
 /* Service database defined by manifest */
