@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e4608950_ec2bff97",
+        "filename": "interface/src/tfm_platform_ipc_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-11-13T13:46:59Z",
+      "side": 1,
+      "message": "Good idea, Done.",
+      "parentUuid": "377e5287_e7188ae9",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 31
+      },
+      "revId": "b2499b25e915e407c36461524ef9146ab09b83dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e933e1b5_3f0384f9",
         "filename": "secure_fw/core/tfm_core.c",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2019-11-12T16:17:59Z",
       "side": 1,
       "message": "Are we expecting more cases here? I see only one tfm_spm_request_type_t in tfm_spm_services_api.h",
+      "revId": "b2499b25e915e407c36461524ef9146ab09b83dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19619d85_e0367f68",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-11-13T13:46:59Z",
+      "side": 1,
+      "message": "There is nothing else yet, but the idea of this function is to handle different requests. If we decide to add some more, it will come handy that the infrastructure is already there.",
+      "parentUuid": "e933e1b5_3f0384f9",
       "revId": "b2499b25e915e407c36461524ef9146ab09b83dc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "af728db2_a190ade0",
+        "filename": "secure_fw/services/platform/platform_sp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-11-13T13:46:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be3d07dd_dd9989a3",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 46
+      },
+      "revId": "b2499b25e915e407c36461524ef9146ab09b83dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "da1412cd_3a6129ec",
         "filename": "secure_fw/services/platform/platform_sp.c",
         "patchSetId": 1
@@ -76,6 +142,24 @@
       "writtenOn": "2019-11-12T16:17:59Z",
       "side": 1,
       "message": "Is it implementation pending in the near future?",
+      "revId": "b2499b25e915e407c36461524ef9146ab09b83dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fa01213_cb8c2ddf",
+        "filename": "secure_fw/services/platform/platform_sp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-11-13T13:46:59Z",
+      "side": 1,
+      "message": "This is the way this situation is handled in other secure partitions as well. I didn\u0027t want to invent anything new for this partition, and the fixme will come handy once we develop a way to handle this, and we search for the places to apply the new method.",
+      "parentUuid": "da1412cd_3a6129ec",
       "revId": "b2499b25e915e407c36461524ef9146ab09b83dc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "ec18811f_a46113ed",
+        "filename": "secure_fw/services/platform/platform_sp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-11-13T13:46:59Z",
+      "side": 1,
+      "message": "Yes, The concept of init functions exists in library model as well. It is specified in the manifest files, and is put in the partition DB. And the SPM calls it during init phase.",
+      "parentUuid": "e193a13d_b871a7b1",
+      "revId": "b2499b25e915e407c36461524ef9146ab09b83dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32b45068_7c03aec0",
         "filename": "secure_fw/services/platform/platform_sp.c",
         "patchSetId": 1
@@ -110,6 +212,24 @@
       "writtenOn": "2019-11-12T16:17:59Z",
       "side": 1,
       "message": "Same as above",
+      "revId": "b2499b25e915e407c36461524ef9146ab09b83dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4744a570_b84898cb",
+        "filename": "secure_fw/services/platform/platform_sp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-11-13T13:46:59Z",
+      "side": 1,
+      "message": "Same as above",
+      "parentUuid": "32b45068_7c03aec0",
       "revId": "b2499b25e915e407c36461524ef9146ab09b83dc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
