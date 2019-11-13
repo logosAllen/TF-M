@@ -11,6 +11,7 @@
 #define __TFM_SPM_DB_INC__
 
 #include "spm_api.h"
+#include "psa_manifest/sid.h"
 
 /**************************************************************************/
 /** IRQ count per partition */
@@ -415,6 +416,95 @@ uint32_t *ctx_stack_list[] =
 #endif /* !defined(TFM_PSA_API) */
 
 /**************************************************************************/
+/** Dependencies array for Secure Partition */
+/**************************************************************************/
+static int32_t dependencies_TFM_SP_STORAGE[] =
+{
+    TFM_CRYPTO_SID,
+};
+
+static int32_t dependencies_TFM_SP_ITS[] =
+{
+};
+
+#ifdef TFM_PARTITION_AUDIT_LOG
+static int32_t dependencies_TFM_SP_AUDIT_LOG[] =
+{
+};
+#endif /* TFM_PARTITION_AUDIT_LOG */
+
+static int32_t dependencies_TFM_SP_CRYPTO[] =
+{
+};
+
+#ifdef TFM_PARTITION_PLATFORM
+static int32_t dependencies_TFM_SP_PLATFORM[] =
+{
+};
+#endif /* TFM_PARTITION_PLATFORM */
+
+static int32_t dependencies_TFM_SP_INITIAL_ATTESTATION[] =
+{
+    TFM_CRYPTO_SID,
+};
+
+#ifdef TFM_PARTITION_TEST_CORE
+static int32_t dependencies_TFM_SP_CORE_TEST[] =
+{
+    SPM_CORE_TEST_2_INVERT_SID,
+    SPM_CORE_TEST_2_GET_EVERY_SECOND_BYTE_SID,
+    SPM_CORE_TEST_2_SLAVE_SERVICE_SID,
+};
+#endif /* TFM_PARTITION_TEST_CORE */
+
+#ifdef TFM_PARTITION_TEST_CORE
+static int32_t dependencies_TFM_SP_CORE_TEST_2[] =
+{
+};
+#endif /* TFM_PARTITION_TEST_CORE */
+
+#ifdef TFM_PARTITION_TEST_SECURE_SERVICES
+static int32_t dependencies_TFM_SP_SECURE_TEST_PARTITION[] =
+{
+    TFM_CRYPTO_SID,
+    TFM_SST_SET_SID,
+    TFM_SST_GET_SID,
+    TFM_SST_GET_INFO_SID,
+    TFM_SST_REMOVE_SID,
+    TFM_SST_GET_SUPPORT_SID,
+    TFM_ITS_SET_SID,
+    TFM_ITS_GET_SID,
+    TFM_ITS_GET_INFO_SID,
+    TFM_ITS_REMOVE_SID,
+    TFM_ATTEST_GET_TOKEN_SID,
+    TFM_ATTEST_GET_TOKEN_SIZE_SID,
+};
+#endif /* TFM_PARTITION_TEST_SECURE_SERVICES */
+
+#ifdef TFM_PARTITION_TEST_CORE_IPC
+static int32_t dependencies_TFM_SP_IPC_SERVICE_TEST[] =
+{
+};
+#endif /* TFM_PARTITION_TEST_CORE_IPC */
+
+#ifdef TFM_PARTITION_TEST_CORE_IPC
+static int32_t dependencies_TFM_SP_IPC_CLIENT_TEST[] =
+{
+    IPC_SERVICE_TEST_PSA_ACCESS_APP_READ_ONLY_MEM_SID,
+    IPC_SERVICE_TEST_PSA_ACCESS_APP_MEM_SID,
+    IPC_SERVICE_TEST_BASIC_SID,
+    IPC_SERVICE_TEST_APP_ACCESS_PSA_MEM_SID,
+};
+#endif /* TFM_PARTITION_TEST_CORE_IPC */
+
+#ifdef TFM_ENABLE_IRQ_TEST
+static int32_t dependencies_TFM_IRQ_TEST_1[] =
+{
+};
+#endif /* TFM_ENABLE_IRQ_TEST */
+
+
+/**************************************************************************/
 /** The static data of the partition list */
 /**************************************************************************/
 const struct spm_partition_static_data_t static_data_list[] =
@@ -454,6 +544,8 @@ const struct spm_partition_static_data_t static_data_list[] =
                               ,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = tfm_sst_req_mngr_init,
+        .dependencies_num     = 1,
+        .p_dependencies       = dependencies_TFM_SP_STORAGE,
     },
 
     {
@@ -466,6 +558,8 @@ const struct spm_partition_static_data_t static_data_list[] =
                               ,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = tfm_its_req_mngr_init,
+        .dependencies_num     = 0,
+        .p_dependencies       = dependencies_TFM_SP_ITS,
     },
 
 #ifdef TFM_PARTITION_AUDIT_LOG
@@ -479,6 +573,8 @@ const struct spm_partition_static_data_t static_data_list[] =
                               ,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = audit_core_init,
+        .dependencies_num     = 0,
+        .p_dependencies       = dependencies_TFM_SP_AUDIT_LOG,
     },
 #endif /* TFM_PARTITION_AUDIT_LOG */
 
@@ -492,6 +588,8 @@ const struct spm_partition_static_data_t static_data_list[] =
                               ,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = tfm_crypto_init,
+        .dependencies_num     = 0,
+        .p_dependencies       = dependencies_TFM_SP_CRYPTO,
     },
 
 #ifdef TFM_PARTITION_PLATFORM
@@ -505,6 +603,8 @@ const struct spm_partition_static_data_t static_data_list[] =
                               ,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = platform_sp_init,
+        .dependencies_num     = 0,
+        .p_dependencies       = dependencies_TFM_SP_PLATFORM,
     },
 #endif /* TFM_PARTITION_PLATFORM */
 
@@ -518,6 +618,8 @@ const struct spm_partition_static_data_t static_data_list[] =
                               ,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = attest_partition_init,
+        .dependencies_num     = 1,
+        .p_dependencies       = dependencies_TFM_SP_INITIAL_ATTESTATION,
     },
 
 #ifdef TFM_PARTITION_TEST_CORE
@@ -531,6 +633,8 @@ const struct spm_partition_static_data_t static_data_list[] =
                               ,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = core_test_init,
+        .dependencies_num     = 3,
+        .p_dependencies       = dependencies_TFM_SP_CORE_TEST,
     },
 #endif /* TFM_PARTITION_TEST_CORE */
 
@@ -545,6 +649,8 @@ const struct spm_partition_static_data_t static_data_list[] =
                               ,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = core_test_2_init,
+        .dependencies_num     = 0,
+        .p_dependencies       = dependencies_TFM_SP_CORE_TEST_2,
     },
 #endif /* TFM_PARTITION_TEST_CORE */
 
@@ -559,6 +665,8 @@ const struct spm_partition_static_data_t static_data_list[] =
                               ,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = tfm_secure_client_service_init,
+        .dependencies_num     = 12,
+        .p_dependencies       = dependencies_TFM_SP_SECURE_TEST_PARTITION,
     },
 #endif /* TFM_PARTITION_TEST_SECURE_SERVICES */
 
@@ -573,6 +681,8 @@ const struct spm_partition_static_data_t static_data_list[] =
                               ,
         .partition_priority   = TFM_PRIORITY(HIGH),
         .partition_init       = ipc_service_test_main,
+        .dependencies_num     = 0,
+        .p_dependencies       = dependencies_TFM_SP_IPC_SERVICE_TEST,
     },
 #endif /* TFM_PARTITION_TEST_CORE_IPC */
 
@@ -587,6 +697,8 @@ const struct spm_partition_static_data_t static_data_list[] =
                               ,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = ipc_client_test_main,
+        .dependencies_num     = 4,
+        .p_dependencies       = dependencies_TFM_SP_IPC_CLIENT_TEST,
     },
 #endif /* TFM_PARTITION_TEST_CORE_IPC */
 
@@ -601,6 +713,8 @@ const struct spm_partition_static_data_t static_data_list[] =
                               ,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = tfm_irq_test_1_init,
+        .dependencies_num     = 0,
+        .p_dependencies       = dependencies_TFM_IRQ_TEST_1,
     },
 #endif /* TFM_ENABLE_IRQ_TEST */
 
