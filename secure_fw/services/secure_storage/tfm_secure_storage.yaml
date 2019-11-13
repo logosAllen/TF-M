@@ -86,6 +86,9 @@
     "minor_policy": "STRICT"
    }
   ],
+  "dependencies": [
+    "TFM_CRYPTO"
+  ],
   "linker_pattern": {
     "library_list": [
       "*tfm_storage*"

@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include "psa/service.h"
 #include "spm_api.h"
+#include "spm_db.h"
 #include "tfm_core_utils.h"
 #include "tfm_internal_defines.h"
 #include "tfm_memory_utils.h"
@@ -24,6 +25,8 @@ uint32_t tfm_psa_framework_version(void)
 uint32_t tfm_psa_version(uint32_t sid, int32_t ns_caller)
 {
     struct tfm_spm_service_t *service;
+    struct spm_partition_desc_t *partition = NULL;
+    int32_t i;
 
     /*
      * It should return PSA_VERSION_NONE if the RoT Service is not
@@ -38,8 +41,25 @@ uint32_t tfm_psa_version(uint32_t sid, int32_t ns_caller)
      * It should return PSA_VERSION_NONE if the caller is not authorized
      * to access the RoT Service.
      */
-    if (ns_caller && !service->service_db->non_secure_client) {
-        return PSA_VERSION_NONE;
+    if (ns_caller) {
+        if (!service->service_db->non_secure_client) {
+            return PSA_VERSION_NONE;
+        }
+    } else {
+        partition = tfm_spm_get_running_partition();
+        if (!partition) {
+            tfm_panic();
+        }
+
+        for (i = 0; i < partition->static_data->dependencies_num; i++) {
+            if (partition->static_data->p_dependencies[i] == sid) {
+                break;
+            }
+        }
+
+        if (i == partition->static_data->dependencies_num) {
+            return PSA_VERSION_NONE;
+        }
     }
 
     return service->service_db->minor_version;
@@ -51,6 +71,8 @@ psa_status_t tfm_psa_connect(uint32_t sid, uint32_t minor_version,
     struct tfm_spm_service_t *service;
     struct tfm_msg_body_t *msg;
     psa_handle_t connect_handle;
+    struct spm_partition_desc_t *partition = NULL;
+    int32_t i;
 
     /* It is a fatal error if the RoT Service does not exist on the platform */
     service = tfm_spm_get_service_by_sid(sid);
@@ -71,8 +93,25 @@ psa_status_t tfm_psa_connect(uint32_t sid, uint32_t minor_version,
      * It is a fatal error if the caller is not authorized to access the RoT
      * Service.
      */
-    if (ns_caller && !service->service_db->non_secure_client) {
-        tfm_panic();
+    if (ns_caller) {
+        if (!service->service_db->non_secure_client) {
+            tfm_panic();
+        }
+    } else {
+        partition = tfm_spm_get_running_partition();
+        if (!partition) {
+            tfm_panic();
+        }
+
+        for (i = 0; i < partition->static_data->dependencies_num; i++) {
+            if (partition->static_data->p_dependencies[i] == sid) {
+                break;
+            }
+        }
+
+        if (i == partition->static_data->dependencies_num) {
+            tfm_panic();
+        }
     }
 
     /*
