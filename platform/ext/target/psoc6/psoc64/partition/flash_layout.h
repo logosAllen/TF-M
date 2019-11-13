@@ -22,17 +22,17 @@
  *
  * TBD
  *
- *
  * Flash layout if BL2 not defined:
  *
- * 0x1000_0000 Non-secure image primary (256 KB)
- * 0x1004_0000 Secure/Non-secure image secondary (256 KB)
- *  Note that only one image can be upgraded per boot
- * 0x1008_0000 Secure     image primary (256 KB)
- * 0x100c_0000 Secure Storage Area (20 KB)
- * 0x100c_5000 NV counters area (24 Bytes)
- * 0x100c_5018 Unused (almost 44 KB)
- * 0x100d_0000 Reserved (192 KB)
+ * 0x1000_0000 Non-secure image primary (384 KB)
+ * 0x1006_0000 Secure     image primary (384 KB)
+ * 0x100C_0000 Non-secure image secondary (384 KB)
+ * 0x1012_0000 Secure     image secondary (384 KB)
+ * 0x1018_0000 Scratch area (256 KB)
+ * 0x101c_0000 Secure Storage Area (20 KB)
+ * 0x101c_5000 NV counters area (24 Bytes)
+ * 0x101c_5018 Unused (almost 44 KB)
+ * 0x101d_0000 Reserved (192 KB)
  *
  */
 
@@ -46,9 +46,9 @@
  */
 
 /* The size of S partition */
-#define FLASH_S_PARTITION_SIZE          0x40000      /* 256 KB */
+#define FLASH_S_PARTITION_SIZE          0x60000      /* 384 KB */
 /* The size of NS partition */
-#define FLASH_NS_PARTITION_SIZE         0x40000      /* 256 KB */
+#define FLASH_NS_PARTITION_SIZE         0x60000      /* 384 KB */
 
 /*
  * Each FLASH_AREA_IMAGE contains NS and S partitions.
@@ -62,7 +62,7 @@
 /* Sector size of the flash hardware; same as FLASH0_SECTOR_SIZE */
 #define FLASH_AREA_IMAGE_SECTOR_SIZE    (0x200)      /* 512 B */
 /* Same as FLASH0_SIZE */
-#define FLASH_TOTAL_SIZE                (0x00100000) /* 1 MB */
+#define FLASH_TOTAL_SIZE                (0x00200000) /* 2 MB */
 
 /* Flash layout info for BL2 bootloader */
 #define FLASH_BASE_ADDRESS              (0x10000000U) /* same as FLASH0_BASE */
@@ -150,9 +150,9 @@
 
 #else /* BL2 */
 /* SST area follows scratch area */
-#define FLASH_AREA_SCRATCH_OFFSET       (SECURE_IMAGE_OFFSET + \
-                                         FLASH_S_PARTITION_SIZE)
-#define FLASH_AREA_SCRATCH_SIZE         (0)   /* None */
+/* FixMe: implement proper mcuboot partitioning for CYBL */
+#define FLASH_AREA_SCRATCH_OFFSET       (0x180000)
+#define FLASH_AREA_SCRATCH_SIZE         (0x40000)   /* 256KB */
 #endif /* BL2 */
 
 #define FLASH_SST_AREA_OFFSET           (FLASH_AREA_SCRATCH_OFFSET + \
@@ -164,13 +164,14 @@
 #define FLASH_NV_COUNTERS_AREA_SIZE     (0x18)     /* 24 Bytes */
 
 /* Offset and size definition in flash area, used by assemble.py */
+
 #ifdef BL2
 #define SECURE_IMAGE_OFFSET             0x0
 #else
 #define SECURE_IMAGE_OFFSET             (NON_SECURE_IMAGE_OFFSET + \
-                                         FLASH_NS_PARTITION_SIZE + \
-                                         FLASH_MAX_PARTITION_SIZE)
+                                         FLASH_NS_PARTITION_SIZE)
 #endif
+
 #define SECURE_IMAGE_MAX_SIZE           FLASH_S_PARTITION_SIZE
 
 #ifdef BL2
@@ -178,6 +179,7 @@
                                          SECURE_IMAGE_MAX_SIZE)
 #else
 #define NON_SECURE_IMAGE_OFFSET         0x0
+
 #endif
 #define NON_SECURE_IMAGE_MAX_SIZE       FLASH_NS_PARTITION_SIZE
 
