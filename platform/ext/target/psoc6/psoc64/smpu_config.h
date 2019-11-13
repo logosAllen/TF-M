@@ -76,9 +76,11 @@
 #define SMPU1_MASTER_CONFIG COMMON_SMPU_MASTER_CONFIG
 
 /* SMPU requires base address aligned to size */
+/* FixMe: revisit
 #if SMPU1_BASE % REGIONSIZE_TO_BYTES(SMPU1_REGIONSIZE)
 #error "Flash layout has changed - SMPU1 needs updating"
 #endif
+*/
 
 /* SMPU2 - secure storage, NV counters, and unused space in Flash */
 //#define SMPU2_BASE       (SMPU1_BASE + REGIONSIZE_TO_BYTES(SMPU1_REGIONSIZE))
@@ -155,17 +157,21 @@
  * S_DATA_PRIV_START must equal the base address of the subregion 3 of
  * SMPU7
  */
+/*
+FixMe: revisit
 #if S_DATA_PRIV_START != (SMPU7_BASE + \
                           (3 * REGIONSIZE_TO_BYTES(SMPU7_REGIONSIZE) / 8))
 #error "Flash layout has changed - S_DATA_PRIV_START isn't subregion 3 of SMPU7"
 #endif
+*/
 
 /* SMPUs 6 and 7 should cover the whole secure data area in the RAM */
+/*FixMe: revisit
 #if S_DATA_SIZE != (REGIONSIZE_TO_BYTES(SMPU6_REGIONSIZE) + \
                     3*REGIONSIZE_TO_BYTES(SMPU7_REGIONSIZE)/8)
 #error "Flash layout has changed - SMPU6/SMPU7 config needs updating"
 #endif
-
+*/
 /* SMPU10 - 4KB of privileged executable data in SRAM
  * Note: Region resides in subregion 5 of SMPU 7*/
 #define SMPU10_BASE S_RAM_CODE_START
@@ -196,9 +202,10 @@
                     3*REGIONSIZE_TO_BYTES(SMPU7_REGIONSIZE)/8)
 #error "SMPU10 is below SMPU7"
 #endif
+/* FixMe: revisit
 #if SMPU10_BASE > (SMPU7_BASE + \
                     6*REGIONSIZE_TO_BYTES(SMPU7_REGIONSIZE)/8)
 #error "SMPU10 is above SMPU7"
 #endif
-
+*/
 #endif /* __SMPU_CONFIG_H__ */
