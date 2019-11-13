@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "738dac97_6b488a99",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld.template",
+        "patchSetId": 8
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-11-13T02:49:47Z",
+      "side": 1,
+      "message": "Here focuses on MPU and arch much, please check this is for generic MPU case or specific MPU since this file is a common file, which means it can be modified to follow all requirements of platforms but this comment looks too specific. Other parts look well I can approve after you confirmed this.",
+      "range": {
+        "startLine": 258,
+        "startChar": 7,
+        "endLine": 266,
+        "endChar": 66
+      },
+      "revId": "84b76ff7a158e6681799dba861c8aeb838e65f7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
