@@ -22,6 +22,30 @@
       "revId": "f530fe8de04ec9d7f029f5e82454390ba73c9c7b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3bf0d49_9fbb6435",
+        "filename": "secure_fw/services/crypto/tfm_crypto.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-11-13T08:27:48Z",
+      "side": 1,
+      "message": "Now, the signal is used in the library model. It is the upper case of secure function api. So we cannot remove it current. So it is still needed unless the library model removes the dependent on it.",
+      "parentUuid": "e840fbf0_3b74e728",
+      "range": {
+        "startLine": 327,
+        "startChar": 7,
+        "endLine": 327,
+        "endChar": 13
+      },
+      "revId": "f530fe8de04ec9d7f029f5e82454390ba73c9c7b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
