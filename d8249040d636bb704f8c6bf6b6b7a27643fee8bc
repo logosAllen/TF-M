@@ -22,6 +22,30 @@
       "revId": "d8249040d636bb704f8c6bf6b6b7a27643fee8bc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d6e8517_bdeeba43",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-11-13T00:41:57Z",
+      "side": 1,
+      "message": "2M part uses slightly different psoc6 chip architecture (v02 vs v01), hence the _02 index.\nAs far as I know, the plan is to support only 2MB PSoC64 variant on the master branch (while the feature branch still supports all three boards) and call it psoc64. I\u0027m keep posting changes to support this.",
+      "parentUuid": "0ad050fa_16ac628b",
+      "range": {
+        "startLine": 7,
+        "startChar": 28,
+        "endLine": 7,
+        "endChar": 37
+      },
+      "revId": "d8249040d636bb704f8c6bf6b6b7a27643fee8bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
