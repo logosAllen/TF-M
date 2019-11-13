@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ed02bee_3856b543",
+        "filename": "test/test_services/tfm_core_test/tfm_test_core.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000061
+      },
+      "writtenOn": "2019-11-13T17:15:42Z",
+      "side": 1,
+      "message": "Not directly related to this checkin but necessary to fix.\n\nAs per the spec, if partition doesn\u0027t need heap than heap_size field shouldn\u0027t be populated. Mention of \"heap_size\" equal to \"0\" should be invalid",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 18
+      },
+      "revId": "27853c0b0a0a1e5c1eb4d102570042f08a276e45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
