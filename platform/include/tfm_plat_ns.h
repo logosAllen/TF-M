@@ -9,6 +9,9 @@
 #define __TFM_PLAT_NS_H__
 
 #include <stdint.h>
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+#include "tfm_mailbox.h"
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -36,6 +39,12 @@ void tfm_ns_mailbox_hal_enter_critical_isr(void)
 __attribute__((weak))
 void tfm_ns_mailbox_hal_exit_critical_isr(void)
 {
+}
+
+__attribute__((weak))
+void tfm_ns_mailbox_hal_wait_reply(mailbox_msg_handle_t handle)
+{
+    (void)handle;
 }
 #endif
 
