@@ -46,6 +46,29 @@
       "revId": "9f447eb4f86d26dc0da9ccd229ae76f1e4098632",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "96f8af50_f70ac3ed",
+        "filename": "tools/tfm_mapping_list.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000061
+      },
+      "writtenOn": "2019-11-13T17:27:17Z",
+      "side": 1,
+      "message": "tools/tfm_manifest_list.yaml file can be reused to add pid information. \n\nAdding new file for pid is unnecessary and any new addition of partition required to touch two files. This can be avoided.",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "9f447eb4f86d26dc0da9ccd229ae76f1e4098632",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
