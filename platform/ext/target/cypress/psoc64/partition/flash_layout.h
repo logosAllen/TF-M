@@ -20,19 +20,20 @@
 
 /* Flash layout with BL2:
  *
- * TBD
- *
+ * Not supported
  *
  * Flash layout if BL2 not defined:
  *
- * 0x1000_0000 Non-secure image primary (256 KB)
- * 0x1004_0000 Secure/Non-secure image secondary (256 KB)
- *  Note that only one image can be upgraded per boot
- * 0x1008_0000 Secure     image primary (256 KB)
- * 0x100c_0000 Secure Storage Area (20 KB)
- * 0x100c_5000 NV counters area (24 Bytes)
- * 0x100c_5018 Unused (almost 44 KB)
- * 0x100d_0000 Reserved (192 KB)
+ * 0x1000_0000 Secure     image primary (256 KB)
+ * 0x1004_0000 Non-secure image primary (640 KB)
+ * 0x100E_0000 Secure     image secondary (256 KB)
+ * 0x1012_0000 Non-secure image secondary (640 KB)
+ * 0x101c_0000 Secure Storage Area (20 KB)
+ * 0x101c_5000 Internal Trusted Storage Area (16 KB)
+ * 0x101c_9000 NV counters area (4KB, used 24 Bytes)
+ * 0x101c_A000 Scratch area (24 KB)
+ * 0x101d_0000 Reserved (192 KB)
+ * 0x101f_ffff End of Flash
  *
  */
 
@@ -48,7 +49,7 @@
 /* The size of S partition */
 #define FLASH_S_PARTITION_SIZE          0x40000      /* 256 KB */
 /* The size of NS partition */
-#define FLASH_NS_PARTITION_SIZE         0x40000      /* 256 KB */
+#define FLASH_NS_PARTITION_SIZE         0xA0000      /* 640 KB */
 
 /*
  * Each FLASH_AREA_IMAGE contains NS and S partitions.
@@ -62,122 +63,50 @@
 /* Sector size of the flash hardware; same as FLASH0_SECTOR_SIZE */
 #define FLASH_AREA_IMAGE_SECTOR_SIZE    (0x200)      /* 512 B */
 /* Same as FLASH0_SIZE */
-#define FLASH_TOTAL_SIZE                (0x00100000) /* 1 MB */
+#define FLASH_TOTAL_SIZE                (0x00200000) /* 2 MB */
 
 /* Flash layout info for BL2 bootloader */
 #define FLASH_BASE_ADDRESS              (0x10000000U) /* same as FLASH0_BASE */
 
 #ifdef BL2
-/* Offset and size definitions of the flash partitions that are handled by the
- * bootloader. The image swapping is done between IMAGE_PRIMARY and
- * IMAGE_SECONDARY.
- * SCRATCH is used as a temporary storage during image swapping.
- */
-#define FLASH_AREA_BL2_OFFSET           (0x0)
-#define FLASH_AREA_BL2_SIZE             (0x20000)  /* 128 kB */
-
-#if !defined(MCUBOOT_IMAGE_NUMBER) || (MCUBOOT_IMAGE_NUMBER == 1)
-/* Secure + Non-secure image primary slot */
-#define FLASH_AREA_0_ID                 (1)
-#define FLASH_AREA_0_OFFSET             (FLASH_AREA_BL2_OFFSET + \
-                                         FLASH_AREA_BL2_SIZE)
-#define FLASH_AREA_0_SIZE               FLASH_PARTITION_SIZE
-
-/* Secure + Non-secure secondary slot */
-#define FLASH_AREA_2_ID                 (FLASH_AREA_0_ID + 1)
-#define FLASH_AREA_2_OFFSET             (FLASH_AREA_0_OFFSET + \
-                                         FLASH_AREA_0_SIZE)
-#define FLASH_AREA_2_SIZE               FLASH_PARTITION_SIZE
-
-/* Scratch area */
-#define FLASH_AREA_SCRATCH_ID           (FLASH_AREA_2_ID + 1)
-#define FLASH_AREA_SCRATCH_OFFSET       (FLASH_AREA_2_OFFSET + \
-                                         FLASH_AREA_2_SIZE)
-#define FLASH_AREA_SCRATCH_SIZE         (0x8000)   /* 32 KB */
-
-/* Maximum number of status entries supported by the bootloader. */
-#define BOOT_STATUS_MAX_ENTRIES         MAX(2, FLASH_PARTITION_SIZE / \
-                                               FLASH_AREA_SCRATCH_SIZE)
-
-/** Maximum number of image sectors supported by the bootloader. */
-#define BOOT_MAX_IMG_SECTORS            (FLASH_PARTITION_SIZE / \
-                                         FLASH_AREA_IMAGE_SECTOR_SIZE)
-#elif (MCUBOOT_IMAGE_NUMBER == 2)
-
-/* Secure image primary slot */
-#define FLASH_AREA_0_ID                 (1)
-#define FLASH_AREA_0_OFFSET             (FLASH_AREA_BL2_OFFSET + \
-                                         FLASH_AREA_BL2_SIZE)
-#define FLASH_AREA_0_SIZE               (FLASH_S_PARTITION_SIZE)
-
-/* Non-secure image primary slot */
-#define FLASH_AREA_1_ID                 (FLASH_AREA_0_ID + 1)
-#define FLASH_AREA_1_OFFSET             (FLASH_AREA_0_OFFSET + \
-                                         FLASH_AREA_0_SIZE)
-#define FLASH_AREA_1_SIZE               (FLASH_NS_PARTITION_SIZE)
-
-/* Secure image secondary slot */
-#define FLASH_AREA_2_ID                 (FLASH_AREA_1_ID + 1)
-#define FLASH_AREA_2_OFFSET             (FLASH_AREA_1_OFFSET + \
-                                         FLASH_AREA_1_SIZE)
-#define FLASH_AREA_2_SIZE               (FLASH_S_PARTITION_SIZE)
-
-/* Non-secure image secondary slot */
-#define FLASH_AREA_3_ID                 (FLASH_AREA_2_ID + 1)
-#define FLASH_AREA_3_OFFSET             (FLASH_AREA_2_OFFSET + \
-                                         FLASH_AREA_2_SIZE)
-#define FLASH_AREA_3_SIZE               (FLASH_NS_PARTITION_SIZE)
-
-/* Scratch area */
-#define FLASH_AREA_SCRATCH_ID           (FLASH_AREA_3_ID + 1)
-#define FLASH_AREA_SCRATCH_OFFSET       (FLASH_AREA_3_OFFSET + \
-                                         FLASH_AREA_3_SIZE)
-#define FLASH_AREA_SCRATCH_SIZE         (0x8000)   /* 32 KB */
-
-/* The maximum number of status entries supported by the bootloader. */
-/* The maximum number of status entries must be at least 2. For more
- * information see the MCUBoot issue:
- * https://github.com/JuulLabs-OSS/mcuboot/issues/427.
- */
-#define BOOT_STATUS_MAX_ENTRIES         MAX(2, FLASH_MAX_PARTITION_SIZE / \
-                                               FLASH_AREA_SCRATCH_SIZE)
-/* Maximum number of image sectors supported by the bootloader. */
-#define BOOT_MAX_IMG_SECTORS            (FLASH_MAX_PARTITION_SIZE / \
-                                         FLASH_AREA_IMAGE_SECTOR_SIZE)
-#else /* MCUBOOT_IMAGE_NUMBER > 2 */
-#error "Only MCUBOOT_IMAGE_NUMBER 1 and 2 are supported!"
-#endif /* MCUBOOT_IMAGE_NUMBER */
-
+#error "BL2 configuration is not supported"
 #else /* BL2 */
-/* SST area follows scratch area */
-#define FLASH_AREA_SCRATCH_OFFSET       (SECURE_IMAGE_OFFSET + \
-                                         FLASH_S_PARTITION_SIZE)
-#define FLASH_AREA_SCRATCH_SIZE         (0)   /* None */
+
+/* FixMe: implement proper mcuboot partitioning for CYBL */
+
+#define FLASH_AREA_SCRATCH_OFFSET       (0x1cA0000)
+#define FLASH_AREA_SCRATCH_SIZE         (0x6000)   /* 24KB */
 #endif /* BL2 */
 
-#define FLASH_SST_AREA_OFFSET           (FLASH_AREA_SCRATCH_OFFSET + \
-                                         FLASH_AREA_SCRATCH_SIZE)
+/* Reserved for Secure Storage Area */
+#define FLASH_SST_AREA_OFFSET           (2*FLASH_PARTITION_SIZE)
 #define FLASH_SST_AREA_SIZE             (0x5000)   /* 20 KB */
 
-#define FLASH_NV_COUNTERS_AREA_OFFSET   (FLASH_SST_AREA_OFFSET + \
+/* Internal Trusted Storage Area */
+#define FLASH_ITS_AREA_OFFSET           (FLASH_SST_AREA_OFFSET + \
                                          FLASH_SST_AREA_SIZE)
+#define FLASH_ITS_AREA_SIZE             (0x4000)    /* 16 KB */
+
+#define FLASH_NV_COUNTERS_AREA_OFFSET   (FLASH_ITS_AREA_OFFSET + \
+                                         FLASH_ITS_AREA_SIZE)
 #define FLASH_NV_COUNTERS_AREA_SIZE     (0x18)     /* 24 Bytes */
 
 /* Offset and size definition in flash area, used by assemble.py */
+
 #ifdef BL2
-#define SECURE_IMAGE_OFFSET             0x0
+#error "BL2 configuration is not supported"
 #else
-#define SECURE_IMAGE_OFFSET             (NON_SECURE_IMAGE_OFFSET + \
-                                         FLASH_NS_PARTITION_SIZE + \
-                                         FLASH_MAX_PARTITION_SIZE)
+#define SECURE_IMAGE_OFFSET             0x0
+
 #endif
+
 #define SECURE_IMAGE_MAX_SIZE           FLASH_S_PARTITION_SIZE
 
 #ifdef BL2
+#error "BL2 configuration is not supported"
+#else
 #define NON_SECURE_IMAGE_OFFSET         (SECURE_IMAGE_OFFSET + \
                                          SECURE_IMAGE_MAX_SIZE)
-#else
-#define NON_SECURE_IMAGE_OFFSET         0x0
 #endif
 #define NON_SECURE_IMAGE_MAX_SIZE       FLASH_NS_PARTITION_SIZE
 
