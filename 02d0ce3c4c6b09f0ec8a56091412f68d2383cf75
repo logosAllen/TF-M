@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e7536e17_a8ba4035",
+        "filename": "interface/include/tfm_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-11-14T03:28:15Z",
+      "side": 1,
+      "message": "The intention is to make 16 bytes alignment but may look meanless, let\u0027s skip it.",
+      "parentUuid": "cdca811e_5f957950",
+      "range": {
+        "startLine": 67,
+        "startChar": 3,
+        "endLine": 67,
+        "endChar": 20
+      },
+      "revId": "02d0ce3c4c6b09f0ec8a56091412f68d2383cf75",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e924ea74_6eb890f4",
         "filename": "interface/include/tfm_api.h",
         "patchSetId": 1
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "03dd964c_ff427288",
+        "filename": "interface/include/tfm_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-11-14T03:28:15Z",
+      "side": 1,
+      "message": "okay.",
+      "parentUuid": "e924ea74_6eb890f4",
+      "range": {
+        "startLine": 116,
+        "startChar": 15,
+        "endLine": 116,
+        "endChar": 21
+      },
+      "revId": "02d0ce3c4c6b09f0ec8a56091412f68d2383cf75",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee9942f8_76daf334",
         "filename": "secure_fw/core/ipc/tfm_svcalls.c",
         "patchSetId": 1
@@ -82,6 +130,30 @@
       "writtenOn": "2019-11-13T14:36:42Z",
       "side": 1,
       "message": "The comment is only valid for len with this change",
+      "range": {
+        "startLine": 114,
+        "startChar": 42,
+        "endLine": 114,
+        "endChar": 49
+      },
+      "revId": "02d0ce3c4c6b09f0ec8a56091412f68d2383cf75",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "050f3198_9fa23fa9",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-11-14T03:28:15Z",
+      "side": 1,
+      "message": "will refine the comments.",
+      "parentUuid": "ee9942f8_76daf334",
       "range": {
         "startLine": 114,
         "startChar": 42,
