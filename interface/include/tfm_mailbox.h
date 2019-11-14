@@ -20,12 +20,12 @@
 #include <stddef.h>
 #include "psa/client.h"
 
-/*
- * The number of slots in NSPE mailbox queue and SPE mailbox queue.
- * So far only one slot is supported in either NSPE mailbox queue or
- * SPE mailbox queue.
- */
+/* The number of slots in NSPE mailbox queue and SPE mailbox queue. */
+#ifdef TFM_MULTI_CORE_MULTI_CLIENT_CALL
+#define NUM_MAILBOX_QUEUE_SLOT              (4)
+#else
 #define NUM_MAILBOX_QUEUE_SLOT              (1)
+#endif
 
 /* PSA client call type value */
 #define MAILBOX_PSA_FRAMEWORK_VERSION       (0x1)
