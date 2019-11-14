@@ -24,6 +24,7 @@
 #include "cy_device_headers.h"
 #include "cy_prot.h"
 
+#if !DISABLE_PROTECTION
 struct ms_ppu_config {
     uint16_t pcMask;
     cy_en_prot_perm_t user;
@@ -608,4 +609,4 @@ DEFINE_GR_PPU_SL(SL_I2S)
 #if (RTE_GR_PPU_SL_PDM)
 DEFINE_GR_PPU_SL(SL_PDM)
 #endif
-
+#endif /* !DISABLE_PROTECTION */
