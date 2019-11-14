@@ -27,6 +27,16 @@ const void *tfm_ns_mailbox_get_task_handle(void)
 {
     return NULL;
 }
+
+__attribute__((weak))
+void tfm_ns_mailbox_hal_enter_critical_isr(void)
+{
+}
+
+__attribute__((weak))
+void tfm_ns_mailbox_hal_exit_critical_isr(void)
+{
+}
 #endif
 
 #ifdef __cplusplus
