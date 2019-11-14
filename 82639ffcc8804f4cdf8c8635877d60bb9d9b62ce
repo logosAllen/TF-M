@@ -157,6 +157,24 @@
     },
     {
       "key": {
+        "uuid": "0ee7d557_ee7264c9",
+        "filename": "secure_fw/lib/sprt/tfm_libsprt_c_memmove.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-11-14T01:10:03Z",
+      "side": 1,
+      "message": "Reasonable. Can do it in another patch since some public headers are under creating in securefw/include/ for this purpose. Current we have a memop in core and this is the second. some generic headers file for both core and sprtl is necessary (like inttypes.h).",
+      "parentUuid": "fc9edc24_48f37cbd",
+      "revId": "82639ffcc8804f4cdf8c8635877d60bb9d9b62ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7732fe3c_67b2d3c0",
         "filename": "secure_fw/lib/sprt/tfm_libsprt_c_memmove.c",
         "patchSetId": 2
@@ -168,6 +186,24 @@
       "writtenOn": "2019-11-08T07:41:32Z",
       "side": 1,
       "message": "I wonder if it is necessary to perform basic check of memory limitation.",
+      "revId": "82639ffcc8804f4cdf8c8635877d60bb9d9b62ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b971483_bf4477ce",
+        "filename": "secure_fw/lib/sprt/tfm_libsprt_c_memmove.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-11-14T01:10:03Z",
+      "side": 1,
+      "message": "Here is for SP runtime so no need to do that. The memory region is limited so invalid access would just hw assert.",
+      "parentUuid": "7732fe3c_67b2d3c0",
       "revId": "82639ffcc8804f4cdf8c8635877d60bb9d9b62ce",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
