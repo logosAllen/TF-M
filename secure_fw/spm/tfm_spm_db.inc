@@ -13,6 +13,11 @@
 #include "spm_api.h"
 #include "psa_manifest/sid.h"
 
+/*
+ * Produce a build error if heap_size is presented in the manifest, because of
+ * the dynamic memory allocation is not supported now.
+ */
+
 /**************************************************************************/
 /** IRQ count per partition */
 /**************************************************************************/
