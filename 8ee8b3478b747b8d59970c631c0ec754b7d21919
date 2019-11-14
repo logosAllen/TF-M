@@ -22,6 +22,30 @@
       "revId": "8ee8b3478b747b8d59970c631c0ec754b7d21919",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dff741d8_9c292b53",
+        "filename": "secure_fw/services/initial_attestation/tfm_initial_attestation.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-11-14T02:06:11Z",
+      "side": 1,
+      "message": "Yes, you are right. The \"id\" had been removed in the fellow patch: https://review.trustedfirmware.org/#/c/trusted-firmware-m/+/2369/",
+      "parentUuid": "aac84f2d_0fded6fb",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 20
+      },
+      "revId": "8ee8b3478b747b8d59970c631c0ec754b7d21919",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
