@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46556c00_894405e2",
+        "filename": "secure_fw/spm/tfm_spm_db.inc.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-11-15T14:30:48Z",
+      "side": 1,
+      "message": "Not sure whether it worth the effort, but this comment is very confusing in the generated file. Should it be only present, if there is an actual #error generated?\n\nthinking a bit more, I think this is a comment that highlights some details on the template expression itself. So it shouldn\u0027t be in the generated file at all.\n\nSo I would suggest using template comment:\n\n    {# ... #}\n\nInstead of the C comment\n\n    /* ... */",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 3
+      },
+      "revId": "031bcbde3664ed4af9216a425b46610211a7dc20",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
