@@ -60,6 +60,20 @@ static const struct psoc_test_case psoc_test_cases[] = {
    {(volatile int *)(S_ROM_ALIAS(NON_SECURE_IMAGE_OFFSET) + FLASH_NS_PARTITION_SIZE), true}, /* secondary code */
    {(volatile int *)(S_ROM_ALIAS(NON_SECURE_IMAGE_OFFSET) + FLASH_NS_PARTITION_SIZE + FLASH_MAX_PARTITION_SIZE - 4), true}, /* secondary code */
 #endif
+#ifdef CY8C624ABZI_D44
+   {(volatile int *)S_ROM_ALIAS(SECURE_IMAGE_OFFSET), true}, /* S primary code */
+   {(volatile int *)(S_ROM_ALIAS(SECURE_IMAGE_OFFSET) + FLASH_S_PARTITION_SIZE - 4), true}, /* S primary code */
+   {(volatile int *)S_ROM_ALIAS(NON_SECURE_IMAGE_OFFSET), true}, /* NS primary code */
+   {(volatile int *)(S_ROM_ALIAS(NON_SECURE_IMAGE_OFFSET) + FLASH_NS_PARTITION_SIZE - 4), true}, /* NS primary code */
+   {(volatile int *)(S_ROM_ALIAS(NON_SECURE_IMAGE_OFFSET) + FLASH_NS_PARTITION_SIZE), true}, /* S secondary code */
+   {(volatile int *)(S_ROM_ALIAS(NON_SECURE_IMAGE_OFFSET) + FLASH_NS_PARTITION_SIZE + FLASH_S_PARTITION_SIZE - 4), true}, /* S secondary code */
+   {(volatile int *)(S_ROM_ALIAS(NON_SECURE_IMAGE_OFFSET) + FLASH_NS_PARTITION_SIZE + FLASH_S_PARTITION_SIZE), true}, /* NS secondary code */
+   {(volatile int *)(S_ROM_ALIAS(NON_SECURE_IMAGE_OFFSET) + FLASH_NS_PARTITION_SIZE + FLASH_S_PARTITION_SIZE + FLASH_NS_PARTITION_SIZE - 4), true}, /* NS secondary code */
+   {(volatile int *)S_ROM_ALIAS(FLASH_AREA_SCRATCH_OFFSET), true}, /* scratch flash */
+   {(volatile int *)(S_ROM_ALIAS(FLASH_AREA_SCRATCH_OFFSET) + FLASH_AREA_SCRATCH_SIZE - 4), true}, /* scratch flash */
+   {(volatile int *)S_ROM_ALIAS(FLASH_ITS_AREA_OFFSET), true}, /* ITS flash */
+   {(volatile int *)(S_ROM_ALIAS(FLASH_ITS_AREA_OFFSET) + FLASH_ITS_AREA_SIZE - 4), true}, /* ITS flash */
+#endif
    {(volatile int *)S_ROM_ALIAS(FLASH_SST_AREA_OFFSET), true}, /* SST flash */
    {(volatile int *)(S_ROM_ALIAS(FLASH_SST_AREA_OFFSET) + FLASH_SST_AREA_SIZE - 4), true}, /* SST flash */
    {(volatile int *)S_ROM_ALIAS(FLASH_NV_COUNTERS_AREA_OFFSET), true}, /* NV counters flash */
