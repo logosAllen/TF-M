@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af4937ea_d3897a8e",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-15T10:14:06Z",
+      "side": 1,
+      "message": "I suggest to rename to be aligned with current naming convention:\nboot_platform_init\nboot_bl2_platform_init",
+      "range": {
+        "startLine": 166,
+        "startChar": 8,
+        "endLine": 166,
+        "endChar": 25
+      },
+      "revId": "a1a1677eab03f8fc77456420aea6ff3b706850cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "567b0319_a5c4fd23",
+        "filename": "platform/include/tfm_plat_bl2.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-15T10:14:06Z",
+      "side": 1,
+      "message": "There is a already a header which intended to contains the HAL layer for bootloader:\nbl2/include/boot_hal.h\n\nI would defined these functions there. OR might move that header to platfrom/include.\n\nBut definitely not create a second one with same purpose.\n\nFurther there are boot_hal.c files in each platform port, where the device specific implementation could fit",
+      "revId": "a1a1677eab03f8fc77456420aea6ff3b706850cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d0f70b8_c0bccf98",
+        "filename": "platform/include/tfm_plat_bl2.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-15T10:14:06Z",
+      "side": 1,
+      "message": "it could happen that not only CMSIS compliant functions wil be called, so I might better:\n0 on success, non-zero otherwise",
+      "range": {
+        "startLine": 24,
+        "startChar": 12,
+        "endLine": 24,
+        "endChar": 56
+      },
+      "revId": "a1a1677eab03f8fc77456420aea6ff3b706850cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35e0ba54_3f2cb283",
+        "filename": "platform/include/tfm_plat_bl2.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-15T10:14:06Z",
+      "side": 1,
+      "message": "Header file only should contain the declaration of the functions.\n\nWeak implementation should go a common C file:\n/platform/ext/common/tfm_weak.c\n\nThis can be added to each platform specific cmake to the source list.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 1
+      },
+      "revId": "a1a1677eab03f8fc77456420aea6ff3b706850cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
