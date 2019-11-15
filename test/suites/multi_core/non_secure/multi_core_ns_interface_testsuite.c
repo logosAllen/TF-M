@@ -130,7 +130,10 @@ static void multi_client_call_light_test(struct test_result_t *ret)
     uint32_t wait_end_flags = 0;
     enum test_status_t test_ret;
     void *child_ids[NR_MULTI_CALL_CHILD];
+    struct ns_mailbox_statis_res_t statis_res;
     struct test_params params[NR_MULTI_CALL_CHILD];
+
+    tfm_ns_mailbox_tx_statis_init();
 
     current_thread_handle = os_wrapper_thread_get_handle();
     if (!current_thread_handle) {
@@ -192,6 +195,11 @@ static void multi_client_call_light_test(struct test_result_t *ret)
             return;
         }
     }
+
+    tfm_ns_mailbox_statis_avg_slot(&statis_res);
+    TEST_LOG("Totally %d NS mailbox queue slots\r\n", NUM_MAILBOX_QUEUE_SLOT);
+    TEST_LOG("%d.%d NS mailbox queue slots are occupied each time in average.\r\n",
+             statis_res.avg_nr_slots, statis_res.avg_nr_slots_dime);
 
     ret->val = TEST_PASSED;
 }
