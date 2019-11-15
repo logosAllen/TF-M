@@ -19,7 +19,7 @@
 #define TEST_CHILD_EVENT_FLAG(x)       (uint32_t)(0x1UL << (x))
 
 /* Max number of test rounds */
-#define MAX_NR_TEST_ROUND               0x100
+#define MAX_NR_TEST_ROUND               0x200
 
 /* Default stack size for child thread */
 #define MULTI_CORE_TEST_STACK_SIZE      0x300
@@ -117,7 +117,7 @@ static void multi_client_call_runner(void *argument)
  */
 static void tfm_multi_core_multi_client_call_test(struct test_result_t *ret)
 {
-    uint8_t i, nr_child;
+    uint8_t i, nr_child, nr_avg_slots;
     void *current_thread_handle;
     uint32_t current_thread_priority;
     uint32_t err;
@@ -177,6 +177,11 @@ static void tfm_multi_core_multi_client_call_test(struct test_result_t *ret)
             return;
         }
     }
+
+    nr_avg_slots = tfm_ns_mailbox_statis_avg_slots();
+    TEST_LOG("Totally %d NS mailbox queue slots\r\n", NUM_MAILBOX_QUEUE_SLOT);
+    TEST_LOG("%d NS mailbox queue slots are occupied each time in average.\r\n",
+             nr_avg_slots);
 
     ret->val = TEST_PASSED;
 }

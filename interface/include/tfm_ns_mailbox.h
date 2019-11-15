@@ -180,6 +180,19 @@ void tfm_ns_mailbox_hal_exit_critical_isr(void);
  */
 void tfm_ns_mailbox_hal_wait_reply(mailbox_msg_handle_t handle);
 
+#ifdef TFM_MULTI_CORE_TEST
+/**
+ * \brief Calculate the average number of used NS mailbox queue slots each time
+ *        NS task requires a queue slot to submit mailbox message, which is
+ *        recorded in NS mailbox statisitics module.
+ *
+ * \note This function is only available when multi-core tests are enabled.
+ *
+ * \return Return the calculation result.
+ */
+uint8_t tfm_ns_mailbox_statis_avg_slots(void);
+#endif
+
 #ifdef __cplusplus
 }
 #endif
