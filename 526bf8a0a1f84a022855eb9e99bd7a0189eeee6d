@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "cebed65a_62b224c3",
+        "filename": "platform/ext/target/cypress/psoc64/Native_Driver/generated_source/cycfg_peripherals.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-11-15T18:31:21Z",
+      "side": 1,
+      "message": "docs/coding_guide.rst says \"The code needs to be consistent with itself, so if existing code in the file\nviolates listed coding style rules then it is better to follow existing style\nin the file and not break consistency by following the rules listed here.\"\nso I think we should make any additions conform to the existing style of the file.",
+      "parentUuid": "c663c6df_82acaea5",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 4
+      },
+      "revId": "526bf8a0a1f84a022855eb9e99bd7a0189eeee6d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "87cc0792_3a03efaf",
         "filename": "platform/ext/target/cypress/psoc64/Native_Driver/generated_source/cycfg_peripherals.h",
         "patchSetId": 1
