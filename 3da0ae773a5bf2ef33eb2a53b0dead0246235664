@@ -46,6 +46,52 @@
       "revId": "3da0ae773a5bf2ef33eb2a53b0dead0246235664",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c0d60f1_2b85fe42",
+        "filename": "secure_fw/core/ipc/tfm_psa_client_call.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-11-15T14:19:31Z",
+      "side": 1,
+      "message": "This seems to be the same check as for tfm_psa_connect. Could it be moved to a function?",
+      "range": {
+        "startLine": 44,
+        "startChar": 3,
+        "endLine": 63,
+        "endChar": 5
+      },
+      "revId": "3da0ae773a5bf2ef33eb2a53b0dead0246235664",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6dced560_65f2dfca",
+        "filename": "secure_fw/spm/tfm_spm_db.inc.template",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-11-15T14:19:31Z",
+      "side": 1,
+      "message": "I\u0027ve seen earlier that there is some activity adding IAR compiler support for TF-M. In those patches I\u0027ve seen that 0 long arrays have been removed, as the compiler doesn\u0027t support them. So to not to interfere that activity please add some conditions to only generate dependencies array if there is any dependency for that partition. \n\nAlso at assigning p_dependencies please assign NULL if there are no dependencies.",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 58
+      },
+      "revId": "3da0ae773a5bf2ef33eb2a53b0dead0246235664",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
