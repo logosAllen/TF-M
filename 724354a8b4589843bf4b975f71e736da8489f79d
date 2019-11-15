@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f20ab76d_7fe3e24c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-11-15T12:19:22Z",
+      "side": 1,
+      "message": "I also was thinking of the same thing. \n\nBut in the end I decided not to use platform, as the change really affects the API implementation and the implementation of a __service__. From the code change point of view it is not important that the actual service is the platform service. Implementing this for any other service would result in a very similar change.\n\n(well, except maybe the changes for the SPM request related changes, but those are not in platform code as well.)",
+      "parentUuid": "20f7f50c_9453e49c",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "724354a8b4589843bf4b975f71e736da8489f79d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2710dfe6_1c625e2e",
         "filename": "interface/src/tfm_platform_ipc_api.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-11-15T08:43:48Z",
       "side": 1,
       "message": "According to PSA FF, if len is zero, this indicates an empty buffer and base is ignored. So I think we can skip checking if the input is NULL or not. So I think we can set inlen to 2. And we can check if the invec is valid when using it in SP.",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 5
+      },
+      "revId": "724354a8b4589843bf4b975f71e736da8489f79d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b03313a_efea596e",
+        "filename": "interface/src/tfm_platform_ipc_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-11-15T12:19:22Z",
+      "side": 1,
+      "message": "you can\u0027t omit the NULL check, as you are not assigning the value of the input pointer, but you need to dereference the pointer if there is a valid vector in it.",
+      "parentUuid": "2710dfe6_1c625e2e",
       "range": {
         "startLine": 47,
         "startChar": 1,
