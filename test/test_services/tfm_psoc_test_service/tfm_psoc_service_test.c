@@ -20,7 +20,8 @@
 
 extern ARM_DRIVER_FLASH FLASH_DEV_NAME;
 /* Store test data in the unused flash just beyond the NV counters */
-#define FLASH_LOC (FLASH_NV_COUNTERS_AREA_OFFSET + FLASH_NV_COUNTERS_AREA_SIZE)
+#define NV_COUNTERS_LIMIT MAX(FLASH_NV_COUNTERS_AREA_SIZE, FLASH_AREA_IMAGE_SECTOR_SIZE)
+#define FLASH_LOC (FLASH_NV_COUNTERS_AREA_OFFSET + NV_COUNTERS_LIMIT)
 /* Maximum number of uint32_t to store/retrieve */
 #define BUFFER_SIZE 25
 /* This test assumes that the unused space is the last thing in flash */
