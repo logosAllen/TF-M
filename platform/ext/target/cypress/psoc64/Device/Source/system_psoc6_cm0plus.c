@@ -30,7 +30,7 @@
 #include "cy_syslib.h"
 #include "cy_wdt.h"
 #include "Driver_Flash.h"
-#include "flash_layout.h"
+#include "region_defs.h"
 
 #if !defined(CY_IPC_DEFAULT_CFG_DISABLE)
     #include "cy_ipc_sema.h"
@@ -177,8 +177,12 @@ void SystemInit(void)
     Cy_PDL_Init(CY_DEVICE_CFG);
 
 #if defined (__VTOR_PRESENT) && (__VTOR_PRESENT == 1U)
+#ifdef RAM_VECTORS_SUPPORT
+    SCB->VTOR = (uint32_t) &__ramVectors;   /* Vector Table in RAM */;
+#else
     extern const cy_israddress __Vectors[]; /* Vector Table in flash */;
     SCB->VTOR = (uint32_t) &__Vectors;
+#endif
 #endif
 
     /* Restore FLL registers to the default state as they are not restored by the ROM code */
