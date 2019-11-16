@@ -257,6 +257,20 @@ Sign the images (sign.py overwrites unsigned files with signed ones):
       -n <build folder>/tfm_ns.hex \
       -p platform/ext/target/psoc6/security/policy_dual_stage_CM0p_CM4.json
 
+Note: each image can be signed individually, for example:
+
+.. code-block:: bash
+
+    ./platform/ext/target/psoc64/security/sign.py \
+      -n <build folder>/tfm_ns.hex \
+      -p platform/ext/target/psoc6/security/policy_dual_stage_CM0p_CM4.json
+
+.. code-block:: bash
+
+    ./platform/ext/target/psoc64/security/sign.py \
+      -s <build folder>/tfm_s.hex \
+      -p platform/ext/target/psoc6/security/policy_dual_stage_CM0p_CM4.json
+
 **********************
 Programming the Device
 **********************
