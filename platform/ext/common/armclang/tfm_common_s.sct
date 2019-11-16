@@ -467,6 +467,15 @@ LR_CODE S_CODE_START {
     TFM_PSA_RW_STACK_END +0 ALIGN 32 EMPTY 0x0 {
     }
 
+#ifdef RAM_VECTORS_SUPPORT
+    RAM_VECTORS +0 UNINIT ALIGN 0x100 {
+        * (RESET_RAM, +FIRST)
+    }
+    /* WARNING: use +0 for next following block, if available */
+    RAM_VECTORS_END +0 ALIGN 0x10 {
+    }
+#endif
+
 #if defined (S_RAM_CODE_START)
     /* Executable code allocated in RAM */
     TFM_RAM_CODE S_RAM_CODE_START {
