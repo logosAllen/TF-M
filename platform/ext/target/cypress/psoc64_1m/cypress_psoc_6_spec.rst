@@ -6,20 +6,37 @@ Cypress PSoC 6 Specifics
 Building Multi-Core TF-M on Cypress PSoC 6
 ******************************************
 
+Prerequirements
+=====================
+
 Please make sure you have all required software installed as explained in the
 :doc:`software requirements </docs/user_guides/tfm_sw_requirement>`.
 
-Please install CySecureTools with (requires Python3.7):
+Please also make sure that all the source code are fetched by following
+:doc:`general building instruction </docs/user_guides/tfm_build_instruction>`.
+
+Install CySecureTools with (requires Python3.7):
 
 .. code-block:: bash
 
     pip install cysecuretools
 
+For Python 3.6.8 install it with:
+
+.. code-block:: bash
+
+    pip3 install --ignore-requires-python git+https://github.com/cypresssemiconductorco/cysecuretools@v1.0.0
+
 For more details please refer to
 `CySecureTools <https://pypi.org/project/cysecuretools>`_ page.
 
-Please also make sure that all the source code are fetched by following
-:doc:`general building instruction </docs/user_guides/tfm_build_instruction>`.
+Install OpenOCD with PSoC6 support. It can be obtained from the Cypress Programmer,
+download it from:
+https://www.cypress.com/products/psoc-programming-solutions
+
+PSoC6 must to be provisioned with SecureBoot firmware and a provisioning packet
+containing policy and secure keys. Please refer to the guide at
+https://www.cypress.com/documentation/software-and-drivers/psoc-64-secure-mcu-secure-boot-sdk-user-guide
 
 
 Configuring the build
@@ -53,8 +70,8 @@ line arguments:
            - IPC model with PSA API test suite in Isolation Level 2
              ``ConfigPsaApiTestIPCTfmLevel2.cmake``
 
-   * - -DTARGET_PLATFORM=psoc64
-     - Specifies target platform name ``psoc64``
+   * - -DTARGET_PLATFORM=psoc64_1m
+     - Specifies target platform name ``psoc64_1m``
 
    * - -DCOMPILER=<compiler name>
      - Specifies the compiler toolchain
@@ -86,7 +103,12 @@ listed above.
 
     mkdir <build folder>
     pushd <build folder>
-    cmake -G"Unix Makefiles" -DPROJ_CONFIG=`readlink -f ../configs/ConfigCoreIPC.cmake` -DTARGET_PLATFORM=psoc64 -DCOMPILER=ARMCLANG -DCMAKE_BUILD_TYPE=Debug ../
+    cmake -G"Unix Makefiles" -DPROJ_CONFIG=`readlink \
+          -f ../configs/ConfigCoreIPC.cmake` \
+          -DTARGET_PLATFORM=psoc64_1m \
+          -DCOMPILER=ARMCLANG \
+          -DCMAKE_BUILD_TYPE=Release \
+          -DBL2=False ../
     popd
     cmake --build <build folder> -- -j VERBOSE=1
 
@@ -102,7 +124,11 @@ listed above.
 
     mkdir <build folder>
     pushd <build folder>
-    cmake -G"Unix Makefiles" -DPROJ_CONFIG=`readlink -f ../configs/ConfigRegressionIPC.cmake` -DTARGET_PLATFORM=psoc64 -DCOMPILER=ARMCLANG -DCMAKE_BUILD_TYPE=Debug ../
+    cmake -G"Unix Makefiles" -DPROJ_CONFIG=`readlink \
+          -f ../configs/ConfigRegressionIPC.cmake` \
+          -DTARGET_PLATFORM=psoc64_1m \
+          -DCOMPILER=ARMCLANG \
+          -DCMAKE_BUILD_TYPE=Release ../
     popd
     cmake --build <build folder> -- -j VERBOSE=1
 
@@ -140,9 +166,10 @@ listed above.
         -DPROJ_CONFIG=`readlink -f ../configs/ConfigPsaApiTestIPC.cmake` \
         -DPSA_API_TEST_BUILD_PATH=../psa-arch-tests/api-tests/BUILD_ATT.GNUARM
         -DPSA_API_TEST_ATTESTATION=1 \
-        -DTARGET_PLATFORM=psoc64 \
+        -DTARGET_PLATFORM=psoc64_1m \
         -DCOMPILER=ARMCLANG \
-        -DCMAKE_BUILD_TYPE=Debug
+        -DCMAKE_BUILD_TYPE=Release \
+        -DBL2=False
     popd
     cmake --build <build folder> -- -j VERBOSE=1
 
@@ -158,7 +185,12 @@ listed above.
 
     mkdir <build folder>
     pushd <build folder>
-    cmake -G"Unix Makefiles" -DPROJ_CONFIG=`readlink -f ../configs/ConfigCoreIPCTfmLevel2.cmake` -DTARGET_PLATFORM=psoc64 -DCOMPILER=ARMCLANG -DCMAKE_BUILD_TYPE=Debug ../
+    cmake -G"Unix Makefiles" \
+          -DPROJ_CONFIG=`readlink -f ../configs/ConfigCoreIPCTfmLevel2.cmake` \
+          -DTARGET_PLATFORM=psoc64_1m \
+          -DCOMPILER=ARMCLANG \
+          -DCMAKE_BUILD_TYPE=Release \
+          -DBL2=False ../
     popd
     cmake --build <build folder> -- -j VERBOSE=1
 
@@ -174,7 +206,13 @@ listed above.
 
     mkdir <build folder>
     pushd <build folder>
-    cmake -G"Unix Makefiles" -DPROJ_CONFIG=`readlink -f ../configs/ConfigRegressionIPCTfmLevel2.cmake` -DTARGET_PLATFORM=psoc64 -DCOMPILER=ARMCLANG -DCMAKE_BUILD_TYPE=Debug ../
+    cmake -G"Unix Makefiles" \
+          -DPROJ_CONFIG=`readlink \
+          -f ../configs/ConfigRegressionIPCTfmLevel2.cmake` \
+          -DTARGET_PLATFORM=psoc64_1m \
+          -DCOMPILER=ARMCLANG \
+          -DCMAKE_BUILD_TYPE=Release \
+          -DBL2=False ../
     popd
     cmake --build <build folder> -- -j VERBOSE=1
 
@@ -255,7 +293,21 @@ Sign the images (sign.py overwrites unsigned files with signed ones):
     ./platform/ext/target/psoc64/security/sign.py \
       -s <build folder>/tfm_s.hex \
       -n <build folder>/tfm_ns.hex \
-      -p platform/ext/target/psoc6/security/policy_dual_stage_CM0p_CM4.json
+      -p platform/ext/target/cypress/psoc64_1m/security/policy_dual_stage_CM0p_CM4.json
+
+Note: each image can be signed individually, for example:
+
+.. code-block:: bash
+
+    ./platform/ext/target/psoc64/security/sign.py \
+      -n <build folder>/tfm_ns.hex \
+      -p platform/ext/target/cypress/psoc64_1m/security/policy_dual_stage_CM0p_CM4.json
+
+.. code-block:: bash
+
+    ./platform/ext/target/psoc64/security/sign.py \
+      -s <build folder>/tfm_s.hex \
+      -p platform/ext/target/cypress/psoc64_1m/security/policy_dual_stage_CM0p_CM4.json
 
 **********************
 Programming the Device
@@ -292,12 +344,15 @@ following commands:
 
 .. code-block:: bash
 
+    OPENOCD_PATH=<cyprogrammer dir>/openocd
+    BUILD_DIR=<build folder>
+
     ${OPENOCD_PATH}/bin/openocd \
             -s ${OPENOCD_PATH}/scripts \
             -f interface/kitprog3.cfg \
             -c "set ENABLE_ACQUIRE 0" \
             -f target/psoc6_secure.cfg \
-            -c "init; reset init; flash write_image erase <build folder>/tfm_s.hex" \
+            -c "init; reset init; flash write_image erase ${BUILD_DIR}/tfm_s.hex" \
             -c "resume; reset; exit"
 
     ${OPENOCD_PATH}/bin/openocd \
@@ -305,7 +360,7 @@ following commands:
             -f interface/kitprog3.cfg \
             -c "set ENABLE_ACQUIRE 0" \
             -f target/psoc6_secure.cfg \
-            -c "init; reset init; flash write_image erase <build folder>/tfm_ns.hex" \
+            -c "init; reset init; flash write_image erase ${BUILD_DIR}/tfm_ns.hex" \
             -c "resume; reset; exit"
 
 Optionally, erase SST partition:
