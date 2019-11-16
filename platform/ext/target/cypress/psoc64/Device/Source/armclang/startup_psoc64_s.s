@@ -22,6 +22,8 @@
 ;//-------- <<< Use Configuration Wizard in Context Menu >>> ------------------
 ;*/
 
+                ; INCLUDE "region_defs.h"
+RAM_VECTORS_SUPPORT EQU 1
 
 ; <h> Stack Configuration
 ;   <o> Stack Size (in Bytes) <0x0-0xFFFFFFFF:8>
@@ -99,6 +101,22 @@ Reset_Handler   PROC
                 IMPORT  SystemInit
                 IMPORT  __main
                 CPSID   i              ; Disable IRQs
+
+    IF :DEF: RAM_VECTORS_SUPPORT
+                ; Copy vectors from ROM to RAM
+                LDR r1, =__Vectors
+                LDR r0, =__ramVectors
+                LDR r2, =__Vectors_Size
+Vectors_Copy
+                LDR r3, [r1]
+                STR r3, [r0]
+                ADDS r0, r0, #4
+                ADDS r1, r1, #4
+                SUBS r2, r2, #4
+                CMP r2, #0
+                BNE Vectors_Copy
+    ENDIF
+
                 LDR     R0, =SystemInit
                 BLX     R0
                 MOV     R3, SP
