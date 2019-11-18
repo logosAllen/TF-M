@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "22681b49_382adf5d",
+        "filename": "platform/ext/target/cypress/psoc64/partition/flash_layout.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-11-18T20:29:03Z",
+      "side": 1,
+      "message": "This was driven by the need to give more space to NS image. You\u0027re right, recent tests indicated that we need to increase S partition as well as further increase NS.",
+      "parentUuid": "b015854c_f612f08d",
+      "range": {
+        "startLine": 27,
+        "startChar": 41,
+        "endLine": 27,
+        "endChar": 45
+      },
+      "revId": "00bd1ec119b5e3ca850d970fa53dde7f64563ebe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "92286b74_f02788d9",
         "filename": "platform/ext/target/cypress/psoc64/partition/flash_layout.h",
         "patchSetId": 7
@@ -59,6 +83,30 @@
       "writtenOn": "2019-11-18T03:15:51Z",
       "side": 1,
       "message": "It is really a NS large space. Are you using FreeRTOS (kernel) or Amazon FreeRTOS?",
+      "range": {
+        "startLine": 28,
+        "startChar": 41,
+        "endLine": 28,
+        "endChar": 44
+      },
+      "revId": "00bd1ec119b5e3ca850d970fa53dde7f64563ebe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "880561bf_1288c064",
+        "filename": "platform/ext/target/cypress/psoc64/partition/flash_layout.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-11-18T20:29:03Z",
+      "side": 1,
+      "message": "Yes, Amazon FreeRTOS demand for NS space is tremendous.",
+      "parentUuid": "92286b74_f02788d9",
       "range": {
         "startLine": 28,
         "startChar": 41,
@@ -91,6 +139,30 @@
       "revId": "00bd1ec119b5e3ca850d970fa53dde7f64563ebe",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc71684c_e4c8a44c",
+        "filename": "platform/ext/target/cypress/psoc64/partition/flash_layout.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-11-18T20:29:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4d0ad4f5_ee296735",
+      "range": {
+        "startLine": 33,
+        "startChar": 36,
+        "endLine": 33,
+        "endChar": 51
+      },
+      "revId": "00bd1ec119b5e3ca850d970fa53dde7f64563ebe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
