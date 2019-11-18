@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "platform/include/tfm_plat_device_id.h"
+#include "tfm_plat_device_id.h"
 #include <stddef.h>
 /*
  * NOTE: Functions in this file must be ported per target platform.

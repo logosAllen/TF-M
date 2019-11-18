@@ -21,7 +21,7 @@
  * not be used in production code. It is exclusively for testing purposes.
  */
 
-#include "platform/include/tfm_plat_nv_counters.h"
+#include "tfm_plat_nv_counters.h"
 
 #include <limits.h>
 #include "Driver_Flash.h"

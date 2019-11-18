@@ -5,7 +5,7 @@
  *
  */
 
-#include "platform/include/tfm_attest_hal.h"
+#include "tfm_attest_hal.h"
 #include <stdint.h>
 
 /* Example verification service URL for initial attestation token */

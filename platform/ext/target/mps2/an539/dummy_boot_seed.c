@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "platform/include/tfm_plat_boot_seed.h"
+#include "tfm_plat_boot_seed.h"
 
 /*!
  * \def BOOT_SEED

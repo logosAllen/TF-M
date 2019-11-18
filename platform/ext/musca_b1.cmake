@@ -61,6 +61,7 @@ embedded_include_directories(PATH "${PLATFORM_DIR}/target/musca_b1/Native_Driver
 embedded_include_directories(PATH "${PLATFORM_DIR}/target/musca_b1/partition" ABSOLUTE)
 embedded_include_directories(PATH "${PLATFORM_DIR}/target/musca_b1/services/include" ABSOLUTE)
 embedded_include_directories(PATH "${PLATFORM_DIR}/../include" ABSOLUTE)
+embedded_include_directories(PATH "${PLATFORM_DIR}/common" ABSOLUTE)
 
 # Gather all source files we need.
 if (TFM_PARTITION_PLATFORM)

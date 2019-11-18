@@ -6,7 +6,7 @@
  */
 
 #include <stdint.h>
-#include "platform/include/tfm_plat_crypto_keys.h"
+#include "tfm_plat_crypto_keys.h"
 /**
  * \file tfm_rotpk.c
  *

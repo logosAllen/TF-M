@@ -6,7 +6,7 @@
  */
 
 #include "timer_cmsdk_drv.h"
-#include "platform/include/tfm_plat_defs.h"
+#include "tfm_plat_defs.h"
 #include "tfm_plat_test.h"
 #include "device_definition.h"
 

@@ -6,7 +6,7 @@
  */
 
 #include <stdbool.h>
-#include "platform/include/tfm_platform_system.h"
+#include "tfm_platform_system.h"
 #include "platform_description.h"
 #include "target_cfg.h"
 #include "device_definition.h"

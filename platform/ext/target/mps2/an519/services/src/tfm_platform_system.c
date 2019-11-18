@@ -5,7 +5,7 @@
  *
  */
 
-#include "platform/include/tfm_platform_system.h"
+#include "tfm_platform_system.h"
 #include "cmsis.h"
 
 void tfm_platform_hal_system_reset(void)

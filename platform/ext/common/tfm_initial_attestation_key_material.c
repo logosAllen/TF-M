@@ -6,8 +6,8 @@
  */
 
 #include <stdint.h>
-#include "platform/include/tfm_plat_defs.h"
-#include "platform/include/tfm_plat_crypto_keys.h"
+#include "tfm_plat_defs.h"
+#include "tfm_plat_crypto_keys.h"
 #include "psa/crypto_types.h"
 #include "psa/crypto_values.h"
 
