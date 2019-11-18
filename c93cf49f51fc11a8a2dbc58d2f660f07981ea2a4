@@ -22,6 +22,30 @@
       "revId": "c93cf49f51fc11a8a2dbc58d2f660f07981ea2a4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed8b2eec_a93f0d2a",
+        "filename": "secure_fw/spm/spm_api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-11-18T03:36:33Z",
+      "side": 1,
+      "message": "The client id is the same in handle and message. But I think it is better to keep the client_id separately in handle structure since handle validation is before filling message and it will be much easier to validate handle. \n\nTo align the code, I am going to modify two places:\n- change the caller_id to client_id in handle structure;\n- change the parameter ns_caller to client_id in tfm_spm_fill_msg() to avoid calculating the client_id again.\n\nWhat\u0027s your idea?",
+      "parentUuid": "e99ba67f_c81708f1",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 22
+      },
+      "revId": "c93cf49f51fc11a8a2dbc58d2f660f07981ea2a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
