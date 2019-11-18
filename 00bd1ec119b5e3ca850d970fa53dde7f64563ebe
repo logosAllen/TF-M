@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e50b21c4_cda2bfaf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-18T03:15:51Z",
+      "side": 1,
+      "message": "As commented in the source code, it would be better to remove this comment, I guess.",
+      "range": {
+        "startLine": 16,
+        "startChar": 36,
+        "endLine": 16,
+        "endChar": 51
+      },
+      "revId": "00bd1ec119b5e3ca850d970fa53dde7f64563ebe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b015854c_f612f08d",
+        "filename": "platform/ext/target/cypress/psoc64/partition/flash_layout.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-18T03:15:51Z",
+      "side": 1,
+      "message": "Is 256KB enough for Secure image? Is it possible to increase the margin a little?",
+      "range": {
+        "startLine": 27,
+        "startChar": 41,
+        "endLine": 27,
+        "endChar": 45
+      },
+      "revId": "00bd1ec119b5e3ca850d970fa53dde7f64563ebe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92286b74_f02788d9",
+        "filename": "platform/ext/target/cypress/psoc64/partition/flash_layout.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-18T03:15:51Z",
+      "side": 1,
+      "message": "It is really a NS large space. Are you using FreeRTOS (kernel) or Amazon FreeRTOS?",
+      "range": {
+        "startLine": 28,
+        "startChar": 41,
+        "endLine": 28,
+        "endChar": 44
+      },
+      "revId": "00bd1ec119b5e3ca850d970fa53dde7f64563ebe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d0ad4f5_ee296735",
+        "filename": "platform/ext/target/cypress/psoc64/partition/flash_layout.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-18T03:15:51Z",
+      "side": 1,
+      "message": "Although NV counters only occupy the 24 Bytes, the whole 4KB will be flashed/erase together in latest implementation on master branch. Thus I\u0027d suggest to remove the additional comment to avoid incorrectly re-using this part of Flash.",
+      "range": {
+        "startLine": 33,
+        "startChar": 36,
+        "endLine": 33,
+        "endChar": 51
+      },
+      "revId": "00bd1ec119b5e3ca850d970fa53dde7f64563ebe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e37b178c_aa8f0e82",
+        "filename": "platform/ext/target/cypress/psoc64/partition/flash_layout.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-18T03:15:51Z",
+      "side": 1,
+      "message": "It should be the whole 4KB.",
+      "range": {
+        "startLine": 92,
+        "startChar": 41,
+        "endLine": 92,
+        "endChar": 45
+      },
+      "revId": "00bd1ec119b5e3ca850d970fa53dde7f64563ebe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
