@@ -67,6 +67,10 @@ endif()
 # building status in multi-core scenario.
 # The updated configuration will be used in following compiler setting.
 if (DEFINED TFM_MULTI_CORE_TOPOLOGY AND TFM_MULTI_CORE_TOPOLOGY)
+	if (NOT CORE_IPC)
+		message(FATAL_ERROR "CORE_IPC is OFF. Multi-core topology should work in IPC model.")
+	endif()
+
 	include("Common/MultiCore")
 
 	if (NOT DEFINED TFM_BUILD_IN_SPE)
@@ -74,9 +78,7 @@ if (DEFINED TFM_MULTI_CORE_TOPOLOGY AND TFM_MULTI_CORE_TOPOLOGY)
 	else()
 		select_arm_cpu_type(${TFM_BUILD_IN_SPE})
 	endif()
-endif()
 
-if (DEFINED TFM_MULTI_CORE_TOPOLOGY AND TFM_MULTI_CORE_TOPOLOGY)
 	# CMSE is unnecessary in multi-core scenarios.
 	# TODO: Need further discussion about if CMSE is required when an Armv8-M
 	# core acts as secure core in multi-core scenario.
@@ -165,6 +167,10 @@ endif()
 
 if (CORE_IPC)
 	set(TFM_PSA_API ON)
+
+	if (DEFINED TFM_MULTI_CORE_TOPOLOGY AND TFM_MULTI_CORE_TOPOLOGY)
+		add_definitions(-DTFM_MULTI_CORE_TOPOLOGY=1)
+	endif()
 
 	# Disable IPC Test by default if the config or platform doesn't explicitly
 	# require it
