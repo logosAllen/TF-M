@@ -414,10 +414,7 @@ Reset_Handler:
     bl Cy_SystemInitFpuEnable
 #endif
 
-#ifndef __NO_SYSTEM_INIT
     bl    SystemInit
-#endif
-
     cpsie i
 
 #ifndef __START
