@@ -22,6 +22,30 @@
       "revId": "3da0ae773a5bf2ef33eb2a53b0dead0246235664",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e0d4daa_25369f25",
+        "filename": "secure_fw/services/initial_attestation/tfm_initial_attestation.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-11-18T08:30:01Z",
+      "side": 0,
+      "message": "Actually, the memory allocation function is not supported in TF-M. The malloc function can be used is because the \u0027ARM_LIB_STACK\u0027 is provided in the linker file. But \u0027ARM_LIB_STACK\u0027 is not aimed to be used by memory allocation function.\nThe real memory allocation function will be implemented in the secure partition run time library.",
+      "parentUuid": "464795aa_f0b9095c",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 23
+      },
+      "revId": "3da0ae773a5bf2ef33eb2a53b0dead0246235664",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
