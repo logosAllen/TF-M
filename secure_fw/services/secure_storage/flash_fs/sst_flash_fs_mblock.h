@@ -10,8 +10,8 @@
 
 #include <stdint.h>
 
-#include "secure_fw/services/secure_storage/flash/sst_flash.h"
-#include "secure_fw/services/secure_storage/sst_object_defs.h"
+#include "sst_flash.h"
+#include "sst_object_defs.h"
 #include "psa/protected_storage.h"
 
 /*!

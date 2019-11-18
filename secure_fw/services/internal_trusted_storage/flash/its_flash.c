@@ -8,7 +8,7 @@
 #include "its_flash.h"
 
 #include "Driver_Flash.h"
-#include "secure_fw/services/internal_trusted_storage/its_utils.h"
+#include "its_utils.h"
 #include "tfm_memory_utils.h"
 
 #ifndef ITS_FLASH_AREA_ADDR

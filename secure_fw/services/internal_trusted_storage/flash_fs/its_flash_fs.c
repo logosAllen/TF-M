@@ -10,8 +10,8 @@
 #include "its_flash_fs_dblock.h"
 #include "its_flash_fs_mblock.h"
 #include "tfm_memory_utils.h"
-#include "secure_fw/services/internal_trusted_storage/flash/its_flash.h"
-#include "secure_fw/services/internal_trusted_storage/its_utils.h"
+#include "its_flash.h"
+#include "its_utils.h"
 
 #define ITS_FLASH_FS_INIT_FILE 0
 

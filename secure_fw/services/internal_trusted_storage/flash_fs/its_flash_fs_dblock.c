@@ -7,7 +7,7 @@
 
 #include "its_flash_fs_dblock.h"
 
-#include "secure_fw/services/internal_trusted_storage/flash/its_flash.h"
+#include "its_flash.h"
 
 /**
  * \brief Converts logical data block number to physical number.

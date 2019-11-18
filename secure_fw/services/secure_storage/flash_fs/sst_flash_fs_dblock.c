@@ -7,8 +7,8 @@
 
 #include "sst_flash_fs_dblock.h"
 
-#include "secure_fw/services/secure_storage/sst_utils.h"
-#include "secure_fw/services/secure_storage/flash/sst_flash.h"
+#include "sst_utils.h"
+#include "sst_flash.h"
 
 /**
  * \brief Converts logical data block number to physical number.

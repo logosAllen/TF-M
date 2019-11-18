@@ -8,7 +8,7 @@
 /*********** WARNING: This is an auto-generated file. Do not edit! ***********/
 
 #include "tfm_secure_api.h"
-#include "secure_fw/spm/spm_partition_defs.h"
+#include "spm_partition_defs.h"
 
 /******** TFM_SP_STORAGE ********/
 psa_status_t tfm_sst_set_req(psa_invec *, size_t, psa_outvec *, size_t);

@@ -6,10 +6,10 @@
 
 #include <stdbool.h>
 
-#include "platform/include/tfm_spm_hal.h"
+#include "tfm_spm_hal.h"
 #include "region_defs.h"
 #include "secure_utilities.h"
-#include "secure_fw/spm/spm_api.h"
+#include "spm_api.h"
 #include "spm_db.h"
 #include "tfm_internal.h"
 #include "tfm_multi_core.h"
