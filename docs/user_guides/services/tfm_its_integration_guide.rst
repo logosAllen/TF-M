@@ -253,6 +253,14 @@ needs. The list of ITS services flags are:
   flag is set by default in the regression tests, if it is not defined by the
   platform. The ITS regression tests reduce the life of the flash memory
   as they write/erase multiple times in the memory.
+- ``ITS_BUF_SIZE``- this flag sets the size of the partition's internal data
+  transfer buffer. If this flag is not set, then ``ITS_MAX_ASSET_SIZE`` is used
+  to allow asset data to be copied between the client and the filesystem in one
+  iteration. Reducing the buffer size will decrease the RAM usage of the
+  partition at the expense of latency, as data will be copied in multiple
+  iterations. *Note:* when data is copied in multiple iterations, the atomicity
+  property of the filesystem is lost in the case of an asynchronous power
+  failure.
 
 --------------
 
