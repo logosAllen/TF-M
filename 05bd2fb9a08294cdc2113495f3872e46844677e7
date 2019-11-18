@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b400592c_5e6002ea",
+        "filename": "platform/ext/target/cypress/psoc64/Device/Source/armclang/startup_psoc64_s.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000078
+      },
+      "writtenOn": "2019-11-18T23:18:25Z",
+      "side": 1,
+      "message": "Hacking before figuring out how to include C header properly",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "05bd2fb9a08294cdc2113495f3872e46844677e7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
