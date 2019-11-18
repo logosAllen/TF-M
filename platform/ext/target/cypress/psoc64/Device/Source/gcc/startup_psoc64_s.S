@@ -266,9 +266,7 @@ Reset_Handler:
     dsb 0xF
 #endif
 
-#ifndef __NO_SYSTEM_INIT
     bl    SystemInit
-#endif
 
     mrs     r0, control    /* Get control value */
     movs    r1, #2
