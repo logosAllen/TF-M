@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "464795aa_f0b9095c",
+        "filename": "secure_fw/services/initial_attestation/tfm_initial_attestation.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000061
+      },
+      "writtenOn": "2019-11-18T05:28:55Z",
+      "side": 0,
+      "message": "I think, TFM supports heap memory for PSA-ROT partition. You may want to review which partition uses the heap memory which not. And remove this field accordingly.",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 23
+      },
+      "revId": "3da0ae773a5bf2ef33eb2a53b0dead0246235664",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
