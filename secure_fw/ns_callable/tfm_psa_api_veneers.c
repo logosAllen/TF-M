@@ -80,20 +80,22 @@ int32_t tfm_core_ns_ipc_request(void *fn, int32_t arg1, int32_t arg2,
 __tfm_secure_gateway_attributes__
 uint32_t tfm_psa_framework_version_veneer(void)
 {
-    TFM_CORE_NS_IPC_REQUEST_VENEER(tfm_svcall_psa_framework_version, 0, 0,
-                                   0, 0);
+    TFM_CORE_NS_IPC_REQUEST_VENEER((void *) tfm_svcall_psa_framework_version, 0,
+                                   0, 0, 0);
 }
 
 __tfm_secure_gateway_attributes__
 uint32_t tfm_psa_version_veneer(uint32_t sid)
 {
-    TFM_CORE_NS_IPC_REQUEST_VENEER(tfm_svcall_psa_version, sid, 0, 0, 0);
+    TFM_CORE_NS_IPC_REQUEST_VENEER((void *) tfm_svcall_psa_version, sid, 0, 0,
+                                   0);
 }
 
 __tfm_secure_gateway_attributes__
 psa_handle_t tfm_psa_connect_veneer(uint32_t sid, uint32_t version)
 {
-    TFM_CORE_NS_IPC_REQUEST_VENEER(tfm_svcall_psa_connect, sid, version, 0, 0);
+    TFM_CORE_NS_IPC_REQUEST_VENEER((void *) tfm_svcall_psa_connect, sid,
+                                   version, 0, 0);
 }
 
 __tfm_secure_gateway_attributes__
@@ -102,14 +104,15 @@ psa_status_t tfm_psa_call_veneer(psa_handle_t handle,
                                const psa_invec *in_vec,
                                psa_outvec *out_vec)
 {
-    TFM_CORE_NS_IPC_REQUEST_VENEER(tfm_svcall_psa_call, handle, ctrl_param,
-                                   in_vec, out_vec);
+    TFM_CORE_NS_IPC_REQUEST_VENEER((void *) tfm_svcall_psa_call, handle,
+                                   ctrl_param, in_vec, out_vec);
 }
 
 __tfm_secure_gateway_attributes__
 psa_status_t tfm_psa_close_veneer(psa_handle_t handle)
 {
-    TFM_CORE_NS_IPC_REQUEST_VENEER(tfm_svcall_psa_close, handle, 0, 0, 0);
+    TFM_CORE_NS_IPC_REQUEST_VENEER((void *) tfm_svcall_psa_close, handle, 0, 0,
+                                   0);
 }
 
 void tfm_psa_ipc_request_handler(uint32_t svc_ctx[])
