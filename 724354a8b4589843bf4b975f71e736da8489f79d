@@ -116,6 +116,30 @@
       "revId": "724354a8b4589843bf4b975f71e736da8489f79d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db2ba931_82afb79c",
+        "filename": "secure_fw/services/platform/platform_sp.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-11-19T14:51:18Z",
+      "side": 1,
+      "message": "If this code runs, that means a very serious inconsistency in the system: The SPM set a signal that the service is not aware of. As the root cause of that cannot be traced from the service, it seems to be a reasonable idea not to return. \n\nAs the fixme comment suggests, later the error could be propagated back to the SPM, and the SPM might be able to do some  more sophisticated error handling.",
+      "parentUuid": "6e2240db_4f61aa63",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 13
+      },
+      "revId": "724354a8b4589843bf4b975f71e736da8489f79d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
