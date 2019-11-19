@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d83bb8d1_bd499610",
+        "filename": "platform/ext/target/cypress/psoc64/cypress_psoc_6_spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-19T02:59:30Z",
+      "side": 1,
+      "message": "Similar suggestions as those in PSoC 64 1M spec.",
+      "revId": "783147cee78c0d924fbdbd43db8e1c9f09038914",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "502e481b_61d8fac0",
+        "filename": "platform/ext/target/cypress/psoc64_1m/cypress_psoc_6_spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-19T02:59:30Z",
+      "side": 1,
+      "message": "Shall we specify it is for PSoC 64 1MB version?",
+      "revId": "783147cee78c0d924fbdbd43db8e1c9f09038914",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e16838d_4e068446",
+        "filename": "platform/ext/target/cypress/psoc64_1m/cypress_psoc_6_spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-19T02:59:30Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "783147cee78c0d924fbdbd43db8e1c9f09038914",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2732a82_beb85187",
+        "filename": "platform/ext/target/cypress/psoc64_1m/cypress_psoc_6_spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-19T02:59:30Z",
+      "side": 1,
+      "message": "Even if in Python3.7, the latest cysecuretools is unavailable. According to my experience, it should add specific version.\npip install cysecuretools\u003d\u003d1.0.0",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "783147cee78c0d924fbdbd43db8e1c9f09038914",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e22bde0_a3208c97",
+        "filename": "platform/ext/target/cypress/psoc64_1m/cypress_psoc_6_spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-19T02:59:30Z",
+      "side": 1,
+      "message": "If we force BL2 as False in cmake config file, do we have to set it here in command line?\nI wonder if we can mention it could be optional.",
+      "range": {
+        "startLine": 172,
+        "startChar": 8,
+        "endLine": 172,
+        "endChar": 19
+      },
+      "revId": "783147cee78c0d924fbdbd43db8e1c9f09038914",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e1307d0_3140a888",
+        "filename": "platform/ext/target/cypress/psoc64_1m/cypress_psoc_6_spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-19T02:59:30Z",
+      "side": 1,
+      "message": "Please add `-` or `#` before each line. Otherwise, these two lines won\u0027t be shown as list.",
+      "revId": "783147cee78c0d924fbdbd43db8e1c9f09038914",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd01578e_84d8e4d5",
+        "filename": "platform/ext/target/cypress/psoc64_1m/cypress_psoc_6_spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-19T02:59:30Z",
+      "side": 1,
+      "message": "I\u0027m a little confused here. I copied two json file under keys folder. But the tool still asks for PEM files of the keys. Could you clarify it here?",
+      "revId": "783147cee78c0d924fbdbd43db8e1c9f09038914",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1aeb1d1c_af7507ee",
+        "filename": "platform/ext/target/cypress/psoc64_1m/cypress_psoc_6_spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-19T02:59:30Z",
+      "side": 1,
+      "message": "According to Ray, another option is required here:\n` -c \"set FLASH_RESTRICTION_SIZE 0xD0000\" \\`",
+      "revId": "783147cee78c0d924fbdbd43db8e1c9f09038914",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
