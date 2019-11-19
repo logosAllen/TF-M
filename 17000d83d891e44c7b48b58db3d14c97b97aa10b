@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee1e27a9_6117fdf6",
+        "filename": "platform/ext/common/cc312/cc312_provisioning.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T14:16:05Z",
+      "side": 1,
+      "message": "All these really needed? try to reduce",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "17000d83d891e44c7b48b58db3d14c97b97aa10b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d1bf301_63b5f90b",
+        "filename": "platform/ext/common/cc312/cc312_provisioning.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T14:16:05Z",
+      "side": 1,
+      "message": "Program the number of zero bits in the private key.",
+      "range": {
+        "startLine": 147,
+        "startChar": 7,
+        "endLine": 147,
+        "endChar": 46
+      },
+      "revId": "17000d83d891e44c7b48b58db3d14c97b97aa10b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "002d9dfe_56ee7b15",
+        "filename": "platform/ext/common/cc312/cc312_provisioning.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T14:16:05Z",
+      "side": 1,
+      "message": "F",
+      "range": {
+        "startLine": 238,
+        "startChar": 16,
+        "endLine": 238,
+        "endChar": 17
+      },
+      "revId": "17000d83d891e44c7b48b58db3d14c97b97aa10b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b437b7d4_4a8de3e1",
+        "filename": "platform/ext/common/cc312/cc312_provisioning.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T14:16:05Z",
+      "side": 1,
+      "message": "put a comment that these offsets are in word and not byte granularity",
+      "revId": "17000d83d891e44c7b48b58db3d14c97b97aa10b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dae269e2_c4eea332",
+        "filename": "platform/ext/musca_b1.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T14:16:05Z",
+      "side": 1,
+      "message": "Seems incorrect comment, change is related to attestation key provisioning.",
+      "range": {
+        "startLine": 233,
+        "startChar": 4,
+        "endLine": 233,
+        "endChar": 40
+      },
+      "revId": "17000d83d891e44c7b48b58db3d14c97b97aa10b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "beb7901a_dc066bc7",
+        "filename": "platform/ext/musca_b1.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T14:16:05Z",
+      "side": 1,
+      "message": "Replace with this:\nembedded_include_directories(PATH \"${CMAKE_CURRENT_BINARY_DIR}/services/crypto/cryptocell/install/include\" ABSOLUTE)\nembedded_include_directories(PATH \"${PLATFORM_DIR}/common/cc312/\" ABSOLUTE)",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 104
+      },
+      "revId": "17000d83d891e44c7b48b58db3d14c97b97aa10b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
