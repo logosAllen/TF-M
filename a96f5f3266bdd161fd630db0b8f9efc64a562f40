@@ -187,6 +187,30 @@
     },
     {
       "key": {
+        "uuid": "8aa758ae_15718a30",
+        "filename": "secure_fw/services/crypto/crypto_generator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-11-19T13:41:33Z",
+      "side": 1,
+      "message": "We can do, it is a fairly straightforward addition and can go separately to the ITS patches based on top of it. Just it needs to be reviewed, and CC312 patches will need to be rebased on top",
+      "parentUuid": "049cdfb1_626ec57b",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 43
+      },
+      "revId": "a96f5f3266bdd161fd630db0b8f9efc64a562f40",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46c793e3_783ad4d6",
         "filename": "secure_fw/services/crypto/crypto_generator.c",
         "patchSetId": 1
