@@ -10,6 +10,8 @@ cmake_minimum_required(VERSION 3.7)
 list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
 include("Common/BuildSys")
 
+set(BUILD_ROOT_DIR ${CMAKE_CURRENT_BINARY_DIR})
+
 add_subdirectory(secure_fw)
 add_subdirectory(app)
 if (BL2)
