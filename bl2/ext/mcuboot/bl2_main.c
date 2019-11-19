@@ -24,7 +24,6 @@
 #include "bootutil/bootutil_log.h"
 #include "bootutil/image.h"
 #include "bootutil/bootutil.h"
-#include "flash_map/flash_map.h"
 #include "bl2/include/boot_record.h"
 #include "security_cnt.h"
 #include "bl2/include/boot_hal.h"
@@ -162,6 +161,12 @@ int main(void)
     __set_MSPLIM(msp_stack_bottom);
 #endif
 
+    /* Perform platform specific initialization */
+    if (boot_platform_init() != ARM_DRIVER_OK) {
+        while (1)
+            ;
+    }
+
 #if BOOT_LOG_LEVEL > BOOT_LOG_LEVEL_OFF
     stdio_init();
 #endif
@@ -172,13 +177,6 @@ int main(void)
      * memory from the provided static buffer instead of from the heap.
      */
     mbedtls_memory_buffer_alloc_init(mbedtls_mem_buf, BL2_MBEDTLS_MEM_BUF_LEN);
-
-    rc = FLASH_DEV_NAME.Initialize(NULL);
-    if(rc != ARM_DRIVER_OK) {
-        BOOT_LOG_ERR("Error while initializing Flash Interface");
-        while (1)
-            ;
-    }
 
     rc = boot_nv_security_counter_init();
     if (rc != 0) {
