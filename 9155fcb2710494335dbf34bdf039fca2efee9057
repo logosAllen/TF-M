@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "852e107d_4f1d8d84",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T13:54:11Z",
+      "side": 1,
+      "message": "public key",
+      "range": {
+        "startLine": 7,
+        "startChar": 26,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "9155fcb2710494335dbf34bdf039fca2efee9057",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2a401f1_8add182d",
         "filename": "test/suites/attestation/attest_public_key.c",
         "patchSetId": 1
