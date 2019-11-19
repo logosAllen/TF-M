@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f9a6b4cf_069477a1",
+        "filename": "secure_fw/core/ipc/tfm_psa_client_call.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-11-19T06:36:54Z",
+      "side": 1,
+      "message": "Do you have any fancy ideas?",
+      "parentUuid": "479c96b1_0c859d19",
+      "revId": "feab419e92f53d715ed38ccea37f3abb477c1a0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "689a4de4_6bf3c228",
         "filename": "secure_fw/core/ipc/tfm_psa_client_call.c",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2019-11-18T03:49:28Z",
       "side": 1,
       "message": "It can be skipped since the for loop will also break when in_num \u003d\u003d 1. The check processes cost very similar.",
+      "range": {
+        "startLine": 144,
+        "startChar": 4,
+        "endLine": 144,
+        "endChar": 21
+      },
+      "revId": "feab419e92f53d715ed38ccea37f3abb477c1a0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99a8648f_97a901c0",
+        "filename": "secure_fw/core/ipc/tfm_psa_client_call.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-11-19T06:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "689a4de4_6bf3c228",
       "range": {
         "startLine": 144,
         "startChar": 4,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "44ece757_1a786084",
+        "filename": "secure_fw/core/ipc/tfm_psa_client_call.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-11-19T06:36:54Z",
+      "side": 1,
+      "message": "Thanks for your suggestion. I remove the length \u003d 0 check, it is included in the inptr[j].base + inptr[j].len \u003c\u003d inptr[i].base check.",
+      "parentUuid": "6e7ecdc2_a03b0b0c",
+      "revId": "feab419e92f53d715ed38ccea37f3abb477c1a0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a881540_f3b6738c",
         "filename": "secure_fw/core/ipc/tfm_psa_client_call.c",
         "patchSetId": 1
@@ -70,6 +130,30 @@
       "writtenOn": "2019-11-18T03:49:28Z",
       "side": 1,
       "message": "It is assumed here that inptr[j].base + inptr[j].len doesn\u0027t overflow but I cannot find any dedicated check before this check. Please make sure if it is necessary to add additional check.",
+      "range": {
+        "startLine": 149,
+        "startChar": 26,
+        "endLine": 149,
+        "endChar": 54
+      },
+      "revId": "feab419e92f53d715ed38ccea37f3abb477c1a0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50fe1077_b4836870",
+        "filename": "secure_fw/core/ipc/tfm_psa_client_call.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-11-19T06:36:54Z",
+      "side": 1,
+      "message": "tfm_memory_check will check whether overflow.\nI move the overlap check under tfm_memory_check, then maybe a little better.",
+      "parentUuid": "2a881540_f3b6738c",
       "range": {
         "startLine": 149,
         "startChar": 26,
@@ -116,6 +200,54 @@
       "writtenOn": "2019-11-18T03:49:28Z",
       "side": 1,
       "message": "intpr[j].base should be aligned with inptr[j].base in line 149, instead of with \"!\".",
+      "range": {
+        "startLine": 150,
+        "startChar": 24,
+        "endLine": 150,
+        "endChar": 29
+      },
+      "revId": "feab419e92f53d715ed38ccea37f3abb477c1a0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cdbe14f_945114d2",
+        "filename": "secure_fw/core/ipc/tfm_psa_client_call.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-11-19T06:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "391e69f9_8f7c1a67",
+      "range": {
+        "startLine": 150,
+        "startChar": 41,
+        "endLine": 150,
+        "endChar": 69
+      },
+      "revId": "feab419e92f53d715ed38ccea37f3abb477c1a0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deef51d4_7e61028c",
+        "filename": "secure_fw/core/ipc/tfm_psa_client_call.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-11-19T06:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec303045_76c9ac1a",
       "range": {
         "startLine": 150,
         "startChar": 24,
