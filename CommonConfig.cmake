@@ -145,8 +145,30 @@ set (TEST_FRAMEWORK_S  OFF)
 set (TEST_FRAMEWORK_NS OFF)
 set (TFM_PSA_API OFF)
 set (TFM_LEGACY_API ON)
+set (CONFIG_TFM_GENFILES ON)
 
-set (TFM_GEN_DIR ${CMAKE_CURRENT_LIST_DIR}/tools/tfm_gen)
+if(NOT DEFINED TFM_GEN_DIR)
+	set(TFM_GEN_DIR ${TFM_ROOT}/tools/tfm_gen)
+endif()
+
+if(NOT DEFINED TFM_MANIFEST)
+	set(TFM_MANIFEST ${TFM_ROOT}/tools/tfm_manifest_list.yaml)
+endif()
+
+if(NOT DEFINED TFM_GEN_LIST)
+	set(TFM_GEN_LIST ${TFM_ROOT}/tools/tfm_generated_file_list.yaml)
+endif()
+
+set(GEN_FILE_CMD python3 tools/tfm_parse_manifest_list.py -o ${TFM_GEN_DIR}
+                 -m ${TFM_MANIFEST} ${TFM_MANIFEST_APPEND} -f ${TFM_GEN_LIST} ${TFM_GEN_LIST_APPEND}
+                 WORKING_DIRECTORY ${TFM_ROOT_DIR})
+
+if (CONFIG_TFM_GENFILES AND NOT EXISTS ${TFM_GEN_DIR})
+	# ${TFM_GEN_DIR}/CMakeLists.inc will be included so if the file does not exist
+	# there will be error.
+	generate_files()
+endif()
+
 include(${TFM_GEN_DIR}/CMakeLists.inc)
 
 option(TFM_PARTITION_AUDIT_LOG "Enable the TF-M Audit Log partition" ON)
