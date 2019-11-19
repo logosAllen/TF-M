@@ -34,7 +34,7 @@ struct tfm_core_test_call_args_t {
  *
  * \return Returns value depending on fn_ptr.
  */
-int32_t tfm_core_test_call(void *fn_ptr,
+int32_t tfm_core_test_call(int32_t (*fn_ptr)(),
                                         struct tfm_core_test_call_args_t *args);
 
 #ifdef __cplusplus

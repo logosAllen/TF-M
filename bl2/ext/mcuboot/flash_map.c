@@ -280,7 +280,7 @@ int flash_area_id_from_image_slot(int slot)
         return area_id_tab[slot];
     }
 
-    return -EINVAL; /* flash_area_open will fail on that */
+    return -1; /* flash_area_open will fail on that */
 }
 
 int flash_area_id_to_image_slot(int area_id)
