@@ -754,3 +754,36 @@ function(_embedded_apply_linker_cmd_file_setting TARGET)
 	get_property(_LINKER_INCLUDES GLOBAL PROPERTY EMBEDDED_LINKER_INCLUDES_${TARGET})
 	compiler_set_linkercmdfile(TARGET ${TARGET} PATH ${_LINKER_CMD_FILE} DEFINES ${_LINKER_DEFINES} INCLUDES ${_LINKER_INCLUDES})
 endfunction()
+
+function(generate_tfm_dependencies_json GEN_DEPS DEPS_FILE)
+	set(DEPENDENCY_JSON "["
+    "\t{"
+    "\t\t\"name\": \"Mbed TLS\","
+    "\t\t\"git_link\": \"https://github.com/ARMmbed/mbedtls.git\","
+    "\t\t\"version\": \"mbedtls-2.7.9\""
+	"\t},"
+    "\t{"
+    "\t\t\"name\": \"Mbed Crypto\","
+    "\t\t\"git_link\": \"https://github.com/ARMmbed/mbed-crypto.git\","
+    "\t\t\"version\": \"mbedcrypto-1.1.0\""
+	"\t},"
+    "\t{"
+    "\t\t\"name\": \"CMSIS\","
+    "\t\t\"git_link\": \"https://github.com/ARM-software/CMSIS_5.git\","
+    "\t\t\"version\": \"5.5.0\""
+	"\t}"
+	"]"
+	)
+
+	if(${GEN_DEPS})
+		if(IS_ABSOLUTE ${DEPS_FILE})
+			message(FATAL_ERROR "Please specify only the name of the file for option -DDEPS_FILE")
+		endif()
+		string(APPEND DEPENDENCY_FILE ${CMAKE_BINARY_DIR} "/" ${DEPS_FILE})
+		string(REPLACE ";" "\n" DEPENDENCY_JSON ${DEPENDENCY_JSON})
+		file(WRITE ${DEPENDENCY_FILE} ${DEPENDENCY_JSON})
+		message(STATUS "Created dependency JSON file: " ${DEPENDENCY_FILE})
+	endif()
+	unset(GEN_DEPS CACHE)
+	unset(DEPS_FILE CACHE)
+endfunction()

@@ -70,6 +70,25 @@ External dependency
 - `CMSIS_5` is used to import RTX for the example non-secure app
 - Mbed TLS and Mbed Crypto are used as crypto libraries on the secure side
 
+It is possible to get the tf-m external dependency list in json format using cmake.
+
+.. code-block:: bash
+
+    cd <TF-M base folder>
+    git clone https://git.trustedfirmware.org/trusted-firmware-m.git
+    cd trusted-firmware-m
+    mkdir cmake_build
+    cd cmake_build
+    cmake .. -DGEN_DEPS=1 -DDEPS_FILE=dependencies.json
+
+.. list-table::
+
+  * - -DGEN_DEPS=<value>
+    - Generate TF-M dependency list in JSON format. Should be set to 1.
+
+  * - -DDEPS_FILE=<File Name>
+    - Name of the JSON file. It'll be created under `cmake_build` directory.
+
 ****************
 TF-M build steps
 ****************
