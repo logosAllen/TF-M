@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "71eb9892_4808a0cd",
+        "filename": "platform/ext/target/cypress/psoc64/partition/flash_layout.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-19T03:21:54Z",
+      "side": 1,
+      "message": "Sorry for coming back again.\nI didn\u0027t have a chance to try but I\u0027m always wondering if we can only use a sector to hold NV counter area, to save at least 3 KB.",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 39
+      },
+      "revId": "adc2b8e862d6aa8510313552d13f642e6bd64a0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4535ece3_02cda108",
         "filename": "platform/ext/target/cypress/psoc64/security/policy_dual_stage_CM0p_CM4_debug_2M.json",
         "patchSetId": 8
