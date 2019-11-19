@@ -97,6 +97,10 @@ if (NOT DEFINED TFM_ENABLE_IRQ_TEST)
 	message(FATAL_ERROR "ERROR: Incomplete Configuration: TFM_ENABLE_IRQ_TEST is not defined.")
 endif()
 
+include("${TFM_ROOT_DIR}/TfmManifest.cmake")
+tfm_generate_files()
+include(${TFM_GEN_DIR}/CMakeLists.inc)
+
 include(${SECURE_FW_DIR}/spm/CMakeLists.inc)
 if (NOT DEFINED TFM_MULTI_CORE_TOPOLOGY OR NOT TFM_MULTI_CORE_TOPOLOGY)
 	include(${SECURE_FW_DIR}/ns_callable/CMakeLists.inc)

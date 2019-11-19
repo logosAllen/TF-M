@@ -29,6 +29,10 @@ embedded_project_fixup()
 set(MCUBOOT_DIR "${TFM_ROOT_DIR}/bl2/ext/mcuboot")
 include("${MCUBOOT_DIR}/MCUBoot.cmake")
 
+include(${TFM_ROOT_DIR}/TfmManifest.cmake)
+tfm_generate_files()
+include(${TFM_GEN_DIR}/CMakeLists.inc)
+
 #Set variables
 get_filename_component(CMSIS_5_DIR ${TFM_ROOT_DIR}/../CMSIS_5 ABSOLUTE)
 
