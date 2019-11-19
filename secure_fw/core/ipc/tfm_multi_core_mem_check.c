@@ -15,6 +15,7 @@
 #include "tfm_multi_core.h"
 #include "tfm_secure_api.h"
 #include "tfm_utils.h"
+#include "region.h"
 
 #ifndef TFM_LVL
 #error TFM_LVL is not defined!
