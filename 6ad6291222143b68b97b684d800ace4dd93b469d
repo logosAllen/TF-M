@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "63b633bd_d085a28a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T13:51:35Z",
+      "side": 1,
+      "message": "public key",
+      "range": {
+        "startLine": 7,
+        "startChar": 41,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "6ad6291222143b68b97b684d800ace4dd93b469d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70dcb682_629fac52",
         "filename": "interface/src/tfm_initial_attestation_func_api.c",
         "patchSetId": 1
@@ -18,6 +41,168 @@
         "startChar": 28,
         "endLine": 52,
         "endChar": 34
+      },
+      "revId": "6ad6291222143b68b97b684d800ace4dd93b469d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e24db45b_b918d97f",
+        "filename": "interface/src/tfm_initial_attestation_func_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T13:51:35Z",
+      "side": 1,
+      "message": "I\u0027m suggesting not fixing it in the scope of this change.\nThere is another review ongoing, which updates the attestation API  to 1.0.0 version:\nhttps://review.trustedfirmware.org/#/c/trusted-firmware-m/+/2273/6/interface/src/tfm_initial_attestation_func_api.c\n\nAll these fixes can be covered there.",
+      "parentUuid": "70dcb682_629fac52",
+      "range": {
+        "startLine": 52,
+        "startChar": 28,
+        "endLine": 52,
+        "endChar": 34
+      },
+      "revId": "6ad6291222143b68b97b684d800ace4dd93b469d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0f432c8e_b5537421",
+        "filename": "interface/src/tfm_initial_attestation_func_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T13:51:35Z",
+      "side": 1,
+      "message": "add public_key_len to out_vec then you can delete these lines",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 5
+      },
+      "revId": "6ad6291222143b68b97b684d800ace4dd93b469d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f24a83e8_ec4de6eb",
+        "filename": "interface/src/tfm_initial_attestation_ipc_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T13:51:35Z",
+      "side": 1,
+      "message": "add public_key_len to out_vec then you can delete these lines",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 113,
+        "endChar": 5
+      },
+      "revId": "6ad6291222143b68b97b684d800ace4dd93b469d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd9ed1e6_4d41abbf",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1151,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T13:51:35Z",
+      "side": 1,
+      "message": "is it psa_status_t?\n\nattest_err \u003d PSA_ATTEST_ERR_INVALID_INPUT;\ngoto error;",
+      "range": {
+        "startLine": 1151,
+        "startChar": 15,
+        "endLine": 1151,
+        "endChar": 41
+      },
+      "revId": "6ad6291222143b68b97b684d800ace4dd93b469d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "556d0375_65c7adf9",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T13:51:35Z",
+      "side": 1,
+      "message": "curve_type or just curve",
+      "range": {
+        "startLine": 1179,
+        "startChar": 60,
+        "endLine": 1179,
+        "endChar": 69
+      },
+      "revId": "6ad6291222143b68b97b684d800ace4dd93b469d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73c3a148_324f4f73",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T13:51:35Z",
+      "side": 1,
+      "message": "attest_err \u003d PSA_ERROR_BUFFER_TOO_SMALL;\ngoto error;",
+      "range": {
+        "startLine": 1185,
+        "startChar": 8,
+        "endLine": 1185,
+        "endChar": 42
+      },
+      "revId": "6ad6291222143b68b97b684d800ace4dd93b469d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eeab3691_939990df",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T13:51:35Z",
+      "side": 1,
+      "message": "same as in other files",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 5
       },
       "revId": "6ad6291222143b68b97b684d800ace4dd93b469d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
