@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96949b9e_189c92e0",
+        "filename": "platform/ext/Mps2AN519.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-19T03:16:42Z",
+      "side": 1,
+      "message": "Since there are other compiler configurations defined, such as CXX and ASM, we can discuss whether it is more reasaonable to use CMake native C compiler ID only or a general compiler ID varaible.",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "9c46b6009c9442270d84abc41dffe550fd4242e7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
