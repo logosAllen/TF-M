@@ -89,7 +89,7 @@ if (NOT DEFINED TFM_PSA_API)
 	message(FATAL_ERROR "Incomplete build configuration: TFM_PSA_API is undefined. ")
 endif()
 
-if(NOT DEFINED PLATFORM_LINK_INCLUDES)
+if (NOT DEFINED PLATFORM_LINK_INCLUDES)
 	message(FATAL_ERROR "ERROR: Incomplete Configuration: PLATFORM_LINK_INCLUDES is not defined.")
 endif()
 
@@ -125,6 +125,7 @@ set(BUILD_TIME Off)
 set(BUILD_UART_STDOUT On)
 set(BUILD_FLASH On)
 set(BUILD_PLAT_TEST Off)
+
 if(NOT DEFINED PLATFORM_CMAKE_FILE)
 	message (FATAL_ERROR "Platform specific CMake is not defined. Please set PLATFORM_CMAKE_FILE.")
 elseif(NOT EXISTS ${PLATFORM_CMAKE_FILE})
@@ -203,6 +204,8 @@ function(set_up_secure_fw_build)
 
 	#Create linker target: add object library to executable
 	add_executable(${EXE_NAME} $<TARGET_OBJECTS:${PROJECT_OBJ_LIB}>)
+
+	generate_files(${EXE_NAME})
 
 	#Set common linker flags
 	config_setting_shared_linker_flags(${EXE_NAME})
