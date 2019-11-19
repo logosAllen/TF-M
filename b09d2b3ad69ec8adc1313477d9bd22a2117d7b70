@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf60974e_1a6f7b9c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T14:42:43Z",
+      "side": 1,
+      "message": "production libraries: CMPU and DMPU.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 22
+      },
+      "revId": "b09d2b3ad69ec8adc1313477d9bd22a2117d7b70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe399d80_1a94e328",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T14:42:43Z",
+      "side": 1,
+      "message": "the hash of the bl2/ext/mcuboot/root-rsa-\u003c2048|3072\u003e.pem.",
+      "range": {
+        "startLine": 13,
+        "startChar": 55,
+        "endLine": 14,
+        "endChar": 19
+      },
+      "revId": "b09d2b3ad69ec8adc1313477d9bd22a2117d7b70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ba56f71_42d31b21",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T14:42:43Z",
+      "side": 1,
+      "message": "the hash of the bl2/ext/mcuboot/root-rsa-\u003c2048|3072\u003e.pem",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 28
+      },
+      "revId": "b09d2b3ad69ec8adc1313477d9bd22a2117d7b70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6226eea_9792421d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T14:42:43Z",
+      "side": 1,
+      "message": "the hash of the bl2/ext/mcuboot/root-rsa-\u003c2048|3072\u003e_1.pem.",
+      "range": {
+        "startLine": 16,
+        "startChar": 37,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "b09d2b3ad69ec8adc1313477d9bd22a2117d7b70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4eab2d01_b1e795ce",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T14:42:43Z",
+      "side": 1,
+      "message": "Put a comment that this is just a short-cut and crypto key provisioning MUST be a independent from secure boot.",
+      "revId": "b09d2b3ad69ec8adc1313477d9bd22a2117d7b70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e2bc1b3_6201e25c",
+        "filename": "bl2/ext/mcuboot/include/config-boot.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T14:42:43Z",
+      "side": 1,
+      "message": "Can these be moved to mbedtls_accelerator_config.h?",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 51
+      },
+      "revId": "b09d2b3ad69ec8adc1313477d9bd22a2117d7b70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5efa196_b8cfb33c",
+        "filename": "platform/ext/common/cc312/cc312_build.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T14:42:43Z",
+      "side": 1,
+      "message": "this is already added in if(CRYPTO_HW_ACCELERATOR) block.\n\nCRYPTO_HW_ACCELERATOR_OTP_STATE cannot be ENABLED without  CRYPTO_HW_ACCELERATOR",
+      "range": {
+        "startLine": 71,
+        "startChar": 1,
+        "endLine": 71,
+        "endChar": 62
+      },
+      "revId": "b09d2b3ad69ec8adc1313477d9bd22a2117d7b70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe9ea48a_b036a39f",
+        "filename": "platform/ext/common/cc312/cc312_provisioning.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T14:42:43Z",
+      "side": 1,
+      "message": "80 char",
+      "range": {
+        "startLine": 113,
+        "startChar": 7,
+        "endLine": 113,
+        "endChar": 93
+      },
+      "revId": "b09d2b3ad69ec8adc1313477d9bd22a2117d7b70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c184b8f3_30132be1",
+        "filename": "platform/ext/musca_b1.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T14:42:43Z",
+      "side": 1,
+      "message": "CC312_SOURCE_DIR is not used, this line can be deleted",
+      "range": {
+        "startLine": 229,
+        "startChar": 4,
+        "endLine": 229,
+        "endChar": 108
+      },
+      "revId": "b09d2b3ad69ec8adc1313477d9bd22a2117d7b70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
