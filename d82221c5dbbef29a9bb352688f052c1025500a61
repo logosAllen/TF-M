@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "337f6059_59d06151",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T13:13:05Z",
+      "side": 1,
+      "message": "update according to the comments in the initial_attestation.h",
+      "range": {
+        "startLine": 210,
+        "startChar": 4,
+        "endLine": 210,
+        "endChar": 37
+      },
+      "revId": "d82221c5dbbef29a9bb352688f052c1025500a61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dbb57cd5_3b9701ea",
+        "filename": "interface/include/psa/initial_attestation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T13:13:05Z",
+      "side": 1,
+      "message": "Type of the elliptic curve which the key belongs to.",
+      "range": {
+        "startLine": 229,
+        "startChar": 35,
+        "endLine": 230,
+        "endChar": 47
+      },
+      "revId": "d82221c5dbbef29a9bb352688f052c1025500a61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8db5240_edf148d1",
+        "filename": "interface/include/psa/initial_attestation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T13:13:05Z",
+      "side": 1,
+      "message": "ECDSA P-256 over SHA-256 algorithm is supported.",
+      "range": {
+        "startLine": 232,
+        "startChar": 28,
+        "endLine": 232,
+        "endChar": 73
+      },
+      "revId": "d82221c5dbbef29a9bb352688f052c1025500a61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3f22df47_2559b5f0",
+        "filename": "interface/include/psa/initial_attestation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T13:13:05Z",
+      "side": 1,
+      "message": "Might better, to be aligned with others: public_key_buf_size",
+      "range": {
+        "startLine": 239,
+        "startChar": 50,
+        "endLine": 239,
+        "endChar": 63
+      },
+      "revId": "d82221c5dbbef29a9bb352688f052c1025500a61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f316e55_a83e4d53",
+        "filename": "interface/include/psa/initial_attestation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T13:13:05Z",
+      "side": 1,
+      "message": "elliptic_curve_type",
+      "range": {
+        "startLine": 241,
+        "startChar": 51,
+        "endLine": 241,
+        "endChar": 67
+      },
+      "revId": "d82221c5dbbef29a9bb352688f052c1025500a61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
