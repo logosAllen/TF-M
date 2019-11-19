@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e34ef252_5d54b7e0",
+        "filename": "docs/index.rst.in",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-11-19T11:56:08Z",
+      "side": 1,
+      "message": "This part is now duplicated between here and the readme.rst. I\u0027m not a fan of this, because now anyone who modifies this section (or readme.rst) has to remember to copy and paste their modifications to the other place as well",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 62
+      },
+      "revId": "344ce4aca47f9e795a86ec7336154360ac814f75",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
