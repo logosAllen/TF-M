@@ -7,21 +7,30 @@
 
 #include "cmsis.h"
 
+/* Macros to pick linker symbols */
+#define REGION(a, b, c) a##b##c
+#define REGION_NAME(a, b, c) REGION(a, b, c)
+#define REGION_DECLARE(a, b, c) extern uint32_t REGION_NAME(a, b, c)
+
+REGION_DECLARE(Image$$, ER_DATA, $$Base)[];
+REGION_DECLARE(Image$$, ARM_LIB_HEAP, $$ZI$$Limit)[];
+
 __attribute__((naked)) void boot_clear_bl2_ram_area(void)
 {
     __ASM volatile(
         ".syntax unified                             \n"
         "movs    r0, #0                              \n"
-        "ldr     r1, =Image$$ER_DATA$$Base           \n"
-        "ldr     r2, =Image$$ARM_LIB_HEAP$$ZI$$Limit \n"
-        "subs    r2, r2, r1                          \n"
+        "subs    %1, %1, %0                          \n"
         "Loop:                                       \n"
-        "subs    r2, #4                              \n"
+        "subs    %1, #4                              \n"
         "blt     Clear_done                          \n"
-        "str     r0, [r1, r2]                        \n"
+        "str     r0, [%0, %1]                        \n"
         "b       Loop                                \n"
         "Clear_done:                                 \n"
         "bx      lr                                  \n"
-         : : : "r0" , "r1" , "r2" , "memory"
+        :
+        : "r" (REGION_NAME(Image$$, ER_DATA, $$Base)),
+          "r" (REGION_NAME(Image$$, ARM_LIB_HEAP, $$ZI$$Limit))
+        : "r0", "memory"
     );
 }
