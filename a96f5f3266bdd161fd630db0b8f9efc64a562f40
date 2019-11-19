@@ -211,6 +211,30 @@
     },
     {
       "key": {
+        "uuid": "1355a19d_d5e50b3e",
+        "filename": "secure_fw/services/crypto/crypto_generator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T14:20:24Z",
+      "side": 1,
+      "message": "I would take this path if does not require too much effort to review and push the changes, because then we do not need to explain why the rollback protection test cases are failing with CC312 but not failing with SW only crypto.",
+      "parentUuid": "8aa758ae_15718a30",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 43
+      },
+      "revId": "a96f5f3266bdd161fd630db0b8f9efc64a562f40",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46c793e3_783ad4d6",
         "filename": "secure_fw/services/crypto/crypto_generator.c",
         "patchSetId": 1
