@@ -147,8 +147,7 @@ set (TEST_FRAMEWORK_S  OFF)
 set (TEST_FRAMEWORK_NS OFF)
 set (TFM_PSA_API OFF)
 set (TFM_LEGACY_API ON)
-
-set (TFM_GEN_DIR ${CMAKE_CURRENT_LIST_DIR}/tools/tfm_gen)
+set (CONFIG_TFM_GENFILES ON)
 
 option(TFM_PARTITION_AUDIT_LOG "Enable the TF-M Audit Log partition" ON)
 option(TFM_PARTITION_PLATFORM "Enable the TF-M Platform partition" ON)

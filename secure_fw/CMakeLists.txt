@@ -29,8 +29,6 @@ embedded_project_fixup()
 include("Common/BuildDoxygenDoc")
 include("Common/BuildSphinxDoc")
 
-include(${TFM_GEN_DIR}/CMakeLists.inc)
-
 if (NOT DEFINED TFM_LVL)
 	message(FATAL_ERROR "Incomplete build configuration: TFM_LVL is undefined. ")
 endif()
@@ -42,6 +40,17 @@ endif()
 if (NOT DEFINED TFM_PARTITION_PLATFORM)
 	message(FATAL_ERROR "Incomplete build configuration: TFM_PARTITION_PLATFORM is undefined.")
 endif()
+
+#Run script tool to generate files (manifests and linker settings) from the template.
+if (DEFINED CONFIG_TFM_GENFILES AND CONFIG_TFM_GENFILES)
+	execute_process(COMMAND python3 tools/tfm_parse_manifest_list.py -o ${TFM_GEN_DIR}
+					-m ${TFM_MANIFEST} ${TFM_MANIFEST_APPEND} -f ${TFM_GEN_LIST} ${TFM_GEN_LIST_APPEND}
+					WORKING_DIRECTORY ${TFM_ROOT_DIR} RESULT_VARIABLE ret)
+	if (ret)
+		message(FATAL_ERROR "Parse manifest list failed!")
+	endif()
+endif()
+include(${TFM_GEN_DIR}/CMakeLists.inc)
 
 include(${SECURE_FW_DIR}/spm/CMakeLists.inc)
 if (NOT DEFINED TFM_MULTI_CORE_TOPOLOGY OR NOT TFM_MULTI_CORE_TOPOLOGY)
@@ -73,6 +82,7 @@ set(BUILD_FLASH On)
 set(BUILD_BOOT_SEED On)
 set(BUILD_DEVICE_ID On)
 set(BUILD_PLAT_TEST Off)
+
 if(NOT DEFINED PLATFORM_CMAKE_FILE)
 	message (FATAL_ERROR "Platform specific CMake is not defined. Please set PLATFORM_CMAKE_FILE.")
 elseif(NOT EXISTS ${PLATFORM_CMAKE_FILE})
