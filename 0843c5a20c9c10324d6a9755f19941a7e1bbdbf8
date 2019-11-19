@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2d17974_5bac6d22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-19T04:40:37Z",
+      "side": 1,
+      "message": "It is more reasonable to split it into two patches, one for power compliance and the other for block send.",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 52
+      },
+      "revId": "0843c5a20c9c10324d6a9755f19941a7e1bbdbf8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f225f56d_b9b9de2e",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-19T04:40:37Z",
+      "side": 1,
+      "message": "I\u0027m not very confident but I don\u0027t think it is so necessary to define it as `unsigned`.",
+      "range": {
+        "startLine": 31,
+        "startChar": 34,
+        "endLine": 31,
+        "endChar": 43
+      },
+      "revId": "0843c5a20c9c10324d6a9755f19941a7e1bbdbf8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fcc7903_6be7ce13",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-19T04:40:37Z",
+      "side": 1,
+      "message": "If tx fails, IMO, returning 0 is enough. It is unreasonable to block the whole TF-M just because a print fails.",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 21
+      },
+      "revId": "0843c5a20c9c10324d6a9755f19941a7e1bbdbf8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "056dc06d_7c9518f6",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-19T04:40:37Z",
+      "side": 1,
+      "message": "Please call ARM_USART_GetTxCount() to fetch the actual tx numbers, according to https://www.keil.com/pack/doc/CMSIS/Driver/html/group__usart__interface__gr.html#ga5cf758b0b9d03dca68846962f73c0b08",
+      "revId": "0843c5a20c9c10324d6a9755f19941a7e1bbdbf8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85da413d_e6a72c63",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-19T04:40:37Z",
+      "side": 1,
+      "message": "Pleas call ARM_USART_GetTxCount() to get the actual tx number, instead of directly returning the input length.",
+      "range": {
+        "startLine": 40,
+        "startChar": 11,
+        "endLine": 40,
+        "endChar": 14
+      },
+      "revId": "0843c5a20c9c10324d6a9755f19941a7e1bbdbf8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a65f6fdf_7bddb9ec",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-19T04:40:37Z",
+      "side": 1,
+      "message": "Please return the length returned by uart_send_string(), even if uart_send_string() doesn\u0027t return actual tx length yet.",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 10
+      },
+      "revId": "0843c5a20c9c10324d6a9755f19941a7e1bbdbf8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
