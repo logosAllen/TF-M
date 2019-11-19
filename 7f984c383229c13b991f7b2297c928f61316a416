@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ce83bc3_50906e64",
+        "filename": "platform/ext/musca_b1.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T15:32:07Z",
+      "side": 1,
+      "message": "OFF\n\nBecause:\n- be compliant with old behaviour\n- Windows build do not work currently\n- Parallel build fails currently",
+      "range": {
+        "startLine": 216,
+        "startChar": 31,
+        "endLine": 216,
+        "endChar": 33
+      },
+      "revId": "7f984c383229c13b991f7b2297c928f61316a416",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
