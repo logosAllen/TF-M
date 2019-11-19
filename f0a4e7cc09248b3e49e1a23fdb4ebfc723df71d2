@@ -45,6 +45,30 @@
       "revId": "f0a4e7cc09248b3e49e1a23fdb4ebfc723df71d2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d44aadfe_a241d0d9",
+        "filename": "test/suites/attestation/attest_token_test_values.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T16:06:24Z",
+      "side": 1,
+      "message": "Yes, with this special value you can turn off the check of the value in the test suite. In this case only the presence will be checked, but the actual value not. The configuration of the test suite is described detailed in the beginning of this file.",
+      "parentUuid": "be4c3c6c_5dc15216",
+      "range": {
+        "startLine": 144,
+        "startChar": 45,
+        "endLine": 144,
+        "endChar": 54
+      },
+      "revId": "f0a4e7cc09248b3e49e1a23fdb4ebfc723df71d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
