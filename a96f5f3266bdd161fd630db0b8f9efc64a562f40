@@ -163,6 +163,30 @@
     },
     {
       "key": {
+        "uuid": "049cdfb1_626ec57b",
+        "filename": "secure_fw/services/crypto/crypto_generator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-19T11:50:38Z",
+      "side": 1,
+      "message": "Is intended to merge them before RC3?  AFAIK rollback protection test cases are failing without these changes with CC.",
+      "parentUuid": "f7a5a739_8300ee24",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 43
+      },
+      "revId": "a96f5f3266bdd161fd630db0b8f9efc64a562f40",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46c793e3_783ad4d6",
         "filename": "secure_fw/services/crypto/crypto_generator.c",
         "patchSetId": 1
