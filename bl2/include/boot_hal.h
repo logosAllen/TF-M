@@ -32,6 +32,14 @@ extern "C" {
  */
 void boot_clear_bl2_ram_area(void);
 
+/**
+ * \brief Platform peripherals and devices initialization.
+ *        Can be overridden for platform specific initialization.
+ *
+ * \return Returns 0 on success, non-zero otherwise
+*/
+int32_t boot_platform_init(void);
+
 #ifdef __cplusplus
 }
 #endif
