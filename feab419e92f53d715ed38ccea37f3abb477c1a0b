@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "5f9fdeee_2ca1b4ac",
+        "filename": "secure_fw/core/ipc/tfm_psa_client_call.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-19T06:46:05Z",
+      "side": 1,
+      "message": "I guess we can start from the number of vectors.",
+      "parentUuid": "f9a6b4cf_069477a1",
+      "revId": "feab419e92f53d715ed38ccea37f3abb477c1a0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "689a4de4_6bf3c228",
         "filename": "secure_fw/core/ipc/tfm_psa_client_call.c",
         "patchSetId": 1
