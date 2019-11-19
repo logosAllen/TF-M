@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02028203_9eb572fd",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/mbedtls_api/rsa_alt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2981,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2019-11-19T11:16:58Z",
+      "side": 1,
+      "message": "Was this a bug in CC-312 implementation ? In this case shouldn\u0027t this be flagged to the CC team ? \n\nI would prefer if we get an ACK from the CC team for this change.",
+      "range": {
+        "startLine": 2981,
+        "startChar": 4,
+        "endLine": 2981,
+        "endChar": 15
+      },
+      "revId": "52b088d6c13be20512b33c27efdd4e801ea55c3b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
