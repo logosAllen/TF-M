@@ -38,6 +38,9 @@ void tfm_irq_handler(uint32_t partition_id, psa_signal_t signal,
 
 #include "tfm_secure_irq_handlers_ipc.inc"
 
+/* LSB in LR register */
+#define LR_LSB  0x1
+
 /************************* SVC handler for PSA Client APIs *******************/
 
 uint32_t tfm_svcall_psa_framework_version(void)
@@ -979,6 +982,12 @@ int32_t SVC_Handler_IPC(tfm_svc_number_t svc_num, uint32_t *ctx, uint32_t lr)
 
     if (partition->static_data->partition_id == TFM_SP_NON_SECURE_ID) {
         ns_caller = true;
+    }
+
+    /* FixMe: Prevent NS caller re-enter. */
+    if ((ns_caller == false && (ctx[5] & LR_LSB) == 0) ||
+        (ns_caller == true && (ctx[5] & LR_LSB) == 1)) {
+        tfm_panic();
     }
 
     switch (svc_num) {
