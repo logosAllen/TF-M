@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e47095b_46957e16",
+        "filename": "secure_fw/core/ipc/tfm_spe_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-11-20T06:10:18Z",
+      "side": 1,
+      "message": "I have a little confused, this patch just changes tfm_mailbox_notify_peer() to tfm_mailbox_hal_notify_peer(). Looks like skip one change from tfm_ns_mailbox_hal_notify_peer() to tfm_ns_mailbox_hal_notify_peer().\nOr some other reason?",
+      "range": {
+        "startLine": 282,
+        "startChar": 8,
+        "endLine": 282,
+        "endChar": 35
+      },
+      "revId": "33c52306c6d63c0e00f90758f73b63a307571a47",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
