@@ -34,7 +34,7 @@ enum serial_color_t {
  *
  * \return psa_ps_status_t as string.
  */
-const char *psa_ps_status_to_str(psa_ps_status_t status);
+const char *psa_ps_status_to_str(psa_status_t status);
 
 /**
  * \brief Translates asset permissions into a string.
