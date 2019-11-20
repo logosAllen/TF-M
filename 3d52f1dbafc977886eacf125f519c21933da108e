@@ -46,6 +46,30 @@
       "revId": "3d52f1dbafc977886eacf125f519c21933da108e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "62c75753_9c796c3d",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-11-20T19:09:58Z",
+      "side": 1,
+      "message": "Actually, I\u0027d suggest moving it to its own block, independent of CORE_IPC and TFM_PSA_API (both of which we know will be set in this case due to lines 70 and 169).\n\nThis block is just adding the -D to the command-line, so I don\u0027t see any reason not to make it look like the ones for TFM_PSA_API and TFM_LEGACY_API below.",
+      "parentUuid": "cd3a66e4_0a22e6a8",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 8
+      },
+      "revId": "3d52f1dbafc977886eacf125f519c21933da108e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
