@@ -1,0 +1,20 @@
+[dashboard]
+  title = Trusted Firmware-M patches
+  description = Main dashboard for the Trusted Firmware-M project
+  foreach = project:trusted-firmware-m
+
+[section "Open Published Patches"]
+  query = is:open -is:wip -label:Code-Review=2 branch:master
+
+[section "Open WIP Patches"]
+  query = is:open is:wip branch:master
+
+[section "Approved Patches"]
+  query = is:open -is:wip label:Code-Review=2 branch:master
+
+[section "Recently Abandoned"]
+  query = is:abandoned -age:1w
+
+[section "Recently Merged"]
+  query = is:merged -age:1w
+
