@@ -108,6 +108,30 @@
       "revId": "d75c764292f0268e57b4e44917e8d18e19f41e65",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1cd4963_64cdd904",
+        "filename": "secure_fw/services/initial_attestation/tfm_initial_attestation.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-20T08:26:34Z",
+      "side": 1,
+      "message": "TFM_ used here on purpose because this call is not part of the official API, it is a custom extension.",
+      "parentUuid": "cabd68ff_3ecb69e5",
+      "range": {
+        "startLine": 68,
+        "startChar": 17,
+        "endLine": 68,
+        "endChar": 46
+      },
+      "revId": "d75c764292f0268e57b4e44917e8d18e19f41e65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
