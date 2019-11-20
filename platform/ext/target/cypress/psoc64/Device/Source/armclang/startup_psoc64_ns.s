@@ -262,8 +262,11 @@ __ramVectors
 
 Reset_Handler   PROC
                 EXPORT  Reset_Handler             [WEAK]
+                IMPORT  Cy_SystemInitFpuEnable
                 IMPORT  SystemInit
                 IMPORT  __main
+                LDR     R0, =Cy_SystemInitFpuEnable
+                BLX     R0
                 LDR     R0, =SystemInit
                 BLX     R0
                 LDR     R0, =__main
