@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b47eca56_6bb0c7c4",
+        "filename": "platform/ext/Mps2AN519.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-20T15:43:41Z",
+      "side": 1,
+      "message": "Please move to BUILD_BOOT_HAL block line 147, applicable for all platform cmake file.",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 60
+      },
+      "revId": "4324b5a17450f4fbf8a921949944c57681e787cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84c60348_7df4d37c",
+        "filename": "platform/ext/common/boot_hal.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-20T15:43:41Z",
+      "side": 1,
+      "message": "could be int32_t",
+      "range": {
+        "startLine": 17,
+        "startChar": 7,
+        "endLine": 17,
+        "endChar": 15
+      },
+      "revId": "4324b5a17450f4fbf8a921949944c57681e787cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a906fb00_acf413c1",
+        "filename": "platform/ext/common/boot_hal.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-20T15:43:41Z",
+      "side": 1,
+      "message": "int32_t",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 12
+      },
+      "revId": "4324b5a17450f4fbf8a921949944c57681e787cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4903bdf1_c46c33fd",
+        "filename": "platform/ext/common/boot_hal.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-20T15:43:41Z",
+      "side": 1,
+      "message": "if (result !\u003d ARM_DRIVER_OK) {\n    return 1;\n} else {\n    return 0;\n}",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 1
+      },
+      "revId": "4324b5a17450f4fbf8a921949944c57681e787cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
