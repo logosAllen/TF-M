@@ -2,6 +2,332 @@
   "comments": [
     {
       "key": {
+        "uuid": "d9a9c7eb_6fe938cc",
+        "filename": "platform/ext/common/cc312/cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-20T11:09:46Z",
+      "side": 1,
+      "message": "This seems to be v8m specific. Are we missing an abstraction level here?",
+      "revId": "7f984c383229c13b991f7b2297c928f61316a416",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "28330914_1c62eb43",
+        "filename": "platform/ext/common/cc312/cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-20T11:09:46Z",
+      "side": 1,
+      "message": "For global functions the documentation shall be in the header.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 3
+      },
+      "revId": "7f984c383229c13b991f7b2297c928f61316a416",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de97a125_7495f55c",
+        "filename": "platform/ext/common/cc312/cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-20T11:09:46Z",
+      "side": 1,
+      "message": "If this is called only once during init, I suggest using static buffers instead of malloc. Does cc312 need buffers be in a special memory region?",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 30
+      },
+      "revId": "7f984c383229c13b991f7b2297c928f61316a416",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5786b6c2_88704a7e",
+        "filename": "platform/ext/common/cc312/cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-20T11:09:46Z",
+      "side": 1,
+      "message": "How we ensure proper buffer alignment here?",
+      "revId": "7f984c383229c13b991f7b2297c928f61316a416",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c21dce4_68dc7b1a",
+        "filename": "platform/ext/common/cc312/cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-20T11:09:46Z",
+      "side": 1,
+      "message": "I think the heap should be freed up here.\n1. if we return an error, nobody is is going to call crypto_hw_accelerator_finish().\n2. if crypto_hw_accelerator_finish() will be called, then CC_LibFini() may return an error since context initialization failed. If this is true then free is not called in crypto_hw_accelerator_finish().",
+      "revId": "7f984c383229c13b991f7b2297c928f61316a416",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd06fb29_03213eff",
+        "filename": "platform/ext/common/cc312/cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-20T11:09:46Z",
+      "side": 1,
+      "message": "Is it a good idea to not call free if CC_LibFini() fails? What does the documentation of CC_LibFini() say?\nI think we need to answer which is safer. Leaking memory or freeing memory which may still be used by the HW? Is is possible CC_LibFini() returning error menas the HW buffer is still used by HW?",
+      "revId": "7f984c383229c13b991f7b2297c928f61316a416",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1330b024_b5ed76b4",
+        "filename": "platform/ext/common/cc312/cc312_build.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-20T11:09:46Z",
+      "side": 1,
+      "message": "When this is defined externally it may be a relative path. At line 50 it could be better to use an absolute path. I suggest making a conversion.",
+      "range": {
+        "startLine": 27,
+        "startChar": 15,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "7f984c383229c13b991f7b2297c928f61316a416",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6c45ee5c_746ff3af",
+        "filename": "platform/ext/common/cc312/cc312_build.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-20T11:09:46Z",
+      "side": 1,
+      "message": "It is compiler specific what flag is being used for include directories. I see some portability issues here.",
+      "range": {
+        "startLine": 59,
+        "startChar": 35,
+        "endLine": 59,
+        "endChar": 38
+      },
+      "revId": "7f984c383229c13b991f7b2297c928f61316a416",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6cebacb9_5c8a5565",
+        "filename": "platform/ext/common/cc312/cc312_build.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-20T11:09:46Z",
+      "side": 1,
+      "message": "Would be nice if this config could be moved to platform specific cmake file.",
+      "revId": "7f984c383229c13b991f7b2297c928f61316a416",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cc70aee4_7f554bb1",
+        "filename": "platform/ext/common/cc312/cc312_build.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-20T11:09:46Z",
+      "side": 1,
+      "message": "Again this is compiler specific. Whay do we move control of debug symbols from cmake to this file?",
+      "range": {
+        "startLine": 90,
+        "startChar": 32,
+        "endLine": 90,
+        "endChar": 38
+      },
+      "revId": "7f984c383229c13b991f7b2297c928f61316a416",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8dc0b79b_047d8116",
+        "filename": "platform/ext/common/cc312/cc312_build.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-20T11:09:46Z",
+      "side": 1,
+      "message": "In windows it depends on the posix emulation layer how this will work or if it will work at all or not.\nPlease check if this line can be replaced by cmake commands. (i.e. ${${CMAKE_COMMAND} -E copy_directory \u003cdir\u003e... \u003cdestination\u003e)\n\nAnother option would be to write a cmake scipt for this and execute thet as teh config step (i.e. cmake -P \u003cscript-name\u003e). That would solve portability issues.",
+      "range": {
+        "startLine": 138,
+        "startChar": 67,
+        "endLine": 138,
+        "endChar": 72
+      },
+      "revId": "7f984c383229c13b991f7b2297c928f61316a416",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f52934a5_e4df3aba",
+        "filename": "platform/ext/common/cc312/cc312_build.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-20T11:09:46Z",
+      "side": 1,
+      "message": "Now the whole build env depends on bash. What if I want to build from cmd.exe?",
+      "range": {
+        "startLine": 138,
+        "startChar": 19,
+        "endLine": 138,
+        "endChar": 23
+      },
+      "revId": "7f984c383229c13b991f7b2297c928f61316a416",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4fe994b4_e9946efd",
+        "filename": "platform/ext/common/cc312/cc312_build.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-20T11:09:46Z",
+      "side": 1,
+      "message": "It might be a god ifea to add a fing_program(make ...) call somewhere and explicitly look for make. If TF-M is build with i.e. ninja, then we will get an ugly failure during the build.",
+      "range": {
+        "startLine": 141,
+        "startChar": 24,
+        "endLine": 141,
+        "endChar": 28
+      },
+      "revId": "7f984c383229c13b991f7b2297c928f61316a416",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e808a25_b247f813",
+        "filename": "platform/ext/common/cc312/cc312_log.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-20T11:09:46Z",
+      "side": 1,
+      "message": "If we don\u0027t support multitasking this could be made static.",
+      "revId": "7f984c383229c13b991f7b2297c928f61316a416",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "26ed48bd_69b4efbd",
+        "filename": "platform/ext/common/cc312/cc312_log.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-20T11:09:46Z",
+      "side": 1,
+      "message": "Are we implementing a CC312 lib API here? If so why do we need a new function prototype?",
+      "revId": "7f984c383229c13b991f7b2297c928f61316a416",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e0adbca_e9798451",
+        "filename": "platform/ext/common/cc312/cc312_proj_cfg.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-20T11:09:46Z",
+      "side": 1,
+      "message": "There is a risk here to build incompatible binaries. If the tf-m build uses incompatible setting then the cc312 binary will fail linking.\nI suggest bounding these values to the tf-m compilation flags. For this the best would be to use configure_file() in cmake.",
+      "range": {
+        "startLine": 49,
+        "startChar": 16,
+        "endLine": 49,
+        "endChar": 29
+      },
+      "revId": "7f984c383229c13b991f7b2297c928f61316a416",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ce83bc3_50906e64",
         "filename": "platform/ext/musca_b1.cmake",
         "patchSetId": 1
@@ -18,6 +344,52 @@
         "startChar": 31,
         "endLine": 216,
         "endChar": 33
+      },
+      "revId": "7f984c383229c13b991f7b2297c928f61316a416",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c0ba578_aeac37c3",
+        "filename": "platform/ext/musca_b1.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-20T11:09:46Z",
+      "side": 1,
+      "message": "What is the parent scope in this case? If this is not really needed I suggest removing it as it is hard to define where this command will have an effect.",
+      "range": {
+        "startLine": 221,
+        "startChar": 32,
+        "endLine": 221,
+        "endChar": 44
+      },
+      "revId": "7f984c383229c13b991f7b2297c928f61316a416",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "140a4f8c_417f0fd2",
+        "filename": "platform/ext/musca_b1.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-20T11:09:46Z",
+      "side": 1,
+      "message": "Are these macros needed for all targets?",
+      "range": {
+        "startLine": 226,
+        "startChar": 3,
+        "endLine": 230,
+        "endChar": 31
       },
       "revId": "7f984c383229c13b991f7b2297c928f61316a416",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
