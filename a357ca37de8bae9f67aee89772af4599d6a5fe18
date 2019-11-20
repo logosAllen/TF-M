@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ff528db2_84645e93",
+        "filename": "platform/ext/target/cypress/psoc64/smpu_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-11-20T20:06:54Z",
+      "side": 1,
+      "message": "Agreed",
+      "parentUuid": "5509c553_d4e5bf4d",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 48
+      },
+      "revId": "a357ca37de8bae9f67aee89772af4599d6a5fe18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "418fa9c2_af636275",
         "filename": "platform/ext/target/cypress/psoc64/smpu_config.h",
         "patchSetId": 3
