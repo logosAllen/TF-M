@@ -9,9 +9,9 @@
 #ifdef TFM_PSA_API
 #include "psa/client.h"
 #include "tfm_api.h"
-#include "psa_manifest/sid.h"
+#include "interface/include/psa_manifest/sid.h"
 #else /* TFM_PSA_API */
-#include "tfm_veneers.h"
+#include "interface/include/tfm_veneers.h"
 #endif /* TFM_PSA_API */
 
 int32_t tfm_secure_client_run_tests(void)

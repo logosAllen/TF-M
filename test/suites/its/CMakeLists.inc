@@ -42,7 +42,5 @@ elseif (ENABLE_INTERNAL_TRUSTED_STORAGE_SERVICE_TESTS)
         set_property(SOURCE ${ALL_SRC_C_NS} APPEND PROPERTY COMPILE_DEFINITIONS ITS_SHOW_FLASH_WARNING)
     endif()
 
-    #Setting include directories
-    embedded_include_directories(PATH ${TFM_ROOT_DIR} ABSOLUTE)
-    embedded_include_directories(PATH ${TFM_ROOT_DIR}/interface/include ABSOLUTE)
+   embedded_include_directories(PATH ${ITS_TEST_DIR} ABSOLUTE)
 endif()

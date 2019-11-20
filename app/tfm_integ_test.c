@@ -15,18 +15,17 @@
 #include "tfm_nspm_api.h"
 
 #include "tfm_integ_test.h"
-#include "test/framework/test_framework_integ_test.h"
+#include "test_framework_integ_test.h"
 #ifdef TFM_PSA_API
 #include "psa_manifest/sid.h"
 #endif
 
 #ifdef TEST_FRAMEWORK_S
-#include \
-  "test/test_services/tfm_secure_client_service/tfm_secure_client_service_api.h"
+#include "tfm_secure_client_service/tfm_secure_client_service_api.h"
 #endif
 
 #ifdef CORE_TEST_INTERACTIVE
-#include "test/test_services/tfm_core_test/core_test_defs.h"
+#include "tfm_core_test/core_test_defs.h"
 #include "tfm_veneers.h"
 
 #define TRY_SFN(fn, ...) \

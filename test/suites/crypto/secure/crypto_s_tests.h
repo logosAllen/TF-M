@@ -12,7 +12,7 @@
 extern "C" {
 #endif
 
-#include "test/framework/test_framework.h"
+#include "test_framework.h"
 
 void register_testsuite_s_crypto_interface(struct test_suite_t *p_test_suite);
 

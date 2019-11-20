@@ -8,17 +8,17 @@
 #include <stddef.h>
 #include "tfm_ss_core_test.h"
 #include "tfm_api.h"
-#include "test/test_services/tfm_core_test/core_test_defs.h"
-#include "tfm_veneers.h"
+#include "tfm_core_test/core_test_defs.h"
+#include "interface/include/tfm_veneers.h"
 #include "secure_utilities.h"
 #include "tfm_secure_api.h"
-#include "secure_fw/include/tfm_spm_services_api.h"
+#include "tfm_spm_services_api.h"
 #include "spm_partition_defs.h"
 #include "psa/service.h"
 #include "tfm_plat_test.h"
 #include "psa_manifest/tfm_test_core.h"
 #ifdef TFM_PSA_API
-#include "psa_manifest/sid.h"
+#include "interface/include/psa_manifest/sid.h"
 #endif
 
 static int32_t partition_init_done;

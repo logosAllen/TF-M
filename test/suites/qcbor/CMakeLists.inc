@@ -42,8 +42,5 @@ elseif(ENABLE_QCBOR_TESTS)
 		"${QCBOR_TEST_DIR}/UsefulBuf_Tests.c"
 	)
 
-	#Setting include directories
-	embedded_include_directories(PATH ${TFM_ROOT_DIR} ABSOLUTE)
-	embedded_include_directories(PATH ${TFM_ROOT_DIR}/lib/ext/qcbor/inc ABSOLUTE)
 	embedded_include_directories(PATH ${QCBOR_TEST_DIR} ABSOLUTE)
 endif()

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2018, Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2019, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -7,7 +7,7 @@
 
 #include "invert_ns_tests.h"
 #include "tfm_api.h"
-#include "test/suites/core/non_secure/core_test_api.h"
+#include "core/non_secure/core_test_api.h"
 
 #include <stdio.h>
 #include <string.h>

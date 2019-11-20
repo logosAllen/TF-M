@@ -32,9 +32,5 @@ elseif (ENABLE_CRYPTO_SERVICE_TESTS)
   list(APPEND ALL_SRC_C_NS "${CRYPTO_TEST_DIR}/non_secure/crypto_ns_interface_testsuite.c"
                            "${CRYPTO_TEST_DIR}/crypto_tests_common.c")
 
-  #Setting include directories
-  embedded_include_directories(PATH ${TFM_ROOT_DIR} ABSOLUTE)
-  embedded_include_directories(PATH ${TFM_ROOT_DIR}/interface/include ABSOLUTE)
-  embedded_include_directories(PATH ${TFM_ROOT_DIR}/secure_fw/core/include ABSOLUTE)
-
+  embedded_include_directories(PATH ${CRYPTO_TEST_DIR} ABSOLUTE)
 endif()

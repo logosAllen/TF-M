@@ -10,13 +10,13 @@
 #include "test_framework.h"
 
 /* Service specific includes */
-#include "test/suites/sst/secure/sst_tests.h"
-#include "test/suites/its/secure/its_s_tests.h"
-#include "test/suites/audit/secure/audit_s_tests.h"
-#include "test/suites/attestation/secure/attestation_s_tests.h"
-#include "test/suites/invert/secure/invert_s_tests.h"
-#include "test/suites/crypto/secure/crypto_s_tests.h"
-#include "test/suites/ipc/secure/ipc_s_tests.h"
+#include "sst/secure/sst_tests.h"
+#include "its/secure/its_s_tests.h"
+#include "audit/secure/audit_s_tests.h"
+#include "attestation/secure/attestation_s_tests.h"
+#include "invert/secure/invert_s_tests.h"
+#include "crypto/secure/crypto_s_tests.h"
+#include "ipc/secure/ipc_s_tests.h"
 
 static struct test_suite_t test_suites[] = {
 #ifdef SERVICES_TEST_S

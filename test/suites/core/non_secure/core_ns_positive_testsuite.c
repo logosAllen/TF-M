@@ -11,12 +11,12 @@
 #include "core_ns_tests.h"
 #include "tfm_api.h"
 #include "tfm_plat_test.h"
-#include "test/suites/core/non_secure/core_test_api.h"
-#include "test/test_services/tfm_core_test/core_test_defs.h"
+#include "core/non_secure/core_test_api.h"
+#include "tfm_core_test/core_test_defs.h"
 #ifdef TFM_PSA_API
-#include "psa_manifest/sid.h"
+#include "interface/include/psa_manifest/sid.h"
 #else  /* TFM_PSA_API */
-#include "tfm_veneers.h"
+#include "interface/include/tfm_veneers.h"
 #endif /* TFM_PSA_API */
 #ifdef TFM_ENABLE_IRQ_TEST
 #include "platform_irq.h"

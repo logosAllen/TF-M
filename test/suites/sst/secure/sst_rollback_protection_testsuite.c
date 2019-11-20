@@ -9,8 +9,8 @@
 
 #include <stdio.h>
 
-#include "secure_fw/services/secure_storage/nv_counters/sst_nv_counters.h"
-#include "nv_counters/test_sst_nv_counters.h"
+#include "sst_nv_counters.h"
+#include "test_sst_nv_counters.h"
 #include "psa/protected_storage.h"
 #include "tfm_memory_utils.h"
 #include "s_test_helpers.h"
@@ -19,9 +19,9 @@
  * simulate a reboot in the system by calling sst_system_prepare().
  * sst_system_prepare is called when the SST service is initialized.
  */
-#include "secure_fw/services/secure_storage/sst_object_system.h"
+#include "sst_object_system.h"
 
-#include "test/framework/test_framework_helpers.h"
+#include "test_framework_helpers.h"
 
 /* Test UIDs */
 #define TEST_UID 2UL  /* UID 1 cannot be used as it references a write once

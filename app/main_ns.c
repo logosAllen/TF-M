@@ -15,7 +15,7 @@
 #include "tfm_ns_svc.h"
 #include "tfm_ns_interface.h"
 #ifdef TEST_FRAMEWORK_NS
-#include "test/framework/test_framework_integ_test.h"
+#include "test_framework_integ_test.h"
 #endif
 #ifdef PSA_API_TEST_NS
 #include "psa_api_test.h"

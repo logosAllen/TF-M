@@ -12,7 +12,7 @@
 #include "psa/service.h"
 #include "psa_manifest/tfm_ipc_client_partition.h"
 #include "tfm_utils.h"
-#include "psa_manifest/sid.h"
+#include "interface/include/psa_manifest/sid.h"
 
 /* Define the return status */
 #define IPC_SP_TEST_SUCCESS     (1)

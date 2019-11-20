@@ -5,13 +5,13 @@
  *
  */
 
-#include "test/framework/test_framework_helpers.h"
+#include "test_framework_helpers.h"
 #include "psa_audit_api.h"
 #include "audit_ns_tests.h"
 #include "tfm_api.h"
-#include "secure_fw/services/audit_logging/audit_core.h"
+#include "audit_core.h"
 
-#include "../audit_tests_common.h"
+#include "audit_tests_common.h"
 
 /*!
  * \def EMPTY_RETRIEVED_LOG_SIZE

@@ -8,7 +8,7 @@
 #ifndef __ITS_TESTS_COMMON_H__
 #define __ITS_TESTS_COMMON_H__
 
-#include "test/framework/test_framework_helpers.h"
+#include "test_framework_helpers.h"
 
 #ifdef __cplusplus
 extern "C" {

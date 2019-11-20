@@ -1,12 +1,12 @@
 /*
- * Copyright (c) 2017-2018, Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2019, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
  */
 
 #include "core_test_api.h"
-#include "test/test_services/tfm_core_test/core_test_defs.h"
+#include "tfm_core_test/core_test_defs.h"
 
 int32_t tfm_core_test_call(void *fn_ptr, struct tfm_core_test_call_args_t *args)
 {

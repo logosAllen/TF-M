@@ -10,15 +10,15 @@
 #include "test_framework.h"
 
 /* Service specific includes */
-#include "test/suites/sst/non_secure/sst_ns_tests.h"
-#include "test/suites/its/non_secure/its_ns_tests.h"
-#include "test/suites/audit/non_secure/audit_ns_tests.h"
-#include "test/suites/crypto/non_secure/crypto_ns_tests.h"
-#include "test/suites/attestation/non_secure/attestation_ns_tests.h"
-#include "test/suites/qcbor/non_secure/qcbor_ns_tests.h"
-#include "test/suites/invert/non_secure/invert_ns_tests.h"
-#include "test/suites/core/non_secure/core_ns_tests.h"
-#include "test/suites/ipc/non_secure/ipc_ns_tests.h"
+#include "sst/non_secure/sst_ns_tests.h"
+#include "its/non_secure/its_ns_tests.h"
+#include "audit/non_secure/audit_ns_tests.h"
+#include "crypto/non_secure/crypto_ns_tests.h"
+#include "attestation/non_secure/attestation_ns_tests.h"
+#include "qcbor/non_secure/qcbor_ns_tests.h"
+#include "invert/non_secure/invert_ns_tests.h"
+#include "core/non_secure/core_ns_tests.h"
+#include "ipc/non_secure/ipc_ns_tests.h"
 
 static struct test_suite_t test_suites[] = {
 #ifdef SERVICES_TEST_NS
