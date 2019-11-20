@@ -384,11 +384,8 @@ Reset_Handler:
     dsb 0xF
 #endif
 
-#if defined (__ARM_ARCH_7M__) || defined (__ARM_ARCH_7EM__)
-    /* temp workaround: this file is built as a part of sc built too */
     /* Enable the FPU if used */
     bl Cy_SystemInitFpuEnable
-#endif
 
 #ifndef __NO_SYSTEM_INIT
     bl    SystemInit
