@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6613f2a_54c28354",
+        "filename": "BuildMbedCrypto.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-20T08:57:47Z",
+      "side": 1,
+      "message": "Please use MBEDCRYPTO_BINARY_DIR here.",
+      "range": {
+        "startLine": 114,
+        "startChar": 37,
+        "endLine": 114,
+        "endChar": 77
+      },
+      "revId": "e4552fa2e2c9ee5a9cbe88daafcf6ac4de8f347a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b719938a_e5a278c1",
+        "filename": "BuildMbedCrypto.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-20T08:57:47Z",
+      "side": 1,
+      "message": "Please use MBEDCRYPTO_BINARY_DIR here.",
+      "range": {
+        "startLine": 115,
+        "startChar": 22,
+        "endLine": 115,
+        "endChar": 61
+      },
+      "revId": "e4552fa2e2c9ee5a9cbe88daafcf6ac4de8f347a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6888541b_34a4d454",
+        "filename": "secure_fw/services/initial_attestation/CMakeLists.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-20T08:57:47Z",
+      "side": 1,
+      "message": "The list of input variables seem to be incorrect.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 1
+      },
+      "revId": "e4552fa2e2c9ee5a9cbe88daafcf6ac4de8f347a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93e8c061_5cd8743b",
+        "filename": "secure_fw/services/platform/CMakeLists.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-20T08:57:47Z",
+      "side": 1,
+      "message": "List of input variables seem to be incorrect.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 1
+      },
+      "revId": "e4552fa2e2c9ee5a9cbe88daafcf6ac4de8f347a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
