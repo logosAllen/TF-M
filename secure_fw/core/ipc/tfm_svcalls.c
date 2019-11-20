@@ -971,11 +971,25 @@ void tfm_svcall_disable_irq(uint32_t *args)
 int32_t SVC_Handler_IPC(tfm_svc_number_t svc_num, uint32_t *ctx, uint32_t lr)
 {
     bool ns_caller = false;
+    struct spm_partition_desc_t *partition = NULL;
 
     if (ctx[5] & LR_LSB) {
         ns_caller = false;
     } else {
         ns_caller = true;
+    }
+
+    partition = tfm_spm_get_running_partition();
+    if (!partition) {
+        tfm_panic();
+    }
+
+    /* FixMe: Prevent NS caller re-enter. */
+    if ((ns_caller == false &&
+        partition->static_data->partition_id == TFM_SP_NON_SECURE_ID) ||
+        (ns_caller == true &&
+        partition->static_data->partition_id > TFM_SP_NON_SECURE_ID)) {
+        tfm_panic();
     }
 
     switch (svc_num) {
