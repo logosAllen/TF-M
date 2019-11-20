@@ -142,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "a504c024_60b7571c",
+        "filename": "interface/src/tfm_initial_attestation_func_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-20T08:23:27Z",
+      "side": 1,
+      "message": "You are right this is an extension of the official PSA API, that is the reason why tfm_ prefix is used to make clear distinction. PSA team is working on this API, it might will be added to next version of the API. I have checked with PSA team that it is allowed to make custom extensions of the official API. If the new version will contains an official API to get the public key then we can replace our implementation to that one.",
+      "parentUuid": "0f3fddda_ad7c69ab",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 33
+      },
+      "revId": "6ad6291222143b68b97b684d800ace4dd93b469d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f432c8e_b5537421",
         "filename": "interface/src/tfm_initial_attestation_func_api.c",
         "patchSetId": 1
