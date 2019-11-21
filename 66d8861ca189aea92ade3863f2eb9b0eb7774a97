@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fd23a66_9d4ac93a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-21T03:35:28Z",
+      "side": 1,
+      "message": "A question: It seems that FPU is integrated in PSoC 64 CM4. So is it necessary to build with real CMSIS RTOS CM4 binary, instead of CM3 binary, in *psoc64.cmake*?",
+      "revId": "66d8861ca189aea92ade3863f2eb9b0eb7774a97",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
