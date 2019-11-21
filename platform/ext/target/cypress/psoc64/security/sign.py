@@ -25,11 +25,11 @@ def main(argv):
     try:
         opts, args = getopt.getopt(argv,"hs:n:p:", ["s_hex=", "ns_hex=", "policy="])
     except getopt.GetoptError:
-        print ('sign.py -s_hex <tfm_s hex> -ns_hex <tfm_ns hex> -policy <policy json>')
+        print ('sign.py [-s_hex <tfm_s hex>] [-ns_hex <tfm_ns hex>] -policy <policy json>')
         sys.exit(2)
     for opt, arg in opts:
         if opt == '-h':
-            print ('sign.py -s_hex <tfm_s hex> -ns_hex <tfm_ns hex> -policy <policy json>')
+            print ('sign.py [-s_hex <tfm_s hex>] [-ns_hex <tfm_ns hex>] -policy <policy json>')
             sys.exit()
         elif opt in ("-s", "--s_hex"):
             s_hex_file = arg
@@ -37,12 +37,26 @@ def main(argv):
             ns_hex_file = arg
         elif opt in ("-p", "--policy"):
             policy_file = arg
-    print ('tfm_s :', s_hex_file)
-    print ('tfm_ns:', ns_hex_file)
-    print ('policy:', policy_file)
 
-    cysecuretools.sign_image(s_hex_file, policy_file, 1);
-    cysecuretools.sign_image(ns_hex_file, policy_file, 16);
+    if not s_hex_file and not ns_hex_file:
+        print('Error: no files to sign')
+        exit(1)
+
+    if not policy_file:
+        print ('Error: missing policy file, specify it with -policy <policy json>')
+        exit(1)
+    else:
+        print ('policy file:', policy_file)
+
+    if s_hex_file:
+        print ('signing tfm_s image:', s_hex_file)
+        cysecuretools.sign_image(s_hex_file, policy_file, 1)
+
+    if ns_hex_file:
+        print ('signing tfm_ns image:', ns_hex_file)
+        cysecuretools.sign_image(ns_hex_file, policy_file, 16)
+
+    print ('Done.')
 
 if __name__ == "__main__":
    main(sys.argv[1:])
