@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98afc64b_25bb9fd3",
+        "filename": "interface/include/tfm_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-11-21T01:09:36Z",
+      "side": 1,
+      "message": "in/out?",
+      "range": {
+        "startLine": 116,
+        "startChar": 10,
+        "endLine": 116,
+        "endChar": 12
+      },
+      "revId": "b852f95839ff21e3637636a362abaaa44f7552a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b6a931a_f111c54c",
+        "filename": "interface/include/tfm_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-11-21T01:09:36Z",
+      "side": 1,
+      "message": "This one can be a const since the value is not changing during the call.",
+      "range": {
+        "startLine": 121,
+        "startChar": 33,
+        "endLine": 121,
+        "endChar": 39
+      },
+      "revId": "b852f95839ff21e3637636a362abaaa44f7552a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "395ffe80_98fc02c4",
+        "filename": "interface/include/tfm_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-11-21T01:09:36Z",
+      "side": 1,
+      "message": "out_vecs should be updatable now, remove the const.",
+      "range": {
+        "startLine": 123,
+        "startChar": 33,
+        "endLine": 123,
+        "endChar": 38
+      },
+      "revId": "b852f95839ff21e3637636a362abaaa44f7552a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ce97c99_271ee008",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-11-21T01:09:36Z",
+      "side": 1,
+      "message": "Line change here to avoid 80char limitation.",
+      "range": {
+        "startLine": 127,
+        "startChar": 63,
+        "endLine": 127,
+        "endChar": 83
+      },
+      "revId": "b852f95839ff21e3637636a362abaaa44f7552a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
