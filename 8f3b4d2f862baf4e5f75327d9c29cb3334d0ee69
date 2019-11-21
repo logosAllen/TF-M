@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3736e6aa_c4ce0122",
+        "filename": "platform/ext/common/cc312/cc312.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-21T17:10:47Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "1ed9e490_a8c33748",
+      "range": {
+        "startLine": 114,
+        "startChar": 80,
+        "endLine": 114,
+        "endChar": 83
+      },
+      "revId": "8f3b4d2f862baf4e5f75327d9c29cb3334d0ee69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "87e43734_1a74418b",
         "filename": "secure_fw/services/crypto/crypto_generator.c",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-11-21T10:46:43Z",
       "side": 1,
       "message": "after latest manifest changes, this is now \"psa_manifest/pid.h\"",
+      "range": {
+        "startLine": 28,
+        "startChar": 10,
+        "endLine": 28,
+        "endChar": 30
+      },
+      "revId": "8f3b4d2f862baf4e5f75327d9c29cb3334d0ee69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e5d5ca3_1794ec20",
+        "filename": "secure_fw/services/crypto/crypto_generator.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-21T17:10:47Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "87e43734_1a74418b",
       "range": {
         "startLine": 28,
         "startChar": 10,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3e988b4e_e17afd03",
+        "filename": "secure_fw/services/crypto/crypto_generator.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-21T17:10:47Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "f5decb77_1d91a699",
+      "range": {
+        "startLine": 86,
+        "startChar": 39,
+        "endLine": 86,
+        "endChar": 42
+      },
+      "revId": "8f3b4d2f862baf4e5f75327d9c29cb3334d0ee69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4112289d_35006839",
         "filename": "secure_fw/services/crypto/crypto_generator.c",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2019-11-21T10:46:43Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 88,
+        "startChar": 37,
+        "endLine": 88,
+        "endChar": 40
+      },
+      "revId": "8f3b4d2f862baf4e5f75327d9c29cb3334d0ee69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb366bf6_073510c2",
+        "filename": "secure_fw/services/crypto/crypto_generator.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-21T17:10:47Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "4112289d_35006839",
       "range": {
         "startLine": 88,
         "startChar": 37,
