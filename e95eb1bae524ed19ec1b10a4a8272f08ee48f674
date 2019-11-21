@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fefee78c_cd4c6bd7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-11-21T17:23:07Z",
+      "side": 1,
+      "message": "block",
+      "range": {
+        "startLine": 11,
+        "startChar": 34,
+        "endLine": 11,
+        "endChar": 38
+      },
+      "revId": "e95eb1bae524ed19ec1b10a4a8272f08ee48f674",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a38368c_c5ab4cd8",
+        "filename": "docs/design_documents/tfm_its_512_flash.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-11-21T17:23:07Z",
+      "side": 1,
+      "message": "length needs reducing",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 12
+      },
+      "revId": "e95eb1bae524ed19ec1b10a4a8272f08ee48f674",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1db74a3b_bd4933cf",
+        "filename": "docs/design_documents/tfm_its_512_flash.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-11-21T17:23:07Z",
+      "side": 1,
+      "message": "let\u0027s consistently use \"block\" in this document as it is the existing terminology in the code",
+      "range": {
+        "startLine": 14,
+        "startChar": 54,
+        "endLine": 14,
+        "endChar": 58
+      },
+      "revId": "e95eb1bae524ed19ec1b10a4a8272f08ee48f674",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb0d5f3d_0fb17bc5",
+        "filename": "docs/design_documents/tfm_its_512_flash.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-11-21T17:23:07Z",
+      "side": 1,
+      "message": "and power-failure reliability",
+      "range": {
+        "startLine": 22,
+        "startChar": 17,
+        "endLine": 22,
+        "endChar": 26
+      },
+      "revId": "e95eb1bae524ed19ec1b10a4a8272f08ee48f674",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d3f5476_2ff8f73b",
+        "filename": "docs/design_documents/tfm_its_512_flash.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-11-21T17:23:07Z",
+      "side": 1,
+      "message": "double space here",
+      "range": {
+        "startLine": 51,
+        "startChar": 67,
+        "endLine": 51,
+        "endChar": 69
+      },
+      "revId": "e95eb1bae524ed19ec1b10a4a8272f08ee48f674",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d0a3b66_16462254",
+        "filename": "docs/design_documents/tfm_its_512_flash.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-11-21T17:23:07Z",
+      "side": 1,
+      "message": "I think it\u0027s worth reiterating that this is only for platforms that require block-aligned writes",
+      "range": {
+        "startLine": 58,
+        "startChar": 9,
+        "endLine": 58,
+        "endChar": 11
+      },
+      "revId": "e95eb1bae524ed19ec1b10a4a8272f08ee48f674",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99d1ba71_021138ac",
+        "filename": "docs/design_documents/tfm_its_512_flash.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-11-21T17:23:07Z",
+      "side": 1,
+      "message": "of",
+      "range": {
+        "startLine": 63,
+        "startChar": 8,
+        "endLine": 63,
+        "endChar": 10
+      },
+      "revId": "e95eb1bae524ed19ec1b10a4a8272f08ee48f674",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bb8c321_d52ea056",
+        "filename": "docs/design_documents/tfm_its_512_flash.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-11-21T17:23:07Z",
+      "side": 1,
+      "message": "return an error",
+      "range": {
+        "startLine": 68,
+        "startChar": 27,
+        "endLine": 68,
+        "endChar": 45
+      },
+      "revId": "e95eb1bae524ed19ec1b10a4a8272f08ee48f674",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
