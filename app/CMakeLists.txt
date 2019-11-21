@@ -370,6 +370,15 @@ function(set_up_app_build)
 		set_property(TARGET ${EXE_NAME} APPEND PROPERTY LINK_LIBRARIES ${S_VENEER_FILE})
 	endif()
 
+	save_build_env_vars(NS_TARGET     ${PROJECT_NAME}
+                            LINK_DEFINES  "LINK_TO_SECONDARY_PARTITION"
+                            S_TARGET      tfm_s
+                            FULL_BIN      tfm_full
+                            SIGN_BIN      tfm_sign
+                            VENEER_NAME   s_veneers
+                            POSTFIX       "_1"
+                            EXE_NAME      ${EXE_NAME})
+
 	#Collect executables to common location: build/install/outputs/
 	install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${EXE_NAME}.axf
 				  ${CMAKE_CURRENT_BINARY_DIR}/${EXE_NAME}.bin
@@ -403,6 +412,10 @@ else()
 					 FULL_BIN      tfm_full
 					 SIGN_BIN      tfm_sign
 					 VENEER_NAME   s_veneers)
+endif()
+
+if(DEFINED PLATFORM_POSTBUILD_CMAKE_FILE AND EXISTS ${PLATFORM_POSTBUILD_CMAKE_FILE})
+	include(${PLATFORM_POSTBUILD_CMAKE_FILE})
 endif()
 
 #If the tfm_non_secure_tests target is not available
