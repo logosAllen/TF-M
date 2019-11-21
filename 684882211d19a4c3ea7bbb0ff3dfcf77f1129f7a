@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f339a265_94c55f99",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-21T09:36:17Z",
+      "side": 1,
+      "message": "0, by definition boot_platform_init() returns with 0 in case of success.",
+      "range": {
+        "startLine": 165,
+        "startChar": 32,
+        "endLine": 165,
+        "endChar": 45
+      },
+      "revId": "684882211d19a4c3ea7bbb0ff3dfcf77f1129f7a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a6cf3221_4886584d",
+        "filename": "bl2/include/boot_hal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-21T09:36:17Z",
+      "side": 1,
+      "message": "Missing space.\n\nPlease always check the result of the style checker:\nhttps://ci.trustedfirmware.org/job/tf-m-build-test-review/3623/artifact/checkpatch_summary.json",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 2
+      },
+      "revId": "684882211d19a4c3ea7bbb0ff3dfcf77f1129f7a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae7356eb_7e374e66",
+        "filename": "platform/ext/common/boot_hal.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-21T09:36:17Z",
+      "side": 1,
+      "message": "Please insert an empty line after the variable declaration block.",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "684882211d19a4c3ea7bbb0ff3dfcf77f1129f7a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
