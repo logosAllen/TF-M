@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "112f866a_1e8e2bcb",
+        "filename": "platform/ext/psoc64.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-11-21T21:05:47Z",
+      "side": 1,
+      "message": "This is a very good point. Being in path, objcopy worked for both clang and gcc builds, so I missed this bug.\nIn this case, \"fromelf\" utility has to be used. It is defined in ${CMAKE_ARMCCLANG_FROMELF}. I\u0027ll update the script to support it.",
+      "parentUuid": "118d155c_0a758f85",
+      "range": {
+        "startLine": 268,
+        "startChar": 20,
+        "endLine": 268,
+        "endChar": 40
+      },
+      "revId": "91ff1e7b47d5566fa22a0f4a807e3f47e50cb58a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7fadb4d9_ea8206d2",
         "filename": "platform/ext/target/cypress/psoc64_1m/cypress_psoc_64_1m_spec.rst",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2019-11-21T03:32:45Z",
       "side": 1,
       "message": "Some concerns here.\nIt is great to embed the post build into APP and secure fw. However, TF-M will be eventually integrated with NS RTOS, in which we cannot rely on any post build in APP and the integration in BL2.\nThus it is still necessary to describe how to manually sign the NS binary. Otherwise, additional tools should be provided to skip manual execution.",
+      "revId": "91ff1e7b47d5566fa22a0f4a807e3f47e50cb58a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3634053f_f40e457b",
+        "filename": "platform/ext/target/cypress/psoc64_1m/cypress_psoc_64_1m_spec.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-11-21T21:05:47Z",
+      "side": 1,
+      "message": "Sure, I\u0027ll add it back.",
+      "parentUuid": "7fadb4d9_ea8206d2",
       "revId": "91ff1e7b47d5566fa22a0f4a807e3f47e50cb58a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
