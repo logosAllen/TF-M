@@ -30,6 +30,9 @@
 ; Address of the NMI handler in ROM
 CY_NMI_HANLDER_ADDR    EQU    0x0000000D
 
+; The CPU VTOR register
+CY_CPU_VTOR_ADDR       EQU    0xE000ED08
+
                 PRESERVE8
 
                 IMPORT |Image$$ARM_LIB_STACK_MSP$$ZI$$Limit|
@@ -114,6 +117,16 @@ Vectors_Copy
                 CMP r2, #0
                 BNE Vectors_Copy
     ENDIF
+
+                ; Update Vector Table Offset Register.
+    IF :DEF: RAM_VECTORS_SUPPORT
+                LDR r0, =__ramVectors
+    ELSE
+                LDR r0, =__Vectors
+    ENDIF
+                LDR r1, =CY_CPU_VTOR_ADDR
+                STR r0, [r1]
+                dsb 0xF
 
                 LDR     R0, =SystemInit
                 BLX     R0
