@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "118d155c_0a758f85",
+        "filename": "platform/ext/psoc64.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-11-21T19:20:37Z",
+      "side": 1,
+      "message": "Is it possible that somebody might have the armclang compiler but not the gcc compiler, in which case they wouldn\u0027t have this available?",
+      "range": {
+        "startLine": 268,
+        "startChar": 20,
+        "endLine": 268,
+        "endChar": 40
+      },
+      "revId": "91ff1e7b47d5566fa22a0f4a807e3f47e50cb58a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7fadb4d9_ea8206d2",
         "filename": "platform/ext/target/cypress/psoc64_1m/cypress_psoc_64_1m_spec.rst",
         "patchSetId": 1
