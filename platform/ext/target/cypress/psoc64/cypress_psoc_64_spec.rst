@@ -34,10 +34,21 @@ Install OpenOCD with PSoC6 support. It can be obtained from the Cypress Programm
 download it from:
 https://www.cypress.com/products/psoc-programming-solutions
 
+
+Board provisioning and secure keys
+==================================
+
 PSoC6 must to be provisioned with SecureBoot firmware and a provisioning packet
 containing policy and secure keys. Please refer to the guide at
 https://www.cypress.com/documentation/software-and-drivers/psoc-64-secure-mcu-secure-boot-sdk-user-guide
 
+Copy secure keys used in the board provisioning process to
+platform/ext/target/psoc64/security/keys:
+
+-MCUBOOT_CM0P_KEY_PRIV.pem - private OEM key for signing CM0P image
+-USERAPP_CM4_KEY_PRIV.pem  - private OEM key for signing CM4 image
+
+Images will be signed with the provided keys as a part of build process.
 
 Configuring the build
 =====================
@@ -255,58 +266,6 @@ listed above.
     popd
     cmake --build <build folder> -- -j VERBOSE=1
 
-**********************
-Signing the images
-**********************
-
-First, convert tfm_s.axf and tfm_ns.axf images to hex format. This also places
-resulting files one folder level up.
-
-GNUARM build:
-
-.. code-block:: bash
-
-    arm-none-eabi-objcopy -O ihex <build folder>/secure_fw/tfm_s.axf <build folder>/tfm_s.hex
-    arm-none-eabi-objcopy -O ihex <build folder>/app/tfm_ns.axf <build folder>/tfm_ns.hex
-
-ARMCLANG build:
-
-.. code-block:: bash
-
-    fromelf --i32 --output=<build folder>/tfm_s.hex <build folder>/secure_fw/tfm_s.axf
-    fromelf --i32 --output=<build folder>/tfm_ns.hex <build folder>/app/tfm_ns.axf
-
-Copy secure keys used in the board provisioning process to
-platform/ext/target/psoc64/security/keys:
-
--MCUBOOT_CM0P_KEY_PRIV.pem - private OEM key for signing CM0P image
--USERAPP_CM4_KEY_PRIV.pem  - private OEM key for signing CM4 image
-
-Note: provisioned board in SECURE claimed state is required, otherwise refer to
-Cypress documentation for details on the provisioning process.
-
-Sign the images (sign.py overwrites unsigned files with signed ones):
-
-.. code-block:: bash
-
-    ./platform/ext/target/psoc64/security/sign.py \
-      -s <build folder>/tfm_s.hex \
-      -n <build folder>/tfm_ns.hex \
-      -p platform/ext/target/cypress/psoc64/security/policy_dual_stage_CM0p_CM4_debug_2M.json
-
-Note: each image can be signed individually, for example:
-
-.. code-block:: bash
-
-    ./platform/ext/target/psoc64/security/sign.py \
-      -n <build folder>/tfm_ns.hex \
-      -p platform/ext/target/cypress/psoc64/security/policy_dual_stage_CM0p_CM4_debug_2M.json
-
-.. code-block:: bash
-
-    ./platform/ext/target/psoc64/security/sign.py \
-      -s <build folder>/tfm_s.hex \
-      -p platform/ext/target/cypress/psoc64/security/policy_dual_stage_CM0p_CM4_debug_2M.json
 
 **********************
 Programming the Device
