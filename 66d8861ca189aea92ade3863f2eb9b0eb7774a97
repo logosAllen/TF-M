@@ -16,6 +16,24 @@
       "revId": "66d8861ca189aea92ade3863f2eb9b0eb7774a97",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59a6e2ab_5d45e25e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-11-21T16:40:43Z",
+      "side": 1,
+      "message": "Yes, the PS0C64 Cortex M4 has an FPU. Ideally, yes, we\u0027d be building with the appropriate libraries. As I recall, we were unable to specify different libraries for the S and NS builds, so we went with the non-FPU libraries, but maybe that has changed...?",
+      "parentUuid": "1fd23a66_9d4ac93a",
+      "revId": "66d8861ca189aea92ade3863f2eb9b0eb7774a97",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
