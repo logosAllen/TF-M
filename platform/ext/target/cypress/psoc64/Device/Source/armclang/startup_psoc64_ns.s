@@ -47,6 +47,8 @@ __heap_base
 Heap_Mem        SPACE   Heap_Size
 __heap_limit
 
+; The CPU VTOR register
+CY_CPU_VTOR_ADDR       EQU    0xE000ED08
 
                 PRESERVE8
                 THUMB
@@ -264,6 +266,17 @@ Reset_Handler   PROC
                 EXPORT  Reset_Handler             [WEAK]
                 IMPORT  SystemInit
                 IMPORT  __main
+
+                ; Update Vector Table Offset Register.
+    IF :DEF: RAM_VECTORS_SUPPORT
+                LDR     R0, =__ramVectors
+    ELSE
+                LDR     R0, =__Vectors
+    ENDIF
+                LDR     R1, =CY_CPU_VTOR_ADDR
+                STR     R0, [R1]
+                dsb     0xF
+
                 LDR     R0, =SystemInit
                 BLX     R0
                 LDR     R0, =__main
