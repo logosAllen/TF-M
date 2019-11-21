@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6280b002_401a4efc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-11-21T19:33:32Z",
+      "side": 1,
+      "message": "Hmmm. Most users are going to be running an OS on the NS side, which will no doubt have its own RAM vector table, in which case this is just wasting memory on the NS side.\n\nAlso, until we actually need it on the secure side, it\u0027s a waste of RAM there, too...",
+      "range": {
+        "startLine": 9,
+        "startChar": 7,
+        "endLine": 9,
+        "endChar": 31
+      },
+      "revId": "2c0e38b709ca44e72f690009024d1e59dc9205ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
