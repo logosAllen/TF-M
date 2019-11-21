@@ -15,6 +15,8 @@ enable_multi_core_topology_config()
 
 set(TFM_NS_CLIENT_IDENTIFICATION OFF)
 
+set(PLATFORM_POSTBUILD_CMAKE_FILE "${PLATFORM_DIR}/target/cypress/psoc64/security/psoc64_postbuild.cmake")
+
 add_definitions(-DCYB0644ABZI_S2D44=1)
 
 add_definitions(-DTFM_CORE_DEBUG)
@@ -37,6 +39,10 @@ set_ns_cpu_type("CpuM4")
 add_platform_secure_definitions(CY_PSOC6_CM0P=1)
 
 set(PLATFORM_DIR ${CMAKE_CURRENT_LIST_DIR})
+
+set(SECURITY_DIR_NAME "${PLATFORM_DIR}/target/cypress/${TARGET_PLATFORM}/security")
+set(SECURE_POLICY_FILE_NAME "${SECURITY_DIR_NAME}/policy_multi_img_CM0p_CM4_debug_2M.json")
+set(BOARD_NAME "cy8ckit-064b0s2-4343w")
 
 #Specify the location of platform specific build dependencies.
 if(COMPILER STREQUAL "ARMCLANG")
