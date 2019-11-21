@@ -2,6 +2,213 @@
   "comments": [
     {
       "key": {
+        "uuid": "6195818e_7900e428",
+        "filename": "docs/user_guides/tfm_build_instruction.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-11-21T20:30:01Z",
+      "side": 1,
+      "message": "Looks like this patch deletes this file...",
+      "range": {
+        "startLine": 41,
+        "startChar": 12,
+        "endLine": 41,
+        "endChar": 61
+      },
+      "revId": "05e13b291c2ac974030458c70686f306cd87a6e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb644c2b_a547ca3b",
+        "filename": "docs/user_guides/tfm_build_instruction.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-11-21T20:30:01Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 49
+      },
+      "revId": "05e13b291c2ac974030458c70686f306cd87a6e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a12cf024_bc386f0b",
+        "filename": "platform/ext/target/cypress/psoc64_1m/cypress_psoc_64_1m_spec.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-11-21T20:30:01Z",
+      "side": 1,
+      "message": "\"Prerequisites\" or \"Requirements\", I\u0027d think...\n\nActually, I think it would be good to move this \"Prerequisistes\" block outside the \"Building\" block, because this is stuff that is only done once, whereas the \"building\" stuff is done every time.\n\nSo:\n*************\nPrerequisites\n*************\n...\n*************...\nBuilding Mult...\n*************...\n...\nConfiguring\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n...",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 15
+      },
+      "revId": "05e13b291c2ac974030458c70686f306cd87a6e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9299c667_e29df8a9",
+        "filename": "platform/ext/target/cypress/psoc64_1m/cypress_psoc_64_1m_spec.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-11-21T20:30:01Z",
+      "side": 1,
+      "message": "The length of this is supposed to match the length of the text above",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "05e13b291c2ac974030458c70686f306cd87a6e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da24b8fa_1e76883e",
+        "filename": "platform/ext/target/cypress/psoc64_1m/cypress_psoc_64_1m_spec.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-11-21T20:30:01Z",
+      "side": 1,
+      "message": "Can we restructure this block? When you first read it, it\u0027s not clear that these are either/or.\n\nPerhaps something like:\nInstall CySecureTools. The exact command to use depends on what version of python you are running (which can be determined with \"python --version\")\nif you have python 3.7, use ...\nif you have python 3.6.8, use ...",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 108
+      },
+      "revId": "05e13b291c2ac974030458c70686f306cd87a6e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3140f61c_b165e82d",
+        "filename": "platform/ext/target/cypress/psoc64_1m/cypress_psoc_64_1m_spec.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-11-21T20:30:01Z",
+      "side": 1,
+      "message": "just \"be\", or maybe \"first be\"",
+      "range": {
+        "startLine": 37,
+        "startChar": 11,
+        "endLine": 37,
+        "endChar": 16
+      },
+      "revId": "05e13b291c2ac974030458c70686f306cd87a6e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61f1094d_105d021a",
+        "filename": "platform/ext/target/cypress/psoc64_1m/cypress_psoc_64_1m_spec.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-11-21T20:30:01Z",
+      "side": 1,
+      "message": "PSoC64 ?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 5
+      },
+      "revId": "05e13b291c2ac974030458c70686f306cd87a6e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a112a534_eb8ccebc",
+        "filename": "platform/ext/target/cypress/psoc64_1m/cypress_psoc_64_1m_spec.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-11-21T20:30:01Z",
+      "side": 1,
+      "message": "I think I\u0027d move this block to the start of the \"Prerequisites\" section, before all the \"install this software\" stuff.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 104
+      },
+      "revId": "05e13b291c2ac974030458c70686f306cd87a6e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55e5d3f9_b99a7943",
+        "filename": "platform/ext/target/cypress/psoc64_1m/cypress_psoc_64_1m_spec.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-11-21T20:30:01Z",
+      "side": 1,
+      "message": "PSoC.\nIn general, we probably need to go through and ensure that we\u0027re consistent in how we refer to the device - capitalisation, spacing, 6 vs 64, etc...",
+      "range": {
+        "startLine": 318,
+        "startChar": 33,
+        "endLine": 318,
+        "endChar": 38
+      },
+      "revId": "05e13b291c2ac974030458c70686f306cd87a6e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "906d0b1f_c94edda2",
         "filename": "platform/ext/target/cypress/psoc64_1m/cypress_psoc_64_1m_spec.rst",
         "patchSetId": 3
@@ -90,6 +297,23 @@
         "endLine": 374,
         "endChar": 53
       },
+      "revId": "05e13b291c2ac974030458c70686f306cd87a6e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b18c443_3f9a8319",
+        "filename": "platform/ext/target/cypress/psoc64_1m/security/sign.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-11-21T20:30:01Z",
+      "side": 1,
+      "message": "I\u0027d add a check here:\nif not s_hex_file and not ns_hex_file:\n    print(\u0027No files to sign\u0027)\n    exit(0)",
       "revId": "05e13b291c2ac974030458c70686f306cd87a6e1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
