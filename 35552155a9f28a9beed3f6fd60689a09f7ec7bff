@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4142e5bf_0efc5d2f",
+        "filename": "secure_fw/core/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-21T08:29:39Z",
+      "side": 1,
+      "message": "Armv6-M and Armv7-M cases are covered in multi-core memory access check.\nBesides, TF-M on armv6-M and Armv7-M won\u0027t call the single-core memory access check implementation. Thus it can be skipped.",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 1
+      },
+      "revId": "35552155a9f28a9beed3f6fd60689a09f7ec7bff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e15212e6_19d3529c",
+        "filename": "secure_fw/core/tfm_core_mem_check.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-21T08:29:39Z",
+      "side": 1,
+      "message": "Since Armv6-M and Armv7-M won\u0027t touch this implementation, I guess we can directly call __TZ_get_CONTROL_NS().",
+      "range": {
+        "startLine": 55,
+        "startChar": 25,
+        "endLine": 55,
+        "endChar": 47
+      },
+      "revId": "35552155a9f28a9beed3f6fd60689a09f7ec7bff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
