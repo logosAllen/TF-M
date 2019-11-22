@@ -213,6 +213,29 @@
     },
     {
       "key": {
+        "uuid": "b9b1e924_7442a926",
+        "filename": "platform/ext/target/musca_b1/dummy_crypto_keys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-11-22T10:32:28Z",
+      "side": 1,
+      "message": "Feels like this check should be before the CC312 code to prevent buffer overflows",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 5
+      },
+      "revId": "a96f5f3266bdd161fd630db0b8f9efc64a562f40",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39889b2b_54807f99",
         "filename": "platform/ext/target/musca_b1/dummy_crypto_keys.c",
         "patchSetId": 1
