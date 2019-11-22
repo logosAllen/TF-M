@@ -8,6 +8,8 @@
 #ifndef __TFM_PLATFORM_CORE_API_H__
 #define __TFM_PLATFORM_CORE_API_H__
 
+#include <stdbool.h>
+
 /**
  * \brief Should be called in case of access violation.
  *
@@ -20,5 +22,14 @@
  * code have to call this function, if a violation happens.
  */
 void tfm_access_violation_handler(void);
+
+/**
+ * \brief return whether a secure partition is privileged.
+ *
+ * \param[in] partition_idx  The index of the partition in the partition_db.
+ *
+ * \return true if the partiiton is privileged, false otherwise.
+ */
+bool tfm_is_partition_privileged(uint32_t partition_idx);
 
 #endif /* __TFM_PLATFORM_CORE_API_H__ */
