@@ -71,6 +71,13 @@ struct tfm_spm_partition_platform_data_t tfm_peripheral_std_uart = {
         -1
 };
 
+struct tfm_spm_partition_platform_data_t tfm_peripheral_timer0 = {
+        TCPWM0_BASE,
+        TCPWM0_BASE + (sizeof(TCPWM_Type) - 1),
+        -1,
+        -1
+};
+
 void enable_fault_handlers(void)
 {
     /* Fault handles enable registers are not present in Cortex-M0+ */
