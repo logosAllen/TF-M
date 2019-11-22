@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fca1de52_5e7b6aeb",
+        "filename": "platform/ext/target/cypress/psoc64_1m/cypress_psoc64_1m_spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-22T03:50:33Z",
+      "side": 1,
+      "message": "I\u0027m thinking whether this may confuse a developer who is integrating TF-M with NS RTOS, instead of TF-M App.\nThe TF-M secure binary is of course automatically signed. But what about the NS image if TF-M App is NOT used?\nDo you think whether it is necessary to highlight in which case we don\u0027t need care about signing images and in which case we still have to manually do something?",
+      "revId": "41a56982d5ca9ea01b0217738e8534c6d6842d39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
