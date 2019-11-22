@@ -27,6 +27,10 @@
  * This is a default device configuration file with all peripherals enabled.
  */
 
+/* TCPWM0 Timers (IRQ test) */
+#define CY_TCPWM0_TIMER0_S
+#define CY_TCPWM0_TIMER1_NS
+
 #define DEFAULT_UART_BAUDRATE  115200
 
 #endif  /* __ARM_LTD_DEVICE_CFG_H__ */
