@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2017-2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -61,10 +62,8 @@ static struct test_suite_t test_suites[] = {
 #endif /* SERVICES_TEST_NS */
 
 #ifdef CORE_TEST_POSITIVE
-#if !defined(TFM_PSA_API) || (TFM_LVL == 1)
     /* Non-secure core test cases */
     {&register_testsuite_ns_core_positive, 0, 0, 0},
-#endif
 #endif
 
 #ifdef CORE_TEST_INTERACTIVE
