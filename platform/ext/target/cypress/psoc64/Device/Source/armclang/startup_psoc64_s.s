@@ -99,6 +99,22 @@ Reset_Handler   PROC
                 IMPORT  SystemInit
                 IMPORT  __main
                 CPSID   i              ; Disable IRQs
+
+    IF :DEF: RAM_VECTORS_SUPPORT
+                ; Copy vectors from ROM to RAM
+                LDR     R1, =__Vectors
+                LDR     R0, =__ramVectors
+                LDR     R2, =__Vectors_Size
+Vectors_Copy
+                LDR     R3, [R1]
+                STR     R3, [R0]
+                ADDS    R0, R0, #4
+                ADDS    R1, R1, #4
+                SUBS    R2, R2, #4
+                CMP     R2, #0
+                BNE     Vectors_Copy
+    ENDIF
+
                 LDR     R0, =SystemInit
                 BLX     R0
                 MOV     R3, SP
