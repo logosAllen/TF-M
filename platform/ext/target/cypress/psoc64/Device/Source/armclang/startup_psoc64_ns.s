@@ -204,7 +204,7 @@ __Vectors       DCD     __initial_sp              ; Top of Stack
                 DCD     cpuss_interrupts_cm4_cti_0_IRQHandler ; CM4 CTI #0
                 DCD     cpuss_interrupts_cm4_cti_1_IRQHandler ; CM4 CTI #1
                 DCD     tcpwm_0_interrupts_0_IRQHandler       ; TCPWM #0, Counter #0
-                DCD     tcpwm_0_interrupts_1_IRQHandler       ; TCPWM #0, Counter #1
+                DCD     TIMER1_Handler                        ; TCPWM #0, Counter #1
                 DCD     tcpwm_0_interrupts_2_IRQHandler       ; TCPWM #0, Counter #2
                 DCD     tcpwm_0_interrupts_3_IRQHandler       ; TCPWM #0, Counter #3
                 DCD     tcpwm_0_interrupts_4_IRQHandler       ; TCPWM #0, Counter #4
@@ -504,6 +504,8 @@ Default_Handler     PROC
                     EXPORT  sdhc_1_interrupt_wakeup_IRQHandler    [WEAK]
                     EXPORT  sdhc_1_interrupt_general_IRQHandler   [WEAK]
 
+                    EXPORT  TIMER1_Handler                        [WEAK]
+
 ioss_interrupts_gpio_0_IRQHandler
 ioss_interrupts_gpio_1_IRQHandler
 ioss_interrupts_gpio_2_IRQHandler
@@ -670,6 +672,8 @@ sdhc_0_interrupt_wakeup_IRQHandler
 sdhc_0_interrupt_general_IRQHandler
 sdhc_1_interrupt_wakeup_IRQHandler
 sdhc_1_interrupt_general_IRQHandler
+
+TIMER1_Handler
 
                 B       .
 
