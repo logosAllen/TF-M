@@ -331,6 +331,30 @@
     },
     {
       "key": {
+        "uuid": "92bb16c2_289f3cbd",
+        "filename": "bl2/ext/mcuboot/bootutil/include/bootutil/sha256.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-11-22T10:53:50Z",
+      "side": 1,
+      "message": "At some point it\u0027d be good to switch BL2 over to using the actual mbed-crypto api so that it\u0027s more portable. I took a look and it\u0027s slightly too large a task to add into this patchset but should be doable",
+      "parentUuid": "826633de_e43dd708",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 5
+      },
+      "revId": "6df35aac7339294fb5f40fd72e0b3c589b5e5afa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "33bcad9e_0a70043b",
         "filename": "bl2/ext/mcuboot/bootutil/include/bootutil/sha256.h",
         "patchSetId": 3
