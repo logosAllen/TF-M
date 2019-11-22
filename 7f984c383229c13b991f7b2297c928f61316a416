@@ -65,6 +65,30 @@
     },
     {
       "key": {
+        "uuid": "9887b66c_7df607a1",
+        "filename": "platform/ext/common/cc312/cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-11-22T08:53:48Z",
+      "side": 1,
+      "message": "It\u0027s not entirely clear if the buffers are used only during init or during the entire time the CC312 is being used. It\u0027s mentioned that the RND context might be needed to be passed to certain functions. I\u0027m trying some experiments to determine this.\n\nIt\u0027s also worth noting that mbedtls_calloc is allocating from a mbedtls specific heap inside a static buffer.",
+      "parentUuid": "de97a125_7495f55c",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 30
+      },
+      "revId": "7f984c383229c13b991f7b2297c928f61316a416",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5786b6c2_88704a7e",
         "filename": "platform/ext/common/cc312/cc312.c",
         "patchSetId": 1
@@ -76,6 +100,24 @@
       "writtenOn": "2019-11-20T11:09:46Z",
       "side": 1,
       "message": "How we ensure proper buffer alignment here?",
+      "revId": "7f984c383229c13b991f7b2297c928f61316a416",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3e2a799_f610ceb4",
+        "filename": "platform/ext/common/cc312/cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-11-22T08:53:48Z",
+      "side": 1,
+      "message": "Mbedtls default seems to be a 4 byte alignment. I\u0027m unsure if the cc312 requires particular alignment, but if it does then 32 bits would seem to be sensible.",
+      "parentUuid": "5786b6c2_88704a7e",
       "revId": "7f984c383229c13b991f7b2297c928f61316a416",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
@@ -110,6 +152,24 @@
       "writtenOn": "2019-11-20T11:09:46Z",
       "side": 1,
       "message": "Is it a good idea to not call free if CC_LibFini() fails? What does the documentation of CC_LibFini() say?\nI think we need to answer which is safer. Leaking memory or freeing memory which may still be used by the HW? Is is possible CC_LibFini() returning error menas the HW buffer is still used by HW?",
+      "revId": "7f984c383229c13b991f7b2297c928f61316a416",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34b9aaca_f09930f3",
+        "filename": "platform/ext/common/cc312/cc312.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-11-22T08:53:48Z",
+      "side": 1,
+      "message": "If we make the assumption that these are in use during runtime then it would make sense to not free them. Memory leaks shouldn\u0027t be a huge concern since the only place this is called is when the bootloader is preparing to finish - if it fails then the bootloader will terminate and TF-M won\u0027t start.",
+      "parentUuid": "dd06fb29_03213eff",
       "revId": "7f984c383229c13b991f7b2297c928f61316a416",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
