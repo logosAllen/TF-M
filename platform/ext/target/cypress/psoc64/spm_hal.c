@@ -330,17 +330,17 @@ enum tfm_plat_err_t tfm_spm_hal_nvic_interrupt_enable(void)
 
 void tfm_spm_hal_clear_pending_irq(int32_t irq_line)
 {
-       (void)irq_line;
+    NVIC_ClearPendingIRQ(irq_line);
 }
 
 void tfm_spm_hal_enable_irq(int32_t irq_line)
 {
-    (void)irq_line;
+    NVIC_EnableIRQ(irq_line);
 }
 
 void tfm_spm_hal_disable_irq(int32_t irq_line)
 {
-    (void)irq_line;
+    NVIC_DisableIRQ(irq_line);
 }
 
 enum irq_target_state_t tfm_spm_hal_set_irq_target_state(
