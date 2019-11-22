@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "321aa9ca_169624b7",
+        "filename": "docs/conf.py.in",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-11-22T15:06:41Z",
+      "side": 1,
+      "message": "No this is related to this patch. The root folder readme.rst will be rendered, unless we specifically exclude it. \n\nThe ./readmen.rst file is meant to rendered with cgit in the about page, and is using untagged links, so it would be incompatible with the docs/readme.rst which is using sphynx ref-links.",
+      "parentUuid": "3dd65376_e3fd97a8",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "b356da262ced54c576ce51732cd316250f47e1d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56092760_b3bf40cc",
         "filename": "docs/index.rst.in",
         "patchSetId": 3
@@ -59,6 +83,30 @@
       "writtenOn": "2019-11-22T09:37:05Z",
       "side": 1,
       "message": "Does it really need to update it?",
+      "range": {
+        "startLine": 109,
+        "startChar": 15,
+        "endLine": 109,
+        "endChar": 24
+      },
+      "revId": "b356da262ced54c576ce51732cd316250f47e1d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc86d034_6e7d09bb",
+        "filename": "docs/index.rst.in",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-11-22T15:06:41Z",
+      "side": 1,
+      "message": "Good catch, I will amend that",
+      "parentUuid": "56092760_b3bf40cc",
       "range": {
         "startLine": 109,
         "startChar": 15,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "19c01150_dd31bb3d",
+        "filename": "readme.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-11-22T15:06:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96e86194_db1e5c44",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "b356da262ced54c576ce51732cd316250f47e1d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00b55db9_0d4e7c1b",
         "filename": "readme.rst",
         "patchSetId": 3
@@ -114,6 +186,30 @@
       "revId": "b356da262ced54c576ce51732cd316250f47e1d1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1750e28d_7a14946e",
+        "filename": "readme.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-11-22T15:06:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00b55db9_0d4e7c1b",
+      "range": {
+        "startLine": 4,
+        "startChar": 16,
+        "endLine": 4,
+        "endChar": 17
+      },
+      "revId": "b356da262ced54c576ce51732cd316250f47e1d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -161,6 +257,30 @@
       "revId": "b356da262ced54c576ce51732cd316250f47e1d1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a52bc62_32631bdd",
+        "filename": "readme.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-11-22T15:06:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3342955_5348b4a1",
+      "range": {
+        "startLine": 8,
+        "startChar": 71,
+        "endLine": 9,
+        "endChar": 22
+      },
+      "revId": "b356da262ced54c576ce51732cd316250f47e1d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
