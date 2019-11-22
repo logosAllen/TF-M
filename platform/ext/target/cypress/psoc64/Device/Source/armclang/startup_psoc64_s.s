@@ -70,7 +70,7 @@ __Vectors       ;Core Interrupts
                 DCD     NvicMux0_IRQHandler                   ; CPU User Interrupt #0
                 DCD     Cy_SysIpcPipeIsrCm0
                 DCD     NvicMux2_IRQHandler                   ; CPU User Interrupt #2
-                DCD     NvicMux3_IRQHandler                   ; CPU User Interrupt #3
+                DCD     TFM_TIMER0_IRQ_Handler                ; Secure IRQ
                 DCD     NvicMux4_IRQHandler                   ; CPU User Interrupt #4
                 DCD     NvicMux5_IRQHandler                   ; CPU User Interrupt #5
                 DCD     NvicMux6_IRQHandler                   ; CPU User Interrupt #6
@@ -139,6 +139,8 @@ $handler_name   PROC
                 Default_Handler Internal5_IRQHandler
                 Default_Handler Internal6_IRQHandler
                 Default_Handler Internal7_IRQHandler
+
+                Default_Handler TFM_TIMER0_IRQ_Handler
 
                 ALIGN
 
