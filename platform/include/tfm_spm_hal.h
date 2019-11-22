@@ -98,6 +98,7 @@ enum tfm_plat_err_t tfm_spm_hal_setup_isolation_hw(void);
  *                             be used for configuration. Can be NULL.
  */
 void tfm_spm_hal_configure_default_isolation(
+                 uint32_t partition_idx,
                  const struct tfm_spm_partition_platform_data_t *platform_data);
 /**
  * \brief Configures the system debug properties.
