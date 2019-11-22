@@ -262,6 +262,10 @@ function(set_up_app_build)
 	#Generate binary file from axf
 	compiler_generate_binary_output(${EXE_NAME})
 
+	if(COMMAND compiler_custom_post_build)
+		compiler_custom_post_build(${EXE_NAME})
+	endif()
+
 	#Generate MCUBoot compatible payload
 	if (BL2)
 		mcuboot_create_boot_payload(S_BIN    ${S_BIN}

@@ -35,6 +35,9 @@ add_platform_secure_definitions(CY_PSOC6_CM0P=1)
 
 set(PLATFORM_DIR ${CMAKE_CURRENT_LIST_DIR})
 
+set(SECURITY_DIR_NAME "${PLATFORM_DIR}/target/cypress/${TARGET_PLATFORM}/security")
+set(SECURE_POLICY_FILE_NAME "${SECURITY_DIR_NAME}/policy_dual_stage_CM0p_CM4_debug_2M.json")
+
 #Specify the location of platform specific build dependencies.
 if(COMPILER STREQUAL "ARMCLANG")
     set (BL2_SCATTER_FILE_NAME "${PLATFORM_DIR}/target/cypress/psoc64/Device/Source/armclang/psoc6_bl2.sct")
@@ -256,3 +259,39 @@ if (NOT DEFINED BUILD_DEVICE_ID)
 elseif(BUILD_DEVICE_ID)
   list(APPEND ALL_SRC_C "${PLATFORM_DIR}/target/cypress/psoc64/dummy_device_id.c")
 endif()
+
+function(compiler_custom_post_build TARGET)
+  # convert binary to intel hex format
+  if (${COMPILER} STREQUAL "GNUARM")
+    add_custom_command(TARGET ${TARGET}
+                       POST_BUILD
+                       COMMAND ${CMAKE_GNUARM_OBJCOPY}
+                       ARGS -O ihex $<TARGET_FILE:${TARGET}>
+                            $<TARGET_FILE_DIR:${TARGET}>/${TARGET}.hex)
+  elseif(${COMPILER} STREQUAL "ARMCLANG")
+    add_custom_command(TARGET ${TARGET}
+                       POST_BUILD
+                       COMMAND ${CMAKE_ARMCCLANG_FROMELF}
+                       ARGS --i32 --output=$<TARGET_FILE_DIR:${TARGET}>/${TARGET}.hex
+                            $<TARGET_FILE:${TARGET}>)
+  else()
+    message(FATAL_ERROR "Unsupported compiler ${COMPILER}")
+  endif()
+  # sign image
+  find_program(CYPRESS_SIGNING_TOOL sign.py HINTS "${SECURITY_DIR_NAME}" )
+  if (${TARGET} STREQUAL "tfm_s")
+    add_custom_command(TARGET ${TARGET}
+                       POST_BUILD
+                       COMMAND ${CYPRESS_SIGNING_TOOL}
+                       ARGS -s $<TARGET_FILE_DIR:${TARGET}>/${TARGET}.hex
+		            -p ${SECURE_POLICY_FILE_NAME})
+  elseif(${TARGET} STREQUAL "tfm_ns")
+    add_custom_command(TARGET ${TARGET}
+                       POST_BUILD
+                       COMMAND ${CYPRESS_SIGNING_TOOL}
+                       ARGS -n $<TARGET_FILE_DIR:${TARGET}>/${TARGET}.hex
+                            -p ${SECURE_POLICY_FILE_NAME})
+  else()
+    message(FATAL_ERROR "Unsupported target: ${TARGET}")
+  endif()
+endfunction()

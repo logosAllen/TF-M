@@ -262,6 +262,9 @@ listed above.
 Signing the images
 **********************
 
+Normally, image signing is done automatically as a part of the build
+process. However, it can be done manually as well, if needed.
+
 First, convert tfm_s.axf and tfm_ns.axf images to hex format. This also places
 resulting files one folder level up.
 
