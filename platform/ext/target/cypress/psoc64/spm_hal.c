@@ -12,6 +12,7 @@
 
 #include "platform/include/tfm_spm_hal.h"
 
+#include "device_definition.h"
 #include "region_defs.h"
 #include "secure_utilities.h"
 #include "spe_ipc_config.h"
@@ -330,17 +331,28 @@ enum tfm_plat_err_t tfm_spm_hal_nvic_interrupt_enable(void)
 
 void tfm_spm_hal_clear_pending_irq(int32_t irq_line)
 {
-       (void)irq_line;
+    NVIC_ClearPendingIRQ(irq_line);
 }
 
 void tfm_spm_hal_enable_irq(int32_t irq_line)
 {
-    (void)irq_line;
+#ifdef TFM_ENABLE_IRQ_TEST
+    cy_en_sysint_status_t rc;
+
+    if (irq_line == TFM_TIMER0_IRQ) {
+        rc = Cy_SysInt_Init(&CY_TCPWM_NVIC_CFG_S, TFM_TIMER0_IRQ_Handler);
+        if (rc != CY_SYSINT_SUCCESS) {
+            return;
+        }
+    }
+#endif /* TFM_ENABLE_IRQ_TEST */
+
+    NVIC_EnableIRQ(irq_line);
 }
 
 void tfm_spm_hal_disable_irq(int32_t irq_line)
 {
-    (void)irq_line;
+    NVIC_DisableIRQ(irq_line);
 }
 
 enum irq_target_state_t tfm_spm_hal_set_irq_target_state(
