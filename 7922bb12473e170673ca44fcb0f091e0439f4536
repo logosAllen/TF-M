@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3a783431_c5738109",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2019-11-22T03:39:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "099cbbcc_e0f584b6",
+      "range": {
+        "startLine": 7,
+        "startChar": 33,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "7922bb12473e170673ca44fcb0f091e0439f4536",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "85dcfe4b_ce4ae247",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-11-22T03:22:35Z",
       "side": 1,
       "message": "Remove redundant NULL handler checking since it has been checked in sub-sequent \u0027tfm_psa_close()\u0027 call.",
+      "range": {
+        "startLine": 9,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 18
+      },
+      "revId": "7922bb12473e170673ca44fcb0f091e0439f4536",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6c77e99_9807249b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2019-11-22T03:39:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85dcfe4b_ce4ae247",
       "range": {
         "startLine": 9,
         "startChar": 2,
