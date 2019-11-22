@@ -56,7 +56,7 @@ __Vectors:
     .long    NvicMux0_IRQHandler                     /* CM0 + NVIC Mux input 0 */
     .long    Cy_SysIpcPipeIsrCm0
     .long    NvicMux2_IRQHandler                     /* CM0 + NVIC Mux input 2 */
-    .long    NvicMux3_IRQHandler                     /* CM0 + NVIC Mux input 3 */
+    .long    TFM_TIMER0_IRQ_Handler                  /* Secure IRQ */
     .long    NvicMux4_IRQHandler                     /* CM0 + NVIC Mux input 4 */
     .long    NvicMux5_IRQHandler                     /* CM0 + NVIC Mux input 5 */
     .long    NvicMux6_IRQHandler                     /* CM0 + NVIC Mux input 6 */
@@ -348,6 +348,8 @@ Fault_Handler:
     def_irq_handler  Internal5_IRQHandler                    /* Internal SW Interrupt #5 */
     def_irq_handler  Internal6_IRQHandler                    /* Internal SW Interrupt #6 */
     def_irq_handler  Internal7_IRQHandler                    /* Internal SW Interrupt #7 */
+
+    def_irq_handler  TFM_TIMER0_IRQ_Handler                  /* CPU User Interrupt #3 */
 
     .end
 

@@ -8,6 +8,9 @@
 #ifndef __TFM_PERIPHERALS_DEF_H__
 #define __TFM_PERIPHERALS_DEF_H__
 
+#define TFM_TIMER0_IRQ              (NvicMux3_IRQn)
+#define TFM_TIMER1_IRQ              (tcpwm_0_interrupts_1_IRQn)
+
 struct tfm_spm_partition_platform_data_t;
 
 extern struct tfm_spm_partition_platform_data_t tfm_peripheral_std_uart;
