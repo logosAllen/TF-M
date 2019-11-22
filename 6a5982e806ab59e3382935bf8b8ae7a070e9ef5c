@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83af7110_88e46e53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-11-22T09:09:02Z",
+      "side": 1,
+      "message": "It should use Platform topic.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "6a5982e806ab59e3382935bf8b8ae7a070e9ef5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3328503_e49925b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-11-22T09:09:02Z",
+      "side": 1,
+      "message": "Please add more comment bodies here. I suggest you can add the information you mentioned in your reply:\nIn the case of MUSCA_B1 (before modification), it adds another 0x1a8 bytes which is not vector.\n----------\n.TFM_VECTORS    0x000000001a000000      0x31c\n                0x000000001a000000                __vectors_start__ \u003d .\n *(.vectors)\n .vectors       0x000000001a000000      0x174 CMakeFiles/tfm_s_obj_lib.dir/__/platform/ext/target/musca_b1/Device/Source/gcc/startup_cmsdk_musca_s.S.obj\n                0x000000001a000000                __Vectors\n *startup*(.text*)\n .text          0x000000001a000174      0x1a8 CMakeFiles/tfm_s_obj_lib.dir/__/platform/ext/target/musca_b1/Device/Source/gcc/startup_cmsdk_musca_s.S.obj\n                0x000000001a000174                Reset_Handler\n                0x000000001a0001dc                NMI_Handler\n                0x000000001a0001e0                HardFault_Handler\n                0x000000001a0001f8                DebugMon_Handler\n                0x000000001a0001fc                PendSV_Handler\n                0x000000001a000200                SysTick_Handler\n                0x000000001a000204                NS_WATCHDOG_RESET_IRQHandler\n                0x000000001a000208                NS_WATCHDOG_IRQHandler\n                0x000000001a00020c                S32K_TIMER_IRQHandler\n                0x000000001a000214                TIMER1_IRQHandler\n                0x000000001a000218                DUALTIMER_IRQHandler\n                0x000000001a00021c                MHU0_IRQHandler\n                0x000000001a000220                MHU1_IRQHandler\n                0x000000001a000224                CRYPTOCELL_IRQHandler\n                0x000000001a000230                S_MSC_COMBINED_IRQHandler\n                0x000000001a000234                S_BRIDGE_ERR_IRQHandler\n                0x000000001a000238                I_CACHE_INV_ERR_IRQHandler\n                0x000000001a00023c                SYS_PPU_IRQHandler\n                0x000000001a000240                CPU0_PPU_IRQHandler\n                0x000000001a000244                CPU1_PPU_IRQHandler\n                0x000000001a000248                CPU0_DGB_PPU_IRQHandler\n                0x000000001a00024c                CPU1_DGB_PPU_IRQHandler\n                0x000000001a000250                CRYPTOCELL_PPU_IRQHandler\n                0x000000001a000254                RAM0_PPU_IRQHandler\n                0x000000001a000258                RAM1_PPU_IRQHandler\n                0x000000001a00025c                RAM2_PPU_IRQHandler\n                0x000000001a000260                RAM3_PPU_IRQHandler\n                0x000000001a000264                DEBUG_PPU_IRQHandler\n                0x000000001a000268                CPU0_CTI_IRQHandler\n                0x000000001a00026c                CPU1_CTI_IRQHandler\n                0x000000001a000270                GpTimer_IRQHandler\n                0x000000001a000274                I2C0_IRQHandler\n                0x000000001a000278                I2C1_IRQHandler\n                0x000000001a00027c                I2S_IRQHandler\n                0x000000001a000280                SPI_IRQHandler\n                0x000000001a000284                QSPI_IRQHandler\n                0x000000001a000288                UARTRX0_Handler\n                0x000000001a00028c                UARTTX0_Handler\n                0x000000001a000290                UART0_RxTimeout_IRQHandler\n                0x000000001a000294                UART0_ModemStatus_IRQHandler\n                0x000000001a000298                UART0_Error_IRQHandler\n                0x000000001a00029c                UART0_IRQHandler\n                0x000000001a0002a0                UARTRX1_Handler\n                0x000000001a0002a4                UARTTX1_Handler\n                0x000000001a0002a8                UART1_RxTimeout_IRQHandler\n                0x000000001a0002ac                UART1_ModemStatus_IRQHandler\n                0x000000001a0002b0                UART1_Error_IRQHandler\n                0x000000001a0002b4                UART1_IRQHandler\n                0x000000001a0002b8                GPIO_0_IRQHandler\n                0x000000001a0002bc                GPIO_1_IRQHandler\n                0x000000001a0002c0                GPIO_2_IRQHandler\n                0x000000001a0002c4                GPIO_3_IRQHandler\n                0x000000001a0002c8                GPIO_4_IRQHandler\n                0x000000001a0002cc                GPIO_5_IRQHandler\n                0x000000001a0002d0                GPIO_6_IRQHandler\n                0x000000001a0002d4                GPIO_7_IRQHandler\n                0x000000001a0002d8                GPIO_8_IRQHandler\n                0x000000001a0002dc                GPIO_9_IRQHandler\n                0x000000001a0002e0                GPIO_10_IRQHandler\n                0x000000001a0002e4                GPIO_11_IRQHandler\n                0x000000001a0002e8                GPIO_12_IRQHandler\n                0x000000001a0002ec                GPIO_13_IRQHandler\n                0x000000001a0002f0                GPIO_14_IRQHandler\n                0x000000001a0002f4                GPIO_15_IRQHandler\n                0x000000001a0002f8                Combined_IRQHandler\n                0x000000001a0002fc                PVT_IRQHandler\n                0x000000001a000300                PWM_0_IRQHandler\n                0x000000001a000304                RTC_IRQHandler\n                0x000000001a000308                GpTimer0_IRQHandler\n                0x000000001a00030c                GpTimer1_IRQHandler\n                0x000000001a000310                PWM_1_IRQHandler\n                0x000000001a000314                PWM_2_IRQHandler\n                0x000000001a000318                IOMUX_IRQHandler\n                0x000000001a00031c                . \u003d ALIGN (0x4)\n                0x000000001a00031c                __vectors_end__ \u003d .\n\n.copy.table     0x000000001a00031c       0x84",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 0
+      },
+      "revId": "6a5982e806ab59e3382935bf8b8ae7a070e9ef5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
