@@ -320,9 +320,6 @@ function(set_up_app_build)
 		add_dependencies(${EXE_NAME} tfm_non_secure_tests)
 	endif()
 
-	#Ensure secure_fw is built before our executable.
-	add_dependencies(${EXE_NAME} ${S_BIN})
-
 	if (NOT DEFINED TFM_MULTI_CORE_TOPOLOGY OR NOT TFM_MULTI_CORE_TOPOLOGY)
 		if (NOT DEFINED S_VENEER_PATH)
 			if (EXISTS ${CMAKE_CURRENT_BINARY_DIR}/../secure_fw)
