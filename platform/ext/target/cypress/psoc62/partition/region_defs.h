@@ -168,8 +168,10 @@
 
 /* Shared variables addresses */
 /* ipcWaitMessageStc, cy_flash.c */
-#define IPC_WAIT_MESSAGE_STC_ADDR NS_DATA_SHARED_START
 #define IPC_WAIT_MESSAGE_STC_SIZE 4
+#define IPC_WAIT_MESSAGE_STC_ADDR (NS_DATA_SHARED_START + \
+		                   NS_DATA_SHARED_SIZE - \
+				   IPC_WAIT_MESSAGE_STC_SIZE)
 
 /* NS partition information is used for MPC and SAU configuration */
 #define NS_PARTITION_START \
