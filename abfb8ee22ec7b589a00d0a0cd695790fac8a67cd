@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9aa82ee_fe0938ff",
+        "filename": "app/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-25T10:07:51Z",
+      "side": 1,
+      "message": "For me this does not seem to be a compiler specific task. I suggest changing the name prefix to \"platform_\".",
+      "range": {
+        "startLine": 272,
+        "startChar": 2,
+        "endLine": 272,
+        "endChar": 28
+      },
+      "revId": "abfb8ee22ec7b589a00d0a0cd695790fac8a67cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca721520_cc19d3c6",
+        "filename": "app/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-25T10:07:51Z",
+      "side": 1,
+      "message": "It is not clear if the the added extra \"step\" will take effect configuration time or build time.",
+      "revId": "abfb8ee22ec7b589a00d0a0cd695790fac8a67cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0786edc4_7a439d5b",
+        "filename": "app/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-25T10:07:51Z",
+      "side": 1,
+      "message": "I think the root cause of the problem you try to solve here is a technical debt of the build system. \nFWPCS mainly depends on how the binary will be handled by the target platform. On current ARM target platforms this is entirely dictated by MCUBoot, and thus is target independent, which is not the case for your target.\nThe proper solution would be to separate the FWPCS step from the the application build.\nI suggest adding a few functions to cmake/common/BuidSys.cmake which can save/get the necessary information in/from a set of global properties. These functions then can be used in platform specific cmake files to add the needed FWPCS steps.",
+      "revId": "abfb8ee22ec7b589a00d0a0cd695790fac8a67cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
