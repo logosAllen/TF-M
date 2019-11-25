@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bbe8151_faab02c0",
+        "filename": "app/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-25T02:17:43Z",
+      "side": 0,
+      "message": "In my very own opinion, this dependency check is essential since NS relies on the files and veneers if single-core, exported by S side, when App and secure_fw are built together.\n\nI\u0027d suggest to decouple the building structure in https://git.trustedfirmware.org/trusted-firmware-m.git/tree/CMakeLists.txt. If TF-M App is not required, it can be skipped in the top-level CMakeLists.txt.",
+      "range": {
+        "startLine": 323,
+        "startChar": 1,
+        "endLine": 324,
+        "endChar": 39
+      },
+      "revId": "c99d0d630246a8ae483325aa1b71556edcf45e2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
