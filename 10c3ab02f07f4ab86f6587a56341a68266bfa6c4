@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "d818c676_334dbd19",
+        "filename": "cmake/Common/BuildSys.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-25T10:28:20Z",
+      "side": 1,
+      "message": "Well same or similar comment as from Minos. Please define an API for setting/getting/exporting/printing sw module related info (name, location, version). This could go into this file.\nThen create a new file i.e. cmake/SwExternalDependencies.cmake which uses the API above to implement the feature.\n\nThe same cmake code (module) could later be used to save capture info about the status of the environment (what version of the dependencies are available), and to present it in a \"standardized\" format.\n\nBehind the scene you can use global properties or global variables to store the data data. Basically what I suggest it to create a \"generic\" storage for this information type (like a C++ class), which can be used later for multiple purposes.\n\nIt would be nice if the documentation build could generate the rst content from the same info. configre_file() can be used for \"templating\" (filling in \"fields\" in an existing text file).",
+      "revId": "10c3ab02f07f4ab86f6587a56341a68266bfa6c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b233138_8b5759c9",
         "filename": "cmake/Common/BuildSys.cmake",
         "patchSetId": 1
