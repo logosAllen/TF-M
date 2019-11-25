@@ -189,32 +189,32 @@
 
 // <e> PPC (Peripheral Protection Controller) [Driver_PPU_CRYPTO_MAIN]
 // <i> Configuration settings for Driver_PPU_CRYPTO_MAIN in component ::Drivers:PPC
-#define   RTE_MS_PPU_CRYPTO_MAIN                    0
+#define   RTE_MS_PPU_CRYPTO_MAIN                    1
 // </e> PPC (Peripheral Protection Controller) [Driver_PPU_CRYPTO_MAIN]
 
 // <e> PPC (Peripheral Protection Controller) [Driver_PPU_CRYPTO_CRYPTO]
 // <i> Configuration settings for Driver_PPU_CRYPTO_CRYPTO in component ::Drivers:PPC
-#define   RTE_MS_PPU_CRYPTO_CRYPTO                  0
+#define   RTE_MS_PPU_CRYPTO_CRYPTO                  1
 // </e> PPC (Peripheral Protection Controller) [Driver_PPU_CRYPTO_CRYPTO]
 
 // <e> PPC (Peripheral Protection Controller) [Driver_PPU_CRYPTO_BOOT]
 // <i> Configuration settings for Driver_PPU_CRYPTO_BOOT in component ::Drivers:PPC
-#define   RTE_MS_PPU_CRYPTO_BOOT                    0
+#define   RTE_MS_PPU_CRYPTO_BOOT                    1
 // </e> PPC (Peripheral Protection Controller) [Driver_PPU_CRYPTO_BOOT]
 
 // <e> PPC (Peripheral Protection Controller) [Driver_PPU_CRYPTO_KEY0]
 // <i> Configuration settings for Driver_PPU_CRYPTO_KEY0 in component ::Drivers:PPC
-#define   RTE_MS_PPU_CRYPTO_KEY0                    0
+#define   RTE_MS_PPU_CRYPTO_KEY0                    1
 // </e> PPC (Peripheral Protection Controller) [Driver_PPU_CRYPTO_KEY0]
 
 // <e> PPC (Peripheral Protection Controller) [Driver_PPU_CRYPTO_KEY1]
 // <i> Configuration settings for Driver_PPU_CRYPTO_KEY1 in component ::Drivers:PPC
-#define   RTE_MS_PPU_CRYPTO_KEY1                    0
+#define   RTE_MS_PPU_CRYPTO_KEY1                    1
 // </e> PPC (Peripheral Protection Controller) [Driver_PPU_CRYPTO_KEY1]
 
 // <e> PPC (Peripheral Protection Controller) [Driver_PPU_CRYPTO_BUF]
 // <i> Configuration settings for Driver_PPU_CRYPTO_BUF in component ::Drivers:PPC
-#define   RTE_MS_PPU_CRYPTO_BUF                     0
+#define   RTE_MS_PPU_CRYPTO_BUF                     1
 // </e> PPC (Peripheral Protection Controller) [Driver_PPU_CRYPTO_BUF]
 
 // <e> PPC (Peripheral Protection Controller) [Driver_PPU_CPUSS_CM4]
