@@ -46,6 +46,30 @@
       "revId": "f2efaba2f9ba937258ef5b839308b5bf16b9741d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4290aeec_6d7976bc",
+        "filename": "platform/ext/target/musca_b1/dummy_crypto_keys.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-11-25T14:24:40Z",
+      "side": 1,
+      "message": "crypto calls this function with:\n\n    plat_err \u003d tfm_plat_get_huk_derived_key(partition_label,\n                                         sizeof(partition_id) + label_length,\n                                            salt, salt_length,\n                                            generator-\u003ectx.buffer.data,\n                                            generator-\u003ectx.buffer.size)\n\nso it cannot overflow crypto\u0027s buffer.\n\nI think if the caller asks for more data than will fit in the buffer it provides, then it is the caller\u0027s problem",
+      "parentUuid": "86c78e54_5b1f50a4",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 5
+      },
+      "revId": "f2efaba2f9ba937258ef5b839308b5bf16b9741d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
