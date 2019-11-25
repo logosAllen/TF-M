@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11b20f13_6b38937b",
+        "filename": "cmake/Common/BuildSphinxDoc.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-11-25T14:28:01Z",
+      "side": 1,
+      "message": "If possible can this be put pack to the original order? bit nitpicky but difftools will then catch that this is only a path change",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 45
+      },
+      "revId": "7e905b7ffc804320560e25bddf84ee468ee84264",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d2ed0b1_ea5b6f9b",
+        "filename": "cmake/SphinxCopyDoc.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-11-25T14:28:01Z",
+      "side": 1,
+      "message": "Is this whitespace supposed to be here?",
+      "range": {
+        "startLine": 29,
+        "startChar": 43,
+        "endLine": 29,
+        "endChar": 44
+      },
+      "revId": "7e905b7ffc804320560e25bddf84ee468ee84264",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ec9070f_440bead5",
+        "filename": "cmake/SphinxDesignDocStatus.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-11-25T14:28:01Z",
+      "side": 1,
+      "message": "Using unicode in cmake is a bit strange. Is there a reason why this is used? Is the corresponding field indexed by unicode?",
+      "range": {
+        "startLine": 23,
+        "startChar": 23,
+        "endLine": 23,
+        "endChar": 24
+      },
+      "revId": "7e905b7ffc804320560e25bddf84ee468ee84264",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
