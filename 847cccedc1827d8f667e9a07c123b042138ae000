@@ -1,0 +1,509 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9dddf634_3a510197",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-25T20:31:04Z",
+      "side": 1,
+      "message": "Please delete.",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "847cccedc1827d8f667e9a07c123b042138ae000",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6c3b686_b625f0cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-25T20:31:04Z",
+      "side": 1,
+      "message": "\"16 bytes of hash\"",
+      "range": {
+        "startLine": 17,
+        "startChar": 10,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "847cccedc1827d8f667e9a07c123b042138ae000",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8c80308c_fd529470",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-25T20:31:04Z",
+      "side": 1,
+      "message": "\"16 bytes of hash\"",
+      "range": {
+        "startLine": 19,
+        "startChar": 14,
+        "endLine": 19,
+        "endChar": 27
+      },
+      "revId": "847cccedc1827d8f667e9a07c123b042138ae000",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00686a0f_ca779c68",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-25T20:31:04Z",
+      "side": 1,
+      "message": "Please don\u0027t break the line if not necessary.",
+      "range": {
+        "startLine": 34,
+        "startChar": 37,
+        "endLine": 35,
+        "endChar": 51
+      },
+      "revId": "847cccedc1827d8f667e9a07c123b042138ae000",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34a14153_8e2c95af",
+        "filename": "bl2/ext/mcuboot/include/config-boot.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-25T20:31:04Z",
+      "side": 1,
+      "message": "Please remove extra line.",
+      "revId": "847cccedc1827d8f667e9a07c123b042138ae000",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fdd4aac0_77c04ff9",
+        "filename": "platform/ext/common/cc312/cc312_build.inc",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-25T20:31:04Z",
+      "side": 1,
+      "message": "\"if (\" (space after \"if\", to be consistent)",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 3
+      },
+      "revId": "847cccedc1827d8f667e9a07c123b042138ae000",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "27cd8c3c_ca486e2a",
+        "filename": "platform/ext/common/cc312/cc312_build.inc",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-25T20:31:04Z",
+      "side": 1,
+      "message": "elseif (...)",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 5
+      },
+      "revId": "847cccedc1827d8f667e9a07c123b042138ae000",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63ebc162_07e3139f",
+        "filename": "platform/ext/common/cc312/cc312_provisioning.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-25T20:31:04Z",
+      "side": 1,
+      "message": "Please add new line after copyright header.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 3
+      },
+      "revId": "847cccedc1827d8f667e9a07c123b042138ae000",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bdd15d0_ae52927f",
+        "filename": "platform/ext/common/cc312/cc312_provisioning.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-25T20:31:04Z",
+      "side": 1,
+      "message": "((CMPU_WORKSPACE_MINIMUM_SIZE \u003e DMPU_WORKSPACE_MINIMUM_SIZE) ? \\\n CMPU_WORKSPACE_MINIMUM_SIZE : DMPU_WORKSPACE_MINIMUM_SIZE)",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 65
+      },
+      "revId": "847cccedc1827d8f667e9a07c123b042138ae000",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2fffd9e4_4d318f10",
+        "filename": "platform/ext/common/cc312/cc312_provisioning.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-25T20:31:04Z",
+      "side": 1,
+      "message": "(void) argument",
+      "range": {
+        "startLine": 28,
+        "startChar": 24,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "847cccedc1827d8f667e9a07c123b042138ae000",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a010ceb_4e87a257",
+        "filename": "platform/ext/common/cc312/cc312_provisioning.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-25T20:31:04Z",
+      "side": 1,
+      "message": "mark as static",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "847cccedc1827d8f667e9a07c123b042138ae000",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c25f2de_2e5df232",
+        "filename": "platform/ext/common/cc312/cc312_provisioning.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-25T20:31:04Z",
+      "side": 1,
+      "message": "(void) argument",
+      "range": {
+        "startLine": 60,
+        "startChar": 24,
+        "endLine": 60,
+        "endChar": 26
+      },
+      "revId": "847cccedc1827d8f667e9a07c123b042138ae000",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ab58dc0_96f5857e",
+        "filename": "platform/ext/common/cc312/cc312_provisioning.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-25T20:31:04Z",
+      "side": 1,
+      "message": "mark as static",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 26
+      },
+      "revId": "847cccedc1827d8f667e9a07c123b042138ae000",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aadd9146_83cf7deb",
+        "filename": "platform/ext/common/cc312/cc312_provisioning.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-25T20:31:04Z",
+      "side": 1,
+      "message": "(void) argument",
+      "range": {
+        "startLine": 90,
+        "startChar": 42,
+        "endLine": 90,
+        "endChar": 44
+      },
+      "revId": "847cccedc1827d8f667e9a07c123b042138ae000",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cf3e012_15b22ed3",
+        "filename": "platform/ext/common/cc312/cc312_provisioning.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-25T20:31:04Z",
+      "side": 1,
+      "message": "Please remove extra line.",
+      "revId": "847cccedc1827d8f667e9a07c123b042138ae000",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "781489d9_518b4aa2",
+        "filename": "platform/ext/common/cc312/cc312_provisioning_link.inc",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-25T20:31:04Z",
+      "side": 1,
+      "message": "CC312 (upper case)",
+      "range": {
+        "startLine": 8,
+        "startChar": 56,
+        "endLine": 8,
+        "endChar": 61
+      },
+      "revId": "847cccedc1827d8f667e9a07c123b042138ae000",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f93371c_ab6dac0c",
+        "filename": "platform/ext/common/cc312/cc312_provisioning_link.inc",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-25T20:31:04Z",
+      "side": 1,
+      "message": "CC312 (upper case)",
+      "range": {
+        "startLine": 9,
+        "startChar": 53,
+        "endLine": 9,
+        "endChar": 58
+      },
+      "revId": "847cccedc1827d8f667e9a07c123b042138ae000",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77eccbe7_0a6dcddd",
+        "filename": "platform/ext/common/cc312/cc312_provisioning_link.inc",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-25T20:31:04Z",
+      "side": 1,
+      "message": "Please delete this or print out an error message if it is not supported.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 46
+      },
+      "revId": "847cccedc1827d8f667e9a07c123b042138ae000",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33798f14_6653ffd2",
+        "filename": "platform/ext/common/cc312/crypto_hw.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-25T20:31:04Z",
+      "side": 1,
+      "message": "Please add a space \"Key (HUK)\"",
+      "revId": "847cccedc1827d8f667e9a07c123b042138ae000",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd51d7d6_3d358a18",
+        "filename": "platform/ext/common/cc312/crypto_hw.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-25T20:31:04Z",
+      "side": 1,
+      "message": "void",
+      "revId": "847cccedc1827d8f667e9a07c123b042138ae000",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9488113e_7e60fecb",
+        "filename": "platform/ext/musca_b1.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-25T20:31:04Z",
+      "side": 1,
+      "message": "I think this is unnecessary, you can delete this line. The above line is enough. The platform cmake file is simply included in the CommmonConfig.cmake file. Please double check!",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 47
+      },
+      "revId": "847cccedc1827d8f667e9a07c123b042138ae000",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4b35f8f_0556c6f6",
+        "filename": "platform/ext/musca_b1.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-25T20:31:04Z",
+      "side": 1,
+      "message": "I think this is unnecessary, you can delete this line. The above line is enough. The platform cmake file is simply included in the CommmonConfig.cmake file. Please double check!",
+      "range": {
+        "startLine": 236,
+        "startChar": 4,
+        "endLine": 236,
+        "endChar": 46
+      },
+      "revId": "847cccedc1827d8f667e9a07c123b042138ae000",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e001622d_b0ef85d7",
+        "filename": "platform/ext/musca_b1.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-25T20:31:04Z",
+      "side": 1,
+      "message": "I think you could remove this line since you specify this include path at the line below (line 255). Please double check this!",
+      "range": {
+        "startLine": 254,
+        "startChar": 4,
+        "endLine": 254,
+        "endChar": 85
+      },
+      "revId": "847cccedc1827d8f667e9a07c123b042138ae000",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
