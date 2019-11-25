@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfa76dcc_4a9bcbb4",
+        "filename": "platform/ext/target/musca_b1/dummy_crypto_keys.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-11-25T11:43:17Z",
+      "side": 1,
+      "message": "I don\u0027t see the point in checking this for the accelerator case, surely the accelerator library will check key size validity according to its own requirements? i.e. might be larger or smaller for different KDF implementations",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 5
+      },
+      "revId": "f2efaba2f9ba937258ef5b839308b5bf16b9741d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
