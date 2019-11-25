@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12b9f117_7f4c9f8e",
+        "filename": "platform/ext/common/cc312/cc312_log.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-11-25T09:05:03Z",
+      "side": 1,
+      "message": "This only saves place for the `\\r`, but not for the terminating zero. the format should be 2 bytes shorter that the buffer.",
+      "range": {
+        "startLine": 29,
+        "startChar": 7,
+        "endLine": 29,
+        "endChar": 25
+      },
+      "revId": "c6b4facfb2542913b34a78cd5e2ebe85228ac024",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "80750456_6c893d77",
+        "filename": "platform/ext/common/cc312/cc312_log.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-11-25T09:05:03Z",
+      "side": 1,
+      "message": "No need to use strcat, as the buffer is empty. OK to use str[n]cpy(...)",
+      "range": {
+        "startLine": 39,
+        "startChar": 3,
+        "endLine": 39,
+        "endChar": 9
+      },
+      "revId": "c6b4facfb2542913b34a78cd5e2ebe85228ac024",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5135b0fc_f01262ce",
+        "filename": "platform/ext/common/cc312/cc312_log.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-11-25T09:05:03Z",
+      "side": 1,
+      "message": "We already calculated the length of the format string, so using array indexing here could save some time.",
+      "range": {
+        "startLine": 40,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 9
+      },
+      "revId": "c6b4facfb2542913b34a78cd5e2ebe85228ac024",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
