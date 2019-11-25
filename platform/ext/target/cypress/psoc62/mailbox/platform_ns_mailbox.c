@@ -46,7 +46,7 @@ static int32_t mailbox_sema_init(void)
 {
 #if defined(CY_IPC_DEFAULT_CFG_DISABLE)
     /* semaphore data */
-    static uint32_t tfm_sema;
+    static uint32_t tfm_sema __attribute__((section("TFM_SHARED_DATA")));
 
     if (Cy_IPC_Sema_Init(PLATFORM_MAILBOX_IPC_CHAN_SEMA,
                          sizeof(tfm_sema) * CHAR_BIT,
