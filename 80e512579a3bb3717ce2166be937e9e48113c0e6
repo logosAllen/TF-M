@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c688394_224bb0ce",
+        "filename": "platform/ext/common/cc312/cc312_log.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-11-25T13:28:20Z",
+      "side": 1,
+      "message": "Just for the record:\nNot adding terminating zero here is OK, because the buffer is initialised to all-zero at the beginning of the function.  If that wouldn\u0027t happen, a \n\n    buf[format_len+1] \u003d \u0027\\0\u0027;\n\nshould be added after this.",
+      "range": {
+        "startLine": 42,
+        "startChar": 3,
+        "endLine": 42,
+        "endChar": 26
+      },
+      "revId": "80e512579a3bb3717ce2166be937e9e48113c0e6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
