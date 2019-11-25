@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "781b1a02_75235d7f",
+        "filename": "docs/about/coding_guide.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-11-25T16:12:56Z",
+      "side": 1,
+      "message": "Due to restrictions with restructured we cannot always enforce the 80 char rule. For example in links, external links, anchor tags, code blocks lines should not be broken in half. \n\nIn this case it will be fixed.\n\nWe should keep a best effort rule in documentation changes to try to maintain lines bellow 80 chars if possible.",
+      "parentUuid": "b63980ce_aed37b89",
+      "range": {
+        "startLine": 21,
+        "startChar": 76,
+        "endLine": 21,
+        "endChar": 86
+      },
+      "revId": "36a2c4fac16d02b56f1f0eaf7e89e5f3aa0c0535",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8fd18655_f3cf812b",
         "filename": "docs/processes/contributing.rst",
         "patchSetId": 6
