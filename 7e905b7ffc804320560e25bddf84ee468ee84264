@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "64f68109_8a45f48a",
+        "filename": "cmake/Common/BuildSphinxDoc.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-11-25T14:53:15Z",
+      "side": 1,
+      "message": "SPHINX_DESIGN_DOC_ROOT is being used in SPHINX_TEMPLATE_INDEX_FILE which dictates the order. The other is remained as is with the addition of SPHINX_TEMPLATE_INDEX_FILE last as a new element.\n\nThis should not change",
+      "parentUuid": "11b20f13_6b38937b",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 45
+      },
+      "revId": "7e905b7ffc804320560e25bddf84ee468ee84264",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d2ed0b1_ea5b6f9b",
         "filename": "cmake/SphinxCopyDoc.cmake",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "29349d82_d2a60c72",
+        "filename": "cmake/SphinxCopyDoc.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-11-25T14:53:15Z",
+      "side": 1,
+      "message": "Nope it will get fixed",
+      "parentUuid": "4d2ed0b1_ea5b6f9b",
+      "range": {
+        "startLine": 29,
+        "startChar": 43,
+        "endLine": 29,
+        "endChar": 44
+      },
+      "revId": "7e905b7ffc804320560e25bddf84ee468ee84264",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ec9070f_440bead5",
         "filename": "cmake/SphinxDesignDocStatus.cmake",
         "patchSetId": 5
@@ -59,6 +107,30 @@
       "writtenOn": "2019-11-25T14:28:01Z",
       "side": 1,
       "message": "Using unicode in cmake is a bit strange. Is there a reason why this is used? Is the corresponding field indexed by unicode?",
+      "range": {
+        "startLine": 23,
+        "startChar": 23,
+        "endLine": 23,
+        "endChar": 24
+      },
+      "revId": "7e905b7ffc804320560e25bddf84ee468ee84264",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "43ebc463_3cac4e62",
+        "filename": "cmake/SphinxDesignDocStatus.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-11-25T14:53:15Z",
+      "side": 1,
+      "message": "Good catch. This will be removed in next patch-set and am-mended to “:Status:”",
+      "parentUuid": "1ec9070f_440bead5",
       "range": {
         "startLine": 23,
         "startChar": 23,
