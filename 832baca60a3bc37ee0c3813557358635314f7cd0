@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0e51ba2_cc5dc7e8",
+        "filename": "platform/ext/target/cypress/psoc64/Device/Source/armclang/startup_psoc64_bl2.s",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-11-25T19:17:47Z",
+      "side": 1,
+      "message": "Where does RAM_VECTORS_SUPPORT come from?\n(in the gcc version, region_defs.h is #included, and I see it commented-out there, but that\u0027s not the case for the armclang assembly code).",
+      "range": {
+        "startLine": 101,
+        "startChar": 13,
+        "endLine": 101,
+        "endChar": 32
+      },
+      "revId": "832baca60a3bc37ee0c3813557358635314f7cd0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
