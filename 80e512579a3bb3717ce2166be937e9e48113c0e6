@@ -22,6 +22,30 @@
       "revId": "80e512579a3bb3717ce2166be937e9e48113c0e6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb8b9386_b660e02b",
+        "filename": "platform/ext/common/cc312/cc312_log.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-11-25T13:42:09Z",
+      "side": 1,
+      "message": "Yep that was why I zeroed it :D\n\nalso that the previous implementation using strcat wouldn\u0027t work on a non zeroed buffer since it searches for a terminator to determine where it should append",
+      "parentUuid": "7c688394_224bb0ce",
+      "range": {
+        "startLine": 42,
+        "startChar": 3,
+        "endLine": 42,
+        "endChar": 26
+      },
+      "revId": "80e512579a3bb3717ce2166be937e9e48113c0e6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
