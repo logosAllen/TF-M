@@ -46,6 +46,30 @@
       "revId": "58a2f9b25d02eacdd1078d427e9207a35751282a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c89153e_a7c3c11b",
+        "filename": "platform/ext/target/cypress/psoc64/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-11-25T22:46:13Z",
+      "side": 1,
+      "message": "Make it as a macro? Although for readability and search-ability sake personally I\u0027d prefer the way it is done now.",
+      "parentUuid": "3032fae9_b27aa459",
+      "range": {
+        "startLine": 283,
+        "startChar": 4,
+        "endLine": 283,
+        "endChar": 83
+      },
+      "revId": "58a2f9b25d02eacdd1078d427e9207a35751282a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
