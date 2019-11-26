@@ -72,13 +72,6 @@ cy_en_prot_status_t PPU_Configure(const PPU_Resources *ppu_dev)
 /* This block is only needed if there are MS_PPU_PR PPUs on the board */
 #if defined(PERI_MS_PPU_PR0)
     case MS_PPU_PR:
-        ret = Cy_Prot_ConfigPpuProgMasterAtt(ppu_dev->ppu.ms_ppu_pr,
-                                             ppu_dev->master_cfg.ms_ppu.pcMask,
-                                             ppu_dev->master_cfg.ms_ppu.user,
-                                             ppu_dev->master_cfg.ms_ppu.priv,
-                                             ppu_dev->master_cfg.ms_ppu.secure);
-        if (ret != CY_PROT_SUCCESS)
-            return ret;
         ret = Cy_Prot_ConfigPpuProgSlaveAddr(ppu_dev->ppu.ms_ppu_pr,
                                              ppu_dev->slave_address,
                                              ppu_dev->slave_region_size);
@@ -92,96 +85,103 @@ cy_en_prot_status_t PPU_Configure(const PPU_Resources *ppu_dev)
         if (ret != CY_PROT_SUCCESS)
             return ret;
         ret = Cy_Prot_EnablePpuProgSlaveRegion(ppu_dev->ppu.ms_ppu_pr);
+        if (ret != CY_PROT_SUCCESS)
+            return ret;
+        ret = Cy_Prot_ConfigPpuProgMasterAtt(ppu_dev->ppu.ms_ppu_pr,
+                                             ppu_dev->master_cfg.ms_ppu.pcMask,
+                                             ppu_dev->master_cfg.ms_ppu.user,
+                                             ppu_dev->master_cfg.ms_ppu.priv,
+                                             ppu_dev->master_cfg.ms_ppu.secure);
         break;
 #endif
 
 /* This block is only needed if there are MS_PPU_FX PPUs on the board */
 #if defined(PERI_MS_PPU_FX_PERI_MAIN)
     case MS_PPU_FX:
-        ret = Cy_Prot_ConfigPpuFixedMasterAtt(ppu_dev->ppu.ms_ppu_fx,
-                                              ppu_dev->master_cfg.ms_ppu.pcMask,
-                                              ppu_dev->master_cfg.ms_ppu.user,
-                                              ppu_dev->master_cfg.ms_ppu.priv,
-                                              ppu_dev->master_cfg.ms_ppu.secure);
-        if (ret != CY_PROT_SUCCESS)
-            return ret;
         ret = Cy_Prot_ConfigPpuFixedSlaveAtt(ppu_dev->ppu.ms_ppu_fx,
                                              ppu_dev->slave_cfg.ms_ppu.pcMask,
                                              ppu_dev->slave_cfg.ms_ppu.user,
                                              ppu_dev->slave_cfg.ms_ppu.priv,
                                              ppu_dev->slave_cfg.ms_ppu.secure);
+        if (ret != CY_PROT_SUCCESS)
+            return ret;
+        ret = Cy_Prot_ConfigPpuFixedMasterAtt(ppu_dev->ppu.ms_ppu_fx,
+                                              ppu_dev->master_cfg.ms_ppu.pcMask,
+                                              ppu_dev->master_cfg.ms_ppu.user,
+                                              ppu_dev->master_cfg.ms_ppu.priv,
+                                              ppu_dev->master_cfg.ms_ppu.secure);
         break;
 #endif
 
 /* This block is only needed if there are PPU_PR PPUs on the board */
 #if defined(PERI_PPU_PR0)
     case PPU_PR:
-        ret = Cy_Prot_ConfigPpuProgMasterStruct(ppu_dev->ppu.ppu_pr,
-                                                &ppu_dev->master_cfg.ppu_pr);
-        if (ret != CY_PROT_SUCCESS)
-            return ret;
         ret = Cy_Prot_ConfigPpuProgSlaveStruct(ppu_dev->ppu.ppu_pr,
                                                &ppu_dev->slave_cfg.ppu_pr);
         if (ret != CY_PROT_SUCCESS)
             return ret;
-        ret = Cy_Prot_EnablePpuProgMasterStruct(ppu_dev->ppu.ppu_pr);
+        ret = Cy_Prot_EnablePpuProgSlaveStruct(ppu_dev->ppu.ppu_pr);
         if (ret != CY_PROT_SUCCESS)
             return ret;
-        ret = Cy_Prot_EnablePpuProgSlaveStruct(ppu_dev->ppu.ppu_pr);
+        ret = Cy_Prot_ConfigPpuProgMasterStruct(ppu_dev->ppu.ppu_pr,
+                                                &ppu_dev->master_cfg.ppu_pr);
+        if (ret != CY_PROT_SUCCESS)
+            return ret;
+        ret = Cy_Prot_EnablePpuProgMasterStruct(ppu_dev->ppu.ppu_pr);
         break;
 #endif
 
 /* This block is only needed if there are PPU_GR PPUs on the board */
 #if defined(PERI_PPU_GR0)
     case PPU_GR:
-        ret = Cy_Prot_ConfigPpuFixedGrMasterStruct(ppu_dev->ppu.ppu_gr,
-                                                   &ppu_dev->master_cfg.ppu_gr);
-        if (ret != CY_PROT_SUCCESS)
-            return ret;
         ret = Cy_Prot_ConfigPpuFixedGrSlaveStruct(ppu_dev->ppu.ppu_gr,
                                                   &ppu_dev->slave_cfg.ppu_gr);
         if (ret != CY_PROT_SUCCESS)
             return ret;
-        ret = Cy_Prot_EnablePpuFixedGrMasterStruct(ppu_dev->ppu.ppu_gr);
+        ret = Cy_Prot_EnablePpuFixedGrSlaveStruct(ppu_dev->ppu.ppu_gr);
         if (ret != CY_PROT_SUCCESS)
             return ret;
-        ret = Cy_Prot_EnablePpuFixedGrSlaveStruct(ppu_dev->ppu.ppu_gr);
+        ret = Cy_Prot_ConfigPpuFixedGrMasterStruct(ppu_dev->ppu.ppu_gr,
+                                                   &ppu_dev->master_cfg.ppu_gr);
+        if (ret != CY_PROT_SUCCESS)
+            return ret;
+        ret = Cy_Prot_EnablePpuFixedGrMasterStruct(ppu_dev->ppu.ppu_gr);
         break;
 #endif
 
 /* This block is only needed if there are GR_PPU_SL PPUs on the board */
 #if defined(PERI_GR_PPU_SL_CRYPTO)
     case GR_PPU_SL:
-        ret = Cy_Prot_ConfigPpuFixedSlMasterStruct(ppu_dev->ppu.gr_ppu_sl,
-                                                   &ppu_dev->master_cfg.gr_ppu_sl);
-        if (ret != CY_PROT_SUCCESS)
-            return ret;
         ret = Cy_Prot_ConfigPpuFixedSlSlaveStruct(ppu_dev->ppu.gr_ppu_sl,
                                                   &ppu_dev->slave_cfg.gr_ppu_sl);
         if (ret != CY_PROT_SUCCESS)
             return ret;
-        ret = Cy_Prot_EnablePpuFixedSlMasterStruct(ppu_dev->ppu.gr_ppu_sl);
+        ret = Cy_Prot_EnablePpuFixedSlSlaveStruct(ppu_dev->ppu.gr_ppu_sl);
         if (ret != CY_PROT_SUCCESS)
             return ret;
-        ret = Cy_Prot_EnablePpuFixedSlSlaveStruct(ppu_dev->ppu.gr_ppu_sl);
+        ret = Cy_Prot_ConfigPpuFixedSlMasterStruct(ppu_dev->ppu.gr_ppu_sl,
+                                                   &ppu_dev->master_cfg.gr_ppu_sl);
+        if (ret != CY_PROT_SUCCESS)
+            return ret;
+        ret = Cy_Prot_EnablePpuFixedSlMasterStruct(ppu_dev->ppu.gr_ppu_sl);
         break;
 #endif
 
 /* This block is only needed if there are GR_PPU_RG PPUs on the board */
 #if defined(PERI_GR_PPU_RG_IPC_STRUCT0)
     case GR_PPU_RG:
-        ret = Cy_Prot_ConfigPpuFixedRgMasterStruct(ppu_dev->ppu.gr_ppu_rg,
-                                                   &ppu_dev->master_cfg.gr_ppu_rg);
-        if (ret != CY_PROT_SUCCESS)
-            return ret;
         ret = Cy_Prot_ConfigPpuFixedRgSlaveStruct(ppu_dev->ppu.gr_ppu_rg,
                                                   &ppu_dev->slave_cfg.gr_ppu_rg);
         if (ret != CY_PROT_SUCCESS)
             return ret;
-        ret = Cy_Prot_EnablePpuFixedRgMasterStruct(ppu_dev->ppu.gr_ppu_rg);
+        ret = Cy_Prot_EnablePpuFixedRgSlaveStruct(ppu_dev->ppu.gr_ppu_rg);
         if (ret != CY_PROT_SUCCESS)
             return ret;
-        ret = Cy_Prot_EnablePpuFixedRgSlaveStruct(ppu_dev->ppu.gr_ppu_rg);
+        ret = Cy_Prot_ConfigPpuFixedRgMasterStruct(ppu_dev->ppu.gr_ppu_rg,
+                                                   &ppu_dev->master_cfg.gr_ppu_rg);
+        if (ret != CY_PROT_SUCCESS)
+            return ret;
+        ret = Cy_Prot_EnablePpuFixedRgMasterStruct(ppu_dev->ppu.gr_ppu_rg);
         break;
 #endif
 
