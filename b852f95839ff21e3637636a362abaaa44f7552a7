@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7a1a04d4_33a11fb9",
+        "filename": "interface/include/tfm_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-11-26T05:44:11Z",
+      "side": 1,
+      "message": "yes, all the description refine work is moving into one separately patch:\nhttps://review.trustedfirmware.org/#/c/trusted-firmware-m/+/2582/\nThat patch is behind this patch.",
+      "parentUuid": "98afc64b_25bb9fd3",
+      "range": {
+        "startLine": 116,
+        "startChar": 10,
+        "endLine": 116,
+        "endChar": 12
+      },
+      "revId": "b852f95839ff21e3637636a362abaaa44f7552a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6b6a931a_f111c54c",
         "filename": "interface/include/tfm_api.h",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-11-21T01:09:36Z",
       "side": 1,
       "message": "This one can be a const since the value is not changing during the call.",
+      "range": {
+        "startLine": 121,
+        "startChar": 33,
+        "endLine": 121,
+        "endChar": 39
+      },
+      "revId": "b852f95839ff21e3637636a362abaaa44f7552a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1907b280_cf5fcb20",
+        "filename": "interface/include/tfm_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-11-26T05:44:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6b6a931a_f111c54c",
       "range": {
         "startLine": 121,
         "startChar": 33,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "acf61947_e652bd2d",
+        "filename": "interface/include/tfm_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-11-26T05:44:11Z",
+      "side": 1,
+      "message": "The changes are in this patch:\nhttps://review.trustedfirmware.org/#/c/trusted-firmware-m/+/2582/\n\nWill change the patch order!",
+      "parentUuid": "395ffe80_98fc02c4",
+      "range": {
+        "startLine": 123,
+        "startChar": 33,
+        "endLine": 123,
+        "endChar": 38
+      },
+      "revId": "b852f95839ff21e3637636a362abaaa44f7552a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4ce97c99_271ee008",
         "filename": "secure_fw/core/ipc/tfm_svcalls.c",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2019-11-21T01:09:36Z",
       "side": 1,
       "message": "Line change here to avoid 80char limitation.",
+      "range": {
+        "startLine": 127,
+        "startChar": 63,
+        "endLine": 127,
+        "endChar": 83
+      },
+      "revId": "b852f95839ff21e3637636a362abaaa44f7552a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf6c0e83_62d7833a",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-11-26T05:44:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ce97c99_271ee008",
       "range": {
         "startLine": 127,
         "startChar": 63,
