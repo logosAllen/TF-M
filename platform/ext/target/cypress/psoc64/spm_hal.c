@@ -12,6 +12,7 @@
 
 #include "platform/include/tfm_spm_hal.h"
 
+#include "device_definition.h"
 #include "region_defs.h"
 #include "secure_utilities.h"
 #include "spe_ipc_config.h"
@@ -335,6 +336,14 @@ void tfm_spm_hal_clear_pending_irq(int32_t irq_line)
 
 void tfm_spm_hal_enable_irq(int32_t irq_line)
 {
+    if (irq_line == TFM_TIMER0_IRQ) {
+        if (CY_SYSINT_SUCCESS != Cy_SysInt_Init(
+            &CY_TCPWM_NVIC_CFG_S,
+            TFM_TIMER0_IRQ_Handler)
+        ) {
+            return;
+        }
+    }
     NVIC_EnableIRQ(irq_line);
 }
 
