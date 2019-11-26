@@ -51,10 +51,12 @@ struct client_call_params_t {
  * handle_req() - Handle PSA client call request from NSPE
  * reply()      - Reply PSA client call return result to NSPE. The parameter
  *                owner identifies the owner of the PSA client call.
+ * get_client_data() - Get the private data of NS PSA client caller.
  */
 struct tfm_rpc_ops_t {
     void (*handle_req)(void);
     void (*reply)(const void *owner, int32_t ret);
+    const void * (*get_client_data)(int32_t client_id);
 };
 
 /**
@@ -168,6 +170,17 @@ void tfm_rpc_client_call_handler(void);
  * \param[in] ret               PSA client call return result value.
  */
 void tfm_rpc_client_call_reply(const void *owner, int32_t ret);
+
+/**
+ * \brief Get the private data of the NS client caller specified by client_id.
+ *        The private data is used to identify the NS client caller when its
+ *        client call is completed.
+ *
+ * \param[in] client_id         The client ID of the NS client caller
+ *
+ * \return The pointer to the private data of the NS client caller
+ */
+const void *tfm_rpc_get_client_data(int32_t client_id);
 
 /*
  * Check if the message was allocated for a non-secure request via RPC
