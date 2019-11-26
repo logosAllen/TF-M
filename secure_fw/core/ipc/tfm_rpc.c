@@ -22,9 +22,17 @@ static void default_mailbox_reply(const void *owner, int32_t ret)
     (void)ret;
 }
 
+static const void *default_get_client_data(int32_t client_id)
+{
+    (void)client_id;
+
+    return NULL;
+}
+
 static struct tfm_rpc_ops_t rpc_ops = {
     .handle_req = default_handle_req,
     .reply      = default_mailbox_reply,
+    .get_client_data = default_get_client_data,
 };
 
 uint32_t tfm_rpc_psa_framework_version(
@@ -76,18 +84,20 @@ int32_t tfm_rpc_register_ops(const struct tfm_rpc_ops_t *ops_ptr)
         return TFM_RPC_INVAL_PARAM;
     }
 
-    if (!ops_ptr->handle_req || !ops_ptr->reply) {
+    if (!ops_ptr->handle_req || !ops_ptr->reply || !ops_ptr->get_client_data) {
         return TFM_RPC_INVAL_PARAM;
     }
 
     /* Currently, one and only one mailbox implementation is supported. */
     if ((rpc_ops.handle_req != default_handle_req) || \
-        (rpc_ops.reply != default_mailbox_reply)) {
+        (rpc_ops.reply != default_mailbox_reply) || \
+        (rpc_ops.get_client_data != default_get_client_data)) {
         return TFM_RPC_CONFLICT_CALLBACK;
     }
 
     rpc_ops.handle_req = ops_ptr->handle_req;
     rpc_ops.reply = ops_ptr->reply;
+    rpc_ops.get_client_data = ops_ptr->get_client_data;
 
     return TFM_RPC_SUCCESS;
 }
@@ -98,6 +108,7 @@ void tfm_rpc_unregister_ops(const struct tfm_rpc_ops_t *ops_ptr)
 
     rpc_ops.handle_req = default_handle_req;
     rpc_ops.reply = default_mailbox_reply;
+    rpc_ops.get_client_data = default_get_client_data;
 }
 
 void tfm_rpc_client_call_handler(void)
@@ -108,4 +119,9 @@ void tfm_rpc_client_call_handler(void)
 void tfm_rpc_client_call_reply(const void *owner, int32_t ret)
 {
     rpc_ops.reply(owner, ret);
+}
+
+const void *tfm_rpc_get_client_data(int32_t client_id)
+{
+    return rpc_ops.get_client_data(client_id);
 }

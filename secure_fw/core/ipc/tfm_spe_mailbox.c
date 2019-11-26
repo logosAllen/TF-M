@@ -238,8 +238,10 @@ int32_t tfm_mailbox_handle_msg(void)
         get_spe_mailbox_msg_handle(idx,
                                    &spe_mailbox_queue.queue[idx].msg_handle);
 
+        /* Use Secure mailbox message handle as the NS caller ID */
         result = tfm_mailbox_dispatch(msg_ptr->call_type, &msg_ptr->params,
-                                      msg_ptr->client_id, &psa_ret);
+                               (int32_t)spe_mailbox_queue.queue[idx].msg_handle,
+                                      &psa_ret);
         if (result != MAILBOX_SUCCESS) {
             mailbox_clean_queue_slot(idx);
             continue;
@@ -345,10 +347,25 @@ static void mailbox_reply(const void *owner, int32_t ret)
     (void)tfm_mailbox_reply_msg(handle, ret);
 }
 
+/* RPC get_client_data() callback */
+static const void *mailbox_get_client_data(int32_t client_id)
+{
+    uint8_t idx;
+    int32_t ret;
+
+    ret = get_spe_mailbox_msg_idx((mailbox_msg_handle_t)client_id, &idx);
+    if (ret == MAILBOX_SUCCESS) {
+        return (const void *)&spe_mailbox_queue.queue[idx].msg_handle;
+    }
+
+    return NULL;
+}
+
 /* Mailbox specific operations callback for TF-M RPC */
 static const struct tfm_rpc_ops_t mailbox_rpc_ops = {
     .handle_req = mailbox_handle_req,
     .reply      = mailbox_reply,
+    .get_client_data = mailbox_get_client_data,
 };
 
 int32_t tfm_mailbox_init(void)
