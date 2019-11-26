@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7508f9de_47da6af7",
+        "filename": "platform/ext/common/cc312/cc312.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-26T13:03:13Z",
+      "side": 1,
+      "message": "Please remove extra line.",
+      "revId": "aacf1ab9c1118924b314b342d6bb1e63b4179553",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1f742b6f_ca851d32",
+        "filename": "platform/ext/common/cc312/cc312.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-26T13:03:13Z",
+      "side": 1,
+      "message": "size_t",
+      "range": {
+        "startLine": 136,
+        "startChar": 41,
+        "endLine": 136,
+        "endChar": 49
+      },
+      "revId": "aacf1ab9c1118924b314b342d6bb1e63b4179553",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca88356f_78cf9474",
+        "filename": "platform/ext/common/cc312/crypto_hw.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-26T13:03:13Z",
+      "side": 1,
+      "message": "Please move the \\brief description to a new line.\n/**\n * \\brief ...\n *",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 10
+      },
+      "revId": "aacf1ab9c1118924b314b342d6bb1e63b4179553",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f9475ef_0a77156b",
+        "filename": "platform/ext/common/cc312/crypto_hw.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-26T13:03:13Z",
+      "side": 1,
+      "message": "size_t",
+      "range": {
+        "startLine": 81,
+        "startChar": 41,
+        "endLine": 81,
+        "endChar": 49
+      },
+      "revId": "aacf1ab9c1118924b314b342d6bb1e63b4179553",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
