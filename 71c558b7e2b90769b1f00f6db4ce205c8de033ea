@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0f55dad_7002cfc8",
+        "filename": "docs/design_documents/tfm_its_512_flash.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2019-11-26T18:10:31Z",
+      "side": 1,
+      "message": "Is this requirement satisfied by the hardware we know about?  I wonder if we shouldn\u0027t have a software mechanism that can put some kind of checksum into the metadata block so that we can detect ourselves if a write didn\u0027t complete.  Devices I\u0027m initially concerned about are LPC55S69, and the PSoC 6 family, both of which use 512 byte writes.\n\nAlso note that, although somewhat rare, it is possible for an interrupted write to be in a state where reads return different values depending on the environment (typically temperature). For a whole block to be in this state would be unusual, though.",
+      "revId": "71c558b7e2b90769b1f00f6db4ce205c8de033ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
