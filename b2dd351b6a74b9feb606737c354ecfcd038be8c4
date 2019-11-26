@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c79be08_eb9c8b60",
+        "filename": "secure_fw/services/crypto/crypto_init.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2019-11-26T09:34:23Z",
+      "side": 1,
+      "message": "There needs to be a abstraction between this code and the specific h/w accelerator.",
+      "range": {
+        "startLine": 291,
+        "startChar": 8,
+        "endLine": 291,
+        "endChar": 34
+      },
+      "revId": "b2dd351b6a74b9feb606737c354ecfcd038be8c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
