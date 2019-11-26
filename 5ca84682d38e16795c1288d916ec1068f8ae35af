@@ -16,6 +16,24 @@
       "revId": "5ca84682d38e16795c1288d916ec1068f8ae35af",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03c24509_27f64d9c",
+        "filename": "secure_fw/core/ipc/tfm_psa_client_call.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-11-26T08:53:18Z",
+      "side": 1,
+      "message": "there are for loops here already, let\u0027s put the for loop here and move all checking related loops into a dedicated function in another patch.",
+      "parentUuid": "56506801_a6f50196",
+      "revId": "5ca84682d38e16795c1288d916ec1068f8ae35af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
