@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56506801_a6f50196",
+        "filename": "secure_fw/core/ipc/tfm_psa_client_call.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-26T08:37:26Z",
+      "side": 1,
+      "message": "Apologies for late comment.\nDo you think it is reasonable to put the following check loop into a dedicated static inline function? Thus we don\u0027t need to touch psa_call() if the check algorithm is improved.",
+      "revId": "5ca84682d38e16795c1288d916ec1068f8ae35af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
