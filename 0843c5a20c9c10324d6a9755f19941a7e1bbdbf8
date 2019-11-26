@@ -49,6 +49,54 @@
     },
     {
       "key": {
+        "uuid": "7345705d_0ed5adfa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-11-26T06:00:34Z",
+      "side": 1,
+      "message": "okay.",
+      "parentUuid": "28947acc_87724242",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 52
+      },
+      "revId": "0843c5a20c9c10324d6a9755f19941a7e1bbdbf8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13dc4451_ccf27f64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-11-26T06:00:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2d17974_5bac6d22",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 52
+      },
+      "revId": "0843c5a20c9c10324d6a9755f19941a7e1bbdbf8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f225f56d_b9b9de2e",
         "filename": "platform/ext/common/uart_stdout.c",
         "patchSetId": 1
@@ -83,6 +131,54 @@
       "writtenOn": "2019-11-20T05:40:13Z",
       "side": 1,
       "message": "Yes. For outputting the string, I suppose they are all in standard ASCII range.\n(I think unsigned char is useful when you use ASCII, but this case doesn\u0027t matter actually.)",
+      "parentUuid": "f225f56d_b9b9de2e",
+      "range": {
+        "startLine": 31,
+        "startChar": 34,
+        "endLine": 31,
+        "endChar": 43
+      },
+      "revId": "0843c5a20c9c10324d6a9755f19941a7e1bbdbf8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "927bade4_77b75bd1",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-11-26T06:00:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8aaa8028_1de85bba",
+      "range": {
+        "startLine": 31,
+        "startChar": 34,
+        "endLine": 31,
+        "endChar": 43
+      },
+      "revId": "0843c5a20c9c10324d6a9755f19941a7e1bbdbf8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc608b29_433382ff",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-11-26T06:00:34Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "f225f56d_b9b9de2e",
       "range": {
         "startLine": 31,
@@ -143,6 +239,54 @@
     },
     {
       "key": {
+        "uuid": "b4dcb81b_abf1739b",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-11-26T06:00:34Z",
+      "side": 1,
+      "message": "a print failure should not make TF-M blocked.",
+      "parentUuid": "9fcc7903_6be7ce13",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 21
+      },
+      "revId": "0843c5a20c9c10324d6a9755f19941a7e1bbdbf8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aa72851_d99cd70b",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-11-26T06:00:34Z",
+      "side": 1,
+      "message": "We do not have a non-blocking assert now.\nChange it to a return value check and avoid using assertion in sending.",
+      "parentUuid": "545fef45_28d3272d",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 21
+      },
+      "revId": "0843c5a20c9c10324d6a9755f19941a7e1bbdbf8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "885fda50_19bfa0b5",
         "filename": "platform/ext/common/uart_stdout.c",
         "patchSetId": 1
@@ -154,6 +298,24 @@
       "writtenOn": "2019-11-20T05:40:13Z",
       "side": 1,
       "message": "If blocking is concerned like assertion, then this might also be the point that UART error may hang the whole system. But I think the HW error tolerance is not our focus at the moment.",
+      "revId": "0843c5a20c9c10324d6a9755f19941a7e1bbdbf8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "280fb62e_da129b28",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-11-26T06:00:34Z",
+      "side": 1,
+      "message": "yes, if there is a HW error, it will block the whole system.\nIt is a \u0027polling\u0027 method.",
+      "parentUuid": "885fda50_19bfa0b5",
       "revId": "0843c5a20c9c10324d6a9755f19941a7e1bbdbf8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -177,6 +339,24 @@
     },
     {
       "key": {
+        "uuid": "f6d22683_f406a324",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-11-26T06:00:34Z",
+      "side": 1,
+      "message": "okay",
+      "parentUuid": "056dc06d_7c9518f6",
+      "revId": "0843c5a20c9c10324d6a9755f19941a7e1bbdbf8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "85da413d_e6a72c63",
         "filename": "platform/ext/common/uart_stdout.c",
         "patchSetId": 1
@@ -188,6 +368,30 @@
       "writtenOn": "2019-11-19T04:40:37Z",
       "side": 1,
       "message": "Pleas call ARM_USART_GetTxCount() to get the actual tx number, instead of directly returning the input length.",
+      "range": {
+        "startLine": 40,
+        "startChar": 11,
+        "endLine": 40,
+        "endChar": 14
+      },
+      "revId": "0843c5a20c9c10324d6a9755f19941a7e1bbdbf8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d048eac_6aa0d57e",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-11-26T06:00:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85da413d_e6a72c63",
       "range": {
         "startLine": 40,
         "startChar": 11,
@@ -223,6 +427,30 @@
     },
     {
       "key": {
+        "uuid": "47a28774_ef778098",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-11-26T06:00:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a65f6fdf_7bddb9ec",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 10
+      },
+      "revId": "0843c5a20c9c10324d6a9755f19941a7e1bbdbf8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4230c74d_d91e91ed",
         "filename": "platform/ext/common/uart_stdout.c",
         "patchSetId": 1
@@ -234,6 +462,24 @@
       "writtenOn": "2019-11-20T05:40:13Z",
       "side": 1,
       "message": "The same (potential) assertion issue?",
+      "revId": "0843c5a20c9c10324d6a9755f19941a7e1bbdbf8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1c0b596_67db7cf7",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-11-26T06:00:34Z",
+      "side": 1,
+      "message": "In the HW initialization and configuration stage, block assertion is acceptable.",
+      "parentUuid": "4230c74d_d91e91ed",
       "revId": "0843c5a20c9c10324d6a9755f19941a7e1bbdbf8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
