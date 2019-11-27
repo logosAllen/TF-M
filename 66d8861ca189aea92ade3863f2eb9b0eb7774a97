@@ -52,6 +52,24 @@
       "revId": "66d8861ca189aea92ade3863f2eb9b0eb7774a97",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39dfd781_cb1ee463",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-11-27T23:46:17Z",
+      "side": 1,
+      "message": "I\u0027m trying to dig through the history of this, and of course it\u0027s tricky because there are multiple file renames.\nI did find the source of the difference between the gcc and armclang library names:\ncommit 5b21e1d7405583888d286db9057eb36364ebf667\nAuthor: David Hu \u003cdavid.hu@arm.com\u003e\nDate:   Tue May 21 14:36:31 2019 +0800\n[...]\n@@ -29,7 +36,7 @@ if(COMPILER STREQUAL \"ARMCLANG\")\n     set (NS_SCATTER_FILE_NAME  \"${PLATFORM_DIR}/target/psoc6/Device/Source/armclang/psoc6_ns.sct\")\n     if (DEFINED CMSIS_5_DIR)\n       # not all project defines CMSIS_5_DIR, only the ones that use it.\n-      set (RTX_LIB_PATH \"${CMSIS_5_DIR}/CMSIS/RTOS2/RTX/Library/ARM/RTX_CM0.lib\")\n+      set (RTX_LIB_PATH \"${CMSIS_5_DIR}/CMSIS/RTOS2/RTX/Library/ARM/RTX_CM4F.lib\")\n     endif()\n elseif(COMPILER STREQUAL \"GNUARM\")\n     set (BL2_SCATTER_FILE_NAME \"${PLATFORM_DIR}/target/psoc6/Device/Source/gcc/psoc6_bl2.ld\")\n@@ -37,7 +44,8 @@ elseif(COMPILER STREQUAL \"GNUARM\")\n     set (NS_SCATTER_FILE_NAME  \"${PLATFORM_DIR}/target/psoc6/Device/Source/gcc/psoc6_ns.ld\")\n     if (DEFINED CMSIS_5_DIR)\n       # not all project defines CMSIS_5_DIR, only the ones that use it.\n-      set (RTX_LIB_PATH \"${CMSIS_5_DIR}/CMSIS/RTOS2/RTX/Library/GCC/libRTX_CM0.a\")\n+      # [libRTX_CM3.a should be used for CM4 without FPU]\n+      set (RTX_LIB_PATH \"${CMSIS_5_DIR}/CMSIS/RTOS2/RTX/Library/GCC/libRTX_CM3.a\")\n     endif()\n else()\n\nIt\u0027s not clear to me why we have RTX_CM4F.lib for clang and libRTX_CM3.a for gcc. It does seem that the need to use the CM0 library for both went away when we sorted out the dual-core build (this makes sense - I imagine at one point we were building the NS code for the CM0+ target and then discarding the result, and that would presumably fail if the library used FPU instructions).",
+      "parentUuid": "48d3fea0_8396dbfd",
+      "revId": "66d8861ca189aea92ade3863f2eb9b0eb7774a97",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
