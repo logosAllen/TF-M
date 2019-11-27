@@ -84,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "4e0e0a59_69080911",
+        "filename": "platform/ext/common/cc312/cc312_build.inc",
+        "patchSetId": 9
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-27T16:16:26Z",
+      "side": 1,
+      "message": "The current CC\u003d\"...\" method does not work if the compiler is under .../Program Files (x86)/ as the () causes problems. But again, this is out of scope for this patch.\nAlso on windows \u0027 characters in CC312_CFLAGS seem to drive cmake crazy. Also we might not run the same cmake version...",
+      "parentUuid": "d877f05e_b9ceaa6c",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 29
+      },
+      "revId": "4e6b8db1a833388240a90a10454b450a83533faf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08c5ce5a_9ea53ac2",
         "filename": "platform/ext/common/cc312/cc312_build.inc",
         "patchSetId": 9
@@ -113,6 +137,24 @@
       "side": 1,
       "message": "If you pass variables into make on the command line it prevents them being updated by makefiles. Because of this setting CFLAGS_EXTRA here causes the build to fail as some of the cc312 makefiles use that variable",
       "parentUuid": "08c5ce5a_9ea53ac2",
+      "revId": "4e6b8db1a833388240a90a10454b450a83533faf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c66a3172_216b201d",
+        "filename": "platform/ext/common/cc312/cc312_build.inc",
+        "patchSetId": 9
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-27T16:16:26Z",
+      "side": 1,
+      "message": "Yes, that\u0027s true. While working on fixing the windows build, I added a new variable called CFLAGS_EXTRA_CMD to Makefile.rules.\nPassing CFLAGS_EXTRA trough an environment variable could save the makefile modification, but adding an environment variable with ExtranlProject is problematic.\nThe best would be to write CFLAGS_EXTRA to cc312_proj_cfg.mk, but this is out of scope for this patchset.",
+      "parentUuid": "5dc8c3b7_b052253a",
       "revId": "4e6b8db1a833388240a90a10454b450a83533faf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
@@ -213,6 +255,30 @@
     },
     {
       "key": {
+        "uuid": "fcfa22cd_553a5ee7",
+        "filename": "platform/ext/common/cc312/cc312_build.inc",
+        "patchSetId": 9
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-27T16:16:26Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "0c2768dc_bc7d0dd9",
+      "range": {
+        "startLine": 133,
+        "startChar": 15,
+        "endLine": 133,
+        "endChar": 74
+      },
+      "revId": "4e6b8db1a833388240a90a10454b450a83533faf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff1aa455_75367648",
         "filename": "platform/ext/musca_b1.cmake",
         "patchSetId": 9
@@ -248,6 +314,30 @@
       "side": 1,
       "message": "Good suggestion, but handle out of scope of this change. This patter can be used for all library: mbed-crypto, CC312, RTX, or any platform related prebuilt lib.\n\nI created a ticket to track the issue:\nhttps://developer.trustedfirmware.org/T599",
       "parentUuid": "ff1aa455_75367648",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 100
+      },
+      "revId": "4e6b8db1a833388240a90a10454b450a83533faf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d1f9d6f3_5a564a9b",
+        "filename": "platform/ext/musca_b1.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-27T16:16:26Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "af9ab68b_82a8da84",
       "range": {
         "startLine": 222,
         "startChar": 0,
