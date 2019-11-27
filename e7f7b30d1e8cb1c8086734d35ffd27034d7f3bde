@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f685f6c9_3ad12545",
+        "filename": "secure_fw/services/manifestfilename.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-11-27T13:04:26Z",
+      "side": 1,
+      "message": "In addition to the \n\n    {% if manifest.services is not defined %}\n\ncheck I would suggest to check the number of services in the list, if \u0027manifest.services\u0027 attribute is present.\n\nMaybe the same could be done for the IRQ list (check the number of items in the list)",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 49
+      },
+      "revId": "e7f7b30d1e8cb1c8086734d35ffd27034d7f3bde",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3aefa47_e74f478e",
         "filename": "secure_fw/services/manifestfilename.template",
         "patchSetId": 1
@@ -37,6 +60,30 @@
       "side": 1,
       "message": "Amazed, I had tried it on my side, and it works rightly. By the way, here add the tfm_partition_ipc flag check. And this value is false for platform service.",
       "parentUuid": "d3aefa47_e74f478e",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 15
+      },
+      "revId": "e7f7b30d1e8cb1c8086734d35ffd27034d7f3bde",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c7cfd9a_2d386a30",
+        "filename": "secure_fw/services/manifestfilename.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-11-27T13:04:26Z",
+      "side": 1,
+      "message": "the tfm_partition_ipc property for the platform service is set to false, so manifest.servicesis not checked.\n\nThis is OK for now I think, as the PSA FF spec only define requirements for IPC model.",
+      "parentUuid": "1be4e31e_e0718e45",
       "range": {
         "startLine": 48,
         "startChar": 0,
