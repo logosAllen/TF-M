@@ -65,6 +65,54 @@
     },
     {
       "key": {
+        "uuid": "4af25d0c_648b9278",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-27T13:43:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68ec63ae_8a70b194",
+      "range": {
+        "startLine": 7,
+        "startChar": 22,
+        "endLine": 7,
+        "endChar": 30
+      },
+      "revId": "d75c764292f0268e57b4e44917e8d18e19f41e65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5c42de4_7c16d800",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-27T13:43:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5537f38_802c9761",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "d75c764292f0268e57b4e44917e8d18e19f41e65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e11cd05_562a8c3e",
         "filename": "secure_fw/services/initial_attestation/tfm_initial_attestation.yaml",
         "patchSetId": 1
@@ -76,6 +124,30 @@
       "writtenOn": "2019-11-19T10:34:11Z",
       "side": 1,
       "message": "delete",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "d75c764292f0268e57b4e44917e8d18e19f41e65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "574b9c1a_521a17e2",
+        "filename": "secure_fw/services/initial_attestation/tfm_initial_attestation.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-27T13:43:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e11cd05_562a8c3e",
       "range": {
         "startLine": 1,
         "startChar": 0,
