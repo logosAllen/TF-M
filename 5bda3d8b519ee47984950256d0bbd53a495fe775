@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b98ee40_ca759b40",
+        "filename": "platform/ext/target/cypress/psoc64_1m/security/sign.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-11-27T20:26:46Z",
+      "side": 1,
+      "message": "The rest of the file seems to have a space between \"print\" and \"(\" for some reason. We should be consistent.",
+      "range": {
+        "startLine": 62,
+        "startChar": 12,
+        "endLine": 62,
+        "endChar": 18
+      },
+      "revId": "5bda3d8b519ee47984950256d0bbd53a495fe775",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
