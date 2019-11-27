@@ -194,6 +194,29 @@
     },
     {
       "key": {
+        "uuid": "57411d50_aa92a88e",
+        "filename": "platform/ext/common/cc312/cc312.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-27T11:15:50Z",
+      "side": 1,
+      "message": "U suggest using the C99 bool type here (stdbool.h) or using psa_status_t to avoid conversion.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 3
+      },
+      "revId": "7f984c383229c13b991f7b2297c928f61316a416",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1330b024_b5ed76b4",
         "filename": "platform/ext/common/cc312/cc312_build.inc",
         "patchSetId": 1
