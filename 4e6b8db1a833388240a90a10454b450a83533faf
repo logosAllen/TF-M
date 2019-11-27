@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "074dba29_77ba97a3",
+        "filename": "platform/ext/common/cc312/cc312_build.inc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-27T11:15:50Z",
+      "side": 1,
+      "message": "It would be more consistent to name this file following the same pattern as \"BuildMbedCrypt.cmake\". .inc files are used to separate the definition of this build content from the build process. This could theoretically allow building the same module as a library or an an executable.\nHere the situation is different as we are building something external.",
+      "revId": "4e6b8db1a833388240a90a10454b450a83533faf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a6b4c2c_4481bd4e",
+        "filename": "platform/ext/common/cc312/cc312_build.inc",
+        "patchSetId": 9
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-27T11:15:50Z",
+      "side": 1,
+      "message": "Parameter passing in ExternalProject is risky due to complexities of quoting rules. CMake will try to quote the parameter string correctly but there is no 100% safe solution to that.\nIt would be much safer if we could save the settings to files and inject the configuration that way to the cc312 build. Perhaps for this we could make a \"template version\" of cc312_proj_cfg.mk and use configure_file() to get it filled with values.\n\nThis is not a mandatory change, as on Linux parameter passing seems to work. Also the other modifications a I suggested below fix this problem for windows+git bash. Still the windows build does not work due to other problems.",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 29
+      },
+      "revId": "4e6b8db1a833388240a90a10454b450a83533faf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08c5ce5a_9ea53ac2",
+        "filename": "platform/ext/common/cc312/cc312_build.inc",
+        "patchSetId": 9
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-27T11:15:50Z",
+      "side": 1,
+      "message": "I suggest replacing this with CFLAGS_EXTRA\u003d\u0027${CC312_C_FLAGS}\u0027\nCFLAGS_EXTRA if a method for the cc312 build system to define extra flags to be used during the build.\nExtending the CC variable this way fails if the compiler is under \"Program Files (x86)\" due to the () in the path.",
+      "revId": "4e6b8db1a833388240a90a10454b450a83533faf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25bc344f_c3412fe5",
+        "filename": "platform/ext/common/cc312/cc312_build.inc",
+        "patchSetId": 9
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-27T11:15:50Z",
+      "side": 1,
+      "message": "I suggest replacing this with:\nWORKING_DIRECTORY ${CC312_SOURCE_DIR}/host/src\nCONFIGURE_COMMAND ${CMAKE_COMMAND} -E copy_if_different ${MBEDCRYPTO_SOURCE_DIR} ${CC312_SOURCE_DIR}/mbedtls\n\nThis  will make it environment independent. If the build is run from cmd.exe or on a Linux machine where bash is not available, the current version will fail.",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 126
+      },
+      "revId": "4e6b8db1a833388240a90a10454b450a83533faf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "492026fe_ee4a435d",
+        "filename": "platform/ext/common/cc312/cc312_build.inc",
+        "patchSetId": 9
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-27T11:15:50Z",
+      "side": 1,
+      "message": "I suggest removing the CC312_ENV variable and using it\u0027s value directly here. I.e.:\n${CMAKE_MAKE_PROGRAM} ARCH\u003darm CFLAGS_EXTRA\u003d${CC312_C_FLAGS} CROSS_COMPILE\u003d${CC312_CROSSCOMPILE}\t              MBEDCRYPTO_ROOT_DIR\u003d${MBEDCRYPTO_SOURCE_DIR} MBEDCRYPTO_ROOT\u003d${MBEDCRYPTO_SOURCE_DIR}\nPROJ_CFG_PATH\u003d${PLATFORM_DIR}/common/cc312/cc312_proj_cfg.mk  BUILDDIR\u003d${CC312_BUILD_DIR}/\nRELEASE_LIBDIR\u003d${CC312_INSTALL_DIR}/lib/ RELEASE_INCDIR\u003d${CC312_INSTALL_DIR}/include/              LOGFILE\u003d${CMAKE_CURRENT_BINARY_DIR}/cc312_makelog.txt\n\nIt is fine to use line breaks between parameters.\n\nBasically I could not get the CC312_ENV based version to work on windows. Cmake was enclosing the whole variable in \" -s and thus make got a single parameter which it could not interpret at all.",
+      "range": {
+        "startLine": 133,
+        "startChar": 15,
+        "endLine": 133,
+        "endChar": 74
+      },
+      "revId": "4e6b8db1a833388240a90a10454b450a83533faf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff1aa455_75367648",
+        "filename": "platform/ext/musca_b1.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-27T11:15:50Z",
+      "side": 1,
+      "message": "Instead of using xxx_build.inc and xxx_build.link you could use a \"delayed setting approach\". Some functions already do this to overcome the issue where we want to configure something when it is not defined yet. For example embedded_set_target_compile_defines() do this. The function will set a global property when called, and later embedded_project_end() _embedded_apply_compile_defines() which will apply the saved setting by calling target_compile_definitions().\n\nFor link libraries the same pattern could be applied. This way a single cc312_build.cmake file would be needed. It would define the external project, and the new embedded_target_link_library() could be here to configure the mcuboot and crypto service targets.",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 100
+      },
+      "revId": "4e6b8db1a833388240a90a10454b450a83533faf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
