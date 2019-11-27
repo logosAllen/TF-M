@@ -272,6 +272,30 @@
     },
     {
       "key": {
+        "uuid": "176fd36e_1d41f23e",
+        "filename": "platform/ext/common/cc312/cc312_provisioning.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-27T09:47:44Z",
+      "side": 1,
+      "message": "Oh yes, you are right. Thanks for the comments!",
+      "parentUuid": "dd0c931c_72ecc655",
+      "range": {
+        "startLine": 238,
+        "startChar": 16,
+        "endLine": 238,
+        "endChar": 21
+      },
+      "revId": "f5d68b5bf578d05a1c5baedc9d2fd3510afdbc2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "942fc89b_187aece6",
         "filename": "platform/ext/common/cc312/cc312_provisioning.c",
         "patchSetId": 11
