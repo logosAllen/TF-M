@@ -46,6 +46,30 @@
       "revId": "c93cf49f51fc11a8a2dbc58d2f660f07981ea2a4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e66b7f69_5e07cf1e",
+        "filename": "secure_fw/spm/spm_api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-11-27T13:43:42Z",
+      "side": 1,
+      "message": "If you think it is better to add an extra field for that then it is fine for me.",
+      "parentUuid": "ed8b2eec_a93f0d2a",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 22
+      },
+      "revId": "c93cf49f51fc11a8a2dbc58d2f660f07981ea2a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
