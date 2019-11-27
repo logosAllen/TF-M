@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "63240a86_6b0ee250",
+        "filename": "platform/ext/common/cc312/cc312_build.inc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-11-27T14:03:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "074dba29_77ba97a3",
+      "revId": "4e6b8db1a833388240a90a10454b450a83533faf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a6b4c2c_4481bd4e",
         "filename": "platform/ext/common/cc312/cc312_build.inc",
         "patchSetId": 9
@@ -30,6 +48,30 @@
       "writtenOn": "2019-11-27T11:15:50Z",
       "side": 1,
       "message": "Parameter passing in ExternalProject is risky due to complexities of quoting rules. CMake will try to quote the parameter string correctly but there is no 100% safe solution to that.\nIt would be much safer if we could save the settings to files and inject the configuration that way to the cc312 build. Perhaps for this we could make a \"template version\" of cc312_proj_cfg.mk and use configure_file() to get it filled with values.\n\nThis is not a mandatory change, as on Linux parameter passing seems to work. Also the other modifications a I suggested below fix this problem for windows+git bash. Still the windows build does not work due to other problems.",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 29
+      },
+      "revId": "4e6b8db1a833388240a90a10454b450a83533faf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d877f05e_b9ceaa6c",
+        "filename": "platform/ext/common/cc312/cc312_build.inc",
+        "patchSetId": 9
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-11-27T14:03:46Z",
+      "side": 1,
+      "message": "I think this is ultimately the best solution. I played around with it briefly and it seemed to work okay.",
+      "parentUuid": "5a6b4c2c_4481bd4e",
       "range": {
         "startLine": 96,
         "startChar": 2,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "5dc8c3b7_b052253a",
+        "filename": "platform/ext/common/cc312/cc312_build.inc",
+        "patchSetId": 9
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-11-27T14:03:46Z",
+      "side": 1,
+      "message": "If you pass variables into make on the command line it prevents them being updated by makefiles. Because of this setting CFLAGS_EXTRA here causes the build to fail as some of the cc312 makefiles use that variable",
+      "parentUuid": "08c5ce5a_9ea53ac2",
+      "revId": "4e6b8db1a833388240a90a10454b450a83533faf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25bc344f_c3412fe5",
         "filename": "platform/ext/common/cc312/cc312_build.inc",
         "patchSetId": 9
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "edc4fb22_1aa5a59b",
+        "filename": "platform/ext/common/cc312/cc312_build.inc",
+        "patchSetId": 9
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-11-27T14:03:46Z",
+      "side": 1,
+      "message": "Thanks, that\u0027s much better than what I had",
+      "parentUuid": "25bc344f_c3412fe5",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 126
+      },
+      "revId": "4e6b8db1a833388240a90a10454b450a83533faf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "492026fe_ee4a435d",
         "filename": "platform/ext/common/cc312/cc312_build.inc",
         "patchSetId": 9
@@ -93,6 +177,30 @@
       "writtenOn": "2019-11-27T11:15:50Z",
       "side": 1,
       "message": "I suggest removing the CC312_ENV variable and using it\u0027s value directly here. I.e.:\n${CMAKE_MAKE_PROGRAM} ARCH\u003darm CFLAGS_EXTRA\u003d${CC312_C_FLAGS} CROSS_COMPILE\u003d${CC312_CROSSCOMPILE}\t              MBEDCRYPTO_ROOT_DIR\u003d${MBEDCRYPTO_SOURCE_DIR} MBEDCRYPTO_ROOT\u003d${MBEDCRYPTO_SOURCE_DIR}\nPROJ_CFG_PATH\u003d${PLATFORM_DIR}/common/cc312/cc312_proj_cfg.mk  BUILDDIR\u003d${CC312_BUILD_DIR}/\nRELEASE_LIBDIR\u003d${CC312_INSTALL_DIR}/lib/ RELEASE_INCDIR\u003d${CC312_INSTALL_DIR}/include/              LOGFILE\u003d${CMAKE_CURRENT_BINARY_DIR}/cc312_makelog.txt\n\nIt is fine to use line breaks between parameters.\n\nBasically I could not get the CC312_ENV based version to work on windows. Cmake was enclosing the whole variable in \" -s and thus make got a single parameter which it could not interpret at all.",
+      "range": {
+        "startLine": 133,
+        "startChar": 15,
+        "endLine": 133,
+        "endChar": 74
+      },
+      "revId": "4e6b8db1a833388240a90a10454b450a83533faf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c2768dc_bc7d0dd9",
+        "filename": "platform/ext/common/cc312/cc312_build.inc",
+        "patchSetId": 9
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-11-27T14:03:46Z",
+      "side": 1,
+      "message": "I\u0027m leaving this for the time being as it breaks some of the quoting somewhere (possibly the mbedtls config define) and it\u0027ll likely be replaced by CONFIGURE_FILE based solutions anyway sometime",
+      "parentUuid": "492026fe_ee4a435d",
       "range": {
         "startLine": 133,
         "startChar": 15,
