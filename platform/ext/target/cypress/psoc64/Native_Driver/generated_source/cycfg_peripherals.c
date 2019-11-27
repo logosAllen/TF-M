@@ -55,7 +55,7 @@ const cy_stc_scb_uart_config_t KITPROG_UART_config =
 	.txFifoIntEnableMask = 0UL,
 };
 
-cy_stc_csd_context_t cy_csd_0_context = 
+cy_stc_csd_context_t cy_csd_0_context =
 {
 	.lockKey = CY_CSD_NONE_KEY,
 };
@@ -65,4 +65,12 @@ void init_cycfg_peripherals(void)
 {
     Cy_SysClk_PeriphAssignDivider(PCLK_CSD_CLOCK, CY_SYSCLK_DIV_8_BIT, 0U);
     Cy_SysClk_PeriphAssignDivider(PCLK_SCB5_CLOCK, CY_SYSCLK_DIV_8_BIT, 1U);
+    /* Secure: TIMER0 */
+    Cy_SysClk_PeriphAssignDivider(
+        PCLK_TCPWM0_CLOCKS0 + IRQ_TEST_TIMER0_TCPWM0_COUNTER_NUM,
+        CY_SYSCLK_DIV_8_BIT, 1U);
+    /* Non-Secure: TIMER1 */
+    Cy_SysClk_PeriphAssignDivider(
+        PCLK_TCPWM0_CLOCKS0 + IRQ_TEST_TIMER1_TCPWM0_COUNTER_NUM,
+        CY_SYSCLK_DIV_8_BIT, 1U);
 }
