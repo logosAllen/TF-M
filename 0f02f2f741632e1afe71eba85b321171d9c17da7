@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f7facc4_af6b00fb",
+        "filename": "platform/ext/common/cc312/cc312_provisioning.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-11-27T09:47:44Z",
+      "side": 1,
+      "message": "Please rearrange this block to always call the mbedtls_ecdsa_free(..) before returning from the function after mbedtls_ecdsa_init() was called.\nYou might use \"goto\" or call mbedtls_ecdsa_free(..) before every return statement.",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 30
+      },
+      "revId": "0f02f2f741632e1afe71eba85b321171d9c17da7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
