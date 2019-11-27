@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb67fd55_45132d44",
+        "filename": "platform/ext/cmsis/cmsis_armclang.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-11-27T13:24:50Z",
+      "side": 1,
+      "message": "I have seen trailing whitespaces at multiple places in multiple files new files. If the git SHA is added to each file I think it is OK to remove these the same time",
+      "range": {
+        "startLine": 597,
+        "startChar": 0,
+        "endLine": 597,
+        "endChar": 2
+      },
+      "revId": "933893df0a5aae22cff32730508954f2872b98b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
