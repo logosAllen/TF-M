@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "df5b02d4_a29fee38",
+        "filename": "platform/ext/common/cc312/BuildCC312.cmake",
+        "patchSetId": 11
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-27T23:44:09Z",
+      "side": 1,
+      "message": "Oops, another problem.\nThis should be CMAKE_HOST_WIN32. WIN32 is only true is the build targets Windows.",
+      "revId": "dde9ef20a80915683c5c38ff5c3ea8b939552c73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "43a4576e_bcc57631",
         "filename": "platform/ext/common/cc312/BuildCC312.cmake",
         "patchSetId": 11
