@@ -217,6 +217,30 @@
     },
     {
       "key": {
+        "uuid": "1e1c4fc3_8d12ebe8",
+        "filename": "platform/ext/common/cc312/cc312.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-27T13:41:35Z",
+      "side": 1,
+      "message": "crypto_hw_accelerator_init called from:\n- crypto service\n- MCUBoot: psa_status_t not used there. \n\nI would not introduce psa_status_t to the platform layer.\n\nBool:\n- crypto_hw_accelerator_init calls CC_LibInit() which returns with enum.",
+      "parentUuid": "57411d50_aa92a88e",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 3
+      },
+      "revId": "7f984c383229c13b991f7b2297c928f61316a416",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1330b024_b5ed76b4",
         "filename": "platform/ext/common/cc312/cc312_build.inc",
         "patchSetId": 1
