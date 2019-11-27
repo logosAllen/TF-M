@@ -72,6 +72,8 @@ extern "C" {
 #define CintB_PORT_NUM 7u
 #define CYBSP_CSD_HW CSD0
 #define CYBSP_CSD_IRQ csd_interrupt_IRQn
+#define IRQ_TEST_TIMER0_TCPWM0_COUNTER_NUM (0U)
+#define IRQ_TEST_TIMER1_TCPWM0_COUNTER_NUM (1U)
 
 extern const cy_stc_scb_uart_config_t KITPROG_UART_config;
 extern cy_stc_csd_context_t cy_csd_0_context;
