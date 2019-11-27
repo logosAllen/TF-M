@@ -233,6 +233,30 @@
       "revId": "4e6b8db1a833388240a90a10454b450a83533faf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "af9ab68b_82a8da84",
+        "filename": "platform/ext/musca_b1.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-11-27T14:55:43Z",
+      "side": 1,
+      "message": "Good suggestion, but handle out of scope of this change. This patter can be used for all library: mbed-crypto, CC312, RTX, or any platform related prebuilt lib.\n\nI created a ticket to track the issue:\nhttps://developer.trustedfirmware.org/T599",
+      "parentUuid": "ff1aa455_75367648",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 100
+      },
+      "revId": "4e6b8db1a833388240a90a10454b450a83533faf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
