@@ -34,6 +34,24 @@
       "revId": "66d8861ca189aea92ade3863f2eb9b0eb7774a97",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48d3fea0_8396dbfd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-27T02:12:13Z",
+      "side": 1,
+      "message": "The CMSIS RTX library is only used by NS \"App\".\nActually, I\u0027m not sure whether a mismatch RTX library will cause any trouble. There does be some differences in register store/load during context switch and exception handling, with and without FPU.",
+      "parentUuid": "59a6e2ab_5d45e25e",
+      "revId": "66d8861ca189aea92ade3863f2eb9b0eb7774a97",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
