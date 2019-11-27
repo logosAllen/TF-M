@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "e62a2fdc_d9863354",
+        "filename": "platform/ext/common/cc312/BuildCC312.cmake",
+        "patchSetId": 11
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-11-27T21:02:10Z",
+      "side": 1,
+      "message": "Oops! This is not working as expected. Instead of copying the contents of the directory, it will copy the directory itself.\n\nHere is the fix:\nCONFIGURE_COMMAND ${CMAKE_COMMAND} -E make_directory ${CC312_SOURCE_DIR}/mbedtls\n\t          COMMAND  ${CMAKE_COMMAND} -E copy_directory ${MBEDCRYPTO_SOURCE_DIR} ${CC312_SOURCE_DIR}/mbedtls",
+      "range": {
+        "startLine": 135,
+        "startChar": 39,
+        "endLine": 135,
+        "endChar": 56
+      },
+      "revId": "dde9ef20a80915683c5c38ff5c3ea8b939552c73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b2d55d3_09d68f92",
         "filename": "platform/ext/common/cc312/BuildCC312.cmake",
         "patchSetId": 11
