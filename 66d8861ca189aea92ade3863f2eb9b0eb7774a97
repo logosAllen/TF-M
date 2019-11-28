@@ -88,6 +88,24 @@
       "revId": "66d8861ca189aea92ade3863f2eb9b0eb7774a97",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b2c8efd_338f7ef8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-11-28T22:16:26Z",
+      "side": 1,
+      "message": "It was a while ago, and I might be missing some details, but apparently the problem was that CommonConfig.cmake defines -msoft-float in GCC build for both CM0P and CM4. libRTX_CM4.a is not compatible with this option. Back then I could not set -mhard-float for CM4 build and -msoft-float for CM0P.\nI\u0027m curious why CLang build worked... Perhaps because it defines -mfpu\u003dnone.",
+      "parentUuid": "a0443408_a02877b1",
+      "revId": "66d8861ca189aea92ade3863f2eb9b0eb7774a97",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
