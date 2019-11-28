@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "47c90e62_47b9a5aa",
+        "filename": "test/suites/platform/non_secure/platform_ns_interface_testsuite.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-11-28T07:45:24Z",
+      "side": 1,
+      "message": "There is no particular reason for this.\n\nI did a quick check how this is done in other test suites:\n\nFor ITS and PS there is an interface test suite both in S and NS, these have different test case numbers (1XXX and 2XXX), and a reliability suite (3XXX)\n\nAttestation has the same test suite for both S and NS, with different test case numbers (1XXX and 2XXX)\n\nOn the other hand, there is the IPC, invert, and Audit test suites, where both S and NS test cases have the same numbers (1XXX)\n\nCore test suite is the odd one out as it has an NS suite only (1XXX)\n\nSo it seems that both practice is present at current TF-M.\n\nHowever I think I would leave it as it is now, because in case a failing test case it is obvious to find the failing test case in the code, by a simple search for the testcase id. If both suites would have the same IDs, Then first one would search for the testcase ID, then would need an other look at the log to see which suit (S or NS) failed.\n\nI understand that this is a very minor advantage, but I\u0027d like to have it anyway. Of course if you have a stronger argument against it, I\u0027m OK to change the ID.",
+      "parentUuid": "75fbfb34_57484fdf",
+      "range": {
+        "startLine": 13,
+        "startChar": 55,
+        "endLine": 13,
+        "endChar": 59
+      },
+      "revId": "b89b0063b1033744208add25fa26e102c00a677a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ae3cd1e_edbfc7a0",
         "filename": "test/suites/platform/non_secure/platform_ns_interface_testsuite.c",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2019-11-27T01:37:52Z",
       "side": 1,
       "message": "Same reason as above.",
+      "range": {
+        "startLine": 26,
+        "startChar": 20,
+        "endLine": 26,
+        "endChar": 42
+      },
+      "revId": "b89b0063b1033744208add25fa26e102c00a677a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c725491_e7113ce7",
+        "filename": "test/suites/platform/non_secure/platform_ns_interface_testsuite.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-11-28T07:45:24Z",
+      "side": 1,
+      "message": "See above",
+      "parentUuid": "7ae3cd1e_edbfc7a0",
       "range": {
         "startLine": 26,
         "startChar": 20,
