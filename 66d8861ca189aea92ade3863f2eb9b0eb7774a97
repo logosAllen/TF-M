@@ -70,6 +70,24 @@
       "revId": "66d8861ca189aea92ade3863f2eb9b0eb7774a97",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0443408_a02877b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-11-28T03:10:15Z",
+      "side": 1,
+      "message": "According to my poor memory, it is Andrei who discovered that CM3 library should be used in GCC. At the very first, we only support ARMCLANG with RTX CM4 library. Then when Andrei was bringing up GCC support, he discovered RTX CM3 should be used in GCC if CM4 core cannot support FPU.",
+      "parentUuid": "39dfd781_cb1ee463",
+      "revId": "66d8861ca189aea92ade3863f2eb9b0eb7774a97",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
