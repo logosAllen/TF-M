@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2019, Arm Limited. All rights reserved.
+# Copyright (c) 2019-2020, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -23,7 +23,7 @@ set(AN524_DIR ${PLATFORM_DIR}/target/mps3/an524)
 #Specify the location of platform specific build dependencies.
 if(COMPILER STREQUAL "ARMCLANG")
     set (BL2_SCATTER_FILE_NAME "${AN524_DIR}/device/source/armclang/mps3_an524_bl2.sct")
-    set (S_SCATTER_FILE_NAME "${PLATFORM_DIR}/common/armclang/tfm_common_s.sct")
+    set (S_SCATTER_FILE_NAME "${TFM_GEN_DIR}/platform/ext/common/armclang/tfm_common_s.sct")
     set (NS_SCATTER_FILE_NAME "${AN524_DIR}/device/source/armclang/mps3_an524_ns.sct")
     if (DEFINED CMSIS_5_DIR)
       # not all project defines CMSIS_5_DIR, only the ones that use it.
@@ -31,7 +31,7 @@ if(COMPILER STREQUAL "ARMCLANG")
     endif()
 elseif(COMPILER STREQUAL "GNUARM")
     set (BL2_SCATTER_FILE_NAME "${AN524_DIR}/device/source/gcc/mps3_an524_bl2.ld")
-    set (S_SCATTER_FILE_NAME "${PLATFORM_DIR}/common/gcc/tfm_common_s.ld")
+    set (S_SCATTER_FILE_NAME "${TFM_GEN_DIR}/platform/ext/common/gcc/tfm_common_s.ld")
     set (NS_SCATTER_FILE_NAME "${AN524_DIR}/device/source/gcc/mps3_an524_ns.ld")
     if (DEFINED CMSIS_5_DIR)
         # Not all projects define CMSIS_5_DIR, only the ones that use it.

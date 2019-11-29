@@ -28,7 +28,7 @@ TFM_ROOT = os.path.realpath(os.path.join(sys.path[0], ".."))
 # Paths are relative to TF-M root
 DEFAULT_MANIFEST_LIST = os.path.join('tools', 'tfm_manifest_list.yaml')
 DEFAULT_GEN_FILE_LIST = os.path.join('tools', 'tfm_generated_file_list.yaml')
-DEFAULT_OUT_DIR       = TFM_ROOT
+DEFAULT_OUT_DIR       = os.path.join('tools', 'tfm_gen')
 CMAKE_INC_TEMP        = os.path.join('tools', 'CMakeLists.inc.template')
 
 OUT_DIR = None # The root directory that files are generated to
@@ -92,6 +92,7 @@ def process_manifest(manifest_list_file, append):
     templatefile_name = 'secure_fw/services/manifestfilename.template'
     template = ENV.get_template(templatefile_name)
 
+    print("Generating PSA manifests")
     for manifest_item in manifest_list:
         manifest_path = os.path.expandvars(manifest_item['manifest'])
         file = open(manifest_path)
@@ -110,7 +111,7 @@ def process_manifest(manifest_list_file, append):
         manifest_dir, manifest_name = os.path.split(manifest_path)
         outfile_name = manifest_name.replace('yaml', 'h').replace('json', 'h')
         context['file_name'] = outfile_name.replace('.h', '')
-        outfile_name = os.path.join(OUT_DIR, manifest_dir, "psa_manifest", outfile_name)
+        outfile_name = os.path.join(OUT_DIR, "psa_manifest", outfile_name)
 
         manifest_header_list.append(
             os.path.relpath(os.path.realpath(outfile_name), start=os.path.realpath(OUT_DIR)))
@@ -119,7 +120,7 @@ def process_manifest(manifest_list_file, append):
         if not os.path.exists(outfile_path):
             os.makedirs(outfile_path)
 
-        print ("Generating " + outfile_name)
+        print ("Generating manifest " + outfile_name)
 
         outfile = io.open(outfile_name, "w", newline='\n')
         outfile.write(template.render(context))
@@ -154,6 +155,7 @@ def gen_files(context, gen_file_list, append):
 
     # Use real path for both get the correct relative path
     inc_path_list = [os.path.relpath(os.path.realpath(OUT_DIR), start=TFM_ROOT)]
+    print("Generating files from list")
     for file in file_list:
         outfile_name = os.path.join(OUT_DIR, os.path.expandvars(file["output"]))
         templatefile_name = os.path.expandvars(file["template"])
@@ -172,6 +174,7 @@ def gen_files(context, gen_file_list, append):
 
         template = ENV.get_template(templatefile_name)
 
+        print("Generating " + outfile_name)
         outfile = io.open(outfile_name, "w", newline='\n')
         outfile.write(template.render(context))
         outfile.close()
