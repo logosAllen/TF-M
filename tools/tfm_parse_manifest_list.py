@@ -277,7 +277,7 @@ def main():
 
     for file in file_list:
         outfile_name = os.path.expandvars(file["output"])
-        templatefile_name = outfile_name + '.template'
+        templatefile_name = os.path.expandvars(file["template"])
 
         if out_dir is not None:
             outfile_name = os.path.join(out_dir, outfile_name)
