@@ -26,7 +26,7 @@ endif()
 if (TFM_PSA_API)
 	set (SS_NS_CALLABLE_C_SRC "${CMAKE_CURRENT_LIST_DIR}/tfm_psa_api_veneers.c")
 else()
-	set (SS_NS_CALLABLE_C_SRC "${CMAKE_CURRENT_LIST_DIR}/tfm_veneers.c")
+	set (SS_NS_CALLABLE_C_SRC "${TFM_GEN_DIR}/secure_fw/ns_callable/tfm_veneers.c")
 endif()
 
 #Append all our source files to global lists.

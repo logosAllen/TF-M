@@ -16,6 +16,8 @@ get_filename_component(TFM_ROOT_DIR "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
 #Include common stuff to control cmake.
 include("Common/BuildSys")
 
+include(${TFM_GEN_DIR}/CMakeLists.inc)
+
 #Start an embedded project.
 embedded_project_start(CONFIG "${TFM_ROOT_DIR}/configs/ConfigDefault.cmake")
 project(tfm_tests LANGUAGES ASM C)

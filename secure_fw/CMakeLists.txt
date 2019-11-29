@@ -29,6 +29,8 @@ embedded_project_fixup()
 include("Common/BuildDoxygenDoc")
 include("Common/BuildSphinxDoc")
 
+include(${TFM_GEN_DIR}/CMakeLists.inc)
+
 if (NOT DEFINED TFM_LVL)
 	message(FATAL_ERROR "Incomplete build configuration: TFM_LVL is undefined. ")
 endif()
@@ -301,7 +303,7 @@ function(set_up_secure_fw_build)
 						${INTERFACE_INC_DIR}/os_wrapper/mutex.h
 			DESTINATION ${EXPORT_INC_DIR}/os_wrapper)
 
-	install(FILES       ${INTERFACE_INC_DIR}/psa_manifest/sid.h
+	install(FILES       ${TFM_GEN_DIR}/interface/include/psa_manifest/sid.h
 			DESTINATION ${EXPORT_INC_DIR}/psa_manifest)
 
 	install(FILES       ${INTERFACE_INC_DIR}/tfm_api.h
@@ -311,7 +313,7 @@ function(set_up_secure_fw_build)
 						${INTERFACE_INC_DIR}/tfm_nspm_svc_handler.h
 						${INTERFACE_INC_DIR}/tfm_ns_svc.h
 						${INTERFACE_INC_DIR}/tfm_sst_defs.h
-						${INTERFACE_INC_DIR}/tfm_veneers.h
+						${TFM_GEN_DIR}/interface/include/tfm_veneers.h
 			DESTINATION ${EXPORT_INC_DIR})
 
 	#Sources
