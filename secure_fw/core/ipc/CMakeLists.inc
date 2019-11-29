@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2018-2019, Arm Limited. All rights reserved.
+# Copyright (c) 2018-2020, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -43,6 +43,7 @@ elseif (TFM_PSA_API)
 			"${SS_IPC_DIR}/../tfm_secure_api.c"
 			"${SS_IPC_DIR}/../tfm_spm_services.c"
 			"${SS_IPC_DIR}/../tfm_utils.c"
+			"${SS_IPC_DIR}/../tfm_lifecycle.c"
 			"${SS_IPC_DIR}/../tfm_core_svcalls_ipc.c"
 			"${SS_IPC_DIR}/../tfm_boot_data.c"
 			"${SS_IPC_DIR}/../tfm_core_utils.c"

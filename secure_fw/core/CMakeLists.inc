@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2017-2019, Arm Limited. All rights reserved.
+# Copyright (c) 2017-2020, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -39,6 +39,7 @@ set (SS_CORE_C_SRC
 		"${SS_CORE_DIR}/tfm_nspm_func.c"
 		"${SS_CORE_DIR}/tfm_boot_data.c"
 		"${SS_CORE_DIR}/tfm_utils.c"
+		"${SS_CORE_DIR}/tfm_lifecycle.c"
 		"${SS_CORE_DIR}/tfm_core_mem_check.c"
 		"${SS_CORE_DIR}/tfm_core_utils.c"
 	)
