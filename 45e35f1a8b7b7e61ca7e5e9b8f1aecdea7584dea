@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "68d002a7_5360c702",
+        "filename": "platform/ext/target/cypress/psoc64/ppu_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-11-29T19:37:36Z",
+      "side": 1,
+      "message": "Agreed. I\u0027ll update the commit message to explain it.",
+      "parentUuid": "4670e207_5ea1dd07",
+      "range": {
+        "startLine": 51,
+        "startChar": 14,
+        "endLine": 51,
+        "endChar": 19
+      },
+      "revId": "45e35f1a8b7b7e61ca7e5e9b8f1aecdea7584dea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a518d19f_596dfd68",
         "filename": "platform/ext/target/cypress/psoc64/ppu_config.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "45e35f1a8b7b7e61ca7e5e9b8f1aecdea7584dea",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f851bee_bb7969ae",
+        "filename": "platform/ext/target/cypress/psoc64/ppu_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-11-29T19:37:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a518d19f_596dfd68",
+      "range": {
+        "startLine": 83,
+        "startChar": 37,
+        "endLine": 83,
+        "endChar": 61
+      },
+      "revId": "45e35f1a8b7b7e61ca7e5e9b8f1aecdea7584dea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
