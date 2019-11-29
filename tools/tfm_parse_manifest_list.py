@@ -28,7 +28,7 @@ TFM_ROOT = os.path.realpath(os.path.join(sys.path[0], ".."))
 # Paths are relative to TF-M root
 DEFAULT_MANIFEST_LIST = os.path.join('tools', 'tfm_manifest_list.yaml')
 DEFAULT_GEN_FILE_LIST = os.path.join('tools', 'tfm_generated_file_list.yaml')
-DEFAULT_OUT_DIR       = TFM_ROOT
+DEFAULT_OUT_DIR       = os.path.join('tools', 'tfm_gen')
 CMAKE_INC_TEMP        = os.path.join('tools', 'CMakeLists.inc.template')
 
 OUT_DIR = None # The root directory that files are generated to
@@ -110,7 +110,7 @@ def process_manifest(manifest_list_file, append):
         manifest_dir, manifest_name = os.path.split(manifest_path)
         outfile_name = manifest_name.replace('yaml', 'h').replace('json', 'h')
         context['file_name'] = outfile_name.replace('.h', '')
-        outfile_name = os.path.join(OUT_DIR, manifest_dir, "psa_manifest", outfile_name)
+        outfile_name = os.path.join(OUT_DIR, "psa_manifest", outfile_name)
 
         manifest_header_list.append(
             os.path.relpath(os.path.realpath(outfile_name), start=os.path.realpath(OUT_DIR)))

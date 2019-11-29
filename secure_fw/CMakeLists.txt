@@ -335,7 +335,7 @@ function(set_up_secure_fw_build)
 						${INTERFACE_INC_DIR}/os_wrapper/mutex.h
 			DESTINATION ${EXPORT_INC_DIR}/os_wrapper)
 
-	install(FILES       ${INTERFACE_INC_DIR}/psa_manifest/sid.h
+	install(FILES       ${TFM_GEN_DIR}/interface/include/psa_manifest/sid.h
 			DESTINATION ${EXPORT_INC_DIR}/psa_manifest)
 
 	install(FILES       ${INTERFACE_INC_DIR}/tfm_api.h
@@ -351,7 +351,7 @@ function(set_up_secure_fw_build)
 							${INTERFACE_INC_DIR}/tfm_mailbox.h
 				DESTINATION ${EXPORT_INC_DIR})
 	else()
-		install(FILES       ${INTERFACE_INC_DIR}/tfm_veneers.h
+		install(FILES       ${TFM_GEN_DIR}/interface/include/tfm_veneers.h
 				DESTINATION ${EXPORT_INC_DIR})
 	endif()
 
