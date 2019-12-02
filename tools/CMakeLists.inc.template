@@ -1,0 +1,19 @@
+#-------------------------------------------------------------------------------
+# Copyright (c) 2020, Arm Limited. All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+#
+#-------------------------------------------------------------------------------
+
+# {{utilities.donotedit_warning}}
+
+# This CMake file adds all necessary paths to header file search list for
+# generated files
+
+if(NOT DEFINED TFM_ROOT_DIR)
+    message(FATAL_ERROR "Please set TFM_ROOT_DIR before including this file.")
+endif()
+
+{% for inc_path in inc_paths %}
+embedded_include_directories(PATH ${TFM_ROOT_DIR}/{{inc_path}} ABSOLUTE)
+{% endfor %}
