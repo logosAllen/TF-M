@@ -46,6 +46,30 @@
       "revId": "6fa0ffc85998da929726ba391619f3966a140c08",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0ecb5a5_9fbf728f",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_priv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-12-02T12:03:18Z",
+      "side": 1,
+      "message": "(Additional info: self-containment is not part of the MCUBoot coding standard)",
+      "parentUuid": "3f9aa5dc_2fc43c33",
+      "range": {
+        "startLine": 250,
+        "startChar": 12,
+        "endLine": 250,
+        "endChar": 22
+      },
+      "revId": "6fa0ffc85998da929726ba391619f3966a140c08",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
