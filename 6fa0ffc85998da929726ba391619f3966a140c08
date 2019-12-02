@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86a2b31e_2deec15f",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_priv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-12-02T10:48:09Z",
+      "side": 1,
+      "message": "I think need to add #include \u003cstdint.h\u003e which includes the UINT32_MAX and UINT16_MAX.",
+      "range": {
+        "startLine": 250,
+        "startChar": 12,
+        "endLine": 250,
+        "endChar": 22
+      },
+      "revId": "6fa0ffc85998da929726ba391619f3966a140c08",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
