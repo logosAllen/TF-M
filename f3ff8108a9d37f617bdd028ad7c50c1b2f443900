@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dda244b7_f3d2c792",
+        "filename": "secure_fw/services/tfm_spm_db.inc.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-12-02T08:09:31Z",
+      "side": 1,
+      "message": "Sorry for not noticing this in the previous round. but this condition looks quite strange. \n\nIf I\u0027m not mistaken the reason why this is necessary, is that spm_partition_runtime_data_t looks like the following:\n\n        struct spm_partition_runtime_data_t {\n    #ifdef TFM_PSA_API\n            struct tfm_event_t signal_evnt;     /* Event signal */\n            ...\n    #else /* TFM_PSA_API */\n            uint32_t partition_state;\n            ...\n    #endif /* TFM_PSA_API */\n            ...\n        };\n\nThe problem is that depending on the TFM_PSA_API define, the first member of the structure is either a scalar or an aggregate type. As we doesn\u0027t rely on the order of the fields in the structures of the DB, How about rearranging the fields in spm_partition_runtime_data_t instead of this? For example grouping the aggregate types at the beginning of the structure for both library and IPC model.\n\nI\u0027ll ask Edison to comment on this as well (as he has been organizing the DB recently)",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 68
+      },
+      "revId": "f3ff8108a9d37f617bdd028ad7c50c1b2f443900",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
