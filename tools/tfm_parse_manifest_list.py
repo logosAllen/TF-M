@@ -23,8 +23,13 @@ donotedit_warning = \
                     "WARNING: This is an auto-generated file. Do not edit!" + \
                     " ***********/"
 
+TFM_ROOT = os.path.realpath(os.path.join(sys.path[0], ".."))
+
+# Paths are relative to TF-M root
 DEFAULT_MANIFEST_LIST = os.path.join('tools', 'tfm_manifest_list.yaml')
 DEFAULT_FILE_LIST     = os.path.join('tools', 'tfm_generated_file_list.yaml')
+DEFAULT_OUT_DIR       = TFM_ROOT
+CMAKE_INC_TEMP        = os.path.join('tools', 'CMakeLists.inc.template')
 
 class TemplateLoader(BaseLoader):
     """
@@ -126,12 +131,10 @@ def generate_manifestfilename(env, manifest_list_path, out_dir, append):
         manifest_dir, manifest_name = os.path.split(manifest_path)
         outfile_name = manifest_name.replace('yaml', 'h').replace('json', 'h')
         context['file_name'] = outfile_name.replace('.h', '')
-        outfile_name = os.path.join(manifest_dir, "psa_manifest", outfile_name)
+        outfile_name = os.path.join(out_dir, manifest_dir, "psa_manifest", outfile_name)
 
-        manifest_header_list.append(outfile_name)
-
-        if out_dir is not None:
-            outfile_name = os.path.join(out_dir, outfile_name)
+        manifest_header_list.append(
+            os.path.relpath(os.path.realpath(outfile_name), start=os.path.realpath(out_dir)))
 
         outfile_path = os.path.dirname(outfile_name)
         if not os.path.exists(outfile_path):
@@ -210,7 +213,7 @@ def main():
         Only convert to abs path when value is not default
         Because the default value is a fixed relative path to TF-M root,
         it will be various to different execution path if converted to absolute path.
-        The same for gen_file_list
+        The same for gen_file_list and out_dir
         """
         manifest_list = os.path.abspath(args.manifest_args[0])
     if len(gen_file_args) == 0:
@@ -218,9 +221,9 @@ def main():
     else:
         gen_file_list = os.path.abspath(args.gen_file_args[0])
 
-    # Arguments could be relative path.
-    # Convert to absolute path as we are going to change diretory later
-    if out_dir is not None:
+    if out_dir is None:
+        out_dir = DEFAULT_OUT_DIR
+    else:
         out_dir = os.path.abspath(out_dir)
 
     """
@@ -228,9 +231,8 @@ def main():
     and default value of manifest list and generated file list are relative to TF-M root as well,
     so first cd to TF-M root.
     By doing this, the script can be executed anywhere
-    The script is located in TF-M_ROOT/tools, so sys.path[0]<location of the script>/.. is TF-M root.
     """
-    os.chdir(os.path.join(sys.path[0], ".."))
+    os.chdir(TFM_ROOT)
 
     env = Environment(
         loader = TemplateLoader(),
@@ -275,12 +277,17 @@ def main():
         file_list_yaml = yaml.safe_load(file_list_yaml_file)
         file_list.extend(file_list_yaml["file_list"])
 
+    # Use real path for both get the correct relative path
+    inc_path_list = [os.path.relpath(os.path.realpath(out_dir), start=TFM_ROOT)]
     for file in file_list:
-        outfile_name = os.path.expandvars(file["output"])
+        outfile_name = os.path.join(out_dir, os.path.expandvars(file["output"]))
         templatefile_name = os.path.expandvars(file["template"])
-
-        if out_dir is not None:
-            outfile_name = os.path.join(out_dir, outfile_name)
+        if file["type"] == "header":
+            inc_dir, inc_file = os.path.split(
+                # Use real path for both get the correct relative path
+                os.path.relpath(os.path.realpath(outfile_name), start=TFM_ROOT))
+            if inc_dir not in inc_path_list:
+                inc_path_list.append(inc_dir)
 
         outfile_path = os.path.dirname(outfile_name)
         if not os.path.exists(outfile_path):
@@ -293,6 +300,13 @@ def main():
         outfile = io.open(outfile_name, "w", newline='\n')
         outfile.write(template.render(context))
         outfile.close()
+
+    context['inc_paths'] = inc_path_list
+    cmake_temp = env.get_template(CMAKE_INC_TEMP)
+    cmake_file_name = os.path.join(out_dir, 'CMakeLists.inc')
+    cmake_file = open(cmake_file_name, "w", newline='\n')
+    cmake_file.write(cmake_temp.render(context))
+    cmake_file.close()
 
     print ("Generation of files done")
 
