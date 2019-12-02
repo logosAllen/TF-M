@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2018-2019, Arm Limited. All rights reserved.
+# Copyright (c) 2018-2020, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -23,8 +23,13 @@ donotedit_warning = \
                     "WARNING: This is an auto-generated file. Do not edit!" + \
                     " ***********/"
 
+TFM_ROOT = os.path.realpath(os.path.join(sys.path[0], ".."))
+
+# Paths are relative to TF-M root
 DEFAULT_MANIFEST_LIST = os.path.join('tools', 'tfm_manifest_list.yaml')
 DEFAULT_GEN_FILE_LIST = os.path.join('tools', 'tfm_generated_file_list.yaml')
+DEFAULT_OUT_DIR       = TFM_ROOT
+CMAKE_INC_TEMP        = os.path.join('tools', 'CMakeLists.inc.template')
 
 OUT_DIR = None # The root directory that files are generated to
 
@@ -105,12 +110,10 @@ def process_manifest(manifest_list_file, append):
         manifest_dir, manifest_name = os.path.split(manifest_path)
         outfile_name = manifest_name.replace('yaml', 'h').replace('json', 'h')
         context['file_name'] = outfile_name.replace('.h', '')
-        outfile_name = os.path.join(manifest_dir, "psa_manifest", outfile_name)
+        outfile_name = os.path.join(OUT_DIR, manifest_dir, "psa_manifest", outfile_name)
 
-        manifest_header_list.append(outfile_name)
-
-        if OUT_DIR is not None:
-            outfile_name = os.path.join(OUT_DIR, outfile_name)
+        manifest_header_list.append(
+            os.path.relpath(os.path.realpath(outfile_name), start=os.path.realpath(OUT_DIR)))
 
         outfile_path = os.path.dirname(outfile_name)
         if not os.path.exists(outfile_path):
@@ -126,7 +129,8 @@ def process_manifest(manifest_list_file, append):
 
 def gen_files(context, gen_file_list, append):
     """
-    Generate files according to the gen_file_list
+    Generate files according to the gen_file_list, and the CMakeList.inc
+    which contains include search path
 
     Parameters
     ----------
@@ -148,22 +152,36 @@ def gen_files(context, gen_file_list, append):
         file_list_yaml = yaml.safe_load(file_list_yaml_file)
         file_list.extend(file_list_yaml["file_list"])
 
+    # Use real path for both get the correct relative path
+    inc_path_list = [os.path.relpath(os.path.realpath(OUT_DIR), start=TFM_ROOT)]
     for file in file_list:
-        outfile_name = os.path.expandvars(file["output"])
+        outfile_name = os.path.join(OUT_DIR, os.path.expandvars(file["output"]))
         templatefile_name = os.path.expandvars(file["template"])
-
-        if OUT_DIR is not None:
-            outfile_name = os.path.join(OUT_DIR, outfile_name)
+        if file["type"] == "header":
+            inc_dir, inc_file = os.path.split(
+                # Use real path for both get the correct relative path
+                os.path.relpath(os.path.realpath(outfile_name), start=TFM_ROOT))
+            if inc_dir not in inc_path_list:
+                inc_path_list.append(inc_dir)
 
         outfile_path = os.path.dirname(outfile_name)
         if not os.path.exists(outfile_path):
             os.makedirs(outfile_path)
+
+        print ("Generating " + outfile_name)
 
         template = ENV.get_template(templatefile_name)
 
         outfile = io.open(outfile_name, "w", newline='\n')
         outfile.write(template.render(context))
         outfile.close()
+
+    context['inc_paths'] = inc_path_list
+    cmake_temp = ENV.get_template(CMAKE_INC_TEMP)
+    cmake_file_name = os.path.join(OUT_DIR, 'CMakeLists.inc')
+    cmake_file = open(cmake_file_name, "w", newline='\n')
+    cmake_file.write(cmake_temp.render(context))
+    cmake_file.close()
 
     print ("Generation of files done")
 
@@ -252,7 +270,7 @@ def main():
         Only convert to abs path when value is not default
         Because the default value is a fixed relative path to TF-M root folder,
         it will be various to different execution path if converted to absolute path.
-        The same for gen_file_list
+        The same for gen_file_list and out_dir
         """
         manifest_list = os.path.abspath(args.manifest_args[0])
     if len(gen_file_args) == 0:
@@ -260,9 +278,9 @@ def main():
     else:
         gen_file_list = os.path.abspath(args.gen_file_args[0])
 
-    # Arguments could be relative path.
-    # Convert to absolute path as we are going to change diretory later
-    if OUT_DIR is not None:
+    if OUT_DIR is None:
+        OUT_DIR = DEFAULT_OUT_DIR
+    else:
         OUT_DIR = os.path.abspath(OUT_DIR)
 
     """
@@ -272,7 +290,7 @@ def main():
     By doing this, the script can be executed anywhere
     The script is located in <TF-M root folder>/tools, so sys.path[0]<location of the script>/.. is TF-M root folder.
     """
-    os.chdir(os.path.join(sys.path[0], ".."))
+    os.chdir(TFM_ROOT)
 
     manifest_header_list, db = process_manifest(manifest_list, append_manifest)
 
