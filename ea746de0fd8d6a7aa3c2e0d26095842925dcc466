@@ -45,6 +45,161 @@
       "revId": "ea746de0fd8d6a7aa3c2e0d26095842925dcc466",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c436c83e_d38cbdb4",
+        "filename": "secure_fw/services/initial_attestation/attestation.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-12-03T15:53:23Z",
+      "side": 1,
+      "message": "please add this, after the PSA_ATTEST_ERR_TOKEN_BUFFER_OVERFLOW:\n/** Attestation key buffer is too small to store the acquired key there */\nPSA_ATTEST_ERR_KEY_BUFFER_OVERFLOW,",
+      "revId": "ea746de0fd8d6a7aa3c2e0d26095842925dcc466",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbd14135_01f9f3d8",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-12-03T15:53:23Z",
+      "side": 1,
+      "message": "case PSA_ATTEST_ERR_TOKEN_BUFFER_OVERFLOW:\ncase PSA_ATTEST_ERR_KEY_BUFFER_OVERFLOW:\n        return PSA_ERROR_BUFFER_TOO_SMALL;\n        break;\n\n(map key_buffer_overflow and token_buffer_overflow to the same psa_status_t error code)",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 14
+      },
+      "revId": "ea746de0fd8d6a7aa3c2e0d26095842925dcc466",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02c948c9_baecabc6",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-12-03T15:53:23Z",
+      "side": 1,
+      "message": "PSA_ATTEST_ERR_KEY_BUFFER_OVERFLOW (restore this error code)",
+      "range": {
+        "startLine": 1221,
+        "startChar": 21,
+        "endLine": 1221,
+        "endChar": 47
+      },
+      "revId": "ea746de0fd8d6a7aa3c2e0d26095842925dcc466",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fc17ffe1_daeaf52e",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_secure_api.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-12-03T15:53:23Z",
+      "side": 1,
+      "message": "if (!PSA_HANDLE_IS_VALID(handle)) {\n        return PSA_HANDLE_TO_ERROR(handle);\n    }",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 5
+      },
+      "revId": "ea746de0fd8d6a7aa3c2e0d26095842925dcc466",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "484b020c_9958766f",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_secure_api.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-12-03T15:53:23Z",
+      "side": 1,
+      "message": "if (!PSA_HANDLE_IS_VALID(handle)) {\n        return PSA_HANDLE_TO_ERROR(handle);\n    }",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 5
+      },
+      "revId": "ea746de0fd8d6a7aa3c2e0d26095842925dcc466",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4746632_97c28fe7",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_secure_api.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-12-03T15:53:23Z",
+      "side": 1,
+      "message": "Please delete this check, simply return with the error code in line 94.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 5
+      },
+      "revId": "ea746de0fd8d6a7aa3c2e0d26095842925dcc466",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5101bff_54c2d5a2",
+        "filename": "test/suites/attestation/attest_token_test.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-12-03T15:53:23Z",
+      "side": 1,
+      "message": "Could you update the return value description as well?\nThank you.",
+      "range": {
+        "startLine": 48,
+        "startChar": 3,
+        "endLine": 48,
+        "endChar": 54
+      },
+      "revId": "ea746de0fd8d6a7aa3c2e0d26095842925dcc466",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
