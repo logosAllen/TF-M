@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fdc1987_baf92013",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-12-03T06:16:22Z",
+      "side": 1,
+      "message": "I think we can remove it now. This is what we design to do, not a risk that needs to fix.",
+      "range": {
+        "startLine": 119,
+        "startChar": 11,
+        "endLine": 119,
+        "endChar": 18
+      },
+      "revId": "e863e5363257d751be93db280d356e7b6bfa95f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
