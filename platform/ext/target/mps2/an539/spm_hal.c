@@ -307,6 +307,11 @@ enum tfm_plat_err_t tfm_spm_hal_system_reset_cfg(void)
     return system_reset_cfg();
 }
 
+void tfm_spm_hal_system_reset(void)
+{
+    NVIC_SystemReset();
+}
+
 enum tfm_plat_err_t tfm_spm_hal_nvic_interrupt_target_state_cfg(void)
 {
     return nvic_interrupt_target_state_cfg();

@@ -277,6 +277,11 @@ enum tfm_plat_err_t tfm_spm_hal_system_reset_cfg(void)
     return system_reset_cfg();
 }
 
+void tfm_spm_hal_system_reset(void)
+{
+    NVIC_SystemReset();
+}
+
 enum tfm_plat_err_t tfm_spm_hal_init_debug(void)
 {
     return init_debug();
