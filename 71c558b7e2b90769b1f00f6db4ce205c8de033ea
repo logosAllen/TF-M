@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "800a56ad_26cc730c",
+        "filename": "docs/design_documents/tfm_its_512_flash.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-03T05:21:48Z",
+      "side": 1,
+      "message": "I think the doc should be updated to say \"ITS filesystem\". The change will be done to the ITS filesystem, and as SST will re-use the same code it will benefit as well.",
+      "parentUuid": "254567a2_1bdfa0af",
+      "range": {
+        "startLine": 28,
+        "startChar": 15,
+        "endLine": 28,
+        "endChar": 36
+      },
+      "revId": "71c558b7e2b90769b1f00f6db4ce205c8de033ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b51a886e_60ef8603",
         "filename": "docs/design_documents/tfm_its_512_flash.rst",
         "patchSetId": 2
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "1cb73a39_7af4b085",
+        "filename": "docs/design_documents/tfm_its_512_flash.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-03T05:21:48Z",
+      "side": 1,
+      "message": "It is supported for them to differ, and it can make sense for them to do so -- the embedded flash (or similar) used for ITS could have a different program unit to the external storage used for SST.",
+      "parentUuid": "329bbf94_9956910d",
+      "range": {
+        "startLine": 33,
+        "startChar": 16,
+        "endLine": 33,
+        "endChar": 39
+      },
+      "revId": "71c558b7e2b90769b1f00f6db4ce205c8de033ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0f55dad_7002cfc8",
         "filename": "docs/design_documents/tfm_its_512_flash.rst",
         "patchSetId": 2
@@ -83,6 +131,24 @@
       "writtenOn": "2019-11-26T18:10:31Z",
       "side": 1,
       "message": "Is this requirement satisfied by the hardware we know about?  I wonder if we shouldn\u0027t have a software mechanism that can put some kind of checksum into the metadata block so that we can detect ourselves if a write didn\u0027t complete.  Devices I\u0027m initially concerned about are LPC55S69, and the PSoC 6 family, both of which use 512 byte writes.\n\nAlso note that, although somewhat rare, it is possible for an interrupted write to be in a state where reads return different values depending on the environment (typically temperature). For a whole block to be in this state would be unusual, though.",
+      "revId": "71c558b7e2b90769b1f00f6db4ce205c8de033ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4af0f516_81969be8",
+        "filename": "docs/design_documents/tfm_its_512_flash.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-03T05:21:48Z",
+      "side": 1,
+      "message": "I believe it is satisfied by LPC55S6x (which will be the initial beneficiary of this change), as it reserves an extra word per page to signal the completed write. I think it\u0027s worth getting the basic feature out first, but we can note this as a limitation. If another platform needs it then we can prioritise higher, or the addition could always be contributed.",
+      "parentUuid": "e0f55dad_7002cfc8",
       "revId": "71c558b7e2b90769b1f00f6db4ce205c8de033ea",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
