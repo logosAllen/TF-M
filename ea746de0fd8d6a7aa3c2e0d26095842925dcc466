@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a1d875b_be4001c6",
+        "filename": "interface/src/tfm_initial_attestation_ipc_api.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-12-03T15:31:51Z",
+      "side": 1,
+      "message": "if (!PSA_HANDLE_IS_VALID(handle)) {\n        return PSA_HANDLE_TO_ERROR(handle);\n    }",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 5
+      },
+      "revId": "ea746de0fd8d6a7aa3c2e0d26095842925dcc466",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4d6c9ff2_4dcfa390",
+        "filename": "interface/src/tfm_initial_attestation_ipc_api.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-12-03T15:31:51Z",
+      "side": 1,
+      "message": "Please delete this check. In line 79 it will return with the result of psa_call().",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 5
+      },
+      "revId": "ea746de0fd8d6a7aa3c2e0d26095842925dcc466",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
