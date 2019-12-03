@@ -6,9 +6,14 @@
  */
 #include <inttypes.h>
 #include "tfm_utils.h"
+#include "tfm_spm_hal.h"
 
 void tfm_core_panic(void)
 {
-    while (1)
-        ;
+    /*
+     * According to PSA FF, it can be more appropriate for the SPM to restart
+     * the entire system when a programmer error is detected in either the SPE
+     * or NSPE.
+     */
+    tfm_spm_hal_system_reset();
 }
