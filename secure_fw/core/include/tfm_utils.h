@@ -9,7 +9,10 @@
 
 #include <stdio.h>
 
-/* CPU spin here */
+/*
+ * CPU spin here.
+ * Note: this function is used to handle PROGRAMMER ERROR.
+ */
 void tfm_core_panic(void);
 
 /* Assert and spin */
