@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce427f07_c0a1bae9",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_req_mngr.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-12-03T13:29:33Z",
+      "side": 1,
+      "message": "PSA_SUCCESS",
+      "range": {
+        "startLine": 130,
+        "startChar": 18,
+        "endLine": 130,
+        "endChar": 40
+      },
+      "revId": "9c095f8d7dbeca7e73dab13679a7b2c8a11cd4d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f72702f8_90ed5afb",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_secure_api.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2019-12-03T13:29:33Z",
+      "side": 1,
+      "message": "return PSA_HANDLE_TO_ERROR(handle);",
+      "range": {
+        "startLine": 118,
+        "startChar": 8,
+        "endLine": 118,
+        "endChar": 39
+      },
+      "revId": "9c095f8d7dbeca7e73dab13679a7b2c8a11cd4d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
