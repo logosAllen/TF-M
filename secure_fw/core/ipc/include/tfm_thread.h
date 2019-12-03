@@ -30,6 +30,20 @@
 #define THRD_PRIOR_MEDIUM         0x7F
 #define THRD_PRIOR_LOWEST         0xFF
 
+/* Base priority */
+#define THRD_BASE_PRIOR_START     0x10
+#define THRD_BASE_PRIOR_END       0xFF
+#define BASE_WEIGHTED             (THRD_BASE_PRIOR_END -        \
+                                   THRD_BASE_PRIOR_START)/      \
+                                  (THRD_PRIOR_LOWEST -          \
+                                   THRD_PRIOR_HIGHEST)
+
+/* Interrupt priority */
+#define THRD_IRQ_PRIOR_START      0x00
+#define THRD_IRQ_PRIOR_END        0x0F
+#define IRQ_WEIGHTED              (THRD_IRQ_PRIOR_END - THRD_IRQ_PRIOR_START)/ \
+                                  (THRD_PRIOR_LOWEST - THRD_PRIOR_HIGHEST)
+
 /* Error code */
 #define THRD_SUCCESS              0
 #define THRD_ERR_INVALID_PARAM    1
@@ -47,10 +61,14 @@ struct tfm_thrd_ctx {
     void            *param;             /* entry parameter              */
     uintptr_t       sp_btm;             /* stack bottom (higher address)*/
     uintptr_t       sp_top;             /* stack top    (lower address) */
-    uint32_t        prior;              /* priority                     */
+    uint32_t        prior;              /* base priority                */
+    uint32_t        weighted_prior;      /* This priority may change
+                                           according to interrupt
+                                           signal priority.             */
     uint32_t        status;             /* status                       */
 
     struct tfm_state_context state_ctx; /* State context                */
+    struct tfm_thrd_ctx *prev;          /* previous thread in list      */
     struct tfm_thrd_ctx *next;          /* next thread in list          */
 };
 

@@ -725,6 +725,7 @@ static void tfm_svcall_psa_reply(uint32_t *args)
 static void notify_with_signal(int32_t partition_id, psa_signal_t signal)
 {
     struct spm_partition_desc_t *partition = NULL;
+    uint32_t i;
 
     /*
      * The value of partition_id must be greater than zero as the target of
@@ -745,6 +746,20 @@ static void notify_with_signal(int32_t partition_id, psa_signal_t signal)
     }
 
     partition->runtime_data.signals |= signal;
+
+    /*
+     * Check it is a interrupt signal, if so, update the partition priority
+     * temporarily to interrupt priority.
+     */
+    for (i = 0; i < tfm_core_irq_signals_count; i++) {
+        if ((tfm_core_irq_signals[i].partition_id == partition_id) &&
+            (tfm_core_irq_signals[i].signal_value &
+             partition->runtime_data.signals)) {
+            partition->runtime_data.sp_thrd.weighted_prior =
+                tfm_core_irq_signals[i].irq_priority * IRQ_WEIGHTED +
+                THRD_IRQ_PRIOR_START;
+        }
+    }
 
     /*
      * The target partition may be blocked with waiting for signals after
@@ -872,6 +887,7 @@ static void tfm_svcall_psa_eoi(uint32_t *args)
     int32_t irq_line = 0;
     int32_t ret;
     struct spm_partition_desc_t *partition = NULL;
+    uint32_t i;
 
     TFM_ASSERT(args != NULL);
     irq_signal = (psa_signal_t)args[0];
@@ -884,6 +900,18 @@ static void tfm_svcall_psa_eoi(uint32_t *args)
     partition = tfm_spm_get_running_partition();
     if (!partition) {
         tfm_panic();
+    }
+
+    /*
+     * Restore the partition priority to base priority at the end of interrupt.
+     */
+    for (i = 0; i < tfm_core_irq_signals_count; i++) {
+        if ((tfm_core_irq_signals[i].partition_id ==
+             partition->static_data->partition_id) &&
+            (tfm_core_irq_signals[i].signal_value & irq_signal)) {
+            partition->runtime_data.sp_thrd.weighted_prior =
+                partition->runtime_data.sp_thrd.prior;
+        }
     }
 
     ret = get_irq_line_for_signal(partition->static_data->partition_id,

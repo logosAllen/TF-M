@@ -14,21 +14,17 @@
 #include "tfm_core_utils.h"
 
 /* Force ZERO in case ZI(bss) clear is missing */
-static struct tfm_thrd_ctx *p_thrd_head = NULL;
+static struct tfm_thrd_ctx *p_idle_head = NULL;
 static struct tfm_thrd_ctx *p_runn_head = NULL;
 static struct tfm_thrd_ctx *p_curr_thrd = NULL;
 
 /* Define Macro to fetch global to support future expansion (PERCPU e.g.) */
-#define LIST_HEAD   p_thrd_head
+#define IDLE_HEAD   p_idle_head
 #define RUNN_HEAD   p_runn_head
 #define CURR_THRD   p_curr_thrd
 
 static struct tfm_thrd_ctx *find_next_running_thread(struct tfm_thrd_ctx *pth)
 {
-    while (pth && pth->status != THRD_STAT_RUNNING) {
-        pth = pth->next;
-    }
-
     return pth;
 }
 
@@ -48,36 +44,64 @@ struct tfm_thrd_ctx *tfm_thrd_curr_thread()
     return CURR_THRD;
 }
 
-/* Insert a new thread into list by descending priority (Highest at head) */
-static void insert_by_prior(struct tfm_thrd_ctx **head,
-                            struct tfm_thrd_ctx *node)
+/* Insert a new thread into running list by descending priority
+ * (Highest at head)
+ */
+static void insert_runn_by_prior(struct tfm_thrd_ctx **head,
+                                 struct tfm_thrd_ctx *node)
 {
-    if (*head == NULL || (node->prior <= (*head)->prior)) {
+    struct tfm_thrd_ctx *iter = *head;
+
+    if (*head == NULL) {
+        *head = node;
+    } else if (node->weighted_prior <= (*head)->weighted_prior) {
         node->next = *head;
+        (*head)->prev = node;
         *head = node;
     } else {
-        struct tfm_thrd_ctx *iter = *head;
-
-        while (iter->next && (node->prior > iter->next->prior)) {
+        while (iter->next &&
+               (node->weighted_prior > iter->next->weighted_prior)) {
             iter = iter->next;
         }
         node->next = iter->next;
+        iter->next->prev = node;
         iter->next = node;
+        node->prev = iter;
     }
 }
 
-/*
- * Set first running thread as head to reduce enumerate
- * depth while searching for a first running thread.
- */
-static void update_running_head(struct tfm_thrd_ctx **runn,
-                                struct tfm_thrd_ctx *node)
+/* Insert a new thread into idle list */
+static void insert_idle_by_prior(struct tfm_thrd_ctx **head,
+                                 struct tfm_thrd_ctx *node)
 {
-    if ((node->status == THRD_STAT_RUNNING) &&
-        (*runn == NULL || (node->prior < (*runn)->prior))) {
-        *runn = node;
+    node->next = *head;
+    (*head)->prev = node;
+    *head = node;
+}
+
+/* Remove the thread from the list */
+static void remove_thrd(struct tfm_thrd_ctx **head, struct tfm_thrd_ctx *node)
+{
+    if (*head == NULL || node == NULL) {
+        return;
+    }
+
+    if (*head == node) {
+        *head = node->next;
+        (*head)->prev = NULL;
+        node->next = NULL;
+        node->prev = NULL;
+        return;
+    }
+
+    if (node->next == NULL && node->prev != NULL) {
+        node->prev->next = NULL;
+        node->prev = NULL;
     } else {
-        *runn = LIST_HEAD;
+        node->prev->next = node->next;
+        node->next->prev = node->prev;
+        node->next = NULL;
+        node->prev = NULL;
     }
 }
 
@@ -86,7 +110,8 @@ void tfm_thrd_init(struct tfm_thrd_ctx *pth,
                    tfm_thrd_func_t pfn, void *param,
                    uintptr_t sp_btm, uintptr_t sp_top)
 {
-    pth->prior = THRD_PRIOR_MEDIUM;
+    pth->prior = THRD_PRIOR_MEDIUM * BASE_WEIGHTED + THRD_BASE_PRIOR_START;
+    pth->weighted_prior = pth->prior;
     pth->status = THRD_STAT_CREATING;
     pth->pfn = pfn;
     pth->param = param;
@@ -144,10 +169,6 @@ uint32_t tfm_thrd_start(struct tfm_thrd_ctx *pth)
                                 pth->param, (uintptr_t)pth->pfn,
                                 pth->sp_btm, pth->sp_top);
 
-    /* Insert a new thread with priority */
-    insert_by_prior(&LIST_HEAD, pth);
-
-    /* Mark it as RUNNING after insertion */
     tfm_thrd_set_status(pth, THRD_STAT_RUNNING);
 
     return THRD_SUCCESS;
@@ -157,8 +178,22 @@ void tfm_thrd_set_status(struct tfm_thrd_ctx *pth, uint32_t new_status)
 {
     TFM_ASSERT(pth != NULL && new_status < THRD_STAT_INVALID);
 
-    pth->status = new_status;
-    update_running_head(&RUNN_HEAD, pth);
+    if (pth->status == new_status && new_status != THRD_STAT_RUNNING) {
+        return;
+    } else {
+        if (pth->status == THRD_STAT_RUNNING) {
+            remove_thrd(&RUNN_HEAD, pth);
+        } else {
+            remove_thrd(&IDLE_HEAD, pth);
+        }
+
+        pth->status = new_status;
+        if (pth->status == THRD_STAT_RUNNING) {
+            insert_runn_by_prior(&RUNN_HEAD, pth);
+        } else {
+            insert_idle_by_prior(&IDLE_HEAD, pth);
+        }
+    }
 }
 
 /* Scheduling won't happen immediately but after the exception returns */

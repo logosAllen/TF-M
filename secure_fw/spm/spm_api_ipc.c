@@ -583,6 +583,7 @@ void tfm_spm_init(void)
                       (uintptr_t)tfm_spm_partition_get_stack_bottom(i));
 
         pth->prior = tfm_spm_partition_get_priority(i);
+        pth->weighted_prior = pth->prior;
 
         /* Kick off */
         if (tfm_thrd_start(pth) != THRD_SUCCESS) {
