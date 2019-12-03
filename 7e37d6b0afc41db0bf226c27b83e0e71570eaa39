@@ -22,6 +22,30 @@
       "revId": "7e37d6b0afc41db0bf226c27b83e0e71570eaa39",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64fa6082_4dc076dd",
+        "filename": "interface/include/psa/initial_attestation.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-03T13:29:04Z",
+      "side": 0,
+      "message": "Done. Decided to do the translation early as everything else in that file uses int.",
+      "parentUuid": "beda111f_e46fd3eb",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 28
+      },
+      "revId": "7e37d6b0afc41db0bf226c27b83e0e71570eaa39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
