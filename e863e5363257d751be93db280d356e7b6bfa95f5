@@ -22,6 +22,29 @@
       "revId": "e863e5363257d751be93db280d356e7b6bfa95f5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbc94875_6a0d5d42",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-12-03T07:20:06Z",
+      "side": 1,
+      "message": "This check should be done in tfm_psa_call(). There are just do necessary check for parameters unpacked.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 5
+      },
+      "revId": "e863e5363257d751be93db280d356e7b6bfa95f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
