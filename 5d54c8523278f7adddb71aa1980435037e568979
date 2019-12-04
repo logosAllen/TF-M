@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7de4a8f2_ae87e972",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-04T12:06:09Z",
+      "side": 1,
+      "message": "I _really_ need to enable vim\u0027s spellchecker in commit messages. Done.",
+      "parentUuid": "346998e8_ee92c254",
+      "range": {
+        "startLine": 9,
+        "startChar": 7,
+        "endLine": 9,
+        "endChar": 19
+      },
+      "revId": "5d54c8523278f7adddb71aa1980435037e568979",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eadd9c30_a0a38f22",
         "filename": "/COMMIT_MSG",
         "patchSetId": 10
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "6441d697_b9698cb0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-04T12:06:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eadd9c30_a0a38f22",
+      "range": {
+        "startLine": 9,
+        "startChar": 64,
+        "endLine": 10,
+        "endChar": 5
+      },
+      "revId": "5d54c8523278f7adddb71aa1980435037e568979",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4664dee_e00c0b6e",
         "filename": "docs/user_guides/services/tfm_attestation_integration_guide.rst",
         "patchSetId": 10
@@ -59,6 +107,30 @@
       "writtenOn": "2019-12-04T10:34:17Z",
       "side": 1,
       "message": "Custom claim with a value encoded as ...",
+      "range": {
+        "startLine": 88,
+        "startChar": 52,
+        "endLine": 89,
+        "endChar": 13
+      },
+      "revId": "5d54c8523278f7adddb71aa1980435037e568979",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "62c55c1d_78fec749",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-04T12:06:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4664dee_e00c0b6e",
       "range": {
         "startLine": 88,
         "startChar": 52,
