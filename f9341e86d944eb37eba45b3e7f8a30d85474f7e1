@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d71dd6b9_f437ccd8",
+        "filename": "platform/ext/target/mps2/an519/tfm_peripherals_def.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000044
+      },
+      "writtenOn": "2019-12-04T08:56:01Z",
+      "side": 1,
+      "message": "I think this header needs to be self-contained, so the header should be included here where TIMER0_IRQn is defined (which is platform_irq.h I believe).",
+      "range": {
+        "startLine": 11,
+        "startChar": 27,
+        "endLine": 11,
+        "endChar": 38
+      },
+      "revId": "f9341e86d944eb37eba45b3e7f8a30d85474f7e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
