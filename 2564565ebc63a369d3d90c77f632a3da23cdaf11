@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92ec6154_7204ea5d",
+        "filename": "platform/ext/target/cypress/psoc64/spm_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-12-04T22:05:13Z",
+      "side": 1,
+      "message": "Indentation is weird here - can you not merge lines 340 and 339? (and then indent 342 to match, of course)",
+      "range": {
+        "startLine": 341,
+        "startChar": 12,
+        "endLine": 341,
+        "endChar": 33
+      },
+      "revId": "2564565ebc63a369d3d90c77f632a3da23cdaf11",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
