@@ -22,6 +22,30 @@
       "revId": "f9b5546c735bdb4100df9cf7f5d4979a6c47c39c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0e3e506_bec386c9",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1000078
+      },
+      "writtenOn": "2019-12-04T18:19:05Z",
+      "side": 1,
+      "message": "Yes, it\u0027s serious.\nWithout \"+0\" (except absolute address), the RAM_VECTORS block won\u0027t be allocated any space by linker, thus, next block overlapped on top of RAM_VECTORS.\nAny WRITE to next block would damage RAM vector table, causing system to crash.",
+      "parentUuid": "d62de811_d336fd02",
+      "range": {
+        "startLine": 425,
+        "startChar": 7,
+        "endLine": 425,
+        "endChar": 14
+      },
+      "revId": "f9b5546c735bdb4100df9cf7f5d4979a6c47c39c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
