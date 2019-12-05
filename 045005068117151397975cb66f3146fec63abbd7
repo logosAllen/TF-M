@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "737914c6_bedd700c",
+        "filename": "configs/ConfigCoreIPCTfmLevel2.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-12-05T07:22:30Z",
+      "side": 0,
+      "message": "I\u0027d suggest avoid modifying this configuration. There may be some limitations of CORE Test to run in IPC isolation level 2.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 21
+      },
+      "revId": "045005068117151397975cb66f3146fec63abbd7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
