@@ -70,6 +70,30 @@
       "revId": "f3ff8108a9d37f617bdd028ad7c50c1b2f443900",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c13189ba_bd113c2a",
+        "filename": "secure_fw/services/tfm_spm_db.inc.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-12-05T10:48:20Z",
+      "side": 1,
+      "message": "I think it can be done in this commit. I don\u0027t think it is needed to be put in a separate commit, as it is not that fundamental.",
+      "parentUuid": "fb1f3d63_d0169ad4",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 68
+      },
+      "revId": "f3ff8108a9d37f617bdd028ad7c50c1b2f443900",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
