@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ff36e80_103a6bc8",
+        "filename": "platform/ext/target/cypress/psoc64/plat_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-12-05T06:46:28Z",
+      "side": 1,
+      "message": "Cypress copyright?",
+      "range": {
+        "startLine": 2,
+        "startChar": 3,
+        "endLine": 2,
+        "endChar": 56
+      },
+      "revId": "7b5a0a2c14d3f417f86e7721c65e82abfb814271",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7df8b8f_7d3ffa27",
+        "filename": "platform/ext/target/cypress/psoc64/plat_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-12-05T06:46:28Z",
+      "side": 1,
+      "message": "Although stdint.h and stdbool.h may be already included in the header files below, I\u0027d suggest to explicitly list them here.",
+      "revId": "7b5a0a2c14d3f417f86e7721c65e82abfb814271",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "423ff497_79e3f79d",
+        "filename": "platform/ext/target/cypress/psoc64/plat_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-12-05T06:46:28Z",
+      "side": 1,
+      "message": "The coding style is different from that above.",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 78,
+        "endChar": 11
+      },
+      "revId": "7b5a0a2c14d3f417f86e7721c65e82abfb814271",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e9cf59f_fce7a61a",
+        "filename": "platform/ext/target/cypress/psoc64/plat_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-12-05T06:46:28Z",
+      "side": 1,
+      "message": "Please remove the commented code.",
+      "range": {
+        "startLine": 81,
+        "startChar": 12,
+        "endLine": 81,
+        "endChar": 82
+      },
+      "revId": "7b5a0a2c14d3f417f86e7721c65e82abfb814271",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f8ac99c_6190badf",
+        "filename": "platform/ext/target/cypress/psoc64/plat_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-12-05T06:46:28Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 120,
+        "startChar": 12,
+        "endLine": 120,
+        "endChar": 82
+      },
+      "revId": "7b5a0a2c14d3f417f86e7721c65e82abfb814271",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
