@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2dfba69a_2eaf1421",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-12-05T07:50:58Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "8adb894a_2b0fe336",
+      "range": {
+        "startLine": 117,
+        "startChar": 61,
+        "endLine": 117,
+        "endChar": 69
+      },
+      "revId": "6e974c622384fa7f460bbd212d8eaba031ac3d30",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7636780b_ca49cbdc",
         "filename": "platform/include/tfm_spm_hal.h",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-12-05T02:37:01Z",
       "side": 1,
       "message": "add the description for partition_idx in the upper function description:\n\\param[in] partition_idx",
+      "range": {
+        "startLine": 127,
+        "startChar": 17,
+        "endLine": 127,
+        "endChar": 40
+      },
+      "revId": "6e974c622384fa7f460bbd212d8eaba031ac3d30",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24158fb5_d84ec029",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-12-05T07:50:58Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "7636780b_ca49cbdc",
       "range": {
         "startLine": 127,
         "startChar": 17,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "57637e7b_10053b9e",
+        "filename": "secure_fw/core/include/tfm_platform_core_api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-12-05T07:50:58Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "1665c505_595386cd",
+      "range": {
+        "startLine": 27,
+        "startChar": 10,
+        "endLine": 27,
+        "endChar": 11
+      },
+      "revId": "6e974c622384fa7f460bbd212d8eaba031ac3d30",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c049bb0d_d74119d9",
         "filename": "secure_fw/core/include/tfm_platform_core_api.h",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2019-12-05T02:37:01Z",
       "side": 1,
       "message": "partition",
+      "range": {
+        "startLine": 31,
+        "startChar": 23,
+        "endLine": 31,
+        "endChar": 32
+      },
+      "revId": "6e974c622384fa7f460bbd212d8eaba031ac3d30",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "529e117f_878a2061",
+        "filename": "secure_fw/core/include/tfm_platform_core_api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-12-05T07:50:58Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "c049bb0d_d74119d9",
       "range": {
         "startLine": 31,
         "startChar": 23,
