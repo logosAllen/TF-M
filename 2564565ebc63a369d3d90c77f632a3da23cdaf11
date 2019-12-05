@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "1b2a2c73_a34d6854",
+        "filename": "platform/ext/target/cypress/psoc64/spm_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-12-05T06:51:25Z",
+      "side": 1,
+      "message": "Why we treat TIMER0_IRQ specially here?\nIf it is only for IRQ test in TF-M Core test, it may require #ifdef #endif to mark it as a special case.",
+      "range": {
+        "startLine": 339,
+        "startChar": 20,
+        "endLine": 339,
+        "endChar": 34
+      },
+      "revId": "2564565ebc63a369d3d90c77f632a3da23cdaf11",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "92ec6154_7204ea5d",
         "filename": "platform/ext/target/cypress/psoc64/spm_hal.c",
         "patchSetId": 1
