@@ -48,7 +48,6 @@ static uint8_t read_asset_data[SST_MAX_ASSET_SIZE] = {0};
 static void tfm_sst_test_1001(struct test_result_t *ret);
 static void tfm_sst_test_1002(struct test_result_t *ret);
 static void tfm_sst_test_1003(struct test_result_t *ret);
-static void tfm_sst_test_1004(struct test_result_t *ret);
 static void tfm_sst_test_1005(struct test_result_t *ret);
 static void tfm_sst_test_1006(struct test_result_t *ret);
 static void tfm_sst_test_1007(struct test_result_t *ret);
@@ -58,7 +57,6 @@ static void tfm_sst_test_1010(struct test_result_t *ret);
 static void tfm_sst_test_1011(struct test_result_t *ret);
 static void tfm_sst_test_1012(struct test_result_t *ret);
 static void tfm_sst_test_1013(struct test_result_t *ret);
-static void tfm_sst_test_1014(struct test_result_t *ret);
 static void tfm_sst_test_1015(struct test_result_t *ret);
 static void tfm_sst_test_1016(struct test_result_t *ret);
 static void tfm_sst_test_1017(struct test_result_t *ret);
@@ -82,8 +80,6 @@ static struct test_t psa_ps_ns_tests[] = {
      "Set interface with create flags"},
     {&tfm_sst_test_1003, "TFM_SST_TEST_1003",
      "Set interface with NULL data pointer"},
-    {&tfm_sst_test_1004, "TFM_SST_TEST_1004",
-     "Set interface with invalid data length (DEPRECATED)"},
     {&tfm_sst_test_1005, "TFM_SST_TEST_1005",
      "Set interface with write once UID"},
     {&tfm_sst_test_1006, "TFM_SST_TEST_1006",
@@ -102,8 +98,6 @@ static struct test_t psa_ps_ns_tests[] = {
      "Get info interface with valid UID"},
     {&tfm_sst_test_1013, "TFM_SST_TEST_1013",
      "Get info interface with invalid UIDs"},
-    {&tfm_sst_test_1014, "TFM_SST_TEST_1014",
-     "Get info interface with NULL info pointer (DEPRECATED)"},
     {&tfm_sst_test_1015, "TFM_SST_TEST_1015",
      "Remove interface with valid UID"},
     {&tfm_sst_test_1016, "TFM_SST_TEST_1016",
@@ -260,37 +254,6 @@ TFM_SST_NS_TEST(1003, "Thread_A")
         TEST_FAIL("Set should succeed with NULL data pointer and zero length");
         return;
     }
-
-    ret->val = TEST_PASSED;
-}
-
-/**
- * \brief Tests set function with:
- * - Data length longer than maximum permitted
- */
-TFM_SST_NS_TEST(1004, "Thread_A")
-{
-    /* A parameter with a buffer pointer where its data length is longer than
-     * maximum permitted, it is treated as a secure violation.
-     * TF-M framework will stop this transaction and not return from this
-     * request to NSPE.
-     */
-    TEST_LOG("This test is DEPRECATED and the test execution was SKIPPED\r\n");
-
-#if 0
-    psa_ps_status_t status;
-    const psa_ps_uid_t uid = TEST_UID_1;
-    const psa_ps_create_flags_t flags = PSA_PS_FLAG_NONE;
-    const uint32_t data_len = INVALID_DATA_LEN;
-    const uint8_t write_data[] = WRITE_DATA;
-
-    /* Set with data length longer than the maximum supported */
-    status = psa_ps_set(uid, data_len, write_data, flags);
-    if (status != PSA_PS_ERROR_INVALID_ARGUMENT) {
-        TEST_FAIL("Set should not succeed with invalid data length");
-        return;
-    }
-#endif
 
     ret->val = TEST_PASSED;
 }
@@ -762,49 +725,6 @@ TFM_SST_NS_TEST(1013, "Thread_A")
         TEST_FAIL("Flags should not have changed");
         return;
     }
-
-    ret->val = TEST_PASSED;
-}
-
-/**
- * \brief Tests get info function with:
- * - NULL info pointer
- */
-TFM_SST_NS_TEST(1014, "Thread_A")
-{
-    /* A parameter with a null pointer is treated as a secure violation.
-     * TF-M framework will stop this transaction and not return from this
-     * request to NSPE.
-     */
-    TEST_LOG("This test is DEPRECATED and the test execution was SKIPPED\r\n");
-
-#if 0
-    psa_ps_status_t status;
-    const psa_ps_uid_t uid = TEST_UID_3;
-    const psa_ps_create_flags_t flags = PSA_PS_FLAG_NONE;
-    const uint32_t data_len = WRITE_DATA_SIZE;
-    const uint8_t write_data[] = WRITE_DATA;
-
-    status = psa_ps_set(uid, data_len, write_data, flags);
-    if (status != PSA_PS_SUCCESS) {
-        TEST_FAIL("Set should not fail");
-        return;
-    }
-
-    /* Get info with NULL info pointer */
-    status = psa_ps_get_info(uid, NULL);
-    if (status != PSA_PS_ERROR_INVALID_ARGUMENT) {
-        TEST_FAIL("Get info should not succeed with NULL info pointer");
-        return;
-    }
-
-    /* Call remove to clean up storage for the next test */
-    status = psa_ps_remove(uid);
-    if (status != PSA_PS_SUCCESS) {
-        TEST_FAIL("Remove should not fail with valid UID");
-        return;
-    }
-#endif
 
     ret->val = TEST_PASSED;
 }
