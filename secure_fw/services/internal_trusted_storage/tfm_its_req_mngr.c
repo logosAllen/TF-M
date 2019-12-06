@@ -212,7 +212,7 @@ static psa_status_t tfm_its_set_ipc(const psa_msg_t *msg)
 
     data_length = msg->in_size[1];
     if (data_length > sizeof(asset_data)) {
-        return PSA_ERROR_INVALID_ARGUMENT;
+        return PSA_ERROR_INSUFFICIENT_STORAGE;
     }
 
     num = psa_read(msg->handle, 0, &uid, sizeof(uid));
