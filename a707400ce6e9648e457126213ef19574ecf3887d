@@ -22,6 +22,30 @@
       "revId": "a707400ce6e9648e457126213ef19574ecf3887d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a0bbab5_dfe39763",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-12-06T20:03:46Z",
+      "side": 1,
+      "message": "I believe it is in sync with the rest of the files in that directory, although it\u0027s hard to be certain. Looking at the \"git log\" for platform/ext/cmsis, there are only 4 commits:\n4. 1c266ae74bd93c2ef290e9aac0caecf92b06b93d Change file format from Windows to Linux\n3. 31a2d9612fb87bee54acbddb1a95d74a8847df7f Platform: Add gcc support\n2. 2e94d13c91be4cfac77f62a503e78ab446efe51e Platform: Add support for AN519 FPGA\n1. 20dab3952ee594c9f916c893a14bf8e534123e10 Platform: drivers and external components\n(4) just changed line endings. (3) just added cmsis_gcc.h. (2) just added core_cm23.h, so most of the files there are still from (1) which is dated Wed Nov 29 13:18:58 2017.\n\nLooking at the CMSIS git, the patch cited here is dated Fri Aug 4 14:02:53 2017, so that does seem like the correct version to be consistent with the other files.\n\nAs for Ronald\u0027s patch, there seems to be two possibilities:\n1. This patch goes in before that one. In this case, that patch should be altered to bring in newer version of these files before it is merged.\n2. That patch goes in before this one. In this case, this patch should be updated to bring in newer versions of these files before it is merged.\nThe other option would be for that patch to bring in newer versions of these file anyway, as we know that they will be needed. This could be done even if that patch goes in first, in which case this patch could be abandoned.\n\nIt\u0027s also worth noting that there may be dependent changes elsewhere.",
+      "parentUuid": "cc2963e5_1cb2457c",
+      "range": {
+        "startLine": 10,
+        "startChar": 19,
+        "endLine": 10,
+        "endChar": 28
+      },
+      "revId": "a707400ce6e9648e457126213ef19574ecf3887d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
