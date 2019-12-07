@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f54c5280_37aa569b",
+        "filename": "platform/ext/target/cypress/psoc64/security/sign.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000078
+      },
+      "writtenOn": "2019-12-07T00:41:46Z",
+      "side": 1,
+      "message": "description says \"-policy\", the code uses \"--policy\"\n(same as -s_hex \u0026 -ns_hex)",
+      "range": {
+        "startLine": 40,
+        "startChar": 28,
+        "endLine": 40,
+        "endChar": 36
+      },
+      "revId": "64cfe08323edc0e2de7448e9a797d749153d9453",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
