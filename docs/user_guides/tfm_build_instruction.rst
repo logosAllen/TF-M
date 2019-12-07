@@ -47,6 +47,11 @@ Build steps for the AN521 target platform:
     cmake ../ -G"Unix Makefiles" -DTARGET_PLATFORM=AN521 -DCOMPILER=ARMCLANG
     cmake --build ./ -- install
 
+Build steps for Cypress PSoC6 platforms:
+========================================
+Please see build steps in :doc:`Cypress PSoC64 platform specifics
+</platform/ext/target/cypress/psoc64/cypress_psoc64_spec>`
+
 Regression Tests for the AN521 target platform
 ==============================================
 *TF-M build regression tests on Linux*
@@ -212,6 +217,8 @@ line arguments:
             ``-DTARGET_PLATFORM=MUSCA_S1``
           - Cortex-M33 SSE-200 subsystem for MPS3 (AN524)
             ``-DTARGET_PLATFORM=AN524``
+          - Cypress PSoC64 platform
+            ``-DTARGET_PLATFORM=psoc64``
 
    * - -DCOMPILER=<compiler name>
      - Specifies the compiler toolchain
