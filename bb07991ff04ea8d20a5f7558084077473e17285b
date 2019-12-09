@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a978b997_b94e66b5",
+        "filename": "platform/ext/target/cypress/psoc64/security/sign.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-12-09T19:05:25Z",
+      "side": 1,
+      "message": "Did you consider using argparse instead? It generally gives better results with less code.",
+      "range": {
+        "startLine": 28,
+        "startChar": 21,
+        "endLine": 28,
+        "endChar": 34
+      },
+      "revId": "bb07991ff04ea8d20a5f7558084077473e17285b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "505e21d9_5e9d82c5",
+        "filename": "platform/ext/target/cypress/psoc64/security/sign.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-12-09T19:05:25Z",
+      "side": 1,
+      "message": "Convention is to create a function usage() to be called here and at line 30. That way you can be sure they\u0027re in sync.",
+      "range": {
+        "startLine": 34,
+        "startChar": 12,
+        "endLine": 34,
+        "endChar": 80
+      },
+      "revId": "bb07991ff04ea8d20a5f7558084077473e17285b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
