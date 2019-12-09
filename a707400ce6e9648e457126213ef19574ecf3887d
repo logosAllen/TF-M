@@ -46,6 +46,30 @@
       "revId": "a707400ce6e9648e457126213ef19574ecf3887d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a2dda94_90b74751",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-12-09T02:28:45Z",
+      "side": 1,
+      "message": "Yes. It is one of the issues. Additional CMSIS \"mpu_armv7.h\" is also necessary starting from tag 5.1.0 (the next tag after 5.0.1).\n\nI guess we can go forward as long as the version of CM0+/CM4 CMSIS files won\u0027t impact other files outside platform folder. Update them later if necessary.",
+      "parentUuid": "6a0bbab5_dfe39763",
+      "range": {
+        "startLine": 10,
+        "startChar": 19,
+        "endLine": 10,
+        "endChar": 28
+      },
+      "revId": "a707400ce6e9648e457126213ef19574ecf3887d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
