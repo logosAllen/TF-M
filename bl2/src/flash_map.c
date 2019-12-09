@@ -9,6 +9,7 @@
 #include "target.h"
 #include "bl2_util.h"
 #include "flash_map/flash_map.h"
+#include "flash_map_backend/flash_map_backend.h"
 #include "bootutil/bootutil_log.h"
 #include "Driver_Flash.h"
 

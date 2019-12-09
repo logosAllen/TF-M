@@ -11,8 +11,8 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <limits.h>
-#include "../ext/mcuboot/bootutil/include/bootutil/image.h"
-#include "../ext/mcuboot/include/flash_map/flash_map.h"
+#include "bootutil/image.h"
+#include "flash_map/flash_map.h"
 
 #ifdef __cplusplus
 extern "C" {
