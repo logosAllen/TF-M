@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "deab13f3_755fc255",
+        "filename": "platform/ext/psoc64.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-12-09T19:09:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "401e1d75_05836351",
+      "range": {
+        "startLine": 20,
+        "startChar": 16,
+        "endLine": 20,
+        "endChar": 26
+      },
+      "revId": "032c08f40c38663f4536f756e9837087e107bf69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89fcb618_c9894e3b",
         "filename": "platform/ext/psoc64.cmake",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-12-09T09:26:46Z",
       "side": 1,
       "message": "This seems to be contradiction with line 44, 2, 66-81. Is BL2 support planned to be added later?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 25
+      },
+      "revId": "032c08f40c38663f4536f756e9837087e107bf69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02dc3461_261e14be",
+        "filename": "platform/ext/psoc64.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-12-09T19:09:11Z",
+      "side": 1,
+      "message": "As things stand, BL2 can be built and does work.\nThe Cypress bootloader is a derivative of mcuboot, as is BL2. Unfortunately, the two are currently incompatible. Fortunately, both are working on upstreaming the changes to the mcuboot project, so at some point it should indeed be possible to remove this line.",
+      "parentUuid": "89fcb618_c9894e3b",
       "range": {
         "startLine": 23,
         "startChar": 0,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "225ae9d2_9493c5db",
+        "filename": "platform/ext/target/cypress/psoc64/dummy_crypto_keys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-12-09T19:09:11Z",
+      "side": 1,
+      "message": "It\u0027s identical to platform/ext/target/musca_s1/dummy_crypto_keys.c\nThe plan is to properly implement both HUK and attestation in future patches (at least some changes to the PDL are needed).",
+      "parentUuid": "9d3944b9_dfd92aa1",
+      "revId": "032c08f40c38663f4536f756e9837087e107bf69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b0102a62_13a6a5b4",
         "filename": "platform/ext/target/cypress/psoc64/security/sign.py",
         "patchSetId": 1
@@ -85,6 +151,30 @@
       "revId": "032c08f40c38663f4536f756e9837087e107bf69",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bb0e1da_fa93fb57",
+        "filename": "platform/ext/target/cypress/psoc64/security/sign.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-12-09T19:09:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b0102a62_13a6a5b4",
+      "range": {
+        "startLine": 28,
+        "startChar": 24,
+        "endLine": 28,
+        "endChar": 85
+      },
+      "revId": "032c08f40c38663f4536f756e9837087e107bf69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
