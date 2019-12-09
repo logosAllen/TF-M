@@ -10,9 +10,9 @@
 #include "tfm_boot_status.h"
 #include "target.h"
 #include "../ext/mcuboot/bootutil/src/bootutil_priv.h"
-#include "../ext/mcuboot/bootutil/include/bootutil/image.h"
-#include "../ext/mcuboot/bootutil/include/bootutil/sha256.h"
-#include "../ext/mcuboot/include/flash_map/flash_map.h"
+#include "bootutil/image.h"
+#include "bootutil/sha256.h"
+#include "flash_map/flash_map.h"
 #include <stdint.h>
 #include <string.h>
 #include <stdio.h>
