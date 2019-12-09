@@ -193,6 +193,30 @@
     },
     {
       "key": {
+        "uuid": "e346a48f_eb6d8423",
+        "filename": "platform/ext/cmsis/core_cm23.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2019-12-09T10:21:03Z",
+      "side": 1,
+      "message": "Ah, sorry, I missed that the Tag is present in the commit message. That should be fine, there is no need I think mentioning the SHA as well.\n\nConsidering the discussion above I\u0027m also in favour of not adding the comment mentioned in point 2. I think it is OK to point out in the commit message that the files are from the CMSIS repo. It feels incorrect to add the comment, as adding the comment is the thing that basically invalidates the statement in the comment (since there will be a difference between the CMSIS and TF-M copy of the file, which is the comment itself)",
+      "parentUuid": "ed5742fd_2c427cc0",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 3
+      },
+      "revId": "c110712ea8370b3be380ff8702295116a308d18c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8393b711_945a6f03",
         "filename": "platform/ext/cmsis/core_cm33.h",
         "patchSetId": 6
