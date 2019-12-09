@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "89fcb618_c9894e3b",
+        "filename": "platform/ext/psoc64.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-12-09T09:26:46Z",
+      "side": 1,
+      "message": "This seems to be contradiction with line 44, 2, 66-81. Is BL2 support planned to be added later?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 25
+      },
+      "revId": "032c08f40c38663f4536f756e9837087e107bf69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d3944b9_dfd92aa1",
         "filename": "platform/ext/target/cypress/psoc64/dummy_crypto_keys.c",
         "patchSetId": 1
