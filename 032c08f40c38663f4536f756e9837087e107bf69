@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d3944b9_dfd92aa1",
+        "filename": "platform/ext/target/cypress/psoc64/dummy_crypto_keys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-12-09T02:45:28Z",
+      "side": 1,
+      "message": "This file is out-of-date compared with those in other targets.\nThe problem is: this file is a dummy implementation as an example. But PSoC 64 has its own BL2 and root key.\n\nPSoC 64 can implement its own tfm_plat_get_huk_derived_key() and tfm_plat_get_initial_attest_key(), and drop this dummy one.\nAlternatively, PSoC 64 can still temporarily use this dummy one and its root key is just for BL2 verification.",
+      "revId": "032c08f40c38663f4536f756e9837087e107bf69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
