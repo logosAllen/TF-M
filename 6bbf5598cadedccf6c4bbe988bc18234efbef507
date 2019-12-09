@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "40c047b1_3f7ac636",
+        "filename": "docs/user_guides/tfm_build_instruction.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-12-09T17:48:19Z",
+      "side": 1,
+      "message": "Nope, missed this.",
+      "parentUuid": "b281933f_4ac23c1e",
+      "range": {
+        "startLine": 53,
+        "startChar": 35,
+        "endLine": 53,
+        "endChar": 36
+      },
+      "revId": "6bbf5598cadedccf6c4bbe988bc18234efbef507",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c946a864_1463d793",
         "filename": "platform/ext/target/cypress/psoc64/cypress_psoc64_spec.rst",
         "patchSetId": 2
@@ -59,6 +83,30 @@
       "writtenOn": "2019-12-09T09:33:38Z",
       "side": 1,
       "message": "If this is due to image size concern than MINSIZEREL build type might better.",
+      "range": {
+        "startLine": 113,
+        "startChar": 29,
+        "endLine": 113,
+        "endChar": 36
+      },
+      "revId": "6bbf5598cadedccf6c4bbe988bc18234efbef507",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e427943_91de9e3f",
+        "filename": "platform/ext/target/cypress/psoc64/cypress_psoc64_spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2019-12-09T17:48:19Z",
+      "side": 1,
+      "message": "No, this is not an attempt to solve an image size issue. Our take is that user should build Release version and switch to Debug only for debugging needs. Apparently MINSIZEREL is one step forward from Release in terms of size/speed optimization, we will have to test it thoroughly.",
+      "parentUuid": "c946a864_1463d793",
       "range": {
         "startLine": 113,
         "startChar": 29,
