@@ -16,6 +16,29 @@
       "revId": "032c08f40c38663f4536f756e9837087e107bf69",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0102a62_13a6a5b4",
+        "filename": "platform/ext/target/cypress/psoc64/security/sign.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-12-09T02:58:31Z",
+      "side": 1,
+      "message": "As Alamy pointed out on the feature branch, manual requires `-s_hex` but the code below requires `--s_hex` (double -).\nA quick fix would be necessary.",
+      "range": {
+        "startLine": 28,
+        "startChar": 24,
+        "endLine": 28,
+        "endChar": 85
+      },
+      "revId": "032c08f40c38663f4536f756e9837087e107bf69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
