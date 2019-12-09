@@ -15,7 +15,9 @@
 #include <errno.h>
 #include "target.h"
 #include "Driver_Flash.h"
+#include "sysflash/sysflash.h"
 #include "flash_map/flash_map.h"
+#include "flash_map_backend/flash_map_backend.h"
 #include "bootutil/bootutil_log.h"
 
 /* Flash device name must be specified by target */
