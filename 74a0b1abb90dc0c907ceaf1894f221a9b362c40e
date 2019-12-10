@@ -34,6 +34,24 @@
       "revId": "74a0b1abb90dc0c907ceaf1894f221a9b362c40e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c673e972_713bb2b5",
+        "filename": "test/framework/non_secure_suites.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-12-10T01:36:43Z",
+      "side": 0,
+      "message": "Hi Mate, could you provide more details thus we can confirm whether the limitation does be removed?\nIt is perfect that the test cases can pass in Isolation Level 2. But it is still necessary to make some analysis in theory in case any corner case.",
+      "parentUuid": "3873ec08_12f52278",
+      "revId": "74a0b1abb90dc0c907ceaf1894f221a9b362c40e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
