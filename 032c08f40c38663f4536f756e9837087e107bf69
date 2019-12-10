@@ -131,6 +131,24 @@
     },
     {
       "key": {
+        "uuid": "d95fd7f0_8cde9ad6",
+        "filename": "platform/ext/target/cypress/psoc64/dummy_crypto_keys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-12-10T02:01:26Z",
+      "side": 1,
+      "message": "Ah. Yes. I guess I read the file from Musca-B1, which does be different from others.\nBTW, I\u0027m working on https://developer.trustedfirmware.org/T539. Thus later I may also remove the dummy files under PSoC 64 and let PSoC 64 refer to the common ones under platform/ext/common/template.",
+      "parentUuid": "225ae9d2_9493c5db",
+      "revId": "032c08f40c38663f4536f756e9837087e107bf69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b0102a62_13a6a5b4",
         "filename": "platform/ext/target/cypress/psoc64/security/sign.py",
         "patchSetId": 1
