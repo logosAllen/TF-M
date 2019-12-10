@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41e4227e_f55c2791",
+        "filename": "platform/ext/target/musca_a/Native_Driver/gpio_cmsdk_drv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000213
+      },
+      "writtenOn": "2019-12-10T12:54:27Z",
+      "side": 1,
+      "message": "Is the licensing year right? Please check all newly added files.",
+      "revId": "1ac366bdb9bd1879bd15e14815b39d8431598778",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2af85656_d2098fb7",
+        "filename": "platform/ext/target/musca_a/Native_Driver/gpio_cmsdk_drv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000213
+      },
+      "writtenOn": "2019-12-10T12:54:27Z",
+      "side": 1,
+      "message": "Are there any tests required for this? Just connect to the service and disconnect at least?\nHow were these changes tested?",
+      "revId": "1ac366bdb9bd1879bd15e14815b39d8431598778",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
