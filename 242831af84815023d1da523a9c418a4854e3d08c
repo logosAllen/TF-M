@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2b35a865_8e0a5f5f",
+        "filename": "secure_fw/services/initial_attestation/attestation.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-10T08:57:20Z",
+      "side": 1,
+      "message": "All are used at least once - The only one that might be a candidate for removal is INIT_FAILED (called exactly once), but IMO it\u0027s worth keeping because having descriptive errors is useful.",
+      "parentUuid": "e4a986e5_00b29ace",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 21
+      },
+      "revId": "242831af84815023d1da523a9c418a4854e3d08c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18260bb4_fd505b79",
         "filename": "secure_fw/services/initial_attestation/attestation.h",
         "patchSetId": 10
@@ -36,6 +60,30 @@
       "writtenOn": "2019-12-09T10:03:59Z",
       "side": 1,
       "message": "Please merge these two to one single PSA_ATTEST_ERR_BUFFER_OVERFLOW",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 54
+      },
+      "revId": "242831af84815023d1da523a9c418a4854e3d08c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55391ee7_1f4b5b29",
+        "filename": "secure_fw/services/initial_attestation/attestation.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-10T08:57:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18260bb4_fd505b79",
       "range": {
         "startLine": 39,
         "startChar": 0,
