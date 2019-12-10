@@ -141,6 +141,30 @@
       "revId": "a707400ce6e9648e457126213ef19574ecf3887d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95703468_a8fdda00",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2019-12-10T09:06:41Z",
+      "side": 1,
+      "message": "ok thus if we merge https://review.trustedfirmware.org/#/c/trusted-firmware-m/+/2578/ (ready to be merged) before this patch it should be ok with you to rebase your patch stack on top of it and add the CMSIS headers of 5.6.0.\n\nPlease let us know if you are indeed ok with this scenario. Waiting for your reply to proceed on merging\nhttps://review.trustedfirmware.org/#/c/trusted-firmware-m/+/2578/ first.",
+      "parentUuid": "411708e4_d56df0ec",
+      "range": {
+        "startLine": 10,
+        "startChar": 19,
+        "endLine": 10,
+        "endChar": 28
+      },
+      "revId": "a707400ce6e9648e457126213ef19574ecf3887d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
