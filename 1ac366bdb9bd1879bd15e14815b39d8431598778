@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6190d005_903ca4a3",
+        "filename": "platform/ext/target/musca_a/Native_Driver/gpio_cmsdk_drv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000044
+      },
+      "writtenOn": "2019-12-10T14:47:47Z",
+      "side": 1,
+      "message": "This driver is already publicly available in the Musca A/B1 CMSIS packs, I just copied it here without any modification. So no changes are needed in the header.",
+      "parentUuid": "41e4227e_f55c2791",
+      "revId": "1ac366bdb9bd1879bd15e14815b39d8431598778",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2af85656_d2098fb7",
         "filename": "platform/ext/target/musca_a/Native_Driver/gpio_cmsdk_drv.h",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2019-12-10T12:54:27Z",
       "side": 1,
       "message": "Are there any tests required for this? Just connect to the service and disconnect at least?\nHow were these changes tested?",
+      "revId": "1ac366bdb9bd1879bd15e14815b39d8431598778",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27f94fd8_651357a7",
+        "filename": "platform/ext/target/musca_a/Native_Driver/gpio_cmsdk_drv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000044
+      },
+      "writtenOn": "2019-12-10T14:47:47Z",
+      "side": 1,
+      "message": "I created manual test code where each API was called from the secure and non-secure world, I blinked the LEDs, and read back GPIO values as well. I did this both Musca A and B1.\nCuurently TFM does not support platform specific tests so unfortunately I cannot add this test code to the regression test suite.",
+      "parentUuid": "2af85656_d2098fb7",
       "revId": "1ac366bdb9bd1879bd15e14815b39d8431598778",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
