@@ -151,6 +151,15 @@ psa_status_t tfm_psa_call(psa_handle_t handle, int32_t type,
     }
 
     /*
+     * Return PSA_ERROR_PROGRAMMER_ERROR immediately when encounter
+     * PROGREMMER_ERROR.
+     */
+    if(((struct tfm_conn_handle_t *)handle)->status ==
+                                              TFM_HANDLE_STATUS_CONNECT_ERROR) {
+        return PSA_ERROR_PROGRAMMER_ERROR;
+    }
+
+    /*
      * Read client invecs from the wrap input vector. It is a fatal error
      * if the memory reference for the wrap input vector is invalid or not
      * readable.
