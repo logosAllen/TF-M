@@ -284,8 +284,8 @@ Sign the images (sign.py overwrites unsigned files with signed ones):
 .. code-block:: bash
 
     ./platform/ext/target/cypress/psoc64/security/sign.py \
-      -p platform/ext/target/cypress/psoc64/security/policy_dual_stage_CM0p_CM4_debug_2M.json \
-      -d cy8cproto-064s2-sb \
+      -p platform/ext/target/cypress/psoc64/security/policy_multi_img_CM0p_CM4_debug_2M.json \
+      -d cy8ckit-064b0s2-4343w \
       -s <build folder>/tfm_s.hex \
       -n <build folder>/tfm_ns.hex
 
@@ -294,15 +294,15 @@ Note: each image can be signed individually, for example:
 .. code-block:: bash
 
     ./platform/ext/target/cypress/psoc64/security/sign.py \
-      -p platform/ext/target/cypress/psoc64/security/policy_dual_stage_CM0p_CM4_debug_2M.json \
-      -d cy8cproto-064s2-sb \
+      -p platform/ext/target/cypress/psoc64/security/policy_multi_img_CM0p_CM4_debug_2M.json \
+      -d cy8ckit-064b0s2-4343w \
       -n <build folder>/tfm_ns.hex
 
 .. code-block:: bash
 
     ./platform/ext/target/cypress/psoc64/security/sign.py \
-      -p platform/ext/target/cypress/psoc64/security/policy_dual_stage_CM0p_CM4_debug_2M.json \
-      -d cy8cproto-064s2-sb \
+      -p platform/ext/target/cypress/psoc64/security/policy_multi_img_CM0p_CM4_debug_2M.json \
+      -d cy8ckit-064b0s2-4343w \
       -s <build folder>/tfm_s.hex
 
 **********************
