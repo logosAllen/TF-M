@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19193550_a68a9103",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-12-10T02:58:12Z",
+      "side": 1,
+      "message": "help to check if your commit message is over 72 columns.",
+      "range": {
+        "startLine": 13,
+        "startChar": 72,
+        "endLine": 13,
+        "endChar": 78
+      },
+      "revId": "fb04a0190bae677ac48304499309f22dfa121b5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e00f91b0_28da2326",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-12-10T02:58:12Z",
+      "side": 1,
+      "message": "did we need to check whether uart_send_string() executes successfully, then we return ch, otherwise return an error ?",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 14
+      },
+      "revId": "fb04a0190bae677ac48304499309f22dfa121b5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "425c782b_3b9b51c6",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2019-12-10T02:58:12Z",
+      "side": 1,
+      "message": "same for this?",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 14
+      },
+      "revId": "fb04a0190bae677ac48304499309f22dfa121b5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
