@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8362fd5c_523dc9fb",
+        "filename": "platform/ext/psoc64.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-12-11T18:19:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "963c7cbd_2d87f3aa",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 91
+      },
+      "revId": "ae1cc92da9337be0fabbbb5b2666aedad2cfae5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c311e3cd_5a40bf74",
         "filename": "platform/ext/psoc64.cmake",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2019-12-11T05:23:35Z",
       "side": 1,
       "message": "Is it intended to test with real Flash?",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 21
+      },
+      "revId": "ae1cc92da9337be0fabbbb5b2666aedad2cfae5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba04c0ed_f6b3aa0f",
+        "filename": "platform/ext/psoc64.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-12-11T18:19:01Z",
+      "side": 1,
+      "message": "Hmmm. This is consistent with the four MPS cmake files, but the Musca ones don\u0027t include it. It\u0027s not clear to me why that is.\nWe have tested it with and without this setting.",
+      "parentUuid": "c311e3cd_5a40bf74",
       "range": {
         "startLine": 227,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ca6b59a5_9a86b725",
+        "filename": "platform/ext/psoc64.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-12-11T18:19:01Z",
+      "side": 1,
+      "message": "ITS and SST both have very similar settings, but they are separate and could be different to one another.",
+      "parentUuid": "47d01c0e_f83d7bdc",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 21
+      },
+      "revId": "ae1cc92da9337be0fabbbb5b2666aedad2cfae5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "468a889e_86a8be10",
         "filename": "platform/ext/psoc64.cmake",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "ae1cc92da9337be0fabbbb5b2666aedad2cfae5d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "318fbc46_45463e4e",
+        "filename": "platform/ext/psoc64.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-12-11T18:19:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "468a889e_86a8be10",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 244,
+        "endChar": 7
+      },
+      "revId": "ae1cc92da9337be0fabbbb5b2666aedad2cfae5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
