@@ -8,6 +8,7 @@
 #include "psa/client.h"
 #include "tfm_internal.h"
 #include "tfm_nspm.h"
+#include "tfm_rpc.h"
 #include "tfm_spe_mailbox.h"
 #include "tfm_utils.h"
 #include "log/tfm_assert.h"
@@ -60,7 +61,5 @@ void tfm_psa_ipc_request_handler(const uint32_t svc_args[])
 
 const void *tfm_nspm_get_nspe_client_data(int32_t client_id)
 {
-    (void)client_id;
-
-    return NULL;
+    return tfm_rpc_get_nspe_client_data(client_id);
 }
