@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "faa0b10b_2952ce52",
+        "filename": "lib/ext/cryptocell-312-runtime/host/src/tests/integration_cc3x/dmpu_integration_test/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-12-11T16:18:00Z",
+      "side": 1,
+      "message": "Makefile.defs will convert HOST_PROJ_ROOT to absolute path, so no $(PWD) nor $(shell pwd) shall be here.\nOn the other hand some makefiles do use these and to be consistent we shall remove these everywhere.\n\nAnother angle of the same topic: our build does not use all Makefiles (most likely only host/src/makefile and host/src/cc3x_lib/makefile). It might be debatable if we shall change the other files or not.\n\nAnd even further, we shall consider replacing this stuff with a cmake file, which is only able to do the build as we need. Just to eliminate any portability issues. The current solution went a long way to get working, but I am sure some disaster is still ahead.",
+      "parentUuid": "31f9b74f_1848d83b",
+      "range": {
+        "startLine": 8,
+        "startChar": 18,
+        "endLine": 8,
+        "endChar": 29
+      },
+      "revId": "1c291473e8d4911362791e5fe36c9278c1a4a574",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24bbe119_d90fd6ad",
         "filename": "lib/ext/cryptocell-312-runtime/host/src/tests/integration_cc3x/runtime_integration_test/Makefile",
         "patchSetId": 1
@@ -117,6 +141,30 @@
     },
     {
       "key": {
+        "uuid": "7d94f456_77fd81ff",
+        "filename": "platform/ext/common/cc312/BuildCC312.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-12-11T16:18:00Z",
+      "side": 1,
+      "message": "Well yes. To be consistent with existing patterns (i.e. CMAKE_MAKE_COMMAND) this shall be named CMAKE_UNAME_COMMAND.",
+      "parentUuid": "cec6a3b2_86a254aa",
+      "range": {
+        "startLine": 17,
+        "startChar": 15,
+        "endLine": 17,
+        "endChar": 26
+      },
+      "revId": "1c291473e8d4911362791e5fe36c9278c1a4a574",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6171174_84828a3c",
         "filename": "platform/ext/common/cc312/BuildCC312.cmake",
         "patchSetId": 1
@@ -133,6 +181,53 @@
         "startChar": 7,
         "endLine": 23,
         "endChar": 16
+      },
+      "revId": "1c291473e8d4911362791e5fe36c9278c1a4a574",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4fd6683b_e1c58544",
+        "filename": "platform/ext/common/cc312/BuildCC312.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-12-11T16:18:00Z",
+      "side": 1,
+      "message": "FYI: in cmake all variables are global from the current directory down (so variable is visible from this directory and any sub-directory). The only exception are functions which have their own scope. At some places we use functions just to stop namespace pollution.\nThe directory based visibility may get tricky as the top level CMakeLists.txt and each add_subdirectory() call does start a scope. A file designed for inclusion (i.e. include(\u003cfile\u003e)) has no clue what scope it will pollute.\n\nFor the current patch, there is no issue though even if the implementation is not 100% safe. We will not include this file from multiple places.",
+      "parentUuid": "a6171174_84828a3c",
+      "range": {
+        "startLine": 23,
+        "startChar": 7,
+        "endLine": 23,
+        "endChar": 16
+      },
+      "revId": "1c291473e8d4911362791e5fe36c9278c1a4a574",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86b492b8_0745072b",
+        "filename": "platform/ext/common/cc312/BuildCC312.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-12-11T16:18:00Z",
+      "side": 1,
+      "message": "find_executable() will save the variable to the cache so this actually will have no effect.",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 20
       },
       "revId": "1c291473e8d4911362791e5fe36c9278c1a4a574",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
