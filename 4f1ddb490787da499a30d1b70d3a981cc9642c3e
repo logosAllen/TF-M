@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88085073_ad6edd40",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-12-11T07:02:54Z",
+      "side": 1,
+      "message": "As far as I can see the processing this patch implements could be done at a single place. If this is true, please move the whole manifest related processing to a single file called TfmManifest.cmake\nThen include this file from secure_fw/CMakeLists.txt.",
+      "revId": "4f1ddb490787da499a30d1b70d3a981cc9642c3e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f752e144_ec944e62",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-12-11T07:02:54Z",
+      "side": 1,
+      "message": "Would it be possible to use a single option for this? For example if TFM_MANIFEST is not set, we use \"append\" mode.",
+      "range": {
+        "startLine": 13,
+        "startChar": 12,
+        "endLine": 13,
+        "endChar": 56
+      },
+      "revId": "4f1ddb490787da499a30d1b70d3a981cc9642c3e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "62b4900d_21cafb9e",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-12-11T07:02:54Z",
+      "side": 1,
+      "message": "For this it could be also possible to use a single option.",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 56
+      },
+      "revId": "4f1ddb490787da499a30d1b70d3a981cc9642c3e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "860a2802_bac2a51f",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-12-11T07:02:54Z",
+      "side": 1,
+      "message": "Since mode \"absolute\" is being used, is this really needed? Can you please check the documentation?\nIf it is not needed, please fix the other gat_filename_component() calls too in this file.",
+      "range": {
+        "startLine": 26,
+        "startChar": 63,
+        "endLine": 26,
+        "endChar": 99
+      },
+      "revId": "4f1ddb490787da499a30d1b70d3a981cc9642c3e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5ea2e247_17a7e0a5",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-12-11T07:02:54Z",
+      "side": 1,
+      "message": "Why was this default value moved from commonconfig.cmake here?",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 46
+      },
+      "revId": "4f1ddb490787da499a30d1b70d3a981cc9642c3e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bee0d0df_e7f626b4",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-12-11T07:02:54Z",
+      "side": 1,
+      "message": "I am wondering why this is not done build time (when make invokes the C compiler). Can you please explain?",
+      "revId": "4f1ddb490787da499a30d1b70d3a981cc9642c3e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "778230f9_04bf2a66",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-12-11T07:02:54Z",
+      "side": 1,
+      "message": "Before running python, please ask cmake to find it like we do here: https://git.trustedfirmware.org/trusted-firmware-m.git/tree/bl2/ext/mcuboot/MCUBoot.cmake?id\u003d4f1ddb490787da499a30d1b70d3a981cc9642c3e#n41",
+      "range": {
+        "startLine": 46,
+        "startChar": 25,
+        "endLine": 46,
+        "endChar": 32
+      },
+      "revId": "4f1ddb490787da499a30d1b70d3a981cc9642c3e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
