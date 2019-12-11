@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67bf0b82_9135e7a4",
+        "filename": "test/TestConfig.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-12-11T07:21:46Z",
+      "side": 1,
+      "message": "The file is called \"TestCofig\". Setting values here seems conflict with the naming. These lines should be in CommonConfig.cmake.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 45
+      },
+      "revId": "64d9db71f1a5062c97efc69f384ddaf110bff06e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d883cb48_f84acb74",
+        "filename": "test/TestConfig.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-12-11T07:21:46Z",
+      "side": 1,
+      "message": "Is it really needed to set the property or would it be possible to use embedded_set_target_defines()?",
+      "revId": "64d9db71f1a5062c97efc69f384ddaf110bff06e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
