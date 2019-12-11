@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31146f78_c2e46674",
+        "filename": "test/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-12-11T07:15:01Z",
+      "side": 1,
+      "message": "This will override any setting in the CACHE. As values passed from the command line with -D become cache entries, these will get overridden to.\nI suggest writing these values to the CACHE. If already there (i.e. passed from command line) cmake will ignore the write. This setting the value from the command line becomes possible.\n\nCheck the \"option()\" command of cmake here: https://cmake.org/cmake/help/v3.14/command/option.html?highlight\u003doption",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 45
+      },
+      "revId": "40a7f119537301bc20380486596d321ecc8b0880",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "980a9ae2_37c51298",
+        "filename": "test/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-12-11T07:15:01Z",
+      "side": 1,
+      "message": "This could be simply written as:\nif (ENABLE_SECURE_STORAGE)\n\nFrom cmake manual:\n\"if(\u003cvariable|string\u003e)\n    True if given a variable that is defined to a value that is not a false constant. False otherwise. (Note macro arguments are not variables.)\"\n\nSo if variable is not defined, it evaluates to false.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 88
+      },
+      "revId": "40a7f119537301bc20380486596d321ecc8b0880",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "084d533c_c9e9afa2",
+        "filename": "test/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-12-11T07:15:01Z",
+      "side": 1,
+      "message": "The way you do this will have an effect on any target defined in this directory or any sub-directories. Is this needed?\nIf not, please use embedded_set_target_compile_defines() instead.",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 23
+      },
+      "revId": "40a7f119537301bc20380486596d321ecc8b0880",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
