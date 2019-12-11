@@ -117,3 +117,10 @@ void configure_ns_code(void)
      */
     ns_entry = (nsfptr_t) cmse_nsfptr_create(entry_ptr);
 }
+
+const void *tfm_nspm_get_nspe_client_data(int32_t client_id)
+{
+    (void)client_id;
+
+    return NULL;
+}

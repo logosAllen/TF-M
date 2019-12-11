@@ -708,7 +708,7 @@ static void tfm_svcall_psa_reply(uint32_t *args)
                                                          TFM_HANDLE_STATUS_IDLE;
 
     if (is_tfm_rpc_msg(msg)) {
-        tfm_rpc_client_call_reply(NULL, ret);
+        tfm_rpc_client_call_reply(msg->caller_data, ret);
     } else {
         tfm_event_wake(&msg->ack_evnt, ret);
     }
