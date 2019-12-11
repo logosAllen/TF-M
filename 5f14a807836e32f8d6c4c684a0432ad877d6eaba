@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "260888c2_9c988c99",
+        "filename": "platform/ext/target/cypress/psoc64/plat_test.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-12-11T19:25:10Z",
+      "side": 1,
+      "message": "Please sort includes alphabetically, to minimise conflict between future patches",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 30
+      },
+      "revId": "5f14a807836e32f8d6c4c684a0432ad877d6eaba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
