@@ -57,3 +57,10 @@ void tfm_psa_ipc_request_handler(const uint32_t svc_args[])
     /* Should not receive any request from ns-callable in multi-core topology */
     tfm_core_panic();
 }
+
+const void *tfm_nspm_get_nspe_client_data(int32_t client_id)
+{
+    (void)client_id;
+
+    return NULL;
+}

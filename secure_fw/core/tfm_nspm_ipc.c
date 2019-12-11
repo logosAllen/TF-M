@@ -131,3 +131,10 @@ void configure_ns_code(void)
 
     __TZ_set_MSP_NS(ns_msp);
 }
+
+const void *tfm_nspm_get_nspe_client_data(int32_t client_id)
+{
+    (void)client_id;
+
+    return NULL;
+}
