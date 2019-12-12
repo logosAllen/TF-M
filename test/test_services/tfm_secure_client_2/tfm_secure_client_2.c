@@ -5,6 +5,9 @@
  *
  */
 
+#include "tfm_secure_client_2_api.h"
+#include "psa/internal_trusted_storage.h"
+
 #ifdef TFM_PSA_API
 #include "psa/service.h"
 #include "psa_manifest/tfm_secure_client_2.h"
@@ -12,9 +15,24 @@
 #include "psa/client.h"
 #endif
 
+/* UID to test partition access control */
+#define TEST_UID_ACCESS_CONTROL 42U
+
+static psa_status_t tfm_secure_client_2_test_its_access_control(void)
+{
+    size_t p_data_length;
+    uint8_t data[1];
+
+    /* Attempt to get one byte from the UID and return the resulting status */
+    return psa_its_get(TEST_UID_ACCESS_CONTROL, 0, sizeof(data), data,
+                       &p_data_length);
+}
+
 static psa_status_t tfm_secure_client_2_dispatch(int32_t id)
 {
     switch (id) {
+    case TFM_SECURE_CLIENT_2_TEST_ITS_ACCESS_CONTROL:
+        return tfm_secure_client_2_test_its_access_control();
     default:
         return PSA_ERROR_PROGRAMMER_ERROR;
     }
