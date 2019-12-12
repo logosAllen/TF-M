@@ -68,6 +68,13 @@ elseif (TFM_PARTITION_TEST_SST)
 		"${CORE_TEST_DIR}/tfm_sst_test_service/tfm_sst_test_service_api.c")
 endif()
 
+if (NOT DEFINED TFM_PARTITION_TEST_ITS)
+	message(FATAL_ERROR "Incomplete build configuration: TFM_PARTITION_TEST_ITS is undefined.")
+elseif (TFM_PARTITION_TEST_ITS)
+	list(APPEND ALL_SRC_C_S "${CORE_TEST_DIR}/tfm_its_test_service/tfm_its_test_service.c"
+		"${CORE_TEST_DIR}/tfm_its_test_service/tfm_its_test_service_api.c")
+endif()
+
 embedded_include_directories(PATH ${TFM_ROOT_DIR} ABSOLUTE)
 embedded_include_directories(PATH ${TFM_ROOT_DIR}/interface/include ABSOLUTE)
 embedded_include_directories(PATH ${TFM_ROOT_DIR}/platform/include ABSOLUTE)

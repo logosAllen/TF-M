@@ -149,6 +149,17 @@
       "version_major": 0,
       "version_minor": 1,
       "pid": 268
+    },
+    {
+      "name": "TF-M ITS Test Service",
+      "short_name": "TFM_SP_ITS_TEST",
+      "manifest": "test/test_services/tfm_its_test_service/tfm_its_test_service.yaml",
+      "tfm_extensions": true,
+      "tfm_partition_ipc": true,
+      "conditional": "TFM_PARTITION_TEST_ITS",
+      "version_major": 0,
+      "version_minor": 1,
+      "pid": 269
     }
   ]
 }
