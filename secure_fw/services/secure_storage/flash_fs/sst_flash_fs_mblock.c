@@ -1040,7 +1040,7 @@ psa_ps_status_t sst_flash_fs_mblock_reset_metablock(void)
      */
     block_meta.data_start = 0;
     block_meta.free_size = SST_BLOCK_SIZE;
-    for (i = SST_INIT_DBLOCK_START; i < SST_NUM_DEDICATED_DBLOCKS; i++) {
+    for (i = SST_INIT_DBLOCK_START; i < SST_TOTAL_NUM_OF_BLOCKS; i++) {
         /* If a flash error is detected, the code erases the rest
          * of the blocks anyway to remove all data stored in them.
          */
