@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3ed9e6ce_a27d5ea5",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-12T08:10:14Z",
+      "side": 1,
+      "message": "I\u0027ll try that.",
+      "parentUuid": "88085073_ad6edd40",
+      "revId": "4f1ddb490787da499a30d1b70d3a981cc9642c3e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f752e144_ec944e62",
         "filename": "CMakeLists.txt",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2019-12-11T07:02:54Z",
       "side": 1,
       "message": "Would it be possible to use a single option for this? For example if TFM_MANIFEST is not set, we use \"append\" mode.",
+      "range": {
+        "startLine": 13,
+        "startChar": 12,
+        "endLine": 13,
+        "endChar": 56
+      },
+      "revId": "4f1ddb490787da499a30d1b70d3a981cc9642c3e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8860c24_f45e16b5",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-12T08:10:14Z",
+      "side": 1,
+      "message": "I don\u0027t think so, because actually there are three options:\n1. use the specified manifest by -DTFM_MANIFEST xxx\n2. append the specified manifest to the default one by -DTFM_MANIFEST_APPEND\n3. use the default on by doing nothing the command line.",
+      "parentUuid": "f752e144_ec944e62",
       "range": {
         "startLine": 13,
         "startChar": 12,
@@ -88,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "9e84e63c_eabd0ce7",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-12T08:10:14Z",
+      "side": 1,
+      "message": "Yes, it\u0027s needed.\nBecause we are expecting a relative path(or absolute path) to where the cmake command is invoked, which is the default CMAKE_CURRENT_BINARY_DIR.\nIf no base dir is specified, by default the CMAKE_CURRENT_SOURCE_DIR is used which is different from CMAKE_CURRENT_BINARY_DIR.",
+      "parentUuid": "860a2802_bac2a51f",
+      "range": {
+        "startLine": 26,
+        "startChar": 63,
+        "endLine": 26,
+        "endChar": 99
+      },
+      "revId": "4f1ddb490787da499a30d1b70d3a981cc9642c3e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ea2e247_17a7e0a5",
         "filename": "CMakeLists.txt",
         "patchSetId": 1
@@ -99,6 +165,30 @@
       "writtenOn": "2019-12-11T07:02:54Z",
       "side": 1,
       "message": "Why was this default value moved from commonconfig.cmake here?",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 46
+      },
+      "revId": "4f1ddb490787da499a30d1b70d3a981cc9642c3e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a989918_c5a4eb68",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-12T08:10:14Z",
+      "side": 1,
+      "message": "It\u0027s kind of readability and maintenance.\nImaging here is the \"if (DEFINED TFM_GEN_DIR)\"  and there is the \"if (NOT DEFINED TFM_GEN_DIR)\" in another file, it\u0027s not good for both readability and maintenance.",
+      "parentUuid": "5ea2e247_17a7e0a5",
       "range": {
         "startLine": 29,
         "startChar": 4,
@@ -128,6 +218,24 @@
     },
     {
       "key": {
+        "uuid": "2c19d58c_0b83809c",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-12T08:10:14Z",
+      "side": 1,
+      "message": "Well, this aligns with the current build procedure.\nThe files are already there in source control even before cmake was called.\nSo why does it matter, the timing of generating files?",
+      "parentUuid": "bee0d0df_e7f626b4",
+      "revId": "4f1ddb490787da499a30d1b70d3a981cc9642c3e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "778230f9_04bf2a66",
         "filename": "secure_fw/CMakeLists.txt",
         "patchSetId": 1
@@ -148,6 +256,30 @@
       "revId": "4f1ddb490787da499a30d1b70d3a981cc9642c3e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54bc1afa_88b3b595",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-12T08:10:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "778230f9_04bf2a66",
+      "range": {
+        "startLine": 46,
+        "startChar": 25,
+        "endLine": 46,
+        "endChar": 32
+      },
+      "revId": "4f1ddb490787da499a30d1b70d3a981cc9642c3e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
