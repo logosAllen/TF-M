@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6ecbbbf5_7bd9c720",
+        "filename": "test/TestConfig.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-12T07:04:58Z",
+      "side": 1,
+      "message": "These settings are actually are \"configs\". This is selecting test suites.\nMaybe using \"option\" would make more sense. Otherwise what\u0027s your suggestions of the file name?\nAnd yes these could go to CommonConfig.cmake. Actually CommonConfig has included it. I put them into a separate file to provide more readabilities.",
+      "parentUuid": "67bf0b82_9135e7a4",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 45
+      },
+      "revId": "64d9db71f1a5062c97efc69f384ddaf110bff06e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d883cb48_f84acb74",
         "filename": "test/TestConfig.cmake",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2019-12-11T07:21:46Z",
       "side": 1,
       "message": "Is it really needed to set the property or would it be possible to use embedded_set_target_defines()?",
+      "revId": "64d9db71f1a5062c97efc69f384ddaf110bff06e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "300b440b_c22c9e04",
+        "filename": "test/TestConfig.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-12T07:04:58Z",
+      "side": 1,
+      "message": "See the reply for the previous patch:\nhttps://review.trustedfirmware.org/c/trusted-firmware-m/+/2735/1/test/CMakeLists.txt",
+      "parentUuid": "d883cb48_f84acb74",
       "revId": "64d9db71f1a5062c97efc69f384ddaf110bff06e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
