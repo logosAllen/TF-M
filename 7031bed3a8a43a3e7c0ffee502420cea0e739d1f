@@ -45,6 +45,30 @@
       "revId": "7031bed3a8a43a3e7c0ffee502420cea0e739d1f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0bb797c_9f583db0",
+        "filename": "platform/ext/target/cypress/psoc64/Native_Driver/include/cy_wdt.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000078
+      },
+      "writtenOn": "2019-12-12T23:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "467f6ad8_87f7e4dd",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 15
+      },
+      "revId": "7031bed3a8a43a3e7c0ffee502420cea0e739d1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
