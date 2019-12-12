@@ -14,6 +14,8 @@
 extern "C" {
 #endif
 
+#define TFM_SECURE_CLIENT_2_TEST_ITS_ACCESS_CONTROL 1001
+
 /**
  * \brief Calls the test function with the supplied ID within the execution
  *        context of the Secure Client 2 partition and returns the resulting
