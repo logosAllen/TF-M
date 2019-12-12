@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "af372d2c_a9cdd2cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-12-12T15:18:18Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "93108af0_8ab934bb",
+      "range": {
+        "startLine": 24,
+        "startChar": 26,
+        "endLine": 24,
+        "endChar": 32
+      },
+      "revId": "1c291473e8d4911362791e5fe36c9278c1a4a574",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e63d4d8_c80b4ff8",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-12-11T13:50:21Z",
       "side": 1,
       "message": "shell",
+      "range": {
+        "startLine": 33,
+        "startChar": 13,
+        "endLine": 33,
+        "endChar": 18
+      },
+      "revId": "1c291473e8d4911362791e5fe36c9278c1a4a574",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c4921ae_f242052f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-12-12T15:18:18Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "4e63d4d8_c80b4ff8",
       "range": {
         "startLine": 33,
         "startChar": 13,
@@ -165,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "1edbff01_9bde48fe",
+        "filename": "platform/ext/common/cc312/BuildCC312.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-12-12T15:18:18Z",
+      "side": 1,
+      "message": "Renamed.",
+      "parentUuid": "7d94f456_77fd81ff",
+      "range": {
+        "startLine": 17,
+        "startChar": 15,
+        "endLine": 17,
+        "endChar": 26
+      },
+      "revId": "1c291473e8d4911362791e5fe36c9278c1a4a574",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6171174_84828a3c",
         "filename": "platform/ext/common/cc312/BuildCC312.cmake",
         "patchSetId": 1
@@ -246,6 +318,30 @@
       "writtenOn": "2019-12-11T13:50:21Z",
       "side": 1,
       "message": "CC312_BUILD_DIR? Doesn\u0027t matter which we end up with but it should be consistent.",
+      "range": {
+        "startLine": 148,
+        "startChar": 7,
+        "endLine": 148,
+        "endChar": 52
+      },
+      "revId": "1c291473e8d4911362791e5fe36c9278c1a4a574",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1318e192_7a965e8c",
+        "filename": "platform/ext/common/cc312/BuildCC312.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-12-12T15:18:18Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "bd44ec36_16df5262",
       "range": {
         "startLine": 148,
         "startChar": 7,
