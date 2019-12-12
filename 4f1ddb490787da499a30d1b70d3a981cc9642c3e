@@ -84,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "169ef1c7_8d559d32",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-12-12T12:53:21Z",
+      "side": 1,
+      "message": "Ok, thanks for the info.",
+      "parentUuid": "e8860c24_f45e16b5",
+      "range": {
+        "startLine": 13,
+        "startChar": 12,
+        "endLine": 13,
+        "endChar": 56
+      },
+      "revId": "4f1ddb490787da499a30d1b70d3a981cc9642c3e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62b4900d_21cafb9e",
         "filename": "CMakeLists.txt",
         "patchSetId": 1
@@ -154,6 +178,30 @@
     },
     {
       "key": {
+        "uuid": "2b4ba030_d47b31df",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-12-12T12:53:21Z",
+      "side": 1,
+      "message": "Ahh, I see now. Thanks!",
+      "parentUuid": "9e84e63c_eabd0ce7",
+      "range": {
+        "startLine": 26,
+        "startChar": 63,
+        "endLine": 26,
+        "endChar": 99
+      },
+      "revId": "4f1ddb490787da499a30d1b70d3a981cc9642c3e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ea2e247_17a7e0a5",
         "filename": "CMakeLists.txt",
         "patchSetId": 1
@@ -201,6 +249,30 @@
     },
     {
       "key": {
+        "uuid": "f2a733de_5e00d695",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-12-12T12:53:21Z",
+      "side": 1,
+      "message": "Yes, but now you if the user want\u0027s to configure tf-m, we has to go to multiple files. This is an option designed to be edited by the user. It is easier for the user if all these options are at a single place. CMakeLists.txt files shall only contain variables needed for the build-system to work, or \"developer options\". These are kind of \"to be tampered with only by experts who know what they do\".\nLooking it from a different perspective TFM_GEN_DIR is an input to the build system, for which the handling is implemented here. So this is global config independent of the build kind (default, regression, etc...) and thus shall go to commonconfig.cmake. At least this was the original policy.",
+      "parentUuid": "2a989918_c5a4eb68",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 46
+      },
+      "revId": "4f1ddb490787da499a30d1b70d3a981cc9642c3e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bee0d0df_e7f626b4",
         "filename": "secure_fw/CMakeLists.txt",
         "patchSetId": 1
@@ -230,6 +302,24 @@
       "side": 1,
       "message": "Well, this aligns with the current build procedure.\nThe files are already there in source control even before cmake was called.\nSo why does it matter, the timing of generating files?",
       "parentUuid": "bee0d0df_e7f626b4",
+      "revId": "4f1ddb490787da499a30d1b70d3a981cc9642c3e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c10cb66_56dbb93d",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-12-12T12:53:21Z",
+      "side": 1,
+      "message": "If these are generated configuration time, any manifest file change will require a clean build (rm -rf build). If a target does the same, then manifest modification will be reflected in the build output.\nIn general, is the cmake scripts do not use the generated stuff, it is better to do the processing build time.",
+      "parentUuid": "2c19d58c_0b83809c",
       "revId": "4f1ddb490787da499a30d1b70d3a981cc9642c3e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
