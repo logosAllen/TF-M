@@ -23,6 +23,7 @@
 #include "test/test_services/tfm_ipc_client/psa_manifest/tfm_ipc_client_partition.h"
 #include "test/test_services/tfm_irq_test_service_1/psa_manifest/tfm_irq_test_service_1.h"
 #include "test/test_services/tfm_sst_test_service/psa_manifest/tfm_sst_test_service.h"
+#include "test/test_services/tfm_its_test_service/psa_manifest/tfm_its_test_service.h"
 
 const struct tfm_spm_service_db_t service_db[] =
 {
@@ -480,6 +481,19 @@ const struct tfm_spm_service_db_t service_db[] =
     },
 #endif /* TFM_PARTITION_TEST_SST */
 
+#ifdef TFM_PARTITION_TEST_ITS
+    /******** TFM_SP_ITS_TEST ********/
+    {
+        .name = "TFM_ITS_TEST",
+        .partition_id = TFM_SP_ITS_TEST,
+        .signal = TFM_ITS_TEST_SIGNAL,
+        .sid = 0x0000F0E0,
+        .non_secure_client = false,
+        .version = 1,
+        .version_policy = TFM_VERSION_POLICY_STRICT
+    },
+#endif /* TFM_PARTITION_TEST_ITS */
+
 };
 
 /**************************************************************************/
@@ -848,6 +862,17 @@ struct tfm_spm_service_t service[] =
         .list = {0},
     },
 #endif /* TFM_PARTITION_TEST_SST */
+
+#ifdef TFM_PARTITION_TEST_ITS
+    /******** TFM_SP_ITS_TEST ********/
+    {
+        .service_db = NULL,
+        .partition = NULL,
+        .handle_list = {0},
+        .msg_queue = {0},
+        .list = {0},
+    },
+#endif /* TFM_PARTITION_TEST_ITS */
 
 };
 

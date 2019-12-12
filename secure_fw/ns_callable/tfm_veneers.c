@@ -131,6 +131,11 @@ psa_status_t spm_irq_test_1_execute_test_scenario(psa_invec *, size_t, psa_outve
 psa_status_t tfm_sst_test_prepare(psa_invec *, size_t, psa_outvec *, size_t);
 #endif /* TFM_PARTITION_TEST_SST */
 
+#ifdef TFM_PARTITION_TEST_ITS
+/******** TFM_SP_ITS_TEST ********/
+psa_status_t tfm_its_test_its_get(psa_invec *, size_t, psa_outvec *, size_t);
+#endif /* TFM_PARTITION_TEST_ITS */
+
 
 #define TFM_VENEER_FUNCTION(partition_name, sfn_name) \
     __tfm_secure_gateway_attributes__ \
@@ -264,4 +269,9 @@ TFM_VENEER_FUNCTION(TFM_IRQ_TEST_1, spm_irq_test_1_execute_test_scenario)
 /******** TFM_SP_SST_TEST ********/
 TFM_VENEER_FUNCTION(TFM_SP_SST_TEST, tfm_sst_test_prepare)
 #endif /* TFM_PARTITION_TEST_SST */
+
+#ifdef TFM_PARTITION_TEST_ITS
+/******** TFM_SP_ITS_TEST ********/
+TFM_VENEER_FUNCTION(TFM_SP_ITS_TEST, tfm_its_test_its_get)
+#endif /* TFM_PARTITION_TEST_ITS */
 
