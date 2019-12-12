@@ -157,6 +157,13 @@ LR_CODE S_CODE_START {
     }
 #endif /* TFM_ENABLE_IRQ_TEST */
 
+#ifdef TFM_PARTITION_TEST_ITS
+    TFM_SP_ITS_TEST_LINKER +0 ALIGN 32 {
+        *tfm_its_test_service.* (+RO)
+        *(TFM_SP_ITS_TEST_ATTR_FN)
+    }
+#endif /* TFM_PARTITION_TEST_ITS */
+
     /*
      * This empty, zero long execution region is here to mark the end address
      * of APP RoT code.
@@ -255,6 +262,19 @@ LR_CODE S_CODE_START {
     }
 #endif
 #endif /* TFM_ENABLE_IRQ_TEST */
+
+#ifdef TFM_PARTITION_TEST_ITS
+    TFM_SP_ITS_TEST_LINKER_DATA +0 ALIGN 32 {
+        *tfm_its_test_service.* (+RW +ZI)
+        *(TFM_SP_ITS_TEST_ATTR_RW)
+        *(TFM_SP_ITS_TEST_ATTR_ZI)
+    }
+
+#if defined (TFM_PSA_API)
+    TFM_SP_ITS_TEST_LINKER_STACK +0 ALIGN 128 EMPTY 0x180 {
+    }
+#endif
+#endif /* TFM_PARTITION_TEST_ITS */
 
     /*
      * This empty, zero long execution region is here to mark the end address

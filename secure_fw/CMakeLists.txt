@@ -229,6 +229,12 @@ function(set_up_secure_fw_build)
 		embedded_set_target_link_defines(TARGET ${EXE_NAME} DEFINES "TFM_PARTITION_TEST_SST")
 	endif()
 
+	if (NOT DEFINED TFM_PARTITION_TEST_ITS)
+		message(FATAL_ERROR "Incomplete build configuration: TFM_PARTITION_TEST_ITS is undefined.")
+	elseif (TFM_PARTITION_TEST_ITS)
+		embedded_set_target_link_defines(TARGET ${EXE_NAME} DEFINES "TFM_PARTITION_TEST_ITS")
+	endif()
+
 	if (NOT DEFINED TEST_FRAMEWORK_S)
 		message(FATAL_ERROR "Incomplete build configuration: TEST_FRAMEWORK_S is undefined.")
 	elseif (TEST_FRAMEWORK_S)
