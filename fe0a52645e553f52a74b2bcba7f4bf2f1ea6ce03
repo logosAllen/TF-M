@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7af898fa_d69cc1d3",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-13T03:38:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5126fa41_fda8a865",
+      "range": {
+        "startLine": 89,
+        "startChar": 12,
+        "endLine": 89,
+        "endChar": 21
+      },
+      "revId": "fe0a52645e553f52a74b2bcba7f4bf2f1ea6ce03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1bd7f3f_9e666f41",
         "filename": "tools/tfm_parse_manifest_list.py",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-12-11T10:05:41Z",
       "side": 1,
       "message": "Is that possible to create a function for these? Maybe many input arguments need to be added in the future which will cause the main function too big.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 45
+      },
+      "revId": "fe0a52645e553f52a74b2bcba7f4bf2f1ea6ce03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8db5d197_5a209ec5",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-13T03:38:39Z",
+      "side": 1,
+      "message": "Could do.\nBut let me doit in the last patch that changes this part.\nOtherwise, I would be expecting some conflicts that are not easy to handle during rebasing.",
+      "parentUuid": "b1bd7f3f_9e666f41",
       "range": {
         "startLine": 138,
         "startChar": 0,
