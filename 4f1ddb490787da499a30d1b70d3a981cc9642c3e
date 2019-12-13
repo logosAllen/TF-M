@@ -273,6 +273,30 @@
     },
     {
       "key": {
+        "uuid": "3e1af412_974a0842",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-13T07:31:52Z",
+      "side": 1,
+      "message": "Ok, you\u0027re right.\nBut the TFM_GEN_DIR is expected to be set by cmake -DTFM_GEN_DIR\u003dxxx.\nAlright, still we can provide another approach: modifying the CommonConfig.cmake.\nI\u0027ll move it back. And I guess we should do the same for TFM_MANIFEST and TFM_GEN_LIST.",
+      "parentUuid": "f2a733de_5e00d695",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 46
+      },
+      "revId": "4f1ddb490787da499a30d1b70d3a981cc9642c3e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bee0d0df_e7f626b4",
         "filename": "secure_fw/CMakeLists.txt",
         "patchSetId": 1
@@ -320,6 +344,24 @@
       "side": 1,
       "message": "If these are generated configuration time, any manifest file change will require a clean build (rm -rf build). If a target does the same, then manifest modification will be reflected in the build output.\nIn general, is the cmake scripts do not use the generated stuff, it is better to do the processing build time.",
       "parentUuid": "2c19d58c_0b83809c",
+      "revId": "4f1ddb490787da499a30d1b70d3a981cc9642c3e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4d01fbf_b6b8ee67",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-13T07:31:52Z",
+      "side": 1,
+      "message": "Ah, you\u0027re right.\nIt would be appreciated if you could give a hint on how to make the script be invoked at build time. Otherwise, I have to research.",
+      "parentUuid": "3c10cb66_56dbb93d",
       "revId": "4f1ddb490787da499a30d1b70d3a981cc9642c3e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
