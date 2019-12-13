@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7d94a91_57fe868a",
+        "filename": "secure_fw/services/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-12-13T02:43:00Z",
+      "side": 1,
+      "message": "What about changing it like this:\nfor (i \u003d ITS_INIT_DBLOCK_START; i \u003c ITS_TOTAL_NUM_OF_BLOCKS; i++) {\n        err |\u003d its_flash_erase_block(i);\n}\nIt may be more make sense because we can know from code that the erase block is from init start block to end.",
+      "range": {
+        "startLine": 980,
+        "startChar": 0,
+        "endLine": 984,
+        "endChar": 64
+      },
+      "revId": "72907d6c36b5e85a8c6100b442bf9ddf889bdac6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
