@@ -52,6 +52,24 @@
       "revId": "40a7f119537301bc20380486596d321ecc8b0880",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85e41443_f64e3494",
+        "filename": "test/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-13T06:29:08Z",
+      "side": 0,
+      "message": "I\u0027m confused. What strange syntax are you referring to?\nIs it the \"$\u003cTARGET_OBJECTS:\"? If yes, then:\nIt is used to link object libraries for add_library() or add_executable().\nFor target_link_libraries(), you don\u0027t need this syntax.\nTamas and I are using different commands.",
+      "parentUuid": "3f277da6_8df33933",
+      "revId": "40a7f119537301bc20380486596d321ecc8b0880",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
