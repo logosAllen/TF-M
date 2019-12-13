@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa5a913c_3d4a24b3",
+        "filename": "secure_fw/services/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-13T13:55:28Z",
+      "side": 1,
+      "message": "I like doing it this way, but there is a new bug introduced. When ITS_TOTAL_NUM_OF_BLOCKS is 2, ITS_INIT_DBLOCK_START is 0, and so this loop will result in the metadata blocks being erased.\n\nPreviously, when ITS_TOTAL_NUM_OF_BLOCKS was 2, both ITS_INIT_DBLOCK_START  and ITS_NUM_DEDICATED_DBLOCKS were 0, so the loop didn\u0027t execute.\n\nTo make the new code work, I would suggest changing the definition of ITS_INIT_DBLOCK_START to always be 3, not conditional on ITS_TOTAL_NUM_OF_BLOCKS. Its value is meaningless when ITS_TOTAL_NUM_OF_BLOCKS is 2 anyway, because there are no data blocks.",
+      "range": {
+        "startLine": 980,
+        "startChar": 9,
+        "endLine": 980,
+        "endChar": 68
+      },
+      "revId": "779a77e478e5a5c5539746d069943f001e0559a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
