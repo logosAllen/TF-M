@@ -22,6 +22,30 @@
       "revId": "1a0df76f9bdf92509a69ed5f5d390e75bb0d0d28",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58f755d1_3eabc20b",
+        "filename": "test/suites/sst/non_secure/psa_ps_ns_interface_testsuite.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-12-16T02:12:39Z",
+      "side": 1,
+      "message": "OK.\nMy intention was to keep the original numbers thus the future test result can be compared/aligned with previous ones. But if nobody cares, I can renumber them.",
+      "parentUuid": "de289ed1_48e15d32",
+      "range": {
+        "startLine": 51,
+        "startChar": 27,
+        "endLine": 51,
+        "endChar": 29
+      },
+      "revId": "1a0df76f9bdf92509a69ed5f5d390e75bb0d0d28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
