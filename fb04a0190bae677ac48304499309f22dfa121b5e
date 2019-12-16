@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "10dbc320_f901e3e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-16T06:49:57Z",
+      "side": 1,
+      "message": "thanks, I will fix it.",
+      "parentUuid": "19193550_a68a9103",
+      "range": {
+        "startLine": 13,
+        "startChar": 72,
+        "endLine": 13,
+        "endChar": 78
+      },
+      "revId": "fb04a0190bae677ac48304499309f22dfa121b5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e00f91b0_28da2326",
         "filename": "platform/ext/common/uart_stdout.c",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b0fd2f81_53394daa",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-16T06:49:57Z",
+      "side": 1,
+      "message": "http://infocenter.arm.com/help/topic/com.arm.doc.100073_0613_00_en/chr1358938931411.html shows that, while retargeting, the function returns \u0027ch\u0027 instead of an error code.",
+      "parentUuid": "e00f91b0_28da2326",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 14
+      },
+      "revId": "fb04a0190bae677ac48304499309f22dfa121b5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "425c782b_3b9b51c6",
         "filename": "platform/ext/common/uart_stdout.c",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2019-12-10T02:58:12Z",
       "side": 1,
       "message": "same for this?",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 14
+      },
+      "revId": "fb04a0190bae677ac48304499309f22dfa121b5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a56516ea_55a0a5ee",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-16T06:49:57Z",
+      "side": 1,
+      "message": "ditto.",
+      "parentUuid": "425c782b_3b9b51c6",
       "range": {
         "startLine": 75,
         "startChar": 4,
