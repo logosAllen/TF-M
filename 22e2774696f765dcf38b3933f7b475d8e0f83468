@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "12436cea_5689bf5b",
+        "filename": "platform/ext/target/sse-200_aws/armclang/startup_cmsdk_sse-200_aws_bl2.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2019-12-16T09:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37b125ce_1f2d4ad8",
+      "range": {
+        "startLine": 58,
+        "startChar": 24,
+        "endLine": 58,
+        "endChar": 38
+      },
+      "revId": "22e2774696f765dcf38b3933f7b475d8e0f83468",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f62352e8_c4c9c259",
         "filename": "platform/ext/target/sse-200_aws/cmsis_core/cmsis_cpu.h",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-12-13T10:30:26Z",
       "side": 1,
       "message": "Is it correct?",
+      "range": {
+        "startLine": 21,
+        "startChar": 61,
+        "endLine": 21,
+        "endChar": 65
+      },
+      "revId": "22e2774696f765dcf38b3933f7b475d8e0f83468",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db00cb34_f3dde829",
+        "filename": "platform/ext/target/sse-200_aws/cmsis_core/cmsis_cpu.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2019-12-16T09:15:53Z",
+      "side": 1,
+      "message": "Double checked, it is r0p2. Updated it.",
+      "parentUuid": "f62352e8_c4c9c259",
       "range": {
         "startLine": 21,
         "startChar": 61,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b0236a66_a8c25c0a",
+        "filename": "platform/ext/target/sse-200_aws/gcc/startup_cmsdk_sse-200_aws_s.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2019-12-16T09:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4613ae69_f8fff36f",
+      "range": {
+        "startLine": 50,
+        "startChar": 13,
+        "endLine": 50,
+        "endChar": 35
+      },
+      "revId": "22e2774696f765dcf38b3933f7b475d8e0f83468",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf160cd7_0011dc7d",
         "filename": "platform/ext/target/sse-200_aws/partition/flash_layout.h",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2019-12-13T10:30:26Z",
       "side": 1,
       "message": "please update, several occurance",
+      "range": {
+        "startLine": 20,
+        "startChar": 19,
+        "endLine": 20,
+        "endChar": 29
+      },
+      "revId": "22e2774696f765dcf38b3933f7b475d8e0f83468",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dae7f51e_abfced2c",
+        "filename": "platform/ext/target/sse-200_aws/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2019-12-16T09:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf160cd7_0011dc7d",
       "range": {
         "startLine": 20,
         "startChar": 19,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "cff99ccd_a8977216",
+        "filename": "platform/ext/target/sse-200_aws/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2019-12-16T09:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac336dd2_9522f3e4",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 30
+      },
+      "revId": "22e2774696f765dcf38b3933f7b475d8e0f83468",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b27e7c5e_23ed147a",
         "filename": "platform/ext/target/sse-200_aws/partition/flash_layout.h",
         "patchSetId": 1
@@ -128,6 +248,30 @@
       "writtenOn": "2019-12-13T10:30:26Z",
       "side": 1,
       "message": "Latest AN521:\n * 0x0030_0000 Secure Storage Area (20 KB)\n * 0x0030_5000 Internal Trusted Storage Area (16 KB)\n * 0x0030_9000 NV counters area (4 KB)\n * 0x0030_A000 Unused (984 KB)",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 30
+      },
+      "revId": "22e2774696f765dcf38b3933f7b475d8e0f83468",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66f3c2aa_e64bbeeb",
+        "filename": "platform/ext/target/sse-200_aws/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2019-12-16T09:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b27e7c5e_23ed147a",
       "range": {
         "startLine": 43,
         "startChar": 0,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "7cc2ee94_849d7436",
+        "filename": "platform/ext/target/sse-200_aws/retarget/platform_retarget.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2019-12-16T09:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "637bf50b_95a6b8a0",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "revId": "22e2774696f765dcf38b3933f7b475d8e0f83468",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d549350_c71dedba",
         "filename": "platform/ext/target/sse-200_aws/retarget/platform_retarget.h",
         "patchSetId": 1
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "869c8049_82313bbd",
+        "filename": "platform/ext/target/sse-200_aws/retarget/platform_retarget.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2019-12-16T09:15:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d549350_c71dedba",
+      "range": {
+        "startLine": 86,
+        "startChar": 34,
+        "endLine": 99,
+        "endChar": 45
+      },
+      "revId": "22e2774696f765dcf38b3933f7b475d8e0f83468",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03c784e2_1cc903e8",
         "filename": "platform/ext/target/sse-200_aws/retarget/platform_retarget_pins.h",
         "patchSetId": 1
@@ -197,6 +389,24 @@
       "writtenOn": "2019-12-13T10:30:26Z",
       "side": 1,
       "message": "Does this empty file needed?",
+      "revId": "22e2774696f765dcf38b3933f7b475d8e0f83468",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "324462f4_99947c45",
+        "filename": "platform/ext/target/sse-200_aws/retarget/platform_retarget_pins.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2019-12-16T09:15:53Z",
+      "side": 1,
+      "message": "\u003e Does this empty file needed?\n\nNot needed, deleted it.",
+      "parentUuid": "03c784e2_1cc903e8",
       "revId": "22e2774696f765dcf38b3933f7b475d8e0f83468",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
