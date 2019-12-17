@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4e22d7ff_1c29d5f0",
+        "filename": "secure_fw/core/ipc/tfm_psa_client_call.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2019-12-17T09:12:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa3b27f5_d37c71a4",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 7
+      },
+      "revId": "c86a7254d7a69e3106f7550454a5314c539fb857",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8956399_96e0e824",
         "filename": "secure_fw/core/ipc/tfm_psa_client_call.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-12-17T06:50:39Z",
       "side": 1,
       "message": "need a space between if and (",
+      "range": {
+        "startLine": 157,
+        "startChar": 6,
+        "endLine": 157,
+        "endChar": 7
+      },
+      "revId": "c86a7254d7a69e3106f7550454a5314c539fb857",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bdb77f3b_8c3d2d44",
+        "filename": "secure_fw/core/ipc/tfm_psa_client_call.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2019-12-17T09:12:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8956399_96e0e824",
       "range": {
         "startLine": 157,
         "startChar": 6,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1c5d4dcf_aa89060f",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2019-12-17T09:12:17Z",
+      "side": 1,
+      "message": "good suggestion",
+      "parentUuid": "62c30dae_7832d7d2",
+      "range": {
+        "startLine": 693,
+        "startChar": 12,
+        "endLine": 699,
+        "endChar": 13
+      },
+      "revId": "c86a7254d7a69e3106f7550454a5314c539fb857",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9d011e5_bb88e475",
         "filename": "secure_fw/core/ipc/tfm_svcalls.c",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2019-12-17T06:50:39Z",
       "side": 1,
       "message": "add a space between if and (",
+      "range": {
+        "startLine": 713,
+        "startChar": 4,
+        "endLine": 713,
+        "endChar": 7
+      },
+      "revId": "c86a7254d7a69e3106f7550454a5314c539fb857",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98e312bb_c4f2df16",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2019-12-17T09:12:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9d011e5_bb88e475",
       "range": {
         "startLine": 713,
         "startChar": 4,
