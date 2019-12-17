@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0beea8d0_01ba707c",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-17T08:50:25Z",
+      "side": 1,
+      "message": "Yeah, could be.",
+      "parentUuid": "0577ca92_0af5c0f3",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "74ffcc8e0cd4abb3b3c942ff7db4669d06dafe85",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd7f9987_adefcee6",
         "filename": "tools/tfm_parse_manifest_list.py",
         "patchSetId": 2
@@ -68,6 +92,54 @@
       "revId": "74ffcc8e0cd4abb3b3c942ff7db4669d06dafe85",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c8cbb53_4387387d",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-17T08:50:25Z",
+      "side": 1,
+      "message": "It\u0027s not that straight-forward to append the user input manifest file to the default one. Rather, appending the \"manifest_list\" is much easier.\nThe input manifest_list_path will be used whether append is true or not.",
+      "parentUuid": "fd7f9987_adefcee6",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 29
+      },
+      "revId": "74ffcc8e0cd4abb3b3c942ff7db4669d06dafe85",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "506971ee_b0f46dce",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-17T08:50:25Z",
+      "side": 1,
+      "message": "Should be file if no conflicts with the anyother variables.",
+      "parentUuid": "6781bbec_cbd32e4e",
+      "range": {
+        "startLine": 82,
+        "startChar": 49,
+        "endLine": 82,
+        "endChar": 53
+      },
+      "revId": "74ffcc8e0cd4abb3b3c942ff7db4669d06dafe85",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
