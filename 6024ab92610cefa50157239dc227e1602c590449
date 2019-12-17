@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "797c5842_0d32fd5e",
+        "filename": "test/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-17T09:27:39Z",
+      "side": 1,
+      "message": "I don\u0027t think this option belongs here.\nThe above options are for test suites, while this one is for one of the tests cases for the core test suite.\nAnd we are not supporting for disable/enable single test cases yet.\nIt is disabled just because the test framework does not support it.\nWe should hide this too deeper level cmake files.\nI think this should go to the test/suites/core/CMakeLists.inc.",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 36
+      },
+      "revId": "6024ab92610cefa50157239dc227e1602c590449",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
