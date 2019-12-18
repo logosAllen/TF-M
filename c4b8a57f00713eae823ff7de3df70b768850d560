@@ -1,0 +1,326 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c47e48f_837537f7",
+        "filename": "docs/design_documents/tfm_code_generation_with_jinja2.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-18T08:45:33Z",
+      "side": 1,
+      "message": "use ``...`` to include the filepath",
+      "range": {
+        "startLine": 26,
+        "startChar": 42,
+        "endLine": 26,
+        "endChar": 73
+      },
+      "revId": "c4b8a57f00713eae823ff7de3df70b768850d560",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "18990c4e_1e98cfaa",
+        "filename": "docs/design_documents/tfm_code_generation_with_jinja2.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-18T08:45:33Z",
+      "side": 1,
+      "message": "the \")\" should be outside ``...``",
+      "range": {
+        "startLine": 47,
+        "startChar": 48,
+        "endLine": 47,
+        "endChar": 49
+      },
+      "revId": "c4b8a57f00713eae823ff7de3df70b768850d560",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "044b4a5d_10f472e8",
+        "filename": "docs/design_documents/tfm_non-secure_interrupt_handling.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-18T08:45:33Z",
+      "side": 1,
+      "message": "remove these",
+      "range": {
+        "startLine": 77,
+        "startChar": 9,
+        "endLine": 77,
+        "endChar": 13
+      },
+      "revId": "c4b8a57f00713eae823ff7de3df70b768850d560",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ecd793bc_fb9d30cc",
+        "filename": "docs/design_documents/tfm_non-secure_interrupt_handling.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-18T08:45:33Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 126,
+        "startChar": 13,
+        "endLine": 126,
+        "endChar": 19
+      },
+      "revId": "c4b8a57f00713eae823ff7de3df70b768850d560",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ecf626ca_46d5ba3b",
+        "filename": "docs/design_documents/tfm_non-secure_interrupt_handling.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-18T08:45:33Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 141,
+        "startChar": 17,
+        "endLine": 141,
+        "endChar": 19
+      },
+      "revId": "c4b8a57f00713eae823ff7de3df70b768850d560",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d833c67_6701607a",
+        "filename": "docs/design_documents/tfm_non-secure_interrupt_handling.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-18T08:45:33Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 151,
+        "startChar": 15,
+        "endLine": 151,
+        "endChar": 19
+      },
+      "revId": "c4b8a57f00713eae823ff7de3df70b768850d560",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff0fc852_74e8902c",
+        "filename": "docs/design_documents/tfm_non-secure_interrupt_handling.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-18T08:45:33Z",
+      "side": 1,
+      "message": "use ``...``",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 23
+      },
+      "revId": "c4b8a57f00713eae823ff7de3df70b768850d560",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c50dbec8_9d309eb4",
+        "filename": "docs/design_documents/tfm_non-secure_interrupt_handling.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-18T08:45:33Z",
+      "side": 1,
+      "message": "``...``",
+      "range": {
+        "startLine": 267,
+        "startChar": 42,
+        "endLine": 267,
+        "endChar": 62
+      },
+      "revId": "c4b8a57f00713eae823ff7de3df70b768850d560",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "18f4c195_af3d6fd8",
+        "filename": "docs/design_documents/tfm_non_secure_client_management.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-18T08:45:33Z",
+      "side": 1,
+      "message": "use bold font.",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 5
+      },
+      "revId": "c4b8a57f00713eae823ff7de3df70b768850d560",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "183e24f4_aac0a890",
+        "filename": "docs/design_documents/tfm_non_secure_client_management.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-18T08:45:33Z",
+      "side": 1,
+      "message": "bold font",
+      "range": {
+        "startLine": 339,
+        "startChar": 64,
+        "endLine": 339,
+        "endChar": 78
+      },
+      "revId": "c4b8a57f00713eae823ff7de3df70b768850d560",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76b97e59_ed35be40",
+        "filename": "docs/design_documents/tfm_secure_partition_interrupt_handling.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-18T08:45:33Z",
+      "side": 1,
+      "message": "exceed 80 columns.",
+      "range": {
+        "startLine": 10,
+        "startChar": 82,
+        "endLine": 10,
+        "endChar": 116
+      },
+      "revId": "c4b8a57f00713eae823ff7de3df70b768850d560",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bfc6de02_5d9f0496",
+        "filename": "docs/design_documents/tfm_secure_partition_interrupt_handling.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-18T08:45:33Z",
+      "side": 1,
+      "message": "use `` ``",
+      "range": {
+        "startLine": 223,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 12
+      },
+      "revId": "c4b8a57f00713eae823ff7de3df70b768850d560",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "40e341d5_6c33a678",
+        "filename": "docs/design_documents/tfm_secure_partition_interrupt_handling.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-18T08:45:33Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 224,
+        "startChar": 2,
+        "endLine": 224,
+        "endChar": 12
+      },
+      "revId": "c4b8a57f00713eae823ff7de3df70b768850d560",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21ff070b_c7131fc0",
+        "filename": "docs/design_documents/tfm_secure_partition_interrupt_handling.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-18T08:45:33Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 225,
+        "startChar": 2,
+        "endLine": 225,
+        "endChar": 12
+      },
+      "revId": "c4b8a57f00713eae823ff7de3df70b768850d560",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
