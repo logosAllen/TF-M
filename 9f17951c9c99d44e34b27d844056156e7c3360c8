@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e7461f4_bc87459e",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-12-18T08:41:16Z",
+      "side": 1,
+      "message": "I think we can remove them now. Please check them.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "9f17951c9c99d44e34b27d844056156e7c3360c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f4e8f014_234b8dda",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-12-18T08:41:16Z",
+      "side": 1,
+      "message": "This header had been added in \"uart_stdout.h\", we do not need add it here.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "9f17951c9c99d44e34b27d844056156e7c3360c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
