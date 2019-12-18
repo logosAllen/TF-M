@@ -22,6 +22,121 @@
       "revId": "4f7928c7fad030ee064cc81da7f7fe5bb3ed6444",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3377658c_0ec49bb2",
+        "filename": "secure_fw/core/CMakeLists.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-12-18T15:02:05Z",
+      "side": 1,
+      "message": "Currently it is true, because only attestation needs data from secure bootloader. But later the interface might will be expanded with other type of data, which belongs to different service then this conditions need to be adjusted.\n\nMight better to introduce TFM_BOOT_DATA (or similar) variable which currently depends only on TFM_PARTITION_INITIAL_ATTESTATION (and later might on other services as well).",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 7
+      },
+      "revId": "4f7928c7fad030ee064cc81da7f7fe5bb3ed6444",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "866001de_c9f9633f",
+        "filename": "secure_fw/core/ipc/CMakeLists.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-12-18T15:02:05Z",
+      "side": 1,
+      "message": "same comment as in case of library model",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 8
+      },
+      "revId": "4f7928c7fad030ee064cc81da7f7fe5bb3ed6444",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebfc49e1_07a6272f",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-12-18T15:02:05Z",
+      "side": 1,
+      "message": "TFM_BOOT_DATA (or similar)",
+      "range": {
+        "startLine": 90,
+        "startChar": 7,
+        "endLine": 90,
+        "endChar": 40
+      },
+      "revId": "4f7928c7fad030ee064cc81da7f7fe5bb3ed6444",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b9f9a87_2035acf3",
+        "filename": "secure_fw/core/tfm_core_svcalls_func.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-12-18T15:02:05Z",
+      "side": 1,
+      "message": "TFM_BOOT_DATA (or similar)",
+      "range": {
+        "startLine": 92,
+        "startChar": 7,
+        "endLine": 92,
+        "endChar": 40
+      },
+      "revId": "4f7928c7fad030ee064cc81da7f7fe5bb3ed6444",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "836ed7c8_fea2e157",
+        "filename": "secure_fw/core/tfm_core_svcalls_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-12-18T15:02:05Z",
+      "side": 1,
+      "message": "TFM_BOOT_DATA (or similar)",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 40
+      },
+      "revId": "4f7928c7fad030ee064cc81da7f7fe5bb3ed6444",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
