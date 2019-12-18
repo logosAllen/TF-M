@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6815be61_8eaeb717",
+        "filename": "secure_fw/services/crypto/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-12-18T20:09:31Z",
+      "side": 1,
+      "message": "Is there ever a situation where it would make sense to have one of these defined without the other?",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 79,
+        "endChar": 78
+      },
+      "revId": "d49f0dbbd78d819ab1898c7f9d2f945dc89e8697",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
