@@ -49,6 +49,10 @@ if (ATTEST_BOOT_INTERFACE STREQUAL "INDIVIDUAL_CLAIMS")
 	set_property(SOURCE ${ATTEST_C_SRC} APPEND PROPERTY COMPILE_DEFINITIONS INDIVIDUAL_SW_COMPONENTS)
 endif()
 
+if (MCUBOOT_REPO STREQUAL "UPSTREAM")
+	set_property(SOURCE ${ATTEST_C_SRC} APPEND PROPERTY COMPILE_DEFINITIONS IGNORE_BOOT_DATA)
+endif()
+
 #Inform the user about attestation service features selected based on the cmake flags
 message("The Initial Attestation service compile configuration is as follows:")
 message("- ATTEST_INCLUDE_OPTIONAL_CLAIMS: ${ATTEST_INCLUDE_OPTIONAL_CLAIMS}")

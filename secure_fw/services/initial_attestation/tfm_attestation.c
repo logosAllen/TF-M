@@ -58,7 +58,7 @@ attest_get_boot_data(uint8_t major_type,
 {
     enum psa_attest_err_t attest_res = PSA_ATTEST_ERR_SUCCESS;
 
-#ifndef BL2
+#if !defined(BL2) || defined(IGNORE_BOOT_DATA)
     /* Avoid compiler warning due to unused argument */
     (void)len;
     (void)major_type;
@@ -72,7 +72,7 @@ attest_get_boot_data(uint8_t major_type,
     if (tfm_res != (int32_t)TFM_SUCCESS) {
         attest_res =  PSA_ATTEST_ERR_INIT_FAILED;
     }
-#endif /* BL2 */
+#endif /* !BL2 || IGNORE_BOOT_DATA */
 
     return attest_res;
 }
