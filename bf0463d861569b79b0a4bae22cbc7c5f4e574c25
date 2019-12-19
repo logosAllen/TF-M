@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "495261ba_3e22bd46",
+        "filename": "docs/design_documents/sst_key_management.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-19T14:47:03Z",
+      "side": 1,
+      "message": "It might be worth clarifying if here you are referring to key length, or to entropy gained from a true random number generator.",
+      "range": {
+        "startLine": 20,
+        "startChar": 59,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "bf0463d861569b79b0a4bae22cbc7c5f4e574c25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6e07fef6_b5dccdb4",
+        "filename": "docs/design_documents/sst_key_management.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-19T14:47:03Z",
+      "side": 1,
+      "message": "I think a better argument here would be about re-keying to mitigate impact from a lost key - Any cryptosystem we are using are unlikely to be weak to cryptanalysis such that we care about the volume of samples available to an attacker.",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 9
+      },
+      "revId": "bf0463d861569b79b0a4bae22cbc7c5f4e574c25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c9f9ac74_4e88d4f3",
+        "filename": "docs/design_documents/sst_key_management.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-19T14:47:03Z",
+      "side": 1,
+      "message": "Probably worth noting that the salt should be constant, otherwise a different key would be derived.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 50
+      },
+      "revId": "bf0463d861569b79b0a4bae22cbc7c5f4e574c25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "066f1f78_7fb2da7f",
+        "filename": "docs/design_documents/sst_key_management.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-19T14:47:03Z",
+      "side": 1,
+      "message": "Again possible confusing between entropy and key length - it\u0027s possible to have a HUK that is 128 bits long with much less than 128 bits of entropy. Probably worth being more clear between the two",
+      "range": {
+        "startLine": 113,
+        "startChar": 28,
+        "endLine": 113,
+        "endChar": 78
+      },
+      "revId": "bf0463d861569b79b0a4bae22cbc7c5f4e574c25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
