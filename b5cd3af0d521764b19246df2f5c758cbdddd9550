@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "7ba8453e_4e21f09d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2019-12-19T13:36:26Z",
+      "side": 1,
+      "message": "For me T353 talks about modularization of the C code. CMSIS packs (as far as I know) do not use the build system so this effort may not need cmake script changes.\nModularization has the following aims:\n1. to support encapsulation where we split the functionality to smaller stand-alone chunks. This is to help developers understanding the code, and to make maintenance simpler.\nLet\u0027s call these as units for now.\n2. to support feature selection. This is to allow selecting which features the product should include. A feature can be implemented by multiple units, and thus module selection may have an effect on multiple units. Let\u0027s call these as modules.\n\nEnhancing the build system to allow selecting units is pointless, as this only allows building non working or not even build capable configurations. One use-case could be of this to allow replacing units by custom implementations. But this seems to be out-of-scope for this change.\n\nEnhancing the build system to allow selecting modules on the other hand is quite usefull. It this change focusing on this? Do we understand what modules we do have? Note: this may have further limitations as modules (or features) may depend on each other, and thus not all configurations may be usable.\n\nAnother issue. As far as I know CMSIS is replacing the build-system (not using cmake). So to support CMSIS related efforts, no cmake file needs to be changed at all. Also to get the CMSIS component selection working, they must have the same info about units and modules which I miss here. \n\nFor now let\u0027s continue with this patch as is for tow reasons:\n1. while the change-set is not ideal, it seems to work. I have to take your word on this as I am not able to execute or verify your test efforts.\n2. from sort term schedule perspective it is better to go as and fix issues later. Sometimes we have to accept technical debt. I will add a ticket allow planning possible future work to fix this.",
+      "parentUuid": "5160f913_830af96f",
+      "revId": "b5cd3af0d521764b19246df2f5c758cbdddd9550",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ec83d4a1_857b1973",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
