@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "5160f913_830af96f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-19T05:33:05Z",
+      "side": 1,
+      "message": "I think now there are few dependencies between the services. That\u0027s why selecting among them is possible now.\nThe requirements come from https://developer.trustedfirmware.org/T535.\nBut now we start the TF-M profile work and it also requires this feature.",
+      "parentUuid": "1b4d5da0_c43f0aab",
+      "revId": "b5cd3af0d521764b19246df2f5c758cbdddd9550",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ec83d4a1_857b1973",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -137,6 +155,24 @@
       "side": 1,
       "message": "The current CI would be able to do some testing even today. build_helper.py supports quite a flexible configuration, adding a few new parameters to test the build shall not be an issue. (See https://git.trustedfirmware.org/ci/tf-m-ci-scripts.git/tree/build_helper/build_helper_configs.py) \n\nChecking if the content of the .elf file right is definitely a new feature, but I am not sure this is needed. It may be enough to check this only once to validate this patch. Build testing on the other hand might be needed.\n\nThe combinations we want to test shall be known. We shall already have an idea why we do this, which defines the requirements for this change and the test can verify if the requirements are meet.",
       "parentUuid": "fd2dcd32_cac1cac9",
+      "revId": "b5cd3af0d521764b19246df2f5c758cbdddd9550",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d89e4d0_02c719e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-19T05:33:05Z",
+      "side": 1,
+      "message": "Thanks for the information and suggestions.\nWe will definitely look into those when we start the CI for profiles later.\nFor now, I think manual testing for this patch set should be OK.",
+      "parentUuid": "59ec2869_d76f6281",
       "revId": "b5cd3af0d521764b19246df2f5c758cbdddd9550",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
