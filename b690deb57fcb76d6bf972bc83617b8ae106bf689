@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9afbba2c_45630ea2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-12-19T11:05:08Z",
+      "side": 1,
+      "message": "this implies me kind of a replacement. Could you rephrase?",
+      "range": {
+        "startLine": 9,
+        "startChar": 42,
+        "endLine": 9,
+        "endChar": 59
+      },
+      "revId": "b690deb57fcb76d6bf972bc83617b8ae106bf689",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d96b693b_dcbf7d7a",
+        "filename": "bl2/ext/mcuboot/MCUBootConfig.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-12-19T11:05:08Z",
+      "side": 1,
+      "message": "Can this condition checked in the if `(MCUBOOT_REPO STREQUAL \"UPSTREAM\")` block below line 57-76",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 8
+      },
+      "revId": "b690deb57fcb76d6bf972bc83617b8ae106bf689",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6738b79_a248e812",
+        "filename": "bl2/ext/mcuboot/include/os/os_malloc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-12-19T11:05:08Z",
+      "side": 1,
+      "message": "Do we really need this empty header?",
+      "revId": "b690deb57fcb76d6bf972bc83617b8ae106bf689",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79026437_0593cc0d",
+        "filename": "docs/user_guides/tfm_secure_boot.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-12-19T11:05:08Z",
+      "side": 1,
+      "message": "Does it checked by the build system? Would be good to raise a cmake error",
+      "range": {
+        "startLine": 275,
+        "startChar": 34,
+        "endLine": 275,
+        "endChar": 72
+      },
+      "revId": "b690deb57fcb76d6bf972bc83617b8ae106bf689",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bfdec46d_e4ca9635",
+        "filename": "secure_fw/services/initial_attestation/CMakeLists.inc",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-12-19T11:05:08Z",
+      "side": 1,
+      "message": "see comment in tfm_attestation.c",
+      "range": {
+        "startLine": 53,
+        "startChar": 73,
+        "endLine": 53,
+        "endChar": 89
+      },
+      "revId": "b690deb57fcb76d6bf972bc83617b8ae106bf689",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5cc0851_2f20926c",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2019-12-19T11:05:08Z",
+      "side": 1,
+      "message": "hmmm, I would not introduced a new switch. Please try to refactor according to:\n- If any reason(NO_BL2, bootloader does not support data sharing, bug) there are no boot data in shared buffer then putting the EAT_CBOR_ARM_LABEL_NO_SW_COMPONENTS claim in the token.\n- Check how to adjust attestation test suite to be aware in which cases the EAT_CBOR_ARM_LABEL_NO_SW_COMPONENTS  is acceptable.",
+      "range": {
+        "startLine": 61,
+        "startChar": 21,
+        "endLine": 61,
+        "endChar": 46
+      },
+      "revId": "b690deb57fcb76d6bf972bc83617b8ae106bf689",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
