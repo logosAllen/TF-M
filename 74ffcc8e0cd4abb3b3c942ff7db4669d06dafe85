@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "a3b1f1f1_fb400235",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-19T06:00:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0beea8d0_01ba707c",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 17
+      },
+      "revId": "74ffcc8e0cd4abb3b3c942ff7db4669d06dafe85",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd7f9987_adefcee6",
         "filename": "tools/tfm_parse_manifest_list.py",
         "patchSetId": 2
@@ -164,6 +188,54 @@
       "revId": "74ffcc8e0cd4abb3b3c942ff7db4669d06dafe85",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fcbdf5d_f6f5d620",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-19T06:00:14Z",
+      "side": 1,
+      "message": "I do found code duplication in these two functions.\nSo I combined them to one.",
+      "parentUuid": "3c050b2f_3ec7e001",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 29
+      },
+      "revId": "74ffcc8e0cd4abb3b3c942ff7db4669d06dafe85",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c246866_4b0888ff",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-19T06:00:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "506971ee_b0f46dce",
+      "range": {
+        "startLine": 82,
+        "startChar": 49,
+        "endLine": 82,
+        "endChar": 53
+      },
+      "revId": "74ffcc8e0cd4abb3b3c942ff7db4669d06dafe85",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
