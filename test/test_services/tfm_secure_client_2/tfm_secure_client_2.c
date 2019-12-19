@@ -7,6 +7,7 @@
 
 #include "tfm_secure_client_2_api.h"
 #include "psa/internal_trusted_storage.h"
+#include "psa/crypto.h"
 
 #ifdef TFM_PSA_API
 #include "psa/service.h"
@@ -14,6 +15,21 @@
 #else
 #include "psa/client.h"
 #endif
+
+static psa_status_t secure_client_2_test_crypto_access_ctrl(const void *arg,
+                                                            size_t arg_len)
+{
+    psa_key_handle_t key_handle;
+
+    if (arg_len != sizeof(key_handle)) {
+        return PSA_ERROR_PROGRAMMER_ERROR;
+    }
+
+    key_handle = *((psa_key_handle_t *)arg);
+
+    /* Attempt to destroy the key handle */
+    return psa_destroy_key(key_handle);
+}
 
 static psa_status_t secure_client_2_test_its_access_ctrl(const void *arg,
                                                          size_t arg_len)
@@ -38,6 +54,8 @@ static psa_status_t secure_client_2_dispatch(int32_t id, const void *arg,
     switch (id) {
     case TFM_SECURE_CLIENT_2_ID_ITS_ACCESS_CTRL:
         return secure_client_2_test_its_access_ctrl(arg, arg_len);
+    case TFM_SECURE_CLIENT_2_ID_CRYPTO_ACCESS_CTRL:
+        return secure_client_2_test_crypto_access_ctrl(arg, arg_len);
     default:
         return PSA_ERROR_PROGRAMMER_ERROR;
     }
