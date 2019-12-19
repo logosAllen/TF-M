@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b8c9b3f5_06ea687c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-19T05:56:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c903ed4f_bdb9d543",
+      "range": {
+        "startLine": 13,
+        "startChar": 49,
+        "endLine": 14,
+        "endChar": 65
+      },
+      "revId": "9f17951c9c99d44e34b27d844056156e7c3360c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4e7461f4_bc87459e",
         "filename": "platform/ext/common/uart_stdout.c",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d33086ca_59822271",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-19T05:56:27Z",
+      "side": 1,
+      "message": "\u003cstring.h\u003e is not needed. \u003cstdio.h\u003e is needed because FILE type is defined in that.",
+      "parentUuid": "4e7461f4_bc87459e",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "9f17951c9c99d44e34b27d844056156e7c3360c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4e8f014_234b8dda",
         "filename": "platform/ext/common/uart_stdout.c",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2019-12-18T08:41:16Z",
       "side": 1,
       "message": "This header had been added in \"uart_stdout.h\", we do not need add it here.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "9f17951c9c99d44e34b27d844056156e7c3360c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99eb23b4_1c51ff46",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-19T05:56:27Z",
+      "side": 1,
+      "message": "uint32_t type is used below. It is better to include the header file directly, although it is already included by another header file.",
+      "parentUuid": "f4e8f014_234b8dda",
       "range": {
         "startLine": 22,
         "startChar": 0,
