@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "e56ff8b7_3d8a94dc",
+        "filename": "secure_fw/services/crypto/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-19T16:03:17Z",
+      "side": 1,
+      "message": "Just need to keep the file self-consistent with use of tabs vs spaces. So from PS2, change lines 80 \u0026 81 to have two tabs indentation and then it is consistently tabs",
+      "parentUuid": "c1984902_c6d328c1",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 4
+      },
+      "revId": "d8e46dec907a10d9975c47271f86f031aedc14df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "259de403_518b7b73",
         "filename": "secure_fw/services/crypto/CMakeLists.txt",
         "patchSetId": 1
