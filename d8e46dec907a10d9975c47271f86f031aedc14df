@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c1984902_c6d328c1",
+        "filename": "secure_fw/services/crypto/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000078
+      },
+      "writtenOn": "2019-12-19T02:18:09Z",
+      "side": 1,
+      "message": "BTW, I was following the lines above (MBEDTLS_CONFIG_FILE). It uses TAB for the first line, and SPACE to align the 2nd line string with 1st one.\nChecking some other cmake files, I could not really find a rule to follow.\nPlease advice how it should be and I would love to follow.",
+      "parentUuid": "05d2c68c_9154bdb7",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 4
+      },
+      "revId": "d8e46dec907a10d9975c47271f86f031aedc14df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "259de403_518b7b73",
         "filename": "secure_fw/services/crypto/CMakeLists.txt",
         "patchSetId": 1
