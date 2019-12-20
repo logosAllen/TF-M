@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca89807a_fe5baa69",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-12-20T07:29:19Z",
+      "side": 1,
+      "message": "Is there anything critical should be cleaned-up, or saved before sudden reset?\nShall we leave a empty function here to save the reset log in future?",
+      "revId": "fb1cfd6377d1603e36e3a71284fd04e817f2bfaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
