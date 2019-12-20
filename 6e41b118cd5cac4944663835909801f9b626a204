@@ -1,0 +1,964 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80868c53_80687f94",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "I would place on line above - IMO end of line comments are messy, particularly multiline ones",
+      "range": {
+        "startLine": 23,
+        "startChar": 37,
+        "endLine": 25,
+        "endChar": 40
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1e36f13b_a37c3a90",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 26,
+        "startChar": 37,
+        "endLine": 28,
+        "endChar": 40
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9a4ce7ec_867690cd",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "Indentation should be one more to the right",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 38
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "74d93dfb_fb8e5022",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "UID wasn\u0027t capitalised before, should be consistent throughout comments (with the exception of referring to variable or function names)",
+      "range": {
+        "startLine": 71,
+        "startChar": 50,
+        "endLine": 71,
+        "endChar": 53
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3097e8d8_82e3665d",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "Alignment again",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 7
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3637b7e_9195295c",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "Bit strange to mention the return value here - I\u0027d go for more of a generic description. People can read the return value in the function signature, we mostly care about what it does",
+      "range": {
+        "startLine": 115,
+        "startChar": 55,
+        "endLine": 115,
+        "endChar": 75
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ca26076_dfb4a2b3",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "Alignment",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 8
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "151fe657_434c05d0",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "Alignment",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 5
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e57fbcd3_6aac6876",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "We have mostly been using the future tense to talk about things that will happen upon success",
+      "range": {
+        "startLine": 164,
+        "startChar": 44,
+        "endLine": 164,
+        "endChar": 46
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "468fa4ed_611fad53",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "As left",
+      "range": {
+        "startLine": 164,
+        "startChar": 70,
+        "endLine": 164,
+        "endChar": 72
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ea69a02_ad36da70",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "\"The capacity to be allocated in bytes\" might be better",
+      "range": {
+        "startLine": 170,
+        "startChar": 27,
+        "endLine": 170,
+        "endChar": 58
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1862493_5c55c66d",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "This is only mentioned here, not in any other place that uses UIDs. If this is an invalid argument in all cases then it should be mentioned consistently",
+      "range": {
+        "startLine": 185,
+        "startChar": 42,
+        "endLine": 185,
+        "endChar": 72
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4332d348_4728f147",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "Alignment",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 8
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4c23b895_920bf9e9",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "to",
+      "range": {
+        "startLine": 198,
+        "startChar": 2,
+        "endLine": 198,
+        "endChar": 3
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "564eca43_df5e5693",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "This should all be one sentence - maybe \"permitted, which will make no change to\"",
+      "range": {
+        "startLine": 199,
+        "startChar": 37,
+        "endLine": 200,
+        "endChar": 55
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25f3fc23_9f9e55fb",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "Possibly unclear what a gap is in this case",
+      "range": {
+        "startLine": 202,
+        "startChar": 30,
+        "endLine": 202,
+        "endChar": 52
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "36c07389_99792a10",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "Is this the only operation that can return this one?",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 58
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f41e4203_b20119f6",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "Same comment as :45",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 66
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3cd9ed88_cd2ec01d",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "Alignment",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 6
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "458349fd_eb318205",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "Should use retval?",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 35
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8e395e02_73b23171",
+        "filename": "interface/src/tfm_sst_func_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "Is this the only special case that should be caught?",
+      "range": {
+        "startLine": 32,
+        "startChar": 18,
+        "endLine": 33,
+        "endChar": 42
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "12424bfe_c6fa0b33",
+        "filename": "interface/src/tfm_sst_ipc_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "Again, is this the only error that needs transating? Would it be better to have a generic error translation function?",
+      "range": {
+        "startLine": 40,
+        "startChar": 19,
+        "endLine": 41,
+        "endChar": 41
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa6f7cf2_528e0fcf",
+        "filename": "secure_fw/services/secure_storage/crypto/sst_crypto_interface.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "Probably not needed - if status is actually a psa_status_t we can just pass that back through and give descriptive errors instead of just a generic error",
+      "range": {
+        "startLine": 46,
+        "startChar": 15,
+        "endLine": 46,
+        "endChar": 38
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8a70c2d_3f022ef8",
+        "filename": "secure_fw/services/secure_storage/crypto/sst_crypto_interface.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "Same as :46",
+      "range": {
+        "startLine": 116,
+        "startChar": 15,
+        "endLine": 116,
+        "endChar": 38
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0528658b_9db635a4",
+        "filename": "secure_fw/services/secure_storage/crypto/sst_crypto_interface.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "Same as :46",
+      "range": {
+        "startLine": 186,
+        "startChar": 15,
+        "endLine": 186,
+        "endChar": 38
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "535e698e_f8aa6a3f",
+        "filename": "secure_fw/services/secure_storage/crypto/sst_crypto_interface.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "Same as :46 Is an invalid signature the only reason this can fail?",
+      "range": {
+        "startLine": 217,
+        "startChar": 15,
+        "endLine": 217,
+        "endChar": 42
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38e7faf5_8dbee98b",
+        "filename": "secure_fw/services/secure_storage/crypto/sst_crypto_interface.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "Same as :46",
+      "range": {
+        "startLine": 236,
+        "startChar": 15,
+        "endLine": 236,
+        "endChar": 38
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4aaf6af5_97ea9761",
+        "filename": "secure_fw/services/secure_storage/crypto/sst_crypto_interface.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "Same as :217",
+      "range": {
+        "startLine": 255,
+        "startChar": 15,
+        "endLine": 255,
+        "endChar": 42
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fec49966_55aba2ef",
+        "filename": "secure_fw/services/secure_storage/flash_fs/sst_flash_fs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "Again IMO obscuring errors into a generic error isn\u0027t useful",
+      "range": {
+        "startLine": 116,
+        "startChar": 19,
+        "endLine": 116,
+        "endChar": 42
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81c46844_3110ddc1",
+        "filename": "secure_fw/services/secure_storage/flash_fs/sst_flash_fs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "As :116",
+      "range": {
+        "startLine": 124,
+        "startChar": 19,
+        "endLine": 124,
+        "endChar": 42
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ec11dd9_272d683b",
+        "filename": "secure_fw/services/secure_storage/flash_fs/sst_flash_fs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "I\u0027m going to stop writing it now, but IMO all of these should now be stripped out and replaced with:\n\nif(err) {\n    return err;\n}\n\nObfuscating errors is irritating for debugging, and means that there can be no runtime error handling by a RTOS - Some errors are likely to be transient, while some are permanent. Making everything a generic error means no handling can be done.\n\nSince all of these are apparently returning a psa_status_t we can just pass it back up the call chain. If there are internal calls that still use the PS_ERROR codes then we should create a translation function and use that on the errors when we want them to swap from PS_ERRORs to psa_status_ts",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 5
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b07ffd39_a81c1c3b",
+        "filename": "secure_fw/services/secure_storage/flash_fs/sst_flash_fs_mblock.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "Either DATA_CORRUPT or STORAGE_FAILURE",
+      "range": {
+        "startLine": 781,
+        "startChar": 15,
+        "endLine": 781,
+        "endChar": 38
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca34ddc4_80fd1f55",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "MEMORY_CORRUPTION or STORAGE_FAILURE",
+      "range": {
+        "startLine": 631,
+        "startChar": 25,
+        "endLine": 631,
+        "endChar": 38
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "28e96c27_533ff335",
+        "filename": "secure_fw/services/secure_storage/sst_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "Probably a nice feature to define MAX as well",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 53
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a0ee49e_6aa628a5",
+        "filename": "secure_fw/services/secure_storage/tfm_protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "Whitespace error",
+      "range": {
+        "startLine": 48,
+        "startChar": 56,
+        "endLine": 48,
+        "endChar": 57
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eaa762d6_11ddff6d",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "Newline?",
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "95866f98_5a65b4d9",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "Why was this changed?",
+      "range": {
+        "startLine": 264,
+        "startChar": 17,
+        "endLine": 264,
+        "endChar": 18
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bd8061b_b599990f",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "I\u0027m not entirely sure what this refers to, would it be possible for a brief explanation of what this change does?",
+      "range": {
+        "startLine": 454,
+        "startChar": 24,
+        "endLine": 454,
+        "endChar": 25
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8d310f3_471461da",
+        "filename": "test/framework/test_framework_helpers.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "This function as named should take a psa_ps_status to string, but currently takes a psa_status_t",
+      "range": {
+        "startLine": 12,
+        "startChar": 11,
+        "endLine": 12,
+        "endChar": 32
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6915e95b_803732fe",
+        "filename": "test/framework/test_framework_helpers.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "This in particular is a crypto error code, should it be in here?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 34
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7834c0b9_d6eee16e",
+        "filename": "test/suites/sst/non_secure/psa_ps_ns_interface_testsuite.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "Missing a T? or are we limited to a certain size",
+      "range": {
+        "startLine": 36,
+        "startChar": 34,
+        "endLine": 36,
+        "endChar": 35
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d085e463_45f4c2e6",
+        "filename": "test/suites/sst/secure/psa_ps_s_interface_testsuite.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2019-12-20T11:09:29Z",
+      "side": 1,
+      "message": "T",
+      "range": {
+        "startLine": 41,
+        "startChar": 34,
+        "endLine": 41,
+        "endChar": 35
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
