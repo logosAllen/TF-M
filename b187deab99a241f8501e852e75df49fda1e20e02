@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "84ed8d85_820bbaa6",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-12-20T10:41:13Z",
+      "side": 1,
+      "message": "I would change this title to:\n\n\"Adding Secure partitions\"\n\nor\n\n\"Secure Partition Definition\"\n\nEntries of this level get populated to menu entries, and we have already removed the TF-M prefix from this level in documentation.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 30
+      },
+      "revId": "b187deab99a241f8501e852e75df49fda1e20e02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a34136f_764e9b3c",
         "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
         "patchSetId": 1
@@ -48,6 +71,23 @@
     },
     {
       "key": {
+        "uuid": "570b7bfb_96d36b32",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-12-20T10:41:13Z",
+      "side": 1,
+      "message": "Is that meant to be a summary or a table of contents?\n\nIf you want the user to navigate to the appropriate section by clicking on the links you can add references to the headers instead\n\nThe main steps to add a secure partition are mainly consist of these parts:\n - :ref:`docs/user_guides/services/tfm_secure_partition_addition:Add source folder`\n - :ref:`docs/user_guides/services/tfm_secure_partition_addition:Add Manifest`\n - :ref:`docs/user_guides/services/tfm_secure_partition_addition:Add configuration`\n\nThis comes with a flat file reader experience penalty but will make navigation faster in html",
+      "revId": "b187deab99a241f8501e852e75df49fda1e20e02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bb0f5ba6_570c7a11",
         "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
         "patchSetId": 1
@@ -71,6 +111,52 @@
     },
     {
       "key": {
+        "uuid": "ef4b9f51_5acfbed2",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-12-20T10:41:13Z",
+      "side": 1,
+      "message": "manifest reference example?",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 34
+      },
+      "revId": "b187deab99a241f8501e852e75df49fda1e20e02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4937f81_121f47df",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-12-20T10:41:13Z",
+      "side": 1,
+      "message": "Distribution?",
+      "range": {
+        "startLine": 117,
+        "startChar": 20,
+        "endLine": 117,
+        "endChar": 30
+      },
+      "revId": "b187deab99a241f8501e852e75df49fda1e20e02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0d7b22de_413fbe58",
         "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
         "patchSetId": 1
@@ -91,6 +177,29 @@
       "revId": "b187deab99a241f8501e852e75df49fda1e20e02",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed7ae1df_208fdfaa",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-12-20T10:41:13Z",
+      "side": 1,
+      "message": "Distribution?",
+      "range": {
+        "startLine": 155,
+        "startChar": 21,
+        "endLine": 155,
+        "endChar": 31
+      },
+      "revId": "b187deab99a241f8501e852e75df49fda1e20e02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     },
     {
       "key": {
@@ -140,6 +249,75 @@
     },
     {
       "key": {
+        "uuid": "73bf59e8_8d721d0a",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-12-20T10:41:13Z",
+      "side": 1,
+      "message": "compilation configuration?",
+      "range": {
+        "startLine": 246,
+        "startChar": 36,
+        "endLine": 246,
+        "endChar": 53
+      },
+      "revId": "b187deab99a241f8501e852e75df49fda1e20e02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dac0c278_77128d4b",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-12-20T10:41:13Z",
+      "side": 1,
+      "message": "Reference configuration example",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 19
+      },
+      "revId": "b187deab99a241f8501e852e75df49fda1e20e02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "979b1e60_0efce7aa",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-12-20T10:41:13Z",
+      "side": 1,
+      "message": "Implementation Rules",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 10
+      },
+      "revId": "b187deab99a241f8501e852e75df49fda1e20e02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fed2b415_ea0f6f0d",
         "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
         "patchSetId": 1
@@ -183,6 +361,75 @@
       "revId": "b187deab99a241f8501e852e75df49fda1e20e02",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d7d54dcb_a30fd111",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-12-20T10:41:13Z",
+      "side": 1,
+      "message": "Since there is only one sub section of this, could we word it as :\n\nThe client must not include a buffer pointer in a structure....",
+      "range": {
+        "startLine": 310,
+        "startChar": 4,
+        "endLine": 310,
+        "endChar": 25
+      },
+      "revId": "b187deab99a241f8501e852e75df49fda1e20e02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80bcfc2a_f4cbe69b",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-12-20T10:41:13Z",
+      "side": 1,
+      "message": "Could be reworded as :\n\nThere is no requirement to ....",
+      "range": {
+        "startLine": 316,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 12
+      },
+      "revId": "b187deab99a241f8501e852e75df49fda1e20e02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee3c5907_b1213eb4",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-12-20T10:41:13Z",
+      "side": 1,
+      "message": "Same as above",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 323,
+        "endChar": 14
+      },
+      "revId": "b187deab99a241f8501e852e75df49fda1e20e02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
