@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "b98750c8_9c0c31ae",
+        "filename": "secure_fw/core/CMakeLists.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-20T08:28:41Z",
+      "side": 1,
+      "message": "The tfm_boot_data.c does not rely on attestation service anymore.\nPreviously the attestation partition ID is used in tfm_boot_data.c and if attestation is disabled, the ID wouldn\u0027t be defined either.\nNow the partition IDs are always defined.\nSo the dependencies are removed.",
+      "parentUuid": "cf0bdad0_f64a166b",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 7
+      },
+      "revId": "4f7928c7fad030ee064cc81da7f7fe5bb3ed6444",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "866001de_c9f9633f",
         "filename": "secure_fw/core/ipc/CMakeLists.inc",
         "patchSetId": 3
