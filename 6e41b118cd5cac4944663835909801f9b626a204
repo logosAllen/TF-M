@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a944b03a_eae898bd",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-12-20T14:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80868c53_80687f94",
+      "range": {
+        "startLine": 23,
+        "startChar": 37,
+        "endLine": 25,
+        "endChar": 40
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e36f13b_a37c3a90",
         "filename": "interface/include/psa/protected_storage.h",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-12-20T11:09:29Z",
       "side": 1,
       "message": "As above",
+      "range": {
+        "startLine": 26,
+        "startChar": 37,
+        "endLine": 28,
+        "endChar": 40
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ebbd6a2_f439cd56",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-12-20T14:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e36f13b_a37c3a90",
       "range": {
         "startLine": 26,
         "startChar": 37,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "fd739b7d_d69d46b2",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-12-20T14:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a4ce7ec_867690cd",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 38
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74d93dfb_fb8e5022",
         "filename": "interface/include/psa/protected_storage.h",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2019-12-20T11:09:29Z",
       "side": 1,
       "message": "UID wasn\u0027t capitalised before, should be consistent throughout comments (with the exception of referring to variable or function names)",
+      "range": {
+        "startLine": 71,
+        "startChar": 50,
+        "endLine": 71,
+        "endChar": 53
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f2e4e96a_10e99bff",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-12-20T14:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74d93dfb_fb8e5022",
       "range": {
         "startLine": 71,
         "startChar": 50,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "a14891b0_a3cfd363",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-12-20T14:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3097e8d8_82e3665d",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 7
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a3637b7e_9195295c",
         "filename": "interface/include/psa/protected_storage.h",
         "patchSetId": 1
@@ -128,6 +248,30 @@
       "writtenOn": "2019-12-20T11:09:29Z",
       "side": 1,
       "message": "Bit strange to mention the return value here - I\u0027d go for more of a generic description. People can read the return value in the function signature, we mostly care about what it does",
+      "range": {
+        "startLine": 115,
+        "startChar": 55,
+        "endLine": 115,
+        "endChar": 75
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9680658c_4b503c99",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-12-20T14:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3637b7e_9195295c",
       "range": {
         "startLine": 115,
         "startChar": 55,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "0b89e352_c5eafbb2",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-12-20T14:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ca26076_dfb4a2b3",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 8
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "151fe657_434c05d0",
         "filename": "interface/include/psa/protected_storage.h",
         "patchSetId": 1
@@ -174,6 +342,30 @@
       "writtenOn": "2019-12-20T11:09:29Z",
       "side": 1,
       "message": "Alignment",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 5
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1485cddc_4f8c9ac1",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-12-20T14:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "151fe657_434c05d0",
       "range": {
         "startLine": 161,
         "startChar": 0,
@@ -232,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "e4731b5b_1225348e",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-12-20T14:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e57fbcd3_6aac6876",
+      "range": {
+        "startLine": 164,
+        "startChar": 44,
+        "endLine": 164,
+        "endChar": 46
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ea69a02_ad36da70",
         "filename": "interface/include/psa/protected_storage.h",
         "patchSetId": 1
@@ -243,6 +459,30 @@
       "writtenOn": "2019-12-20T11:09:29Z",
       "side": 1,
       "message": "\"The capacity to be allocated in bytes\" might be better",
+      "range": {
+        "startLine": 170,
+        "startChar": 27,
+        "endLine": 170,
+        "endChar": 58
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c5322cc_7cbdd33c",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-12-20T14:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ea69a02_ad36da70",
       "range": {
         "startLine": 170,
         "startChar": 27,
@@ -278,6 +518,30 @@
     },
     {
       "key": {
+        "uuid": "89a21eb7_e253c255",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-12-20T14:05:55Z",
+      "side": 1,
+      "message": "What is considered an INVALID_ARGUMENT is call specific. \"PSA Storage API 1.0\" Doc-Number \"ARM IHI 0087\" specifies that  this is an invalid case for this method",
+      "parentUuid": "f1862493_5c55c66d",
+      "range": {
+        "startLine": 185,
+        "startChar": 42,
+        "endLine": 185,
+        "endChar": 72
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4332d348_4728f147",
         "filename": "interface/include/psa/protected_storage.h",
         "patchSetId": 1
@@ -289,6 +553,30 @@
       "writtenOn": "2019-12-20T11:09:29Z",
       "side": 1,
       "message": "Alignment",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 8
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53d13e7f_446091e0",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-12-20T14:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4332d348_4728f147",
       "range": {
         "startLine": 194,
         "startChar": 0,
@@ -324,6 +612,30 @@
     },
     {
       "key": {
+        "uuid": "efad08cb_7c55ee11",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-12-20T14:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c23b895_920bf9e9",
+      "range": {
+        "startLine": 198,
+        "startChar": 2,
+        "endLine": 198,
+        "endChar": 3
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "564eca43_df5e5693",
         "filename": "interface/include/psa/protected_storage.h",
         "patchSetId": 1
@@ -335,6 +647,30 @@
       "writtenOn": "2019-12-20T11:09:29Z",
       "side": 1,
       "message": "This should all be one sentence - maybe \"permitted, which will make no change to\"",
+      "range": {
+        "startLine": 199,
+        "startChar": 37,
+        "endLine": 200,
+        "endChar": 55
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "049711fb_bdb97419",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-12-20T14:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "564eca43_df5e5693",
       "range": {
         "startLine": 199,
         "startChar": 37,
@@ -370,6 +706,30 @@
     },
     {
       "key": {
+        "uuid": "42f7e483_3085869d",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-12-20T14:05:55Z",
+      "side": 1,
+      "message": "The spec is quite unclear as well :)",
+      "parentUuid": "25f3fc23_9f9e55fb",
+      "range": {
+        "startLine": 202,
+        "startChar": 30,
+        "endLine": 202,
+        "endChar": 52
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36c07389_99792a10",
         "filename": "interface/include/psa/protected_storage.h",
         "patchSetId": 1
@@ -381,6 +741,30 @@
       "writtenOn": "2019-12-20T11:09:29Z",
       "side": 1,
       "message": "Is this the only operation that can return this one?",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 58
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b12abd4_38b628c4",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-12-20T14:05:55Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "36c07389_99792a10",
       "range": {
         "startLine": 234,
         "startChar": 0,
@@ -439,6 +823,30 @@
     },
     {
       "key": {
+        "uuid": "db7d29d5_cdc3b04e",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-12-20T14:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cd9ed88_cd2ec01d",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 6
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "458349fd_eb318205",
         "filename": "interface/include/psa/protected_storage.h",
         "patchSetId": 1
@@ -450,6 +858,30 @@
       "writtenOn": "2019-12-20T11:09:29Z",
       "side": 1,
       "message": "Should use retval?",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 35
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "209439be_1cb56c0a",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-12-20T14:05:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "458349fd_eb318205",
       "range": {
         "startLine": 250,
         "startChar": 0,
@@ -820,6 +1252,30 @@
       "writtenOn": "2019-12-20T11:09:29Z",
       "side": 1,
       "message": "Probably a nice feature to define MAX as well",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 53
+      },
+      "revId": "6e41b118cd5cac4944663835909801f9b626a204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e82970b6_552d25be",
+        "filename": "secure_fw/services/secure_storage/sst_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2019-12-20T14:05:55Z",
+      "side": 1,
+      "message": "Still there is no need for it right now",
+      "parentUuid": "28e96c27_533ff335",
       "range": {
         "startLine": 44,
         "startChar": 0,
