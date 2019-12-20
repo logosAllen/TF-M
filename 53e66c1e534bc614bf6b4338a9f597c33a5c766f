@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6d78776_2838718d",
+        "filename": "secure_fw/spm/tfm_spm_db.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2019-12-20T23:27:47Z",
+      "side": 1,
+      "message": "Looks like you need to re-generate this file - the entry above has platform_data_list.",
+      "range": {
+        "startLine": 1274,
+        "startChar": 8,
+        "endLine": 1274,
+        "endChar": 41
+      },
+      "revId": "53e66c1e534bc614bf6b4338a9f597c33a5c766f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
