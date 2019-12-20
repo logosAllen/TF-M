@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4a7e7454_142b65d1",
+        "filename": "docs/design_documents/sst_key_management.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-20T11:47:09Z",
+      "side": 1,
+      "message": "Entropy is what the TBSA-M specifies and what we care about here. But it also specifies the data size to be the same",
+      "parentUuid": "495261ba_3e22bd46",
+      "range": {
+        "startLine": 20,
+        "startChar": 59,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "bf0463d861569b79b0a4bae22cbc7c5f4e574c25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e07fef6_b5dccdb4",
         "filename": "docs/design_documents/sst_key_management.rst",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2019-12-19T14:47:03Z",
       "side": 1,
       "message": "I think a better argument here would be about re-keying to mitigate impact from a lost key - Any cryptosystem we are using are unlikely to be weak to cryptanalysis such that we care about the volume of samples available to an attacker.",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 9
+      },
+      "revId": "bf0463d861569b79b0a4bae22cbc7c5f4e574c25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b084f6c_2a8897e5",
+        "filename": "docs/design_documents/sst_key_management.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-20T11:47:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e07fef6_b5dccdb4",
       "range": {
         "startLine": 34,
         "startChar": 2,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "0851b320_9fd9212d",
+        "filename": "docs/design_documents/sst_key_management.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-20T11:47:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9f9ac74_4e88d4f3",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 50
+      },
+      "revId": "bf0463d861569b79b0a4bae22cbc7c5f4e574c25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "066f1f78_7fb2da7f",
         "filename": "docs/design_documents/sst_key_management.rst",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2019-12-19T14:47:03Z",
       "side": 1,
       "message": "Again possible confusing between entropy and key length - it\u0027s possible to have a HUK that is 128 bits long with much less than 128 bits of entropy. Probably worth being more clear between the two",
+      "range": {
+        "startLine": 113,
+        "startChar": 28,
+        "endLine": 113,
+        "endChar": 78
+      },
+      "revId": "bf0463d861569b79b0a4bae22cbc7c5f4e574c25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d111fa1_7b912354",
+        "filename": "docs/design_documents/sst_key_management.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-20T11:47:09Z",
+      "side": 1,
+      "message": "Avoided mentioning length because entropy is the important thing here",
+      "parentUuid": "066f1f78_7fb2da7f",
       "range": {
         "startLine": 113,
         "startChar": 28,
