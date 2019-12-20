@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a64db8e_67dbe8a2",
+        "filename": "test/suites/qcbor/non_secure/qcbor_ns_testsuite.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-12-20T07:39:54Z",
+      "side": 1,
+      "message": "A concern here: If the user wants to enable the fputs_wrapper() to print the test result, how can we implement that?",
+      "range": {
+        "startLine": 115,
+        "startChar": 31,
+        "endLine": 115,
+        "endChar": 35
+      },
+      "revId": "33d8eb2121e9cddb8d0833d1baa1350c3727c78e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
