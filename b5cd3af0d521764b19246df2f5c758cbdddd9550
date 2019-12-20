@@ -126,6 +126,24 @@
     },
     {
       "key": {
+        "uuid": "1bd9032c_2259d1a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-20T03:23:42Z",
+      "side": 1,
+      "message": "Thanks for the review and inputs.\nIndeed, for CMSIS, only C code level changes are required. And it\u0027s only an initial modularization change to be compliant with CMSIS.\nAgain we are working on TF-M profiles, so much more works on build system are expected.",
+      "parentUuid": "7ba8453e_4e21f09d",
+      "revId": "b5cd3af0d521764b19246df2f5c758cbdddd9550",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec83d4a1_857b1973",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
