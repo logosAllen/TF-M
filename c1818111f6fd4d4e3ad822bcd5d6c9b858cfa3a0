@@ -1,0 +1,596 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2720baae_3b6776a9",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-20T16:42:57Z",
+      "side": 1,
+      "message": "needs one space indent",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 2
+      },
+      "revId": "c1818111f6fd4d4e3ad822bcd5d6c9b858cfa3a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "858ce77c_f4ca07d3",
+        "filename": "interface/src/tfm_sst_func_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-20T16:42:57Z",
+      "side": 1,
+      "message": "needs cast to (uint32_t)",
+      "range": {
+        "startLine": 102,
+        "startChar": 34,
+        "endLine": 102,
+        "endChar": 38
+      },
+      "revId": "c1818111f6fd4d4e3ad822bcd5d6c9b858cfa3a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4253ec95_99a5e6f6",
+        "filename": "interface/src/tfm_sst_ipc_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-20T16:42:57Z",
+      "side": 1,
+      "message": "missing the check for p_data_length\u003d\u003dNULL that is in the func_api.c implementation",
+      "revId": "c1818111f6fd4d4e3ad822bcd5d6c9b858cfa3a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aee034e_607823c9",
+        "filename": "secure_fw/services/secure_storage/flash/sst_flash.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-20T16:42:57Z",
+      "side": 1,
+      "message": "needs aligning",
+      "range": {
+        "startLine": 59,
+        "startChar": 34,
+        "endLine": 59,
+        "endChar": 35
+      },
+      "revId": "c1818111f6fd4d4e3ad822bcd5d6c9b858cfa3a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e51d6b63_a66209f0",
+        "filename": "secure_fw/services/secure_storage/flash_fs/sst_flash_fs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-20T16:42:57Z",
+      "side": 1,
+      "message": "needs aligning with above",
+      "range": {
+        "startLine": 94,
+        "startChar": 43,
+        "endLine": 94,
+        "endChar": 44
+      },
+      "revId": "c1818111f6fd4d4e3ad822bcd5d6c9b858cfa3a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63787e97_aa0340ce",
+        "filename": "secure_fw/services/secure_storage/flash_fs/sst_flash_fs_dblock.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-20T16:42:57Z",
+      "side": 1,
+      "message": "needs aligning",
+      "range": {
+        "startLine": 64,
+        "startChar": 46,
+        "endLine": 64,
+        "endChar": 47
+      },
+      "revId": "c1818111f6fd4d4e3ad822bcd5d6c9b858cfa3a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4027274_4b7eeb74",
+        "filename": "secure_fw/services/secure_storage/flash_fs/sst_flash_fs_mblock.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-20T16:42:57Z",
+      "side": 1,
+      "message": "can go on previous line",
+      "range": {
+        "startLine": 571,
+        "startChar": 61,
+        "endLine": 571,
+        "endChar": 79
+      },
+      "revId": "c1818111f6fd4d4e3ad822bcd5d6c9b858cfa3a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "745150ca_49e12298",
+        "filename": "secure_fw/services/secure_storage/flash_fs/sst_flash_fs_mblock.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-20T16:42:57Z",
+      "side": 1,
+      "message": "can go on previous line",
+      "range": {
+        "startLine": 603,
+        "startChar": 61,
+        "endLine": 603,
+        "endChar": 79
+      },
+      "revId": "c1818111f6fd4d4e3ad822bcd5d6c9b858cfa3a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfc03861_479bdc0a",
+        "filename": "secure_fw/services/secure_storage/sst_encrypted_object.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-20T16:42:57Z",
+      "side": 1,
+      "message": "should fit on one line now",
+      "range": {
+        "startLine": 139,
+        "startChar": 39,
+        "endLine": 139,
+        "endChar": 64
+      },
+      "revId": "c1818111f6fd4d4e3ad822bcd5d6c9b858cfa3a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "110e9aec_bd9d9244",
+        "filename": "secure_fw/services/secure_storage/sst_encrypted_object.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-20T16:42:57Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 173,
+        "startChar": 40,
+        "endLine": 173,
+        "endChar": 65
+      },
+      "revId": "c1818111f6fd4d4e3ad822bcd5d6c9b858cfa3a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fd89f5e_4d0240aa",
+        "filename": "secure_fw/services/secure_storage/sst_object_system.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-20T16:42:57Z",
+      "side": 1,
+      "message": "no gap",
+      "range": {
+        "startLine": 187,
+        "startChar": 37,
+        "endLine": 187,
+        "endChar": 38
+      },
+      "revId": "c1818111f6fd4d4e3ad822bcd5d6c9b858cfa3a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "044a0e8d_727633f1",
+        "filename": "secure_fw/services/secure_storage/sst_object_system.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-20T16:42:57Z",
+      "side": 1,
+      "message": "shouldn\u0027t be a gap",
+      "range": {
+        "startLine": 54,
+        "startChar": 37,
+        "endLine": 54,
+        "endChar": 38
+      },
+      "revId": "c1818111f6fd4d4e3ad822bcd5d6c9b858cfa3a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2133f475_498802f5",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-20T16:42:57Z",
+      "side": 1,
+      "message": "needs aligning with above",
+      "range": {
+        "startLine": 732,
+        "startChar": 48,
+        "endLine": 732,
+        "endChar": 66
+      },
+      "revId": "c1818111f6fd4d4e3ad822bcd5d6c9b858cfa3a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d63fc44_c988bbb9",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-20T16:42:57Z",
+      "side": 1,
+      "message": "should fit on one line",
+      "range": {
+        "startLine": 765,
+        "startChar": 51,
+        "endLine": 765,
+        "endChar": 65
+      },
+      "revId": "c1818111f6fd4d4e3ad822bcd5d6c9b858cfa3a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07311514_c9b875e6",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 929,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-20T16:42:57Z",
+      "side": 1,
+      "message": "should fit on one line now",
+      "range": {
+        "startLine": 929,
+        "startChar": 46,
+        "endLine": 929,
+        "endChar": 62
+      },
+      "revId": "c1818111f6fd4d4e3ad822bcd5d6c9b858cfa3a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e27d3951_4695674e",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-20T16:42:57Z",
+      "side": 1,
+      "message": "needs aligning with above",
+      "range": {
+        "startLine": 1021,
+        "startChar": 50,
+        "endLine": 1021,
+        "endChar": 68
+      },
+      "revId": "c1818111f6fd4d4e3ad822bcd5d6c9b858cfa3a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91480372_5d3ae383",
+        "filename": "secure_fw/services/secure_storage/tfm_protected_storage.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-20T16:42:57Z",
+      "side": 1,
+      "message": "needs aligning",
+      "range": {
+        "startLine": 47,
+        "startChar": 28,
+        "endLine": 47,
+        "endChar": 50
+      },
+      "revId": "c1818111f6fd4d4e3ad822bcd5d6c9b858cfa3a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6c61a9f_71166cf5",
+        "filename": "secure_fw/services/secure_storage/tfm_protected_storage.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-20T16:42:57Z",
+      "side": 1,
+      "message": "There are new flags now, should be:\n\n    if (create_flags \u0026 ~(PSA_STORAGE_FLAG_WRITE_ONCE |\n                         PSA_STORAGE_FLAG_NO_CONFIDENTIALITY |\n                         PSA_STORAGE_FLAG_NO_REPLAY_PROTECTION)) {",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 54
+      },
+      "revId": "c1818111f6fd4d4e3ad822bcd5d6c9b858cfa3a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da2593b4_be6712b5",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-20T16:42:57Z",
+      "side": 1,
+      "message": "should be PSA_ERROR_GENERIC_ERROR now",
+      "range": {
+        "startLine": 47,
+        "startChar": 19,
+        "endLine": 47,
+        "endChar": 47
+      },
+      "revId": "c1818111f6fd4d4e3ad822bcd5d6c9b858cfa3a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16f69f9d_478d1449",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-20T16:42:57Z",
+      "side": 1,
+      "message": "init failure should be PSA_ERROR_GENERIC_ERROR in each function",
+      "range": {
+        "startLine": 65,
+        "startChar": 15,
+        "endLine": 65,
+        "endChar": 43
+      },
+      "revId": "c1818111f6fd4d4e3ad822bcd5d6c9b858cfa3a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48783a4d_44399e63",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-20T16:42:57Z",
+      "side": 1,
+      "message": "the rest of the PSA_ERROR_CONNECTION_REFUSED should be changed to PSA_ERROR_PROGRAMMER_ERROR",
+      "range": {
+        "startLine": 70,
+        "startChar": 15,
+        "endLine": 70,
+        "endChar": 43
+      },
+      "revId": "c1818111f6fd4d4e3ad822bcd5d6c9b858cfa3a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b634816_2f60a493",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-20T16:42:57Z",
+      "side": 1,
+      "message": "double semicolon",
+      "range": {
+        "startLine": 142,
+        "startChar": 78,
+        "endLine": 142,
+        "endChar": 79
+      },
+      "revId": "c1818111f6fd4d4e3ad822bcd5d6c9b858cfa3a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49543574_46053e67",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-20T16:42:57Z",
+      "side": 1,
+      "message": "can just directly return",
+      "range": {
+        "startLine": 184,
+        "startChar": 4,
+        "endLine": 184,
+        "endChar": 12
+      },
+      "revId": "c1818111f6fd4d4e3ad822bcd5d6c9b858cfa3a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28676ead_759aaa98",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-20T16:42:57Z",
+      "side": 1,
+      "message": "should also check (out_len !\u003d 0)",
+      "range": {
+        "startLine": 200,
+        "startChar": 8,
+        "endLine": 200,
+        "endChar": 21
+      },
+      "revId": "c1818111f6fd4d4e3ad822bcd5d6c9b858cfa3a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cd69540_e71f7478",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-20T16:42:57Z",
+      "side": 1,
+      "message": "these should be PSA_ERROR_PROGRAMMER_ERROR",
+      "range": {
+        "startLine": 315,
+        "startChar": 15,
+        "endLine": 315,
+        "endChar": 41
+      },
+      "revId": "c1818111f6fd4d4e3ad822bcd5d6c9b858cfa3a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e36b1d8_c30ffca8",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2019-12-20T16:42:57Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 320,
+        "startChar": 15,
+        "endLine": 320,
+        "endChar": 41
+      },
+      "revId": "c1818111f6fd4d4e3ad822bcd5d6c9b858cfa3a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
