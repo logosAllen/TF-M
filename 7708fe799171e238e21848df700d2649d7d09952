@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f02e9dc_35345aa9",
+        "filename": "test/suites/qcbor/non_secure/qcbor_ns_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-12-23T02:23:05Z",
+      "side": 1,
+      "message": "Does the following look better?\n\n```\n    (void)out_ctx;\n    (void)new_Line;\n\n    /*\n     * To get test result per test case then change the preprocessing condiition\n     * check #if 0 to #if 1\n     */\n# if 0\n    TEST_LOG(\"%s\", string);\n#else\n    (void)string;\n#endif\n```",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 17
+      },
+      "revId": "7708fe799171e238e21848df700d2649d7d09952",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
