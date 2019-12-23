@@ -22,6 +22,30 @@
       "revId": "29b0550e2050c3d61259d1715d74d171049b8296",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e70c565_c2840054",
+        "filename": "interface/src/tfm_ns_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-12-23T02:47:51Z",
+      "side": 1,
+      "message": "Not so serious. :)\nIt can be a glitch or multiple devices share the same interrupt line.\nIMO, few spurious interrupts from Secure side won\u0027t be a big problem in NS side. It can be necessary to detect spurious interrupts flood in Secure side.",
+      "parentUuid": "2ae3ae74_89aa704e",
+      "range": {
+        "startLine": 257,
+        "startChar": 4,
+        "endLine": 257,
+        "endChar": 35
+      },
+      "revId": "29b0550e2050c3d61259d1715d74d171049b8296",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
