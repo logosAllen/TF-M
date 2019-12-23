@@ -22,6 +22,29 @@
       "revId": "53e66c1e534bc614bf6b4338a9f597c33a5c766f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92eb7682_6ee53512",
+        "filename": "secure_fw/spm/tfm_spm_db.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-12-23T02:30:46Z",
+      "side": 1,
+      "message": "It looks weird here. Why platform_data is generated instead of platform_data_list?\nThanks a lot for the review. I didn\u0027t even go through this file after it is generated.",
+      "range": {
+        "startLine": 1274,
+        "startChar": 9,
+        "endLine": 1274,
+        "endChar": 34
+      },
+      "revId": "53e66c1e534bc614bf6b4338a9f597c33a5c766f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
