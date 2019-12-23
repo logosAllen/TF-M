@@ -46,6 +46,30 @@
       "revId": "d49f0dbbd78d819ab1898c7f9d2f945dc89e8697",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06851c74_88dfba0f",
+        "filename": "secure_fw/services/crypto/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-23T08:20:25Z",
+      "side": 1,
+      "message": "I think both have to be defined. User config files could be anywhere.\nYou cannot assume, \"compute\" or constraint the file path.",
+      "parentUuid": "d4b1a814_9770809f",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 79,
+        "endChar": 78
+      },
+      "revId": "d49f0dbbd78d819ab1898c7f9d2f945dc89e8697",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
