@@ -46,6 +46,30 @@
       "revId": "b05fd9af4317519838ada11204d9c83d73f154c5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77a5ec46_121546f2",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-24T05:42:35Z",
+      "side": 1,
+      "message": "Ah, you\u0027re right, my bad.",
+      "parentUuid": "33c56fba_362a4a5a",
+      "range": {
+        "startLine": 275,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 8
+      },
+      "revId": "b05fd9af4317519838ada11204d9c83d73f154c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
