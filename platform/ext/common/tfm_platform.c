@@ -26,3 +26,15 @@ enum tfm_plat_err_t tfm_spm_hal_post_init(void)
 
     return TFM_PLAT_ERR_SUCCESS;
 }
+
+__WEAK void tfm_spm_hal_system_reset(void)
+{
+    /*
+     * Only do a dead loop in this weak fucntio to prevent that the system reset
+     * function in some platforms may not work rightly.
+     * Please implement this function on each platform independently.
+     * For example, it can call "NVIC_SystemReset()" here.
+     */
+    while (1)
+        ;
+}
