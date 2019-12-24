@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "f5eabe9a_dccc3e5f",
+        "filename": "test/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-12-24T03:20:09Z",
+      "side": 1,
+      "message": "Ok, I think you can create a tick in https://developer.trustedfirmware.org. So that we can enhance it in the future.",
+      "parentUuid": "d7f3b12f_a53f03d8",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 0
+      },
+      "revId": "59ae140fd0a4bcce9ca43a19838f2ec17235308e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2489302b_1100bb42",
         "filename": "test/framework/non_secure_suites.c",
         "patchSetId": 4
