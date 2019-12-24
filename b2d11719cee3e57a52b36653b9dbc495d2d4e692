@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8949f6f3_eabb670e",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-24T08:43:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "84cd99ec_ff9ed623",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 0
+      },
+      "revId": "b2d11719cee3e57a52b36653b9dbc495d2d4e692",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b03e95d_6bcfa562",
         "filename": "test/CMakeLists.txt",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "0d2fe533_1126a730",
+        "filename": "test/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-24T08:43:28Z",
+      "side": 1,
+      "message": "Yes, it is duplicated",
+      "parentUuid": "6b03e95d_6bcfa562",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 7
+      },
+      "revId": "b2d11719cee3e57a52b36653b9dbc495d2d4e692",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c676542a_851d08d5",
         "filename": "test/TestConfig.cmake",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2019-12-24T07:01:08Z",
       "side": 1,
       "message": "It will be better to add some comment like this:\nDisable test if the related secure partition is not enabled.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "b2d11719cee3e57a52b36653b9dbc495d2d4e692",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "61682b7a_7c6f3aaf",
+        "filename": "test/TestConfig.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-24T08:43:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c676542a_851d08d5",
       "range": {
         "startLine": 16,
         "startChar": 0,
