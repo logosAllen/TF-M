@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f622b0aa_aaed9a0e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-12-24T10:42:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1047986a_aebef833",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "4e1424aa78e7dfe3fe6b3b6a09eaae4aedfc920b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b20c7a5e_becded9b",
         "filename": "secure_fw/core/tfm_utils.c",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "4e1424aa78e7dfe3fe6b3b6a09eaae4aedfc920b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdf54845_e66cd23a",
+        "filename": "secure_fw/core/tfm_utils.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-12-24T10:42:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b20c7a5e_becded9b",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 7
+      },
+      "revId": "4e1424aa78e7dfe3fe6b3b6a09eaae4aedfc920b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
