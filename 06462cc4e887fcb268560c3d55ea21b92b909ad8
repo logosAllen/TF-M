@@ -22,6 +22,30 @@
       "revId": "06462cc4e887fcb268560c3d55ea21b92b909ad8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5ead094_4d40b1dc",
+        "filename": "secure_fw/core/tfm_utils.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-12-24T10:42:04Z",
+      "side": 1,
+      "message": "In chapter 3.5.2 of PSA FF 1.0.0, it says this:\nFor simple systems, it can be more appropriate for the SPM to restart the entire system when a programmer error is detected in either the SPE or NSPE.\nSo, in the first step, we just implement to reset the system. But of course, we need to do a different process for programmer errors.",
+      "parentUuid": "676c5544_e3a237f3",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 7
+      },
+      "revId": "06462cc4e887fcb268560c3d55ea21b92b909ad8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
