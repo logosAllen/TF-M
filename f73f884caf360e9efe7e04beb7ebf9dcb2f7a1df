@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce9bebc8_44996c1e",
+        "filename": "secure_fw/core/ipc/tfm_psa_client_call.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-12-24T09:57:23Z",
+      "side": 1,
+      "message": "Return PSA_ERROR_PROGRAMMER_ERROR immediately for the connection has been terminated by the RoT Service.",
+      "range": {
+        "startLine": 154,
+        "startChar": 6,
+        "endLine": 155,
+        "endChar": 24
+      },
+      "revId": "f73f884caf360e9efe7e04beb7ebf9dcb2f7a1df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "942d6137_8fb7e18a",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-12-24T09:57:23Z",
+      "side": 1,
+      "message": "Move line 710 to 713 here to update status directly.",
+      "range": {
+        "startLine": 697,
+        "startChar": 12,
+        "endLine": 697,
+        "endChar": 13
+      },
+      "revId": "f73f884caf360e9efe7e04beb7ebf9dcb2f7a1df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
