@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "629c6ffe_f115551c",
+        "filename": "test/suites/ipc/non_secure/ipc_ns_interface_testsuite.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2019-12-24T10:42:15Z",
+      "side": 1,
+      "message": "sure",
+      "parentUuid": "952c1e2a_f46fe249",
+      "range": {
+        "startLine": 353,
+        "startChar": 0,
+        "endLine": 354,
+        "endChar": 3
+      },
+      "revId": "175f6e5fd43b3c8a1750ff95adf026b3590da960",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d0e192c_f13418cd",
         "filename": "test/test_services/tfm_ipc_service/tfm_ipc_service_partition.yaml",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-12-24T10:03:09Z",
       "side": 1,
       "message": "Suggest to name it as IPC_SERVICE_TEST_DETECT_CONCURRENT_HANDLE to remove confuse.",
+      "range": {
+        "startLine": 47,
+        "startChar": 15,
+        "endLine": 47,
+        "endChar": 48
+      },
+      "revId": "175f6e5fd43b3c8a1750ff95adf026b3590da960",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5d41e4ac_d4ff6a48",
+        "filename": "test/test_services/tfm_ipc_service/tfm_ipc_service_partition.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2019-12-24T10:42:15Z",
+      "side": 1,
+      "message": "sure",
+      "parentUuid": "5d0e192c_f13418cd",
       "range": {
         "startLine": 47,
         "startChar": 15,
