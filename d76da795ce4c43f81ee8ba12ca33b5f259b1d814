@@ -94,6 +94,30 @@
       "revId": "d76da795ce4c43f81ee8ba12ca33b5f259b1d814",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e44e975c_c60897d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-24T09:28:19Z",
+      "side": 1,
+      "message": "Should be \"It is recommended that\" not \"it recommends\".\nOr \"the PSA FF 1.0.0 recommends that\".",
+      "parentUuid": "ed965590_ecd3aa91",
+      "range": {
+        "startLine": 9,
+        "startChar": 30,
+        "endLine": 9,
+        "endChar": 40
+      },
+      "revId": "d76da795ce4c43f81ee8ba12ca33b5f259b1d814",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
