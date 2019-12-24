@@ -22,6 +22,30 @@
       "revId": "b05fd9af4317519838ada11204d9c83d73f154c5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33c56fba_362a4a5a",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-12-24T04:44:37Z",
+      "side": 1,
+      "message": "It is used in linker script. The linking will fail if the corresponding flag is not set. It is a different flag from that used in compiling.",
+      "parentUuid": "33c27e2e_51d2169d",
+      "range": {
+        "startLine": 275,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 8
+      },
+      "revId": "b05fd9af4317519838ada11204d9c83d73f154c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
