@@ -167,6 +167,29 @@
     },
     {
       "key": {
+        "uuid": "16efe83d_9698a271",
+        "filename": "test/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-12-24T05:37:15Z",
+      "side": 1,
+      "message": "Please remove Invert test cases",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 31
+      },
+      "revId": "59ae140fd0a4bcce9ca43a19838f2ec17235308e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2489302b_1100bb42",
         "filename": "test/framework/non_secure_suites.c",
         "patchSetId": 4
@@ -254,6 +277,29 @@
         "startChar": 11,
         "endLine": 69,
         "endChar": 28
+      },
+      "revId": "59ae140fd0a4bcce9ca43a19838f2ec17235308e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b806992b_8c837d0a",
+        "filename": "test/framework/secure_suites.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-12-24T05:37:15Z",
+      "side": 1,
+      "message": "Invert test cases are removed",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 43
       },
       "revId": "59ae140fd0a4bcce9ca43a19838f2ec17235308e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
