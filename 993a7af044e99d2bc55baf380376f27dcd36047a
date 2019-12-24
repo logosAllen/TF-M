@@ -46,6 +46,30 @@
       "revId": "993a7af044e99d2bc55baf380376f27dcd36047a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e48e96eb_3b3346f7",
+        "filename": "platform/ext/target/mps2/an519/spm_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-24T09:42:50Z",
+      "side": 1,
+      "message": "So implementations of the two HALs are independent and could be different?",
+      "parentUuid": "5db1b864_cdc79105",
+      "range": {
+        "startLine": 271,
+        "startChar": 4,
+        "endLine": 271,
+        "endChar": 20
+      },
+      "revId": "993a7af044e99d2bc55baf380376f27dcd36047a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
