@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "50a1fad8_f3a30824",
+        "filename": "lib/t_cose/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-24T03:11:10Z",
+      "side": 1,
+      "message": "Good question.\nThis include should have been added by this library itself. It previously relied on other CMake files to include. e.g. the attestation test(I didn\u0027t remember who exactly).\nSo if the one it relied on was disabled, then no one would be including the path for it and it could not find the headers need.\nSo this line is added to remove the dependency on others to include the header path for it.",
+      "parentUuid": "df47c53d_208142e2",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 98
+      },
+      "revId": "59ae140fd0a4bcce9ca43a19838f2ec17235308e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "589caa0b_6adacd42",
         "filename": "test/CMakeLists.txt",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2019-12-23T03:15:00Z",
       "side": 1,
       "message": "I think it will be better to change it to internal trusted storage to align with its macro.",
+      "range": {
+        "startLine": 79,
+        "startChar": 65,
+        "endLine": 79,
+        "endChar": 68
+      },
+      "revId": "59ae140fd0a4bcce9ca43a19838f2ec17235308e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "573fbfc0_1a2c80f3",
+        "filename": "test/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-24T03:11:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "589caa0b_6adacd42",
       "range": {
         "startLine": 79,
         "startChar": 65,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d7f3b12f_a53f03d8",
+        "filename": "test/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-24T03:11:10Z",
+      "side": 1,
+      "message": "It\u0027s a little bit tricky.\nTake IPC as an example. It has been set (correctly with dependencies with IPC model) in the CommonConfig.cmake which is included right at the beginning of the CMakeLists.cmake. If we provide an option of it here.\nWe need to check the dependence again.\nMore major changes are needed to address this kind of issues.\nSo it\u0027s kind of out of scope of this patch.",
+      "parentUuid": "9ccf7ee7_52fc7b52",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 0
+      },
+      "revId": "59ae140fd0a4bcce9ca43a19838f2ec17235308e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2489302b_1100bb42",
         "filename": "test/framework/non_secure_suites.c",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "e5eea815_43739b02",
+        "filename": "test/framework/non_secure_suites.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-24T03:11:10Z",
+      "side": 1,
+      "message": "I think this dependency can be removed directly as it has already been taken care of in cmake configurations files.",
+      "parentUuid": "2489302b_1100bb42",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 41
+      },
+      "revId": "59ae140fd0a4bcce9ca43a19838f2ec17235308e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f2147f3b_add0d0bb",
         "filename": "test/framework/non_secure_suites.c",
         "patchSetId": 4
@@ -105,6 +201,30 @@
       "writtenOn": "2019-12-23T05:02:06Z",
       "side": 1,
       "message": "I guess it was introduced by a rebase but can you try to find out what INVERT is?",
+      "range": {
+        "startLine": 69,
+        "startChar": 11,
+        "endLine": 69,
+        "endChar": 28
+      },
+      "revId": "59ae140fd0a4bcce9ca43a19838f2ec17235308e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1a01c42_3760761d",
+        "filename": "test/framework/non_secure_suites.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-24T03:11:10Z",
+      "side": 1,
+      "message": "There was a patch removing this. I\u0027ll rebase my patches and it will disappear.",
+      "parentUuid": "f2147f3b_add0d0bb",
       "range": {
         "startLine": 69,
         "startChar": 11,
