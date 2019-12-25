@@ -71,6 +71,78 @@
     },
     {
       "key": {
+        "uuid": "d999653e_b76f6624",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-12-25T05:40:56Z",
+      "side": 1,
+      "message": "Good suggestion.",
+      "parentUuid": "9f2b455b_d2e091eb",
+      "range": {
+        "startLine": 11,
+        "startChar": 40,
+        "endLine": 11,
+        "endChar": 55
+      },
+      "revId": "93e70580d01dbbffb0eefb64a2c237f96d684a98",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed3fd8f4_2e488a86",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-12-25T05:40:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4b192316_4847c58c",
+      "range": {
+        "startLine": 11,
+        "startChar": 32,
+        "endLine": 11,
+        "endChar": 39
+      },
+      "revId": "93e70580d01dbbffb0eefb64a2c237f96d684a98",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0efd44a_fe499f79",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-12-25T05:40:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a9cf25e5_d7be149d",
+      "range": {
+        "startLine": 11,
+        "startChar": 27,
+        "endLine": 11,
+        "endChar": 31
+      },
+      "revId": "93e70580d01dbbffb0eefb64a2c237f96d684a98",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b203c079_3bb66c6a",
         "filename": "platform/ext/common/tfm_platform.c",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2019-12-25T05:25:28Z",
       "side": 1,
       "message": "Same comment as the commit message.",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 54
+      },
+      "revId": "93e70580d01dbbffb0eefb64a2c237f96d684a98",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffe53ea7_f504260f",
+        "filename": "platform/ext/common/tfm_platform.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-12-25T05:40:56Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "b203c079_3bb66c6a",
       "range": {
         "startLine": 33,
         "startChar": 6,
