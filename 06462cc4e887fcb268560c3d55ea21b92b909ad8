@@ -46,6 +46,30 @@
       "revId": "06462cc4e887fcb268560c3d55ea21b92b909ad8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b09a4eb_935fd965",
+        "filename": "secure_fw/core/tfm_utils.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-25T05:45:30Z",
+      "side": 1,
+      "message": "I saw your quote.\nBut that\u0027s not my point.\nWhat I can see from this change is that you\u0027re implementing the panic function of the TF-M core.\nAnd you do a reset here which is correct because the FF spec recommends doing that.\nBut this change has nothing to do with programmer error.\nThese two things are connected only if you are causing SPM panic when a programmer error is detected. We are not going to discuss if this is right or not but this(the relation between panic and programmer error) can not be seen in this change.",
+      "parentUuid": "b5ead094_4d40b1dc",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 7
+      },
+      "revId": "06462cc4e887fcb268560c3d55ea21b92b909ad8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
