@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "32d3e945_86d9faa7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2019-12-25T01:56:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "106feeb8_1526ed7c",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "ebf125c09e5d37ab9d0c110bcce62a2fffa40fb5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e31ee140_982eb16a",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7f8fd672_459e0f72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2019-12-25T01:56:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e31ee140_982eb16a",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 33
+      },
+      "revId": "ebf125c09e5d37ab9d0c110bcce62a2fffa40fb5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a1e3920b_0e851cc0",
         "filename": "secure_fw/core/ipc/tfm_psa_client_call.c",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2019-12-24T09:48:21Z",
       "side": 1,
       "message": "One space is needed after \"if\"",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 7
+      },
+      "revId": "ebf125c09e5d37ab9d0c110bcce62a2fffa40fb5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e585da40_a1a25a76",
+        "filename": "secure_fw/core/ipc/tfm_psa_client_call.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2019-12-25T01:56:35Z",
+      "side": 1,
+      "message": "Refined in the next patch, I will move here.",
+      "parentUuid": "a1e3920b_0e851cc0",
       "range": {
         "startLine": 148,
         "startChar": 4,
