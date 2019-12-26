@@ -377,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "e17f72c7_828839ac",
+        "filename": "secure_fw/lib/sprt/CMakeLists.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-26T03:47:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a9eeddf6_620132c5",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 36
+      },
+      "revId": "4c5e9abcc9a99579dd7889f082c6338f6daa72df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a7fe7c5_2b0cd410",
         "filename": "secure_fw/lib/sprt/CMakeLists.inc",
         "patchSetId": 1
@@ -388,6 +412,30 @@
       "writtenOn": "2019-12-26T02:22:06Z",
       "side": 1,
       "message": "Remove the unused line.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "4c5e9abcc9a99579dd7889f082c6338f6daa72df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8356f2ce_775ad03f",
+        "filename": "secure_fw/lib/sprt/CMakeLists.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-26T03:47:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a7fe7c5_2b0cd410",
       "range": {
         "startLine": 28,
         "startChar": 0,
