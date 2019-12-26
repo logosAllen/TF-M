@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9aed8574_d32fe399",
+        "filename": "interface/include/log/tfm_log.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-26T02:39:12Z",
+      "side": 1,
+      "message": "ok, add a detailed function introduction.",
+      "parentUuid": "ffd244cb_752d0060",
+      "revId": "4c5e9abcc9a99579dd7889f082c6338f6daa72df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91e675f8_21023050",
         "filename": "interface/src/log/tfm_log.c",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "59f0e613_38e98fb7",
+        "filename": "interface/src/log/tfm_log.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-26T02:39:12Z",
+      "side": 1,
+      "message": "put it into the uart_stdout.h and include the header file.",
+      "parentUuid": "91e675f8_21023050",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 64
+      },
+      "revId": "4c5e9abcc9a99579dd7889f082c6338f6daa72df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b5bec4f0_1a66de45",
         "filename": "interface/src/log/tfm_log.c",
         "patchSetId": 1
@@ -56,6 +98,24 @@
       "revId": "4c5e9abcc9a99579dd7889f082c6338f6daa72df",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f77c240f_1a5ee5d8",
+        "filename": "interface/src/log/tfm_log.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-26T02:39:12Z",
+      "side": 1,
+      "message": "_tfm_flush_formatted_buffer is an internal buffer for storing temp chars while printing decimal and hex numbers. If move it into the flush function, it will increase the complexity.",
+      "parentUuid": "b5bec4f0_1a66de45",
+      "revId": "4c5e9abcc9a99579dd7889f082c6338f6daa72df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "e7a8f108_ac7b594c",
+        "filename": "interface/src/log/tfm_log.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-26T02:39:12Z",
+      "side": 1,
+      "message": "https://www.geeksforgeeks.org/how-to-print-using-printf/\nto print the character \u0027%\u0027, the standard method is to use printf(\"%%\"), it is aligned with \u0027printf\u0027.",
+      "parentUuid": "70e899e9_b46812d8",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 22
+      },
+      "revId": "4c5e9abcc9a99579dd7889f082c6338f6daa72df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80889f25_e4016c99",
         "filename": "interface/src/log/tfm_log.c",
         "patchSetId": 1
@@ -102,6 +186,30 @@
       "revId": "4c5e9abcc9a99579dd7889f082c6338f6daa72df",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9929729a_a26a7094",
+        "filename": "interface/src/log/tfm_log.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-26T02:39:12Z",
+      "side": 1,
+      "message": "okay.",
+      "parentUuid": "80889f25_e4016c99",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 3
+      },
+      "revId": "4c5e9abcc9a99579dd7889f082c6338f6daa72df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -128,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "091d92db_1553b9e8",
+        "filename": "interface/src/log/tfm_log.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-26T02:39:12Z",
+      "side": 1,
+      "message": "added in the comment.",
+      "parentUuid": "c24ea5d0_4e40339e",
+      "range": {
+        "startLine": 134,
+        "startChar": 12,
+        "endLine": 136,
+        "endChar": 60
+      },
+      "revId": "4c5e9abcc9a99579dd7889f082c6338f6daa72df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9e79bea_417b41bd",
         "filename": "interface/src/log/tfm_log.c",
         "patchSetId": 1
@@ -151,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "34a908a9_6e7587d5",
+        "filename": "interface/src/log/tfm_log.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-26T02:39:12Z",
+      "side": 1,
+      "message": "It is reasonable to keep aligned behavior with standard \u0027printf\u0027.\nadd it.",
+      "parentUuid": "a9e79bea_417b41bd",
+      "range": {
+        "startLine": 151,
+        "startChar": 12,
+        "endLine": 154,
+        "endChar": 22
+      },
+      "revId": "4c5e9abcc9a99579dd7889f082c6338f6daa72df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d07b0b48_372b56b5",
         "filename": "interface/src/log/tfm_log.c",
         "patchSetId": 1
@@ -171,6 +327,30 @@
       "revId": "4c5e9abcc9a99579dd7889f082c6338f6daa72df",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61d5741e_1e5f5d94",
+        "filename": "interface/src/log/tfm_log.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-26T02:39:12Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "d07b0b48_372b56b5",
+      "range": {
+        "startLine": 182,
+        "startChar": 11,
+        "endLine": 182,
+        "endChar": 16
+      },
+      "revId": "4c5e9abcc9a99579dd7889f082c6338f6daa72df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
