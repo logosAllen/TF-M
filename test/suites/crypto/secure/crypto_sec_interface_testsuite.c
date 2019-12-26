@@ -12,24 +12,44 @@
 
 /* List of tests */
 static void tfm_crypto_test_5001(struct test_result_t *ret);
+#ifdef TFM_CRYPTO_TEST_ALG_CBC
 static void tfm_crypto_test_5002(struct test_result_t *ret);
+#endif /* TFM_CRYPTO_TEST_ALG_CBC */
+#ifdef TFM_CRYPTO_TEST_ALG_CFB
 static void tfm_crypto_test_5003(struct test_result_t *ret);
+#endif /* TFM_CRYPTO_TEST_ALG_CFB */
+#ifdef TFM_CRYPTO_TEST_ALG_CTR
 static void tfm_crypto_test_5005(struct test_result_t *ret);
+#endif /* TFM_CRYPTO_TEST_ALG_CTR */
+#ifdef TFM_CRYPTO_TEST_ALG_GCM
 static void tfm_crypto_test_5007(struct test_result_t *ret);
+#endif /* TFM_CRYPTO_TEST_ALG_GCM */
+#ifdef TFM_CRYPTO_TEST_ALG_CBC
 static void tfm_crypto_test_5008(struct test_result_t *ret);
+#endif /* TFM_CRYPTO_TEST_ALG_CBC */
+#ifdef TFM_CRYPTO_TEST_ALG_CFB
 static void tfm_crypto_test_5009(struct test_result_t *ret);
+#endif /* TFM_CRYPTO_TEST_ALG_CFB */
 static void tfm_crypto_test_5010(struct test_result_t *ret);
 static void tfm_crypto_test_5011(struct test_result_t *ret);
 static void tfm_crypto_test_5012(struct test_result_t *ret);
+#ifdef TFM_CRYPTO_TEST_ALG_SHA_512
 static void tfm_crypto_test_5013(struct test_result_t *ret);
 static void tfm_crypto_test_5014(struct test_result_t *ret);
+#endif /* TFM_CRYPTO_TEST_ALG_SHA_512 */
 static void tfm_crypto_test_5019(struct test_result_t *ret);
 static void tfm_crypto_test_5020(struct test_result_t *ret);
+#ifdef TFM_CRYPTO_TEST_ALG_SHA_512
 static void tfm_crypto_test_5021(struct test_result_t *ret);
 static void tfm_crypto_test_5022(struct test_result_t *ret);
+#endif /* TFM_CRYPTO_TEST_ALG_SHA_512 */
 static void tfm_crypto_test_5024(struct test_result_t *ret);
+#ifdef TFM_CRYPTO_TEST_ALG_CCM
 static void tfm_crypto_test_5030(struct test_result_t *ret);
+#endif /* TFM_CRYPTO_TEST_ALG_CCM */
+#ifdef TFM_CRYPTO_TEST_ALG_GCM
 static void tfm_crypto_test_5031(struct test_result_t *ret);
+#endif /* TFM_CRYPTO_TEST_ALG_GCM */
 static void tfm_crypto_test_5032(struct test_result_t *ret);
 static void tfm_crypto_test_5033(struct test_result_t *ret);
 static void tfm_crypto_test_5034(struct test_result_t *ret);
@@ -37,42 +57,62 @@ static void tfm_crypto_test_5034(struct test_result_t *ret);
 static struct test_t crypto_tests[] = {
     {&tfm_crypto_test_5001, "TFM_CRYPTO_TEST_5001",
      "Secure Key management interface", {0} },
+#ifdef TFM_CRYPTO_TEST_ALG_CBC
     {&tfm_crypto_test_5002, "TFM_CRYPTO_TEST_5002",
      "Secure Symmetric encryption (AES-128-CBC) interface", {0} },
+#endif /* TFM_CRYPTO_TEST_ALG_CBC */
+#ifdef TFM_CRYPTO_TEST_ALG_CFB
     {&tfm_crypto_test_5003, "TFM_CRYPTO_TEST_5003",
      "Secure Symmetric encryption (AES-128-CFB) interface", {0} },
+#endif /* TFM_CRYPTO_TEST_ALG_CFB */
+#ifdef TFM_CRYPTO_TEST_ALG_CTR
     {&tfm_crypto_test_5005, "TFM_CRYPTO_TEST_5005",
      "Secure Symmetric encryption (AES-128-CTR) interface", {0} },
+#endif /* TFM_CRYPTO_TEST_ALG_CTR */
+#ifdef TFM_CRYPTO_TEST_ALG_GCM
     {&tfm_crypto_test_5007, "TFM_CRYPTO_TEST_5007",
      "Secure Symmetric encryption invalid cipher (AES-128-GCM)", {0} },
+#endif /* TFM_CRYPTO_TEST_ALG_GCM */
+#ifdef TFM_CRYPTO_TEST_ALG_CBC
     {&tfm_crypto_test_5008, "TFM_CRYPTO_TEST_5008",
      "Secure Symmetric encryption invalid cipher (AES-152-CBC)", {0} },
+#endif /* TFM_CRYPTO_TEST_ALG_CBC */
+#ifdef TFM_CRYPTO_TEST_ALG_CFB
     {&tfm_crypto_test_5009, "TFM_CRYPTO_TEST_5009",
      "Secure Symmetric encryption invalid cipher (HMAC-128-CFB)", {0} },
+#endif /* TFM_CRYPTO_TEST_ALG_CFB */
     {&tfm_crypto_test_5010, "TFM_CRYPTO_TEST_5010",
      "Secure Unsupported Hash (SHA-1) interface", {0} },
     {&tfm_crypto_test_5011, "TFM_CRYPTO_TEST_5011",
      "Secure Hash (SHA-224) interface", {0} },
     {&tfm_crypto_test_5012, "TFM_CRYPTO_TEST_5012",
      "Secure Hash (SHA-256) interface", {0} },
+#ifdef TFM_CRYPTO_TEST_ALG_SHA_512
     {&tfm_crypto_test_5013, "TFM_CRYPTO_TEST_5013",
      "Secure Hash (SHA-384) interface", {0} },
     {&tfm_crypto_test_5014, "TFM_CRYPTO_TEST_5014",
      "Secure Hash (SHA-512) interface", {0} },
+#endif /* TFM_CRYPTO_TEST_ALG_SHA_512 */
     {&tfm_crypto_test_5019, "TFM_CRYPTO_TEST_5019",
      "Secure Unsupported HMAC (SHA-1) interface", {0} },
     {&tfm_crypto_test_5020, "TFM_CRYPTO_TEST_5020",
      "Secure HMAC (SHA-256) interface", {0} },
+#ifdef TFM_CRYPTO_TEST_ALG_SHA_512
     {&tfm_crypto_test_5021, "TFM_CRYPTO_TEST_5021",
      "Secure HMAC (SHA-384) interface", {0} },
     {&tfm_crypto_test_5022, "TFM_CRYPTO_TEST_5022",
      "Secure HMAC (SHA-512) interface", {0} },
+#endif /* TFM_CRYPTO_TEST_ALG_SHA_512 */
     {&tfm_crypto_test_5024, "TFM_CRYPTO_TEST_5024",
      "Secure HMAC with long key (SHA-224) interface", {0} },
+#ifdef TFM_CRYPTO_TEST_ALG_CCM
     {&tfm_crypto_test_5030, "TFM_CRYPTO_TEST_5030",
      "Secure AEAD (AES-128-CCM) interface", {0} },
+#endif /* TFM_CRYPTO_TEST_ALG_CCM */
+#ifdef TFM_CRYPTO_TEST_ALG_GCM
     {&tfm_crypto_test_5031, "TFM_CRYPTO_TEST_5031",
      "Secure AEAD (AES-128-GCM) interface", {0} },
+#endif /* TFM_CRYPTO_TEST_ALG_GCM */
     {&tfm_crypto_test_5032, "TFM_CRYPTO_TEST_5032",
      "Secure key policy interface", {0} },
     {&tfm_crypto_test_5033, "TFM_CRYPTO_TEST_5033",
@@ -103,37 +143,49 @@ static void tfm_crypto_test_5001(struct test_result_t *ret)
     psa_key_interface_test(PSA_KEY_TYPE_AES, ret);
 }
 
+#ifdef TFM_CRYPTO_TEST_ALG_CBC
 static void tfm_crypto_test_5002(struct test_result_t *ret)
 {
     psa_cipher_test(PSA_KEY_TYPE_AES, PSA_ALG_CBC_NO_PADDING, ret);
 }
+#endif /* TFM_CRYPTO_TEST_ALG_CBC */
 
+#ifdef TFM_CRYPTO_TEST_ALG_CFB
 static void tfm_crypto_test_5003(struct test_result_t *ret)
 {
     psa_cipher_test(PSA_KEY_TYPE_AES, PSA_ALG_CFB, ret);
 }
+#endif /* TFM_CRYPTO_TEST_ALG_CFB */
 
+#ifdef TFM_CRYPTO_TEST_ALG_CTR
 static void tfm_crypto_test_5005(struct test_result_t *ret)
 {
     psa_cipher_test(PSA_KEY_TYPE_AES, PSA_ALG_CTR, ret);
 }
+#endif /* TFM_CRYPTO_TEST_ALG_CTR */
 
+#ifdef TFM_CRYPTO_TEST_ALG_GCM
 static void tfm_crypto_test_5007(struct test_result_t *ret)
 {
     /* GCM is an AEAD mode */
     psa_invalid_cipher_test(PSA_KEY_TYPE_AES, PSA_ALG_GCM, 16, ret);
 }
+#endif /* TFM_CRYPTO_TEST_ALG_GCM */
 
+#ifdef TFM_CRYPTO_TEST_ALG_CBC
 static void tfm_crypto_test_5008(struct test_result_t *ret)
 {
     psa_invalid_key_length_test(ret);
 }
+#endif /* TFM_CRYPTO_TEST_ALG_CBC */
 
+#ifdef TFM_CRYPTO_TEST_ALG_CFB
 static void tfm_crypto_test_5009(struct test_result_t *ret)
 {
     /* HMAC is not a block cipher */
     psa_invalid_cipher_test(PSA_KEY_TYPE_HMAC, PSA_ALG_CFB, 16, ret);
 }
+#endif /* TFM_CRYPTO_TEST_ALG_CFB */
 
 static void tfm_crypto_test_5010(struct test_result_t *ret)
 {
@@ -150,6 +202,7 @@ static void tfm_crypto_test_5012(struct test_result_t *ret)
     psa_hash_test(PSA_ALG_SHA_256, ret);
 }
 
+#ifdef TFM_CRYPTO_TEST_ALG_SHA_512
 static void tfm_crypto_test_5013(struct test_result_t *ret)
 {
     psa_hash_test(PSA_ALG_SHA_384, ret);
@@ -159,6 +212,7 @@ static void tfm_crypto_test_5014(struct test_result_t *ret)
 {
     psa_hash_test(PSA_ALG_SHA_512, ret);
 }
+#endif /* TFM_CRYPTO_TEST_ALG_SHA_512 */
 
 static void tfm_crypto_test_5019(struct test_result_t *ret)
 {
@@ -171,6 +225,7 @@ static void tfm_crypto_test_5020(struct test_result_t *ret)
     psa_mac_test(PSA_ALG_HMAC(PSA_ALG_SHA_256), 0, ret);
 }
 
+#ifdef TFM_CRYPTO_TEST_ALG_SHA_512
 static void tfm_crypto_test_5021(struct test_result_t *ret)
 {
     psa_mac_test(PSA_ALG_HMAC(PSA_ALG_SHA_384), 0, ret);
@@ -180,21 +235,26 @@ static void tfm_crypto_test_5022(struct test_result_t *ret)
 {
     psa_mac_test(PSA_ALG_HMAC(PSA_ALG_SHA_512), 0, ret);
 }
+#endif /* TFM_CRYPTO_TEST_ALG_SHA_512 */
 
 static void tfm_crypto_test_5024(struct test_result_t *ret)
 {
     psa_mac_test(PSA_ALG_HMAC(PSA_ALG_SHA_224), 1, ret);
 }
 
+#ifdef TFM_CRYPTO_TEST_ALG_CCM
 static void tfm_crypto_test_5030(struct test_result_t *ret)
 {
     psa_aead_test(PSA_KEY_TYPE_AES, PSA_ALG_CCM, ret);
 }
+#endif /* TFM_CRYPTO_TEST_ALG_CCM */
 
+#ifdef TFM_CRYPTO_TEST_ALG_GCM
 static void tfm_crypto_test_5031(struct test_result_t *ret)
 {
     psa_aead_test(PSA_KEY_TYPE_AES, PSA_ALG_GCM, ret);
 }
+#endif /* TFM_CRYPTO_TEST_ALG_GCM */
 
 static void tfm_crypto_test_5032(struct test_result_t *ret)
 {
