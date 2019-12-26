@@ -254,6 +254,15 @@ int main(void)
     if (tfm_core_set_secure_exception_priorities() != TFM_SUCCESS) {
         tfm_core_panic();
     }
-    tfm_spm_init();
+
+    /*
+     * This initial code is standing on ARM_LIB_STACK, this area is also the
+     * working stack for non-secure jumping thread. Leave space for thread
+     * context initializing before calling 'tfm_spm_init', since this function
+     * should never return so the initialzed context at bottom of the stack
+     * is never touched until the scheduler in handler mode performing an
+     * exception return.
+     */
+    SHIFT_PSP_AND_CALL(tfm_spm_init);
 #endif /* !defined(TFM_PSA_API) */
 }

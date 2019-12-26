@@ -27,4 +27,21 @@ void tfm_core_panic(void);
 #define TFM_GET_CONTAINER_PTR(ptr, type, member) \
     (type *)((unsigned long)(ptr) - offsetof(type, member))
 
+/*
+ * FixMe: Reserve space and call 'fn'. This code needs to
+ * be refined after the booting stack usage is changed.
+ */
+#define SHIFT_PSP_AND_CALL(fn)   do  {        \
+        __ASM volatile(                       \
+            ".syntax unified           \n"    \
+            "mrs    r0, psp            \n"    \
+            "movs   r1, #0xff          \n"    \
+            "adds   r1, #0x1           \n"    \
+            "subs   r0, r1             \n"    \
+            "msr    psp, r0            \n"    \
+            "bl     "#fn"              \n"    \
+        );                                    \
+    } while (0)                               \
+
 #endif /* __TFM_UTILS_H__ */
+
