@@ -7,6 +7,7 @@
 #ifndef __TFM_ARCH_V8M_H__
 #define __TFM_ARCH_V8M_H__
 
+#include <stddef.h>
 #include <stdint.h>
 #include <stdbool.h>
 
