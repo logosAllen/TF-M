@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "06b203f2_992eb4b0",
+        "filename": "interface/src/log/tfm_log_raw.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-27T04:28:30Z",
+      "side": 1,
+      "message": "the first loop converts the number to chars in reverse order, and the second loop output the cahrs. They can not be merged.",
+      "parentUuid": "3d83a28d_314da9ab",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 5
+      },
+      "revId": "bf0e6eeb04525f4640f71ddfc8293aed0501939b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb56f726_11358262",
         "filename": "interface/src/log/tfm_log_raw.c",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-12-27T02:04:32Z",
       "side": 1,
       "message": "Same as above.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 5
+      },
+      "revId": "bf0e6eeb04525f4640f71ddfc8293aed0501939b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "842ce1d8_b1472267",
+        "filename": "interface/src/log/tfm_log_raw.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2019-12-27T04:28:30Z",
+      "side": 1,
+      "message": "ditto. merging the two loops will increase the complexity of the code.",
+      "parentUuid": "cb56f726_11358262",
       "range": {
         "startLine": 85,
         "startChar": 0,
