@@ -14,4 +14,13 @@
 
 #define LOG_MSG(...) tfm_log_printf(__VA_ARGS__)
 
+#define TFM_ASSERT(cond)                                                    \
+            do {                                                            \
+                if (!(cond)) {                                              \
+                    tfm_log_printf("Assert:%s:%d", __FUNCTION__, __LINE__); \
+                    while (1)                                               \
+                        ;                                                   \
+                }                                                           \
+            } while (0)
+
 #endif /* __TFM_LOG_H__ */
