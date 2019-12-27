@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "656ebd5d_9145b6c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-12-27T06:43:11Z",
+      "side": 1,
+      "message": "Maybe it will be better like this:\nEnhance non-secure USART driver",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "eb7eec0ce1c00159f4ae94ea425ef77d2aaa5622",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25e652c3_5f6f2934",
+        "filename": "app/main_ns.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-12-27T06:43:11Z",
+      "side": 1,
+      "message": "Add one empty line after variable declare.",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 16
+      },
+      "revId": "eb7eec0ce1c00159f4ae94ea425ef77d2aaa5622",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
