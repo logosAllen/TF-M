@@ -46,6 +46,30 @@
       "revId": "6470c5c5d443d7d284cda864bcc0a36ccf2bc8a7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2118d68a_56d50f1b",
+        "filename": "secure_fw/services/crypto/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2019-12-27T07:44:49Z",
+      "side": 1,
+      "message": "Ahhh, The lines before line 56 use spaces but the lines behind use tabs.\nWhatever... ¯\\_(ツ)_/¯",
+      "parentUuid": "7ea78bf2_d7d5e616",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 1
+      },
+      "revId": "6470c5c5d443d7d284cda864bcc0a36ccf2bc8a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
