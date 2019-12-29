@@ -584,6 +584,11 @@ void tfm_spm_init(void)
 
         pth->prior = tfm_spm_partition_get_priority(i);
 
+        /* NS jumping thread needs extra parameter */
+        if (partition->static_data->partition_id == TFM_SP_NON_SECURE_ID) {
+            pth->param = (void *)tfm_spm_hal_get_ns_entry_point();
+        }
+
         /* Kick off */
         if (tfm_thrd_start(pth) != THRD_SUCCESS) {
             tfm_core_panic();
