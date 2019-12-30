@@ -665,8 +665,22 @@ int32_t tfm_memory_check(const void *buffer, size_t len, bool ns_caller,
                          enum tfm_memory_access_e access,
                          uint32_t privileged);
 
-/* This function should be called before schedule function */
+/**
+ * \brief                      SPM initialization interface
+ *
+ * \details                    This is the interface who calls SVC into
+ *                             SVCall handler. IPC SPM needs to manipulate
+ *                             thread PSP memories so the SPM initialization
+ *                             must be done in handler mode.
+ */
 void tfm_spm_init(void);
+
+/**
+ * \brief                      SPM initialization implementation
+ *
+ * \details                    This function must be called under handler mode.
+ */
+void tfm_spm_ipc_init(void);
 
 /*
  * PendSV specified function.

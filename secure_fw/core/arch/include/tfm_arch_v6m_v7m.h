@@ -85,7 +85,7 @@ __STATIC_INLINE bool is_stack_alloc_fp_space(uint32_t lr)
 /**
  * \brief Set PSP limit value.
  *
- * \param[in] psplim        PSP limit value to be written.
+ * \param[in] psp           PSP limit value to be written.
  */
 __STATIC_INLINE void tfm_arch_set_psplim(uint32_t psplim)
 {
@@ -94,6 +94,16 @@ __STATIC_INLINE void tfm_arch_set_psplim(uint32_t psplim)
      * The PSP limit value can be used in more strict memory check.
      */
     (void)psplim;
+}
+
+/**
+ * \brief Update context value into hardware
+ *
+ * \param[in] pctx        pointer of context data
+ */
+__STATIC_INLINE void tfm_arch_update_ctx(struct tfm_state_context_ext *pctx)
+{
+    __set_PSP(pctx->sp);
 }
 
 /**
