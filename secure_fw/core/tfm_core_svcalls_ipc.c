@@ -35,6 +35,9 @@ uint32_t tfm_core_svc_handler(uint32_t *svc_args, uint32_t exc_return)
         tfm_core_panic();
     }
     switch (svc_number) {
+    case TFM_SVC_HANDLER_MODE:
+        tfm_spm_init_in_handler();
+        break;
     case TFM_SVC_IPC_REQUEST:
         tfm_psa_ipc_request_handler(svc_args);
         break;
@@ -47,6 +50,13 @@ uint32_t tfm_core_svc_handler(uint32_t *svc_args, uint32_t exc_return)
     }
 
     return exc_return;
+}
+
+__attribute__ ((naked)) void tfm_core_handler_mode(void)
+{
+    __ASM volatile("SVC %0           \n"
+                   "BX LR            \n"
+                   : : "I" (TFM_SVC_HANDLER_MODE));
 }
 
 void tfm_access_violation_handler(void)
