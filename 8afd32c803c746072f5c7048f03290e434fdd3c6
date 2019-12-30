@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5aac779_0ee202e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-12-30T09:34:33Z",
+      "side": 1,
+      "message": "manifest.",
+      "range": {
+        "startLine": 9,
+        "startChar": 44,
+        "endLine": 9,
+        "endChar": 53
+      },
+      "revId": "8afd32c803c746072f5c7048f03290e434fdd3c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aeca2d47_e21af420",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-12-30T09:34:33Z",
+      "side": 1,
+      "message": "The first sentence is duplicated with the commit, I think you can refine it like this:\nAdd output argument for the manifest to use the custom location to put the generated files.\nWhat do you think?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 66
+      },
+      "revId": "8afd32c803c746072f5c7048f03290e434fdd3c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f5b2ab4_46171635",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-12-30T09:34:33Z",
+      "side": 1,
+      "message": "Please check if it needs to add \u0027.\u0027 after the sentence.",
+      "range": {
+        "startLine": 89,
+        "startChar": 52,
+        "endLine": 89,
+        "endChar": 54
+      },
+      "revId": "8afd32c803c746072f5c7048f03290e434fdd3c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "151669d3_b6eef6dd",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-12-30T09:34:33Z",
+      "side": 1,
+      "message": "generated?\nDo you mean the \"generated file list\" or to generate the file?\nIf the latter, I think it can be removed.",
+      "range": {
+        "startLine": 139,
+        "startChar": 91,
+        "endLine": 139,
+        "endChar": 99
+      },
+      "revId": "8afd32c803c746072f5c7048f03290e434fdd3c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "086c4c06_4057e540",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-12-30T09:34:33Z",
+      "side": 1,
+      "message": "directory",
+      "range": {
+        "startLine": 152,
+        "startChar": 57,
+        "endLine": 152,
+        "endChar": 65
+      },
+      "revId": "8afd32c803c746072f5c7048f03290e434fdd3c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "187001fe_fc65eecd",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-12-30T09:34:33Z",
+      "side": 1,
+      "message": "jump will be better here.",
+      "range": {
+        "startLine": 158,
+        "startChar": 13,
+        "endLine": 158,
+        "endChar": 16
+      },
+      "revId": "8afd32c803c746072f5c7048f03290e434fdd3c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c0cd2afc_f5693978",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-12-30T09:34:33Z",
+      "side": 1,
+      "message": "Suggest using \u003cTF-M base folder\u003e to align with docs.",
+      "range": {
+        "startLine": 160,
+        "startChar": 29,
+        "endLine": 160,
+        "endChar": 38
+      },
+      "revId": "8afd32c803c746072f5c7048f03290e434fdd3c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
