@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8edeac92_10b36f14",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-31T03:41:26Z",
+      "side": 1,
+      "message": "This was the original, three functions.\n#1 and #2 had duplicated codes, that\u0027s why I merged them.",
+      "parentUuid": "720de71b_eeddbc25",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 18
+      },
+      "revId": "8d178143b5e03668b3bc752f83b7195a8524279e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0c49f47_d495ec6d",
         "filename": "tools/tfm_parse_manifest_list.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "8d178143b5e03668b3bc752f83b7195a8524279e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b1f7b4c1_a53942bf",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-31T03:41:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a0c49f47_d495ec6d",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 9
+      },
+      "revId": "8d178143b5e03668b3bc752f83b7195a8524279e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "daa6e456_c142a3ec",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-31T03:41:26Z",
+      "side": 1,
+      "message": "As we discussed, it\u0027s not necessary if we are only referencing it.\nWill remove",
+      "parentUuid": "5ce5b988_2bebf45c",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 18
+      },
+      "revId": "8d178143b5e03668b3bc752f83b7195a8524279e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6a7d7b8e_ef99bf3a",
         "filename": "tools/tfm_parse_manifest_list.py",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2019-12-31T02:12:44Z",
       "side": 1,
       "message": "Generate",
+      "range": {
+        "startLine": 125,
+        "startChar": 4,
+        "endLine": 125,
+        "endChar": 12
+      },
+      "revId": "8d178143b5e03668b3bc752f83b7195a8524279e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df44868e_502cc859",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-31T03:41:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6a7d7b8e_ef99bf3a",
       "range": {
         "startLine": 125,
         "startChar": 4,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "f42d64d6_64398adf",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-31T03:41:26Z",
+      "side": 1,
+      "message": "Well, I think this is only coding style issue.\nBut we are not having any about this.\nThis is my preference.\nIf there is no strong reason, I\u0027d like to keep it.",
+      "parentUuid": "838ae3a9_6883a26b",
+      "range": {
+        "startLine": 177,
+        "startChar": 24,
+        "endLine": 177,
+        "endChar": 26
+      },
+      "revId": "8d178143b5e03668b3bc752f83b7195a8524279e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9f9a68de_ca3ce71f",
         "filename": "tools/tfm_parse_manifest_list.py",
         "patchSetId": 3
@@ -137,6 +257,30 @@
       "revId": "8d178143b5e03668b3bc752f83b7195a8524279e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8363cc93_c4dc4d67",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2019-12-31T03:41:26Z",
+      "side": 1,
+      "message": "No, the \"help\" does this.\nThis is the default value if no input from user.\nIt has to be a list as the parsing code assumes that.",
+      "parentUuid": "9f9a68de_ca3ce71f",
+      "range": {
+        "startLine": 190,
+        "startChar": 26,
+        "endLine": 190,
+        "endChar": 36
+      },
+      "revId": "8d178143b5e03668b3bc752f83b7195a8524279e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
