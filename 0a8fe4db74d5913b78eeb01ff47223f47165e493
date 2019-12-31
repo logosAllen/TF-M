@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c89ef74e_f9243379",
+        "filename": "secure_fw/core/include/tfm_core_trustzone.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2019-12-31T10:18:10Z",
+      "side": 1,
+      "message": "Pure digital does not need ().",
+      "parentUuid": "0ee82d41_f655819d",
+      "range": {
+        "startLine": 20,
+        "startChar": 40,
+        "endLine": 20,
+        "endChar": 41
+      },
+      "revId": "0a8fe4db74d5913b78eeb01ff47223f47165e493",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4431fa49_457c9ac3",
         "filename": "secure_fw/core/ipc/tfm_svcalls.c",
         "patchSetId": 3
