@@ -212,6 +212,10 @@ int crypto_hw_accelerator_get_rotpk_hash(uint8_t image_id,
     mbedtls_mng_pubKeyType_t key_index;
     uint32_t rotpk_hash_size_in_words;
 
+    /* Default settings */
+    key_index = CC_MNG_HASH_BOOT_KEY_256B;
+    rotpk_hash_size_in_words = 8;
+
     if (image_id == 0) {
 #if (MCUBOOT_IMAGE_NUMBER == 1)
         key_index = CC_MNG_HASH_BOOT_KEY_256B;
