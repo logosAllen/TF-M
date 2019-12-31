@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "debb98d9_8ed566b5",
+        "filename": "secure_fw/core/tfm_nspm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-12-31T08:02:45Z",
+      "side": 1,
+      "message": "So now, the r0 should be the input parameter got from tfm_spm_hal_get_ns_entry_point(). Please update the function declare and its description.",
+      "range": {
+        "startLine": 99,
+        "startChar": 22,
+        "endLine": 99,
+        "endChar": 24
+      },
+      "revId": "83ec3f89b69984b331c84c8e1c4debc1099a50f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9f922c6_8ef23848",
+        "filename": "secure_fw/spm/spm_api_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2019-12-31T08:02:45Z",
+      "side": 1,
+      "message": "After doing this, I think we can remove related code in configure_ns_code() in tfm_nspm_ipc.c.",
+      "range": {
+        "startLine": 596,
+        "startChar": 12,
+        "endLine": 596,
+        "endChar": 66
+      },
+      "revId": "83ec3f89b69984b331c84c8e1c4debc1099a50f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
