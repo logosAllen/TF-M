@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccae6b02_ccf2aeaf",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-01-02T08:35:10Z",
+      "side": 1,
+      "message": "This “Provides” is not necessary, as there is one above.\n\"Protection of\" can be a sperate bullet.",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "c8644831a06fe06dba376c7442c471e49807c403",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52d768d6_f82d061b",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-01-02T08:35:10Z",
+      "side": 1,
+      "message": "The \"is\" can be removed as it\u0027s duplicated.",
+      "range": {
+        "startLine": 19,
+        "startChar": 58,
+        "endLine": 19,
+        "endChar": 60
+      },
+      "revId": "c8644831a06fe06dba376c7442c471e49807c403",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a61e3e4_b06d8339",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-01-02T08:35:10Z",
+      "side": 1,
+      "message": "It\u0027s better to add \"for the IPC model\".",
+      "range": {
+        "startLine": 80,
+        "startChar": 29,
+        "endLine": 80,
+        "endChar": 36
+      },
+      "revId": "c8644831a06fe06dba376c7442c471e49807c403",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89135f76_3e99096c",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-01-02T08:35:10Z",
+      "side": 1,
+      "message": "Missed the \"conditional\" key.",
+      "revId": "c8644831a06fe06dba376c7442c471e49807c403",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
