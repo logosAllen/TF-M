@@ -22,6 +22,30 @@
       "revId": "191de3576999886652b6b5ef1890b7648119c4f3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa419a28_bb08b0c0",
+        "filename": "platform/ext/target/mps2/an519/spm_hal.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-01-02T07:52:46Z",
+      "side": 1,
+      "message": "Actually, the security attribute of MPC had been configured when MPC init, you can refer to mpc_init_cfg() function.\nFor MPU, we only need to use it to limit the resource of APP RoTs in isolation level 2. And it had been done in tfm_spm_mpu_init().\nSo, I think it should be ok currently.",
+      "parentUuid": "5cefdbcb_f30a36a6",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 13
+      },
+      "revId": "191de3576999886652b6b5ef1890b7648119c4f3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
