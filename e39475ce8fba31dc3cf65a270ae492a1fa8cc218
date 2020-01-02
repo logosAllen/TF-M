@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cfe15b08_c6cfd6fd",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-01-02T01:52:47Z",
+      "side": 1,
+      "message": "These are not the rules to be obeyed, it is the characteristics we are now implemented. These are some guidelines or suggestions:\n\n- Use PSA FF proposed memory accessing mechanism. SPM provides APIs and checkings between isolation boundaries, a free accessing of memory can cause program panic.\n\n- The memory checking inside partition runtime is unnecessary. SPM handles the checking while memory accessing APIs are called.\n\n- And the ID things?",
+      "range": {
+        "startLine": 302,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 67
+      },
+      "revId": "e39475ce8fba31dc3cf65a270ae492a1fa8cc218",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
