@@ -2,6 +2,167 @@
   "comments": [
     {
       "key": {
+        "uuid": "3c720e94_cda86733",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-01-02T13:29:56Z",
+      "side": 1,
+      "message": "Move this down to the note.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 24
+      },
+      "revId": "77ed82d38ee84c3d64377229c4c44a9dabc6f917",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc84aee9_4e8d90bb",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-01-02T13:29:56Z",
+      "side": 1,
+      "message": "Say: The IPC model conforms the `PSA Firmware Framework (FF) V 1.0.0. Refer to `....` for details.",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 33,
+        "endChar": 21
+      },
+      "revId": "77ed82d38ee84c3d64377229c4c44a9dabc6f917",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3aa439fa_10d1db87",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-01-02T13:29:56Z",
+      "side": 1,
+      "message": "Process",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 10
+      },
+      "revId": "77ed82d38ee84c3d64377229c4c44a9dabc6f917",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed83847a_37d280d4",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-01-02T13:29:56Z",
+      "side": 1,
+      "message": "Should this be 3rd level title?\n\nTitle\n#####\n things?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "77ed82d38ee84c3d64377229c4c44a9dabc6f917",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8352a075_b1bb3b88",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-01-02T13:29:56Z",
+      "side": 1,
+      "message": "Remove this one.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 66
+      },
+      "revId": "77ed82d38ee84c3d64377229c4c44a9dabc6f917",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bb09947_67ccd3a3",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-01-02T13:29:56Z",
+      "side": 1,
+      "message": "declare resources in the manifest file. (Resources? Does PSA FF describe this? The word \u0027field\u0027 should be better.)",
+      "range": {
+        "startLine": 65,
+        "startChar": 27,
+        "endLine": 66,
+        "endChar": 4
+      },
+      "revId": "77ed82d38ee84c3d64377229c4c44a9dabc6f917",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81deda70_61ad7fc1",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-01-02T13:29:56Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 67,
+        "startChar": 31,
+        "endLine": 67,
+        "endChar": 44
+      },
+      "revId": "77ed82d38ee84c3d64377229c4c44a9dabc6f917",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "519bd1f5_b48f6ab1",
         "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
         "patchSetId": 5
@@ -68,6 +229,29 @@
       "revId": "77ed82d38ee84c3d64377229c4c44a9dabc6f917",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "751958b4_c511615d",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-01-02T13:29:56Z",
+      "side": 1,
+      "message": "why some is `` and others are \"\"",
+      "range": {
+        "startLine": 272,
+        "startChar": 2,
+        "endLine": 272,
+        "endChar": 3
+      },
+      "revId": "77ed82d38ee84c3d64377229c4c44a9dabc6f917",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     },
     {
       "key": {
