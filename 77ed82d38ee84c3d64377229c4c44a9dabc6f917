@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "85eb20fb_a18fda56",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-01-03T02:22:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3c720e94_cda86733",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 24
+      },
+      "revId": "77ed82d38ee84c3d64377229c4c44a9dabc6f917",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc84aee9_4e8d90bb",
         "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "77ed82d38ee84c3d64377229c4c44a9dabc6f917",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53e91beb_bb4080aa",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-01-03T02:22:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dc84aee9_4e8d90bb",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 33,
+        "endChar": 21
+      },
+      "revId": "77ed82d38ee84c3d64377229c4c44a9dabc6f917",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "bf2f809e_17e3bf1d",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-01-03T02:22:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3aa439fa_10d1db87",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 10
+      },
+      "revId": "77ed82d38ee84c3d64377229c4c44a9dabc6f917",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed83847a_37d280d4",
         "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2020-01-02T13:29:56Z",
       "side": 1,
       "message": "Should this be 3rd level title?\n\nTitle\n#####\n things?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "77ed82d38ee84c3d64377229c4c44a9dabc6f917",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e54a19c_26a4a575",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-01-03T02:22:26Z",
+      "side": 1,
+      "message": "Yes, there should be 3rd level title.",
+      "parentUuid": "ed83847a_37d280d4",
       "range": {
         "startLine": 48,
         "startChar": 0,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "17af0f66_4076e37d",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-01-03T02:22:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8352a075_b1bb3b88",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 66
+      },
+      "revId": "77ed82d38ee84c3d64377229c4c44a9dabc6f917",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bb09947_67ccd3a3",
         "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
         "patchSetId": 5
@@ -128,6 +248,30 @@
       "writtenOn": "2020-01-02T13:29:56Z",
       "side": 1,
       "message": "declare resources in the manifest file. (Resources? Does PSA FF describe this? The word \u0027field\u0027 should be better.)",
+      "range": {
+        "startLine": 65,
+        "startChar": 27,
+        "endLine": 66,
+        "endChar": 4
+      },
+      "revId": "77ed82d38ee84c3d64377229c4c44a9dabc6f917",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88e211bb_ecee4286",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-01-03T02:22:26Z",
+      "side": 1,
+      "message": "Come from PSA FF.",
+      "parentUuid": "8bb09947_67ccd3a3",
       "range": {
         "startLine": 65,
         "startChar": 27,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "1547d70a_4c4d37f8",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-01-03T02:22:26Z",
+      "side": 1,
+      "message": "From PSA FF.",
+      "parentUuid": "81deda70_61ad7fc1",
+      "range": {
+        "startLine": 67,
+        "startChar": 31,
+        "endLine": 67,
+        "endChar": 44
+      },
+      "revId": "77ed82d38ee84c3d64377229c4c44a9dabc6f917",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "519bd1f5_b48f6ab1",
         "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
         "patchSetId": 5
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "6dc3b9f5_0913e8da",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-01-03T02:22:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "519bd1f5_b48f6ab1",
+      "range": {
+        "startLine": 252,
+        "startChar": 31,
+        "endLine": 252,
+        "endChar": 35
+      },
+      "revId": "77ed82d38ee84c3d64377229c4c44a9dabc6f917",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1dcdc71_e6624605",
         "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
         "patchSetId": 5
@@ -197,6 +389,30 @@
       "writtenOn": "2020-01-02T13:29:29Z",
       "side": 1,
       "message": "``",
+      "range": {
+        "startLine": 255,
+        "startChar": 23,
+        "endLine": 255,
+        "endChar": 24
+      },
+      "revId": "77ed82d38ee84c3d64377229c4c44a9dabc6f917",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72bb46d4_0de55e7f",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-01-03T02:22:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f1dcdc71_e6624605",
       "range": {
         "startLine": 255,
         "startChar": 23,
@@ -255,6 +471,54 @@
     },
     {
       "key": {
+        "uuid": "695e0e80_a7a3bd97",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-01-03T02:22:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "751958b4_c511615d",
+      "range": {
+        "startLine": 272,
+        "startChar": 2,
+        "endLine": 272,
+        "endChar": 3
+      },
+      "revId": "77ed82d38ee84c3d64377229c4c44a9dabc6f917",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ca69feb_8ffacf85",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-01-03T02:22:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c54b230a_3190ad71",
+      "range": {
+        "startLine": 272,
+        "startChar": 2,
+        "endLine": 272,
+        "endChar": 17
+      },
+      "revId": "77ed82d38ee84c3d64377229c4c44a9dabc6f917",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90996478_eca6e1e2",
         "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
         "patchSetId": 5
@@ -278,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "1fe4c892_4037a563",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-01-03T02:22:26Z",
+      "side": 1,
+      "message": "Yes, I will update it.",
+      "parentUuid": "90996478_eca6e1e2",
+      "range": {
+        "startLine": 273,
+        "startChar": 2,
+        "endLine": 273,
+        "endChar": 17
+      },
+      "revId": "77ed82d38ee84c3d64377229c4c44a9dabc6f917",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90c17429_589a13f5",
         "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
         "patchSetId": 5
@@ -289,6 +577,30 @@
       "writtenOn": "2020-01-02T13:29:29Z",
       "side": 1,
       "message": "``",
+      "range": {
+        "startLine": 318,
+        "startChar": 34,
+        "endLine": 318,
+        "endChar": 35
+      },
+      "revId": "77ed82d38ee84c3d64377229c4c44a9dabc6f917",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "918d351b_27bb6170",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-01-03T02:22:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "90c17429_589a13f5",
       "range": {
         "startLine": 318,
         "startChar": 34,
