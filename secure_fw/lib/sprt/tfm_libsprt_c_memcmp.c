@@ -7,8 +7,9 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include <string.h>
 
-int tfm_sprt_c_memcmp(const void *s1, const void *s2, size_t n)
+int memcmp(const void *s1, const void *s2, size_t n)
 {
     int result = 0;
     const uint8_t *p1 = (const uint8_t *)s1;
