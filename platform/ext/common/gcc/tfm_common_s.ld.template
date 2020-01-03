@@ -26,10 +26,13 @@
 
 MEMORY
 {
-  FLASH   (rx)  : ORIGIN = S_CODE_START, LENGTH = S_CODE_SIZE
-  RAM     (rwx) : ORIGIN = S_DATA_START, LENGTH = S_DATA_SIZE
+  FLASH    (rx)  : ORIGIN = S_CODE_START, LENGTH = S_CODE_SIZE
+  RAM      (rwx) : ORIGIN = S_DATA_START, LENGTH = S_DATA_SIZE
+#if defined(S_CODE_SRAM_ALIAS_BASE)
+  CODE_RAM (rwx) : ORIGIN = S_CODE_SRAM_ALIAS_BASE, LENGTH = TOTAL_CODE_SRAM_SIZE
+#endif
 #ifndef TFM_MULTI_CORE_TOPOLOGY
-  VENEERS (rx)  : ORIGIN = CMSE_VENEER_REGION_START, LENGTH = CMSE_VENEER_REGION_SIZE
+  VENEERS  (rx)  : ORIGIN = CMSE_VENEER_REGION_START, LENGTH = CMSE_VENEER_REGION_SIZE
 #endif
 }
 
@@ -79,6 +82,11 @@ SECTIONS
         LONG (LOADADDR(.TFM_RAM_CODE))
         LONG (ADDR(.TFM_RAM_CODE))
         LONG (SIZEOF(.TFM_RAM_CODE))
+#endif
+#if defined(S_CODE_SRAM_ALIAS_BASE)
+        LONG (LOADADDR(.GFC_100_EFLASH_DRIVER_CODE_SRAM))
+        LONG (ADDR(.GFC_100_EFLASH_DRIVER_CODE_SRAM))
+        LONG (SIZEOF(.GFC_100_EFLASH_DRIVER_CODE_SRAM))
 #endif
         __copy_table_end__ = .;
     } > FLASH
@@ -202,8 +210,26 @@ SECTIONS
 
     {% endif %}
 {% endfor %}
+
     /**** APPLICATION RoT RO part (CODE + RODATA) end here */
     Image$$TFM_APP_CODE_END$$Base = .;
+
+#if defined(S_CODE_SRAM_ALIAS_BASE)
+    .GFC_100_EFLASH_DRIVER_CODE_SRAM : ALIGN(4)
+    {
+        *Driver_GFC100_EFlash.o(.text*)
+        *Driver_GFC100_EFlash.o(.rodata*)
+        *gfc100_eflash_drv.o(.text*)
+        *gfc100_eflash_drv.o(.rodata*)
+        *musca_b1_eflash_drv.o(.text*)
+        *musca_b1_eflash_drv.o(.rodata*)
+        . = ALIGN(4); /* This alignment is needed to make the section size 4 bytes aligned */
+    } > CODE_RAM AT > FLASH
+    Image$$GFC_100_EFLASH_DRIVER$$RO$$Base = ADDR(.GFC_100_EFLASH_DRIVER_CODE_SRAM);
+    Image$$GFC_100_EFLASH_DRIVER$$RO$$Limit = ADDR(.GFC_100_EFLASH_DRIVER_CODE_SRAM) + SIZEOF(.GFC_100_EFLASH_DRIVER_CODE_SRAM);
+    Image$$GFC_100_EFLASH_DRIVER$$Base = ADDR(.GFC_100_EFLASH_DRIVER_CODE_SRAM);
+    Image$$GFC_100_EFLASH_DRIVER$$Limit = ADDR(.GFC_100_EFLASH_DRIVER_CODE_SRAM) + SIZEOF(.GFC_100_EFLASH_DRIVER_CODE_SRAM);
+#endif
 
 #if TFM_LVL != 1
     .ARM.extab :
