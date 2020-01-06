@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29c0c1ce_8792eb92",
+        "filename": "platform/ext/target/cypress/psoc64/plat_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-06T20:28:34Z",
+      "side": 1,
+      "message": "If this is a modified copy of an Arm file, as the header suggests, the commit message should probably identify the original file that was copied.",
+      "range": {
+        "startLine": 2,
+        "startChar": 3,
+        "endLine": 2,
+        "endChar": 56
+      },
+      "revId": "d86fbe4998c7a52ea3c7d48a6fd115a07e4b759d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ac16a51_31b6a5eb",
+        "filename": "platform/ext/target/cypress/psoc64/plat_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-06T20:28:34Z",
+      "side": 1,
+      "message": "\"has\"",
+      "range": {
+        "startLine": 22,
+        "startChar": 17,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "d86fbe4998c7a52ea3c7d48a6fd115a07e4b759d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af10ef01_1a34253a",
+        "filename": "platform/ext/target/cypress/psoc64/plat_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-06T20:28:34Z",
+      "side": 1,
+      "message": "Please tell the reader why button presses are being simulated.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 1
+      },
+      "revId": "d86fbe4998c7a52ea3c7d48a6fd115a07e4b759d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd663e95_5dd0a5f8",
+        "filename": "platform/ext/target/cypress/psoc64/plat_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-06T20:28:34Z",
+      "side": 1,
+      "message": "...and why we\u0027re simulating LEDs",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 1
+      },
+      "revId": "d86fbe4998c7a52ea3c7d48a6fd115a07e4b759d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
