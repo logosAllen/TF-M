@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f0182ab_d244a709",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-06T20:46:00Z",
+      "side": 1,
+      "message": "Useful to add the word \"commit\" here - \"Refer to commit 434...\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 8
+      },
+      "revId": "5e41ee89358d0165ed1e36b9a375d24c0114fcf6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35a87c47_c38c7396",
+        "filename": "platform/ext/target/cypress/psoc64/spm_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-06T20:46:00Z",
+      "side": 1,
+      "message": "I wonder if this block really belongs here, or if we should be doing this during platform init",
+      "range": {
+        "startLine": 339,
+        "startChar": 0,
+        "endLine": 348,
+        "endChar": 32
+      },
+      "revId": "5e41ee89358d0165ed1e36b9a375d24c0114fcf6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
