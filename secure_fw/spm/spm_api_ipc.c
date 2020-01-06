@@ -617,7 +617,7 @@ void tfm_spm_init(void)
     tfm_core_thrd_start_scheduler(p_ns_entry_thread);
 }
 
-void tfm_pendsv_do_schedule(struct tfm_state_context_ext *ctxb)
+void tfm_pendsv_do_schedule(struct tfm_arch_ctx_t *p_actx)
 {
 #if TFM_LVL == 2
     struct spm_partition_desc_t *p_next_partition;
@@ -646,7 +646,7 @@ void tfm_pendsv_do_schedule(struct tfm_state_context_ext *ctxb)
         tfm_spm_partition_change_privilege(is_privileged);
 #endif
 
-        tfm_core_thrd_context_switch(ctxb, pth_curr, pth_next);
+        tfm_core_thrd_context_switch(p_actx, pth_curr, pth_next);
     }
 
     /*
