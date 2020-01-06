@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7fd964b_112544e5",
+        "filename": "platform/ext/target/cypress/psoc64/Device/Source/armclang/startup_psoc64_ns.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-06T20:35:22Z",
+      "side": 1,
+      "message": "Remove this line?",
+      "range": {
+        "startLine": 462,
+        "startChar": 28,
+        "endLine": 462,
+        "endChar": 59
+      },
+      "revId": "be1487e1c9dda04c1b879aae61858492accc853d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28b7a300_ee2b7bff",
+        "filename": "platform/ext/target/cypress/psoc64/Device/Source/armclang/startup_psoc64_s.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-06T20:35:22Z",
+      "side": 1,
+      "message": "\"Secure Timer IRQ\"?",
+      "range": {
+        "startLine": 73,
+        "startChar": 64,
+        "endLine": 73,
+        "endChar": 74
+      },
+      "revId": "be1487e1c9dda04c1b879aae61858492accc853d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bd9945e_b090b6e7",
+        "filename": "platform/ext/target/cypress/psoc64/Device/Source/armclang/startup_psoc64_s.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-06T20:35:22Z",
+      "side": 1,
+      "message": "Remove this line?",
+      "range": {
+        "startLine": 130,
+        "startChar": 32,
+        "endLine": 130,
+        "endChar": 51
+      },
+      "revId": "be1487e1c9dda04c1b879aae61858492accc853d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3875fe2a_c95e3433",
+        "filename": "platform/ext/target/cypress/psoc64/Device/Source/gcc/startup_psoc64_ns.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-06T20:35:22Z",
+      "side": 1,
+      "message": "Should this line the removed, then?",
+      "range": {
+        "startLine": 614,
+        "startChar": 21,
+        "endLine": 614,
+        "endChar": 52
+      },
+      "revId": "be1487e1c9dda04c1b879aae61858492accc853d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53e8ad9c_72ee0e2c",
+        "filename": "platform/ext/target/cypress/psoc64/Device/Source/gcc/startup_psoc64_s.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-06T20:35:22Z",
+      "side": 1,
+      "message": "Remove this line?",
+      "range": {
+        "startLine": 338,
+        "startChar": 21,
+        "endLine": 338,
+        "endChar": 40
+      },
+      "revId": "be1487e1c9dda04c1b879aae61858492accc853d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
