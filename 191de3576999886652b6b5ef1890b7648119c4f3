@@ -94,6 +94,30 @@
       "revId": "191de3576999886652b6b5ef1890b7648119c4f3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a5ceaf2_7e3d0697",
+        "filename": "platform/ext/target/mps2/an519/spm_hal.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-01-06T15:06:58Z",
+      "side": 1,
+      "message": "Yes for each mmio region a macro needs to be defined. However this is the only thing that TF-M core requires from the platform implementation.\n\nThe definition of the structure tfm_spm_partition_platform_data_t is provided by the platform implementation, so it is possible to add fields that meet the requirements of the peripherals provided by the platform. \n\nIn addition to this, the value that the macro expands to is used as a token buy the TF-M core. This token is passed to the HAL functions to identify the peripheral to operate on. So in theory a platform implementation is OK to for example assign indices to these defines, and then the HAL function implementations (e.g. tfm_spm_hal_configure_default_isolation) can use a lookup table to see what attributes that peripheral has, and what protection it needs to be configured (MPC, MPU, PPc, or something else, or nothing).\n\nSo based on the above, The HAL functions in this platform configure the PPC, as this peripheral in this platform is protected by PPC. However other platforms might need to add some very different implementation to this function, with a different data structure.",
+      "parentUuid": "2fc3ee0c_725d2831",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 13
+      },
+      "revId": "191de3576999886652b6b5ef1890b7648119c4f3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
