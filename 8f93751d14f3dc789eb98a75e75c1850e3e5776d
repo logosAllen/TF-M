@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca43ff67_fd904997",
+        "filename": "platform/ext/target/cypress/psoc64/Device/Include/platform_irq.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-06T20:21:37Z",
+      "side": 1,
+      "message": "Let\u0027s not reference the specific platform header file here, for future-proofing.\n\nI\u0027m thinking that the comment might be clearer along the lines of \"This file is needed to build the core test suite. All the necessary definitions are brought in by cy_device_headers.h\"",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 34,
+        "endChar": 20
+      },
+      "revId": "8f93751d14f3dc789eb98a75e75c1850e3e5776d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
