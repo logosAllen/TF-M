@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -120,6 +120,7 @@ static int32_t tfm_core_check_boot_data_access_policy(uint8_t major_type)
 
 void tfm_core_validate_boot_data(void)
 {
+#ifndef EMPTY_BOOT_DATA
     struct tfm_boot_data *boot_data;
 
     boot_data = (struct tfm_boot_data *)BOOT_TFM_SHARED_DATA_BASE;
@@ -127,6 +128,9 @@ void tfm_core_validate_boot_data(void)
     if (boot_data->header.tlv_magic == SHARED_DATA_TLV_INFO_MAGIC) {
         is_boot_data_valid = BOOT_DATA_VALID;
     }
+#else
+    is_boot_data_valid = BOOT_DATA_VALID;
+#endif /* !EMPTY_BOOT_DATA */
 }
 
 void tfm_core_get_boot_data_handler(uint32_t args[])
@@ -190,8 +194,12 @@ void tfm_core_get_boot_data_handler(uint32_t args[])
 
     /* Get the boundaries of TLV section */
     boot_data = (struct tfm_boot_data *)BOOT_TFM_SHARED_DATA_BASE;
-    tlv_end = BOOT_TFM_SHARED_DATA_BASE + boot_data->header.tlv_tot_len;
     offset  = BOOT_TFM_SHARED_DATA_BASE + SHARED_DATA_HEADER_SIZE;
+#ifndef EMPTY_BOOT_DATA
+    tlv_end = BOOT_TFM_SHARED_DATA_BASE + boot_data->header.tlv_tot_len;
+#else
+    tlv_end = offset;
+#endif /* !EMPTY_BOOT_DATA */
 
     /* Add header to output buffer as well */
     if (buf_size < SHARED_DATA_HEADER_SIZE) {

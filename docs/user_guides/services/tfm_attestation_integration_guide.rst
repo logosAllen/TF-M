@@ -307,6 +307,9 @@ Boot loader interface
 It is **recommended** to have a secure boot loader in the boot chain, which is
 capable of measuring the runtime firmware components (calculates the hash value
 of firmware images) and provide other attributes of these (version, type, etc).
+If the used boot loader is not capable of sharing these information with the
+runtime software then the ``EMPTY_BOOT_DATA`` compiler flag **must** be defined
+(see `Related compile time options`_).
 
 The shared data between boot loader and runtime software is TLV encoded. The
 definition of TLV structure is described in ``bl2/include/tfm_boot_status.h``.
@@ -442,6 +445,13 @@ those flags. The list of flags are:
   build type. It is True if build type is ``Debug``, otherwise False (different
   kind of ``Release`` builds).
 
+Related compile time options
+----------------------------
+- ``EMPTY_BOOT_DATA``: Does not check the content of the shared data area
+  between the boot loader and runtime firmware. Also assume that the TLV header
+  is present and valid (the magic number is correct) and there are no other data
+  entries. Default value: False.
+
 ************
 Verification
 ************
@@ -495,4 +505,4 @@ that user has license for DS-5 and FVP models:
 
 --------------
 
-*Copyright (c) 2018-2019, Arm Limited. All rights reserved.*
+*Copyright (c) 2018-2020, Arm Limited. All rights reserved.*
