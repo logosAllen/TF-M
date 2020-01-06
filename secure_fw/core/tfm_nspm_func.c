@@ -80,6 +80,7 @@ int32_t tfm_nspm_get_current_client_id()
 __attribute__((cmse_nonsecure_entry))
 uint32_t TZ_InitContextSystem_S(void)
 {
+#ifdef CONFIG_TFM_ENABLE_CTX_MGMT
 #ifdef TFM_NS_CLIENT_IDENTIFICATION
     int32_t i;
 
@@ -99,6 +100,8 @@ uint32_t TZ_InitContextSystem_S(void)
     /* Success */
     return 1U;
 #endif /* TFM_NS_CLIENT_IDENTIFICATION */
+#endif /* CONFIG_TFM_ENABLE_CTX_MGMT */
+
     return 1U;
 }
 
@@ -111,6 +114,7 @@ __attribute__((cmse_nonsecure_entry))
 TZ_MemoryId_t TZ_AllocModuleContext_S (TZ_ModuleId_t module)
 {
     TZ_MemoryId_t tz_id;
+#ifdef CONFIG_TFM_ENABLE_CTX_MGMT
 #ifdef TFM_NS_CLIENT_IDENTIFICATION
     (void) module; /* Currently unused */
 
@@ -131,6 +135,7 @@ TZ_MemoryId_t TZ_AllocModuleContext_S (TZ_ModuleId_t module)
 
     return tz_id;
 #endif /* TFM_NS_CLIENT_IDENTIFICATION */
+#endif /* CONFIG_TFM_ENABLE_CTX_MGMT */
     (void)module;
     tz_id = 1;
 
@@ -144,6 +149,7 @@ TZ_MemoryId_t TZ_AllocModuleContext_S (TZ_ModuleId_t module)
 __attribute__((cmse_nonsecure_entry))
 uint32_t TZ_FreeModuleContext_S (TZ_MemoryId_t id)
 {
+#ifdef CONFIG_TFM_ENABLE_CTX_MGMT
 #ifdef TFM_NS_CLIENT_IDENTIFICATION
     uint32_t index;
 
@@ -174,6 +180,7 @@ uint32_t TZ_FreeModuleContext_S (TZ_MemoryId_t id)
 
     return 1U;    // Success
 #endif /* TFM_NS_CLIENT_IDENTIFICATION */
+#endif /* CONFIG_TFM_ENABLE_CTX_MGMT */
     (void)id;
 
     return 1U;
@@ -186,6 +193,7 @@ uint32_t TZ_FreeModuleContext_S (TZ_MemoryId_t id)
 __attribute__((cmse_nonsecure_entry))
 uint32_t TZ_LoadContext_S (TZ_MemoryId_t id)
 {
+#ifdef CONFIG_TFM_ENABLE_CTX_MGMT
 #ifdef TFM_NS_CLIENT_IDENTIFICATION
     uint32_t index;
 
@@ -210,6 +218,7 @@ uint32_t TZ_LoadContext_S (TZ_MemoryId_t id)
 
     return 1U;    // Success
 #endif /* TFM_NS_CLIENT_IDENTIFICATION */
+#endif /* CONFIG_TFM_ENABLE_CTX_MGMT */
     (void)id;
 
     return 1U;
@@ -222,6 +231,7 @@ uint32_t TZ_LoadContext_S (TZ_MemoryId_t id)
 __attribute__((cmse_nonsecure_entry))
 uint32_t TZ_StoreContext_S (TZ_MemoryId_t id)
 {
+#ifdef CONFIG_TFM_ENABLE_CTX_MGMT
 #ifdef TFM_NS_CLIENT_IDENTIFICATION
     uint32_t index;
 
@@ -251,6 +261,7 @@ uint32_t TZ_StoreContext_S (TZ_MemoryId_t id)
 
     return 1U;    // Success
 #endif /* TFM_NS_CLIENT_IDENTIFICATION */
+#endif /* CONFIG_TFM_ENABLE_CTX_MGMT */
     (void)id;
 
     return 1U;
