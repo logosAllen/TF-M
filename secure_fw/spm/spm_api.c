@@ -50,7 +50,7 @@ enum spm_err_t tfm_spm_db_init(void)
     /* This function initialises partition db */
 
     /* For the non secure Execution environment */
-#ifndef TFM_PSA_API
+#ifdef TFM_NS_CLIENT_IDENTIFICATION
     tfm_nspm_configure_clients();
 #endif
 
