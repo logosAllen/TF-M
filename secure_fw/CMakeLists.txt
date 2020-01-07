@@ -340,17 +340,20 @@ function(set_up_secure_fw_build)
 
 	install(FILES       ${INTERFACE_INC_DIR}/tfm_api.h
 						${INTERFACE_INC_DIR}/tfm_ns_interface.h
-						${INTERFACE_INC_DIR}/tfm_nspm_api.h
-						${INTERFACE_INC_DIR}/tfm_nspm_svc_handler.h
 						${INTERFACE_INC_DIR}/tfm_ns_svc.h
 						${INTERFACE_INC_DIR}/tfm_veneers.h
 			DESTINATION ${EXPORT_INC_DIR})
 
 	#Sources
 	install(FILES       ${INTERFACE_SRC_DIR}/tfm_ns_interface.c
-						${INTERFACE_SRC_DIR}/tfm_nspm_api.c
-						${INTERFACE_SRC_DIR}/tfm_nspm_svc_handler.c
 			DESTINATION ${EXPORT_SRC_DIR})
+
+	if (TFM_NS_CLIENT_IDENTIFICATION)
+		install(FILES ${INTERFACE_INC_DIR}/tfm_nspm_api.h DESTINATION ${EXPORT_INC_DIR})
+		install(FILES ${INTERFACE_SRC_DIR}/tfm_nspm_api.c DESTINATION ${EXPORT_SRC_DIR})
+		install(FILES ${INTERFACE_INC_DIR}/tfm_nspm_svc_handler.h DESTINATION ${EXPORT_INC_DIR})
+		install(FILES ${INTERFACE_SRC_DIR}/tfm_nspm_svc_handler.c DESTINATION ${EXPORT_SRC_DIR})
+	endif()
 
 	if(TFM_PSA_API)
 		install(FILES       ${INTERFACE_SRC_DIR}/tfm_psa_ns_api.c
