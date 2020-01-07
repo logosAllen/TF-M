@@ -219,20 +219,4 @@ void tfm_core_thrd_context_switch(struct tfm_state_context_ext *ctxb,
                                   struct tfm_core_thread_t *prev,
                                   struct tfm_core_thread_t *next);
 
-/*
- * Svcall to exit current running thread.
- *
- * Notes :
- *  Remove current thread out of schedulable list.
- */
-void tfm_svcall_thrd_exit(void);
-
-/*
- * Exit current running thread for client.
- *
- * Notes:
- *  Must be called in thread mode.
- */
-void tfm_core_thrd_exit(void);
-
 #endif

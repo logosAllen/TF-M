@@ -95,12 +95,6 @@ void tfm_core_thrd_init(struct tfm_core_thread_t *pth,
     pth->sp_top = sp_top;
 }
 
-__attribute__((section("SFN")))
-static void exit_zone(void)
-{
-    tfm_core_thrd_exit();
-}
-
 static void tfm_thrd_initialize_context(struct tfm_state_context *ctx,
                                         void *param, uintptr_t pfn,
                                         uintptr_t sp_btm, uintptr_t sp_top)
@@ -122,7 +116,8 @@ static void tfm_thrd_initialize_context(struct tfm_state_context *ctx,
     tfm_core_util_memset(p_ctxa, 0, sizeof(*p_ctxa));
     p_ctxa->r0 = (uint32_t)param;
     p_ctxa->ra = (uint32_t)pfn;
-    p_ctxa->lr = (uint32_t)exit_zone;
+    /* Prevent thread returning */
+    p_ctxa->lr = (uint32_t)pfn;
     p_ctxa->xpsr = XPSR_T32;
 
     tfm_core_util_memset(ctx, 0, sizeof(*ctx));
@@ -185,22 +180,6 @@ void tfm_core_thrd_start_scheduler(struct tfm_core_thread_t *pth)
     CURR_THRD = pth;
 
     tfm_core_thrd_activate_schedule();
-}
-
-/* Remove current thread out of the schedulable list */
-void tfm_svcall_thrd_exit(void)
-{
-    CURR_THRD->state = THRD_STATE_DETACH;
-    tfm_arch_trigger_pendsv();
-}
-
-__attribute__((section("SFN")))
-void tfm_core_thrd_exit(void)
-{
-    SVC(TFM_SVC_EXIT_THRD);
-    while (1) {
-        ;
-    }
 }
 
 void tfm_core_thrd_context_switch(struct tfm_state_context_ext *ctxb,
