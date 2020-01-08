@@ -144,7 +144,6 @@ set (SERVICES_TEST_ENABLED OFF)
 set (TEST_FRAMEWORK_S  OFF)
 set (TEST_FRAMEWORK_NS OFF)
 set (TFM_PSA_API OFF)
-set (TFM_LEGACY_API ON)
 
 option(TFM_PARTITION_AUDIT_LOG "Enable the TF-M Audit Log partition" ON)
 option(TFM_PARTITION_PLATFORM "Enable the TF-M Platform partition" ON)
@@ -191,10 +190,6 @@ endif()
 
 if (DEFINED TFM_MULTI_CORE_TOPOLOGY AND TFM_MULTI_CORE_TOPOLOGY)
 	add_definitions(-DTFM_MULTI_CORE_TOPOLOGY)
-endif()
-
-if (TFM_LEGACY_API)
-	add_definitions(-DTFM_LEGACY_API)
 endif()
 
 if (SERVICES_TEST_ENABLED)
