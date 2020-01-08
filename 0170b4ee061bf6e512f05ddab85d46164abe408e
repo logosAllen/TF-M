@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1f1a04dd_2ab668e4",
+        "filename": "docs/design_documents/communication_prototype_between_nspe_and_spe_in_dual_core_systems.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-08T18:59:37Z",
+      "side": 1,
+      "message": "Yeah, adding the cross-reference lengthened the line.",
+      "parentUuid": "c1fc55cd_1b31e590",
+      "range": {
+        "startLine": 44,
+        "startChar": 80,
+        "endLine": 44,
+        "endChar": 119
+      },
+      "revId": "0170b4ee061bf6e512f05ddab85d46164abe408e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a73c2f69_22f0f506",
         "filename": "docs/design_documents/communication_prototype_between_nspe_and_spe_in_dual_core_systems.rst",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2020-01-08T03:41:26Z",
       "side": 1,
       "message": "The formal term should PSA Client(client?) API.",
+      "range": {
+        "startLine": 102,
+        "startChar": 6,
+        "endLine": 102,
+        "endChar": 17
+      },
+      "revId": "0170b4ee061bf6e512f05ddab85d46164abe408e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d063b0d8_0bcd59ac",
+        "filename": "docs/design_documents/communication_prototype_between_nspe_and_spe_in_dual_core_systems.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-08T18:59:37Z",
+      "side": 1,
+      "message": "This is copied verbatim from the HTML document.",
+      "parentUuid": "a73c2f69_22f0f506",
       "range": {
         "startLine": 102,
         "startChar": 6,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "9afd5101_3ede35a8",
+        "filename": "docs/design_documents/communication_prototype_between_nspe_and_spe_in_dual_core_systems.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-08T18:59:37Z",
+      "side": 1,
+      "message": "This is copied verbatim from the HTML document.",
+      "parentUuid": "fd430a93_ed1e37d5",
+      "revId": "0170b4ee061bf6e512f05ddab85d46164abe408e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1bfd0434_f4299408",
         "filename": "docs/design_documents/communication_prototype_between_nspe_and_spe_in_dual_core_systems.rst",
         "patchSetId": 7
@@ -76,6 +142,30 @@
       "writtenOn": "2020-01-08T03:41:26Z",
       "side": 1,
       "message": "whisper: I hate using commit-id, which sounds quite transient.\nI\u0027d like to suggest \"TF-Mv1.0-RC3\".",
+      "range": {
+        "startLine": 134,
+        "startChar": 29,
+        "endLine": 134,
+        "endChar": 47
+      },
+      "revId": "0170b4ee061bf6e512f05ddab85d46164abe408e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d0eac28_ee66ca4f",
+        "filename": "docs/design_documents/communication_prototype_between_nspe_and_spe_in_dual_core_systems.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-08T18:59:37Z",
+      "side": 1,
+      "message": "This is copied verbatim from the HTML document.",
+      "parentUuid": "1bfd0434_f4299408",
       "range": {
         "startLine": 134,
         "startChar": 29,
@@ -128,6 +218,48 @@
     },
     {
       "key": {
+        "uuid": "aed0e969_012e6745",
+        "filename": "docs/design_documents/communication_prototype_between_nspe_and_spe_in_dual_core_systems.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-08T18:59:37Z",
+      "side": 1,
+      "message": "Not sure what you\u0027re reffering to here. Looking at https://developer.trustedfirmware.org/w/tf_m/design/twin-cpu/communication_prototype_between_nspe_and_spe_in_dual_core_system/, the original text for this section is:\n\"Current TF-M implementation (commit-id 8aea0c0a) only supports single outstanding PSA client call requests from NSPE.\n\nIf the support to multiple ongoing PSA client call requests in TF-M is required in future, an optional queue can be maintained in TF-M core to store multiple mailbox objects copied from NSPE, such as mailbox messages.\"\nso I believe this entire block is unchanged from that original.",
+      "parentUuid": "5d6005cb_0cff5172",
+      "revId": "0170b4ee061bf6e512f05ddab85d46164abe408e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6631d67_ac10fa44",
+        "filename": "docs/design_documents/communication_prototype_between_nspe_and_spe_in_dual_core_systems.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-08T18:59:37Z",
+      "side": 1,
+      "message": "This is copied verbatim from the HTML document.",
+      "parentUuid": "6d66fe68_ce0ca915",
+      "range": {
+        "startLine": 138,
+        "startChar": 69,
+        "endLine": 139,
+        "endChar": 59
+      },
+      "revId": "0170b4ee061bf6e512f05ddab85d46164abe408e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f524486c_38a80cf4",
         "filename": "docs/design_documents/communication_prototype_between_nspe_and_spe_in_dual_core_systems.rst",
         "patchSetId": 7
@@ -168,6 +300,48 @@
     },
     {
       "key": {
+        "uuid": "815ae320_2ab65938",
+        "filename": "docs/design_documents/communication_prototype_between_nspe_and_spe_in_dual_core_systems.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-08T18:59:37Z",
+      "side": 1,
+      "message": "If they\u0027re left in, the table itself disappears from the generated HTML.",
+      "parentUuid": "f524486c_38a80cf4",
+      "revId": "0170b4ee061bf6e512f05ddab85d46164abe408e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21db7fae_88593b1d",
+        "filename": "docs/design_documents/communication_prototype_between_nspe_and_spe_in_dual_core_systems.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-08T18:59:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7685c020_86c8b0df",
+      "range": {
+        "startLine": 466,
+        "startChar": 7,
+        "endLine": 466,
+        "endChar": 8
+      },
+      "revId": "0170b4ee061bf6e512f05ddab85d46164abe408e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fe2db8d_4e757468",
         "filename": "docs/design_documents/communication_prototype_between_nspe_and_spe_in_dual_core_systems.rst",
         "patchSetId": 7
@@ -185,6 +359,24 @@
     },
     {
       "key": {
+        "uuid": "077945ce_f46e389d",
+        "filename": "docs/design_documents/communication_prototype_between_nspe_and_spe_in_dual_core_systems.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-08T18:59:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fe2db8d_4e757468",
+      "revId": "0170b4ee061bf6e512f05ddab85d46164abe408e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79f4c954_488a5427",
         "filename": "docs/design_documents/communication_prototype_between_nspe_and_spe_in_dual_core_systems.rst",
         "patchSetId": 7
@@ -196,6 +388,30 @@
       "writtenOn": "2020-01-08T03:41:26Z",
       "side": 1,
       "message": "typedef is not allowed (anymore) in TF-M.",
+      "range": {
+        "startLine": 490,
+        "startChar": 2,
+        "endLine": 490,
+        "endChar": 9
+      },
+      "revId": "0170b4ee061bf6e512f05ddab85d46164abe408e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5f93823_beea4755",
+        "filename": "docs/design_documents/communication_prototype_between_nspe_and_spe_in_dual_core_systems.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-08T18:59:37Z",
+      "side": 1,
+      "message": "This is copied verbatim from the HTML document.",
+      "parentUuid": "79f4c954_488a5427",
       "range": {
         "startLine": 490,
         "startChar": 2,
