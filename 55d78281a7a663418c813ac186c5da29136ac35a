@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "58029c6f_4347a774",
+        "filename": "secure_fw/lib/sprt/tfm_libsprt_c_memcmp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-01-08T03:06:32Z",
+      "side": 1,
+      "message": "This file is actually submitted public after xmas so just 2020 is okay here.",
+      "parentUuid": "b0266107_88d2f46b",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "55d78281a7a663418c813ac186c5da29136ac35a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7bcf6338_cf8cbd54",
         "filename": "secure_fw/lib/sprt/tfm_libsprt_c_memcmp.c",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2020-01-07T10:25:21Z",
       "side": 1,
       "message": "May I know the reason to drop tfm_sprt_c_memcmp()?",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 10
+      },
+      "revId": "55d78281a7a663418c813ac186c5da29136ac35a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c551227_a5c03ad7",
+        "filename": "secure_fw/lib/sprt/tfm_libsprt_c_memcmp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-01-08T03:06:32Z",
+      "side": 1,
+      "message": "This is not a drop, implement memcmp would forward all default \u0027memcmp\u0027 calling into this function. Or we will have to replace the memcmp in source to tfm_sprt_c_memcmp.\nThese tfm_sprt_c_xxx things are the candidates for libc built-in APIs. Some of then can not be forwarded (memcpy/set/move/printf) due to toolchain optimization on these symbols. After \u0027-fno-builtin\u0027 is applied, we would change remove the prefix for these APIs and forward necessary APIs to TF-M provided version(Not all, but necessary).",
+      "parentUuid": "7bcf6338_cf8cbd54",
       "range": {
         "startLine": 12,
         "startChar": 4,
