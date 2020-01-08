@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77c1b93f_1427bc44",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-01-08T03:19:02Z",
+      "side": 1,
+      "message": "capital \"S\"",
+      "range": {
+        "startLine": 16,
+        "startChar": 7,
+        "endLine": 16,
+        "endChar": 8
+      },
+      "revId": "e8e55e10610924208191811c3a116c0d049ee884",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1112d4c_921dbe8a",
+        "filename": "docs/design_documents/tfm_non-secure_interrupt_handling.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-01-08T03:19:02Z",
+      "side": 1,
+      "message": "Routine",
+      "range": {
+        "startLine": 20,
+        "startChar": 30,
+        "endLine": 20,
+        "endChar": 36
+      },
+      "revId": "e8e55e10610924208191811c3a116c0d049ee884",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "577832ed_dfa4381a",
+        "filename": "docs/design_documents/tfm_non-secure_interrupt_handling.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-01-08T03:19:02Z",
+      "side": 1,
+      "message": "the first character should be capital.",
+      "range": {
+        "startLine": 23,
+        "startChar": 12,
+        "endLine": 23,
+        "endChar": 37
+      },
+      "revId": "e8e55e10610924208191811c3a116c0d049ee884",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05cc7514_1fb3610c",
+        "filename": "docs/design_documents/tfm_non-secure_interrupt_handling.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-01-08T03:19:02Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 24,
+        "startChar": 19,
+        "endLine": 24,
+        "endChar": 20
+      },
+      "revId": "e8e55e10610924208191811c3a116c0d049ee884",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0aedffdf_3ce2eb69",
+        "filename": "docs/design_documents/tfm_non-secure_interrupt_handling.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-01-08T03:19:02Z",
+      "side": 1,
+      "message": "seems we didn\u0027t use this function now.\nand with this patch is merged (https://review.trustedfirmware.org/#/c/trusted-firmware-m/+/2583/),\nthis part description maybe not aligned with code implementation.",
+      "range": {
+        "startLine": 88,
+        "startChar": 25,
+        "endLine": 88,
+        "endChar": 50
+      },
+      "revId": "e8e55e10610924208191811c3a116c0d049ee884",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6b10df2_b3371b44",
+        "filename": "docs/design_documents/tfm_non-secure_interrupt_handling.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-01-08T03:19:02Z",
+      "side": 1,
+      "message": "this function already removed.",
+      "range": {
+        "startLine": 234,
+        "startChar": 2,
+        "endLine": 234,
+        "endChar": 53
+      },
+      "revId": "e8e55e10610924208191811c3a116c0d049ee884",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6d48c4a_88c980d6",
+        "filename": "docs/design_documents/tfm_secure_partition_interrupt_handling.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-01-08T03:19:02Z",
+      "side": 1,
+      "message": "A call to ``psa_eoi()``",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 23
+      },
+      "revId": "e8e55e10610924208191811c3a116c0d049ee884",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d92ea19_ff88d723",
+        "filename": "docs/design_documents/tfm_uniform_secure_service_signature.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-01-08T03:19:02Z",
+      "side": 1,
+      "message": "please check the format of comments.\n\n/**\n * A read-only input memory region provided to a RoT Service.\n */",
+      "range": {
+        "startLine": 70,
+        "startChar": 3,
+        "endLine": 72,
+        "endChar": 6
+      },
+      "revId": "e8e55e10610924208191811c3a116c0d049ee884",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
