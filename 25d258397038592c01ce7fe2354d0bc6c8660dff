@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ef9b6a6_ee058dab",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-01-08T14:40:39Z",
+      "side": 1,
+      "message": "RoT is not included in the TF-M Glossary. I would expand it in the first mention of this document \"Root Of Trust (RoT)\"\n\nIn the long term I am considering proposing to update our documentation to support Sphynx Glossary where such terms are quoted as :term:`RoT` and will be automatically linked",
+      "range": {
+        "startLine": 14,
+        "startChar": 13,
+        "endLine": 14,
+        "endChar": 17
+      },
+      "revId": "25d258397038592c01ce7fe2354d0bc6c8660dff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97d0de6b_199ab922",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-01-08T14:40:39Z",
+      "side": 1,
+      "message": "If not otherwise specified, the steps are identical for  library and thread model",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 74
+      },
+      "revId": "25d258397038592c01ce7fe2354d0bc6c8660dff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94ca4546_37bb4de1",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-01-08T14:40:39Z",
+      "side": 1,
+      "message": "Again, there is no explanation about Thread and Library model in our documentation. We need to decide how we refer to the Thread Model ( IPC ) and Library mode and  update our glossary page.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 1
+      },
+      "revId": "25d258397038592c01ce7fe2354d0bc6c8660dff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1f7bd6e_903d04b8",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-01-08T14:40:39Z",
+      "side": 1,
+      "message": "I would rather we do not use \"you\" referring to second person view. We should be aiming at a third person when it comes to the language of the documentation",
+      "range": {
+        "startLine": 189,
+        "startChar": 37,
+        "endLine": 189,
+        "endChar": 41
+      },
+      "revId": "25d258397038592c01ce7fe2354d0bc6c8660dff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be93299f_fc8c0d3d",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-01-08T14:40:39Z",
+      "side": 1,
+      "message": "second person as above comment",
+      "range": {
+        "startLine": 218,
+        "startChar": 23,
+        "endLine": 218,
+        "endChar": 27
+      },
+      "revId": "25d258397038592c01ce7fe2354d0bc6c8660dff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a96cba55_3b597725",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-01-08T14:40:39Z",
+      "side": 1,
+      "message": "Could you please rephrase? I am not quite certain on what the message conveyed here is.\n\nMaybe: \nThe following configuration tasks are required for the newly added secure partition?",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 1
+      },
+      "revId": "25d258397038592c01ce7fe2354d0bc6c8660dff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "899eb2b2_2a5a797b",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-01-08T14:40:39Z",
+      "side": 1,
+      "message": "second person as above comment",
+      "range": {
+        "startLine": 249,
+        "startChar": 40,
+        "endLine": 249,
+        "endChar": 44
+      },
+      "revId": "25d258397038592c01ce7fe2354d0bc6c8660dff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "138a74a8_e935d574",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-01-08T14:40:39Z",
+      "side": 1,
+      "message": "second person as above comment\n\n\"the user needs to generate necessary files\"\n\nor \"After completing the configuration, the following files need to be created\".",
+      "range": {
+        "startLine": 289,
+        "startChar": 41,
+        "endLine": 289,
+        "endChar": 45
+      },
+      "revId": "25d258397038592c01ce7fe2354d0bc6c8660dff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d516faa_f2f8018e",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-01-08T14:40:39Z",
+      "side": 1,
+      "message": "Not clear about context here as well.\n\nThe following not-binding rules, as currently implemented, can be used as guidelines:",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 54
+      },
+      "revId": "25d258397038592c01ce7fe2354d0bc6c8660dff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
