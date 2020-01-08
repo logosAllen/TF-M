@@ -69,6 +69,30 @@
       "revId": "5e41ee89358d0165ed1e36b9a375d24c0114fcf6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb4696c7_922690cd",
+        "filename": "platform/ext/target/cypress/psoc64/spm_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-08T19:43:11Z",
+      "side": 1,
+      "message": "1. Isn\u0027t platform init guaranteed to happen before this function would get called? I\u0027m also thinking that (a) this is quite different to the other TFM platforms and (b) this code is going to be pretty ugly if the list of IRQs grows\n\n2. I don\u0027t see the connection. If this block is moved to platform init, it would still happen exactly once, before the call to enable the IRQ, so the behaviour would be unchanged, surely?",
+      "parentUuid": "1eee05ac_2bf6889f",
+      "range": {
+        "startLine": 339,
+        "startChar": 0,
+        "endLine": 348,
+        "endChar": 32
+      },
+      "revId": "5e41ee89358d0165ed1e36b9a375d24c0114fcf6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
