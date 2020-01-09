@@ -13,6 +13,7 @@ with other hardware platforms and operating systems.
     tfm_fpu_support.rst
     tfm_secure_irq_integration_guide.rst
     How to add a partition <services/tfm_secure_partition_addition>
+    How to use the manifest tool <services/tfm_manifest_tool_user_guide>
 
 .. toctree::
     :maxdepth: 2
