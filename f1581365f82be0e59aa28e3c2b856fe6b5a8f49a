@@ -65,6 +65,23 @@
     },
     {
       "key": {
+        "uuid": "e609bc93_8e3af68c",
+        "filename": "platform/ext/target/mps2/an521/tfm_peripherals_def.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-01-09T08:35:19Z",
+      "side": 1,
+      "message": "Some of the modified headers contains this block:\n\n#ifdef __cplusplus\nextern \"C\" {\n#endif\n.\n.\n.\n#ifdef __cplusplus\n}\n#endif\n\nCould you put those where it is missing?",
+      "revId": "f1581365f82be0e59aa28e3c2b856fe6b5a8f49a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5123d7b1_c2d77201",
         "filename": "platform/ext/target/mps2/an521/tfm_peripherals_def.h",
         "patchSetId": 3
