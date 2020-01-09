@@ -326,6 +326,24 @@
     },
     {
       "key": {
+        "uuid": "9c24898d_567f6772",
+        "filename": "docs/design_documents/communication_prototype_between_nspe_and_spe_in_dual_core_systems.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-01-09T03:23:42Z",
+      "side": 1,
+      "message": "Got it. I can update it in a separate patch to address the multiple client call implementation.",
+      "parentUuid": "aed0e969_012e6745",
+      "revId": "0170b4ee061bf6e512f05ddab85d46164abe408e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f524486c_38a80cf4",
         "filename": "docs/design_documents/communication_prototype_between_nspe_and_spe_in_dual_core_systems.rst",
         "patchSetId": 7
@@ -405,6 +423,24 @@
       "revId": "0170b4ee061bf6e512f05ddab85d46164abe408e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8a54559a_a88caf70",
+        "filename": "docs/design_documents/communication_prototype_between_nspe_and_spe_in_dual_core_systems.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-01-09T03:23:42Z",
+      "side": 1,
+      "message": "Hmmm. It works well in my Chrome. I\u0027d prefer to keep the code block format. But if it really breaks HTML and concern you, we can keep them as plain-text now.",
+      "parentUuid": "815ae320_2ab65938",
+      "revId": "0170b4ee061bf6e512f05ddab85d46164abe408e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     },
     {
       "key": {
