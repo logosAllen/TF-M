@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e89ba58a_35f3e53a",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-01-09T02:40:38Z",
+      "side": 1,
+      "message": "Agree. Let me change to Root Of Trust (RoT) first.",
+      "parentUuid": "0ef9b6a6_ee058dab",
+      "range": {
+        "startLine": 14,
+        "startChar": 13,
+        "endLine": 14,
+        "endChar": 17
+      },
+      "revId": "25d258397038592c01ce7fe2354d0bc6c8660dff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "97d0de6b_199ab922",
         "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2020-01-08T14:40:39Z",
       "side": 1,
       "message": "If not otherwise specified, the steps are identical for  library and thread model",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 74
+      },
+      "revId": "25d258397038592c01ce7fe2354d0bc6c8660dff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b49b6b4_b8552a11",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-01-09T02:40:38Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "97d0de6b_199ab922",
       "range": {
         "startLine": 26,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7c25f577_01f7c234",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-01-09T02:40:38Z",
+      "side": 1,
+      "message": "Let me create a \"Terminology\" region to list all the glossary related to this page.",
+      "parentUuid": "94ca4546_37bb4de1",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 1
+      },
+      "revId": "25d258397038592c01ce7fe2354d0bc6c8660dff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f1f7bd6e_903d04b8",
         "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
         "patchSetId": 6
@@ -82,6 +154,30 @@
       "writtenOn": "2020-01-08T14:40:39Z",
       "side": 1,
       "message": "I would rather we do not use \"you\" referring to second person view. We should be aiming at a third person when it comes to the language of the documentation",
+      "range": {
+        "startLine": 189,
+        "startChar": 37,
+        "endLine": 189,
+        "endChar": 41
+      },
+      "revId": "25d258397038592c01ce7fe2354d0bc6c8660dff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58fdefdd_5f8572ed",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-01-09T02:40:38Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "f1f7bd6e_903d04b8",
       "range": {
         "startLine": 189,
         "startChar": 37,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "4585ba62_8ff722ca",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-01-09T02:40:38Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "be93299f_fc8c0d3d",
+      "range": {
+        "startLine": 218,
+        "startChar": 23,
+        "endLine": 218,
+        "endChar": 27
+      },
+      "revId": "25d258397038592c01ce7fe2354d0bc6c8660dff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a96cba55_3b597725",
         "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
         "patchSetId": 6
@@ -128,6 +248,30 @@
       "writtenOn": "2020-01-08T14:40:39Z",
       "side": 1,
       "message": "Could you please rephrase? I am not quite certain on what the message conveyed here is.\n\nMaybe: \nThe following configuration tasks are required for the newly added secure partition?",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 238,
+        "endChar": 1
+      },
+      "revId": "25d258397038592c01ce7fe2354d0bc6c8660dff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b14a72d_d36c2ed8",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-01-09T02:40:38Z",
+      "side": 1,
+      "message": "Yes, your suggestion will be better here.",
+      "parentUuid": "a96cba55_3b597725",
       "range": {
         "startLine": 238,
         "startChar": 0,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "4f896d5c_542e4f45",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-01-09T02:40:38Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "899eb2b2_2a5a797b",
+      "range": {
+        "startLine": 249,
+        "startChar": 40,
+        "endLine": 249,
+        "endChar": 44
+      },
+      "revId": "25d258397038592c01ce7fe2354d0bc6c8660dff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "138a74a8_e935d574",
         "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
         "patchSetId": 6
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "cbd81a7e_eded9b18",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-01-09T02:40:38Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "138a74a8_e935d574",
+      "range": {
+        "startLine": 289,
+        "startChar": 41,
+        "endLine": 289,
+        "endChar": 45
+      },
+      "revId": "25d258397038592c01ce7fe2354d0bc6c8660dff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8d516faa_f2f8018e",
         "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
         "patchSetId": 6
@@ -197,6 +389,30 @@
       "writtenOn": "2020-01-08T14:40:39Z",
       "side": 1,
       "message": "Not clear about context here as well.\n\nThe following not-binding rules, as currently implemented, can be used as guidelines:",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 54
+      },
+      "revId": "25d258397038592c01ce7fe2354d0bc6c8660dff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19770f5f_19497b52",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-01-09T02:40:38Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "8d516faa_f2f8018e",
       "range": {
         "startLine": 300,
         "startChar": 0,
