@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2017-2019, Arm Limited. All rights reserved.
+# Copyright (c) 2017-2020, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -353,8 +353,15 @@ function(set_up_secure_fw_build)
 			DESTINATION ${EXPORT_SRC_DIR})
 
 	if(TFM_PSA_API)
-		install(FILES       ${INTERFACE_SRC_DIR}/tfm_psa_ns_api.c
-				DESTINATION ${EXPORT_SRC_DIR})
+		if (TFM_MULTI_CORE_TOPOLOGY)
+			install(FILES       ${INTERFACE_SRC_DIR}/tfm_ns_mailbox.c
+								${INTERFACE_SRC_DIR}/tfm_multi_core_api.c
+								${INTERFACE_SRC_DIR}/tfm_multi_core_psa_ns_api.c
+					DESTINATION ${EXPORT_SRC_DIR})
+		else()
+			install(FILES       ${INTERFACE_SRC_DIR}/tfm_psa_ns_api.c
+					DESTINATION ${EXPORT_SRC_DIR})
+		endif()
 	endif()
 
 	if (TFM_PARTITION_SECURE_STORAGE)
