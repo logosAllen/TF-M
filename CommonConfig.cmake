@@ -316,6 +316,11 @@ if (PSA_API_TEST)
 	if (NOT DEFINED PSA_API_TEST_ATTESTATION)
 		set(PSA_API_TEST_ATTESTATION OFF)
 	endif()
+	if (NOT DEFINED PSA_API_TEST_IPC)
+		set(PSA_API_TEST_IPC OFF)
+	else()
+		add_definitions(-DPSA_API_TEST_IPC)
+	endif()
 endif()
 
 # This flag indicates if the non-secure OS is capable of identify the non-secure clients
