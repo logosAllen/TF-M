@@ -87,6 +87,7 @@ def process_manifest(manifest_list_file, append):
     templatefile_name = 'secure_fw/services/manifestfilename.template'
     template = ENV.get_template(templatefile_name)
 
+    print("Generating PSA manifests")
     for manifest_item in manifest_list:
         manifest_path = os.path.expandvars(manifest_item['manifest'])
         file = open(manifest_path)
@@ -116,7 +117,7 @@ def process_manifest(manifest_list_file, append):
         if not os.path.exists(outfile_path):
             os.makedirs(outfile_path)
 
-        print ("Generating " + outfile_name)
+        print ("Generating manifest " + outfile_name)
 
         outfile = io.open(outfile_name, "w", newline='\n')
         outfile.write(template.render(context))
@@ -148,6 +149,7 @@ def gen_files(context, gen_file_list, append):
         file_list_yaml = yaml.safe_load(file_list_yaml_file)
         file_list.extend(file_list_yaml["file_list"])
 
+    print("Generating files from list")
     for file in file_list:
         outfile_name = os.path.expandvars(file["output"])
         templatefile_name = os.path.expandvars(file["template"])
@@ -160,6 +162,8 @@ def gen_files(context, gen_file_list, append):
             os.makedirs(outfile_path)
 
         template = ENV.get_template(templatefile_name)
+
+        print("Generating " + outfile_name)
 
         outfile = io.open(outfile_name, "w", newline='\n')
         outfile.write(template.render(context))
