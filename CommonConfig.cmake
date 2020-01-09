@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2018-2019, Arm Limited. All rights reserved.
+# Copyright (c) 2018-2020, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -315,6 +315,15 @@ if (PSA_API_TEST)
 	endif()
 	if (NOT DEFINED PSA_API_TEST_ATTESTATION)
 		set(PSA_API_TEST_ATTESTATION OFF)
+	endif()
+	if (NOT DEFINED PSA_API_TEST_IPC)
+		set(PSA_API_TEST_IPC OFF)
+	endif()
+
+	#Set PSA API compliance test build path
+	if(NOT DEFINED PSA_API_TEST_BUILD_PATH)
+		#If not specified, assume it's the default build folder checked out at the same level of TFM root dir
+		set(PSA_API_TEST_BUILD_PATH "${TFM_ROOT_DIR}/../psa-arch-tests/api-tests/BUILD")
 	endif()
 endif()
 
