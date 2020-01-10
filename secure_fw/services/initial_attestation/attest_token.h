@@ -2,6 +2,7 @@
  * attest_token.h
  *
  * Copyright (c) 2018-2019, Laurence Lundblade.
+ * Copyright (c) 2020, Arm Limited.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -122,10 +123,10 @@ enum attest_token_err_t {
  */
 struct attest_token_ctx {
     /* Private data structure */
-    QCBOREncodeContext      cbor_enc_ctx;
-    uint32_t                opt_flags;
-    int32_t                 key_select;
-    struct t_cose_sign1_ctx signer_ctx;
+    QCBOREncodeContext           cbor_enc_ctx;
+    uint32_t                     opt_flags;
+    int32_t                      key_select;
+    struct t_cose_sign1_sign_ctx signer_ctx;
 };
 
 
