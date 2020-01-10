@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8fbd5bf9_eb3d5a9f",
+        "filename": "secure_fw/core/ipc/include/tfm_message_queue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-01-10T08:05:05Z",
+      "side": 1,
+      "message": "This caller_data, looks like only for dual core usage. So adding it here makes no sense. The SPM just want a client_id; so just return the id to it would be the direct way. Describe the problem you met when you are trying to do this.",
+      "range": {
+        "startLine": 27,
+        "startChar": 16,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "beb9b724f11d02a0de640cf05b722a8f5770936b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
