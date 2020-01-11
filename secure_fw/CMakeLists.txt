@@ -315,6 +315,15 @@ function(set_up_secure_fw_build)
 		compiler_set_cmse_output(${EXE_NAME} "${S_VENEER_FILE}")
 	endif()
 
+	save_build_env_vars(NS_TARGET     ${PROJECT_NAME}
+                            LINK_DEFINES  "LINK_TO_SECONDARY_PARTITION"
+                            S_TARGET      tfm_s
+                            FULL_BIN      tfm_full
+                            SIGN_BIN      tfm_sign
+                            VENEER_NAME   s_veneers
+                            POSTFIX       "_1"
+                            EXE_NAME      ${EXE_NAME})
+
 	#Configure what file shall be installed.
 	#Set install location. Keep original value to avoid overriding command line settings.
 	if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
@@ -508,6 +517,10 @@ else()
 	#Link to primary memory region only
 	set_up_secure_fw_build(S_TARGET      ${PROJECT_NAME}
 						   VENEER_NAME   s_veneers)
+endif()
+
+if(DEFINED PLATFORM_POSTBUILD_CMAKE_FILE AND EXISTS ${PLATFORM_POSTBUILD_CMAKE_FILE})
+        include(${PLATFORM_POSTBUILD_CMAKE_FILE})
 endif()
 
 #Finally let CMake system apply changes after the whole project is defined.

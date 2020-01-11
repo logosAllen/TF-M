@@ -119,6 +119,16 @@ macro(embedded_fixup_build_type_vars LANG)
 	set (CMAKE_${LANG}_FLAGS_RELWITHDEBINFO "${CMAKE_${LANG}_FLAGS_RELWITHDEBINFO_INIT}" CACHE STRING "Flags used by the compiler during release builds with debug info." FORCE)
 endmacro()
 
+function(save_build_env_vars)
+        set_property(GLOBAL PROPERTY build_env_variables_list "${ARGN}")
+endfunction()
+
+
+function(get_build_env_vars)
+	get_property(TMP GLOBAL PROPERTY build_env_variables_list)
+	set (BUILD_ENV_VARS ${TMP} PARENT_SCOPE)
+endfunction()
+
 
 #Convert a CMake list to a string
 #
