@@ -10,19 +10,21 @@
 #include "test_framework.h"
 #include "test_framework_integ_test_helper.h"
 
-void integ_test(const char *suite_type,
+uint32_t integ_test(const char *suite_type,
                 struct test_suite_t test_suites[])
 {
     uint32_t i;
+    uint32_t retval = TEST_SUITE_ERR_NO_ERROR;
 
     printf_set_color(YELLOW);
     printf("\r\n#### Execute test suites for the %s area ####\r\n", suite_type);
 
     /* Executes test suites */
     for (i = 0; test_suites[i].freg != NULL; i++) {
-        if (run_testsuite(&test_suites[i]) != TEST_SUITE_ERR_NO_ERROR) {
+        retval = run_testsuite(&test_suites[i]);
+        if (retval != TEST_SUITE_ERR_NO_ERROR) {
             /* End function execution */
-            return;
+            return retval;
         }
     }
 
@@ -38,9 +40,11 @@ void integ_test(const char *suite_type,
         } else {
             printf_set_color(RED);
             printf(" FAILED\r\n");
+            retval = TEST_SUITE_ERR_TEST_FAILED;
         }
     }
 
     printf_set_color(YELLOW);
     printf("\r\n*** End of %s test suites ***\r\n", suite_type);
+    return retval;
 }
