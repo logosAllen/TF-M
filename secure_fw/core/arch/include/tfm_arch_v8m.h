@@ -20,9 +20,6 @@
 #define EXC_RETURN_STACK_PROCESS                (1 << 2)
 #define EXC_RETURN_EXC_SECURE                   (1)
 
-/* Initial EXC_RETURN value in LR when a thread is loaded at the first time */
-#define EXC_RETURN_THREAD_S_PSP                 0xFFFFFFFD
-
 #ifdef __ARM_ARCH_8M_MAIN__
 struct tfm_arch_ctx_t {
     uint32_t    r4;

@@ -19,9 +19,6 @@
 #define EXC_RETURN_FPU_FRAME_BASIC              (1 << 4)
 #endif
 
-/* Initial EXC_RETURN value in LR when a thread is loaded at the first time */
-#define EXC_RETURN_THREAD_S_PSP                 0xFFFFFFFD
-
 struct tfm_arch_ctx_t {
     uint32_t    r8;
     uint32_t    r9;
