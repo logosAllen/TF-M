@@ -22,6 +22,30 @@
       "revId": "beb9b724f11d02a0de640cf05b722a8f5770936b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c141fec_34c11e61",
+        "filename": "secure_fw/core/ipc/include/tfm_message_queue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-01-14T03:25:52Z",
+      "side": 1,
+      "message": "Client ID is not enough for multiple NS client call feature in dual-cpu topology.\nIt needs SPM to help provide mapping between a mailbox message and a SPM message.",
+      "parentUuid": "8fbd5bf9_eb3d5a9f",
+      "range": {
+        "startLine": 27,
+        "startChar": 16,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "beb9b724f11d02a0de640cf05b722a8f5770936b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
