@@ -73,10 +73,10 @@ Getting the source-code
    For CMSIS_5, the non-secure RTX libraries for V8M were incorrectly built as secure libraries, which
    causes regression test issues for the non IPC builds. This requires a CMSIS_5 tree with PR #765 integration.
 
-   
+
 
 Build steps for the MUSCA_A target platform:
-==========================================
+============================================
 .. code-block:: bash
 
     cd <TF-M base folder>
@@ -87,7 +87,7 @@ Build steps for the MUSCA_A target platform:
     cmake --build ./ -- install
 
 Regression Tests for the Musca-A target platform
-==============================================
+================================================
 *TF-M build regression tests on Linux*
 
 .. code-block:: bash
@@ -189,4 +189,4 @@ line arguments:
 
 --------------
 
-*Copyright (c) 2017-2019, Arm Limited. All rights reserved.*
+*Copyright (c) 2017-2020, Arm Limited. All rights reserved.*
