@@ -42,6 +42,7 @@
     {
         "name": "Common secure icf file",
         "short_name": "tfm_common_s.icf",
+        "template": "platform/ext/common/iar/tfm_common_s.icf.template",
         "output": "platform/ext/common/iar/tfm_common_s.icf"
     },
     {
