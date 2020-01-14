@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2019 Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2020 Arm Limited. All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,13 +23,8 @@
 define memory mem with size = 4G;
 
 define region S_CODE_region     = mem:[from S_CODE_START size S_CODE_SIZE];
-define region NS_CODE_region 	= mem:[from NS_PARTITION_START size NS_PARTITION_SIZE];
-define region BL2_CODE_region 	= mem:[from BL2_CODE_START size BL2_CODE_SIZE];
 
 define region S_RAM_region   	= mem:[from S_DATA_START size S_DATA_SIZE];
-define region NS_RAM_region  	= mem:[from NS_DATA_START size NS_DATA_SIZE];
-define region BL2_RAM_region  	= mem:[from BL2_DATA_START size BL2_DATA_SIZE];
-
 
 define block ER_TFM_CODE          with fixed order, alignment = 8 {readonly section .intvec, readonly};
 
@@ -38,7 +33,9 @@ define block TFM_UNPRIV_CODE with alignment = 32 {
        ro object platform_retarget_dev.o,
        ro object device_definition.o,
        section SFN,
-       ro object *7M_tl*.a
+       ro section .rodata object tfm_its_secure_api.o,
+       ro object *7M_tl*.a,
+       ro object *libtfmsprt.a
        };
 
     /**** PSA RoT RO part (CODE + RODATA) start here */
@@ -48,15 +45,19 @@ define block TFM_UNPRIV_CODE with alignment = 32 {
      */
 define block TFM_PSA_CODE_START with alignment = 32, size = 0 { };
 
+#ifdef TFM_PARTITION_SECURE_STORAGE
 define block TFM_SP_STORAGE_LINKER with alignment = 32 {
         ro object *tfm_storage*,
         section TFM_SP_STORAGE_ATTR_FN
     };
+#endif /* TFM_PARTITION_SECURE_STORAGE */
 
+#ifdef TFM_PARTITION_INTERNAL_TRUSTED_STORAGE
 define block TFM_SP_ITS_LINKER with alignment = 32 {
         ro object *tfm_internal_trusted_storage*,
         section TFM_SP_ITS_ATTR_FN
     };
+#endif /* TFM_PARTITION_INTERNAL_TRUSTED_STORAGE */
 
 #ifdef TFM_PARTITION_AUDIT_LOG
 define block TFM_SP_AUDIT_LOG_LINKER with alignment = 32 {
@@ -65,10 +66,12 @@ define block TFM_SP_AUDIT_LOG_LINKER with alignment = 32 {
     };
 #endif /* TFM_PARTITION_AUDIT_LOG */
 
+#ifdef TFM_PARTITION_CRYPTO
 define block TFM_SP_CRYPTO_LINKER with alignment = 32 {
         ro object *tfm_crypto*,
         section TFM_SP_CRYPTO_ATTR_FN
     };
+#endif /* TFM_PARTITION_CRYPTO */
 
 #ifdef TFM_PARTITION_PLATFORM
 define block TFM_SP_PLATFORM_LINKER with alignment = 32 {
@@ -77,10 +80,12 @@ define block TFM_SP_PLATFORM_LINKER with alignment = 32 {
     };
 #endif /* TFM_PARTITION_PLATFORM */
 
+#ifdef TFM_PARTITION_INITIAL_ATTESTATION
 define block TFM_SP_INITIAL_ATTESTATION_LINKER with alignment = 32 {
         ro object *tfm_attest*,
         section TFM_SP_INITIAL_ATTESTATION_ATTR_FN
     };
+#endif /* TFM_PARTITION_INITIAL_ATTESTATION */
 
 #ifdef TFM_PARTITION_TEST_CORE
 define block TFM_SP_CORE_TEST_LINKER with alignment = 32 {
@@ -150,6 +155,12 @@ define block TFM_IRQ_TEST_1_LINKER with alignment = 32 {
     };
 #endif /* TFM_ENABLE_IRQ_TEST */
 
+#ifdef TFM_PARTITION_TEST_SECURE_SERVICES
+define block TFM_SP_SECURE_CLIENT_2_LINKER with alignment = 32 {
+        ro object *tfm_secure_client_2.*,
+    };
+#endif /* TFM_PARTITION_TEST_SECURE_SERVICES */
+
     /*
      * This empty, zero long execution region is here to mark the end address
      * of APP RoT code.
@@ -197,7 +208,7 @@ define block TFM_SP_IPC_CLIENT_TEST_LINKER_DATA with alignment = 32 {
     };
 
 #if defined (TFM_PSA_API)
-define block TFM_SP_IPC_CLIENT_TEST_LINKER_STACK with alignment = 128, size = 0x0220 { };
+define block TFM_SP_IPC_CLIENT_TEST_LINKER_STACK with alignment = 128, size = 0x0240 { };
 #endif
 #endif /* TFM_PARTITION_TEST_CORE_IPC */
 
@@ -211,6 +222,16 @@ define block TFM_IRQ_TEST_1_LINKER_DATA with alignment = 32 {
 define block TFM_IRQ_TEST_1_LINKER_STACK with alignment = 128, size = 0x0400 { };
 #endif
 #endif /* TFM_ENABLE_IRQ_TEST */
+
+#ifdef TFM_PARTITION_TEST_SECURE_SERVICES
+define block TFM_SP_SECURE_CLIENT_2_LINKER_DATA with alignment = 32 {
+        rw object *tfm_secure_client_2.*,
+    };
+
+#if defined (TFM_PSA_API)
+define block TFM_SP_SECURE_CLIENT_2_LINKER_STACK with alignment = 128, size = 0x200 { };
+#endif
+#endif /* TFM_PARTITION_TEST_SECURE_SERVICES */
 
 
     /*
@@ -256,6 +277,7 @@ define block ER_TFM_DATA          with alignment = 8 {readwrite};
      */
 define block TFM_PSA_RW_STACK_START with alignment = 32, size = 0 { };
 
+#ifdef TFM_PARTITION_SECURE_STORAGE
 define block TFM_SP_STORAGE_LINKER_DATA with alignment = 32 {
         rw object *tfm_storage*,
     };
@@ -263,7 +285,9 @@ define block TFM_SP_STORAGE_LINKER_DATA with alignment = 32 {
 #if defined (TFM_PSA_API)
 define block TFM_SP_STORAGE_LINKER_STACK with alignment = 128, size = 0xA00 { };
 #endif
+#endif /* TFM_PARTITION_SECURE_STORAGE */
 
+#ifdef TFM_PARTITION_INTERNAL_TRUSTED_STORAGE
 define block TFM_SP_ITS_LINKER_DATA with alignment = 32 {
         rw object *tfm_internal_trusted_storage*,
     };
@@ -271,6 +295,7 @@ define block TFM_SP_ITS_LINKER_DATA with alignment = 32 {
 #if defined (TFM_PSA_API)
 define block TFM_SP_ITS_LINKER_STACK with alignment = 128, size = 0x500 { };
 #endif
+#endif /* TFM_PARTITION_INTERNAL_TRUSTED_STORAGE */
 
 #ifdef TFM_PARTITION_AUDIT_LOG
 define block TFM_SP_AUDIT_LOG_LINKER_DATA with alignment = 32 {
@@ -282,6 +307,7 @@ define block TFM_SP_AUDIT_LOG_LINKER_STACK with alignment = 128, size = 0 { };
 #endif
 #endif /* TFM_PARTITION_AUDIT_LOG */
 
+#ifdef TFM_PARTITION_CRYPTO
 define block TFM_SP_CRYPTO_LINKER_DATA with alignment = 32 {
         rw object *tfm_crypto*,
     };
@@ -289,6 +315,7 @@ define block TFM_SP_CRYPTO_LINKER_DATA with alignment = 32 {
 #if defined (TFM_PSA_API)
 define block TFM_SP_CRYPTO_LINKER_STACK with alignment = 128, size = 0x2000 { };
 #endif
+#endif /* TFM_PARTITION_CRYPTO */
 
 #ifdef TFM_PARTITION_PLATFORM
 define block TFM_SP_PLATFORM_LINKER_DATA with alignment = 32 {
@@ -300,6 +327,7 @@ define block TFM_SP_PLATFORM_LINKER_STACK with alignment = 128, size = 0x0400 { 
 #endif
 #endif /* TFM_PARTITION_PLATFORM */
 
+#ifdef TFM_PARTITION_INITIAL_ATTESTATION
 define block TFM_SP_INITIAL_ATTESTATION_LINKER_DATA with alignment = 32 {
         rw object *tfm_attest*,
     };
@@ -307,6 +335,7 @@ define block TFM_SP_INITIAL_ATTESTATION_LINKER_DATA with alignment = 32 {
 #if defined (TFM_PSA_API)
 define block TFM_SP_INITIAL_ATTESTATION_LINKER_STACK with alignment = 128, size = 0x0A00 { };
 #endif
+#endif /* TFM_PARTITION_INITIAL_ATTESTATION */
 
 #ifdef TFM_PARTITION_TEST_CORE
 define block TFM_SP_CORE_TEST_LINKER_DATA with alignment = 32 {
@@ -352,7 +381,7 @@ define block TFM_SP_SST_TEST_LINKER_DATA with alignment = 32 {
     };
 
 #if defined (TFM_PSA_API)
-define block TFM_SP_SST_TEST_LINKER_STACK with alignment = 128, size = 0x400 { };
+define block TFM_SP_SST_TEST_LINKER_STACK with alignment = 128, size = 0x440 { };
 #endif
 #endif /* TFM_PARTITION_TEST_SST */
 
@@ -373,16 +402,24 @@ define block LR_CODE with fixed order {
        block TFM_UNPRIV_CODE,
        block TFM_PSA_CODE_START,
 
+#ifdef TFM_PARTITION_SECURE_STORAGE
        block TFM_SP_STORAGE_LINKER,
+#endif /* TFM_PARTITION_SECURE_STORAGE */
+#ifdef TFM_PARTITION_INTERNAL_TRUSTED_STORAGE
        block TFM_SP_ITS_LINKER,
+#endif /* TFM_PARTITION_INTERNAL_TRUSTED_STORAGE */
 #ifdef TFM_PARTITION_AUDIT_LOG
        block TFM_SP_AUDIT_LOG_LINKER,
 #endif /* TFM_PARTITION_AUDIT_LOG */
+#ifdef TFM_PARTITION_CRYPTO
        block TFM_SP_CRYPTO_LINKER,
+#endif /* TFM_PARTITION_CRYPTO */
 #ifdef TFM_PARTITION_PLATFORM
        block TFM_SP_PLATFORM_LINKER,
 #endif /* TFM_PARTITION_PLATFORM */
+#ifdef TFM_PARTITION_INITIAL_ATTESTATION
        block TFM_SP_INITIAL_ATTESTATION_LINKER,
+#endif /* TFM_PARTITION_INITIAL_ATTESTATION */
 #ifdef TFM_PARTITION_TEST_CORE
        block TFM_SP_CORE_TEST_LINKER,
 #endif /* TFM_PARTITION_TEST_CORE */
@@ -415,6 +452,10 @@ define block LR_CODE with fixed order {
 #ifdef TFM_ENABLE_IRQ_TEST
        block TFM_IRQ_TEST_1_LINKER,
 #endif /* TFM_ENABLE_IRQ_TEST */
+
+#ifdef TFM_PARTITION_TEST_SECURE_SERVICES
+       block TFM_SP_SECURE_CLIENT_2_LINKER,
+#endif /* TFM_PARTITION_TEST_SECURE_SERVICES */
 
     /*
      * This empty, zero long execution region is here to mark the end address
@@ -492,6 +533,14 @@ define block DATA with fixed order {
 #endif
 #endif /* TFM_ENABLE_IRQ_TEST */
 
+#ifdef TFM_PARTITION_TEST_SECURE_SERVICES
+    block TFM_SP_SECURE_CLIENT_2_LINKER_DATA,
+
+#if defined (TFM_PSA_API)
+    block TFM_SP_SECURE_CLIENT_2_LINKER_STACK,
+#endif
+#endif /* TFM_PARTITION_TEST_SECURE_SERVICES */
+
     /*
      * This empty, zero long execution region is here to mark the end address
      * of APP RoT RW and Stack.
@@ -525,17 +574,21 @@ define block DATA with fixed order {
      */
     block TFM_PSA_RW_STACK_START,
 
+#ifdef TFM_PARTITION_SECURE_STORAGE
     block TFM_SP_STORAGE_LINKER_DATA,
 
 #if defined (TFM_PSA_API)
     block TFM_SP_STORAGE_LINKER_STACK,
 #endif
+#endif /* TFM_PARTITION_SECURE_STORAGE */
 
+#ifdef TFM_PARTITION_INTERNAL_TRUSTED_STORAGE
     block TFM_SP_ITS_LINKER_DATA,
 
 #if defined (TFM_PSA_API)
     block TFM_SP_ITS_LINKER_STACK,
 #endif
+#endif /* TFM_PARTITION_INTERNAL_TRUSTED_STORAGE */
 
 #ifdef TFM_PARTITION_AUDIT_LOG
     block TFM_SP_AUDIT_LOG_LINKER_DATA,
@@ -545,11 +598,13 @@ define block DATA with fixed order {
 #endif
 #endif /* TFM_PARTITION_AUDIT_LOG */
 
+#ifdef TFM_PARTITION_CRYPTO
     block TFM_SP_CRYPTO_LINKER_DATA,
 
 #if defined (TFM_PSA_API)
     block TFM_SP_CRYPTO_LINKER_STACK,
 #endif
+#endif /* TFM_PARTITION_CRYPTO */
 
 #ifdef TFM_PARTITION_PLATFORM
     block TFM_SP_PLATFORM_LINKER_DATA,
@@ -559,11 +614,13 @@ define block DATA with fixed order {
 #endif
 #endif /* TFM_PARTITION_PLATFORM */
 
+#ifdef TFM_PARTITION_INITIAL_ATTESTATION
     block TFM_SP_INITIAL_ATTESTATION_LINKER_DATA,
 
 #if defined (TFM_PSA_API)
     block TFM_SP_INITIAL_ATTESTATION_LINKER_STACK,
 #endif
+#endif /* TFM_PARTITION_INITIAL_ATTESTATION */
 
 #ifdef TFM_PARTITION_TEST_CORE
     block TFM_SP_CORE_TEST_LINKER_DATA,

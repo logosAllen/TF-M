@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2019 Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2020 Arm Limited. All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,13 +23,8 @@
 define memory mem with size = 4G;
 
 define region S_CODE_region     = mem:[from S_CODE_START size S_CODE_SIZE];
-define region NS_CODE_region 	= mem:[from NS_PARTITION_START size NS_PARTITION_SIZE];
-define region BL2_CODE_region 	= mem:[from BL2_CODE_START size BL2_CODE_SIZE];
 
 define region S_RAM_region   	= mem:[from S_DATA_START size S_DATA_SIZE];
-define region NS_RAM_region  	= mem:[from NS_DATA_START size NS_DATA_SIZE];
-define region BL2_RAM_region  	= mem:[from BL2_DATA_START size BL2_DATA_SIZE];
-
 
 define block ER_TFM_CODE          with fixed order, alignment = 8 {readonly section .intvec, readonly};
 
@@ -38,7 +33,9 @@ define block TFM_UNPRIV_CODE with alignment = 32 {
        ro object platform_retarget_dev.o,
        ro object device_definition.o,
        section SFN,
-       ro object *7M_tl*.a
+       ro section .rodata object tfm_its_secure_api.o,
+       ro object *7M_tl*.a,
+       ro object *libtfmsprt.a
        };
 
     /**** PSA RoT RO part (CODE + RODATA) start here */
