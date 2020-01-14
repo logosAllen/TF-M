@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2017-2019, Arm Limited. All rights reserved.
+# Copyright (c) 2017-2020, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -89,9 +89,9 @@ function(compiler_set_preinclude_file)
 endfunction()
 
 function(compiler_set_linkercmdfile)
-	set( _OPTIONS_ARGS )							#Option (on/off) arguments.
-	set( _ONE_VALUE_ARGS TARGET PATH)				#Single option arguments.
-	set( _MULTI_VALUE_ARGS DEFINES INCLUDES)		#List arguments
+	set( _OPTIONS_ARGS )				#Option (on/off) arguments.
+	set( _ONE_VALUE_ARGS TARGET PATH)		#Single option arguments.
+	set( _MULTI_VALUE_ARGS DEFINES INCLUDES)	#List arguments
 	cmake_parse_arguments(_MY_PARAMS "${_OPTIONS_ARGS}" "${_ONE_VALUE_ARGS}" "${_MULTI_VALUE_ARGS}" ${ARGN} )
 
 	#Check passed parameters
