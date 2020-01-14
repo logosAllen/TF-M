@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2fbef1e_47420d9a",
+        "filename": "secure_fw/core/ipc/include/tfm_thread.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-01-14T16:19:19Z",
+      "side": 1,
+      "message": "I think this is very misleading.\n\nThere is a general guidance, that macro expressions should be enclosed in parentheses. However this macro works only, if the parentheses are omitted. \ni.e. at the place of use the desired expression is \n\n    prio * base_prio_count / prio_count\n\nas if we would write \n\n    prio * (base_prio_count / prio_count)\n\nThe result of the division would be zero, and the whole calculation would be ruined.\n\nSo instead of this I would suggest to intruduce a macro, and wrap the entire calculation in it. Something like\n\n    CALCULATE_WEIGHTED_PRIO(prio)                        \\\n        (prio *                                          \\\n         (THRD_BASE_PRIOR_END - THRD_BASE_PRIOR_START) / \\\n         (THRD_PRIOR_LOWEST - THRD_PRIOR_HIGHEST))\n\nI would suggest the same for the irq priorities.",
+      "range": {
+        "startLine": 36,
+        "startChar": 34,
+        "endLine": 39,
+        "endChar": 54
+      },
+      "revId": "8a84c442b3ddf6e42f6a65ba28b5c7e3b4e08013",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "32ef9e92_a33c0905",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-01-14T16:19:19Z",
+      "side": 1,
+      "message": "In the case there are multiple interrupt signals set for the partition, should we chose the one with the highest priority?",
+      "range": {
+        "startLine": 754,
+        "startChar": 0,
+        "endLine": 762,
+        "endChar": 5
+      },
+      "revId": "8a84c442b3ddf6e42f6a65ba28b5c7e3b4e08013",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70a12e4b_04e0d06e",
+        "filename": "secure_fw/core/ipc/tfm_svcalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-01-14T16:19:19Z",
+      "side": 1,
+      "message": "I think it is possible that a partition has multiple IRQ signals set at the same time. In this case, the highest priority interrupt\u0027s priority should be used, shouldn\u0027t it?",
+      "range": {
+        "startLine": 905,
+        "startChar": 4,
+        "endLine": 915,
+        "endChar": 5
+      },
+      "revId": "8a84c442b3ddf6e42f6a65ba28b5c7e3b4e08013",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
