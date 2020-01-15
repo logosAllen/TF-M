@@ -221,6 +221,13 @@ function(set_up_secure_fw_build)
 	set(TARGET_COMPILE_DEFINITIONS __thumb2__ __DOMAIN_NS=0 DOMAIN_NS=__DOMAIN_NS __ARM_FEATURE_CMSE=${ARM_FEATURE_CMSE} TFM_LVL=${TFM_LVL} ${DEBUG_AUTHENTICATION})
 	embedded_set_target_compile_defines(TARGET ${PROJECT_OBJ_LIB} LANGUAGE C DEFINES ${TARGET_COMPILE_DEFINITIONS} APPEND)
 
+	if (DEFINED PLATFORM_CUSTOM_PARTITION_CMAKE)
+		if (NOT EXISTS ${PLATFORM_CUSTOM_PARTITION_CMAKE})
+			message(FATAL_ERROR "${PLATFORM_CUSTOM_PARTITION_CMAKE} does not exist")
+		endif()
+		include (${PLATFORM_CUSTOM_PARTITION_CMAKE})
+	endif()
+
 	# The order of the libraries linked below is important for GCC
 	# Because the GCC linker will search an archive only once.
 	# If the a library has some symbols that are defined in the library which is linked before it,
