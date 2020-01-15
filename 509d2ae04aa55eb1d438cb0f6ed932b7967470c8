@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69b51520_06a20ed3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-01-15T03:38:45Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "509d2ae04aa55eb1d438cb0f6ed932b7967470c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2fc5d226_f66046c7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-01-15T03:38:45Z",
+      "side": 1,
+      "message": "should be above of sign off line.",
+      "revId": "509d2ae04aa55eb1d438cb0f6ed932b7967470c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1fc4a8c5_f4ac4148",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-01-15T03:38:45Z",
+      "side": 1,
+      "message": "please use `git commit -s`",
+      "revId": "509d2ae04aa55eb1d438cb0f6ed932b7967470c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4e30feca_0e4e0c40",
+        "filename": "platform/ext/target/mps2/an519/boot_hal.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-01-15T03:38:45Z",
+      "side": 1,
+      "message": "-2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "509d2ae04aa55eb1d438cb0f6ed932b7967470c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
