@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc8b6ce6_b9325289",
+        "filename": "cmake/Common/CompilerIarArm842.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-01-15T03:38:52Z",
+      "side": 1,
+      "message": "license. And other files may have the same issue.",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "d88a6ca41b5ab5eb6c4e6527b7d4bf4b8b0a8540",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e75db20_b1e8bcc8",
+        "filename": "cmake/Common/CompilerIarArmCommon.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-01-15T03:38:52Z",
+      "side": 1,
+      "message": "indent.",
+      "range": {
+        "startLine": 92,
+        "startChar": 25,
+        "endLine": 92,
+        "endChar": 28
+      },
+      "revId": "d88a6ca41b5ab5eb6c4e6527b7d4bf4b8b0a8540",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ac070c51_ba9116f6",
+        "filename": "cmake/Common/FindIARARM.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-01-15T03:38:52Z",
+      "side": 1,
+      "message": "indent.",
+      "range": {
+        "startLine": 14,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 9
+      },
+      "revId": "d88a6ca41b5ab5eb6c4e6527b7d4bf4b8b0a8540",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c9e16f8_f750be2c",
+        "filename": "docs/user_guides/tfm_build_instruction_IAR.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-01-15T03:38:52Z",
+      "side": 1,
+      "message": "The # should as much as the length of the title I think. For other rst format issues need to figure out later.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 18
+      },
+      "revId": "d88a6ca41b5ab5eb6c4e6527b7d4bf4b8b0a8540",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "400a30b4_e45d3b53",
+        "filename": "platform/ext/cmsis/cmsis_iccarm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-01-15T03:38:52Z",
+      "side": 1,
+      "message": "If the files derived from another project, please refer to the existing disclaimer here:\nhttps://git.trustedfirmware.org/trusted-firmware-m.git/tree/bl2/ext/mcuboot/bootutil/src/loader.c#n27",
+      "revId": "d88a6ca41b5ab5eb6c4e6527b7d4bf4b8b0a8540",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c36d2b7_5edd4198",
+        "filename": "platform/ext/common/iar/tfm_common_s.icf",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-01-15T03:38:52Z",
+      "side": 1,
+      "message": "Should be space or tab for consistent.",
+      "range": {
+        "startLine": 26,
+        "startChar": 29,
+        "endLine": 26,
+        "endChar": 30
+      },
+      "revId": "d88a6ca41b5ab5eb6c4e6527b7d4bf4b8b0a8540",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f7efcf2_249092a0",
+        "filename": "platform/ext/target/musca_a/Device/Source/iar/musca_bl2.icf",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-01-15T03:38:52Z",
+      "side": 1,
+      "message": "spaces or tab to keep consistent.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 14
+      },
+      "revId": "d88a6ca41b5ab5eb6c4e6527b7d4bf4b8b0a8540",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
