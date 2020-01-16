@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e824ffcc_b6a4d50d",
+        "filename": "test/suites/qcbor/CMakeLists.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-01-16T10:59:00Z",
+      "side": 0,
+      "message": "I think this should be kept to include the run_tests.h.\nI know there is an ongoing include path policy to be finalized.\nSo it\u0027s better not to change these until the policy is done.",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 62
+      },
+      "revId": "290fbf993e7c7ecc7c1fe9f91ffda69a004eb302",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}

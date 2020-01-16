@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "296e6983_2071a2e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-01-16T10:59:00Z",
+      "side": 1,
+      "message": "Is this a typo. I don\u0027t think it is needed here.",
+      "range": {
+        "startLine": 10,
+        "startChar": 31,
+        "endLine": 10,
+        "endChar": 36
+      },
+      "revId": "006a41de264a80261b1576b51b6c3513d3ef99d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c061960_99cf169e",
+        "filename": "lib/ext/qcbor/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-01-16T10:59:00Z",
+      "side": 1,
+      "message": "Please keep the newline at the end of line.",
+      "revId": "006a41de264a80261b1576b51b6c3513d3ef99d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
