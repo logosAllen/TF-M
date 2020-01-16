@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "898e4e47_bbb69104",
+        "filename": "platform/ext/target/cypress/psoc64/driver_dap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-16T17:47:11Z",
+      "side": 1,
+      "message": "I\u0027m always suspicious of \"volatile\". Why is it used here?",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 13
+      },
+      "revId": "c2cd88f6e4c57c993bf03095117b5cfaa1874126",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f861565_bcf98af3",
+        "filename": "platform/ext/target/cypress/psoc64/driver_dap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-16T17:47:11Z",
+      "side": 1,
+      "message": "This value is immediately overwritten.\nYou could probably set it to the actual value needed (and make it const?).",
+      "range": {
+        "startLine": 33,
+        "startChar": 32,
+        "endLine": 33,
+        "endChar": 37
+      },
+      "revId": "c2cd88f6e4c57c993bf03095117b5cfaa1874126",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9604951d_6ede6144",
+        "filename": "platform/ext/target/cypress/psoc64/driver_dap.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-16T17:47:11Z",
+      "side": 1,
+      "message": "This not a Cmd at this point.",
+      "range": {
+        "startLine": 65,
+        "startChar": 12,
+        "endLine": 65,
+        "endChar": 22
+      },
+      "revId": "c2cd88f6e4c57c993bf03095117b5cfaa1874126",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58df0dc5_98ef48d3",
+        "filename": "platform/ext/target/cypress/psoc64/driver_dap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-16T17:47:11Z",
+      "side": 1,
+      "message": "Move into the C file?",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 33
+      },
+      "revId": "c2cd88f6e4c57c993bf03095117b5cfaa1874126",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08342d26_64d2531e",
+        "filename": "platform/ext/target/cypress/psoc64/driver_dap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-16T17:47:11Z",
+      "side": 1,
+      "message": "What\u0027s \"FB\" here?\nMove into the C file?",
+      "range": {
+        "startLine": 24,
+        "startChar": 11,
+        "endLine": 24,
+        "endChar": 13
+      },
+      "revId": "c2cd88f6e4c57c993bf03095117b5cfaa1874126",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dad4568_c1555870",
+        "filename": "platform/ext/target/cypress/psoc64/driver_dap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-16T17:47:11Z",
+      "side": 1,
+      "message": "It seems odd to have SYSCALL_TIMEOUT in the DAP header file.\nIf it\u0027s a generic syscall timeout, I\u0027d expect to find it somewhere more generic, and if it\u0027s specific to DAP, I\u0027d expect the name to be different.\nI\u0027m also curious about the units - ticks? milliseconds?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 49
+      },
+      "revId": "c2cd88f6e4c57c993bf03095117b5cfaa1874126",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19a3bc4d_4d885cb8",
+        "filename": "platform/ext/target/cypress/psoc64/driver_dap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-16T17:47:11Z",
+      "side": 1,
+      "message": "TFM frowns on typedefs.\ndocs/about/coding_guide.rst says \"Use typedefs **ONLY** for function prototype declarations.\"",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 7
+      },
+      "revId": "c2cd88f6e4c57c993bf03095117b5cfaa1874126",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fda82e91_973e241f",
+        "filename": "platform/ext/target/cypress/psoc64/driver_dap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-16T17:47:11Z",
+      "side": 1,
+      "message": "Three blank lines seems excessive.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "c2cd88f6e4c57c993bf03095117b5cfaa1874126",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
