@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -60,15 +60,6 @@ struct tfm_sfn_req_s {
     bool ns_caller;
 };
 
-enum tfm_ns_region_e {
-    TFM_NS_REGION_CODE = 0,
-    TFM_NS_REGION_DATA,
-    TFM_NS_REGION_VENEER,
-    TFM_NS_REGION_PERIPH_1,
-    TFM_NS_REGION_PERIPH_2,
-    TFM_NS_SECONDARY_IMAGE_REGION,
-};
-
 enum tfm_memory_access_e {
     TFM_MEMORY_ACCESS_RO = 1,
     TFM_MEMORY_ACCESS_RW = 2,
@@ -77,10 +68,6 @@ enum tfm_memory_access_e {
 extern int32_t tfm_core_validate_secure_caller(void);
 
 extern int32_t tfm_core_get_caller_client_id(int32_t *caller_client_id);
-
-extern int32_t tfm_core_memory_permission_check(const void *ptr,
-                                                uint32_t size,
-                                                int32_t access);
 
 extern int32_t tfm_core_get_boot_data(uint8_t major_type,
                                       struct tfm_boot_data *boot_data,
