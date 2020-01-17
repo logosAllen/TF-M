@@ -22,6 +22,30 @@
       "revId": "290fbf993e7c7ecc7c1fe9f91ffda69a004eb302",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2493902_e420270f",
+        "filename": "test/suites/qcbor/CMakeLists.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-01-17T15:37:02Z",
+      "side": 0,
+      "message": "Unfortunately there is two run_test.h in the repo. Both QCBOR and T_COSE contains one instance. The change is done to avoid name collision and unambiguously determine which header to include and not be dependent on the sequence of the folders in the include path.",
+      "parentUuid": "e824ffcc_b6a4d50d",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 62
+      },
+      "revId": "290fbf993e7c7ecc7c1fe9f91ffda69a004eb302",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
