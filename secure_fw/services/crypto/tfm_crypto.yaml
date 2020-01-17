@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2018-2019, Arm Limited. All rights reserved.
+# Copyright (c) 2018-2020, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -23,6 +23,13 @@
     {
       "name": "TFM_CRYPTO_OPEN_KEY",
       "signal": "TFM_CRYPTO_OPEN_KEY",
+      "non_secure_clients": true,
+      "version": 1,
+      "version_policy": "STRICT"
+    },
+    {
+      "name": "TFM_CRYPTO_CREATE_KEY",
+      "signal": "TFM_CRYPTO_CREATE_KEY",
       "non_secure_clients": true,
       "version": 1,
       "version_policy": "STRICT"
@@ -337,6 +344,12 @@
       "version": 1,
       "version_policy": "STRICT"
     },
+  ],
+  "dependencies": [
+    "TFM_ITS_SET",
+    "TFM_ITS_GET",
+    "TFM_ITS_GET_INFO",
+    "TFM_ITS_REMOVE",
   ],
   "linker_pattern": {
     "library_list": [
