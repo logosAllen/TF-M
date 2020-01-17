@@ -8,6 +8,7 @@
 #ifndef __ATTESTATION_KEY_H__
 #define __ATTESTATION_KEY_H__
 
+#include "attestation.h"
 #include "psa/initial_attestation.h"
 #include "psa/crypto.h"
 #include "q_useful_buf.h"
@@ -38,6 +39,17 @@ attest_register_initial_attestation_key();
  */
 enum psa_attest_err_t
 attest_unregister_initial_attestation_key();
+
+/**
+ * \brief Get the handle of Initial Attestation Key
+ *
+ * \param[out] key_handle Key handle of the Initial Attestation Key
+ *
+ * \retval  PSA_ATTEST_ERR_SUCCESS   Key handle was successfully returned.
+ * \retval  PSA_ATTEST_ERR_GENERAL   Key handle could not be returned.
+ */
+enum psa_attest_err_t
+attest_get_signing_key_handle(psa_key_handle_t *key_handle);
 
 /**
  * \brief Get a handle to the attestion private key.
