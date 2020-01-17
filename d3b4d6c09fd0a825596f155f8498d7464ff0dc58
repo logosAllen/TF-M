@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46a382dc_27bfcfab",
+        "filename": "tools/tfm_gen/secure_fw/core/ipc/tfm_secure_irq_handlers_ipc.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-01-17T08:45:02Z",
+      "side": 1,
+      "message": "need to change the date in the template file to 2020?",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "d3b4d6c09fd0a825596f155f8498d7464ff0dc58",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75f6d19e_393bfb34",
+        "filename": "tools/tfm_gen/secure_fw/core/tfm_secure_irq_handlers.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-01-17T08:45:02Z",
+      "side": 1,
+      "message": "2020?",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "d3b4d6c09fd0a825596f155f8498d7464ff0dc58",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
