@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -60,6 +60,7 @@ struct tfm_crypto_pack_iovec {
 enum {
     TFM_CRYPTO_ALLOCATE_KEY_SID = (0u),
     TFM_CRYPTO_OPEN_KEY_SID,
+    TFM_CRYPTO_CREATE_KEY_SID,
     TFM_CRYPTO_CLOSE_KEY_SID,
     TFM_CRYPTO_IMPORT_KEY_SID,
     TFM_CRYPTO_DESTROY_KEY_SID,
