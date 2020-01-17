@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d2dd88f_1de7ce5c",
+        "filename": "secure_fw/core/ipc/include/tfm_rpc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-17T21:27:52Z",
+      "side": 1,
+      "message": "The use of \"get\" in the name of this function implies to me that it returns the caller data.\nI wonder if it should instead be \"set\" (like the description).",
+      "range": {
+        "startLine": 203,
+        "startChar": 13,
+        "endLine": 203,
+        "endChar": 16
+      },
+      "revId": "208df9912d773ffb172b971f2647fde1aac6b4ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
