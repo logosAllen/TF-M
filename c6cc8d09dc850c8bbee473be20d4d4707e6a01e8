@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "10112a06_9e017234",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-01-19T07:41:16Z",
+      "side": 1,
+      "message": "Refer to chapter 3.2.1 of SPA FF 1.0.0, \"Every Secure Partition has an Identity (ID)\". But for Service ID (SID) in PSA FF, it means \"Service Identification. The identifier used for a PSA or an Application RoT Service.\".\nSo, it is not very clear in PSA FF.\nI agree with you, \"identifier\" looks better here. I will update it.",
+      "parentUuid": "fcba0053_a598e4b2",
+      "range": {
+        "startLine": 22,
+        "startChar": 22,
+        "endLine": 22,
+        "endChar": 30
+      },
+      "revId": "c6cc8d09dc850c8bbee473be20d4d4707e6a01e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38e430ee_007cba7f",
         "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2020-01-14T16:45:35Z",
       "side": 1,
       "message": "It should be emphasize that this structure is not expected by TF-M, it\u0027s only that the current implementations are using this structure. But other peripherals that need different information to create isolation may define a different structure (with the same name.) Please see the discussion here: https://review.trustedfirmware.org/#/c/trusted-firmware-m/+/2650/6/platform/ext/target/mps2/an519/spm_hal.c@58",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 4
+      },
+      "revId": "c6cc8d09dc850c8bbee473be20d4d4707e6a01e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff73f358_b043a7f6",
+        "filename": "docs/user_guides/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-01-19T07:41:16Z",
+      "side": 1,
+      "message": "Thanks for pointing it out. I will add a note here.",
+      "parentUuid": "38e430ee_007cba7f",
       "range": {
         "startLine": 215,
         "startChar": 0,
