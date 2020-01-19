@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1dd1e0db_df508980",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-01-19T08:01:02Z",
+      "side": 1,
+      "message": "Does it need to add such a definition here?",
+      "range": {
+        "startLine": 322,
+        "startChar": 2,
+        "endLine": 322,
+        "endChar": 37
+      },
+      "revId": "88650b2a69d8b9316482902cbc5733d7c677439a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44bb456a_0816107e",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-01-19T08:01:02Z",
+      "side": 1,
+      "message": "Does it need to add to the app/CMakeList.txt?",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 8
+      },
+      "revId": "88650b2a69d8b9316482902cbc5733d7c677439a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "149208d0_7f6533d7",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-01-19T08:01:02Z",
+      "side": 1,
+      "message": "Suggest adding an empty line before it.",
+      "range": {
+        "startLine": 266,
+        "startChar": 1,
+        "endLine": 266,
+        "endChar": 21
+      },
+      "revId": "88650b2a69d8b9316482902cbc5733d7c677439a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
