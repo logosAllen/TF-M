@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0f48d1db_a83e565a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-01-20T09:32:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "184372d9_ede9b7b8",
+      "range": {
+        "startLine": 14,
+        "startChar": 17,
+        "endLine": 14,
+        "endChar": 18
+      },
+      "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "696a4b5f_14b4f46f",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -95,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "44ac5205_1c8be3b0",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-01-20T09:32:16Z",
+      "side": 1,
+      "message": "Because it needs the default values of TFM_GEN_DIR...etc.\nThey are set just above this line.",
+      "parentUuid": "b4c50994_d5bd4d81",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 51
+      },
+      "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "478a3c40_c2645f63",
         "filename": "TfmManifest.cmake",
         "patchSetId": 3
@@ -115,6 +163,30 @@
       "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01d8d2bb_6fcd3944",
+        "filename": "TfmManifest.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-01-20T09:32:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "478a3c40_c2645f63",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 20
+      },
+      "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
