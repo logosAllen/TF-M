@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bce7843b_59fdcf6a",
+        "filename": "interface/include/tfm_mailbox.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-01-20T08:52:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5ff38620_0ffda3d1",
+      "range": {
+        "startLine": 42,
+        "startChar": 67,
+        "endLine": 42,
+        "endChar": 76
+      },
+      "revId": "ae06bfbb571264025e71ecdd49e094296df1b3f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9971583d_ae2fc4ba",
         "filename": "interface/src/tfm_ns_mailbox.c",
         "patchSetId": 6
@@ -36,6 +60,24 @@
       "writtenOn": "2020-01-20T07:58:40Z",
       "side": 1,
       "message": "Why bother initialize like this, looks like the final value is the same?",
+      "revId": "ae06bfbb571264025e71ecdd49e094296df1b3f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b7fc6ba_1163718c",
+        "filename": "interface/src/tfm_ns_mailbox.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-01-20T08:52:15Z",
+      "side": 1,
+      "message": "The trick case occurs when the slot number \u003d\u003d 32.\n(1 \u003c\u003c 32 - 1) will break.",
+      "parentUuid": "9971583d_ae2fc4ba",
       "revId": "ae06bfbb571264025e71ecdd49e094296df1b3f0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
