@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ec74f8a_2c830ea3",
+        "filename": "test/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-01-20T02:07:59Z",
+      "side": 1,
+      "message": "This means t_cose tests need the qcbor library, right?",
+      "range": {
+        "startLine": 144,
+        "startChar": 124,
+        "endLine": 144,
+        "endChar": 147
+      },
+      "revId": "ac2a4324d961ba2be9d72234ef1300570af7c1a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b8c2210_6b2f54c6",
+        "filename": "test/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-01-20T02:07:59Z",
+      "side": 1,
+      "message": "So t_cose_sign is needed by both attestation service test and t_ces tests now?",
+      "range": {
+        "startLine": 182,
+        "startChar": 82,
+        "endLine": 182,
+        "endChar": 122
+      },
+      "revId": "ac2a4324d961ba2be9d72234ef1300570af7c1a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
