@@ -22,6 +22,30 @@
       "revId": "3675c70ffb2949dbf3f9cb3ba3b2387a1ed3b098",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1e85e8a_872766e5",
+        "filename": "interface/src/tfm_multi_core_api.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-01-20T08:56:12Z",
+      "side": 1,
+      "message": "The initial_count refers to the number of initial *available* token, instead of the occupied token.\nPlease check the implementation of CMSIS-RTOS2 API: https://www.keil.com/pack/doc/CMSIS/RTOS2/html/group__CMSIS__RTOS__SemaphoreMgmt.html#ga2a39806ace781a0008a4374ca701b14a",
+      "parentUuid": "2eff0d1b_77f07ee0",
+      "range": {
+        "startLine": 22,
+        "startChar": 49,
+        "endLine": 22,
+        "endChar": 68
+      },
+      "revId": "3675c70ffb2949dbf3f9cb3ba3b2387a1ed3b098",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
