@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14c4ec67_be39e00b",
+        "filename": "interface/include/os_wrapper/thread.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-01-20T09:12:56Z",
+      "side": 1,
+      "message": "We should return success or not. And set the event flag value in argument if necessary, which I think that is not because if the value is not the one to be set, then it\u0027s a failed call.\nReturning the value being set is meanless to me. Besides, the return value of this function differs between RTOSes. Some return success or fail, some return the value set/error code. The wrapper should have a unified return value.\nSimilar comments on other functions below",
+      "range": {
+        "startLine": 68,
+        "startChar": 11,
+        "endLine": 68,
+        "endChar": 54
+      },
+      "revId": "3b1763829dfd43416d09a1e2491347f519ce271e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
