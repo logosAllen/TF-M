@@ -14,7 +14,7 @@
 
 #include <stdint.h>
 #include "qcbor.h"
-#include "t_cose_sign1_sign.h"
+#include "t_cose_sign.h"
 
 #ifdef __cplusplus
 extern "C" {
