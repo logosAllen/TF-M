@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "79a46af2_8fc24048",
+        "filename": "bl2/ext/mcuboot/MCUBootConfig.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-01-20T13:16:32Z",
+      "side": 1,
+      "message": "ACK",
+      "parentUuid": "8be39d63_4275f8c2",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 8
+      },
+      "revId": "b690deb57fcb76d6bf972bc83617b8ae106bf689",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6738b79_a248e812",
         "filename": "bl2/ext/mcuboot/include/os/os_malloc.h",
         "patchSetId": 5
@@ -125,6 +149,24 @@
       "side": 1,
       "message": "It could be included from the upstream MCUBoot repository, however there are function declarations in that header for which we doesn\u0027t provide definitions (these functions are not used) and would result build errors.",
       "parentUuid": "d6738b79_a248e812",
+      "revId": "b690deb57fcb76d6bf972bc83617b8ae106bf689",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "984475cb_05648fdc",
+        "filename": "bl2/ext/mcuboot/include/os/os_malloc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-01-20T13:16:32Z",
+      "side": 1,
+      "message": "ACK",
+      "parentUuid": "20e29dc2_c3ef85cb",
       "revId": "b690deb57fcb76d6bf972bc83617b8ae106bf689",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
@@ -166,6 +208,30 @@
       "side": 1,
       "message": "In MCUBootConfig.cmake the list of supported upgrade strategies is updated when it we use the original MCUBoot by the following command: set_property(CACHE MCUBOOT_UPGRADE_STRATEGY PROPERTY STRINGS \"OVERWRITE_ONLY;SWAP\") (in line 58).\nThis won\u0027t allow to override the upgrade strategy by the not supported platforms.",
       "parentUuid": "79026437_0593cc0d",
+      "range": {
+        "startLine": 275,
+        "startChar": 34,
+        "endLine": 275,
+        "endChar": 72
+      },
+      "revId": "b690deb57fcb76d6bf972bc83617b8ae106bf689",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a91c0fc7_c45e8d09",
+        "filename": "docs/user_guides/tfm_secure_boot.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-01-20T13:16:32Z",
+      "side": 1,
+      "message": "ACK",
+      "parentUuid": "0b0c5063_4f027c38",
       "range": {
         "startLine": 275,
         "startChar": 34,
