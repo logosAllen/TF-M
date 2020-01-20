@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c877158e_a4d0e4f3",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-01-20T05:54:35Z",
+      "side": 1,
+      "message": "One more thing, this configure should be added to chapter \"Build for PSA API compliance tests\" in docs/user_guides/tfm_build_instruction.rst too.",
+      "range": {
+        "startLine": 319,
+        "startChar": 17,
+        "endLine": 319,
+        "endChar": 33
+      },
+      "revId": "88650b2a69d8b9316482902cbc5733d7c677439a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1dd1e0db_df508980",
         "filename": "CommonConfig.cmake",
         "patchSetId": 2
