@@ -70,6 +70,30 @@
       "revId": "3675c70ffb2949dbf3f9cb3ba3b2387a1ed3b098",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e23ad8b_b1481e99",
+        "filename": "interface/src/tfm_multi_core_api.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-01-20T09:42:44Z",
+      "side": 1,
+      "message": "Hmmm. It seems that the definition of initial_count in os_wrapper_semaphore_create() is opposite to that in osSemaphoreNew.\nIt needs a special fix.",
+      "parentUuid": "e5ba24c1_d687f4c9",
+      "range": {
+        "startLine": 22,
+        "startChar": 49,
+        "endLine": 22,
+        "endChar": 68
+      },
+      "revId": "3675c70ffb2949dbf3f9cb3ba3b2387a1ed3b098",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
