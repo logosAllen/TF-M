@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -528,6 +528,7 @@ uint32_t *ctx_stack_list[] =
 static int32_t dependencies_TFM_SP_STORAGE[] =
 {
     TFM_CRYPTO_SID,
+    TFM_SP_PLATFORM_NV_COUNTER_SID,
 };
 #endif /* TFM_PARTITION_SECURE_STORAGE */
 
@@ -636,7 +637,7 @@ const struct spm_partition_static_data_t static_data_list[] =
                               ,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = tfm_sst_req_mngr_init,
-        .dependencies_num     = 1,
+        .dependencies_num     = 2,
         .p_dependencies       = dependencies_TFM_SP_STORAGE,
     },
 #endif /* TFM_PARTITION_SECURE_STORAGE */

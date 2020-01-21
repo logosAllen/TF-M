@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2018-2019, Arm Limited. All rights reserved.
+# Copyright (c) 2018-2020, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -28,6 +28,14 @@
       "non_secure_clients": true,
       "minor_version": 1,
       "minor_policy": "STRICT"
+     },
+     {
+       "name": "TFM_SP_PLATFORM_NV_COUNTER",
+       "signal": "PLATFORM_SP_NV_COUNTER_SIG",
+       "sid": "0x00000042",
+       "non_secure_clients": false,
+       "version": 1,
+       "version_policy": "STRICT"
      }
   ],
   "secure_functions": [
@@ -46,7 +54,28 @@
       "non_secure_clients": true,
       "version": 1,
       "version_policy": "STRICT"
-     }
+     },
+     {
+      "name": "TFM_SP_PLATFORM_NV_COUNTER_INIT",
+      "signal": "PLATFORM_SP_NV_COUNTER_INIT",
+      "non_secure_clients": false,
+      "minor_version": 1,
+      "minor_policy": "STRICT"
+     },
+     {
+       "name": "TFM_SP_PLATFORM_NV_COUNTER_READ",
+       "signal": "PLATFORM_SP_NV_COUNTER_READ",
+       "non_secure_clients": false,
+       "minor_version": 1,
+       "minor_policy": "STRICT"
+      },
+      {
+        "name": "TFM_SP_PLATFORM_NV_COUNTER_INCREMENT",
+        "signal": "PLATFORM_SP_NV_COUNTER_INCREMENT",
+        "non_secure_clients": false,
+        "minor_version": 1,
+        "minor_policy": "STRICT"
+       }
   ],
   "linker_pattern": {
     "library_list": [
