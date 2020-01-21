@@ -11,7 +11,7 @@
   "type": "APPLICATION-ROT",
   "priority": "NORMAL",
   "entry_point": "core_test_2_init",
-  "stack_size": "0x0200",
+  "stack_size": "0x0280",
   "secure_functions": [
     {
       "name": "TFM_CORE_TEST_2_SFN_SLAVE_SERVICE",
