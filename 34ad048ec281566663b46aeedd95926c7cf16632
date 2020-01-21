@@ -22,6 +22,30 @@
       "revId": "34ad048ec281566663b46aeedd95926c7cf16632",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e390a90e_b7f13792",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_secure_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-01-21T12:24:09Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "d827563d_feaec04d",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 5
+      },
+      "revId": "34ad048ec281566663b46aeedd95926c7cf16632",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
