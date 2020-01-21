@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c886195b_c9954744",
+        "filename": "lib/ext/t_cose/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-01-21T15:06:09Z",
+      "side": 1,
+      "message": "I think it\u0027s:\n\"${CMAKE_CURRENT_LIST_DIR}/../../../cmake\"\n(It\u0027s closer the the root dir with one folder)",
+      "range": {
+        "startLine": 11,
+        "startChar": 30,
+        "endLine": 11,
+        "endChar": 73
+      },
+      "revId": "7843c06c7b82c2022bb87621e8085c44dee5eb8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6452d6a4_88e81b81",
+        "filename": "lib/ext/t_cose/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-01-21T15:06:09Z",
+      "side": 1,
+      "message": "I think it is unnecessary to surround it with quotation marks:\n\nembedded_set_target_compile_defines(TARGET tfm_t_cose_sign   LANGUAGE C DEFINES ${T_COSE_COMPILE_TIME_CONFIG} APPEND)",
+      "range": {
+        "startLine": 78,
+        "startChar": 80,
+        "endLine": 78,
+        "endChar": 111
+      },
+      "revId": "7843c06c7b82c2022bb87621e8085c44dee5eb8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
