@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "366127c2_d7b913e1",
+        "filename": "platform/ext/target/cypress/psoc64/cypress_psoc64_spec.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2020-01-21T17:11:54Z",
+      "side": 1,
+      "message": "As I remember from our emails exchange, you are using DAPlink and copy files to the device. For this mode LED should be blinking fast.\n\nFor the OOCD/PyOCD, both CMSIS-DAP HID (LED blinking slowly) and CMSIS-DAP BULK (LED on) would work. However, recommended mode is CMSIS-DAP BULK because it is mach faster.\n\nIn your particular case, it sounds like we may need to update KitProg3 firmware on your board.",
+      "parentUuid": "c3579699_674b1fda",
+      "revId": "6d240822ef71043ccb52772ede865c460bc3b0d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3e3ccd7_f1424f2d",
         "filename": "platform/ext/target/cypress/psoc64/cypress_psoc64_spec.rst",
         "patchSetId": 3
@@ -48,6 +66,24 @@
       "writtenOn": "2020-01-21T09:28:49Z",
       "side": 1,
       "message": "Following the instructions above places the hex files in the build directory, not in the secure_fw or app directories.",
+      "revId": "6d240822ef71043ccb52772ede865c460bc3b0d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69f67132_49df805b",
+        "filename": "platform/ext/target/cypress/psoc64/cypress_psoc64_spec.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2020-01-21T17:11:54Z",
+      "side": 1,
+      "message": "It depends on the actual environment. \"build_clang_psoc64\" is my build dir, but you\u0027re right, I should make it more generic like the other commands above.",
+      "parentUuid": "c3e3ccd7_f1424f2d",
       "revId": "6d240822ef71043ccb52772ede865c460bc3b0d9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
