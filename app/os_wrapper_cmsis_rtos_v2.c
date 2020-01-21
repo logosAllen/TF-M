@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -35,9 +35,14 @@ void *os_wrapper_semaphore_create(uint32_t max_count, uint32_t initial_count,
 {
     osSemaphoreAttr_t sema_attrib = {0};
 
+    if (initial_count > max_count) {
+        return NULL;
+    }
+
     sema_attrib.name = name;
 
-    return (void *)osSemaphoreNew(max_count, initial_count, &sema_attrib);
+    return (void *)osSemaphoreNew(max_count, max_count - initial_count,
+                                  &sema_attrib);
 }
 
 uint32_t os_wrapper_semaphore_acquire(void *handle, uint32_t timeout)
