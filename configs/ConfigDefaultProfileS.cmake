@@ -66,8 +66,10 @@ set(TFM_PARTITION_PLATFORM OFF)
 # Disable Secure Storage service
 set(TFM_PARTITION_SECURE_STORAGE OFF)
 
-# Disable Initial Attestation service temporarily
-set(TFM_PARTITION_INITIAL_ATTESTATION OFF)
+# Enable Initial Attestation service
+set(TFM_PARTITION_INITIAL_ATTESTATION ON)
+# Enable Initial Attestation based on symmetric key alogrithms
+set(SYMMETRIC_INITIAL_ATTESTATION ON)
 
 # Disable all the test cases
 set(REGRESSION False)
@@ -89,5 +91,8 @@ if(TFM_PROFILE_CONFIG_EXT)
 	include(${TFM_PROFILE_CONFIG_EXT})
 	message("The config extension ${TFM_PROFILE_CONFIG_EXT} is included")
 endif()
+
+# Add a flag for dependency check in specific modules.
+set(TFM_PROFILE_1_ENABLE ON)
 
 include("${TFM_ROOT_DIR}/CommonConfig.cmake")
