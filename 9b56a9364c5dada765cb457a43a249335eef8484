@@ -96,6 +96,46 @@
     },
     {
       "key": {
+        "uuid": "0aa5f7eb_73c2dbbb",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-01-21T09:14:31Z",
+      "side": 1,
+      "message": "Why do we include this file before any other configuration file? Is this needed? For example this makes defining TFM_ROOT mandatory in TfmManifest.cmake.",
+      "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "afc447d6_3a695851",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-01-21T09:14:31Z",
+      "side": 1,
+      "message": "This is wrong. On Windows the python3 interpreter is called python.exe and the python3 executable does not exist.\n\nPlease use the output of find_package(PythonInterp 3) you run in TfmManifest.cmake",
+      "range": {
+        "startLine": 162,
+        "startChar": 17,
+        "endLine": 162,
+        "endChar": 24
+      },
+      "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4c50994_d5bd4d81",
         "filename": "CommonConfig.cmake",
         "patchSetId": 3
@@ -191,6 +231,47 @@
     },
     {
       "key": {
+        "uuid": "55561b90_eeb5b840",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-01-21T09:14:31Z",
+      "side": 1,
+      "message": "Ok, I tested it. I did two tests:\n1. moved this line to the start of the macro and it worked perfectly.\n2. removed the GEN_FILE_CMD variable and pasted it\u0027s content directly to the execute_process call and is still worked perfectly.",
+      "parentUuid": "3da2d7a8_3d52fc70",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 51
+      },
+      "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38b634f3_eba87f59",
+        "filename": "TfmManifest.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-01-21T09:14:31Z",
+      "side": 1,
+      "message": "It is not easy to see when this script actually does it\u0027s job.  It may be called from CommonConfig.cmake and from some targets. How many times and from were do we need to call it?\nWhen run, the output will only match manifest file changes, if the output directory is deleted. At the same time, it is not under build, and it is nowhere documented, when this shall be done. So what is the workflow you have designed?",
+      "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "478a3c40_c2645f63",
         "filename": "TfmManifest.cmake",
         "patchSetId": 3
@@ -235,6 +316,29 @@
       "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f73dd426_1c8afcf7",
+        "filename": "TfmManifest.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-01-21T09:14:31Z",
+      "side": 1,
+      "message": "This command is generation cmake files. How is this working? If the cmake files are changed during the build, how it is ensured the build will reflect cmake script modifications?",
+      "range": {
+        "startLine": 68,
+        "startChar": 16,
+        "endLine": 68,
+        "endChar": 73
+      },
+      "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
