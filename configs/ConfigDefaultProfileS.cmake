@@ -63,8 +63,10 @@ set(TFM_PARTITION_PLATFORM OFF)
 # Disable Secure Storage service
 set(TFM_PARTITION_SECURE_STORAGE OFF)
 
-# Disable Initial Attestation service temporarily
-set(TFM_PARTITION_INITIAL_ATTESTATION OFF)
+# Enable Initial Attestation service
+set(TFM_PARTITION_INITIAL_ATTESTATION ON)
+# Enable Initial Attestation based on symmetric key algorithms
+set(SYMMETRIC_INITIAL_ATTESTATION ON)
 
 # Disable all the test cases
 set(REGRESSION False)
