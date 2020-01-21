@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -8,6 +8,7 @@
 #include "platform_sp.h"
 
 #include "platform/include/tfm_platform_system.h"
+#include "platform/include/tfm_plat_nv_counters.h"
 #include "secure_fw/include/tfm_spm_services_api.h"
 
 #ifdef TFM_PSA_API
@@ -70,6 +71,71 @@ platform_sp_system_reset_ipc(const psa_msg_t *msg)
     (void)msg; /* unused parameter */
 
     return platform_sp_system_reset();
+}
+
+static enum tfm_platform_err_t
+platform_sp_nv_counter_ipc(const psa_msg_t *msg)
+{
+    enum tfm_plat_err_t err = TFM_PLAT_ERR_SYSTEM_ERR;
+    size_t in_len = PSA_MAX_IOVEC, out_len = PSA_MAX_IOVEC, num = 0;
+
+    enum tfm_nv_counter_t counter_id;
+    uint8_t counter_val = 0;
+
+    /* Check the number of in_vec filled */
+    while ((in_len > 0) && (msg->in_size[in_len - 1] == 0)) {
+        in_len--;
+    }
+
+    /* Check the number of out_vec filled */
+    while ((out_len > 0) && (msg->out_size[out_len - 1] == 0)) {
+        out_len--;
+    }
+    switch (msg->type) {
+
+        case TFM_PLATFORM_API_ID_NV_INIT:
+            err =  tfm_plat_init_nv_counter();
+            break;
+
+        case TFM_PLATFORM_API_ID_NV_INCREMENT:
+
+            if (in_len != 1) {
+                return TFM_PLATFORM_ERR_SYSTEM_ERROR;
+            }
+
+            num = psa_read(msg->handle, 0, &counter_id, msg->in_size[0]);
+
+            if (num != msg->in_size[0]) {
+                return TFM_PLATFORM_ERR_SYSTEM_ERROR;
+            }
+
+            err = tfm_plat_increment_nv_counter(counter_id);
+            break;
+
+        case TFM_PLATFORM_API_ID_NV_READ:
+            num = psa_read(msg->handle, 0, &counter_id, msg->in_size[0]);
+
+            if (num != msg->in_size[0]) {
+                return TFM_PLATFORM_ERR_SYSTEM_ERROR;
+            }
+
+            err = tfm_plat_read_nv_counter(counter_id,  msg->out_size[0],
+                                           &counter_val);
+
+            if (err != TFM_PLAT_ERR_SUCCESS) {
+               return TFM_PLATFORM_ERR_SYSTEM_ERROR;
+            }
+            psa_write(msg->handle, 0, &counter_val, msg->out_size[0]);
+
+            break;
+        default:
+            return TFM_PLATFORM_ERR_SUCCESS;
+            break;
+    }
+    if (err != TFM_PLAT_ERR_SUCCESS) {
+        return TFM_PLATFORM_ERR_SYSTEM_ERROR;
+    }
+    return TFM_PLATFORM_ERR_SUCCESS;
 }
 
 static enum tfm_platform_err_t
@@ -153,6 +219,12 @@ static void platform_signal_handle(psa_signal_t signal, plat_func_t pfn)
     case PSA_IPC_DISCONNECT:
         psa_reply(msg.handle, PSA_SUCCESS);
         break;
+    case TFM_PLATFORM_API_ID_NV_INIT:
+    case TFM_PLATFORM_API_ID_NV_READ:
+    case TFM_PLATFORM_API_ID_NV_INCREMENT:
+        status = (psa_status_t)pfn(&msg);
+        psa_reply(msg.handle, status);
+        break;
     default:
         /* FIXME: Should be replaced by a call to psa_panic() when it
          * becomes available.
@@ -178,6 +250,9 @@ enum tfm_platform_err_t platform_sp_init(void)
         } else if (signals & TFM_SP_PLATFORM_IOCTL_SIGNAL) {
             platform_signal_handle(TFM_SP_PLATFORM_IOCTL_SIGNAL,
                                    platform_sp_ioctl_ipc);
+       } else if (signals & TFM_SP_PLATFORM_NV_COUNTER_SIGNAL) {
+            platform_signal_handle(TFM_SP_PLATFORM_NV_COUNTER_SIGNAL,
+                                   platform_sp_nv_counter_ipc);
         } else {
             /* FIXME: Should be replaced by a call to psa_panic() when it
              * becomes available.
@@ -189,6 +264,57 @@ enum tfm_platform_err_t platform_sp_init(void)
     }
 
 #endif /* TFM_PSA_API */
+
+    return TFM_PLATFORM_ERR_SUCCESS;
+}
+
+enum tfm_platform_err_t
+platform_sp_nv_counter_init(psa_invec  *in_vec,  uint32_t num_invec,
+                            psa_outvec *out_vec, uint32_t num_outvec)
+{
+    enum tfm_plat_err_t err;
+
+    err =  tfm_plat_init_nv_counter();
+
+    if (err != TFM_PLAT_ERR_SUCCESS) {
+        return TFM_PLATFORM_ERR_SYSTEM_ERROR;
+    }
+
+    return TFM_PLATFORM_ERR_SUCCESS;
+}
+
+enum tfm_platform_err_t
+platform_sp_nv_counter_read(psa_invec  *in_vec,  uint32_t num_invec,
+                            psa_outvec *out_vec, uint32_t num_outvec)
+{
+    enum tfm_plat_err_t err;
+    enum tfm_nv_counter_t counter_id;
+    uint32_t counter_size;
+
+    counter_id = *((enum tfm_nv_counter_t *)in_vec[0].base);
+    counter_size = out_vec[0].len;
+
+    err = tfm_plat_read_nv_counter(counter_id, counter_size,
+                                   (uint8_t *)out_vec[0].base);
+    if (err != TFM_PLAT_ERR_SUCCESS) {
+       return TFM_PLATFORM_ERR_SYSTEM_ERROR;
+    }
+
+    return TFM_PLATFORM_ERR_SUCCESS;
+}
+
+enum tfm_platform_err_t
+platform_sp_nv_counter_increment(psa_invec  *in_vec,  uint32_t num_invec,
+                                 psa_outvec *out_vec, uint32_t num_outvec)
+{
+    enum tfm_plat_err_t err;
+    enum tfm_nv_counter_t counter_id;
+
+    counter_id = *((enum tfm_nv_counter_t *)in_vec[0].base);
+    err = tfm_plat_increment_nv_counter(counter_id);
+    if (err != TFM_PLAT_ERR_SUCCESS) {
+       return TFM_PLATFORM_ERR_SYSTEM_ERROR;
+    }
 
     return TFM_PLATFORM_ERR_SUCCESS;
 }
