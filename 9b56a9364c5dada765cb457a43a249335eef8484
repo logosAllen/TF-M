@@ -113,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "537def6f_061235e4",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-01-22T02:50:27Z",
+      "side": 1,
+      "message": "The reason is that we need to convert paths to absolute paths for TFM_GEN_DIR...etc.\nAnd those paths can be relative paths to the root of the build folder because the paths are passed from cmake parameters so relative paths are usually relative to where the cmake command is executed.\nSo the CMAKE_CURRENT_BINARY_DIR of the root cmake - which is exactly the root of build folder - is used as base folder to get abs path.(See line 28 in TfmManifest.cmake for example)\nThat\u0027s why it is here. If it is included by any other cmake files, it could be hard to get the root of build.\nAnd itself is kind of configuration, so it\u0027s OK to include it before any other configuration files.",
+      "parentUuid": "0aa5f7eb_73c2dbbb",
+      "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "afc447d6_3a695851",
         "filename": "CommonConfig.cmake",
         "patchSetId": 3
@@ -124,6 +142,30 @@
       "writtenOn": "2020-01-21T09:14:31Z",
       "side": 1,
       "message": "This is wrong. On Windows the python3 interpreter is called python.exe and the python3 executable does not exist.\n\nPlease use the output of find_package(PythonInterp 3) you run in TfmManifest.cmake",
+      "range": {
+        "startLine": 162,
+        "startChar": 17,
+        "endLine": 162,
+        "endChar": 24
+      },
+      "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20327fc3_04a9a7ef",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-01-22T02:50:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "afc447d6_3a695851",
       "range": {
         "startLine": 162,
         "startChar": 17,
@@ -255,6 +297,30 @@
     },
     {
       "key": {
+        "uuid": "dd215f6c_075ae486",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-01-22T02:50:27Z",
+      "side": 1,
+      "message": "The #2 test should work becuase by the time the execute_process is invoked, the variables have set up. The drawback is that you have to copy it twice which brings maintenance issue.\nThe #1 should fail in the case you didn\u0027t pass any arguments of TFM_GEN_DIR....Because if GEN_FIEL_CMD is set before the marcro definition, the default values of TFM_GEN etc. have not been set. So the command will run as \"python3 tools/tfm_parse_manifest_list.py -o -m -f\" and this should fail.\nDid you test with any arguments passed? BTW line 45 in TfmMainifest.cmake should be TFM_GEN_LIST_APPEND. \"_APPEND\" missing. So either way would fail.\nHow did you test?\n\nI think the default values should go to TfmMainifest.cmake too.\nThis would make things easier.\nThose values are not meant to be changed. It\u0027s OK not being in the CommonConfig.cmake.",
+      "parentUuid": "55561b90_eeb5b840",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 51
+      },
+      "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "38b634f3_eba87f59",
         "filename": "TfmManifest.cmake",
         "patchSetId": 3
@@ -269,6 +335,24 @@
       "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a49e0e3d_cb88a147",
+        "filename": "TfmManifest.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-01-22T02:50:27Z",
+      "side": 1,
+      "message": "Well, the first part(to the macro definition) of this file is setting up the arguments needed for the tfm_parse script. And then a macro is defined for others to call.\nSo this cmake file should be included only once.\nThe macro however can be called multiple times. But currently only the secure_fw needs it.\nAnd documents of user guide of this feature is definitely needed. I\u0027ll work it out when everything is finalized.",
+      "parentUuid": "38b634f3_eba87f59",
+      "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     },
     {
       "key": {
@@ -339,6 +423,30 @@
       "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "278d2faa_ededead2",
+        "filename": "TfmManifest.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-01-22T02:50:27Z",
+      "side": 1,
+      "message": "The command only generates one cmake file, others are headers sources or linker scripts.\nBut you are making the point. For the source files, no problem as they will be updated before building.\nBut for the cmake file, problem. A complete clean build is required.\nI have no idea how to solve this currently, any suggestions?\nMaybe we have to document it somewhere.",
+      "parentUuid": "f73dd426_1c8afcf7",
+      "range": {
+        "startLine": 68,
+        "startChar": 16,
+        "endLine": 68,
+        "endChar": 73
+      },
+      "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
