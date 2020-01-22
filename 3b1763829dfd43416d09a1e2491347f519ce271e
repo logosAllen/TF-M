@@ -70,6 +70,30 @@
       "revId": "3b1763829dfd43416d09a1e2491347f519ce271e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed17c05c_5006e46f",
+        "filename": "interface/include/os_wrapper/thread.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-01-22T12:55:06Z",
+      "side": 1,
+      "message": "FreeRTOS has diverse similar APIs to trigger a thread. I introduced the event setting APIs based on FreeRTOS event group APIs.",
+      "parentUuid": "6b3104bc_b311b51f",
+      "range": {
+        "startLine": 68,
+        "startChar": 11,
+        "endLine": 68,
+        "endChar": 54
+      },
+      "revId": "3b1763829dfd43416d09a1e2491347f519ce271e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
