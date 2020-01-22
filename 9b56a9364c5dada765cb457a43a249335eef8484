@@ -131,6 +131,24 @@
     },
     {
       "key": {
+        "uuid": "91790a47_881a2de2",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-01-22T13:04:11Z",
+      "side": 1,
+      "message": "CMAKE_BINARY_DIR will point to the top level of the build directory independent of where cmake is being run from or from which file the variable is used.",
+      "parentUuid": "537def6f_061235e4",
+      "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "afc447d6_3a695851",
         "filename": "CommonConfig.cmake",
         "patchSetId": 3
@@ -171,6 +189,29 @@
         "startChar": 17,
         "endLine": 162,
         "endChar": 24
+      },
+      "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bf63439_b387bb73",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-01-22T13:04:11Z",
+      "side": 1,
+      "message": "On my machine this command is adding paths to the generated cmake file containing \\ as directory separator. This results in a parse error as cmake always uses forward slashes /.\ni.e.:\nembedded_include_directories(PATH ${TFM_ROOT_DIR}/tools\\tfm_gen ABSOLUTE)",
+      "range": {
+        "startLine": 162,
+        "startChar": 31,
+        "endLine": 162,
+        "endChar": 57
       },
       "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
@@ -321,6 +362,30 @@
     },
     {
       "key": {
+        "uuid": "df24a160_4ca49485",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-01-22T13:04:11Z",
+      "side": 1,
+      "message": "You sad cmake will fail parsing the macro definition if the variables used by it are not defined during parsing and this is the reason why this variable can not be moved to where it is used. This is not true parsing the macro is ok, and the variable can be moved.\nFor testing I did what I wrote above. I moved the lines as I described and then I run cmake to see if parsing fails or not. I had to delete the existing output files to get it do anything though.",
+      "parentUuid": "dd215f6c_075ae486",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 51
+      },
+      "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "38b634f3_eba87f59",
         "filename": "TfmManifest.cmake",
         "patchSetId": 3
@@ -350,6 +415,24 @@
       "side": 1,
       "message": "Well, the first part(to the macro definition) of this file is setting up the arguments needed for the tfm_parse script. And then a macro is defined for others to call.\nSo this cmake file should be included only once.\nThe macro however can be called multiple times. But currently only the secure_fw needs it.\nAnd documents of user guide of this feature is definitely needed. I\u0027ll work it out when everything is finalized.",
       "parentUuid": "38b634f3_eba87f59",
+      "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6e8cf09_79ed2b60",
+        "filename": "TfmManifest.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-01-22T13:04:11Z",
+      "side": 1,
+      "message": "If this functionality is only used from secure_fw, then why is the top level cmake file using it? Why does it needs to be visible for the non-secure project definition?\n\nI am having a hard time to identify how this is intended to work and thus how I shall test it. Please explain what is the workflow you have designed? What shall happen and when, what happens if things go wrong (i.e. when do we need a clean build), etc...",
+      "parentUuid": "a49e0e3d_cb88a147",
       "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -438,6 +521,30 @@
       "side": 1,
       "message": "The command only generates one cmake file, others are headers sources or linker scripts.\nBut you are making the point. For the source files, no problem as they will be updated before building.\nBut for the cmake file, problem. A complete clean build is required.\nI have no idea how to solve this currently, any suggestions?\nMaybe we have to document it somewhere.",
       "parentUuid": "f73dd426_1c8afcf7",
+      "range": {
+        "startLine": 68,
+        "startChar": 16,
+        "endLine": 68,
+        "endChar": 73
+      },
+      "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6e540e7_feed9b54",
+        "filename": "TfmManifest.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-01-22T13:04:11Z",
+      "side": 1,
+      "message": "\"I have no idea how to solve this currently, any suggestions?\"\nThis is a recursive dependency and there is no easy solution for it. Before we try to solve the issue we shall understand what we are doing and why.\nOne way to solve the problem could be to only run the generation step configuration time, at a point which is before the output is included. Then we can use CMAKE_CONFIGURE_DEPENDS to tell cmake, any change of the manifest files shall re-trigger cmake.\nBut this can only be done if we know why build time generation is used? Is it needed? What\u0027s your design?",
+      "parentUuid": "278d2faa_ededead2",
       "range": {
         "startLine": 68,
         "startChar": 16,
