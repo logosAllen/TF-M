@@ -22,6 +22,30 @@
       "revId": "3b1763829dfd43416d09a1e2491347f519ce271e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62165b90_8128a009",
+        "filename": "interface/include/os_wrapper/thread.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-01-22T06:49:48Z",
+      "side": 1,
+      "message": "It is the common behavior of event/flag setting APIs.\nFreeRTOS: https://www.freertos.org/xEventGroupSetBits.html\nhttps://www.keil.com/pack/doc/CMSIS/RTOS2/html/group__CMSIS__RTOS__EventFlags.html#ga33b71d14cecf90b4e72639dd19f23a5e",
+      "parentUuid": "14c4ec67_be39e00b",
+      "range": {
+        "startLine": 68,
+        "startChar": 11,
+        "endLine": 68,
+        "endChar": 54
+      },
+      "revId": "3b1763829dfd43416d09a1e2491347f519ce271e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
