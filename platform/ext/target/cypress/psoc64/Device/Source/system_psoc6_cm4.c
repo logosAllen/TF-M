@@ -506,9 +506,6 @@ void Cy_Platform_Init(void)
 {
     Cy_PDL_Init(CY_DEVICE_CFG);
 
-    (void)NS_DRIVER_STDIO.Initialize(NULL);
-    NS_DRIVER_STDIO.Control(ARM_USART_MODE_ASYNCHRONOUS, 115200);
-
 #if !defined(CY_IPC_DEFAULT_CFG_DISABLE)
 #ifdef __CM0P_PRESENT
     /* Allocate and initialize semaphores for the system operations. */
