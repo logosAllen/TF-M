@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "850f2bda_f657b281",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-01-23T06:16:51Z",
+      "side": 1,
+      "message": "If some variable is not defined then it is false.\nSo this can be simplified as\nif (NOT DEFINED EMPTY_BOOT_DATA AND NOT BL2)\n    set(EMPTY_BOOT_DATA ON)\nendif()",
+      "range": {
+        "startLine": 422,
+        "startChar": 0,
+        "endLine": 428,
+        "endChar": 7
+      },
+      "revId": "4051191aed289fc9b1d55a8248ac899afd14900b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
