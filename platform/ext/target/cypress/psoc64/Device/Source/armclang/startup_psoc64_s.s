@@ -128,7 +128,6 @@ $handler_name   PROC
                 Default_Handler SysTick_Handler
                 Default_Handler NvicMux0_IRQHandler
                 Default_Handler NvicMux2_IRQHandler
-                Default_Handler TFM_TIMER0_IRQ_Handler
                 Default_Handler NvicMux4_IRQHandler
                 Default_Handler NvicMux5_IRQHandler
                 Default_Handler NvicMux6_IRQHandler

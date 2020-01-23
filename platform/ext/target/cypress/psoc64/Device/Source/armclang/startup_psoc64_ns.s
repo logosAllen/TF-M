@@ -460,7 +460,6 @@ Default_Handler     PROC
                     EXPORT  cpuss_interrupts_cm4_cti_0_IRQHandler [WEAK]
                     EXPORT  cpuss_interrupts_cm4_cti_1_IRQHandler [WEAK]
                     EXPORT  tcpwm_0_interrupts_0_IRQHandler       [WEAK]
-                    EXPORT  TIMER1_Handler                        [WEAK]
                     EXPORT  tcpwm_0_interrupts_2_IRQHandler       [WEAK]
                     EXPORT  tcpwm_0_interrupts_3_IRQHandler       [WEAK]
                     EXPORT  tcpwm_0_interrupts_4_IRQHandler       [WEAK]
@@ -627,7 +626,6 @@ cpuss_interrupts_cm0_cti_1_IRQHandler
 cpuss_interrupts_cm4_cti_0_IRQHandler
 cpuss_interrupts_cm4_cti_1_IRQHandler
 tcpwm_0_interrupts_0_IRQHandler
-TIMER1_Handler
 tcpwm_0_interrupts_2_IRQHandler
 tcpwm_0_interrupts_3_IRQHandler
 tcpwm_0_interrupts_4_IRQHandler
