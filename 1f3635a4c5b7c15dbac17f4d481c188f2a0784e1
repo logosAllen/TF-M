@@ -68,6 +68,69 @@
       "revId": "1f3635a4c5b7c15dbac17f4d481c188f2a0784e1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "119fbee0_4da23ef3",
+        "filename": "docs/conf.py.in",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-01-23T10:10:04Z",
+      "side": 1,
+      "message": "okay as a quick fix, but this doesn\u0027t seem scalable as more platforms are added",
+      "range": {
+        "startLine": 85,
+        "startChar": 20,
+        "endLine": 85,
+        "endChar": 81
+      },
+      "revId": "1f3635a4c5b7c15dbac17f4d481c188f2a0784e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4f9d920_2b1c2dab",
+        "filename": "docs/design_documents/tfm_its_512_flash.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-01-23T10:10:04Z",
+      "side": 1,
+      "message": "doesn\u0027t look like bash ;)",
+      "range": {
+        "startLine": 75,
+        "startChar": 16,
+        "endLine": 75,
+        "endChar": 20
+      },
+      "revId": "1f3635a4c5b7c15dbac17f4d481c188f2a0784e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ca12036_540ec200",
+        "filename": "lib/ext/cryptocell-312-runtime/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-01-23T10:10:04Z",
+      "side": 1,
+      "message": "do we really want to fix external project\u0027s documentation?",
+      "revId": "1f3635a4c5b7c15dbac17f4d481c188f2a0784e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
