@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "37caae6a_b3d2f467",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-01-23T14:08:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f3cdef2_11a63763",
+      "range": {
+        "startLine": 9,
+        "startChar": 11,
+        "endLine": 9,
+        "endChar": 12
+      },
+      "revId": "1f3635a4c5b7c15dbac17f4d481c188f2a0784e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bafc153_0f837836",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -59,6 +83,30 @@
       "writtenOn": "2020-01-23T08:07:39Z",
       "side": 1,
       "message": "It it might a typo? (I do not know what is reST)",
+      "range": {
+        "startLine": 16,
+        "startChar": 37,
+        "endLine": 16,
+        "endChar": 41
+      },
+      "revId": "1f3635a4c5b7c15dbac17f4d481c188f2a0784e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9639dd23_cef4d550",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-01-23T14:08:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bafc153_0f837836",
       "range": {
         "startLine": 16,
         "startChar": 37,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "4f9aca9b_4954b951",
+        "filename": "docs/conf.py.in",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-01-23T14:08:22Z",
+      "side": 1,
+      "message": "Ideally we should not be adding files that have no structure whatsoever, and do not convey information that could be of use to the user. That is a mitigation, rather than a long term strategy. This should be addressed when we decide on a unified external component integration strategy",
+      "parentUuid": "119fbee0_4da23ef3",
+      "range": {
+        "startLine": 85,
+        "startChar": 20,
+        "endLine": 85,
+        "endChar": 81
+      },
+      "revId": "1f3635a4c5b7c15dbac17f4d481c188f2a0784e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d4f9d920_2b1c2dab",
         "filename": "docs/design_documents/tfm_its_512_flash.rst",
         "patchSetId": 2
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "3e75e3ab_019f619a",
+        "filename": "docs/design_documents/tfm_its_512_flash.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-01-23T14:08:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4f9d920_2b1c2dab",
+      "range": {
+        "startLine": 75,
+        "startChar": 16,
+        "endLine": 75,
+        "endChar": 20
+      },
+      "revId": "1f3635a4c5b7c15dbac17f4d481c188f2a0784e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ca12036_540ec200",
         "filename": "lib/ext/cryptocell-312-runtime/README.md",
         "patchSetId": 2
@@ -128,6 +224,24 @@
       "writtenOn": "2020-01-23T10:10:04Z",
       "side": 1,
       "message": "do we really want to fix external project\u0027s documentation?",
+      "revId": "1f3635a4c5b7c15dbac17f4d481c188f2a0784e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ce856ad_b974ef9c",
+        "filename": "lib/ext/cryptocell-312-runtime/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-01-23T14:08:22Z",
+      "side": 1,
+      "message": "Keeping a dead link pointer to a different project\u0027s structure does not help with user\u0027s experience.\n\nModifying this file achieves three different tasks:\n* Makes the user clickable link actually work and prompt him to download the corresponding documentation.\n* Fixes the crypto-cell documentation to the version we use in TF-M. If the external project moves any documentation the user finds will be irrelevant.\n* Fixes a couple of warning and link rendering errors when trying to build the html version of the documentation\n\nThe benefits outweigh the cost of maintaining an extra file.",
+      "parentUuid": "6ca12036_540ec200",
       "revId": "1f3635a4c5b7c15dbac17f4d481c188f2a0784e1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
