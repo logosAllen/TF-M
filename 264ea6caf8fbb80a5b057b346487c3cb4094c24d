@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97a5e542_f9f35c7d",
+        "filename": "lib/ext/t_cose/test/t_cose_sign_verify_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-01-24T21:31:59Z",
+      "side": 1,
+      "message": "I got this compile error:\n/workspace/workspace/tfm-review-helper/tf-m/lib/ext/t_cose/test/t_cose_sign_verify_test.c:322:24: error: implicit conversion from \u0027int\u0027 to \u0027enum t_cose_err_t\u0027 changes value from 6000 to 112 [-Werror,-Wconstant-conversion]\n        return_value \u003d 6000;\n                     ~ ^~~~\n1 error generated.",
+      "range": {
+        "startLine": 322,
+        "startChar": 8,
+        "endLine": 322,
+        "endChar": 28
+      },
+      "revId": "264ea6caf8fbb80a5b057b346487c3cb4094c24d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
