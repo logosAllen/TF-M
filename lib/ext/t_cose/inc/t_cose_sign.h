@@ -65,6 +65,7 @@ extern "C" {
  * is about 100 bytes so it fits easily on the stack.
  */
 struct t_cose_sign_ctx {
+    enum t_cose_type_t    msg_type;
     /* Private data structure */
     uint8_t               protected_parameters_buffer[T_COSE_SIGN_MAX_SIZE_PROTECTED_PARAMETERS];
     struct q_useful_buf_c protected_parameters; /* The encoded protected parameters */

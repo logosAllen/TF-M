@@ -49,6 +49,58 @@ int32_t hash_alg_id_from_sig_alg_id(int32_t cose_algorithm_id)
                                                        T_COSE_INVALID_ALGORITHM_ID;
 }
 
+enum t_cose_err_t create_tbm(UsefulBuf                      tbm_first_part_buf,
+                             struct q_useful_buf_c          protected_headers,
+                             struct q_useful_buf_c          *tbm_first_part,
+                             enum t_cose_tbm_payload_mode_t payload_mode,
+                             struct q_useful_buf_c          payload)
+{
+    QCBOREncodeContext cbor_encode_ctx;
+    QCBORError         qcbor_result;
+    size_t             bytes_to_omit;
+
+    /* This builds the CBOR-format to-be-maced bytes */
+    QCBOREncode_Init(&cbor_encode_ctx, tbm_first_part_buf);
+    QCBOREncode_OpenArray(&cbor_encode_ctx);
+    /* context */
+    QCBOREncode_AddSZString(&cbor_encode_ctx, COSE_MAC_CONTEXT_STRING_MAC0);
+    /* body_protected */
+    QCBOREncode_AddBytes(&cbor_encode_ctx, protected_headers);
+
+    /* external_aad. There is none so an empty bstr */
+    QCBOREncode_AddBytes(&cbor_encode_ctx, NULL_Q_USEFUL_BUF_C);
+
+    /* The short fake payload. */
+    if(payload_mode == T_COSE_TBM_PAYLOAD_IS_BSTR_WRAPPED) {
+        /* Fake payload is just an empty bstr. It is here only
+         * to make the array count right. It must be omitted
+         * in the actual MAC below
+         */
+        bytes_to_omit = 1;
+        QCBOREncode_AddBytes(&cbor_encode_ctx, NULL_Q_USEFUL_BUF_C);
+    } else {
+        /* Fake payload is the type and length of the wrapping
+         * bstr. It gets MACed with the first part, so no
+         * bytes to omit.
+         */
+        bytes_to_omit = 0;
+        QCBOREncode_AddBytesLenOnly(&cbor_encode_ctx, payload);
+    }
+
+    /* Close of the array */
+    QCBOREncode_CloseArray(&cbor_encode_ctx);
+
+    /* get the encoded results, except for payload */
+    qcbor_result = QCBOREncode_Finish(&cbor_encode_ctx, tbm_first_part);
+    if(qcbor_result) {
+        /* Mainly means that the protected_headers were too big
+         * (which should never happen) */
+        return T_COSE_ERR_SIG_STRUCT;
+    }
+
+    tbm_first_part->len -= bytes_to_omit;
+    return T_COSE_SUCCESS;
+}
 
 /*
  * Format of to-be-signed bytes used by create_tbs_hash().  This is
@@ -75,6 +127,7 @@ int32_t hash_alg_id_from_sig_alg_id(int32_t cose_algorithm_id)
  */
 
 
+#ifdef T_COSE_ENABLE_SIGN1
 /**
  * This is the size of the first part of the CBOR encoded TBS
  * bytes. It is around 30 bytes. See create_tbs_hash().
@@ -199,6 +252,7 @@ enum t_cose_err_t create_tbs_hash(int32_t                     cose_algorithm_id,
 Done:
     return return_value;
 }
+#endif /* T_COSE_ENABLE_SIGN1 */
 
 
 #ifndef T_COSE_DISABLE_SHORT_CIRCUIT_SIGN

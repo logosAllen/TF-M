@@ -150,7 +150,11 @@ t_cose_encode_parameters(struct t_cose_sign_ctx *me,
 
     /* Add the CBOR tag */
     if(!(me->option_flags & T_COSE_OPT_OMIT_CBOR_TAG)) {
-        QCBOREncode_AddTag(cbor_encode_ctx, CBOR_TAG_COSE_SIGN1);
+        if(me->msg_type == T_COSE_TYPE_SIGN1) {
+            QCBOREncode_AddTag(cbor_encode_ctx, CBOR_TAG_COSE_SIGN1);
+        } else if(me->msg_type == T_COSE_TYPE_MAC0) {
+            QCBOREncode_AddTag(cbor_encode_ctx, CBOR_TAG_COSE_MAC0);
+        }
     }
 
     /* Get started with the tagged array that holds the four parts of

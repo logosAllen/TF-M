@@ -89,7 +89,17 @@ extern "C" {
  */
 #define T_COSE_ALGORITHM_ES512 -36
 
-
+/**
+ * \def T_COSE_ALGORITHM_HMAC256
+ *
+ * \brief Indicates HMAC with SHA256
+ *
+ * This value comes from the
+ * [IANA COSE Registry](https://www.iana.org/assignments/cose/cose.xhtml).
+ *
+ * Value for \ref COSE_HEADER_PARAM_ALG to indicate HMAC w/ SHA-256
+ */
+#define T_COSE_ALGORITHM_HMAC256 5
 
 
 /**
@@ -108,6 +118,15 @@ enum t_cose_crypto_lib_t {
      /** \c key_handle is a \c psa_key_handle_t in Arm's Platform Security
       * Architecture */
     T_COSE_CRYPTO_LIB_PSA = 2
+};
+
+
+/* COSE message type */
+enum t_cose_type_t {
+    /* COSE_Mac0 */
+    T_COSE_TYPE_SIGN1,
+    /* COSE_Sign1 */
+    T_COSE_TYPE_MAC0
 };
 
 

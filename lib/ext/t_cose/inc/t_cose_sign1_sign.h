@@ -285,6 +285,7 @@ t_cose_sign1_sign_init(struct t_cose_sign_ctx *me,
     me->content_type_uint = T_COSE_EMPTY_UINT_CONTENT_TYPE;
 #endif
 
+    me->msg_type          = T_COSE_TYPE_SIGN1;
     me->cose_algorithm_id = cose_algorithm_id;
     me->option_flags      = option_flags;
 }
