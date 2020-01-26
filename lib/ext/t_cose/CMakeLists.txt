@@ -49,7 +49,12 @@ list(APPEND ALL_SRC_C_VERIFY
 	"${T_COSE_DIR}/src/t_cose_parameters.c"
 	)
 
-if (NOT SYMMETRIC_INITIAL_ATTESTATION)
+if (SYMMETRIC_INITIAL_ATTESTATION)
+	list(APPEND ALL_SRC_C_VERIFY
+		"${T_COSE_DIR}/src/t_cose_mac0_verify.c"
+		"${T_COSE_DIR}/crypto_adapters/t_cose_psa_crypto_hmac.c"
+		)
+else()
 	list(APPEND ALL_SRC_C_VERIFY
 		 "${T_COSE_DIR}/src/t_cose_sign1_verify.c"
 		 "${T_COSE_DIR}/crypto_adapters/t_cose_psa_crypto.c"
