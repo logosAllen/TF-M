@@ -72,7 +72,7 @@ enum attest_token_err_t {
     /** Integer too large, for example an \c int32_t is required, but
         value only fits in \c int64_t */
     ATTEST_TOKEN_ERR_INTEGER_VALUE,
-    /** Something is wrong with the COSE signing structure, missing
+    /** Something is wrong with the COSE_Sign1 signing structure, missing
         headers or such. */
     ATTEST_TOKEN_ERR_COSE_SIGN1_FORMAT,
     /** COSE signature is invalid, data is corrupted. */
@@ -92,7 +92,12 @@ enum attest_token_err_t {
     /** Data item with label wasn't found. */
     ATTEST_TOKEN_ERR_NOT_FOUND,
     /** SW Components absence not correctly indicated. */
-    ATTEST_TOKEN_ERR_SW_COMPONENTS_MISSING
+    ATTEST_TOKEN_ERR_SW_COMPONENTS_MISSING,
+    /** Something is wrong with the COSE_Mac0 tagging structure, missing
+        headers or such. */
+    ATTEST_TOKEN_ERR_COSE_MAC0_FORMAT,
+     /** COSE_Mac0 tag is invalid, data is corrupted. */
+    ATTEST_TOKEN_ERR_COSE_MAC0_VALIDATION
 };
 
 
