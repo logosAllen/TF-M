@@ -337,6 +337,12 @@ enum t_cose_err_t {
     /** Something is wrong with the crit parameter. */
     T_COSE_ERR_CRIT_PARAMETER = 36,
 
+    /**
+     * When verifying a \c COSE_Mac0, something is wrong with the
+     * format of the CBOR. For example, it is missing something like
+     * the payload.
+     */
+    T_COSE_ERR_MAC0_FORMAT = 37,
 };
 
 
