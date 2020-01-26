@@ -34,6 +34,7 @@ elseif(ENABLE_ATTESTATION_SERVICE_TESTS)
 	list(APPEND ATTEST_TEST_SRC_S
 		"${ATTESTATION_TEST_DIR}/secure/attestation_s_interface_testsuite.c"
 		"${ATTESTATION_TEST_DIR}/attest_token_test.c"
+		"${ATTESTATION_TEST_DIR}/attest_token_decode_common.c"
 		"${ATTESTATION_TEST_DIR}/attest_token_decode.c"
 		"${ATTESTATION_TEST_DIR}/attest_public_key.c"
 		"${TFM_ROOT_DIR}/lib/ext/qcbor/util/qcbor_util.c"
@@ -42,6 +43,7 @@ elseif(ENABLE_ATTESTATION_SERVICE_TESTS)
 	list(APPEND ATTEST_TEST_SRC_NS
 		"${ATTESTATION_TEST_DIR}/non_secure/attestation_ns_interface_testsuite.c"
 		"${ATTESTATION_TEST_DIR}/attest_token_test.c"
+		"${ATTESTATION_TEST_DIR}/attest_token_decode_common.c"
 		"${ATTESTATION_TEST_DIR}/attest_token_decode.c"
 		"${ATTESTATION_TEST_DIR}/attest_public_key.c"
 		"${TFM_ROOT_DIR}/lib/ext/qcbor/util/qcbor_util.c"
@@ -49,6 +51,11 @@ elseif(ENABLE_ATTESTATION_SERVICE_TESTS)
 
 	if (ATTEST_INCLUDE_TEST_CODE)
 		set_property(SOURCE ${ATTEST_TEST_SRC_S}  APPEND PROPERTY COMPILE_DEFINITIONS INCLUDE_TEST_CODE)
+		if (SYMMETRIC_INITIAL_ATTESTATION)
+			# Enable tag verification in secure side
+			embedded_set_target_compile_defines(TARGET tfm_secure_tests LANGUAGE C DEFINES SYMMETRIC_INITIAL_ATTEST_MAC_TAG_VERIFY APPEND)
+		endif()
+
 		set_property(SOURCE ${ATTEST_TEST_SRC_NS} APPEND PROPERTY COMPILE_DEFINITIONS INCLUDE_TEST_CODE)
 	endif()
 

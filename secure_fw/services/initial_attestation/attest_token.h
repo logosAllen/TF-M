@@ -92,7 +92,9 @@ enum attest_token_err_t {
     /** Data item with label wasn't found. */
     ATTEST_TOKEN_ERR_NOT_FOUND,
     /** SW Components absence not correctly indicated. */
-    ATTEST_TOKEN_ERR_SW_COMPONENTS_MISSING
+    ATTEST_TOKEN_ERR_SW_COMPONENTS_MISSING,
+     /** COSE_Mac0 tag is invalid, data is corrupted. */
+    ATTEST_TOKEN_ERR_COSE_MAC0_VALIDATION
 };
 
 
