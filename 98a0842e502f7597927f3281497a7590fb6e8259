@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dacd9782_d9346f3e",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-01-27T15:55:29Z",
+      "side": 1,
+      "message": "It\u0027s worth changing this to uint8_t, please don\u0027t forget to update the doxygen description too.",
+      "range": {
+        "startLine": 304,
+        "startChar": 32,
+        "endLine": 304,
+        "endChar": 47
+      },
+      "revId": "98a0842e502f7597927f3281497a7590fb6e8259",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ca62ad2_10dad3be",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-01-27T15:55:29Z",
+      "side": 1,
+      "message": "It\u0027s worth changing this to uint8_t, please don\u0027t forget to update the doxygen description too.",
+      "range": {
+        "startLine": 375,
+        "startChar": 31,
+        "endLine": 375,
+        "endChar": 46
+      },
+      "revId": "98a0842e502f7597927f3281497a7590fb6e8259",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b574fa8_84799ebd",
+        "filename": "secure_fw/services/initial_attestation/attestation_key.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-01-27T15:55:29Z",
+      "side": 1,
+      "message": "How about casting the curve parameter by the macro? :\n#define ... (PSA_KEY_TYPE_ECC_KEYPAIR_BASE | (uint32_t)(curve)) or\n#define ... (PSA_KEY_TYPE_ECC_KEYPAIR_BASE | (psa_key_type_t)(curve)) ?\nTo avoid future warning..\nWhat do you think?",
+      "range": {
+        "startLine": 95,
+        "startChar": 22,
+        "endLine": 95,
+        "endChar": 67
+      },
+      "revId": "98a0842e502f7597927f3281497a7590fb6e8259",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
