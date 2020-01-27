@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bf6feeb6_5b552de4",
+        "filename": "cmake/Common/CompilerArmClang613.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2020-01-27T16:39:40Z",
+      "side": 1,
+      "message": "Yep, you are right. It is a bit of a pity that we don\u0027t have any CI test that pointed that to me.",
+      "parentUuid": "9181b529_4130d32b",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 6
+      },
+      "revId": "3e2cd81eb3ec45aa66580813db4906ec895bd5cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13297125_61d94278",
         "filename": "docs/user_guides/tfm_sw_requirement.rst",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "3e2cd81eb3ec45aa66580813db4906ec895bd5cb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "845c88cd_d4057c71",
+        "filename": "docs/user_guides/tfm_sw_requirement.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1000225
+      },
+      "writtenOn": "2020-01-27T16:39:40Z",
+      "side": 1,
+      "message": "Yep, thanks I looked at it at the top of the file and it was at the bottom ...",
+      "parentUuid": "13297125_61d94278",
+      "range": {
+        "startLine": 528,
+        "startChar": 20,
+        "endLine": 528,
+        "endChar": 24
+      },
+      "revId": "3e2cd81eb3ec45aa66580813db4906ec895bd5cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
