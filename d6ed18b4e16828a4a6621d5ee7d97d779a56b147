@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be5e418a_98471d02",
+        "filename": "test/suites/sst/non_secure/ns_test_helpers.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-01-29T15:06:21Z",
+      "side": 1,
+      "message": "Please don\u0027t change API use here, as it has a knock-on effect on all other RTOS implementations, some of which will require an explicit exit function to be called at the end of a thread function. Just re-implement os_wrapper_thread_exit() in your version of os_wrapper.c to do whatever you want to do at the end of thread execution.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 53
+      },
+      "revId": "d6ed18b4e16828a4a6621d5ee7d97d779a56b147",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
