@@ -52,6 +52,24 @@
       "revId": "2a53a404115a28e04b078895a00475bb5dd0544e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b82872c_e89efa55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-01-30T19:33:50Z",
+      "side": 1,
+      "message": "I\u0027d suggest pulling the actual error/warning messages out and also noting the commit that introduced the error. Something like:\nCommit e3c75a4955e665e78d55b22f07db73d31a6bf101 (\"Platform: PSoC64: S-IRQ: timer interrupt handlers\") caused the following compilation errors:\n\"\u003ctf-m\u003e/platform/ext/target/cypress/psoc64/Device/Source/armclang/startup_psoc64_s.s\", line 131: Error: A1108E: Multiply defined symbol \u0027TFM_TIMER0_IRQ_Handler\u0027\n\"\u003ctf-m\u003e/platform/ext/target/cypress/psoc64/Device/Source/armclang/startup_psoc64_s.s\", line 131: Error: A1131E: Bad symbol type for exported symbol \u0027TFM_TIMER0_IRQ_Handler\u0027\n\"\u003ctf-m\u003e/platform/ext/target/cypress/psoc64/Device/Source/armclang/startup_psoc64_s.s\", line 131: Warning: A1464W: ENDP/ENDFUNC without corresponding PROC/FUNC\n\"\u003ctf-m\u003e/platform/ext/target/cypress/psoc64/Device/Source/armclang/startup_psoc64_ns.s\", line 463: Error: A1131E: Bad symbol type for exported symbol \u0027TIMER1_Handler\u0027\n\"\u003ctf-m\u003e/platform/ext/target/cypress/psoc64/Device/Source/armclang/startup_psoc64_ns.s\", line 630: Error: A1108E: Multiply defined symbol \u0027TIMER1_Handler\u0027",
+      "parentUuid": "e23d0371_de294cdc",
+      "revId": "2a53a404115a28e04b078895a00475bb5dd0544e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
