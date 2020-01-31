@@ -46,6 +46,30 @@
       "revId": "d6ed18b4e16828a4a6621d5ee7d97d779a56b147",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cc4d3ff_4e8c5b29",
+        "filename": "test/suites/sst/non_secure/ns_test_helpers.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-01-31T12:02:12Z",
+      "side": 1,
+      "message": "I don\u0027t know the APIs of every RTOS out there, but two scenarios come to mind: an RTOS that has cooperative scheduling and so requires a thread to explicitly end its execution, or an RTOS that requires all threads to execute infinitely (in which case os_wrapper_thread_exit() can be implemented as a `for(;;)`).\n\nBut the point is: the current API is perfectly sane, we have an API `os_wrapper_thread_exit()` that is called at the end of execution of each thread. Each implementation of the os_wrapper APIs can implement this however best integrates with that particular RTOS. In our example os_wrapper for CMSIS-RTOS2 we implement it with a call to osThreadExit(), but you can implement it to suspend the thread instead if that suits your integration better.",
+      "parentUuid": "11aed520_27899e83",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 53
+      },
+      "revId": "d6ed18b4e16828a4a6621d5ee7d97d779a56b147",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
