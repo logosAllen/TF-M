@@ -70,6 +70,30 @@
       "revId": "d6ed18b4e16828a4a6621d5ee7d97d779a56b147",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "267c8ec4_1133cf58",
+        "filename": "test/suites/sst/non_secure/ns_test_helpers.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000213
+      },
+      "writtenOn": "2020-01-31T13:02:31Z",
+      "side": 1,
+      "message": "If for example, in the os_wrapper_thread-exit() we have osThreadSuspend() instead of osThreadExit(), we still need to find a way to terminate this child thread and free the resources if they were dynamically allocated by any RTOS.",
+      "parentUuid": "6cc4d3ff_4e8c5b29",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 53
+      },
+      "revId": "d6ed18b4e16828a4a6621d5ee7d97d779a56b147",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
