@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4a67e1f_6fff1b9e",
+        "filename": "platform/ext/musca_b1.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-03T14:31:27Z",
+      "side": 1,
+      "message": "same as ITS, don\u0027t think this should be needed",
+      "range": {
+        "startLine": 207,
+        "startChar": 4,
+        "endLine": 207,
+        "endChar": 23
+      },
+      "revId": "4ea38c380fabd94a6268c99a164ded3414492a38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60ac7bdc_8bf9a095",
+        "filename": "platform/ext/target/musca_b1/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-03T14:31:27Z",
+      "side": 1,
+      "message": "I think it can stay as 32KB, that should be more than enough",
+      "range": {
+        "startLine": 29,
+        "startChar": 46,
+        "endLine": 29,
+        "endChar": 48
+      },
+      "revId": "4ea38c380fabd94a6268c99a164ded3414492a38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0d6b7d5_69f149fe",
+        "filename": "platform/ext/target/musca_b1/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-03T14:31:27Z",
+      "side": 1,
+      "message": "I think this should be a separate QSPI_FLASH_TOTAL_SIZE define, otherwise it changes the TOTAL_ROM_SIZE definition at the bottom of this file",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 24
+      },
+      "revId": "4ea38c380fabd94a6268c99a164ded3414492a38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f187b844_db8c712a",
+        "filename": "platform/ext/target/musca_b1/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-03T14:31:27Z",
+      "side": 1,
+      "message": "Can change it to \"Secure Storage (SST) Service definitions\" to be consistent",
+      "range": {
+        "startLine": 131,
+        "startChar": 3,
+        "endLine": 131,
+        "endChar": 14
+      },
+      "revId": "4ea38c380fabd94a6268c99a164ded3414492a38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8eb2c69a_d7f7b572",
+        "filename": "platform/ext/target/musca_b1/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-03T14:31:27Z",
+      "side": 1,
+      "message": "probably best to define a QSPI_FLASH_BASE_ADDRESS macro to go with FLASH_BASE_ADDRESS",
+      "range": {
+        "startLine": 132,
+        "startChar": 41,
+        "endLine": 132,
+        "endChar": 51
+      },
+      "revId": "4ea38c380fabd94a6268c99a164ded3414492a38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
