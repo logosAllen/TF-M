@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb8e79c2_d6507035",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-03T11:30:22Z",
+      "side": 1,
+      "message": "Rather than add a new region to the common scatter file that\u0027s specific to Musca-B1, is it possible to reuse the same ramfunc feature that was added for psoc6?",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 5
+      },
+      "revId": "e066f0b55fe2f0b1e23c0b5d3b1c7a7bcb9f95b5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "755d21c6_0a2a315e",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 1
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-03T11:30:22Z",
+      "side": 1,
+      "message": "same as armclang, can we use ramfunc instead?",
+      "range": {
+        "startLine": 525,
+        "startChar": 0,
+        "endLine": 538,
+        "endChar": 124
+      },
+      "revId": "e066f0b55fe2f0b1e23c0b5d3b1c7a7bcb9f95b5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b9cb5d8_edcffa10",
+        "filename": "platform/ext/target/musca_b1/CMSIS_Driver/Driver_GFC100_EFlash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-03T11:30:22Z",
+      "side": 1,
+      "message": "trivial: indent is too large here",
+      "range": {
+        "startLine": 380,
+        "startChar": 0,
+        "endLine": 380,
+        "endChar": 8
+      },
+      "revId": "e066f0b55fe2f0b1e23c0b5d3b1c7a7bcb9f95b5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ce07864_76ea9180",
+        "filename": "platform/ext/target/musca_b1/Native_Driver/gfc100_eflash_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-03T11:30:22Z",
+      "side": 1,
+      "message": "Is string.h really needed? Might not always be available in S code",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "e066f0b55fe2f0b1e23c0b5d3b1c7a7bcb9f95b5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
