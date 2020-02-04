@@ -34,6 +34,7 @@ define block TFM_UNPRIV_CODE with alignment = 32 {
        ro object device_definition.o,
        section SFN,
        ro section .rodata object tfm_*_secure_api.o,
+       ro object *6M_tl*.a,
        ro object *7M_tl*.a,
        ro object *libtfmsprt.a
        };
@@ -208,7 +209,7 @@ define block TFM_SP_IPC_CLIENT_TEST_LINKER_DATA with alignment = 32 {
     };
 
 #if defined (TFM_PSA_API)
-define block TFM_SP_IPC_CLIENT_TEST_LINKER_STACK with alignment = 128, size = 0x0280 { };
+define block TFM_SP_IPC_CLIENT_TEST_LINKER_STACK with alignment = 128, size = 0x0300 { };
 #endif
 #endif /* TFM_PARTITION_TEST_CORE_IPC */
 
@@ -229,7 +230,7 @@ define block TFM_SP_SECURE_CLIENT_2_LINKER_DATA with alignment = 32 {
     };
 
 #if defined (TFM_PSA_API)
-define block TFM_SP_SECURE_CLIENT_2_LINKER_STACK with alignment = 128, size = 0x200 { };
+define block TFM_SP_SECURE_CLIENT_2_LINKER_STACK with alignment = 128, size = 0x300 { };
 #endif
 #endif /* TFM_PARTITION_TEST_SECURE_SERVICES */
 
@@ -381,7 +382,7 @@ define block TFM_SP_SST_TEST_LINKER_DATA with alignment = 32 {
     };
 
 #if defined (TFM_PSA_API)
-define block TFM_SP_SST_TEST_LINKER_STACK with alignment = 128, size = 0x440 { };
+define block TFM_SP_SST_TEST_LINKER_STACK with alignment = 128, size = 0x500 { };
 #endif
 #endif /* TFM_PARTITION_TEST_SST */
 
