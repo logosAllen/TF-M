@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "07241e00_5897f4fb",
+        "filename": "platform/ext/musca_b1.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2020-02-05T09:07:04Z",
+      "side": 1,
+      "message": "Good catch, I used this to force regression tests to use the new flash driver to test it. Will fix.",
+      "parentUuid": "04e27387_4b8d3d48",
+      "range": {
+        "startLine": 204,
+        "startChar": 8,
+        "endLine": 204,
+        "endChar": 18
+      },
+      "revId": "03342b4f8fa2d9325ae3696dd8f7783e48cd2d88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1f342a8b_4811f1fe",
         "filename": "platform/ext/target/musca_b1/CMSIS_Driver/Config/cmsis_driver_config.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "03342b4f8fa2d9325ae3696dd8f7783e48cd2d88",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a78def2c_edd2c6bf",
+        "filename": "platform/ext/target/musca_b1/CMSIS_Driver/Config/cmsis_driver_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2020-02-05T09:07:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f342a8b_4811f1fe",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 46
+      },
+      "revId": "03342b4f8fa2d9325ae3696dd8f7783e48cd2d88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
