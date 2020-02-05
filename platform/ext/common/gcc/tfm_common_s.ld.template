@@ -139,17 +139,32 @@ SECTIONS
     {% endif %}
     .{{manifest.manifest.name}}_LINKER : ALIGN(32)
     {
-    {% if manifest.manifest.linker_pattern.library_list %}
-        {% for pattern in manifest.manifest.linker_pattern.library_list %}
-        {{pattern}}:*(.text*)
-        {{pattern}}:*(.rodata*)
-        {% endfor %}
-    {% endif %}
-    {% if manifest.manifest.linker_pattern.object_list %}
-        {% for pattern in manifest.manifest.linker_pattern.object_list %}
-        {{pattern}}(.text*)
-        {{pattern}}(.rodata*)
-        {% endfor %}
+    {% if manifest.attr.linker_pattern %}
+        {% if manifest.attr.linker_pattern.library_list %}
+            {% for pattern in manifest.attr.linker_pattern.library_list %}
+            {{pattern}}:*(.text*)
+            {{pattern}}:*(.rodata*)
+            {% endfor %}
+        {% endif %}
+        {% if manifest.attr.linker_pattern.object_list %}
+            {% for pattern in manifest.attr.linker_pattern.object_list %}
+            {{pattern}}(.text*)
+            {{pattern}}(.rodata*)
+            {% endfor %}
+        {% endif %}
+    {% else %}
+        {% if manifest.manifest.linker_pattern.library_list %}
+            {% for pattern in manifest.manifest.linker_pattern.library_list %}
+            {{pattern}}:*(.text*)
+            {{pattern}}:*(.rodata*)
+            {% endfor %}
+        {% endif %}
+        {% if manifest.manifest.linker_pattern.object_list %}
+            {% for pattern in manifest.manifest.linker_pattern.object_list %}
+            {{pattern}}(.text*)
+            {{pattern}}(.rodata*)
+            {% endfor %}
+        {% endif %}
     {% endif %}
         *({{manifest.manifest.name}}_ATTR_FN)
         . = ALIGN(32);
@@ -177,17 +192,32 @@ SECTIONS
     {% endif %}
     .{{manifest.manifest.name}}_LINKER : ALIGN(32)
     {
-    {% if manifest.manifest.linker_pattern.library_list %}
-        {% for pattern in manifest.manifest.linker_pattern.library_list %}
-        {{pattern}}:*(.text*)
-        {{pattern}}:*(.rodata*)
-        {% endfor %}
-    {% endif %}
-    {% if manifest.manifest.linker_pattern.object_list %}
-        {% for pattern in manifest.manifest.linker_pattern.object_list %}
-        {{pattern}}(.text*)
-        {{pattern}}(.rodata*)
-        {% endfor %}
+    {% if manifest.attr.linker_pattern %}
+        {% if manifest.attr.linker_pattern.library_list %}
+            {% for pattern in manifest.attr.linker_pattern.library_list %}
+            {{pattern}}:*(.text*)
+            {{pattern}}:*(.rodata*)
+            {% endfor %}
+        {% endif %}
+        {% if manifest.attr.linker_pattern.object_list %}
+            {% for pattern in manifest.attr.linker_pattern.object_list %}
+            {{pattern}}(.text*)
+            {{pattern}}(.rodata*)
+            {% endfor %}
+        {% endif %}
+    {% else %}
+        {% if manifest.manifest.linker_pattern.library_list %}
+            {% for pattern in manifest.manifest.linker_pattern.library_list %}
+            {{pattern}}:*(.text*)
+            {{pattern}}:*(.rodata*)
+            {% endfor %}
+        {% endif %}
+        {% if manifest.manifest.linker_pattern.object_list %}
+            {% for pattern in manifest.manifest.linker_pattern.object_list %}
+            {{pattern}}(.text*)
+            {{pattern}}(.rodata*)
+            {% endfor %}
+        {% endif %}
     {% endif %}
         *({{manifest.manifest.name}}_ATTR_FN)
         . = ALIGN(32);
@@ -345,15 +375,28 @@ SECTIONS
     {% endif %}
     .{{manifest.manifest.name}}_LINKER_DATA : ALIGN(32)
     {
-    {% if manifest.manifest.linker_pattern.library_list %}
-        {% for pattern in manifest.manifest.linker_pattern.library_list %}
-        {{pattern}}:*(.data*)
-        {% endfor %}
-    {% endif %}
-    {% if manifest.manifest.linker_pattern.object_list %}
-        {% for pattern in manifest.manifest.linker_pattern.object_list %}
-        {{pattern}}(.data*)
-        {% endfor %}
+    {% if manifest.attr.linker_pattern %}
+        {% if manifest.attr.linker_pattern.library_list %}
+            {% for pattern in manifest.attr.linker_pattern.library_list %}
+            {{pattern}}:*(.data*)
+            {% endfor %}
+        {% endif %}
+        {% if manifest.attr.linker_pattern.object_list %}
+            {% for pattern in manifest.attr.linker_pattern.object_list %}
+            {{pattern}}(.data*)
+            {% endfor %}
+        {% endif %}
+    {% else %}
+        {% if manifest.manifest.linker_pattern.library_list %}
+            {% for pattern in manifest.manifest.linker_pattern.library_list %}
+            {{pattern}}:*(.data*)
+            {% endfor %}
+        {% endif %}
+        {% if manifest.manifest.linker_pattern.object_list %}
+            {% for pattern in manifest.manifest.linker_pattern.object_list %}
+            {{pattern}}(.data*)
+            {% endfor %}
+        {% endif %}
     {% endif %}
         *({{manifest.manifest.name}}_ATTR_RW)
         . = ALIGN(32);
@@ -364,17 +407,32 @@ SECTIONS
     .{{manifest.manifest.name}}_LINKER_BSS : ALIGN(32)
     {
         start_of_{{manifest.manifest.name}}_LINKER = .;
-    {% if manifest.manifest.linker_pattern.library_list %}
-        {% for pattern in manifest.manifest.linker_pattern.library_list %}
-        {{pattern}}:*(.bss*)
-        {{pattern}}:*(COMMON)
-        {% endfor %}
-    {% endif %}
-    {% if manifest.manifest.linker_pattern.object_list %}
-        {% for pattern in manifest.manifest.linker_pattern.object_list %}
-        {{pattern}}(.bss*)
-        {{pattern}}(COMMON)
-        {% endfor %}
+    {% if manifest.attr.linker_pattern %}
+        {% if manifest.attr.linker_pattern.library_list %}
+            {% for pattern in manifest.attr.linker_pattern.library_list %}
+            {{pattern}}:*(.bss*)
+            {{pattern}}:*(COMMON)
+            {% endfor %}
+        {% endif %}
+        {% if manifest.attr.linker_pattern.object_list %}
+            {% for pattern in manifest.attr.linker_pattern.object_list %}
+            {{pattern}}(.bss*)
+            {{pattern}}(COMMON)
+            {% endfor %}
+        {% endif %}
+    {% else %}
+        {% if manifest.manifest.linker_pattern.library_list %}
+            {% for pattern in manifest.manifest.linker_pattern.library_list %}
+            {{pattern}}:*(.bss*)
+            {{pattern}}:*(COMMON)
+            {% endfor %}
+        {% endif %}
+        {% if manifest.manifest.linker_pattern.object_list %}
+            {% for pattern in manifest.manifest.linker_pattern.object_list %}
+            {{pattern}}(.bss*)
+            {{pattern}}(COMMON)
+            {% endfor %}
+        {% endif %}
     {% endif %}
         *({{manifest.manifest.name}}_ATTR_ZI)
         . += (. - start_of_{{manifest.manifest.name}}_LINKER) ? 0 : 4;
@@ -495,15 +553,28 @@ SECTIONS
     {% endif %}
     .{{manifest.manifest.name}}_LINKER_DATA : ALIGN(32)
     {
-    {% if manifest.manifest.linker_pattern.library_list %}
-        {% for pattern in manifest.manifest.linker_pattern.library_list %}
-        {{pattern}}:*(.data*)
-        {% endfor %}
-    {% endif %}
-    {% if manifest.manifest.linker_pattern.object_list %}
-        {% for pattern in manifest.manifest.linker_pattern.object_list %}
-        {{pattern}}(.data*)
-        {% endfor %}
+    {% if manifest.attr.linker_pattern %}
+        {% if manifest.attr.linker_pattern.library_list %}
+            {% for pattern in manifest.attr.linker_pattern.library_list %}
+            {{pattern}}:*(.data*)
+            {% endfor %}
+        {% endif %}
+        {% if manifest.attr.linker_pattern.object_list %}
+            {% for pattern in manifest.attr.linker_pattern.object_list %}
+            {{pattern}}(.data*)
+            {% endfor %}
+        {% endif %}
+    {% else %}
+        {% if manifest.manifest.linker_pattern.library_list %}
+            {% for pattern in manifest.manifest.linker_pattern.library_list %}
+            {{pattern}}:*(.data*)
+            {% endfor %}
+        {% endif %}
+        {% if manifest.manifest.linker_pattern.object_list %}
+            {% for pattern in manifest.manifest.linker_pattern.object_list %}
+            {{pattern}}(.data*)
+            {% endfor %}
+        {% endif %}
     {% endif %}
         *({{manifest.manifest.name}}_ATTR_RW)
         . = ALIGN(32);
@@ -514,17 +585,32 @@ SECTIONS
     .{{manifest.manifest.name}}_LINKER_BSS : ALIGN(32)
     {
         start_of_{{manifest.manifest.name}}_LINKER = .;
-    {% if manifest.manifest.linker_pattern.library_list %}
-        {% for pattern in manifest.manifest.linker_pattern.library_list %}
-        {{pattern}}:*(.bss*)
-        {{pattern}}:*(COMMON)
-        {% endfor %}
-    {% endif %}
-    {% if manifest.manifest.linker_pattern.object_list %}
-        {% for pattern in manifest.manifest.linker_pattern.object_list %}
-        {{pattern}}(.bss*)
-        {{pattern}}(COMMON)
-        {% endfor %}
+    {% if manifest.attr.linker_pattern %}
+        {% if manifest.attr.linker_pattern.library_list %}
+            {% for pattern in manifest.attr.linker_pattern.library_list %}
+            {{pattern}}:*(.bss*)
+            {{pattern}}:*(COMMON)
+            {% endfor %}
+        {% endif %}
+        {% if manifest.attr.linker_pattern.object_list %}
+            {% for pattern in manifest.attr.linker_pattern.object_list %}
+            {{pattern}}(.bss*)
+            {{pattern}}(COMMON)
+            {% endfor %}
+        {% endif %}
+    {% else %}
+        {% if manifest.manifest.linker_pattern.library_list %}
+            {% for pattern in manifest.manifest.linker_pattern.library_list %}
+            {{pattern}}:*(.bss*)
+            {{pattern}}:*(COMMON)
+            {% endfor %}
+        {% endif %}
+        {% if manifest.manifest.linker_pattern.object_list %}
+            {% for pattern in manifest.manifest.linker_pattern.object_list %}
+            {{pattern}}(.bss*)
+            {{pattern}}(COMMON)
+            {% endfor %}
+        {% endif %}
     {% endif %}
         *({{manifest.manifest.name}}_ATTR_ZI)
         . += (. - start_of_{{manifest.manifest.name}}_LINKER) ? 0 : 4;
