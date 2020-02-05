@@ -104,6 +104,7 @@ __STATIC_INLINE void tfm_arch_set_psplim(uint32_t psplim)
 __STATIC_INLINE void tfm_arch_update_ctx(struct tfm_state_context_ext *pctx)
 {
     __set_PSP(pctx->sp);
+    pctx->lr = INIT_LR_UNPRIVILEGED;
 }
 
 /**
