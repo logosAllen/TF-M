@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cdcd3274_14fdf211",
+        "filename": "platform/ext/musca_b1.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2020-02-05T09:08:16Z",
+      "side": 1,
+      "message": "Good catch, I used this to force regression tests to use the new flash driver to test it. Will fix.",
+      "parentUuid": "e4a67e1f_6fff1b9e",
+      "range": {
+        "startLine": 207,
+        "startChar": 4,
+        "endLine": 207,
+        "endChar": 23
+      },
+      "revId": "4ea38c380fabd94a6268c99a164ded3414492a38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "60ac7bdc_8bf9a095",
         "filename": "platform/ext/target/musca_b1/partition/flash_layout.h",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-02-03T14:31:27Z",
       "side": 1,
       "message": "I think it can stay as 32KB, that should be more than enough",
+      "range": {
+        "startLine": 29,
+        "startChar": 46,
+        "endLine": 29,
+        "endChar": 48
+      },
+      "revId": "4ea38c380fabd94a6268c99a164ded3414492a38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b736bf53_4a2f375f",
+        "filename": "platform/ext/target/musca_b1/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2020-02-05T09:08:16Z",
+      "side": 1,
+      "message": "OK.",
+      "parentUuid": "60ac7bdc_8bf9a095",
       "range": {
         "startLine": 29,
         "startChar": 46,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d1da3f5c_e8479b56",
+        "filename": "platform/ext/target/musca_b1/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2020-02-05T09:08:16Z",
+      "side": 1,
+      "message": "FLASH_TOTAL_SIZE is used in Dirver_QSPI_Flash.c, I\u0027ll look for a solution.",
+      "parentUuid": "e0d6b7d5_69f149fe",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 24
+      },
+      "revId": "4ea38c380fabd94a6268c99a164ded3414492a38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f187b844_db8c712a",
         "filename": "platform/ext/target/musca_b1/partition/flash_layout.h",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "11cffa61_88dba1e2",
+        "filename": "platform/ext/target/musca_b1/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2020-02-05T09:08:16Z",
+      "side": 1,
+      "message": "OK.",
+      "parentUuid": "f187b844_db8c712a",
+      "range": {
+        "startLine": 131,
+        "startChar": 3,
+        "endLine": 131,
+        "endChar": 14
+      },
+      "revId": "4ea38c380fabd94a6268c99a164ded3414492a38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8eb2c69a_d7f7b572",
         "filename": "platform/ext/target/musca_b1/partition/flash_layout.h",
         "patchSetId": 1
@@ -105,6 +201,30 @@
       "writtenOn": "2020-02-03T14:31:27Z",
       "side": 1,
       "message": "probably best to define a QSPI_FLASH_BASE_ADDRESS macro to go with FLASH_BASE_ADDRESS",
+      "range": {
+        "startLine": 132,
+        "startChar": 41,
+        "endLine": 132,
+        "endChar": 51
+      },
+      "revId": "4ea38c380fabd94a6268c99a164ded3414492a38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1aee3c22_3700eb66",
+        "filename": "platform/ext/target/musca_b1/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2020-02-05T09:08:16Z",
+      "side": 1,
+      "message": "QSPI_FLASH_BASE_ADDRESS would be the qspi base in the memory map, FLASH_SST_AREA_OFFSET is the offset within it. It is just \"coincidence\" that QSPI is mapped at 0x0 too.\nI propose to have:\n#define QSPI_FLASH_BASE_ADDRESS         (0x00000000)\n#define FLASH_SST_AREA_OFFSET           (0x0)\nThis will more likely to show it is an offset, not an address.",
+      "parentUuid": "8eb2c69a_d7f7b572",
       "range": {
         "startLine": 132,
         "startChar": 41,
