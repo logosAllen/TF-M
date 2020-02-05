@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4289a1a6_bd73e196",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 2
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-05T15:22:47Z",
+      "side": 1,
+      "message": "The region name should be the same as for Armclang",
+      "range": {
+        "startLine": 532,
+        "startChar": 5,
+        "endLine": 532,
+        "endChar": 36
+      },
+      "revId": "a7ba3b1cae9518723f9e0dbc2ee4bd52ac3f7b75",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
