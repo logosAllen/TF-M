@@ -81,7 +81,7 @@ __Vectors:
     .long    UARTRX1_Handler                /* 34: UART 1 RX Handler */
     .long    UARTTX1_Handler                /* 35: UART 1 TX Handler */
     .long    UARTRX2_Handler                /* 36: UART 2 RX Handler */
-    .long    UARTTX2_Handler                /* 37: UART 2 TX Handler */
+    .long    UARTTX_IRQ_Handler             /* 37: UART 2 TX Handler */
     .long    UARTRX3_Handler                /* 38: UART 3 RX Handler */
     .long    UARTTX3_Handler                /* 39: UART 3 TX Handler */
     .long    UARTRX4_Handler                /* 40: UART 4 RX Handler */
@@ -338,7 +338,7 @@ Reset_Handler:
     def_irq_handler     UARTRX1_Handler                /* 34: UART 1 RX Handler */
     def_irq_handler     UARTTX1_Handler                /* 35: UART 1 TX Handler */
     def_irq_handler     UARTRX2_Handler                /* 36: UART 2 RX Handler */
-    def_irq_handler     UARTTX2_Handler                /* 37: UART 2 TX Handler */
+    def_irq_handler     UARTTX_IRQ_Handler             /* 37: UART 2 TX Handler */
     def_irq_handler     UARTRX3_Handler                /* 38: UART 3 RX Handler */
     def_irq_handler     UARTTX3_Handler                /* 39: UART 3 TX Handler */
     def_irq_handler     UARTRX4_Handler                /* 40: UART 4 RX Handler */

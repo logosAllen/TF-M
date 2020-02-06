@@ -100,7 +100,7 @@ __Vectors       ;Core Interrupts
                 DCD    UART0_Error_IRQHandler          ; 43: UART0 error interrupt
                 DCD    UART0_IRQHandler                ; 44: UART0 interrupt
                 DCD    UARTRX1_Handler                 ; 45: UART0 receive FIFO interrupt
-                DCD    UARTTX1_Handler                 ; 46: UART0 transmit FIFO interrupt
+                DCD    UARTTX_IRQ_Handler              ; 46: UART0 transmit FIFO interrupt
                 DCD    UART1_RxTimeout_IRQHandler      ; 47: UART0 receive timeout interrupt
                 DCD    UART1_ModemStatus_IRQHandler    ; 48: UART0 modem status interrupt
                 DCD    UART1_Error_IRQHandler          ; 49: UART0 error interrupt
@@ -216,7 +216,7 @@ $handler_name   PROC
                 Default_Handler UART0_Error_IRQHandler
                 Default_Handler UART0_IRQHandler
                 Default_Handler UARTRX1_Handler
-                Default_Handler UARTTX1_Handler
+                Default_Handler UARTTX_IRQ_Handler
                 Default_Handler UART1_RxTimeout_IRQHandler
                 Default_Handler UART1_ModemStatus_IRQHandler
                 Default_Handler UART1_Error_IRQHandler
