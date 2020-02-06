@@ -140,6 +140,8 @@
 #define SST_MAX_ASSET_SIZE      2048
 /* The maximum number of assets to be stored in the SST area */
 #define SST_NUM_ASSETS          10
+/* Decrease flash wear slightly, at the cost of increased SST service memory */
+#define SST_MAX_BLOCK_DATA_COPY 512
 
 /* Internal Trusted Storage (ITS) Service definitions
  * Note: Further documentation of these definitions can be found in the
@@ -164,6 +166,8 @@
 #define ITS_MAX_ASSET_SIZE      (512)
 /* The maximum number of assets to be stored in the ITS area */
 #define ITS_NUM_ASSETS          (10)
+/* Decrease flash wear slightly, at the cost of increased ITS service memory */
+#define ITS_MAX_BLOCK_DATA_COPY 512
 
 /* NV Counters definitions */
 #define TFM_NV_COUNTERS_AREA_ADDR    FLASH_NV_COUNTERS_AREA_OFFSET
