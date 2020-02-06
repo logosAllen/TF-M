@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "877d939c_96e3904d",
+        "filename": "platform/ext/target/musca_b1/Native_Driver/qspi_ip6514e_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000044
+      },
+      "writtenOn": "2020-02-06T12:18:29Z",
+      "side": 1,
+      "message": "It looks like the byte offsets (positions) align, and the the max values and bit widths for the offsets align with each other as well. So it has some logic",
+      "parentUuid": "4fc64f19_1af5f1de",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 0
+      },
+      "revId": "0e9b353b9ad00949a1e1500cd32ff4640e252cfc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f5602e6b_c533fe9e",
         "filename": "platform/ext/target/musca_b1/partition/flash_layout.h",
         "patchSetId": 3
