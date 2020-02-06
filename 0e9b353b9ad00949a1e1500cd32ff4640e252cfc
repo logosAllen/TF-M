@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "6ff23636_47b01435",
+        "filename": "platform/ext/target/musca_b1/Libraries/mt25ql_flash_lib.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-02-06T12:19:16Z",
+      "side": 1,
+      "message": "Ok, fair enough, let\u0027s address them in a separate change independently from this task.",
+      "parentUuid": "b733ce61_a4ba8f0a",
+      "range": {
+        "startLine": 76,
+        "startChar": 46,
+        "endLine": 76,
+        "endChar": 49
+      },
+      "revId": "0e9b353b9ad00949a1e1500cd32ff4640e252cfc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "07da36e0_2de5176a",
         "filename": "platform/ext/target/musca_b1/Libraries/mt25ql_flash_lib.c",
         "patchSetId": 3
