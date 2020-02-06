@@ -52,15 +52,28 @@ LR_CODE S_CODE_START {
 #ifdef {{manifest.attr.conditional}}
     {% endif %}
     {{manifest.manifest.name}}_LINKER +0 ALIGN 32 {
-    {% if manifest.manifest.linker_pattern.library_list %}
-        {% for pattern in manifest.manifest.linker_pattern.library_list %}
-        {{pattern}} (+RO)
-        {% endfor %}
-    {% endif %}
-    {% if manifest.manifest.linker_pattern.object_list %}
-        {% for pattern in manifest.manifest.linker_pattern.object_list %}
-        {{pattern}} (+RO)
-        {% endfor %}
+    {% if manifest.attr.linker_pattern %}
+        {% if manifest.attr.linker_pattern.library_list %}
+            {% for pattern in manifest.attr.linker_pattern.library_list %}
+            {{pattern}} (+RO)
+            {% endfor %}
+        {% endif %}
+        {% if manifest.attr.linker_pattern.object_list %}
+            {% for pattern in manifest.attr.linker_pattern.object_list %}
+            {{pattern}} (+RO)
+            {% endfor %}
+        {% endif %}
+    {% else %}
+        {% if manifest.manifest.linker_pattern.library_list %}
+            {% for pattern in manifest.manifest.linker_pattern.library_list %}
+            {{pattern}} (+RO)
+            {% endfor %}
+        {% endif %}
+        {% if manifest.manifest.linker_pattern.object_list %}
+            {% for pattern in manifest.manifest.linker_pattern.object_list %}
+            {{pattern}} (+RO)
+            {% endfor %}
+        {% endif %}
     {% endif %}
         *({{manifest.manifest.name}}_ATTR_FN)
     }
@@ -91,15 +104,28 @@ LR_CODE S_CODE_START {
 #ifdef {{manifest.attr.conditional}}
     {% endif %}
     {{manifest.manifest.name}}_LINKER +0 ALIGN 32 {
-    {% if manifest.manifest.linker_pattern.library_list %}
-        {% for pattern in manifest.manifest.linker_pattern.library_list %}
-        {{pattern}} (+RO)
-        {% endfor %}
-    {% endif %}
-    {% if manifest.manifest.linker_pattern.object_list %}
-        {% for pattern in manifest.manifest.linker_pattern.object_list %}
-        {{pattern}} (+RO)
-        {% endfor %}
+    {% if manifest.attr.linker_pattern %}
+        {% if manifest.attr.linker_pattern.library_list %}
+            {% for pattern in manifest.attr.linker_pattern.library_list %}
+            {{pattern}} (+RO)
+            {% endfor %}
+        {% endif %}
+        {% if manifest.attr.linker_pattern.object_list %}
+            {% for pattern in attr.manifest.linker_pattern.object_list %}
+            {{pattern}} (+RO)
+            {% endfor %}
+        {% endif %}
+    {% else %}
+        {% if manifest.manifest.linker_pattern.library_list %}
+            {% for pattern in manifest.manifest.linker_pattern.library_list %}
+            {{pattern}} (+RO)
+            {% endfor %}
+        {% endif %}
+        {% if manifest.manifest.linker_pattern.object_list %}
+            {% for pattern in manifest.manifest.linker_pattern.object_list %}
+            {{pattern}} (+RO)
+            {% endfor %}
+        {% endif %}
     {% endif %}
         *({{manifest.manifest.name}}_ATTR_FN)
     }
@@ -170,15 +196,28 @@ LR_CODE S_CODE_START {
 #ifdef {{manifest.attr.conditional}}
     {% endif %}
     {{manifest.manifest.name}}_LINKER_DATA +0 ALIGN 32 {
-    {% if manifest.manifest.linker_pattern.library_list %}
-        {% for pattern in manifest.manifest.linker_pattern.library_list %}
-        {{pattern}} (+RW +ZI)
-        {% endfor %}
-    {% endif %}
-    {% if manifest.manifest.linker_pattern.object_list %}
-        {% for pattern in manifest.manifest.linker_pattern.object_list %}
-        {{pattern}} (+RW +ZI)
-        {% endfor %}
+    {% if manifest.attr.linker_pattern %}
+        {% if manifest.attr.linker_pattern.library_list %}
+            {% for pattern in manifest.attr.linker_pattern.library_list %}
+            {{pattern}} (+RW +ZI)
+            {% endfor %}
+        {% endif %}
+        {% if manifest.attr.linker_pattern.object_list %}
+            {% for pattern in manifest.attr.linker_pattern.object_list %}
+            {{pattern}} (+RW +ZI)
+            {% endfor %}
+        {% endif %}
+    {% else %}
+        {% if manifest.manifest.linker_pattern.library_list %}
+            {% for pattern in manifest.manifest.linker_pattern.library_list %}
+            {{pattern}} (+RW +ZI)
+            {% endfor %}
+        {% endif %}
+        {% if manifest.manifest.linker_pattern.object_list %}
+            {% for pattern in manifest.manifest.linker_pattern.object_list %}
+            {{pattern}} (+RW +ZI)
+            {% endfor %}
+        {% endif %}
     {% endif %}
         *({{manifest.manifest.name}}_ATTR_RW)
         *({{manifest.manifest.name}}_ATTR_ZI)
@@ -253,15 +292,28 @@ LR_CODE S_CODE_START {
 #ifdef {{manifest.attr.conditional}}
     {% endif %}
     {{manifest.manifest.name}}_LINKER_DATA +0 ALIGN 32 {
-    {% if manifest.manifest.linker_pattern.library_list %}
-        {% for pattern in manifest.manifest.linker_pattern.library_list %}
-        {{pattern}} (+RW +ZI)
-        {% endfor %}
-    {% endif %}
-    {% if manifest.manifest.linker_pattern.object_list %}
-        {% for pattern in manifest.manifest.linker_pattern.object_list %}
-        {{pattern}} (+RW +ZI)
-        {% endfor %}
+    {% if manifest.attr.linker_pattern %}
+        {% if manifest.attr.linker_pattern.library_list %}
+            {% for pattern in manifest.attr.linker_pattern.library_list %}
+            {{pattern}} (+RW +ZI)
+            {% endfor %}
+        {% endif %}
+        {% if manifest.attr.linker_pattern.object_list %}
+            {% for pattern in manifest.attr.linker_pattern.object_list %}
+            {{pattern}} (+RW +ZI)
+            {% endfor %}
+        {% endif %}
+    {% else %}
+        {% if manifest.manifest.linker_pattern.library_list %}
+            {% for pattern in manifest.manifest.linker_pattern.library_list %}
+            {{pattern}} (+RW +ZI)
+            {% endfor %}
+        {% endif %}
+        {% if manifest.manifest.linker_pattern.object_list %}
+            {% for pattern in manifest.manifest.linker_pattern.object_list %}
+            {{pattern}} (+RW +ZI)
+            {% endfor %}
+        {% endif %}
     {% endif %}
         *({{manifest.manifest.name}}_ATTR_RW)
         *({{manifest.manifest.name}}_ATTR_ZI)

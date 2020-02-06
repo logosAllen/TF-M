@@ -90,7 +90,7 @@ __Vectors:
     .long    UART0_Error_IRQHandler          /* 43: UART0 error interrupt */
     .long    UART0_IRQHandler                /* 44: UART0 interrupt */
     .long    UARTRX1_Handler                 /* 45: UART0 receive FIFO interrupt */
-    .long    UARTTX1_Handler                 /* 46: UART0 transmit FIFO interrupt */
+    .long    UARTTX_IRQ_Handler              /* 46: UART0 transmit FIFO interrupt */
     .long    UART1_RxTimeout_IRQHandler      /* 47: UART0 receive timeout interrupt */
     .long    UART1_ModemStatus_IRQHandler    /* 48: UART0 modem status interrupt */
     .long    UART1_Error_IRQHandler          /* 49: UART0 error interrupt */
@@ -322,7 +322,7 @@ Reset_Handler:
     def_irq_handler     UART0_Error_IRQHandler          /* 43: UART0 error interrupt */
     def_irq_handler     UART0_IRQHandler                /* 44: UART0 interrupt */
     def_irq_handler     UARTRX1_Handler                 /* 45: UART0 receive FIFO interrupt */
-    def_irq_handler     UARTTX1_Handler                 /* 46: UART0 transmit FIFO interrupt */
+    def_irq_handler     UARTTX_IRQ_Handler              /* 46: UART0 transmit FIFO interrupt */
     def_irq_handler     UART1_RxTimeout_IRQHandler      /* 47: UART0 receive timeout interrupt */
     def_irq_handler     UART1_ModemStatus_IRQHandler    /* 48: UART0 modem status interrupt */
     def_irq_handler     UART1_Error_IRQHandler          /* 49: UART0 error interrupt */

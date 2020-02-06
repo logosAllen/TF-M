@@ -90,7 +90,7 @@ __Vectors       DCD     |Image$$ARM_LIB_STACK_MSP$$ZI$$Limit|  ; Top of Stack
                 DCD     UARTRX1_Handler           ; 34 UART 1 RX Handler
                 DCD     UARTTX1_Handler           ; 35 UART 1 TX Handler
                 DCD     UARTRX2_Handler           ; 36 UART 2 RX Handler
-                DCD     UARTTX2_Handler           ; 37 UART 2 TX Handler
+                DCD     UARTTX_IRQ_Handler        ; 37 UART 2 TX Handler
                 DCD     UARTRX3_Handler           ; 38 UART 3 RX Handler
                 DCD     UARTTX3_Handler           ; 39 UART 3 TX Handler
                 DCD     UARTRX4_Handler           ; 40 UART 4 RX Handler
@@ -246,7 +246,7 @@ Default_Handler PROC
                 EXPORT UARTRX1_Handler             [WEAK] ; 34 UART 1 RX Handler
                 EXPORT UARTTX1_Handler             [WEAK] ; 35 UART 1 TX Handler
                 EXPORT UARTRX2_Handler             [WEAK] ; 36 UART 2 RX Handler
-                EXPORT UARTTX2_Handler             [WEAK] ; 37 UART 2 TX Handler
+                EXPORT UARTTX_IRQ_Handler          [WEAK] ; 37 UART 2 TX Handler
                 EXPORT UARTRX3_Handler             [WEAK] ; 38 UART 3 RX Handler
                 EXPORT UARTTX3_Handler             [WEAK] ; 39 UART 3 TX Handler
                 EXPORT UARTRX4_Handler             [WEAK] ; 40 UART 4 RX Handler
@@ -319,7 +319,7 @@ UARTTX0_Handler           ; 33 UART 0 TX Handler
 UARTRX1_Handler           ; 34 UART 1 RX Handler
 UARTTX1_Handler           ; 35 UART 1 TX Handler
 UARTRX2_Handler           ; 36 UART 2 RX Handler
-UARTTX2_Handler           ; 37 UART 2 TX Handler
+UARTTX_IRQ_Handler        ; 37 UART 2 TX Handler
 UARTRX3_Handler           ; 38 UART 3 RX Handler
 UARTTX3_Handler           ; 39 UART 3 TX Handler
 UARTRX4_Handler           ; 40 UART 4 RX Handler
