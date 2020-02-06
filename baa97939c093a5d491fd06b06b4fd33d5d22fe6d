@@ -22,6 +22,30 @@
       "revId": "baa97939c093a5d491fd06b06b4fd33d5d22fe6d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45baf1f1_05411d30",
+        "filename": "secure_fw/services/internal_trusted_storage/flash_fs/its_flash_fs_dblock.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-06T16:35:05Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "1b3d5c97_0192dd55",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 68,
+        "endChar": 56
+      },
+      "revId": "baa97939c093a5d491fd06b06b4fd33d5d22fe6d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
