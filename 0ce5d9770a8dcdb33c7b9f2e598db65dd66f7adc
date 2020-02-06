@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f93bf5a3_b83406b8",
+        "filename": "secure_fw/services/internal_trusted_storage/CMakeLists.inc",
+        "patchSetId": 10
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-06T16:48:48Z",
+      "side": 1,
+      "message": "The problem is that, unlike the other options, there is no default value to set it to in the CMake, as the default comes from a C header. I have now added proper documentation in the integration guide though, to make the option more visible to the user.",
+      "parentUuid": "f21a24b6_5b631068",
+      "range": {
+        "startLine": 94,
+        "startChar": 12,
+        "endLine": 94,
+        "endChar": 24
+      },
+      "revId": "0ce5d9770a8dcdb33c7b9f2e598db65dd66f7adc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ec36f12c_44abec57",
         "filename": "secure_fw/services/internal_trusted_storage/tfm_internal_trusted_storage.c",
         "patchSetId": 10
@@ -36,6 +60,30 @@
       "writtenOn": "2020-02-06T14:07:41Z",
       "side": 1,
       "message": "just for curiosity: What happens if file create is successful but one of the consecutive  write operation is failing? Is the FS remains coherent?",
+      "range": {
+        "startLine": 198,
+        "startChar": 17,
+        "endLine": 198,
+        "endChar": 40
+      },
+      "revId": "0ce5d9770a8dcdb33c7b9f2e598db65dd66f7adc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ec4d4df_96c08a6d",
+        "filename": "secure_fw/services/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-06T16:48:48Z",
+      "side": 1,
+      "message": "This is actually quite a tricky problem. The filesystem itself always remains valid, but this does open up the possibility that the individual file could be created with only partial data if there is a failure after some number of iterations. I\u0027ve added a call to delete to make it all-or-nothing in the case of some error, but it is still possible for a power failure after some number of iterations to leave a partial file behind.\n\nI think it is okay to leave this shortcoming in place for now with a warning attached, as this option is off by default anyway. I\u0027ll create a task to improve it later.",
+      "parentUuid": "ec36f12c_44abec57",
       "range": {
         "startLine": 198,
         "startChar": 17,
