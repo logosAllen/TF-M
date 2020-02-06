@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
  * Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -17,6 +17,7 @@ extern "C" {
 
 #define TFM_TIMER0_IRQ    (TIMER0_IRQn)
 #define TFM_TIMER1_IRQ    (TIMER1_IRQn)
+#define UARTTX_IRQ        (UART1_Tx_IRQn)
 
 struct tfm_spm_partition_platform_data_t;
 
@@ -26,6 +27,19 @@ extern struct tfm_spm_partition_platform_data_t tfm_peripheral_timer0;
 #define TFM_PERIPHERAL_STD_UART     (&tfm_peripheral_std_uart)
 #define TFM_PERIPHERAL_TIMER0       (&tfm_peripheral_timer0)
 #define TFM_PERIPHERAL_FPGA_IO      (0)
+
+#ifdef PSA_API_TEST_IPC
+extern struct tfm_spm_partition_platform_data_t tfm_peripheral_TEST_UART_REGION;
+extern struct tfm_spm_partition_platform_data_t tfm_peripheral_TEST_WATCHDOG_REGION;
+extern struct tfm_spm_partition_platform_data_t tfm_peripheral_TEST_NVMEM_REGION;
+extern struct tfm_spm_partition_platform_data_t tfm_peripheral_TEST_SERVER_PARTITION_MMIO;
+extern struct tfm_spm_partition_platform_data_t tfm_peripheral_TEST_DRIVER_PARTITION_MMIO;
+#define TEST_UART_REGION           (&tfm_peripheral_TEST_UART_REGION)
+#define TEST_WATCHDOG_REGION       (&tfm_peripheral_TEST_WATCHDOG_REGION)
+#define TEST_NVMEM_REGION          (&tfm_peripheral_TEST_NVMEM_REGION)
+#define TEST_SERVER_PARTITION_MMIO (&tfm_peripheral_TEST_SERVER_PARTITION_MMIO)
+#define TEST_DRIVER_PARTITION_MMIO (&tfm_peripheral_TEST_DRIVER_PARTITION_MMIO)
+#endif /* PSA_API_TEST_IPC */
 
 #ifdef __cplusplus
 }
