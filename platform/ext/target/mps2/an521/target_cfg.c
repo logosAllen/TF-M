@@ -22,6 +22,10 @@
 #include "tfm_secure_api.h"
 #include "tfm_plat_defs.h"
 
+#ifdef PSA_API_TEST_IPC
+#define SECURE_UART2
+#endif
+
 #define ARRAY_SIZE(arr) (sizeof(arr)/sizeof(arr[0]))
 
 /* Macros to pick linker symbols */
@@ -120,6 +124,40 @@ struct tfm_spm_partition_platform_data_t tfm_peripheral_timer0 = {
         PPC_SP_APB_PPC0,
         CMSDK_TIMER0_APB_PPC_POS
 };
+
+#ifdef PSA_API_TEST_IPC
+struct tfm_spm_partition_platform_data_t tfm_peripheral_TEST_UART_REGION = {
+        UART2_BASE_S,
+        UART2_BASE_S + 0xFFF,
+        PPC_SP_APB_PPC_EXP1,//Fix this
+        CMSDK_UART2_APB_PPC_POS//Fix this
+};
+struct tfm_spm_partition_platform_data_t tfm_peripheral_TEST_WATCHDOG_REGION = {
+        APB_WATCHDOG_BASE_S,
+        APB_WATCHDOG_BASE_S + 0xFFF,
+        PPC_SP_DO_NOT_CONFIGURE,//Fix this
+        -1//Fix this
+};
+/* Following is the compilation workaround, ideally MPC is required to program instead of PPC */
+struct tfm_spm_partition_platform_data_t tfm_peripheral_TEST_NVMEM_REGION = {
+        0x102FFC00,              // Using RAM space. May need to block this in Scatter
+        0x102FFC00 + 0x3FF,      // Use macro instead of number
+        PPC_SP_DO_NOT_CONFIGURE, // Fix this
+        -1                       // Fix this
+};
+struct tfm_spm_partition_platform_data_t tfm_peripheral_TEST_DRIVER_PARTITION_MMIO = {
+        0x380FFFE0,              // Junk address, Need to program correct free address range
+        0x380FFFE0 + 0x1F,       // Use macro instead of number
+        PPC_SP_DO_NOT_CONFIGURE, // Fix this
+        -1                       // Fix this
+};
+struct tfm_spm_partition_platform_data_t tfm_peripheral_TEST_SERVER_PARTITION_MMIO = {
+        0x380FFFC0,             // Junk address, Need to program correct free address range
+        0x380FFFC0 + 0x1F,      // Use macro instead of number
+        PPC_SP_DO_NOT_CONFIGURE,// Fix this
+        -1                      // Fix this
+};
+#endif
 
 enum tfm_plat_err_t enable_fault_handlers(void)
 {
@@ -252,6 +290,10 @@ enum tfm_plat_err_t nvic_interrupt_enable(void)
 
     NVIC_EnableIRQ(PPC_IRQn);
 
+#ifdef SECURE_UART2
+    NVIC_EnableIRQ(UARTTX2_IRQn);
+#endif
+
     return TFM_PLAT_ERR_SUCCESS;
 }
 
@@ -282,7 +324,19 @@ const struct sau_cfg_t sau_cfg[] = {
     {
         TFM_NS_REGION_PERIPH_1,
         PERIPHERALS_BASE_NS_START,
-#ifdef SECURE_UART1
+#if (defined(SECURE_UART1) && defined(SECURE_UART2))
+        (UART2_BASE_NS - 1)
+    },
+    {
+        TFM_NS_REGION_PERIPH_2,
+        UART3_BASE_NS,
+#elif defined(SECURE_UART2)
+       (UART2_BASE_NS - 1)
+    },
+    {
+        TFM_NS_REGION_PERIPH_2,
+        UART3_BASE_NS,
+#elif defined(SECURE_UART1)
         (UART1_BASE_NS - 1)
     },
     {
@@ -417,7 +471,10 @@ void ppc_init_cfg(void)
 #else
                             (1U << CMSDK_UART1_APB_PPC_POS) |
 #endif
+
+#ifndef SECURE_UART2
                             (1U << CMSDK_UART2_APB_PPC_POS) |
+#endif
                             (1U << CMSDK_UART3_APB_PPC_POS) |
                             (1U << CMSDK_UART4_APB_PPC_POS) |
                             (1U << CMSDK_I2C0_APB_PPC_POS) |
