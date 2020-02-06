@@ -93,6 +93,30 @@
       "revId": "0ce5d9770a8dcdb33c7b9f2e598db65dd66f7adc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8e73cb3_cbc6246b",
+        "filename": "secure_fw/services/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-02-06T17:05:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3ec4d4df_96c08a6d",
+      "range": {
+        "startLine": 198,
+        "startChar": 17,
+        "endLine": 198,
+        "endChar": 40
+      },
+      "revId": "0ce5d9770a8dcdb33c7b9f2e598db65dd66f7adc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
