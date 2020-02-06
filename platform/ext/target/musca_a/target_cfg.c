@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2019 Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2020 Arm Limited. All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -102,6 +102,54 @@ struct tfm_spm_partition_platform_data_t tfm_peripheral_timer0 = {
         CMSDK_TIMER0_APB_PPC_POS
 };
 
+#ifdef PSA_API_TEST_IPC
+
+/* Below data structure are only used for PSA FF tests, and this pattern is
+ * definitely not to be followed for real life use cases, as it can break
+ * security.
+ */
+
+struct tfm_spm_partition_platform_data_t
+    tfm_peripheral_FF_TEST_UART_REGION = {
+        MUSCA_UART1_NS_BASE,
+        MUSCA_UART1_NS_BASE + 0xFFF,
+        PPC_SP_DO_NOT_CONFIGURE,
+        -1
+};
+
+struct tfm_spm_partition_platform_data_t
+    tfm_peripheral_FF_TEST_WATCHDOG_REGION = {
+        MUSCA_CMSDK_WATCHDOG_S_BASE,
+        MUSCA_CMSDK_WATCHDOG_S_BASE + 0xFFF,
+        PPC_SP_DO_NOT_CONFIGURE,
+        -1
+};
+
+struct tfm_spm_partition_platform_data_t
+    tfm_peripheral_FF_TEST_NVMEM_REGION = {
+        0x30018C00,  /* FixMe: Need to block this range in the scatter */
+        0x30018FFF,  /* FixMe: Use macro instead of number */
+        PPC_SP_DO_NOT_CONFIGURE,
+        -1
+};
+
+struct tfm_spm_partition_platform_data_t
+    tfm_peripheral_FF_TEST_SERVER_PARTITION_MMIO = {
+        0x10300F00,  /* FixMe: Need to block this range in the scatter */
+        0x10300F1F,  /* FixMe: Use macro instead of number */
+        PPC_SP_DO_NOT_CONFIGURE,
+        -1
+};
+
+struct tfm_spm_partition_platform_data_t
+    tfm_peripheral_FF_TEST_DRIVER_PARTITION_MMIO = {
+        0x10300F20,  /* FixMe: Need to block this range in the scatter */
+        0x10300F3F,  /* FixMe: Use macro instead of number */
+        PPC_SP_DO_NOT_CONFIGURE,
+        -1
+};
+#endif
+
 enum tfm_plat_err_t enable_fault_handlers(void)
 {
     /* Explicitly set secure fault priority to the highest */
@@ -187,6 +235,11 @@ enum tfm_plat_err_t nvic_interrupt_target_state_cfg(void)
     NVIC_ClearTargetState(S_MPC_COMBINED_IRQn);
     NVIC_ClearTargetState(S_PPC_COMBINED_IRQn);
 
+#ifdef PSA_API_TEST_IPC
+    /* Direct UART1_Tx_IRQn to secure to verify PSA FF interrupt tests */
+    NVIC_ClearTargetState(UART1_Tx_IRQn);
+#endif
+
     return TFM_PLAT_ERR_SUCCESS;
 }
 
@@ -224,6 +277,10 @@ enum tfm_plat_err_t nvic_interrupt_enable(void)
     spctrl->secppcinten |= CMSDK_APB_PPCEXP2_INT_POS_MASK;
     spctrl->secppcinten |= CMSDK_APB_PPCEXP3_INT_POS_MASK;
     NVIC_EnableIRQ(S_PPC_COMBINED_IRQn);
+
+#ifdef PSA_API_TEST_IPC
+    NVIC_EnableIRQ(UART1_Tx_IRQn);
+#endif
 
     return TFM_PLAT_ERR_SUCCESS;
 }
