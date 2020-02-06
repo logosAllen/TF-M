@@ -15,8 +15,10 @@
 extern "C" {
 #endif
 
-#define TFM_TIMER0_IRQ    (TIMER0_IRQn)
-#define TFM_TIMER1_IRQ    (TIMER1_IRQn)
+#define TFM_TIMER0_IRQ     (TIMER0_IRQn)
+#define TFM_TIMER1_IRQ     (TIMER1_IRQn)
+#define UARTTX_IRQ         (UARTTX2_IRQn)
+#define UARTTX_IRQ_Handler UARTTX2_Handler
 
 struct tfm_spm_partition_platform_data_t;
 
@@ -29,6 +31,19 @@ extern struct tfm_spm_partition_platform_data_t tfm_peripheral_timer0;
 #define TFM_PERIPHERAL_UART1     (&tfm_peripheral_uart1)
 #define TFM_PERIPHERAL_FPGA_IO   (&tfm_peripheral_fpga_io)
 #define TFM_PERIPHERAL_TIMER0    (&tfm_peripheral_timer0)
+
+#ifdef PSA_API_TEST_IPC
+extern struct tfm_spm_partition_platform_data_t tfm_peripheral_TEST_UART_REGION;
+extern struct tfm_spm_partition_platform_data_t tfm_peripheral_TEST_WATCHDOG_REGION;
+extern struct tfm_spm_partition_platform_data_t tfm_peripheral_TEST_NVMEM_REGION;
+extern struct tfm_spm_partition_platform_data_t tfm_peripheral_TEST_SERVER_PARTITION_MMIO;
+extern struct tfm_spm_partition_platform_data_t tfm_peripheral_TEST_DRIVER_PARTITION_MMIO;
+#define TEST_UART_REGION           (&tfm_peripheral_TEST_UART_REGION)
+#define TEST_WATCHDOG_REGION       (&tfm_peripheral_TEST_WATCHDOG_REGION)
+#define TEST_NVMEM_REGION          (&tfm_peripheral_TEST_NVMEM_REGION)
+#define TEST_SERVER_PARTITION_MMIO (&tfm_peripheral_TEST_SERVER_PARTITION_MMIO)
+#define TEST_DRIVER_PARTITION_MMIO (&tfm_peripheral_TEST_DRIVER_PARTITION_MMIO)
+#endif /* PSA_API_TEST_IPC */
 
 #ifdef __cplusplus
 }
