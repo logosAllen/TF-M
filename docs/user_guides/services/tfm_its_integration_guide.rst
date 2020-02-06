@@ -208,6 +208,12 @@ The ITS service requires the following platform definitions:
 The sectors reserved to be used as internal trusted storage **must** be
 contiguous sectors starting at ``ITS_FLASH_AREA_ADDR``.
 
+The ITS service also respects the following platform definitions, if defined:
+
+- ``ITS_MAX_BLOCK_DATA_COPY`` - Defines the buffer size used when copying data
+  between blocks, in bytes. If not provided, defaults to 256. Increasing this
+  value will increase the memory footprint of the service.
+
 Target must provide a header file, called ``flash_layout.h``, which defines the
 information explained above. The defines must be named as they are specified
 above.

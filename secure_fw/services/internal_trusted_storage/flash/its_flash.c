@@ -11,7 +11,11 @@
 #include "tfm_memory_utils.h"
 
 #define BLOCK_START_OFFSET  0
+#ifdef ITS_MAX_BLOCK_DATA_COPY
+#define MAX_BLOCK_DATA_COPY ITS_MAX_BLOCK_DATA_COPY
+#else
 #define MAX_BLOCK_DATA_COPY 256
+#endif
 
 extern const struct its_flash_info_t its_flash_info_internal;
 extern const struct its_flash_info_t its_flash_info_external;
