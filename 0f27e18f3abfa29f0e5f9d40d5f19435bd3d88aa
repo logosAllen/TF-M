@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed35bc9f_49fddf2f",
+        "filename": "secure_fw/services/internal_trusted_storage/flash/its_flash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-10T17:51:39Z",
+      "side": 1,
+      "message": "I think you may as well use ITS_MAX_BLOCK_DATA_COPY directly as the buffer size, then this can be simplified to\n#ifndef ITS_MAX_BLOCK_DATA_COPY\n#define ITS_MAX_BLOCK_DATA_COPY 256\n...",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 30
+      },
+      "revId": "0f27e18f3abfa29f0e5f9d40d5f19435bd3d88aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
