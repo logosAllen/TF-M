@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2abcac0e_50f4f46f",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-02-10T10:43:37Z",
+      "side": 1,
+      "message": "I would prefer to have error here. If I\u0027m not mistaken, the defaults (both CONFIG_TFM_ENABLE_CTX_MGMT and TFM_NS_CLIENT_IDENTIFICATION undefined by the user) result in a valid configuration, so if we get here it means that the user explicitly set at least one of the configs.",
+      "range": {
+        "startLine": 346,
+        "startChar": 1,
+        "endLine": 346,
+        "endChar": 100
+      },
+      "revId": "2879e3e0a4c57ab1be15474a421b0ca44e0f5c2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4908873_2ee99f9a",
+        "filename": "secure_fw/core/tfm_nspm_func.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-02-10T10:43:37Z",
+      "side": 1,
+      "message": "is it necessary to add CONFIG_TFM_ENABLE_CTX_MGMT? If My understanding is correct, it is not possible to have TFM_NS_CLIENT_IDENTIFICATION without CONFIG_TFM_ENABLE_CTX_MGMT, as it is forced by the cmake system.",
+      "range": {
+        "startLine": 83,
+        "startChar": 7,
+        "endLine": 83,
+        "endChar": 33
+      },
+      "revId": "2879e3e0a4c57ab1be15474a421b0ca44e0f5c2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
