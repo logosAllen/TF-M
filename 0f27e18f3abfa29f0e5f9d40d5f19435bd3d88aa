@@ -22,6 +22,30 @@
       "revId": "0f27e18f3abfa29f0e5f9d40d5f19435bd3d88aa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55465465_ed2f2ade",
+        "filename": "secure_fw/services/internal_trusted_storage/flash/its_flash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-02-10T18:47:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed35bc9f_49fddf2f",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 30
+      },
+      "revId": "0f27e18f3abfa29f0e5f9d40d5f19435bd3d88aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
