@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "161d169c_0dcdae5f",
+        "filename": "test/suites/crypto/crypto_tests_common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-02-10T11:44:56Z",
+      "side": 1,
+      "message": "Is *h*mac more specific? Besides, is it more precise to name the API as psa_hmac_unsupported_hash_test(), since it tests if Hash is supported according to the implementation, other than mac? ;p",
+      "range": {
+        "startLine": 119,
+        "startChar": 5,
+        "endLine": 119,
+        "endChar": 29
+      },
+      "revId": "b815d8f8932d5e492aaeaa61c0cf94f8e3165b6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
