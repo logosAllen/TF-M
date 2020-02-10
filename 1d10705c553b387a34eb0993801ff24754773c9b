@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0057e088_5f66abfa",
+        "filename": "interface/include/os_wrapper/thread.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-02-10T07:34:53Z",
+      "side": 1,
+      "message": "There is no need to introduce a new API to get the priority of the current thread.\nThere are two ways of doing this: either pass the handle of the current thread or simply pass NULL to the os_wrapper_thread_get_priority(FreeRTOS has APIs like this).\nSo I\u0027d recommend updating the description of os_wrapper_thread_get_priority to let it accept NULL handle parameter.",
+      "range": {
+        "startLine": 56,
+        "startChar": 9,
+        "endLine": 56,
+        "endChar": 47
+      },
+      "revId": "1d10705c553b387a34eb0993801ff24754773c9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
