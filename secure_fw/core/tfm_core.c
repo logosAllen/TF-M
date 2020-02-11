@@ -259,6 +259,9 @@ int main(void)
         tfm_core_panic();
     }
 
+    /* FP is not used during later initialization, clear it. */
+    tfm_arch_fp_status_clr();
+
     /* Move to handler mode for further SPM initialization. */
     tfm_core_handler_mode();
 #endif /* !defined(TFM_PSA_API) */

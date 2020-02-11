@@ -97,4 +97,9 @@ void tfm_arch_initialize_ctx_ext(struct tfm_state_context_ext *p_ctxb,
  */
 void tfm_arch_prioritize_secure_exception(void);
 
+/*
+ * Clear FPCA
+ */
+void tfm_arch_fp_status_clr(void);
+
 #endif
