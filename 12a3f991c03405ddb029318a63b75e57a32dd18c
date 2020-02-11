@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35bdb0d6_6d17e66e",
+        "filename": "cmake/Common/CompilerDetermineASM.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-02-11T17:43:19Z",
+      "side": 1,
+      "message": "We shouldn\u0027t be changing just the copyright date - it should only change when there\u0027s some other change to the file.",
+      "range": {
+        "startLine": 2,
+        "startChar": 20,
+        "endLine": 2,
+        "endChar": 25
+      },
+      "revId": "12a3f991c03405ddb029318a63b75e57a32dd18c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b129dd0_6cd7896f",
+        "filename": "secure_fw/core/ipc/tfm_secure_irq_handlers_ipc.inc",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-02-11T17:43:19Z",
+      "side": 1,
+      "message": "Why the -1 here? It looks wrong for a count. (For example, if sizeof(tfm_core_irq_signals) was zero, count would be -1).",
+      "range": {
+        "startLine": 35,
+        "startChar": 73,
+        "endLine": 35,
+        "endChar": 77
+      },
+      "revId": "12a3f991c03405ddb029318a63b75e57a32dd18c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e2817e2_c03bc498",
+        "filename": "secure_fw/core/ipc/tfm_secure_irq_handlers_ipc.inc.template",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-02-11T17:43:19Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 48,
+        "startChar": 73,
+        "endLine": 48,
+        "endChar": 77
+      },
+      "revId": "12a3f991c03405ddb029318a63b75e57a32dd18c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
