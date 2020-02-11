@@ -18,7 +18,7 @@ extern "C" {
  * \brief Creates a new semaphore
  *
  * \param[in] max_count       Highest count of the semaphore
- * \param[in] initial_count   Starting count of the semaphore
+ * \param[in] initial_count   Starting count of the available semaphore
  * \param[in] name            Name of the semaphore
  *
  * \return Returns handle of the semaphore created, or NULL in case of error
