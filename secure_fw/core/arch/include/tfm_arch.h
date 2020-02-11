@@ -97,4 +97,18 @@ void tfm_arch_initialize_ctx_ext(struct tfm_state_context_ext *p_ctxb,
  */
 void tfm_arch_prioritize_secure_exception(void);
 
+/*
+ * Clear FPCA
+ */
+__STATIC_INLINE void tfm_arch_fp_status_clr(void)
+{
+#ifndef __ARM_ARCH_6M__
+    CONTROL_Type ctrl;
+
+    ctrl.w = __get_CONTROL();
+    ctrl.b.FPCA = 0;
+    __set_CONTROL(ctrl.w);
+#endif
+}
+
 #endif
