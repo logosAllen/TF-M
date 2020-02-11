@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "86d89501_26a3484c",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-02-11T05:25:28Z",
+      "side": 1,
+      "message": "Well, at least two I think, two destinations.\nI think I did it this way is to keep the files for the same \"module\" together: the nspm API and the nspm svc handler.\nWhile checking the other install codes, I guess these lines should be simplified, will do.",
+      "parentUuid": "1471e1a3_862d4213",
+      "range": {
+        "startLine": 377,
+        "startChar": 2,
+        "endLine": 380,
+        "endChar": 9
+      },
+      "revId": "a78b9061ddea110c5d2e5d31163ffec70976d9e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "96c9701f_0662ff19",
         "filename": "secure_fw/core/tfm_nspm_func.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2020-02-10T11:01:31Z",
       "side": 1,
       "message": "2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "a78b9061ddea110c5d2e5d31163ffec70976d9e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ad6056d_5b99c44d",
+        "filename": "secure_fw/core/tfm_nspm_func.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-02-11T05:25:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "96c9701f_0662ff19",
       "range": {
         "startLine": 2,
         "startChar": 22,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "afbeb524_f3db31d9",
+        "filename": "secure_fw/core/tfm_nspm_func.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-02-11T05:25:28Z",
+      "side": 1,
+      "message": "You\u0027re right.",
+      "parentUuid": "53ba5656_33992be1",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 31
+      },
+      "revId": "a78b9061ddea110c5d2e5d31163ffec70976d9e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "acf0d455_21491438",
         "filename": "secure_fw/core/tfm_nspm_func.c",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2020-02-10T11:01:31Z",
       "side": 1,
       "message": "existing issue but good opportunity to fix it, should be (void)",
+      "range": {
+        "startLine": 62,
+        "startChar": 38,
+        "endLine": 62,
+        "endChar": 40
+      },
+      "revId": "a78b9061ddea110c5d2e5d31163ffec70976d9e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb2bdd4a_b4119e3a",
+        "filename": "secure_fw/core/tfm_nspm_func.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-02-11T05:25:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "acf0d455_21491438",
       "range": {
         "startLine": 62,
         "startChar": 38,
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "90db7b03_e6493bec",
+        "filename": "secure_fw/core/tfm_nspm_func.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-02-11T05:25:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f6c2e5c4_3924c29f",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 14
+      },
+      "revId": "a78b9061ddea110c5d2e5d31163ffec70976d9e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0d201fc_7c697ea1",
         "filename": "secure_fw/core/tfm_nspm_func.c",
         "patchSetId": 2
@@ -151,6 +271,30 @@
       "writtenOn": "2020-02-10T11:01:31Z",
       "side": 1,
       "message": "This line is the only one different to the existing implementation, so to reduce duplication I would suggest structuring it as\n\n    (void)module;\n\n#ifdef TFM_NS_CLIENT_IDENTIFICATION\n    ...existing implementation...\n#else\n    tz_id \u003d 1;\n#endif\n\n    return tz_id;\n\nA similar thing could be done for the other functions as well",
+      "range": {
+        "startLine": 135,
+        "startChar": 4,
+        "endLine": 135,
+        "endChar": 14
+      },
+      "revId": "a78b9061ddea110c5d2e5d31163ffec70976d9e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a17d56f7_41ca802a",
+        "filename": "secure_fw/core/tfm_nspm_func.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-02-11T05:25:28Z",
+      "side": 1,
+      "message": "Well, couldn\u0027t remember why I changed like this.\nBut seems to me it\u0027s a mess now.\nWill change.",
+      "parentUuid": "a0d201fc_7c697ea1",
       "range": {
         "startLine": 135,
         "startChar": 4,
