@@ -234,3 +234,8 @@ void tfm_arch_prioritize_secure_exception(void)
                  VECTKEY |
                  (AIRCR & ~SCB_AIRCR_VECTKEY_Msk);
 }
+
+/* There is no FPCA in baseline. */
+void tfm_arch_clear_fp_status(void)
+{
+}
