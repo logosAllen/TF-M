@@ -29,7 +29,8 @@ Getting the source-code
     cd <TF-M base folder>
     git clone https://git.trustedfirmware.org/trusted-firmware-m.git
     git clone https://github.com/ARMmbed/mbed-crypto.git -b mbedcrypto-1.1.0
-    git clone https://github.com/ARM-software/CMSIS_5.git -b 5.5.0
+    git clone https://github.com/ARMmbed/mbedtls.git
+    git clone https://github.com/ARM-software/CMSIS_5.git
 
 .. Note::
    `CMSIS_5` now uses `git-lfs` for storing large size binaries so the cloning
@@ -224,6 +225,7 @@ line arguments:
 
          - ``ARMCLANG``
          - ``GNUARM``
+         - ``IARARM``
    * - -DCMAKE_BUILD_TYPE=<build type>
      - Configures debugging support.
        The possible values are:
@@ -247,6 +249,20 @@ line arguments:
 .. Note::
     Follow :doc:`secure boot <./tfm_secure_boot>` to build the binaries with or
     without BL2 bootloader.
+
+    Currently the MUSCA_B1, MUSCA_S1 and SSE-200_AWS targets are not supported with IARARM,
+    due to lack of testing.
+
+    Some minor changes to the mbed-crypto pack is required to allow building TF-M with the
+    IAR tools.
+
+    For mbed-crypto (CMakeLists.txt):
+
+ if(CMAKE_COMPILER_IS_IAR)
+-    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} --warn_about_c_style_casts --warnings_are_errors -Ohz")
++    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} --warn_about_c_style_casts")
+ endif(CMAKE_COMPILER_IS_IAR)
+
 
 --------------
 
