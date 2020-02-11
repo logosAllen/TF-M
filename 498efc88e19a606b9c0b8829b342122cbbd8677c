@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "57171e84_4f80d440",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-02-11T10:56:48Z",
+      "side": 1,
+      "message": "If it enters SVC with FPCA \u003d\u003d 1, will CPU push FP registers in stack?",
+      "parentUuid": "2c1634ea_1ed1a53a",
+      "range": {
+        "startLine": 9,
+        "startChar": 56,
+        "endLine": 11,
+        "endChar": 29
+      },
+      "revId": "498efc88e19a606b9c0b8829b342122cbbd8677c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "959c7ca6_ed8a2bb8",
         "filename": "secure_fw/core/arch/tfm_arch_v6m_v7m.c",
         "patchSetId": 4
@@ -78,6 +102,24 @@
       "side": 1,
       "message": "There should be an ISB while the exception is happening. Let me double-check if it is still needed here. Can you tell the page number about this?",
       "parentUuid": "959c7ca6_ed8a2bb8",
+      "revId": "498efc88e19a606b9c0b8829b342122cbbd8677c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a0ad696_d7ee7b22",
+        "filename": "secure_fw/core/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-02-11T10:56:48Z",
+      "side": 1,
+      "message": "Last sentence in section B1.4.4 on page B1-520",
+      "parentUuid": "6f89f9af_bfacfd98",
       "revId": "498efc88e19a606b9c0b8829b342122cbbd8677c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
