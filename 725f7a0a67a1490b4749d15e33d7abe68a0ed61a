@@ -118,6 +118,30 @@
       "revId": "725f7a0a67a1490b4749d15e33d7abe68a0ed61a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f85c5ac_ecb57668",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-02-11T03:28:16Z",
+      "side": 1,
+      "message": "Hmm, the original idea is to let platforms customize the secure_fw by themselves.\nWith this approach, the most flexibility is provided.\nAnother idea was to provide a macro or function to let platforms tell what extra partitions they need to add into secure FW.\nBut the implementation is a little problematic:\n1. Where to put the function, probably a new Cmake is needed.\n2. Then when should the platform cmake include and call the function\n3. The partition names and link defines should be lists, of string? Does target_link_libraries accept strings as the second parameter?\n4. It does not provide flexibility.\nSo I chose the easy way.",
+      "parentUuid": "31300854_8dadd800",
+      "range": {
+        "startLine": 224,
+        "startChar": 1,
+        "endLine": 229,
+        "endChar": 8
+      },
+      "revId": "725f7a0a67a1490b4749d15e33d7abe68a0ed61a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
