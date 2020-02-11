@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "8e2832ac_a260432d",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-02-11T10:59:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01c25341_3e8291cf",
+      "range": {
+        "startLine": 346,
+        "startChar": 1,
+        "endLine": 346,
+        "endChar": 100
+      },
+      "revId": "2879e3e0a4c57ab1be15474a421b0ca44e0f5c2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4908873_2ee99f9a",
         "filename": "secure_fw/core/tfm_nspm_func.c",
         "patchSetId": 2
@@ -93,6 +117,30 @@
       "revId": "2879e3e0a4c57ab1be15474a421b0ca44e0f5c2b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb7773fb_a94fec6d",
+        "filename": "secure_fw/core/tfm_nspm_func.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-02-11T10:59:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bfc06f2_55b3a935",
+      "range": {
+        "startLine": 83,
+        "startChar": 7,
+        "endLine": 83,
+        "endChar": 33
+      },
+      "revId": "2879e3e0a4c57ab1be15474a421b0ca44e0f5c2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
