@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "0e926f82_bcfb95ca",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-11T11:29:38Z",
+      "side": 1,
+      "message": "Ah didn\u0027t notice there were two different destinations. Anyway, I think it is clearer now",
+      "parentUuid": "03d8d861_6a91d582",
+      "range": {
+        "startLine": 377,
+        "startChar": 2,
+        "endLine": 380,
+        "endChar": 9
+      },
+      "revId": "a78b9061ddea110c5d2e5d31163ffec70976d9e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96c9701f_0662ff19",
         "filename": "secure_fw/core/tfm_nspm_func.c",
         "patchSetId": 2
