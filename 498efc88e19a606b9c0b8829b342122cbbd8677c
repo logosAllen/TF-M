@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2c1634ea_1ed1a53a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-02-11T10:47:01Z",
+      "side": 1,
+      "message": "User still can access FP register before SPM initialization or after scheduler is activated. The problem is:\nNon-secure thread context gets initialized with EXC_RETURN \u003d 0xFFFFFFFD (sizeof(context) \u003d\u003d 0x20);\nWhile it inherits the EXC_RETURN SVC generated (sizeof(context) \u003d 0x68 if FCPA \u003d\u003d 1);\nIf we do not disable FCPA and call SVC, the stack would reduce more 0x48 bytes and exceed the valid range since EXC_RETURN.Ftype \u003d 1.",
+      "parentUuid": "9344280c_a2fb5ad2",
+      "range": {
+        "startLine": 9,
+        "startChar": 56,
+        "endLine": 11,
+        "endChar": 29
+      },
+      "revId": "498efc88e19a606b9c0b8829b342122cbbd8677c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "959c7ca6_ed8a2bb8",
         "filename": "secure_fw/core/arch/tfm_arch_v6m_v7m.c",
         "patchSetId": 4
@@ -36,6 +60,24 @@
       "writtenOn": "2020-02-11T09:53:34Z",
       "side": 1,
       "message": "Armv7-M requires a ISB after setting FPCA.",
+      "revId": "498efc88e19a606b9c0b8829b342122cbbd8677c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f89f9af_bfacfd98",
+        "filename": "secure_fw/core/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-02-11T10:47:01Z",
+      "side": 1,
+      "message": "There should be an ISB while the exception is happening. Let me double-check if it is still needed here. Can you tell the page number about this?",
+      "parentUuid": "959c7ca6_ed8a2bb8",
       "revId": "498efc88e19a606b9c0b8829b342122cbbd8677c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
