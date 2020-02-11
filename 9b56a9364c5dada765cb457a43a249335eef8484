@@ -149,6 +149,24 @@
     },
     {
       "key": {
+        "uuid": "a52788cf_bc844bca",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-02-11T03:13:48Z",
+      "side": 1,
+      "message": "Ah, it is (from documentation), my bad, will move to CommonConfig I guess.",
+      "parentUuid": "91790a47_881a2de2",
+      "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "afc447d6_3a695851",
         "filename": "CommonConfig.cmake",
         "patchSetId": 3
@@ -216,6 +234,30 @@
       "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85bfff6b_b5142c6d",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-02-11T03:13:48Z",
+      "side": 1,
+      "message": "Is your machine windows?",
+      "parentUuid": "3bf63439_b387bb73",
+      "range": {
+        "startLine": 162,
+        "startChar": 31,
+        "endLine": 162,
+        "endChar": 57
+      },
+      "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     },
     {
       "key": {
@@ -386,6 +428,30 @@
     },
     {
       "key": {
+        "uuid": "f7726174_9048992e",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-02-11T03:13:48Z",
+      "side": 1,
+      "message": "So you didn\u0027t actually build, right.\nThat shall explain. Parsing cmake is OK, the problem is running the command.\nIf you move the line to the start of the macro, the default value of TFM_GEN_DIR is NULL.\nBut the script cannot handle like this \"python3 tools/tfm_parse_manifest_list.py -o\" -o has to have a argument.\nSo either we move the default value setting together with this CMD setting line to TfmManifest or we keep them both here.\nI\u0027d prefer to move them. And the default values are not meant to change, so they don\u0027t have to stay in the CommonConfig.",
+      "parentUuid": "df24a160_4ca49485",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 51
+      },
+      "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "38b634f3_eba87f59",
         "filename": "TfmManifest.cmake",
         "patchSetId": 3
@@ -433,6 +499,24 @@
       "side": 1,
       "message": "If this functionality is only used from secure_fw, then why is the top level cmake file using it? Why does it needs to be visible for the non-secure project definition?\n\nI am having a hard time to identify how this is intended to work and thus how I shall test it. Please explain what is the workflow you have designed? What shall happen and when, what happens if things go wrong (i.e. when do we need a clean build), etc...",
       "parentUuid": "a49e0e3d_cb88a147",
+      "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7008ac49_ff97a656",
+        "filename": "TfmManifest.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-02-11T03:13:48Z",
+      "side": 1,
+      "message": "I\u0027m making it to visible to everyone just in case someone other than the secure fw need it.\nBut since currently there is no short term possibility, we can limit it to the secure_fw.\nThis functionality is to generate the files necessary for building TF-M.\nCurrently there is a copy of the files but they will be removed at some time in the future.\nIn that case, for a clean build, the function should be called in cmake stage because cmake needs one of the generated files too. And then in the build stage, the function will be the dependency of the secure binary. And the dependency of the function itself is dynamic, so whenever the secure binary is built or re-built, it should be called.",
+      "parentUuid": "a6e8cf09_79ed2b60",
       "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -545,6 +629,30 @@
       "side": 1,
       "message": "\"I have no idea how to solve this currently, any suggestions?\"\nThis is a recursive dependency and there is no easy solution for it. Before we try to solve the issue we shall understand what we are doing and why.\nOne way to solve the problem could be to only run the generation step configuration time, at a point which is before the output is included. Then we can use CMAKE_CONFIGURE_DEPENDS to tell cmake, any change of the manifest files shall re-trigger cmake.\nBut this can only be done if we know why build time generation is used? Is it needed? What\u0027s your design?",
       "parentUuid": "278d2faa_ededead2",
+      "range": {
+        "startLine": 68,
+        "startChar": 16,
+        "endLine": 68,
+        "endChar": 73
+      },
+      "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7000ca95_d4516b40",
+        "filename": "TfmManifest.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-02-11T03:13:48Z",
+      "side": 1,
+      "message": "As I have said above, the generation happens both in configuration and build time in the current patch.\nTo be honest, I don\u0027t think we shall support build-time generation although we are trying to make it support. But it makes things hard. So I would say we drop build-time generation support for the following reasons:\n1. The script is standalone runnable, meaning it does not need CMAKE to run\n2. The generated files are relatively stable, they only change when a new secure partition is added or the templates of generated files are changed which are both not very often.\n3. When adding a new secure partition, only the partition manifest is the dependency for file generation. And the core code of the secure partition is separated developed. So once the manifest is done, generated files will change very occasionally.\n4. As the script can run separately, developers can run it manually and re-build targets when developing or debugging above changes, if they don\u0027t want a clean build for time-saving. We can have a user guide to guide them (I\u0027ve already made a draft one).",
+      "parentUuid": "c6e540e7_feed9b54",
       "range": {
         "startLine": 68,
         "startChar": 16,
