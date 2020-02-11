@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08de8e09_dea4ec82",
+        "filename": "cmake/Common/CompilerIarArm842.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-02-11T17:36:56Z",
+      "side": 1,
+      "message": "No ARMv6?\nAlso seems odd to have the v7 support here but not the Cortex-M4 support in the block below",
+      "range": {
+        "startLine": 28,
+        "startChar": 40,
+        "endLine": 28,
+        "endChar": 49
+      },
+      "revId": "b2aa32a44e749ba8e5d029ff576fe002318ac3d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "088ac49e_4b748eba",
+        "filename": "docs/user_guides/tfm_build_instruction_IAR.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-02-11T17:36:56Z",
+      "side": 1,
+      "message": "Please double-check copyright dates",
+      "range": {
+        "startLine": 192,
+        "startChar": 15,
+        "endLine": 192,
+        "endChar": 24
+      },
+      "revId": "b2aa32a44e749ba8e5d029ff576fe002318ac3d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a594bca_b4f45a99",
+        "filename": "secure_fw/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-02-11T17:36:56Z",
+      "side": 1,
+      "message": "Do we need the conditional here? My understanding is that the compiler is required to ignore unrecognised pragmas",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 23
+      },
+      "revId": "b2aa32a44e749ba8e5d029ff576fe002318ac3d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
