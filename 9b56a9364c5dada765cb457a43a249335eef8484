@@ -728,6 +728,30 @@
       "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89ac01aa_b3b23add",
+        "filename": "TfmManifest.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-02-12T08:22:54Z",
+      "side": 1,
+      "message": "OK, let\u0027s make things easier.\nSo here is my design:\n1. It\u0027s optional to let cmake handle the manifest file processing.\n    1.1 If you do this by yourself, you do it before cmake configuration phase and tell cmake where are the generated files\n    1.2 If you let cmake do this, you tell cmake where are the manifest files and where to generate the files. Otherwise use the default ones.\n2. Build time generation is not supported because cmake will use the generated file too.\n    2.1 If you want to update the generated files, either do it by manually call the script or re-run the cmake configuration",
+      "parentUuid": "c93100e9_6a4a28ad",
+      "range": {
+        "startLine": 68,
+        "startChar": 16,
+        "endLine": 68,
+        "endChar": 73
+      },
+      "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
