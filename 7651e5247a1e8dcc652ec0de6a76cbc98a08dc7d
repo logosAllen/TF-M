@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "cee25712_13bad131",
+        "filename": "docs/design_documents/iat_static_token.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2020-02-12T13:46:09Z",
+      "side": 1,
+      "message": "This is a nice table!\n\nWith all the data breaches these days on the server / cloud side, the big downside here is the expense of protecting the keys on the server / cloud. Probably most IoT device vendors will get this wrong. It may preclude use of AWS / Azure even though they offer HSM options.",
+      "revId": "7651e5247a1e8dcc652ec0de6a76cbc98a08dc7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4f7cc91f_892cc225",
         "filename": "docs/design_documents/iat_static_token.rst",
         "patchSetId": 1
@@ -76,6 +93,30 @@
       "writtenOn": "2020-02-12T12:37:05Z",
       "side": 1,
       "message": "Can we use external CBOR or COSE tool to generate the static token?\nBesides, is it a option to collect some pieces from CBOR/COSE library to generate the dynamic fields runtime?",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 50
+      },
+      "revId": "7651e5247a1e8dcc652ec0de6a76cbc98a08dc7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb333eab_67c8808f",
+        "filename": "docs/design_documents/iat_static_token.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2020-02-12T13:46:09Z",
+      "side": 1,
+      "message": "It is not clear if this is to use COSE_Mac0 format to stay in compliance with the EAT standard or diverge. COSE certainly supports symmetric signing. I\u0027m pretty sure EAT will. I think it is required, but can\u0027t predict what the IETF WG will do.\n\nIf you use COSE_Mac0, then you will need at least some minimal CBOR encoding.\n\nI am interested in modify the open source t_cose to support COSE_Mac0 and symmetric signing (and verification).\n\nI have put some thought into what I plan to call the \"RS\" (rally-sport) version of QCBOR that would have a smaller code size, but allow the caller to generate bad CBOR if they called it wrong and would limit the data types in use. Use of non-preferred CBOR encoding can also reduce code size. CBOR was designed to be implemented with very little code for use cases that need such.",
+      "parentUuid": "52253e25_4e13c080",
       "range": {
         "startLine": 146,
         "startChar": 0,
