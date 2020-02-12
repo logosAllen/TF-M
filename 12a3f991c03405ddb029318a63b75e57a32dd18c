@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "f8692afa_b89cbfdc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-02-12T09:10:59Z",
+      "side": 1,
+      "message": "One commit should have a unique change ID, I think this line can be removed. And the ID would be good to generate by \"git commit\" itself.",
+      "revId": "12a3f991c03405ddb029318a63b75e57a32dd18c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "35bdb0d6_6d17e66e",
         "filename": "cmake/Common/CompilerDetermineASM.cmake",
         "patchSetId": 5
@@ -13,6 +30,30 @@
       "writtenOn": "2020-02-11T17:43:19Z",
       "side": 1,
       "message": "We shouldn\u0027t be changing just the copyright date - it should only change when there\u0027s some other change to the file.",
+      "range": {
+        "startLine": 2,
+        "startChar": 20,
+        "endLine": 2,
+        "endChar": 25
+      },
+      "revId": "12a3f991c03405ddb029318a63b75e57a32dd18c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75ad655e_bb9e74d2",
+        "filename": "cmake/Common/CompilerDetermineASM.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-02-12T09:10:59Z",
+      "side": 1,
+      "message": "Agree. I assume that you changed the file in the previous patch.\nIf that case, I would suggest updating that patch with these changes.",
+      "parentUuid": "35bdb0d6_6d17e66e",
       "range": {
         "startLine": 2,
         "startChar": 20,
