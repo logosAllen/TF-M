@@ -94,6 +94,30 @@
       "revId": "3b1763829dfd43416d09a1e2491347f519ce271e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "078a15d9_699a80e0",
+        "filename": "interface/include/os_wrapper/thread.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-02-12T10:10:33Z",
+      "side": 1,
+      "message": "This API is used to wake up a thread waiting for some events/flags, right?\nLet\u0027s see from API perspective, the \"handle\" is the handle of a thread.\nBut the EventGroup APIs does not take thread handle parameter.\nTo me it is not directly used to do as this wrapper API does.\nIt\u0027s worth to look at this: https://www.freertos.org/RTOS-task-notifications.html\nAlthough I haven\u0027t totally understood what\u0027s the relationship between the \"event groups\" it mentions and the \"event groups\" you referred to there.",
+      "parentUuid": "ed17c05c_5006e46f",
+      "range": {
+        "startLine": 68,
+        "startChar": 11,
+        "endLine": 68,
+        "endChar": 54
+      },
+      "revId": "3b1763829dfd43416d09a1e2491347f519ce271e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
