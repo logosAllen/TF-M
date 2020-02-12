@@ -57,6 +57,29 @@
       "revId": "5a7634f1ab8fbc0bf6e9a0652c6e9065c6cec97a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a5d7d95_7b012af8",
+        "filename": "platform/ext/target/cypress/psoc64/Device/Source/iar/psoc6_ns.icf",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-02-12T09:34:09Z",
+      "side": 1,
+      "message": "Keep consistent.",
+      "range": {
+        "startLine": 34,
+        "startChar": 26,
+        "endLine": 34,
+        "endChar": 27
+      },
+      "revId": "5a7634f1ab8fbc0bf6e9a0652c6e9065c6cec97a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
