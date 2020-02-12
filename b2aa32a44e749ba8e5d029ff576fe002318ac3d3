@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "9068a8ca_24aa4b0d",
+        "filename": "cmake/Common/CompilerIarArm842.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-02-12T17:57:45Z",
+      "side": 1,
+      "message": "My understanding is that the only platform currently supported with a Cortex-M4 is also the PSoC6, so I\u0027d expect the two to be added together (whether that\u0027s here or with the PSoC6 support doesn\u0027t really matter).",
+      "parentUuid": "d729c255_83e99bfd",
+      "range": {
+        "startLine": 28,
+        "startChar": 40,
+        "endLine": 28,
+        "endChar": 49
+      },
+      "revId": "b2aa32a44e749ba8e5d029ff576fe002318ac3d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "088ac49e_4b748eba",
         "filename": "docs/user_guides/tfm_build_instruction_IAR.rst",
         "patchSetId": 8
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "11ea2e38_724b37d3",
+        "filename": "docs/user_guides/tfm_build_instruction_IAR.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-02-12T17:57:45Z",
+      "side": 1,
+      "message": "Sure, but you\u0027re still adding it here, and making a legal copyright claim.",
+      "parentUuid": "ee994ee4_9b6035bc",
+      "range": {
+        "startLine": 192,
+        "startChar": 15,
+        "endLine": 192,
+        "endChar": 24
+      },
+      "revId": "b2aa32a44e749ba8e5d029ff576fe002318ac3d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a594bca_b4f45a99",
         "filename": "secure_fw/core/arch/tfm_arch_v8m_main.c",
         "patchSetId": 8
@@ -131,6 +179,30 @@
       "side": 1,
       "message": "At least ARMCLANG builds with \"-Werror,-Wunknown-pragmas\", causing the build to fail unless guarded by the #if",
       "parentUuid": "9a594bca_b4f45a99",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 23
+      },
+      "revId": "b2aa32a44e749ba8e5d029ff576fe002318ac3d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6f48388_bf440bbf",
+        "filename": "secure_fw/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-02-12T17:57:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "99767577_6ebec442",
       "range": {
         "startLine": 188,
         "startChar": 0,
