@@ -169,6 +169,30 @@
     },
     {
       "key": {
+        "uuid": "abb717ce_e48d7484",
+        "filename": "platform/ext/target/mps2/an521/armclang/startup_cmsdk_mps2_an521_s.s",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000061
+      },
+      "writtenOn": "2020-02-12T13:27:47Z",
+      "side": 1,
+      "message": "Macro substitution would be difficult in the assembly file atleast in current TFM framework.",
+      "parentUuid": "a9b1058c_5820106f",
+      "range": {
+        "startLine": 93,
+        "startChar": 24,
+        "endLine": 93,
+        "endChar": 50
+      },
+      "revId": "13a3838e7b307011cf4e23189a1aff27285e3d1c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f0f85247_fdabe8f6",
         "filename": "platform/ext/target/mps2/an521/target_cfg.c",
         "patchSetId": 2
