@@ -16,6 +16,24 @@
       "revId": "d9c5b6ad8ee262af8233b8b00a7aaf7d9bd4f1b2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a42e1534_33fa8585",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-12T18:24:05Z",
+      "side": 1,
+      "message": "Good point, this function should have something similar to destroy the key in case of failure to prevent resource leakage",
+      "parentUuid": "7cc2598a_d82bd9e2",
+      "revId": "d9c5b6ad8ee262af8233b8b00a7aaf7d9bd4f1b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
