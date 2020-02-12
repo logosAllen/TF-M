@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b927adbc_7f4505a8",
+        "filename": "platform/ext/target/mps2/an519/boot_hal.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-02-12T17:44:18Z",
+      "side": 1,
+      "message": "Looks like you intended to add a new region.h file to this review",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "cb83708869fa170db4c577c9a35d7f4756e14d51",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
