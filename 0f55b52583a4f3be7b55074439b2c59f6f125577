@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3980956c_a80f9ae1",
+        "filename": "test/CMakeLists.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-02-13T10:19:16Z",
+      "side": 1,
+      "message": "Those flags in secure_fw are dedicated for secure part.\nThese flags here enable the Non-secure side test cases.\nI\u0027d prefer to explicitly add the flags where they are required, other than adding them in top-level general config file (Besides, I even don\u0027t know if it will work)",
+      "parentUuid": "21524aee_f1eabaa4",
+      "range": {
+        "startLine": 137,
+        "startChar": 84,
+        "endLine": 137,
+        "endChar": 104
+      },
+      "revId": "0f55b52583a4f3be7b55074439b2c59f6f125577",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ed7d049e_f3175d19",
         "filename": "test/suites/multi_core/CMakeLists.inc",
         "patchSetId": 10
@@ -36,6 +60,30 @@
       "writtenOn": "2020-02-13T03:05:31Z",
       "side": 1,
       "message": "This file is already conditionally included.\nI don\u0027t think it\u0027s necessary to add this check.\nBecause the whole file content will be inside this \"if\" then why not let the includer decide whether to include it not.",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 23
+      },
+      "revId": "0f55b52583a4f3be7b55074439b2c59f6f125577",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b96c836_ab837074",
+        "filename": "test/suites/multi_core/CMakeLists.inc",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-02-13T10:19:16Z",
+      "side": 1,
+      "message": "Yes, indeed.",
+      "parentUuid": "ed7d049e_f3175d19",
       "range": {
         "startLine": 27,
         "startChar": 4,
