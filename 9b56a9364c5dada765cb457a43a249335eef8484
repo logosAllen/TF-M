@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "4cab10c5_10006557",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-02-13T10:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f48d1db_a83e565a",
+      "range": {
+        "startLine": 14,
+        "startChar": 17,
+        "endLine": 14,
+        "endChar": 18
+      },
+      "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "696a4b5f_14b4f46f",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -191,6 +215,24 @@
     },
     {
       "key": {
+        "uuid": "5c225df4_505039c3",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-02-13T10:21:39Z",
+      "side": 1,
+      "message": "Well, looked closely to https://cmake.org/cmake/help/v3.7/variable/CMAKE_CURRENT_BINARY_DIR.html?highlight\u003dcmake_current_binary_dir\nThe CMAKE_CURRENT_BINARY_DIR changes with the CMakeLists.txt processing.\nWhile here I need is the root of the build directory which is the CMAKE_CURRENT_BINARY_DIR while processing the root CMakeLists.txt.\nI added a BUILD_ROOT_DIR and let TfmManifest.cmake use it instead of originally use CMAKE_CURRENT_BINARY_DIR.",
+      "parentUuid": "a52788cf_bc844bca",
+      "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "afc447d6_3a695851",
         "filename": "CommonConfig.cmake",
         "patchSetId": 3
@@ -306,6 +348,54 @@
       "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebd9d7a5_4f724e84",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-02-13T10:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20327fc3_04a9a7ef",
+      "range": {
+        "startLine": 162,
+        "startChar": 17,
+        "endLine": 162,
+        "endChar": 24
+      },
+      "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1ad541d4_eb23dd51",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-02-13T10:21:39Z",
+      "side": 1,
+      "message": "Fixed by https://review.trustedfirmware.org/c/trusted-firmware-m/+/2731/4",
+      "parentUuid": "27f66aa5_58c591aa",
+      "range": {
+        "startLine": 162,
+        "startChar": 31,
+        "endLine": 162,
+        "endChar": 57
+      },
+      "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -633,6 +723,30 @@
       "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57052119_5b0ac207",
+        "filename": "TfmManifest.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-02-13T10:21:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01d8d2bb_6fcd3944",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 20
+      },
+      "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
