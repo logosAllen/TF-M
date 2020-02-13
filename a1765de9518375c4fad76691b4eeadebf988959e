@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ad3e25a_9915153f",
+        "filename": "secure_fw/core/ipc/tfm_thread.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-02-13T05:15:01Z",
+      "side": 1,
+      "message": "Please confirm if there are compile warning here: I am not sure \u0026 and uint32_t who has the higher priority. The stable way can be:\n\n((uint32_t)pfn) \u0026 (~1UL)",
+      "range": {
+        "startLine": 125,
+        "startChar": 34,
+        "endLine": 125,
+        "endChar": 35
+      },
+      "revId": "a1765de9518375c4fad76691b4eeadebf988959e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
