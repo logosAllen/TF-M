@@ -44,6 +44,8 @@ Getting the source-code
    For building with Armclang compiler version 6.10.0, please follow the note
    in :ref:`docs/user_guides/tfm_sw_requirement:External dependencies` section.
 
+   For IARARM builds, see notes below.
+
 Build steps for the AN521 target platform:
 ==========================================
 .. code-block:: bash
@@ -265,6 +267,7 @@ line arguments:
 
          - ``ARMCLANG``
          - ``GNUARM``
+         - ``IARARM``
    * - -DCMAKE_BUILD_TYPE=<build type>
      - Configures debugging support.
        The possible values are:
@@ -289,7 +292,45 @@ line arguments:
     Follow :doc:`secure boot <./tfm_secure_boot>` to build the binaries with or
     without BL2 bootloader.
 
-**************
+
+Notes for building with IARARM
+------------------------------
+
+    Currently the MUSCA_B1, MUSCA_S1 and SSE-200_AWS targets are not supported with IARARM,
+    due to lack of testing.
+
+    bash needs to be installed and used by cmake for the build steps.
+
+    cmake needs to be version 3.14 or newer.
+
+    The IAR CMSIS_5 RTX libraries in CMSIS_5 5.5.0 had a problem and has been updated in the current
+    5.7.0 developer branch. Check out this branch instead of 5.5.0. Commit e9674d5 is causing linking
+    issues however and it is recommended to drop that commit when building tf-m with the IAR toolchain.
+
+    git clone https://github.com/ARM-software/CMSIS_5.git
+    cd CMSIS_5
+    git rebase e9674d5c --onto e9674d5c^
+
+    This will be sorted out once tf-m upgrades to use CMSIS_5 5.7.0 (or later)
+
+    For all configurations and build options some of the QCBOR tests fail due to the tests not handling
+    double float NaN:s according to the Arm Runtime ABI. This should be sorted out in the future.
+
+    Some minor changes to the mbed-crypto pack is required to allow building TF-M with the
+    IAR tools. This will be sorted out once mbed-crypto pull request #375 is merged and tf-m upgrades
+    to >3.1.0
+
+    For mbed-crypto (CMakeLists.txt):
+
+ if(CMAKE_COMPILER_IS_IAR)
+-    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} --warn_about_c_style_casts --warnings_are_errors -Ohz")
++    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} --warn_about_c_style_casts")
++    set(CMAKE_C_FLAGS_RELEASE     "-Ohz")
++    set(CMAKE_C_FLAGS_DEBUG       "--debug -On")
++    set(CMAKE_C_FLAGS_CHECK       "--warnings_are_errors")
+ endif(CMAKE_COMPILER_IS_IAR)
+
+
 Configurations
 **************
 Configurations files under `configs` are TF-M provided configurations for building.
