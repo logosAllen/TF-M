@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00ae7025_d245c568",
+        "filename": "platform/ext/psoc64.cmake",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-02-13T03:12:56Z",
+      "side": 1,
+      "message": "I guess it should be conditionally enabled when REGRESSION is on.\nI know commonconfig will handle the check but...still it\u0027s good to have the information here that this will be only enabled when REGRESSION is ON.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 27
+      },
+      "revId": "670f27a93e9340d6e030e50f2bd350ba612a7afb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
