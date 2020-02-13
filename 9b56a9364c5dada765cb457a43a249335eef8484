@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "bc770935_44091d1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-02-13T04:33:49Z",
+      "side": 1,
+      "message": "Passing by note:\nHi Chris, there are some IDE user wants to do a direct integration of TFM, and they don\u0027t have the scripting functionality or our default scripting (python mostly) can not be integrated into the IDE - in this case, the quickest way is to provide pre-generated sources with some #ifdef switches in the big file and the IDE just need to deal with c sources and linker scripts only. This is not good for expansion especially for those who want to develop their own services. Will broadcast later to call for the IDE characteristics for scripting and if all IDE has no problem of calling python scripts we can remove the pre-generated files.",
+      "parentUuid": "c037fdcc_6b06b6a2",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 40
+      },
+      "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0aa5f7eb_73c2dbbb",
         "filename": "CMakeLists.txt",
         "patchSetId": 3
