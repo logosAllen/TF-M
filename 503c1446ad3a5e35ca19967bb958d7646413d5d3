@@ -22,6 +22,30 @@
       "revId": "503c1446ad3a5e35ca19967bb958d7646413d5d3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40339a27_7882179a",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-02-13T10:08:43Z",
+      "side": 1,
+      "message": "Multi-core tests bring up a secure partition. Although the secure partition is implemented under test folder, it should be included in secure_fw during building.\nWithout these compiling flag and linking flag, the partition won\u0027t be included in secure part.\nThus it is actually a bit funny that it is implemented under test but the building flags should be set under secure_fw",
+      "parentUuid": "5911e5a8_12099b39",
+      "range": {
+        "startLine": 314,
+        "startChar": 19,
+        "endLine": 314,
+        "endChar": 39
+      },
+      "revId": "503c1446ad3a5e35ca19967bb958d7646413d5d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
