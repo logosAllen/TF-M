@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d91198b_dc251284",
+        "filename": "secure_fw/core/arch/include/tfm_arch.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-02-13T10:27:16Z",
+      "side": 1,
+      "message": "Please add the necessary describe.\nThere is a tfm_arch_initialize_ctx_ext() function, please align with it.",
+      "range": {
+        "startLine": 103,
+        "startChar": 5,
+        "endLine": 103,
+        "endChar": 26
+      },
+      "revId": "af3b9e1b93374d44d0d0b79106e8a4ca864a767a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
