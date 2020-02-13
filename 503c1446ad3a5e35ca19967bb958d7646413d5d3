@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5911e5a8_12099b39",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-02-13T02:51:36Z",
+      "side": 1,
+      "message": "I saw you moved this line from CommonConfig to here.\nWho is supposed to use this definition?\nOnly secure_fw and its sub-directory?\nIf that\u0027s the case, that\u0027s fine.\nIf someone is not the secure_fw or its sub-directory will also use this definition, then they will not have it.",
+      "range": {
+        "startLine": 314,
+        "startChar": 19,
+        "endLine": 314,
+        "endChar": 39
+      },
+      "revId": "503c1446ad3a5e35ca19967bb958d7646413d5d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
