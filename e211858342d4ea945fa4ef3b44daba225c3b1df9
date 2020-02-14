@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9794893f_27a24137",
+        "filename": "docs/user_guides/tfm_build_instruction.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-02-14T13:44:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff9a9f21_28d4d031",
+      "range": {
+        "startLine": 31,
+        "startChar": 71,
+        "endLine": 31,
+        "endChar": 76
+      },
+      "revId": "e211858342d4ea945fa4ef3b44daba225c3b1df9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b422cd5_7735e622",
         "filename": "interface/include/psa/crypto_compat.h",
         "patchSetId": 4
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "71ec54a1_19f8a36d",
+        "filename": "interface/include/psa/crypto_compat.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-02-14T13:44:21Z",
+      "side": 1,
+      "message": "This is needed as mbedcrypto has moved to new API by TF-M still uses some old ones like psa_asymmetric_sign(). I also found some usages of deprecated macro like PSA_KEY_USAGE_SIGN.",
+      "parentUuid": "9b422cd5_7735e622",
+      "revId": "e211858342d4ea945fa4ef3b44daba225c3b1df9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eb18a754_9e7ab639",
         "filename": "interface/include/psa/crypto_platform.h",
         "patchSetId": 4
@@ -53,6 +95,30 @@
       "writtenOn": "2020-02-11T17:34:11Z",
       "side": 1,
       "message": "delete Mbed TLS reference",
+      "range": {
+        "startLine": 10,
+        "startChar": 35,
+        "endLine": 10,
+        "endChar": 44
+      },
+      "revId": "e211858342d4ea945fa4ef3b44daba225c3b1df9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28752573_18a4ce10",
+        "filename": "interface/include/psa/crypto_platform.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-02-14T13:44:21Z",
+      "side": 1,
+      "message": "This header is copied from MbedTLS. So I saw that this was deleted when the header is imported. I would think when header is imported we want to keep it as unchanged as possible ?",
+      "parentUuid": "eb18a754_9e7ab639",
       "range": {
         "startLine": 10,
         "startChar": 35,
@@ -111,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "1dfdfc97_0f7bcb7a",
+        "filename": "platform/ext/target/musca_b1/partition/region_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-02-14T13:44:21Z",
+      "side": 1,
+      "message": "Come to think of it, I haven\u0027t tested on other platforms. Do I just copy the same to all platforms ?",
+      "parentUuid": "faf9c6e2_0223a276",
+      "range": {
+        "startLine": 86,
+        "startChar": 36,
+        "endLine": 86,
+        "endChar": 43
+      },
+      "revId": "e211858342d4ea945fa4ef3b44daba225c3b1df9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d54bd6c5_2a8fc77c",
         "filename": "secure_fw/services/crypto/crypto_alloc.c",
         "patchSetId": 4
@@ -122,6 +212,30 @@
       "writtenOn": "2020-02-11T17:34:11Z",
       "side": 1,
       "message": "more than 80 chars",
+      "range": {
+        "startLine": 38,
+        "startChar": 80,
+        "endLine": 38,
+        "endChar": 90
+      },
+      "revId": "e211858342d4ea945fa4ef3b44daba225c3b1df9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fb35ef0_af20ddce",
+        "filename": "secure_fw/services/crypto/crypto_alloc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-02-14T13:44:21Z",
+      "side": 1,
+      "message": "How strongly we mandate the 80 char rule ? I could break the comment to the next line but it looks it a less elegant.",
+      "parentUuid": "d54bd6c5_2a8fc77c",
       "range": {
         "startLine": 38,
         "startChar": 80,
