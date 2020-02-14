@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -7,6 +7,8 @@
 
 #ifndef __SPM_DB_H__
 #define __SPM_DB_H__
+
+#include "spm_api.h"
 
 struct spm_partition_desc_t;
 struct spm_partition_db_t;
