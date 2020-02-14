@@ -5,115 +5,123 @@ Secure Partition Runtime Library
 :Authors: Ken Liu
 :Organization: Arm Limited
 :Contact: ken.liu@arm.com
-:Status: Accepted
+:Status: Detailed
 
-************
-Introduction
-************
-TF-M uses toolchain provided runtime library for a straight integration. This
-library works well under isolation level 1. After TF-M evolves, toolchain
-provided runtime library could not service well due to:
+**********
+Background
+**********
+TF-M used toolchain provided runtime library and supervisor call for PSA FF API
+to achieve a straight integration. This working model works well under isolation
+level 1 since there is no data isolation requirements. After TF-M evolves and
+more PSA RoT Service API get involved, this model could not serve well due to:
 
-- These libraries are not designed with security consideration
-- The implementation mechanism is out of TF-M's control
-- Involve unnecessary symbols into TF-M
+.. note::
+  - The high-level isolation requires isolating data but some library interfaces
+    have their own private data management mechanism.
+  - The toolchain libraries are designed without enough security consideration.
 
 A secure partition runtime library provided by TF-M needs to be available. TF-M
-could take the following advantages with this new library:
+could take these advantages with this new library:
 
-- Be evaluated or certificated on security topics
-- Each component's source code of TF-M is reachable
-- Save storage and runtime space for TF-M
+.. note::
+  - Be evaluated or certificated on security standards.
+  - Each component's source code of TF-M is reachable.
+  - Save storage and runtime space for TF-M.
 
 PSA Firmware Framework specification also describes the requirements of Secure
-Partition C runtime APIs.
+Partition C runtime API.
 
 This runtime library is named as 'Secure Partition Runtime Library', and the
 abbreviation is 'SPRTL'.
 
-******
-Design
-******
+****************
+Design Principal
+****************
 As the PSA Firmware Framework proposes the behaviour of the runtime library, the
 following requirements are mandatory for SPRTL implementation:
 
-- **CODE ONLY** - No read-write data could be introduced into runtime library
-  implementation.
-- **Thread safe** - All functions are designed with thread-safe consideration.
-  These APIs access caller stack and caller provided memory reference only.
-- **Isolation** - Runtime APIs are set as executable and read-only in high
-  isolation levels.
-- **Security first** - SPRTL is designed for security purpose and it may come
-  with performance loss.
+.. important::
+  - **CODE ONLY** - No read-write data could be introduced into runtime library
+    implementation.
+  - **Thread safe** - All functions are designed with thread-safe consideration.
+    These APIs access caller stack and caller provided memory reference only.
+  - **Isolation** - Runtime API are set as executable and read-only in high
+    isolation levels.
+  - **Security first** - SPRTL is designed for security purpose and it may come
+    with performance loss.
 
 API Catagories
 ==============
 Several known types of functions are included in SPRTL:
 
-- PSA Firmware Framework defined C runtime API
-- RoT Service API
-- [Future expansion] other secure API
+.. note::
+  - C runtime API.
+  - RoT Service API.
+  - PSA Client and Service API.
+  - [Future expansion] other secure API.
+
+The following section describes the first two API types and the design
+requirements.
 
 C Runtime API
 -------------
-PSA Firmware Framework proposes a full set of C Runtime. Besides the 'types' and
-'header files', the following APIs are necessary:
+PSA Firmware Framework also proposes a minor set of C Runtime API. The toolchain
+provided library can be used if the toolchain can show the design principal such
+as source code or design documents. The toolchain 'header' and 'types' can be
+reused to simplify the implementation.
 
-- memcmp()/memcpy()/memmove()/memset()
+These APIs can take the toolchain provided version, or implementing in case
+there are stronger audit requirements:
+
+.. note::
+  - 'memcpy()/memmove()/memset()'
+  - String API
+
+These APIs are proposed to be implemented with the security consideration
+mentioned in `Requirements`_:
+
+.. note::
+  - 'memcmp()'
+  - Other comparison API if referenced ('strcmp' e.g.).
 
 The following functions are optional, but if present, they must conform to
-additional **requirements**:
+additional `Requirements`_:
 
-- malloc()/free()/realloc()
-- assert()/printf()
+.. note::
+  - 'malloc()/free()/realloc()'
+  - 'assert()/printf()'
 
-**Requirements:**
+And these APIs are *nice to have* since they are quite a low layer and toolchain
+can provide the implementation with the best performance:
 
-If malloc/realloc/free are provided, they must obey additional requirements
-compared to the C standard: newly allocated memory must be initialized to
-ZERO, and freed memory must be wiped immediately in case the block contained
-sensitive data.
+.. note::
+  - Division and modulo - arithmetic operations.
+  - Other low layer or compiler specific API (such as 'va_list').
 
-Besides APIs mentioned in the upper list, at least below extra APIs are
-necessary:
+Besides API mentioned in the upper list, the runtime APIs listed below are the
+precondition for runtime APIs with private runtime context ('malloc' e.g.):
 
-- Division and modulo - arithmetic operations for linker after 'nostdlib'.
-- '__sprtmain' - generic partition entry.
-- String APIs - On demand string APIs like 'strstr'.
-
-Most of the APIs are straight and have no requirement of global data. Below APIs
-have special requirements on design:
-
-- 'printf', which needs to access privileged STDIO driver.
-- Heap APIs, which need caller to provide extra implied parameters for instance.
-- The comparison APIs ('memcmp' e.g.), they should not return immediately when
-  the fault case is detected. The implementation should execute in linear time
-  based on input to avoid execution timing side channel attack.
-
-The pointer validation needs to be considerate. In general, at least a
-'non-NULL' checking is mandatory. A detected invalid pointer leads to a
-psa_panic().
-
-The implementation detail of these APIs are introduced in the `Implementation`_
-chapters.
+.. note::
+  - '__sprtmain()' - partition entry runtime wrapper.
 
 RoT Service API
 ---------------
 The description of RoT Service API in PSA FF:
 
-- Arm recommends that the RoT Service developer also defines an RoT Service API
+.. note::
+  Arm recommends that the RoT Service developer also defines an RoT Service API
   and implementation to encapsulate the use of the IPC protocol, and improve the
   usability of the service for client firmware.
 
-Part of the RoT Service APIs have proposed specifications, such as PSA
+Part of the RoT Service API have proposed specifications, such as PSA
 Cryptography API, PSA Storage API, and PSA Attestation API. It is suggested that
-the service provider create documents of RoT Service APIs.
+the service provider create documents of RoT Service API.
 
 The RoT Service API has a large amount and it is the main part of SPRTL. This
 chapter describes the general implementation of the RoT Service API and the
 reason for putting them into SPRTL.
 
-In general, a client needs to call PSA Client APIs to access a secure service
+In general, a client needs to call PSA Client API to access a secure service
 in the following sequence:
 
 .. code-block:: c
@@ -134,7 +142,7 @@ in the following sequence:
     return TO_CALLER_STATUS(status);
   }
 
-This API encapsulates call of PSA Client APIs, can be named as a generic API for
+This API encapsulates call of PSA Client API, can be named as a generic API for
 clients call. It is not applicable to link this API to each Secure Partition
 statically to fulfil isolation requirements because of the limited storage size.
 The ideal solution is to put it inside SPRTL and share it to all Secure
@@ -146,30 +154,66 @@ Partitions. This would simplify the caller logic into this:
     /* do something */
   }
 
-This is the simplest case of encapsulating PSA Client APIs. There are RoT
-Service APIs working under context-based manner, in this case, the encapsulating
+This is the simplest case of encapsulating PSA Client API. There are RoT
+Service API working under context-based manner, in this case, the encapsulating
 can be changed a bit to keep a connection handle in API context data structure.
 This context data structure type is defined in RoT Service headers and the
 instance is allocated by API caller since API implementation does not have
 private data.
 
 .. note::
-
-  - Even the RoT Service APIs are provided in SPRTL for all clients, the SPM
+  - Even the RoT Service API are provided in SPRTL for all clients, the SPM
     performs the access check eventually and decides if the access to service
     can be processed.
-  - For those RoT Service APIs only get called by a specific client, they can be
+  - For those RoT Service API only get called by a specific client, they can be
     implemented inside the caller client, instead of putting it into SPRTL.
 
-The implementation of RoT Service APIs must follow the requirements at the start
-of `Design`_ chapter.
+Requirements
+------------
+If ``malloc/realloc/free`` are provided, they must obey additional requirements
+compared to the C standard: newly allocated memory must be initialized to
+ZERO, and freed memory must be wiped immediately in case the block contained
+sensitive data.
+
+The comparison API ('memcmp' e.g.), they should not return immediately when the
+fault case is detected. The implementation should execute in linear time based
+on input to avoid execution timing side channel attack.
+
+The pointer validation needs to be considerate. In general, at least a
+'non-NULL' checking is mandatory. A detected invalid pointer leads to a
+``psa_panic()``.
 
 Privileged Access Supporting
 ============================
-Due to specified APIs (printf, e.g.) need to access privileged resources, TF-M
+Due to specified API (printf, e.g.) need to access privileged resources, TF-M
 Core needs to provide interface for the resources accessing. The permission
 checking must happen in Core interface while caller is calling these interface
 for privileged accessing.
+
+Secure Partition Scratch Area
+=============================
+For the API needs partition specific private data, there needs to be a way to
+pass the partition specific data into the API. Use C language preprocessor may
+work, but it leads to risks for those function declaration in headers who
+applies preprocessor already. And use runtime tricks still can not work due to
+these potential limitations:
+
+.. note::
+  - Can not use the aligned mask on a stack address to get stack bottom where
+    the private data pointer stands.
+  - Can not get special register such as 'PSPLIMIT' to retrieve the private data
+    pointer while execution is unprivileged.
+  - Furthermore, some system does not have more special-purpose register.
+
+A system provided scratch area is the premise of implementing API needs implied
+private data (such as 'malloc'). The requirements of implementing such an area:
+
+.. important::
+  - This area can be ``READ`` by the running Secure Partition. Recommend
+    ``READ-ONLY`` accessing.
+  - The private data switching is done by TF-M SPM.
+
+With these requirements, the impiled parameter can be retrieved by SPRTL easily.
 
 Tooling Support on Partition Entry
 ==================================
@@ -190,7 +234,10 @@ defined as '__sprtmain':
 
 .. code-block:: c
 
-    void __sprtmain(struct sprt_meta_t *m) {
+    void __sprtmain(void)
+    {
+      /* Get current SP private data from scratch area */
+      struct sprt_meta_t *m = (struct sprt_meta_t *m)tfm_sprt_scratch_data;
 
       /* Potential heap init - check later chapter */
       if (m->heap_size) {
@@ -223,10 +270,9 @@ partition manifest:
   }
 
 Tooling would do manipulation to tell SPM the partition entry as '__sprtmain',
-and pass partition metadata as a parameter to let '__sprtmain' handle necessary
-initialization. Finally, the partition entry point gets called and run, tooling
-helps on the decoupling of SPM and SPRTL implementation. The pseudo code of a
-tooling result:
+and TF-M SPM would switch the activated metadata into the scratch area. Finally,
+the partition entry point gets called and run, tooling helps on the decoupling
+of SPM and SPRTL implementation. The pseudo code of a tooling result:
 
 .. code-block:: c
 
@@ -244,9 +290,8 @@ tooling result:
     },
   }
 
-**************
 Implementation
-**************
+==============
 The SPRTL C Runtime sources are put under:
 '$TFM_ROOT/secure_fw/lib/sprt/'
 
@@ -257,11 +302,11 @@ The output of this folder is a static library named as 'libtfmsprt.a'. The code
 of 'libtfmsprt.a' is put into a dedicated section so that a hardware protected
 region can be applied to contain it.
 
-The Rot service APIs are put under service interface folder. These APIs are
+The Rot service API are put under service interface folder. These APIs are
 marked with the same section attribute where 'libtfmsprt.a' is put.
 
 Privileged Accessing API - 'printf'
-===================================
+-----------------------------------
 'printf' needs to access privileged STDIO driver. TF-M core needs to provide an
 interface for this. To be simple, below requirements are defined for 'printf':
 
@@ -271,79 +316,29 @@ interface for this. To be simple, below requirements are defined for 'printf':
   string.
 - Flush string outputting due to: a) buffer full b) function ends.
 
+The interface for this API can be a device driver service. The 'STDIO device
+driver' is an ideal name for this service.
+
 Function with Implied Parameters Passing
-========================================
+----------------------------------------
 Take 'malloc' as an example. There is only one parameter for 'malloc' in
 the prototype. Heap management code is put in the SPRTL for sharing with caller
 partitions. The heap instance belongs to each partition, which means this
 instance needs to be passed into the heap management code as a parameter. For
 allocation API in heap management, it needs two parameters - 'size' and
 'instance', while for 'malloc' caller it needs a 'malloc' with one parameter
-'size' only. This indicates the parameter 'instance' needs to be passed into
-heap management code stealthily. A transform prototype needs to be defined for
-'malloc' to fulfil below requirements:
-
-- Provide one parameter prototype for the caller in a partition.
-- Get heap instance as extra parameter implicitly.
-
-This could be done with tooling's help to provide a partition unique global
-variable as the implied parameter usage. The following pseudo-code shows the
-definition of a tooling generated partition unique global variable:
+'size' only. As mentioned in the upper chapter, this instance can be retrieved
+from the Secure Partition scratch area. The implementation can be:
 
 .. code-block:: c
 
-  /* Let's take partition name as 'misc' */
-  /* This global is defined based on partition name 'misc' */
-  #define PARTITION_INSTANCE  sp_misc_instance;
-
-And described in `Tooling Support on Partition Entry`_ section, the instance
-needs to be pass into '__sprtmain' as a parameter. After '__sprtmain'
-initialized the heap, this instance could be passed to 'malloc' with below
-prototype definition:
-
-.. code-block:: c
-
-  /* memory.h */
-  #define PICK_ARG_1(type1, arg1, ...) arg1
-  #define PICK_ARG_2(type1, arg1, type2, arg2, ...) arg2
-  #define TYPE_ARG_1(type1, arg1) type1 arg1
-  #define TYPE_ARG_2(type1, arg1, type2, arg2) type1 arg1, type2 arg2
-
-  #define IMPLIED_PROTO_DEFINE_1(fn_rettype, fn_name, ...) \
-          fn_rettype fn_name(TYPE_ARG_1(__VA_ARGS__)) \
-          {\
-              return _##fn_name##_impl(PICK_ARG_1(__VA_ARGS__), \
-                                       (void*)&PARTITION_INSTANCE); \
-          }
-
-  #define IMPLIED_PROTO_DEFINE_2(fn_rettype, fn_name, ...) \
-          fn_rettype fn_name(TYPE_ARG_2(__VA_ARGS__)) \
-          {\
-              return _##fn_name##_impl(PICK_ARG_1(__VA_ARGS__), \
-              PICK_ARG_2(__VA_ARGS__), (void*)&PARTITION_INSTANCE); \
-          }
-
-  IMPLIED_PROTO_DEFINE_1(void*, malloc, size_t, sz);
-  IMPLIED_PROTO_DEFINE_2(void*, realloc, void *, ptr, size_t, sz);
-
-  /* memory.c */
-  void *_malloc_impl(size_t sz, void *p_inst)
+  void *malloc(size_t sz)
   {
-    /* ... */
+      struct sprt_meta_t *m = (struct sprt_meta_t *m)tfm_sprt_scratch_data;
+
+      return tfm_sprt_alloc(m->heap_instance, sz);
   }
-
-  void *_realloc_impl(void *ptr, size_t sz, void *p_inst)
-  {
-    /* ... */
-  }
-
-*Parameter of function 'free' holds 'instance' inside pointer information, so
-'free' does not need implied parameter passing.*
-
-The 'PARTITION_INSTANCE' musted be defined for implied parameter function
-calling. A warning should be poped if 'PARTITION_INSTANCE' is not given while
-compiling a secure partition.
 
 --------------
 
-*Copyright (c) 2019, Arm Limited. All rights reserved.*
+*Copyright (c) 2019-2020, Arm Limited. All rights reserved.*
