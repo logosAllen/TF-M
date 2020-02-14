@@ -24,7 +24,7 @@
  */
 
 /*!@{*/
-psa_status_t tfm_crypto_asymmetric_sign(psa_invec in_vec[],
+psa_status_t tfm_crypto_sign_hash(psa_invec in_vec[],
                                         size_t in_len,
                                         psa_outvec out_vec[],
                                         size_t out_len)
@@ -53,12 +53,12 @@ psa_status_t tfm_crypto_asymmetric_sign(psa_invec in_vec[],
         return status;
     }
 
-    return psa_asymmetric_sign(handle, alg, hash, hash_length,
+    return psa_sign_hash(handle, alg, hash, hash_length,
                                signature, signature_size, &(out_vec[0].len));
 #endif /* TFM_CRYPTO_ASYMMETRIC_MODULE_DISABLED */
 }
 
-psa_status_t tfm_crypto_asymmetric_verify(psa_invec in_vec[],
+psa_status_t tfm_crypto_verify_hash(psa_invec in_vec[],
                                           size_t in_len,
                                           psa_outvec out_vec[],
                                           size_t out_len)
@@ -87,7 +87,7 @@ psa_status_t tfm_crypto_asymmetric_verify(psa_invec in_vec[],
         return status;
     }
 
-    return psa_asymmetric_verify(handle, alg, hash, hash_length,
+    return psa_verify_hash(handle, alg, hash, hash_length,
                                  signature, signature_length);
 #endif /* TFM_CRYPTO_ASYMMETRIC_MODULE_DISABLED */
 }
