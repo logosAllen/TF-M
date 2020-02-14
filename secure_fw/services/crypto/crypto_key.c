@@ -33,74 +33,6 @@ static struct tfm_crypto_handle_owner_s
                                  handle_owner[TFM_CRYPTO_MAX_KEY_HANDLES] = {0};
 #endif
 
-/**
- * \brief Open a handle to the hardware unique key (HUK).
- *
- * \note As persistent keys are not yet supported by TF-M Crypto, this function
- *       allocates an empty volatile key to get a valid key handle.
- *
- * \param[in]  lifetime  The lifetime of the key
- * \param[out] handle    On success, a handle to the HUK
- *
- * \return Return values as described in \ref psa_status_t
- */
-#ifndef TFM_CRYPTO_KEY_MODULE_DISABLED
-static psa_status_t tfm_crypto_open_huk(psa_key_lifetime_t lifetime,
-                                        psa_key_handle_t *key_handle)
-{
-#if 0
-    psa_status_t status = 0;
-    int32_t partition_id;
-    uint32_t i;
-    psa_key_policy_t huk_policy = PSA_KEY_POLICY_INIT;
-
-    /* The HUK has a persistent lifetime */
-    if (lifetime != PSA_KEY_LIFETIME_PERSISTENT) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
-
-    for (i = 0; i < TFM_CRYPTO_MAX_KEY_HANDLES; i++) {
-        if (handle_owner[i].in_use == TFM_CRYPTO_NOT_IN_USE) {
-            break;
-        }
-    }
-
-    if (i == TFM_CRYPTO_MAX_KEY_HANDLES) {
-        return PSA_ERROR_INSUFFICIENT_MEMORY;
-    }
-
-    status = tfm_crypto_get_caller_id(&partition_id);
-    if (status != PSA_SUCCESS) {
-        return status;
-    }
-
-    /* Allocate a transient key to get a valid key handle */
-    status = psa_open_key(PSA_KEY_LIFETIME_PERSISTENT, key_handle);
-    if (status != PSA_SUCCESS) {
-        return status;
-    }
-
-    /* The HUK can only be used to derive other keys */
-    huk_policy.usage = PSA_KEY_USAGE_DERIVE;
-    huk_policy.alg = TFM_CRYPTO_ALG_HUK_DERIVATION;
-    status = psa_set_key_policy(*key_handle, &huk_policy);
-    if (status != PSA_SUCCESS) {
-        return status;
-    }
-
-    /* Import zero data to the HUK handle to prevent further modification */
-    status = psa_import_key(*key_handle, PSA_KEY_TYPE_RAW_DATA, NULL, 0);
-
-    if (status == PSA_SUCCESS) {
-        handle_owner[i].owner = partition_id;
-        handle_owner[i].handle = *key_handle;
-        handle_owner[i].in_use = TFM_CRYPTO_IN_USE;
-    }
-#endif
-    return PSA_ERROR_NOT_SUPPORTED;
-}
-#endif /* TFM_CRYPTO_KEY_MODULE_DISABLED */
-
 /*!
  * \defgroup public Public functions
  *
@@ -238,17 +170,7 @@ psa_status_t tfm_crypto_open_key(psa_invec in_vec[],
         return PSA_ERROR_CONNECTION_REFUSED;
     }
 
-    psa_key_id_t id = *((psa_key_id_t *)in_vec[1].base);
-    psa_key_handle_t *key_handle = out_vec[0].base;
-
-    /* FIXME: Persistent key APIs are not supported in general, so use a
-     * specific implementation to open a handle to the HUK.
-     */
-    if (id == TFM_CRYPTO_KEY_ID_HUK) {
-        return tfm_crypto_open_huk(PSA_KEY_LIFETIME_PERSISTENT, key_handle);
-    } else {
-        return PSA_ERROR_NOT_SUPPORTED;
-    }
+    return PSA_ERROR_NOT_SUPPORTED;
 #endif /* TFM_CRYPTO_KEY_MODULE_DISABLED */
 }
 

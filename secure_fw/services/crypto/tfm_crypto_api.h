@@ -191,8 +191,8 @@ psa_status_t tfm_crypto_operation_lookup(enum tfm_crypto_operation_type type,
     X(tfm_crypto_aead_finish)                 \
     X(tfm_crypto_aead_verify)                 \
     X(tfm_crypto_aead_abort)                  \
-    X(tfm_crypto_asymmetric_sign)             \
-    X(tfm_crypto_asymmetric_verify)           \
+    X(tfm_crypto_sign_hash)                   \
+    X(tfm_crypto_verify_hash)                 \
     X(tfm_crypto_asymmetric_encrypt)          \
     X(tfm_crypto_asymmetric_decrypt)          \
     X(tfm_crypto_key_derivation_setup)        \
