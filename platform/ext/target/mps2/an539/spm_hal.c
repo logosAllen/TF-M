@@ -52,7 +52,7 @@ enum tfm_plat_err_t tfm_spm_hal_init_isolation_hw(void)
     return TFM_PLAT_ERR_SUCCESS;
 }
 
-void tfm_spm_hal_configure_default_isolation(
+enum tfm_plat_err_t tfm_spm_hal_configure_default_isolation(
                   uint32_t partition_idx,
                   const struct tfm_spm_partition_platform_data_t *platform_data)
 {
@@ -70,6 +70,7 @@ void tfm_spm_hal_configure_default_isolation(
             }
         }
     }
+    return TFM_PLAT_ERR_SUCCESS;
 }
 
 #if TFM_LVL != 1
