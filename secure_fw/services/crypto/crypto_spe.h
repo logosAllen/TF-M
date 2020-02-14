@@ -112,10 +112,10 @@
         PSA_FUNCTION_NAME(psa_mac_verify_finish)
 #define psa_mac_abort \
         PSA_FUNCTION_NAME(psa_mac_abort)
-#define psa_asymmetric_sign \
-        PSA_FUNCTION_NAME(psa_asymmetric_sign)
-#define psa_asymmetric_verify \
-        PSA_FUNCTION_NAME(psa_asymmetric_verify)
+#define psa_sign_hash \
+        PSA_FUNCTION_NAME(psa_sign_hash)
+#define psa_verify_hash \
+        PSA_FUNCTION_NAME(psa_verify_hash)
 #define psa_asymmetric_encrypt \
         PSA_FUNCTION_NAME(psa_asymmetric_encrypt)
 #define psa_asymmetric_decrypt \
