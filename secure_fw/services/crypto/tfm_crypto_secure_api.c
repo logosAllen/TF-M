@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -1251,12 +1251,24 @@ psa_status_t psa_asymmetric_sign(psa_key_handle_t handle,
                                  size_t signature_size,
                                  size_t *signature_length)
 {
+    return psa_sign_hash(handle, alg, hash, hash_length, signature, signature_size, signature_length);
+}
+
+__attribute__((section("SFN")))
+psa_status_t psa_sign_hash(psa_key_handle_t handle,
+                           psa_algorithm_t alg,
+                           const uint8_t *hash,
+                           size_t hash_length,
+                           uint8_t *signature,
+                           size_t signature_size,
+                           size_t *signature_length)
+{
 #ifdef TFM_CRYPTO_ASYMMETRIC_MODULE_DISABLED
     return PSA_ERROR_NOT_SUPPORTED;
 #else
     psa_status_t status;
     struct tfm_crypto_pack_iovec iov = {
-        .sfn_id = TFM_CRYPTO_ASYMMETRIC_SIGN_SID,
+        .sfn_id = TFM_CRYPTO_SIGN_HASH_SID,
         .key_handle = handle,
         .alg = alg,
     };
@@ -1272,9 +1284,8 @@ psa_status_t psa_asymmetric_sign(psa_key_handle_t handle,
 #ifdef TFM_PSA_API
     PSA_CONNECT(TFM_CRYPTO);
 #endif
-
-    status = API_DISPATCH(tfm_crypto_asymmetric_sign,
-                          TFM_CRYPTO_ASYMMETRIC_SIGN);
+    status = API_DISPATCH(tfm_crypto_sign_hash,
+                          TFM_CRYPTO_SIGN_HASH);
 
     *signature_length = out_vec[0].len;
 
@@ -1294,12 +1305,23 @@ psa_status_t psa_asymmetric_verify(psa_key_handle_t handle,
                                    const uint8_t *signature,
                                    size_t signature_length)
 {
+    return psa_verify_hash(handle, alg, hash, hash_length, signature, signature_length);
+}
+
+__attribute__((section("SFN")))
+psa_status_t psa_verify_hash(psa_key_handle_t handle,
+                             psa_algorithm_t alg,
+                             const uint8_t *hash,
+                             size_t hash_length,
+                             const uint8_t *signature,
+                             size_t signature_length)
+{
 #ifdef TFM_CRYPTO_ASYMMETRIC_MODULE_DISABLED
     return PSA_ERROR_NOT_SUPPORTED;
 #else
     psa_status_t status;
     struct tfm_crypto_pack_iovec iov = {
-        .sfn_id = TFM_CRYPTO_ASYMMETRIC_VERIFY_SID,
+        .sfn_id = TFM_CRYPTO_VERIFY_HASH_SID,
         .key_handle = handle,
         .alg = alg
     };
@@ -1314,8 +1336,8 @@ psa_status_t psa_asymmetric_verify(psa_key_handle_t handle,
     PSA_CONNECT(TFM_CRYPTO);
 #endif
 
-    status = API_DISPATCH_NO_OUTVEC(tfm_crypto_asymmetric_verify,
-                                    TFM_CRYPTO_ASYMMETRIC_VERIFY);
+    status = API_DISPATCH_NO_OUTVEC(tfm_crypto_verify_hash,
+                                    TFM_CRYPTO_VERIFY_HASH);
 #ifdef TFM_PSA_API
     PSA_CLOSE();
 #endif

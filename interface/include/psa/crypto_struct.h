@@ -29,22 +29,20 @@ extern "C" {
 
 /*
  * Note that the below structures are different from the decalrations in
- * mbed-crypto. This is because TF-M maintains 'front-end' and 'back-end' 
- * versions of this header. In the front-end version, exported to NS 
- * clients in interface/include/psa, a crypto operation is defined as an 
- * opaque handle to a context in the Crypto service. The back-end 
- * version, directly included from the mbed-crypto repo by the Crypto 
+ * mbed-crypto. This is because TF-M maintains 'front-end' and 'back-end'
+ * versions of this header. In the front-end version, exported to NS
+ * clients in interface/include/psa, a crypto operation is defined as an
+ * opaque handle to a context in the Crypto service. The back-end
+ * version, directly included from the mbed-crypto repo by the Crypto
  * service, contains the full definition of the operation structs.
  *
- * One of the functions of the Crypto service is to allocate the back-end 
- * operation contexts in its own partition memory (in crypto_alloc.c), 
- * and then do the mapping between front-end operation handles passed by 
- * NS clients and the corresponding back-end operation contexts. The 
+ * One of the functions of the Crypto service is to allocate the back-end
+ * operation contexts in its own partition memory (in crypto_alloc.c),
+ * and then do the mapping between front-end operation handles passed by
+ * NS clients and the corresponding back-end operation contexts. The
  * advantage of doing it this way is that internal mbed-crypto state is never
  * exposed to the NS client.
  */
-
-
 
 struct psa_hash_operation_s
 {
