@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b31a1cb1_549f68f7",
+        "filename": "platform/ext/target/mps2/an521/target_cfg.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-02-17T09:35:00Z",
+      "side": 1,
+      "message": "Please replace to /* */ for all comments where using \"//\"",
+      "range": {
+        "startLine": 139,
+        "startChar": 33,
+        "endLine": 139,
+        "endChar": 35
+      },
+      "revId": "482a0e753abc77e649f63a30fb68fe79c44f550c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb0d2c58_a7a44606",
+        "filename": "platform/ext/target/mps2/an521/tfm_peripherals_def.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-02-17T09:35:00Z",
+      "side": 1,
+      "message": "Now, we can remap it to the real handler. So I suggest we can name it as a more common name, like FF_TEST_UART_IRQ_Handler?",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 27
+      },
+      "revId": "482a0e753abc77e649f63a30fb68fe79c44f550c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
