@@ -251,6 +251,24 @@
     },
     {
       "key": {
+        "uuid": "47592df7_f4050d63",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-02-17T02:09:58Z",
+      "side": 1,
+      "message": "Ah, sorry, CMAKE_BINARY_DIR is the right one.\nMy bad.",
+      "parentUuid": "7965a7ad_5cfe193a",
+      "revId": "9b56a9364c5dada765cb457a43a249335eef8484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afc447d6_3a695851",
         "filename": "CommonConfig.cmake",
         "patchSetId": 3
