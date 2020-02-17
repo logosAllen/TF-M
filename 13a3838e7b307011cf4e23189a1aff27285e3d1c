@@ -241,6 +241,30 @@
     },
     {
       "key": {
+        "uuid": "0bbf078a_ea166806",
+        "filename": "platform/ext/target/mps2/an521/armclang/startup_cmsdk_mps2_an521_s.s",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-02-17T13:11:24Z",
+      "side": 1,
+      "message": "The problem is that different platform implementations might have different name for this interrupt (or it might not exist at all).\nSo if it is enough if the test can run on an MPS2 AN521 target, it is OK to craft the source attribute in the manifest so that non name changes are necessary.",
+      "parentUuid": "cc219247_b3f5749d",
+      "range": {
+        "startLine": 93,
+        "startChar": 24,
+        "endLine": 93,
+        "endChar": 50
+      },
+      "revId": "13a3838e7b307011cf4e23189a1aff27285e3d1c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0f85247_fdabe8f6",
         "filename": "platform/ext/target/mps2/an521/target_cfg.c",
         "patchSetId": 2
