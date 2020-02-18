@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad46a449_ed4ce2b7",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-18T16:04:44Z",
+      "side": 1,
+      "message": "protected",
+      "range": {
+        "startLine": 34,
+        "startChar": 22,
+        "endLine": 34,
+        "endChar": 30
+      },
+      "revId": "a84a6975ffb4a22e03407686521229a19c146d19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f911612_82f576fe",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-18T16:04:44Z",
+      "side": 1,
+      "message": "Spec:\n\"Removes previously stored data and any associated metadata, including rollback protection data.\"",
+      "range": {
+        "startLine": 152,
+        "startChar": 3,
+        "endLine": 152,
+        "endChar": 42
+      },
+      "revId": "a84a6975ffb4a22e03407686521229a19c146d19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e2eebd5_b4d15441",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-18T16:04:44Z",
+      "side": 1,
+      "message": "because the",
+      "range": {
+        "startLine": 195,
+        "startChar": 63,
+        "endLine": 195,
+        "endChar": 64
+      },
+      "revId": "a84a6975ffb4a22e03407686521229a19c146d19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a82e557_d6e2063a",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-18T16:04:44Z",
+      "side": 1,
+      "message": "because",
+      "range": {
+        "startLine": 198,
+        "startChar": 63,
+        "endLine": 198,
+        "endChar": 64
+      },
+      "revId": "a84a6975ffb4a22e03407686521229a19c146d19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28e7cee5_42f93ec9",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-18T16:04:44Z",
+      "side": 1,
+      "message": "stray text shouldn\u0027t be here",
+      "range": {
+        "startLine": 201,
+        "startChar": 43,
+        "endLine": 201,
+        "endChar": 74
+      },
+      "revId": "a84a6975ffb4a22e03407686521229a19c146d19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a932b82_f54ebfa1",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-18T16:04:44Z",
+      "side": 1,
+      "message": "missing PSA_ERROR_GENERIC_ERROR and PSA_ERROR_ALREADY_EXISTS",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 3
+      },
+      "revId": "a84a6975ffb4a22e03407686521229a19c146d19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e126302c_31c88065",
+        "filename": "interface/include/psa/protected_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-18T16:04:44Z",
+      "side": 1,
+      "message": "should be\n\\return A bitmask ...",
+      "range": {
+        "startLine": 263,
+        "startChar": 3,
+        "endLine": 263,
+        "endChar": 49
+      },
+      "revId": "a84a6975ffb4a22e03407686521229a19c146d19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
