@@ -46,6 +46,437 @@
       "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5115e867_d828651f",
+        "filename": "interface/src/tfm_sst_func_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-18T18:14:26Z",
+      "side": 1,
+      "message": "INVALID_ARGUMENT",
+      "range": {
+        "startLine": 59,
+        "startChar": 25,
+        "endLine": 59,
+        "endChar": 38
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f0b889f_3fd4ce49",
+        "filename": "interface/src/tfm_sst_ipc_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-18T18:14:26Z",
+      "side": 1,
+      "message": "INVALID_ARGUMENT",
+      "range": {
+        "startLine": 70,
+        "startChar": 25,
+        "endLine": 70,
+        "endChar": 38
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76f801cb_9e8281a8",
+        "filename": "secure_fw/services/secure_storage/sst_object_system.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-18T18:14:26Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 177,
+        "startChar": 35,
+        "endLine": 177,
+        "endChar": 36
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8109125c_a8de0465",
+        "filename": "secure_fw/services/secure_storage/sst_object_system.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-18T18:14:26Z",
+      "side": 1,
+      "message": "pointer should be adjacent to variable name",
+      "range": {
+        "startLine": 54,
+        "startChar": 35,
+        "endLine": 54,
+        "endChar": 36
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12a743ca_f4236e14",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-18T18:14:26Z",
+      "side": 1,
+      "message": "double space",
+      "range": {
+        "startLine": 226,
+        "startChar": 9,
+        "endLine": 226,
+        "endChar": 11
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27dd91f3_fe25eab9",
+        "filename": "secure_fw/services/secure_storage/sst_object_table.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-18T18:14:26Z",
+      "side": 1,
+      "message": "alignment is off for these parameters",
+      "range": {
+        "startLine": 237,
+        "startChar": 38,
+        "endLine": 240,
+        "endChar": 52
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccdf8581_d07c9983",
+        "filename": "secure_fw/services/secure_storage/tfm_protected_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-18T18:14:26Z",
+      "side": 1,
+      "message": "It can wait for another patch now, but internal partition APIs should use size_t for data sizes too now",
+      "range": {
+        "startLine": 104,
+        "startChar": 25,
+        "endLine": 104,
+        "endChar": 33
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e12f600_8ab00d6f",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-18T18:14:26Z",
+      "side": 1,
+      "message": "double semicolon",
+      "range": {
+        "startLine": 344,
+        "startChar": 46,
+        "endLine": 344,
+        "endChar": 47
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6412509_ac7a160b",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_secure_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-18T18:14:26Z",
+      "side": 1,
+      "message": "missing the `if (p_data_length \u003d\u003d NULL)` check that is present in NS api implementations",
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb38314c_d9272e63",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_secure_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-18T18:14:26Z",
+      "side": 1,
+      "message": "no need to return early",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 5
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4800579f_b327c4c3",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_secure_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-18T18:14:26Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 5
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea60e8e3_0de8e4e3",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_secure_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-18T18:14:26Z",
+      "side": 1,
+      "message": "why is this needed?",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 5
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "459fcd62_376c648c",
+        "filename": "test/framework/test_framework_helpers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-18T18:14:26Z",
+      "side": 1,
+      "message": "this function is unused, let\u0027s delete it rather than bloat it with more error strings",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 50
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a51995ee_864b99e8",
+        "filename": "test/suites/sst/non_secure/psa_ps_ns_interface_testsuite.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1657,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-18T18:14:26Z",
+      "side": 1,
+      "message": "tab",
+      "range": {
+        "startLine": 1657,
+        "startChar": 0,
+        "endLine": 1657,
+        "endChar": 1
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a105d58_e2ec7152",
+        "filename": "test/suites/sst/secure/sst_rollback_protection_testsuite.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-18T18:14:26Z",
+      "side": 1,
+      "message": "formatting is weird, makes this look like one parameter",
+      "range": {
+        "startLine": 195,
+        "startChar": 47,
+        "endLine": 197,
+        "endChar": 64
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b3c343c_4e1eb144",
+        "filename": "test/suites/sst/secure/sst_rollback_protection_testsuite.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-18T18:14:26Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 361,
+        "startChar": 47,
+        "endLine": 363,
+        "endChar": 64
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7011779f_524a55e5",
+        "filename": "test/suites/sst/secure/sst_rollback_protection_testsuite.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-18T18:14:26Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 432,
+        "startChar": 47,
+        "endLine": 434,
+        "endChar": 64
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32c8cd76_4be4be3d",
+        "filename": "test/suites/sst/secure/sst_rollback_protection_testsuite.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-18T18:14:26Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 508,
+        "startChar": 47,
+        "endLine": 510,
+        "endChar": 64
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef51de49_a0faf604",
+        "filename": "test/suites/sst/secure/sst_rollback_protection_testsuite.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-18T18:14:26Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 587,
+        "startChar": 47,
+        "endLine": 589,
+        "endChar": 64
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
