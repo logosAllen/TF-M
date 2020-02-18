@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "6ae70e17_a4b08d0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-02-18T19:35:28Z",
+      "side": 1,
+      "message": "This suggests that at least some of these changes should instead be updates to other patches - you should always be pushing patchsets based on the latest tf-m codebase.",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 28
+      },
+      "revId": "0e2e00ab3570bcb7f713ca050722f8719dc4516d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eefea5aa_e6c95285",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-02-18T19:35:28Z",
+      "side": 1,
+      "message": "This never belongs in a commit message - you have to update copyright notices when you change the file. You can\u0027t update copyright notices and make no other changes.",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 61
+      },
+      "revId": "0e2e00ab3570bcb7f713ca050722f8719dc4516d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "40c4307c_d0413c80",
         "filename": "secure_fw/core/ipc/include/tfm_pools.h",
         "patchSetId": 13
