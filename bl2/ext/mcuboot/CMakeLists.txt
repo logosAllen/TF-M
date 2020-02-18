@@ -128,6 +128,12 @@ embedded_target_include_directories(TARGET ${PROJECT_NAME} PATH ${TFM_ROOT_DIR}/
 embedded_target_include_directories(TARGET ${PROJECT_NAME} PATH ${TFM_ROOT_DIR}/bl2/ext/mcuboot/include ABSOLUTE APPEND)
 embedded_target_include_directories(TARGET ${PROJECT_NAME} PATH ${MCUBOOT_DIR}/bootutil/include ABSOLUTE APPEND)
 embedded_target_include_directories(TARGET ${PROJECT_NAME} PATH ${MBEDCRYPTO_INSTALL_DIR}/include ABSOLUTE APPEND)
+embedded_target_include_directories(TARGET ${PROJECT_NAME} PATH ${CMAKE_CURRENT_BINARY_DIR} ABSOLUTE APPEND)
+
+configure_file("${CMAKE_CURRENT_LIST_DIR}/include/mcuboot_config/mcuboot_config.h.in"
+								"${CMAKE_CURRENT_BINARY_DIR}/mcuboot_config/mcuboot_config.h"
+								@ONLY)
+
 
 #Define linker file
 if(NOT DEFINED BL2_LINKER_CONFIG)
@@ -183,52 +189,25 @@ message("- MCUBOOT_SIGNATURE_TYPE: '${MCUBOOT_SIGNATURE_TYPE}'.")
 message("- MCUBOOT_HW_KEY: '${MCUBOOT_HW_KEY}'.")
 message("- MCUBOOT_LOG_LEVEL: '${MCUBOOT_LOG_LEVEL}'.")
 
-#Set macro definitions for the project.
-target_compile_definitions(${PROJECT_NAME} PRIVATE
-							MCUBOOT_VALIDATE_PRIMARY_SLOT
-							MCUBOOT_USE_FLASH_AREA_GET_SECTORS
-							MBEDTLS_CONFIG_FILE="${MBEDTLS_CONFIG_FILE}"
-							MCUBOOT_TARGET_CONFIG="flash_layout.h")
+target_compile_definitions(${PROJECT_NAME} PRIVATE MBEDTLS_CONFIG_FILE="${MBEDTLS_CONFIG_FILE}")
 
-if (MCUBOOT_REPO STREQUAL "UPSTREAM")
-	target_compile_definitions(${PROJECT_NAME} PRIVATE MCUBOOT_USE_UPSTREAM)
-endif()
-
-if (MCUBOOT_SIGNATURE_TYPE STREQUAL "RSA-3072")
-	target_compile_definitions(${PROJECT_NAME} PRIVATE MCUBOOT_SIGN_RSA MCUBOOT_SIGN_RSA_LEN=3072)
-elseif(MCUBOOT_SIGNATURE_TYPE STREQUAL "RSA-2048")
-	target_compile_definitions(${PROJECT_NAME} PRIVATE MCUBOOT_SIGN_RSA MCUBOOT_SIGN_RSA_LEN=2048)
-else()
+if (NOT MCUBOOT_SIGNATURE_TYPE STREQUAL "RSA-3072" AND NOT MCUBOOT_SIGNATURE_TYPE STREQUAL "RSA-2048")
 	message(FATAL_ERROR "${MCUBOOT_SIGNATURE_TYPE} is not supported as firmware signing algorithm")
 endif()
 
-if (${MCUBOOT_UPGRADE_STRATEGY} STREQUAL "OVERWRITE_ONLY")
-	target_compile_definitions(${PROJECT_NAME} PRIVATE MCUBOOT_OVERWRITE_ONLY)
-elseif (${MCUBOOT_UPGRADE_STRATEGY} STREQUAL "NO_SWAP")
-	target_compile_definitions(${PROJECT_NAME} PRIVATE MCUBOOT_NO_SWAP)
-elseif (${MCUBOOT_UPGRADE_STRATEGY} STREQUAL "RAM_LOADING")
-	target_compile_definitions(${PROJECT_NAME} PRIVATE MCUBOOT_RAM_LOADING)
-elseif (${MCUBOOT_UPGRADE_STRATEGY} STREQUAL "SWAP")
-	#No compile definition needs to be specified for this upgrade strategy
-else()
+
+if (NOT ${MCUBOOT_UPGRADE_STRATEGY} STREQUAL "OVERWRITE_ONLY"
+	AND NOT ${MCUBOOT_UPGRADE_STRATEGY} STREQUAL "NO_SWAP"
+	AND NOT ${MCUBOOT_UPGRADE_STRATEGY} STREQUAL "RAM_LOADING"
+	AND NOT ${MCUBOOT_UPGRADE_STRATEGY} STREQUAL "SWAP")
 	get_property(_upgrade_strategies CACHE MCUBOOT_UPGRADE_STRATEGY PROPERTY STRINGS)
 	message(FATAL_ERROR "ERROR: MCUBoot supports the ${_upgrade_strategies} upgrade strategies only.")
 endif()
 
-if (MCUBOOT_HW_KEY)
-	target_compile_definitions(${PROJECT_NAME} PRIVATE MCUBOOT_HW_KEY)
-endif()
-
 if (ATTEST_BOOT_INTERFACE STREQUAL "INDIVIDUAL_CLAIMS")
-	target_compile_definitions(${PROJECT_NAME} PRIVATE MCUBOOT_INDIVIDUAL_CLAIMS)
 	message(WARNING "ATTEST_BOOT_INTERFACE was set to ${ATTEST_BOOT_INTERFACE}. This configuration is "
 			"deprecated and this feature will probably be removed from MCUBoot in the future.")
 endif()
-
-#Configure log level for MCUBoot.
-get_property(_log_levels CACHE MCUBOOT_LOG_LEVEL PROPERTY STRINGS)
-list(FIND _log_levels ${MCUBOOT_LOG_LEVEL} LOG_LEVEL_ID)
-target_compile_definitions(${PROJECT_NAME} PRIVATE MCUBOOT_LOG_LEVEL=${LOG_LEVEL_ID})
 
 #Set install location. Keep original value to avoid overriding command line settings.
 if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)

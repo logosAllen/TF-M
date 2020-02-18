@@ -21,7 +21,7 @@
  * Original code taken from mcuboot project at:
  * https://github.com/JuulLabs-OSS/mcuboot
  * Git SHA of the original version: ac55554059147fff718015be9f4bd3108123f50a
- * Modifications are Copyright (c) 2018-2019 Arm Limited.
+ * Modifications are Copyright (c) 2018-2020 Arm Limited.
  */
 
 #include <assert.h>
@@ -34,6 +34,8 @@
 #include "bootutil/sha256.h"
 #include "bootutil/sign_key.h"
 #include "security_cnt.h"
+
+#include "mcuboot_config/mcuboot_config.h"
 
 #if defined(MCUBOOT_SIGN_RSA)
 #include "mbedtls/rsa.h"

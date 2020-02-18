@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2018 Open Source Foundries Limited
- * Copyright (c) 2019 Arm Limited
+ * Copyright (c) 2019-2020 Arm Limited
  *
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -29,11 +29,29 @@ extern "C" {
  */
 #ifndef __BOOTSIM__
 
-/*
- * In TF-M most of the configuration flags (e.g. signature type,
- * upgrade mode ...) are handled by the CMake-based buildsystem and
- * added to the compiler command lines.
- */
+
+#define MCUBOOT_REPO "@MCUBOOT_REPO@"
+#define MCUBOOT_UPGRADE_STRATEGY "@MCUBOOT_UPGRADE_STRATEGY@"
+#define MCUBOOT_SIGNATURE_TYPE "@MCUBOOT_SIGNATURE_TYPE@"
+#cmakedefine MCUBOOT_HW_KEY
+
+#define MCUBOOT_VALIDATE_PRIMARY_SLOT
+#define MCUBOOT_USE_FLASH_AREA_GET_SECTORS
+#define MCUBOOT_TARGET_CONFIG "flash_layout.h"
+
+#cmakedefine MCUBOOT_USE_UPSTREAM
+
+#cmakedefine MCUBOOT_SIGN_RSA
+#cmakedefine MCUBOOT_SIGN_RSA_LEN @MCUBOOT_SIGN_RSA_LEN@
+
+#define MCUBOOT_LOG_LEVEL @LOG_LEVEL_ID@
+
+#cmakedefine MCUBOOT_OVERWRITE_ONLY
+#cmakedefine MCUBOOT_NO_SWAP
+#cmakedefine MCUBOOT_RAM_LOADING
+
+#cmakedefine MCUBOOT_INDIVIDUAL_CLAIMS
+
 
 /*
  * Cryptographic settings
