@@ -22,6 +22,30 @@
       "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a00b4586_6c9f702a",
+        "filename": "interface/src/tfm_sst_func_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-02-18T15:56:21Z",
+      "side": 1,
+      "message": "You are correct that this is the Linux format. \n\nThis is intended as it is a code-hint comment not aimed to get included in the Doxygen documentation, which is a valid use-case. Doxygen comments are meant to capture API call information, parameters and return types.",
+      "parentUuid": "1080d6c4_672b673a",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 11
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
