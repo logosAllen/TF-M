@@ -7,7 +7,6 @@
 
 #include "tfm_arch.h"
 #include "tfm_core_utils.h"
-#include "tfm_core_topology.h"
 
 /* Macros to pick linker symbols and allow to form the partition data base */
 #define REGION(a, b, c) a##b##c
@@ -69,5 +68,5 @@ void tfm_arch_init(void)
                                                $$ZI$$Base));
 
     tfm_arch_prioritize_secure_exception();
-    tfm_core_topology_set_pendsv_priority();
+    tfm_arch_set_pendsv_priority();
 }
