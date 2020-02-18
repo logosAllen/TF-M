@@ -37,7 +37,7 @@ uint32_t tfm_core_svc_handler(uint32_t *svc_args, uint32_t exc_return)
     switch (svc_number) {
     case TFM_SVC_HANDLER_MODE:
         tfm_arch_clear_fp_status();
-        exc_return = tfm_spm_init();
+        exc_return = tfm_spm_ipc_init();
         break;
     case TFM_SVC_GET_BOOT_DATA:
         tfm_core_get_boot_data_handler(svc_args);
