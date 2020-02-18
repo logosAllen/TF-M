@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1080d6c4_672b673a",
+        "filename": "interface/src/tfm_sst_func_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-02-18T15:45:37Z",
+      "side": 1,
+      "message": "A question, I think:\n/* \n * Line start\n */\nis for linux style multiline comments. and:\n/** xxxx\n *\n */\nis for doxygen purpose.\n\nNot sure the source of this format?\n\nThis is not a serious problem and I can ignore it, just want to make sure if there is some implied background for this format.",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 11
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
