@@ -5,8 +5,6 @@
  *
  */
 
-#include "spm_db.h"
-#include "tfm_core_topology.h"
 #include "tfm_internal.h"
 #include "tfm_irq_list.h"
 #include "tfm_nspm.h"
@@ -35,8 +33,6 @@ __asm("  .global __ARM_use_no_argv\n");
 #error Only TFM_LVL 1 is supported for library model!
 #endif
 #endif
-
-REGION_DECLARE(Image$$, ARM_LIB_STACK_MSP,  $$ZI$$Base);
 
 static int32_t tfm_core_init(void)
 {
@@ -123,24 +119,18 @@ static int32_t tfm_core_set_secure_exception_priorities(void)
 {
     enum tfm_plat_err_t plat_err = TFM_PLAT_ERR_SYSTEM_ERR;
 
-    tfm_arch_prioritize_secure_exception();
-
     /* Explicitly set Secure SVC priority to highest */
     plat_err = tfm_spm_hal_set_secure_irq_priority(SVCall_IRQn, 0);
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
         return TFM_ERROR_GENERIC;
     }
 
-    tfm_core_topology_set_pendsv_priority();
-
     return TFM_SUCCESS;
 }
 
 int main(void)
 {
-    /* set Main Stack Pointer limit */
-    tfm_arch_set_msplim((uint32_t)&REGION_NAME(Image$$, ARM_LIB_STACK_MSP,
-                                               $$ZI$$Base));
+    tfm_arch_init();
 
     if (tfm_core_init() != TFM_SUCCESS) {
         tfm_core_panic();
@@ -161,12 +151,6 @@ int main(void)
 
 #ifndef TFM_PSA_API
     tfm_spm_partition_set_state(TFM_SP_CORE_ID, SPM_PARTITION_STATE_RUNNING);
-
-    REGION_DECLARE(Image$$, ARM_LIB_STACK, $$ZI$$Base)[];
-    uint32_t psp_stack_bottom =
-                      (uint32_t)REGION_NAME(Image$$, ARM_LIB_STACK, $$ZI$$Base);
-
-    tfm_arch_set_psplim(psp_stack_bottom);
 
     if (tfm_spm_partition_init() != SPM_ERR_OK) {
         /* Certain systems might refuse to boot altogether if partitions fail
