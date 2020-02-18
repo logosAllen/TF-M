@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1fa2a7c_8b03a903",
+        "filename": "secure_fw/services/secure_storage/crypto/sst_crypto_interface.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-02-18T11:57:52Z",
+      "side": 1,
+      "message": "This will cause issues with the new version of PSA crypto APIs.",
+      "range": {
+        "startLine": 44,
+        "startChar": 13,
+        "endLine": 44,
+        "endChar": 29
+      },
+      "revId": "63f795ee09cc12adb94b809d1644523843acb0f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
