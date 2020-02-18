@@ -318,4 +318,11 @@ void tfm_spm_hal_get_ns_access_attr(const void *p, size_t s,
 
 #endif /*TFM_MULTI_CORE_TOPOLOGY*/
 
+/**
+ * \brief Platform peripherals and devices initialization.
+ *
+ * \return  TFM_PLAT_ERR_SUCCESS if the initialization succeeds
+*/
+int32_t tfm_platform_init(void);
+
 #endif /* __TFM_SPM_HAL_H__ */
