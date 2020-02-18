@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4577be5_fa1ada06",
+        "filename": "secure_fw/spm/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-18T08:58:44Z",
+      "side": 1,
+      "message": "please check all the header files you add, seems that some of the header files are not needed.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 19
+      },
+      "revId": "9a2dd2360680a6ac33ca4bd4ba255491b6acc60f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43740947_94c5883d",
+        "filename": "secure_fw/spm/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1592,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-18T08:58:44Z",
+      "side": 1,
+      "message": "tfm_spm_init now is a handler function, need to move into the block of functions for handler mode.",
+      "range": {
+        "startLine": 1592,
+        "startChar": 0,
+        "endLine": 1592,
+        "endChar": 27
+      },
+      "revId": "9a2dd2360680a6ac33ca4bd4ba255491b6acc60f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
