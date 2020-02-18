@@ -231,6 +231,13 @@ uint32_t tfm_spm_partition_get_privileged_mode(uint32_t partition_flags);
  */
 void tfm_spm_request_handler(const struct tfm_state_context_t *svc_ctx);
 
+/**
+ * \brief Initialize SPM
+ *
+ * \return Error code \ref spm_err_t
+ */
+enum spm_err_t tfm_spm_init(void);
+
 /*********************** library definitions ***********************/
 
 #ifndef TFM_PSA_API
@@ -691,7 +698,7 @@ void tfm_pendsv_do_schedule(struct tfm_arch_ctx_t *p_actx);
  *                             faults would panic the execution and never
  *                             returned.
  */
-uint32_t tfm_spm_init(void);
+uint32_t tfm_spm_ipc_init(void);
 
 
 /*

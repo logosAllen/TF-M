@@ -20,6 +20,8 @@
 #include "spm_api.h"
 #include "spm_db.h"
 #include "region_defs.h"
+#include "tfm_internal.h"
+#include "log/tfm_log.h"
 
 #define EXC_RETURN_SECURE_FUNCTION 0xFFFFFFFD
 #define EXC_RETURN_SECURE_HANDLER  0xFFFFFFF1
@@ -898,11 +900,12 @@ void tfm_core_memory_permission_check_handler(uint32_t *svc_args)
 
 /* This SVC handler is called if veneer is running in thread mode */
 uint32_t tfm_core_partition_request_svc_handler(
-        const struct tfm_state_context_t *svc_ctx, uint32_t excReturn)
+        uint32_t *svc_args, uint32_t lr)
 {
     struct tfm_sfn_req_s *desc_ptr;
+    struct tfm_state_context_t *svc_ctx = (struct tfm_state_context_t *)svc_args;
 
-    if (!(excReturn & EXC_RETURN_STACK_PROCESS)) {
+    if (!(lr & EXC_RETURN_STACK_PROCESS)) {
         /* Service request SVC called with MSP active.
          * Either invalid configuration for Thread mode or SVC called
          * from Handler mode, which is not supported.
@@ -914,7 +917,7 @@ uint32_t tfm_core_partition_request_svc_handler(
 
     desc_ptr = (struct tfm_sfn_req_s *)svc_ctx->r0;
 
-    if (tfm_core_sfn_request_handler(desc_ptr, excReturn) != TFM_SUCCESS) {
+    if (tfm_core_sfn_request_handler(desc_ptr, lr) != TFM_SUCCESS) {
         tfm_secure_api_error_handler();
     }
 
@@ -1383,4 +1386,34 @@ void tfm_spm_partition_cleanup_context(uint32_t partition_idx)
         partition->runtime_data.iovec_args.out_vec[i].len = 0;
     }
     partition->runtime_data.orig_outvec = 0;
+}
+
+enum spm_err_t tfm_spm_init(void)
+{
+    if (tfm_spm_db_init() != SPM_ERR_OK) {
+        return SPM_ERR_INVALID_CONFIG;
+    }
+
+    tfm_spm_partition_set_state(TFM_SP_CORE_ID, SPM_PARTITION_STATE_RUNNING);
+
+    if (tfm_spm_partition_init() != SPM_ERR_OK) {
+        /* Certain systems might refuse to boot altogether if partitions fail
+         * to initialize. This is a placeholder for such an error handler
+         */
+    }
+
+    /* We close the TFM_SP_CORE_ID partition, because its only purpose is
+     * to be able to pass the state checks for the tests started from secure.
+     */
+    tfm_spm_partition_set_state(TFM_SP_CORE_ID, SPM_PARTITION_STATE_CLOSED);
+    tfm_spm_partition_set_state(TFM_SP_NON_SECURE_ID,
+                                SPM_PARTITION_STATE_RUNNING);
+
+#ifdef TFM_CORE_DEBUG
+    /* Jumps to non-secure code */
+    LOG_MSG("\033[1;34mJumping to non-secure code...\033[0m\r\n");
+#endif
+    jump_to_ns_code();
+
+    return SPM_ERR_OK;
 }
