@@ -133,25 +133,12 @@ int main(void)
     LOG_MSG("\033[1;34mBooting TFM v%d.%d %s\033[0m\r\n",
             VERSION_MAJOR, VERSION_MINOR, VERSION_STRING);
 
-    if (tfm_spm_db_init() != SPM_ERR_OK) {
-        tfm_core_panic();
-    }
-
 #ifdef CONFIG_TFM_ENABLE_MEMORY_PROTECT
     if (tfm_spm_hal_setup_isolation_hw() != TFM_PLAT_ERR_SUCCESS) {
         tfm_core_panic();
     }
 #endif /* CONFIG_TFM_ENABLE_MEMORY_PROTECT */
 
-#ifndef TFM_PSA_API
-    tfm_spm_partition_set_state(TFM_SP_CORE_ID, SPM_PARTITION_STATE_RUNNING);
-
-    if (tfm_spm_partition_init() != SPM_ERR_OK) {
-        /* Certain systems might refuse to boot altogether if partitions fail
-         * to initialize. This is a placeholder for such an error handler
-         */
-    }
-
     /*
      * Prioritise secure exceptions to avoid NS being able to pre-empt
      * secure SVC or SecureFault. Do it before PSA API initialization.
@@ -160,29 +147,7 @@ int main(void)
         tfm_core_panic();
     }
 
-    /* We close the TFM_SP_CORE_ID partition, because its only purpose is
-     * to be able to pass the state checks for the tests started from secure.
-     */
-    tfm_spm_partition_set_state(TFM_SP_CORE_ID, SPM_PARTITION_STATE_CLOSED);
-    tfm_spm_partition_set_state(TFM_SP_NON_SECURE_ID,
-                                SPM_PARTITION_STATE_RUNNING);
-
-#ifdef TFM_CORE_DEBUG
-    /* Jumps to non-secure code */
-    LOG_MSG("\033[1;34mJumping to non-secure code...\033[0m\r\n");
-#endif
-
-    jump_to_ns_code();
-#else /* !defined(TFM_PSA_API) */
-    /*
-     * Prioritise secure exceptions to avoid NS being able to pre-empt
-     * secure SVC or SecureFault. Do it before PSA API initialization.
-     */
-    if (tfm_core_set_secure_exception_priorities() != TFM_SUCCESS) {
+    if (tfm_spm_init() != SPM_ERR_OK) {
         tfm_core_panic();
     }
-
-    /* Move to handler mode for further SPM initialization. */
-    tfm_core_handler_mode();
-#endif /* !defined(TFM_PSA_API) */
 }
