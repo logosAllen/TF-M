@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68c5ea12_acba61c2",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-19T12:05:52Z",
+      "side": 1,
+      "message": "Why is this line required for these partitions, but not other TF-M partitions?",
+      "range": {
+        "startLine": 272,
+        "startChar": 2,
+        "endLine": 272,
+        "endChar": 86
+      },
+      "revId": "d090d971067e395d5f83b97430de9930c581e583",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
