@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "70164ee5_f94d746b",
+        "filename": "platform/ext/target/mps2/an521/target_cfg.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000061
+      },
+      "writtenOn": "2020-02-19T14:45:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50765e64_11b8040b",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "482a0e753abc77e649f63a30fb68fe79c44f550c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b31a1cb1_549f68f7",
         "filename": "platform/ext/target/mps2/an521/target_cfg.c",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "482a0e753abc77e649f63a30fb68fe79c44f550c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4c53c45_376a4724",
+        "filename": "platform/ext/target/mps2/an521/target_cfg.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000061
+      },
+      "writtenOn": "2020-02-19T14:45:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b31a1cb1_549f68f7",
+      "range": {
+        "startLine": 139,
+        "startChar": 33,
+        "endLine": 139,
+        "endChar": 35
+      },
+      "revId": "482a0e753abc77e649f63a30fb68fe79c44f550c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9379270b_0073f7b9",
+        "filename": "platform/ext/target/mps2/an521/target_cfg.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000061
+      },
+      "writtenOn": "2020-02-19T14:45:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d67397f4_37674c8b",
+      "range": {
+        "startLine": 143,
+        "startChar": 3,
+        "endLine": 146,
+        "endChar": 28
+      },
+      "revId": "482a0e753abc77e649f63a30fb68fe79c44f550c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72e92645_6916b3ab",
         "filename": "platform/ext/target/mps2/an521/target_cfg.c",
         "patchSetId": 8
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "cf9a8cc8_f22cc863",
+        "filename": "platform/ext/target/mps2/an521/target_cfg.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000061
+      },
+      "writtenOn": "2020-02-19T14:45:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72e92645_6916b3ab",
+      "range": {
+        "startLine": 152,
+        "startChar": 36,
+        "endLine": 152,
+        "endChar": 74
+      },
+      "revId": "482a0e753abc77e649f63a30fb68fe79c44f550c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7389aee0_70d717aa",
         "filename": "platform/ext/target/mps2/an521/target_cfg.c",
         "patchSetId": 8
@@ -105,6 +201,30 @@
       "writtenOn": "2020-02-17T13:11:24Z",
       "side": 1,
       "message": "This should be done from the secure service using the HAL APIs",
+      "range": {
+        "startLine": 302,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 6
+      },
+      "revId": "482a0e753abc77e649f63a30fb68fe79c44f550c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d74a211_880c5347",
+        "filename": "platform/ext/target/mps2/an521/target_cfg.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000061
+      },
+      "writtenOn": "2020-02-19T14:45:51Z",
+      "side": 1,
+      "message": "Calling platform specific APIs from the secure partition may not be ideal. And it is under discussion that SPM should enable the required IRQ lines as part of the partition setup or not.  \nUtil that is concluded, I think, we need to have this change.",
+      "parentUuid": "7389aee0_70d717aa",
       "range": {
         "startLine": 302,
         "startChar": 0,
