@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51fe0822_d5630d5c",
+        "filename": "interface/include/psa/lifecycle.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-02-19T06:59:00Z",
+      "side": 1,
+      "message": "if the return value stands for something related with state, it should be described as \u0027state\u0027 here, not \u0027version\u0027.",
+      "range": {
+        "startLine": 31,
+        "startChar": 34,
+        "endLine": 31,
+        "endChar": 41
+      },
+      "revId": "cd85e3e26251ece3deec13d1cbf152dcbcf705d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
