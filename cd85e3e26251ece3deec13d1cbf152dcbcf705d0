@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ace20cbe_31fbf6c4",
+        "filename": "interface/include/psa/lifecycle.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-02-19T08:17:54Z",
+      "side": 1,
+      "message": "Good catch, it seems the PSA FF 1.0 document made a mistake here too.",
+      "parentUuid": "51fe0822_d5630d5c",
+      "range": {
+        "startLine": 31,
+        "startChar": 34,
+        "endLine": 31,
+        "endChar": 41
+      },
+      "revId": "cd85e3e26251ece3deec13d1cbf152dcbcf705d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "09a0f34c_16c4225a",
         "filename": "secure_fw/core/tfm_lifecycle.c",
         "patchSetId": 1
