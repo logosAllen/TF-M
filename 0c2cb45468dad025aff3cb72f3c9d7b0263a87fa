@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5230805d_16054b0d",
+        "filename": "interface/src/tfm_sst_func_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-02-19T11:22:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5115e867_d828651f",
+      "range": {
+        "startLine": 59,
+        "startChar": 25,
+        "endLine": 59,
+        "endChar": 38
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f0b889f_3fd4ce49",
         "filename": "interface/src/tfm_sst_ipc_api.c",
         "patchSetId": 2
@@ -118,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "e3ef7545_c2e8884f",
+        "filename": "secure_fw/services/secure_storage/sst_object_system.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-02-19T11:22:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76f801cb_9e8281a8",
+      "range": {
+        "startLine": 177,
+        "startChar": 35,
+        "endLine": 177,
+        "endChar": 36
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8109125c_a8de0465",
         "filename": "secure_fw/services/secure_storage/sst_object_system.h",
         "patchSetId": 2
@@ -138,6 +186,30 @@
       "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59933131_01a7a224",
+        "filename": "secure_fw/services/secure_storage/sst_object_system.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-02-19T11:22:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8109125c_a8de0465",
+      "range": {
+        "startLine": 54,
+        "startChar": 35,
+        "endLine": 54,
+        "endChar": 36
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -233,6 +305,30 @@
     },
     {
       "key": {
+        "uuid": "9216238d_711ae8ee",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-02-19T11:22:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e12f600_8ab00d6f",
+      "range": {
+        "startLine": 344,
+        "startChar": 46,
+        "endLine": 344,
+        "endChar": 47
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6412509_ac7a160b",
         "filename": "secure_fw/services/secure_storage/tfm_sst_secure_api.c",
         "patchSetId": 2
@@ -247,6 +343,24 @@
       "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fc17c8f_483f12fa",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_secure_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-02-19T11:22:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6412509_ac7a160b",
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -273,6 +387,30 @@
     },
     {
       "key": {
+        "uuid": "1981dbda_86d88c4d",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_secure_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-02-19T11:22:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb38314c_d9272e63",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 5
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4800579f_b327c4c3",
         "filename": "secure_fw/services/secure_storage/tfm_sst_secure_api.c",
         "patchSetId": 2
@@ -296,6 +434,30 @@
     },
     {
       "key": {
+        "uuid": "9d992f07_3383ef0c",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_secure_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-02-19T11:22:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4800579f_b327c4c3",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 5
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea60e8e3_0de8e4e3",
         "filename": "secure_fw/services/secure_storage/tfm_sst_secure_api.c",
         "patchSetId": 2
@@ -307,6 +469,30 @@
       "writtenOn": "2020-02-18T18:14:26Z",
       "side": 1,
       "message": "why is this needed?",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 5
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "817c675c_5b049a57",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_secure_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-02-19T11:22:40Z",
+      "side": 1,
+      "message": "That is described in the same section in psa_ps_set psa_its_set. TF-M core can return this error code during a secure violation, and it needs to be appropriately translated to a PSA_ERROR",
+      "parentUuid": "ea60e8e3_0de8e4e3",
       "range": {
         "startLine": 185,
         "startChar": 0,
@@ -342,6 +528,30 @@
     },
     {
       "key": {
+        "uuid": "81d8c16c_71ee5977",
+        "filename": "test/framework/test_framework_helpers.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-02-19T11:22:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "459fcd62_376c648c",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 50
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a51995ee_864b99e8",
         "filename": "test/suites/sst/non_secure/psa_ps_ns_interface_testsuite.c",
         "patchSetId": 2
@@ -362,6 +572,30 @@
       "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eb2f85c_b34e2337",
+        "filename": "test/suites/sst/non_secure/psa_ps_ns_interface_testsuite.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1657,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-02-19T11:22:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a51995ee_864b99e8",
+      "range": {
+        "startLine": 1657,
+        "startChar": 0,
+        "endLine": 1657,
+        "endChar": 1
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -388,6 +622,30 @@
     },
     {
       "key": {
+        "uuid": "7b672ee8_12d81921",
+        "filename": "test/suites/sst/secure/sst_rollback_protection_testsuite.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-02-19T11:22:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a105d58_e2ec7152",
+      "range": {
+        "startLine": 195,
+        "startChar": 47,
+        "endLine": 197,
+        "endChar": 64
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b3c343c_4e1eb144",
         "filename": "test/suites/sst/secure/sst_rollback_protection_testsuite.c",
         "patchSetId": 2
@@ -408,6 +666,30 @@
       "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19b4fd2c_b55268c8",
+        "filename": "test/suites/sst/secure/sst_rollback_protection_testsuite.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-02-19T11:22:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b3c343c_4e1eb144",
+      "range": {
+        "startLine": 361,
+        "startChar": 47,
+        "endLine": 363,
+        "endChar": 64
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -434,6 +716,30 @@
     },
     {
       "key": {
+        "uuid": "a4648639_1f184c3b",
+        "filename": "test/suites/sst/secure/sst_rollback_protection_testsuite.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-02-19T11:22:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7011779f_524a55e5",
+      "range": {
+        "startLine": 432,
+        "startChar": 47,
+        "endLine": 434,
+        "endChar": 64
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32c8cd76_4be4be3d",
         "filename": "test/suites/sst/secure/sst_rollback_protection_testsuite.c",
         "patchSetId": 2
@@ -457,6 +763,30 @@
     },
     {
       "key": {
+        "uuid": "79fc0ed2_242c3da1",
+        "filename": "test/suites/sst/secure/sst_rollback_protection_testsuite.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-02-19T11:22:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32c8cd76_4be4be3d",
+      "range": {
+        "startLine": 508,
+        "startChar": 47,
+        "endLine": 510,
+        "endChar": 64
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef51de49_a0faf604",
         "filename": "test/suites/sst/secure/sst_rollback_protection_testsuite.c",
         "patchSetId": 2
@@ -477,6 +807,30 @@
       "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1708e17_b071cd75",
+        "filename": "test/suites/sst/secure/sst_rollback_protection_testsuite.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-02-19T11:22:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef51de49_a0faf604",
+      "range": {
+        "startLine": 587,
+        "startChar": 47,
+        "endLine": 589,
+        "endChar": 64
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
