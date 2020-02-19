@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c743ff03_37c585cb",
+        "filename": "test/suites/sst/secure/psa_ps_s_interface_testsuite.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-19T13:32:27Z",
+      "side": 1,
+      "message": "this needs to be a valid pointer",
+      "range": {
+        "startLine": 669,
+        "startChar": 46,
+        "endLine": 669,
+        "endChar": 50
+      },
+      "revId": "f02be4b15032b0b4912faa613efe7c5980bce34c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
