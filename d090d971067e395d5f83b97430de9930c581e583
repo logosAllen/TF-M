@@ -22,6 +22,30 @@
       "revId": "d090d971067e395d5f83b97430de9930c581e583",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4089f988_b1384a8b",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000061
+      },
+      "writtenOn": "2020-02-19T12:41:07Z",
+      "side": 1,
+      "message": "Good catch. It\u0027s not required. I\u0027ll update the code.",
+      "parentUuid": "68c5ea12_acba61c2",
+      "range": {
+        "startLine": 272,
+        "startChar": 2,
+        "endLine": 272,
+        "endChar": 86
+      },
+      "revId": "d090d971067e395d5f83b97430de9930c581e583",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
