@@ -505,6 +505,30 @@
     },
     {
       "key": {
+        "uuid": "5e0bc207_c1a00f7b",
+        "filename": "secure_fw/services/secure_storage/tfm_sst_secure_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-02-19T11:53:19Z",
+      "side": 1,
+      "message": "I think it should be impossible for this to occur for psa_ps_remove(), because there are no pointer parameters supplied by the caller. But anyway, no significant harm in the check, so okay to leave it",
+      "parentUuid": "817c675c_5b049a57",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 5
+      },
+      "revId": "0c2cb45468dad025aff3cb72f3c9d7b0263a87fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "459fcd62_376c648c",
         "filename": "test/framework/test_framework_helpers.c",
         "patchSetId": 2
