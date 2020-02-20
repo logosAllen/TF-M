@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -108,6 +109,7 @@ its_file_meta_t {
  */
 struct its_flash_fs_ctx_t {
     const struct its_flash_info_t *flash_info; /**< Info for the flash device */
+    const struct its_flash_block_info_t *block_info; /**< Flash block info */
     struct its_metadata_block_header_t meta_block_header; /**< Metadata block
                                                            *   header
                                                            */

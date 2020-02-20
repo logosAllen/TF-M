@@ -6,6 +6,8 @@
  *
  */
 
+#include <stdbool.h>
+
 #include "its_flash.h"
 
 #ifndef ITS_MAX_BLOCK_DATA_COPY
@@ -25,12 +27,39 @@ const struct its_flash_info_t *its_flash_get_info(enum its_flash_id_t id)
     return flash_infos[id];
 }
 
-psa_status_t its_flash_block_to_block_move(const struct its_flash_info_t *info,
-                                           uint32_t dst_block,
-                                           size_t dst_offset,
-                                           uint32_t src_block,
-                                           size_t src_offset,
-                                           size_t size)
+const struct its_flash_block_info_t *its_flash_get_block_info(
+                                                      enum its_flash_id_t id)
+{
+    static struct its_flash_block_info_t flash_block_infos[2];
+    static bool initialised[2] = {false, false};
+
+    struct its_flash_block_info_t *ret = &flash_block_infos[id];
+    psa_status_t status = PSA_SUCCESS;
+
+    /* If this is the first time here, get the flash block location */
+    if (!initialised[id]) {
+        status = flash_infos[id]->populate(flash_infos[id], ret);
+
+        if (status != PSA_SUCCESS) {
+            while (1) {
+                ;
+            }
+        }
+
+        initialised[id] = true;
+    }
+
+    return ret;
+}
+
+psa_status_t its_flash_block_to_block_move(
+                                const struct its_flash_info_t *info,
+                                const struct its_flash_block_info_t *block_info,
+                                uint32_t dst_block,
+                                size_t dst_offset,
+                                uint32_t src_block,
+                                size_t src_offset,
+                                size_t size)
 {
     psa_status_t status;
     size_t bytes_to_move;
@@ -43,15 +72,15 @@ psa_status_t its_flash_block_to_block_move(const struct its_flash_info_t *info,
         /* Reads data from source block and store it in the in-memory copy of
          * destination content.
          */
-        status = info->read(info, src_block, dst_block_data_copy, src_offset,
-                            bytes_to_move);
+        status = info->read(info, block_info, src_block, dst_block_data_copy,
+                            src_offset, bytes_to_move);
         if (status != PSA_SUCCESS) {
             return status;
         }
 
         /* Writes in flash the in-memory block content after modification */
-        status = info->write(info, dst_block, dst_block_data_copy, dst_offset,
-                             bytes_to_move);
+        status = info->write(info, block_info, dst_block, dst_block_data_copy,
+                             dst_offset, bytes_to_move);
         if (status != PSA_SUCCESS) {
             return status;
         }

@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -60,7 +61,8 @@ psa_status_t its_flash_fs_dblock_compact_block(
         /* Move data from source offset in current data block to scratch block
          * destination offset.
          */
-        err = its_flash_block_to_block_move(fs_ctx->flash_info, scratch_id,
+        err = its_flash_block_to_block_move(fs_ctx->flash_info,
+                                            fs_ctx->block_info, scratch_id,
                                             dst_offset, block_meta.phy_id,
                                             src_offset, size);
         if (err != PSA_SUCCESS) {
@@ -72,7 +74,8 @@ psa_status_t its_flash_fs_dblock_compact_block(
         /* Copy data from the beginning of data block until
          * the position where the data will be reallocated later
          */
-        err = its_flash_block_to_block_move(fs_ctx->flash_info, scratch_id,
+        err = its_flash_block_to_block_move(fs_ctx->flash_info,
+                                            fs_ctx->block_info, scratch_id,
                                             block_meta.data_start,
                                             block_meta.phy_id,
                                             block_meta.data_start,
@@ -105,7 +108,7 @@ psa_status_t its_flash_fs_dblock_compact_block(
      * block update.
      */
     if (lblock != ITS_LOGICAL_DBLOCK0) {
-        err = fs_ctx->flash_info->flush(fs_ctx->flash_info);
+        err = fs_ctx->flash_info->flush(fs_ctx->flash_info, fs_ctx->block_info);
     }
 
     return err;
@@ -128,8 +131,8 @@ psa_status_t its_flash_fs_dblock_read_file(
 
     pos = (file_meta->data_idx + offset);
 
-    return fs_ctx->flash_info->read(fs_ctx->flash_info, phys_block, buf, pos,
-                                    size);
+    return fs_ctx->flash_info->read(fs_ctx->flash_info, fs_ctx->block_info,
+                                    phys_block, buf, pos, size);
 }
 
 psa_status_t its_flash_fs_dblock_write_file(
@@ -153,6 +156,7 @@ psa_status_t its_flash_fs_dblock_write_file(
 
     /* Move data up to the new file data position */
     err = its_flash_block_to_block_move(fs_ctx->flash_info,
+                                        fs_ctx->block_info,
                                         scratch_id,
                                         block_meta->data_start,
                                         block_meta->phy_id,
@@ -163,7 +167,9 @@ psa_status_t its_flash_fs_dblock_write_file(
     }
 
     /* Write the new file data */
-    err = fs_ctx->flash_info->write(fs_ctx->flash_info, scratch_id, data, pos,
+    err = fs_ctx->flash_info->write(fs_ctx->flash_info,
+                                    fs_ctx->block_info,
+                                    scratch_id, data, pos,
                                     size);
     if (err != PSA_SUCCESS) {
         return err;
@@ -176,7 +182,8 @@ psa_status_t its_flash_fs_dblock_write_file(
     num_bytes = (fs_ctx->flash_info->block_size - block_meta->free_size) - pos;
 
     /* Move data between the end of the file and the end of the block data */
-    err = its_flash_block_to_block_move(fs_ctx->flash_info, scratch_id, pos,
+    err = its_flash_block_to_block_move(fs_ctx->flash_info, fs_ctx->block_info,
+                                        scratch_id, pos,
                                         block_meta->phy_id, pos, num_bytes);
     if (err != PSA_SUCCESS) {
         return err;
@@ -187,7 +194,7 @@ psa_status_t its_flash_fs_dblock_write_file(
      * block update.
      */
     if (file_meta->lblock != ITS_LOGICAL_DBLOCK0) {
-        err = fs_ctx->flash_info->flush(fs_ctx->flash_info);
+        err = fs_ctx->flash_info->flush(fs_ctx->flash_info, fs_ctx->block_info);
     }
 
     return err;

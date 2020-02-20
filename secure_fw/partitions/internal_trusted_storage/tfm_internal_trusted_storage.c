@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2019-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -60,8 +61,10 @@ psa_status_t tfm_its_init(void)
     psa_status_t status;
 
     /* Initialise the ITS context */
-    status = its_flash_fs_prepare(&fs_ctx_its,
-                                  its_flash_get_info(ITS_FLASH_ID_INTERNAL));
+    status = its_flash_fs_prepare(
+                              &fs_ctx_its,
+                              its_flash_get_info(ITS_FLASH_ID_INTERNAL),
+                              its_flash_get_block_info(ITS_FLASH_ID_INTERNAL));
 #ifdef ITS_CREATE_FLASH_LAYOUT
     /* If ITS_CREATE_FLASH_LAYOUT is set, it indicates that it is required to
      * create a ITS flash layout. ITS service will generate an empty and valid
@@ -84,14 +87,18 @@ psa_status_t tfm_its_init(void)
         }
 
         /* Attempt to initialise again */
-        status = its_flash_fs_prepare(&fs_ctx_its,
-                                     its_flash_get_info(ITS_FLASH_ID_INTERNAL));
+        status = its_flash_fs_prepare(
+                              &fs_ctx_its,
+                              its_flash_get_info(ITS_FLASH_ID_INTERNAL),
+                              its_flash_get_block_info(ITS_FLASH_ID_INTERNAL));
     }
 #endif /* ITS_CREATE_FLASH_LAYOUT */
 
     /* Initialise the PS context */
-    status = its_flash_fs_prepare(&fs_ctx_ps,
-                                  its_flash_get_info(ITS_FLASH_ID_EXTERNAL));
+    status = its_flash_fs_prepare(
+                              &fs_ctx_ps,
+                              its_flash_get_info(ITS_FLASH_ID_EXTERNAL),
+                              its_flash_get_block_info(ITS_FLASH_ID_EXTERNAL));
 #ifdef PS_CREATE_FLASH_LAYOUT
     /* If PS_CREATE_FLASH_LAYOUT is set, it indicates that it is required to
      * create a PS flash layout. PS service will generate an empty and valid
@@ -114,8 +121,10 @@ psa_status_t tfm_its_init(void)
         }
 
         /* Attempt to initialise again */
-        status = its_flash_fs_prepare(&fs_ctx_ps,
-                                     its_flash_get_info(ITS_FLASH_ID_EXTERNAL));
+        status = its_flash_fs_prepare(
+                              &fs_ctx_ps,
+                              its_flash_get_info(ITS_FLASH_ID_EXTERNAL),
+                              its_flash_get_block_info(ITS_FLASH_ID_EXTERNAL));
     }
 #endif /* PS_CREATE_FLASH_LAYOUT */
 

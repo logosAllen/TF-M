@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -46,11 +47,14 @@ static psa_status_t its_flash_fs_file_write_aligned_data(
                                           size, data);
 }
 
-psa_status_t its_flash_fs_prepare(struct its_flash_fs_ctx_t *fs_ctx,
-                                  const struct its_flash_info_t *flash_info)
+psa_status_t its_flash_fs_prepare(
+                              struct its_flash_fs_ctx_t *fs_ctx,
+                              const struct its_flash_info_t *flash_info,
+                              const struct its_flash_block_info_t *block_info)
 {
-    /* Associate the flash device info with the context */
+    /* Associate the flash and block device info with the context */
     fs_ctx->flash_info = flash_info;
+    fs_ctx->block_info = block_info;
 
     /* Initialize metadata block with the valid/active metablock */
     return its_flash_fs_mblock_init(fs_ctx);
@@ -465,4 +469,53 @@ psa_status_t its_flash_fs_file_read(struct its_flash_fs_ctx_t *fs_ctx,
     }
 
     return PSA_SUCCESS;
+}
+
+/* TODO This is very similar to (static) its_num_active_dblocks() */
+static int its_flash_fs_num_active_dblocks(
+                                const struct its_flash_block_info_t *block_info)
+{
+    if (block_info->num_blocks == 2)
+        return 1;
+    else
+        return block_info->num_blocks - 2;
+}
+
+static int its_flash_fs_all_metadata_size(
+                                const struct its_flash_info_t *info,
+                                const struct its_flash_block_info_t *block_info)
+{
+    return (sizeof(struct its_metadata_block_header_t)
+            + (its_flash_fs_num_active_dblocks(block_info)
+                * sizeof(struct its_block_meta_t))
+            + (info->max_num_files * sizeof(struct its_file_meta_t)));
+}
+
+psa_status_t its_flash_fs_validate_params(
+                                const struct its_flash_info_t *info,
+                                const struct its_flash_block_info_t *block_info)
+{
+    psa_status_t ret = PSA_SUCCESS;
+
+    /* info->num_blocks itself must be 2 or >3 */
+    if ((block_info->num_blocks < 2) || (block_info->num_blocks == 3)) {
+        ret = PSA_ERROR_STORAGE_FAILURE;
+    }
+
+    /* If num_blocks is 2, file plus metadata must fit in a block */
+    if (block_info->num_blocks == 2) {
+        if (info->max_file_size > info->block_size
+                                   - its_flash_fs_all_metadata_size(
+                                                               info,
+                                                               block_info)) {
+            ret = PSA_ERROR_STORAGE_FAILURE;
+        }
+    }
+
+    /* Metadata must fit */
+    if (its_flash_fs_all_metadata_size(info, block_info) > info->block_size) {
+        ret = PSA_ERROR_STORAGE_FAILURE;
+    }
+
+    return ret;
 }

@@ -197,10 +197,6 @@ Internal Trusted Storage Service Definitions
 ============================================
 The ITS service requires the following platform definitions:
 
-- ``ITS_FLASH_AREA_ADDR`` - Defines the flash address where the internal trusted
-  storage area starts.
-- ``ITS_FLASH_AREA_SIZE`` - Defines the size of the dedicated flash area for
-  internal trusted storage in bytes.
 - ``ITS_SECTOR_SIZE`` - Defines the size of the flash sectors (the smallest
   erasable unit) in bytes.
 - ``ITS_SECTORS_PER_BLOCK`` - Defines the number of contiguous ITS_SECTOR_SIZE
@@ -234,6 +230,12 @@ platform information.
 The following optional platform definitions may also be defined in
 ``flash_layout.h`` or set at build time in ``platform/ext/<TARGET_NAME>.cmake``:
 
+- ``ITS_FLASH_AREA_ADDR`` - Defines the flash address where the internal trusted
+  storage area starts.
+  If not defined, the platform must implement ``tfm_its_hal_flash_block()``.
+- ``ITS_FLASH_AREA_SIZE`` - Defines the size of the dedicated flash area for
+  internal trusted storage in bytes.
+  If not defined, the platform must implement ``tfm_its_hal_flash_block()``.
 - ``ITS_BUF_SIZE``- Defines the size of the partition's internal data transfer
   buffer. If not provided, then ``ITS_MAX_ASSET_SIZE`` is used to allow asset
   data to be copied between the client and the filesystem in one iteration.
@@ -277,18 +279,6 @@ needs. The list of ITS services flags are:
   enable/disable the validation mechanism to check the metadata store in flash
   every time the flash data is read from flash. This validation is required
   if the flash is not hardware protected against data corruption.
-- ``ITS_RAM_FS``- setting this flag to ``ON`` enables the use of RAM instead of
-  the persistent storage device to store the FS in the Internal Trusted Storage
-  service. This flag is ``OFF`` by default. The ITS regression tests write/erase
-  storage multiple time, so enabling this flag can increase the life of flash
-  memory when testing.
-
-  .. Note::
-    If this flag is disabled when running the regression tests, then it is
-    recommended that the persistent storage area is erased before running the
-    tests to ensure that all tests can run to completion. The type of persistent
-    storage area is platform specific (eFlash, MRAM, etc.) and it is described
-    in corresponding flash_layout.h
 
 --------------
 
