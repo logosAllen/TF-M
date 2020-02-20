@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8a15fdc_f96dab29",
+        "filename": "app/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-02-20T13:49:51Z",
+      "side": 1,
+      "message": "This smells for me. Why do we need secure manifest files being generated for the NS app? I would think this info is owned by the secure side and if needed in the NS side, it shall be passed over.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 38
+      },
+      "revId": "bdafacd264301ca040349c6933073a20e8389227",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
