@@ -1,6 +1,7 @@
 #-------------------------------------------------------------------------------
 # Copyright (c) 2018-2020, Arm Limited. All rights reserved.
 # Copyright (c) 2020, Linaro. All rights reserved.
+# Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -16,10 +17,8 @@ set(PLATFORM_DIR ${CMAKE_CURRENT_LIST_DIR})
 add_definitions(-DCPU_LPC55S69JBD100_cm33_core0)
 add_definitions(-DSERIAL_PORT_TYPE_UART=1)
 # set(PS_ENCRYPTION ON)
-set(PS_RAM_FS ON) # Disabled with BUILD_FLASH
 set(PS_CREATE_FLASH_LAYOUT ON)
 set(PS_ROLLBACK_PROTECTION ON)
-set(ITS_RAM_FS ON) # Disabled with BUILD_FLASH
 set(ITS_CREATE_FLASH_LAYOUT ON)
 set(DAUTH_CHIP_DEFAULT ON)
 set(TFM_PARTITION_PLATFORM ON)
@@ -232,9 +231,7 @@ elseif(BUILD_FLASH)
   # starts the PS area does not contain any valid PS flash layout and it
   # needs to create one.
   set(PS_CREATE_FLASH_LAYOUT ON)
-  set(PS_RAM_FS OFF)
   set(ITS_CREATE_FLASH_LAYOUT ON)
-  set(ITS_RAM_FS OFF)
   embedded_include_directories(PATH "${PLATFORM_DIR}/target/nxp/common/CMSIS_Driver" ABSOLUTE)
   embedded_include_directories(PATH "${PLATFORM_DIR}/driver" ABSOLUTE)
 endif()

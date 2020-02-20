@@ -1,5 +1,6 @@
 #-------------------------------------------------------------------------------
 # Copyright (c) 2019-2020, Arm Limited. All rights reserved.
+# Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -33,10 +34,6 @@ if (NOT DEFINED ITS_VALIDATE_METADATA_FROM_FLASH)
     message(FATAL_ERROR "Incomplete build configuration: ITS_VALIDATE_METADATA_FROM_FLASH is undefined. ")
 endif()
 
-if (NOT DEFINED ITS_RAM_FS)
-    message(FATAL_ERROR "Incomplete build configuration: ITS_RAM_FS is undefined. ")
-endif()
-
 set(INTERNAL_TRUSTED_STORAGE_C_SRC
     "${INTERNAL_TRUSTED_STORAGE_DIR}/tfm_its_secure_api.c"
     "${INTERNAL_TRUSTED_STORAGE_DIR}/tfm_its_req_mngr.c"
@@ -45,7 +42,6 @@ set(INTERNAL_TRUSTED_STORAGE_C_SRC
     "${INTERNAL_TRUSTED_STORAGE_DIR}/flash/its_flash.c"
     "${INTERNAL_TRUSTED_STORAGE_DIR}/flash/its_flash_nand.c"
     "${INTERNAL_TRUSTED_STORAGE_DIR}/flash/its_flash_nor.c"
-    "${INTERNAL_TRUSTED_STORAGE_DIR}/flash/its_flash_ram.c"
     "${INTERNAL_TRUSTED_STORAGE_DIR}/flash/its_flash_info_internal.c"
     "${INTERNAL_TRUSTED_STORAGE_DIR}/flash/its_flash_info_external.c"
     "${INTERNAL_TRUSTED_STORAGE_DIR}/flash_fs/its_flash_fs.c"
@@ -61,10 +57,6 @@ endif()
 
 if (ITS_CREATE_FLASH_LAYOUT)
     set_property(SOURCE ${INTERNAL_TRUSTED_STORAGE_C_SRC} APPEND PROPERTY COMPILE_DEFINITIONS ITS_CREATE_FLASH_LAYOUT)
-endif()
-
-if (ITS_RAM_FS)
-    set_property(SOURCE ${INTERNAL_TRUSTED_STORAGE_C_SRC} APPEND PROPERTY COMPILE_DEFINITIONS ITS_RAM_FS)
 endif()
 
 if (DEFINED ITS_BUF_SIZE)
@@ -83,10 +75,6 @@ if (PS_CREATE_FLASH_LAYOUT)
     set_property(SOURCE ${INTERNAL_TRUSTED_STORAGE_C_SRC} APPEND PROPERTY COMPILE_DEFINITIONS PS_CREATE_FLASH_LAYOUT)
 endif()
 
-if (PS_RAM_FS)
-    set_property(SOURCE ${INTERNAL_TRUSTED_STORAGE_C_SRC} APPEND PROPERTY COMPILE_DEFINITIONS PS_RAM_FS)
-endif()
-
 #Append all our source files to global lists.
 list(APPEND ALL_SRC_C ${INTERNAL_TRUSTED_STORAGE_C_SRC})
 unset(INTERNAL_TRUSTED_STORAGE_C_SRC)
@@ -95,7 +83,6 @@ unset(INTERNAL_TRUSTED_STORAGE_C_SRC)
 message("The ITS service compile configuration is as follows:")
 message("- ITS_VALIDATE_METADATA_FROM_FLASH: " ${ITS_VALIDATE_METADATA_FROM_FLASH})
 message("- ITS_CREATE_FLASH_LAYOUT: " ${ITS_CREATE_FLASH_LAYOUT})
-message("- ITS_RAM_FS: " ${ITS_RAM_FS})
 if (DEFINED ITS_BUF_SIZE)
     message("- ITS_BUF_SIZE: " ${ITS_BUF_SIZE})
 else()

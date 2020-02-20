@@ -1,5 +1,6 @@
 #-------------------------------------------------------------------------------
 # Copyright (c) 2018-2020, Arm Limited. All rights reserved.
+# Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -450,10 +451,6 @@ if (NOT DEFINED PS_VALIDATE_METADATA_FROM_FLASH)
 	set (PS_VALIDATE_METADATA_FROM_FLASH ON)
 endif()
 
-if (NOT DEFINED PS_RAM_FS)
-	set (PS_RAM_FS OFF)
-endif()
-
 if (NOT DEFINED PS_TEST_NV_COUNTERS)
 	if (REGRESSION AND ENABLE_PROTECTED_STORAGE_SERVICE_TESTS)
 		set(PS_TEST_NV_COUNTERS ON)
@@ -476,10 +473,6 @@ option(ITS_CREATE_FLASH_LAYOUT "Create an empty ITS Flash Layout" OFF)
 
 if (NOT DEFINED ITS_VALIDATE_METADATA_FROM_FLASH)
 	set (ITS_VALIDATE_METADATA_FROM_FLASH ON)
-endif()
-
-if (NOT DEFINED ITS_RAM_FS)
-	set (ITS_RAM_FS OFF)
 endif()
 
 if (NOT DEFINED MBEDCRYPTO_DEBUG)

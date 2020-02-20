@@ -211,10 +211,6 @@ Protected Storage Service Definitions
 =====================================
 The PS service requires the following platform definitions:
 
-- ``PS_FLASH_AREA_ADDR`` - Defines the flash address where the protected storage
-  area starts.
-- ``PS_FLASH_AREA_SIZE`` - Defines the size of the dedicated flash area
-  for protected storage in bytes.
 - ``PS_SECTOR_SIZE`` - Defines the size of the flash sectors (the smallest
   erasable unit) in bytes.
 - ``PS_SECTORS_PER_BLOCK`` - Defines the number of contiguous PS_SECTOR_SIZE
@@ -248,6 +244,16 @@ above.
 More information about the ``flash_layout.h`` content, not PS related, is
 available in :doc:`platform readme </platform/ext/readme>` along with other
 platform information.
+
+The following optional platform definitions may also be defined in
+``flash_layout.h`` or set at build time in ``platform/ext/<TARGET_NAME>.cmake``:
+
+- ``PS_FLASH_AREA_ADDR`` - Defines the flash address where the protected storage
+  area starts.
+  If not defined, the platform must implement ``tfm_ps_hal_flash_block()``.
+- ``PS_FLASH_AREA_SIZE`` - Defines the size of the dedicated flash area
+  for protected storage in bytes.
+  If not defined, the platform must implement ``tfm_ps_hal_flash_block()``.
 
 TF-M NV Counter Interface
 =========================
@@ -327,19 +333,6 @@ needs. The list of PS services flags are:
 - ``PS_ROLLBACK_PROTECTION``- this flag allows to enable/disable
   rollback protection in protected storage service. This flag takes effect only
   if the target has non-volatile counters and ``PS_ENCRYPTION`` flag is on.
-- ``PS_RAM_FS``- setting this flag to ``ON`` enables the use of RAM instead of
-  the persistent storage device to store the FS in the Protected Storage
-  service. This flag is ``OFF`` by default. The PS regression tests write/erase
-  storage multiple time, so enabling this flag can increase the life of flash
-  memory when testing.
-
-  .. Note::
-    If this flag is disabled when running the regression tests, then it is
-    recommended that the persistent storage area is erased before running the
-    tests to ensure that all tests can run to completion. The type of persistent
-    storage area is platform specific (eFlash, MRAM, etc.) and it is described
-    in corresponding flash_layout.h
-
 - ``PS_TEST_NV_COUNTERS``- this flag enables the virtual
   implementation of the PS NV counters interface in
   ``test/suites/ps/secure/nv_counters``, which emulates NV counters in
@@ -359,3 +352,4 @@ needs. The list of PS services flags are:
 --------------
 
 *Copyright (c) 2018-2020, Arm Limited. All rights reserved.*
+*Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.*

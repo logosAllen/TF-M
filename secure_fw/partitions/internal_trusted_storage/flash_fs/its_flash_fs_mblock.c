@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -47,7 +48,7 @@ static inline uint32_t its_init_scratch_dblock(
      * is the scratch metadata block. Otherwise, the initial position of scratch
      * data block is immediately after the metadata blocks.
      */
-    return fs_ctx->flash_info->num_blocks == 2 ? 1 : 2;
+    return fs_ctx->block_info->num_blocks == 2 ? 1 : 2;
 }
 
 /**
@@ -65,7 +66,7 @@ static inline uint32_t its_init_dblock_start(struct its_flash_fs_ctx_t *fs_ctx)
      * Otherwise, one metadata block and two scratch blocks are reserved. One
      * scratch block for metadata operations and the other for data operations.
      */
-    return fs_ctx->flash_info->num_blocks == 2 ? 0 : 3;
+    return fs_ctx->block_info->num_blocks == 2 ? 0 : 3;
 }
 
 /**
@@ -82,8 +83,8 @@ static uint32_t its_num_dedicated_dblocks(struct its_flash_fs_ctx_t *fs_ctx)
      * Otherwise, the number of blocks dedicated just for data is the number of
      * blocks available beyond the initial datablock start index.
      */
-     return fs_ctx->flash_info->num_blocks == 2 ? 0 :
-                 fs_ctx->flash_info->num_blocks - its_init_dblock_start(fs_ctx);
+     return fs_ctx->block_info->num_blocks == 2 ? 0 :
+                 fs_ctx->block_info->num_blocks - its_init_dblock_start(fs_ctx);
 }
 
 /**
@@ -274,7 +275,7 @@ static inline psa_status_t its_mblock_validate_block_meta(
     /* Data block's data start at position 0 */
     size_t valid_data_start_value = 0;
 
-    if (block_meta->phy_id >= fs_ctx->flash_info->num_blocks) {
+    if (block_meta->phy_id >= fs_ctx->block_info->num_blocks) {
         return PSA_ERROR_DATA_CORRUPT;
     }
 
@@ -355,6 +356,7 @@ static psa_status_t its_mblock_erase_scratch_blocks(
      * metadata scratch block is erased before data block.
      */
     err = fs_ctx->flash_info->erase(fs_ctx->flash_info,
+                                    fs_ctx->block_info,
                                     fs_ctx->scratch_metablock);
     if (err != PSA_SUCCESS) {
         return err;
@@ -365,11 +367,13 @@ static psa_status_t its_mblock_erase_scratch_blocks(
      * only data. Otherwise, if the number of blocks is equal to 2, it means
      * that all data is stored in the metadata block.
      */
-    if (fs_ctx->flash_info->num_blocks > 2) {
+    if (fs_ctx->block_info->num_blocks > 2) {
         scratch_datablock =
             its_flash_fs_mblock_cur_data_scratch_id(fs_ctx,
                                                     (ITS_LOGICAL_DBLOCK0 + 1));
-        err = fs_ctx->flash_info->erase(fs_ctx->flash_info, scratch_datablock);
+        err = fs_ctx->flash_info->erase(fs_ctx->flash_info,
+                                        fs_ctx->block_info,
+                                        scratch_datablock);
     }
 
     return err;
@@ -395,6 +399,7 @@ static psa_status_t its_mblock_update_scratch_block_meta(
     /* Calculate the position */
     pos = its_mblock_block_meta_offset(lblock);
     return fs_ctx->flash_info->write(fs_ctx->flash_info,
+                                     fs_ctx->block_info,
                                      fs_ctx->scratch_metablock,
                                      (const uint8_t *)block_meta, pos,
                                      ITS_BLOCK_METADATA_SIZE);
@@ -459,6 +464,7 @@ static psa_status_t its_mblock_copy_remaining_block_meta(
             /* Copy rest of the block data from previous block */
             /* Data before updated content */
             err = its_flash_block_to_block_move(fs_ctx->flash_info,
+                                                fs_ctx->block_info,
                                                 scratch_block, pos, meta_block,
                                                 pos, size);
             if (err != PSA_SUCCESS) {
@@ -472,7 +478,9 @@ static psa_status_t its_mblock_copy_remaining_block_meta(
 
     size = its_mblock_file_meta_offset(fs_ctx, 0) - pos;
 
-    return its_flash_block_to_block_move(fs_ctx->flash_info, scratch_block, pos,
+    return its_flash_block_to_block_move(fs_ctx->flash_info,
+                                         fs_ctx->block_info,
+                                         scratch_block, pos,
                                          meta_block, pos, size);
 }
 
@@ -571,6 +579,7 @@ static psa_status_t its_mblock_write_scratch_meta_header(
 
     /* Write the metadata block header */
     return fs_ctx->flash_info->write(fs_ctx->flash_info,
+                                     fs_ctx->block_info,
                                      fs_ctx->scratch_metablock,
                                      (uint8_t *)(&fs_ctx->meta_block_header),
                                      0, ITS_BLOCK_META_HEADER_SIZE);
@@ -588,7 +597,9 @@ static psa_status_t its_mblock_read_meta_header(
 {
     psa_status_t err;
 
-    err = fs_ctx->flash_info->read(fs_ctx->flash_info, fs_ctx->active_metablock,
+    err = fs_ctx->flash_info->read(fs_ctx->flash_info,
+                                   fs_ctx->block_info,
+                                   fs_ctx->active_metablock,
                                    (uint8_t *)&fs_ctx->meta_block_header, 0,
                                    ITS_BLOCK_META_HEADER_SIZE);
     if (err != PSA_SUCCESS) {
@@ -667,7 +678,9 @@ static psa_status_t its_init_get_active_metablock(
      * attempt to validate the metadata header, otherwise assume that the block
      * update was incomplete
      */
-    err = fs_ctx->flash_info->read(fs_ctx->flash_info, ITS_METADATA_BLOCK0,
+    err = fs_ctx->flash_info->read(fs_ctx->flash_info,
+                                   fs_ctx->block_info,
+                                   ITS_METADATA_BLOCK0,
                                    (uint8_t *)&h_meta0, 0,
                                    ITS_BLOCK_META_HEADER_SIZE);
     if (err == PSA_SUCCESS) {
@@ -677,7 +690,9 @@ static psa_status_t its_init_get_active_metablock(
         }
     }
 
-    err = fs_ctx->flash_info->read(fs_ctx->flash_info, ITS_METADATA_BLOCK1,
+    err = fs_ctx->flash_info->read(fs_ctx->flash_info,
+                                   fs_ctx->block_info,
+                                   ITS_METADATA_BLOCK1,
                                    (uint8_t *)&h_meta1, 0,
                                    ITS_BLOCK_META_HEADER_SIZE);
     if (err == PSA_SUCCESS) {
@@ -719,7 +734,9 @@ psa_status_t its_flash_fs_mblock_cp_remaining_file_meta(
     pos = its_mblock_file_meta_offset(fs_ctx, 0);
     /* Copy rest of the block data from previous block */
     /* Data before updated content */
-    err = its_flash_block_to_block_move(fs_ctx->flash_info, scratch_block, pos,
+    err = its_flash_block_to_block_move(fs_ctx->flash_info,
+                                        fs_ctx->block_info,
+                                        scratch_block, pos,
                                         meta_block, pos,
                                         (idx * ITS_FILE_METADATA_SIZE));
     if (err != PSA_SUCCESS) {
@@ -735,8 +752,10 @@ psa_status_t its_flash_fs_mblock_cp_remaining_file_meta(
     end = its_mblock_file_meta_offset(fs_ctx,
                                       fs_ctx->flash_info->max_num_files);
     if (end > pos) {
-        err = its_flash_block_to_block_move(fs_ctx->flash_info, scratch_block,
-                                            pos, meta_block, pos, (end - pos));
+        err = its_flash_block_to_block_move(fs_ctx->flash_info,
+                                            fs_ctx->block_info,
+                                            scratch_block, pos,
+                                            meta_block, pos, (end - pos));
     }
 
     return err;
@@ -815,7 +834,7 @@ psa_status_t its_flash_fs_mblock_meta_update_finalize(
     }
 
     /* Commit metadata block modifications to flash */
-    err = fs_ctx->flash_info->flush(fs_ctx->flash_info);
+    err = fs_ctx->flash_info->flush(fs_ctx->flash_info, fs_ctx->block_info);
     if (err != PSA_SUCCESS) {
         return err;
     }
@@ -845,6 +864,7 @@ psa_status_t its_flash_fs_mblock_migrate_lb0_data_to_scratch(
                 - block_meta.free_size;
 
     return its_flash_block_to_block_move(fs_ctx->flash_info,
+                                         fs_ctx->block_info,
                                          fs_ctx->scratch_metablock,
                                          block_meta.data_start,
                                          fs_ctx->active_metablock,
@@ -861,7 +881,9 @@ psa_status_t its_flash_fs_mblock_read_file_meta(
     size_t offset;
 
     offset = its_mblock_file_meta_offset(fs_ctx, idx);
-    err = fs_ctx->flash_info->read(fs_ctx->flash_info, fs_ctx->active_metablock,
+    err = fs_ctx->flash_info->read(fs_ctx->flash_info,
+                                   fs_ctx->block_info,
+                                   fs_ctx->active_metablock,
                                    (uint8_t *)file_meta, offset,
                                    ITS_FILE_METADATA_SIZE);
 
@@ -883,7 +905,9 @@ psa_status_t its_flash_fs_mblock_read_block_metadata(
     size_t pos;
 
     pos = its_mblock_block_meta_offset(lblock);
-    err = fs_ctx->flash_info->read(fs_ctx->flash_info, fs_ctx->active_metablock,
+    err = fs_ctx->flash_info->read(fs_ctx->flash_info,
+                                   fs_ctx->block_info,
+                                   fs_ctx->active_metablock,
                                    (uint8_t *)block_meta, pos,
                                    ITS_BLOCK_METADATA_SIZE);
 
@@ -937,12 +961,14 @@ psa_status_t its_flash_fs_mblock_reset_metablock(
     }
 
     err = fs_ctx->flash_info->erase(fs_ctx->flash_info,
+                                    fs_ctx->block_info,
                                     metablock_to_erase_first);
     if (err != PSA_SUCCESS) {
         return err;
     }
 
     err = fs_ctx->flash_info->erase(fs_ctx->flash_info,
+                                fs_ctx->block_info,
                                 ITS_OTHER_META_BLOCK(metablock_to_erase_first));
     if (err != PSA_SUCCESS) {
         return err;
@@ -981,6 +1007,7 @@ psa_status_t its_flash_fs_mblock_reset_metablock(
          * of the blocks anyway to remove all data stored in them.
          */
         err |= fs_ctx->flash_info->erase(fs_ctx->flash_info,
+                                         fs_ctx->block_info,
                                          i + its_init_dblock_start(fs_ctx));
     }
 
@@ -1018,7 +1045,7 @@ psa_status_t its_flash_fs_mblock_reset_metablock(
     }
 
     /* Commit metadata block modifications to flash */
-    err = fs_ctx->flash_info->flush(fs_ctx->flash_info);
+    err = fs_ctx->flash_info->flush(fs_ctx->flash_info, fs_ctx->block_info);
     if (err != PSA_SUCCESS) {
         return err;
     }
@@ -1070,6 +1097,7 @@ psa_status_t its_flash_fs_mblock_update_scratch_file_meta(
     /* Calculate the position */
     pos = its_mblock_file_meta_offset(fs_ctx, idx);
     return fs_ctx->flash_info->write(fs_ctx->flash_info,
+                                     fs_ctx->block_info,
                                      fs_ctx->scratch_metablock,
                                      (const uint8_t *)file_meta, pos,
                                      ITS_FILE_METADATA_SIZE);

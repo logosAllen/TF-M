@@ -1,5 +1,6 @@
 #-------------------------------------------------------------------------------
 # Copyright (c) 2017-2020, Arm Limited. All rights reserved.
+# Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -39,10 +40,6 @@ endif()
 
 if (NOT DEFINED PS_VALIDATE_METADATA_FROM_FLASH)
 	message(FATAL_ERROR "Incomplete build configuration: PS_VALIDATE_METADATA_FROM_FLASH is undefined. ")
-endif()
-
-if (NOT DEFINED PS_RAM_FS)
-	message(FATAL_ERROR "Incomplete build configuration: PS_RAM_FS is undefined. ")
 endif()
 
 if (NOT DEFINED PS_TEST_NV_COUNTERS)
@@ -86,10 +83,6 @@ if (PS_CREATE_FLASH_LAYOUT)
 	set_property(SOURCE ${PROTECTED_STORAGE_C_SRC} APPEND PROPERTY COMPILE_DEFINITIONS PS_CREATE_FLASH_LAYOUT)
 endif()
 
-if (PS_RAM_FS)
-	set_property(SOURCE ${PROTECTED_STORAGE_C_SRC} APPEND PROPERTY COMPILE_DEFINITIONS PS_RAM_FS)
-endif()
-
 #Append all our source files to global lists.
 list(APPEND ALL_SRC_C ${PROTECTED_STORAGE_C_SRC})
 unset(PROTECTED_STORAGE_C_SRC)
@@ -104,7 +97,6 @@ else()
 endif()
 message("- PS_VALIDATE_METADATA_FROM_FLASH: " ${PS_VALIDATE_METADATA_FROM_FLASH})
 message("- PS_CREATE_FLASH_LAYOUT: " ${PS_CREATE_FLASH_LAYOUT})
-message("- PS_RAM_FS: " ${PS_RAM_FS})
 message("- PS_TEST_NV_COUNTERS: " ${PS_TEST_NV_COUNTERS})
 
 #Setting include directories
