@@ -466,3 +466,42 @@ psa_status_t its_flash_fs_file_read(struct its_flash_fs_ctx_t *fs_ctx,
 
     return PSA_SUCCESS;
 }
+
+/* TODO This is very similar to (static) its_num_active_dblocks() */
+static int its_flash_fs_num_active_dblocks(const struct its_flash_info_t *info)
+{
+    if (info->num_blocks == 2)
+        return 1;
+    else
+        return info->num_blocks - 2;
+}
+
+static int its_flash_fs_all_metadata_size(const struct its_flash_info_t *info)
+{
+    return (sizeof(struct its_metadata_block_header_t)
+            + (its_flash_fs_num_active_dblocks(info) * sizeof(struct its_block_meta_t))
+            + (info->max_num_files * sizeof(struct its_file_meta_t)));
+}
+
+void its_flash_fs_validate_params(const struct its_flash_info_t *info)
+{
+    /* info->num_blocks itself must be 2 or >3 */
+    if ((info->num_blocks < 2) || (info->num_blocks == 3)) {
+        while (1)
+        ;
+    }
+
+    /* If num_blocks is 2, file plus metadata must fit in a block */
+    if (info->num_blocks == 2) {
+        if (info->max_file_size > info->block_size - its_flash_fs_all_metadata_size(info)) {
+            while (1)
+            ;
+        }
+    }
+
+    /* Metadata must fit */
+    if (its_flash_fs_all_metadata_size(info) > info->block_size) {
+        while (1)
+        ;
+    }
+}

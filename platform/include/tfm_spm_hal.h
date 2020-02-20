@@ -318,4 +318,27 @@ void tfm_spm_hal_get_ns_access_attr(const void *p, size_t s,
 
 #endif /*TFM_MULTI_CORE_TOPOLOGY*/
 
+/**
+ * \brief Retrieve the base address and size of the ITS flash region.
+ *
+ * Note that this function should ensure that the values returned do
+ * not result in a security compromise.
+ *
+ * \param[out] base            Base address of ITS flash region
+ * \param[out] size            Size of ITS flash region
+ *
+ * \return void
+ */
+void tfm_spm_hal_its_flash_block(uint32_t *base, size_t *size);
+
+/**
+ * \brief Retrieve the base address and size of the SST flash region.
+ *
+ * \param[out] base            Base address of SST flash region
+ * \param[out] size            Size of SST flash region
+ *
+ * \return void
+ */
+void tfm_spm_hal_sst_flash_block(uint32_t *base, size_t *size);
+
 #endif /* __TFM_SPM_HAL_H__ */
