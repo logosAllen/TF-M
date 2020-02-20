@@ -10,18 +10,20 @@
 #include "Driver_Flash.h"
 #include "flash_layout.h"
 #include "secure_fw/services/internal_trusted_storage/its_utils.h"
+#include "secure_fw/services/internal_trusted_storage/flash_fs/its_flash_fs.h"
 
 #ifndef ITS_FLASH_DEV_NAME
 #error "ITS_FLASH_DEV_NAME must be defined by the target in flash_layout.h"
 #endif
 
-#ifndef ITS_FLASH_AREA_ADDR
-#error "ITS_FLASH_AREA_ADDR must be defined by the target in flash_layout.h"
-#endif
-
-/* Adjust to a size that will allow all assets to fit */
-#ifndef ITS_FLASH_AREA_SIZE
+/* Need both or neither of ITS_FLASH_AREA_ADDR and ITS_FLASH_AREA_SIZE */
+#if (defined(ITS_FLASH_AREA_ADDR) && !defined(ITS_FLASH_AREA_SIZE))
 #error "ITS_FLASH_AREA_SIZE must be defined by the target in flash_layout.h"
+#elif (!defined(ITS_FLASH_AREA_ADDR) && defined(ITS_FLASH_AREA_SIZE))
+#error "ITS_FLASH_AREA_ADDR must be defined by the target in flash_layout.h"
+#elif (!defined(ITS_FLASH_AREA_ADDR) && !defined(ITS_FLASH_AREA_SIZE))
+/* Assume we'll get them from the platform at runtime */
+#define RUNTIME_FLASH_AREA
 #endif
 
 /* Adjust to match the size of the flash device's physical erase unit */
@@ -79,7 +81,9 @@
 
 /* Calculate the block layout */
 #define FLASH_INFO_BLOCK_SIZE (ITS_SECTOR_SIZE * ITS_SECTORS_PER_BLOCK)
+#ifndef RUNTIME_FLASH_AREA
 #define FLASH_INFO_NUM_BLOCKS (ITS_FLASH_AREA_SIZE / FLASH_INFO_BLOCK_SIZE)
+#endif
 
 /* Maximum file size */
 #define FLASH_INFO_MAX_FILE_SIZE ITS_UTILS_ALIGN(ITS_MAX_ASSET_SIZE, \
@@ -92,26 +96,82 @@
 #define FLASH_INFO_ERASE_VAL 0xFFU
 
 #ifdef ITS_RAM_FS
+#ifdef RUNTIME_FLASH_AREA
+#error "ITS_FLASH_AREA_ADDR and ITS_FLASH_AREA_SIZE must be provided with ITS_RAM_FS"
+#else
 /* Allocate a static buffer to emulate storage in RAM */
 static uint8_t its_block_data[FLASH_INFO_BLOCK_SIZE * FLASH_INFO_NUM_BLOCKS];
 #define FLASH_INFO_DEV its_block_data
-#else
+#endif /* RUNTIME_FLASH_AREA */
+#else /* ITS_RAM_FS */
 /* Import the CMSIS flash device driver */
 extern ARM_DRIVER_FLASH ITS_FLASH_DEV_NAME;
 #define FLASH_INFO_DEV &ITS_FLASH_DEV_NAME
+#endif /* ITS_RAM_FS */
+
+#ifdef RUNTIME_FLASH_AREA
+/**
+ * \brief Populate the flash_area_addr and block_size elements,
+ *        by calling into the platform HAL.
+ *
+ * \param[in/out] info  Flash device information
+ *
+ * \return void
+ * \return does not return if the flash_area_addr and/or num_blocks
+ *         elements are unsuitable for the flash_fs.
+ */
+static void its_flash_complete_info(struct its_flash_info_t *info)
+{
+    size_t size;
+
+    /* Ask the platform for the location and size */
+    tfm_spm_hal_its_flash_block(&info->flash_area_addr,
+                                &size);
+    /* Derive num_blocks */
+    info->num_blocks = size / info->block_size;
+
+    /* Validate those parameters */
+    /* This call will not return if the base/size don't work */
+    its_flash_fs_validate_params(info);
+}
+#else
+/**
+ * \brief Dummy implementation that does nothing because the flash_area_addr
+ *        and num_blocks elements already have their values.
+ *
+ * \param[in/out] info  Flash device information
+ *
+ * \return void
+ */
+static void its_flash_complete_info(struct its_flash_info_t *info)
+{
+    /* Nothing to do */
+}
 #endif
 
-const struct its_flash_info_t its_flash_info_internal = {
+#ifndef RUNTIME_FLASH_AREA
+const
+#endif
+struct its_flash_info_t its_flash_info_internal = {
+    .complete = its_flash_complete_info,
     .init = FLASH_INFO_INIT,
     .read = FLASH_INFO_READ,
     .write = FLASH_INFO_WRITE,
     .flush = FLASH_INFO_FLUSH,
     .erase = FLASH_INFO_ERASE,
     .flash_dev = (void *)FLASH_INFO_DEV,
+#ifdef RUNTIME_FLASH_AREA
+    .flash_area_addr = 0,
+#else
     .flash_area_addr = ITS_FLASH_AREA_ADDR,
+#endif
     .sector_size = ITS_SECTOR_SIZE,
     .block_size = FLASH_INFO_BLOCK_SIZE,
+#ifdef RUNTIME_FLASH_AREA
+    .num_blocks = 0,
+#else
     .num_blocks = FLASH_INFO_NUM_BLOCKS,
+#endif
     .program_unit = ITS_FLASH_ALIGNMENT,
     .max_file_size = FLASH_INFO_MAX_FILE_SIZE,
     .max_num_files = FLASH_INFO_MAX_NUM_FILES,
