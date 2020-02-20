@@ -211,10 +211,6 @@ Secure Storage Service Definitions
 ==================================
 The SST service requires the following platform definitions:
 
-- ``SST_FLASH_AREA_ADDR`` - Defines the flash address where the secure storage
-  area starts.
-- ``SST_FLASH_AREA_SIZE`` - Defines the size of the dedicated flash area
-  for secure storage in bytes.
 - ``SST_SECTOR_SIZE`` - Defines the size of the flash sectors (the smallest
   erasable unit) in bytes.
 - ``SST_SECTORS_PER_BLOCK`` - Defines the number of contiguous SST_SECTOR_SIZE
@@ -248,6 +244,16 @@ above.
 More information about the ``flash_layout.h`` content, not SST related, is
 available in :doc:`platform readme </platform/ext/readme>` along with other
 platform information.
+
+The following optional platform definitions may also be defined in
+``flash_layout.h`` or set at build time in ``platform/ext/<TARGET_NAME>.cmake``:
+
+- ``SST_FLASH_AREA_ADDR`` - Defines the flash address where the secure storage
+  area starts.
+  If not defined, the platform must implement ``tfm_sst_hal_flash_block()``.
+- ``SST_FLASH_AREA_SIZE`` - Defines the size of the dedicated flash area
+  for secure storage in bytes.
+  If not defined, the platform must implement ``tfm_sst_hal_flash_block()``.
 
 TF-M NV Counter Interface
 =========================

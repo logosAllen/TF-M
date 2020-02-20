@@ -169,6 +169,19 @@ psa_status_t its_flash_fs_file_read(its_flash_fs_ctx_t *fs_ctx,
 psa_status_t its_flash_fs_file_delete(its_flash_fs_ctx_t *fs_ctx,
                                       const uint8_t *fid);
 
+/**
+ * \brief Validates the configuration of the flash filesystem.
+ *
+ * This function replicates the compile-time checks that cannot
+ * be perfomed at compile-time when the base address and size
+ * for the fs are provided at runtime.
+ *
+ * \param[in] info  Filesystem information
+ *
+ * \return void
+ */
+void its_flash_fs_validate_params(const struct its_flash_info_t *info);
+
 #ifdef __cplusplus
 }
 #endif
