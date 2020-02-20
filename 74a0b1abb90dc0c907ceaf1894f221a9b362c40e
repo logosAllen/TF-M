@@ -70,6 +70,24 @@
       "revId": "74a0b1abb90dc0c907ceaf1894f221a9b362c40e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "effd4438_91d1f4f8",
+        "filename": "test/framework/non_secure_suites.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000078
+      },
+      "writtenOn": "2020-02-20T02:12:28Z",
+      "side": 0,
+      "message": "Hi Mate, I run the test, and it passed. Would you please be able to provide more detail information so that I could reproduce the problem ?\n\nBelow is my test experience\n---- Code base ----\n3766f5eceb (HEAD) Build: S-IRQ: remove restriction to build Core Positive test suite\n67bc6b54a9 Alamy: unit_test/ --\u003e secure_fw/\naef65ef089 PSoC64 2M: import keys (sign)\necc9de8367 (origin/master, origin/HEAD) SST: Implement PSA Protected Storage 1.0\n\n---- Build command ----\n$ mkdir BUILD; cd BUILD\n$ cmake ../ -G\"Unix Makefiles\" -DPROJ_CONFIG\u003d`readlink -f ../configs/ConfigRegressionIPCTfmLevel2.cmake` -DTARGET_PLATFORM\u003dpsoc64 -DCOMPILER\u003dGNUARM -DBL2\u003dFalse -DCMAKE_BUILD_TYPE\u003dRelease\n$ cmake --build . -- -j\n\n---- Compiler version ----\narm-none-eabi-gcc (GNU Tools for Arm Embedded Processors 8-2019-q3-update) 8.3.1 20190703 (release) [gcc-8-branch revision 273027]\n\n---- Test result (core part/all pass) ----\nRunning Test Suite Core non-secure positive tests (TFM_CORE_TEST_1XXX)...\n\u003e Executing \u0027TFM_CORE_TEST_1001\u0027 \n  Description: \u0027Test service request from NS thread mode\u0027\n  TEST PASSED!\n\u003e Executing \u0027TFM_CORE_TEST_1003\u0027 \n  Description: \u0027Test the success of service init\u0027\n  TEST PASSED!\n\u003e Executing \u0027TFM_CORE_TEST_1017\u0027 \n  Description: \u0027Test secure irq\u0027\n  TEST PASSED!\n\u003e Executing \u0027TFM_CORE_TEST_1007\u0027 \n  Description: \u0027Test secure service buffer accesses\u0027\n  TEST PASSED!\n\u003e Executing \u0027TFM_CORE_TEST_1008\u0027 \n  Description: \u0027Test secure service to service call\u0027\n  TEST PASSED!\n\u003e Executing \u0027TFM_CORE_TEST_1010\u0027 \n  Description: \u0027Test secure service to service call with buffer handling\u0027\n  TEST PASSED!\n\u003e Executing \u0027TFM_CORE_TEST_1015\u0027 \n  Description: \u0027Test service parameter sanitization\u0027\n  TEST PASSED!\n\u003e Executing \u0027TFM_CORE_TEST_1016\u0027 \n  Description: \u0027Test outvec write\u0027\n  TEST PASSED!\nTESTSUITE PASSED!\n...\nTest suite \u0027Core non-secure positive tests (TFM_CORE_TEST_1XXX)\u0027 has  PASSED\n----------\n\n\nRun again with ARMCLANG: Passed as GNUARM\n---- Build command ----\n$ cmake ../ -G\"Unix Makefiles\" -DPROJ_CONFIG\u003d`readlink -f ../configs/ConfigRegressionIPCTfmLevel2.cmake` -DTARGET_PLATFORM\u003dpsoc64 -DCOMPILER\u003dARMCLANG -DBL2\u003dFalse -DCMAKE_BUILD_TYPE\u003dRelease\n$ cmake --build . -- -j\n\n---- Compiler version ----\nProduct: DS-5 Ultimate Edition 5.29.1\nComponent: ARM Compiler 6.10.1\nTool: armclang [5d143200]\n----------",
+      "parentUuid": "a01b78b0_51d13db4",
+      "revId": "74a0b1abb90dc0c907ceaf1894f221a9b362c40e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
