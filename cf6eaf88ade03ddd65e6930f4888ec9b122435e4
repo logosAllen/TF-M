@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "5dcf519d_f71fe4f6",
+        "filename": "platform/ext/target/musca_a/target_cfg.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000061
+      },
+      "writtenOn": "2020-02-20T11:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18ca4d18_babd8ef9",
+      "range": {
+        "startLine": 130,
+        "startChar": 8,
+        "endLine": 130,
+        "endChar": 18
+      },
+      "revId": "cf6eaf88ade03ddd65e6930f4888ec9b122435e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "187398d8_6c1349c1",
+        "filename": "platform/ext/target/musca_a/target_cfg.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000061
+      },
+      "writtenOn": "2020-02-20T11:38:02Z",
+      "side": 1,
+      "message": "Discussed offline with Mate. The comment is not required. Hence removed.",
+      "parentUuid": "cbc98a0b_07dd7a54",
+      "range": {
+        "startLine": 130,
+        "startChar": 31,
+        "endLine": 130,
+        "endChar": 70
+      },
+      "revId": "cf6eaf88ade03ddd65e6930f4888ec9b122435e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e30c5401_9befa5df",
         "filename": "platform/ext/target/musca_a/target_cfg.c",
         "patchSetId": 14
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a9c12244_fdd8c5df",
+        "filename": "platform/ext/target/musca_a/target_cfg.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000061
+      },
+      "writtenOn": "2020-02-20T11:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e30c5401_9befa5df",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 6
+      },
+      "revId": "cf6eaf88ade03ddd65e6930f4888ec9b122435e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab88c43c_d8cc8e11",
         "filename": "platform/ext/target/musca_b1/target_cfg.c",
         "patchSetId": 14
@@ -91,6 +163,30 @@
       "revId": "cf6eaf88ade03ddd65e6930f4888ec9b122435e4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8882847_8591e1e0",
+        "filename": "platform/ext/target/musca_b1/target_cfg.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000061
+      },
+      "writtenOn": "2020-02-20T11:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab88c43c_d8cc8e11",
+      "range": {
+        "startLine": 162,
+        "startChar": 8,
+        "endLine": 162,
+        "endChar": 18
+      },
+      "revId": "cf6eaf88ade03ddd65e6930f4888ec9b122435e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
