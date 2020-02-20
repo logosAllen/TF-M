@@ -54,7 +54,7 @@ void tfm_spm_hal_configure_default_isolation(
     }
 }
 
-#if TFM_LVL != 1
+#ifdef TFM_PSA_API
 
 #define MPU_REGION_TFM_UNPRIV_CODE   1
 #define MPU_REGION_TFM_UNPRIV_DATA   2
@@ -196,7 +196,7 @@ enum tfm_plat_err_t tfm_spm_hal_setup_isolation_hw(void)
 
     return TFM_PLAT_ERR_SUCCESS;
 }
-#endif /* TFM_LVL != 1 */
+#endif /* TFM_PSA_API */
 
 uint32_t tfm_spm_hal_get_ns_VTOR(void)
 {
