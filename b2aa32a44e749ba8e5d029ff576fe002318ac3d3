@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "fc49a045_d9da8cc4",
+        "filename": "cmake/Common/CompilerIarArm842.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-02-20T08:48:24Z",
+      "side": 1,
+      "message": "This has been cleaned up in a later amendment.",
+      "parentUuid": "9068a8ca_24aa4b0d",
+      "range": {
+        "startLine": 28,
+        "startChar": 40,
+        "endLine": 28,
+        "endChar": 49
+      },
+      "revId": "b2aa32a44e749ba8e5d029ff576fe002318ac3d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "088ac49e_4b748eba",
         "filename": "docs/user_guides/tfm_build_instruction_IAR.rst",
         "patchSetId": 8
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "Sure, but you\u0027re still adding it here, and making a legal copyright claim.",
       "parentUuid": "ee994ee4_9b6035bc",
+      "range": {
+        "startLine": 192,
+        "startChar": 15,
+        "endLine": 192,
+        "endChar": 24
+      },
+      "revId": "b2aa32a44e749ba8e5d029ff576fe002318ac3d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eeeee8c6_54dc6293",
+        "filename": "docs/user_guides/tfm_build_instruction_IAR.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-02-20T08:48:24Z",
+      "side": 1,
+      "message": "Removed from commit",
+      "parentUuid": "11ea2e38_724b37d3",
       "range": {
         "startLine": 192,
         "startChar": 15,
