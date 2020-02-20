@@ -1,0 +1,29 @@
+/*
+ * Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ *
+ */
+
+#ifndef __TFM_HAL_PS_H__
+#define __TFM_HAL_PS_H__
+
+#include <stdint.h>
+
+#include "tfm_hal_its.h"
+
+/**
+ * \brief Retrieve the filesystem config for PS.
+ *
+ * Note that this function should ensure that the values returned do
+ * not result in a security compromise.
+ *
+ * \param[out] fs_info      Filesystem config information
+ *
+ * \return void
+ * If an error is detected within this function, is should leave the
+ * content of fs_info unchanged.
+ */
+void tfm_hal_ps_fs_info(struct flash_fs_info_t *fs_info);
+
+#endif /* __TFM_HAL_PS_H__ */
