@@ -169,6 +169,15 @@ psa_status_t its_flash_fs_file_read(its_flash_fs_ctx_t *fs_ctx,
 psa_status_t its_flash_fs_file_delete(its_flash_fs_ctx_t *fs_ctx,
                                       const uint8_t *fid);
 
+/**
+ * \brief Validates the base address and size of the flash filesystem.
+ *
+ * \param[in] info  Filesystem information
+ *
+ * \return void
+ */
+void its_flash_fs_validate_params(const struct its_flash_info_t *info);
+
 #ifdef __cplusplus
 }
 #endif

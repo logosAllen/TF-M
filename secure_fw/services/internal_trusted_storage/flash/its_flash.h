@@ -61,6 +61,18 @@ enum its_flash_id_t {
  */
 struct its_flash_info_t {
     /**
+     * \brief Populate the flash_area_addr and block_size elements, if they
+     *        have not already been populated.
+     *
+     * \param[in/out] info  Flash device information
+     *
+     * \return void
+     * \return does not return if the flash_area_addr and/or num_blocks
+     *         elements are unsuitable for the flash_fs.
+     */
+    void (*complete)(struct its_flash_info_t *info);
+
+    /**
      * \brief Initialize the Flash Interface.
      *
      * \param[in] info  Flash device information
