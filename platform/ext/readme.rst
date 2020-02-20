@@ -226,6 +226,8 @@ The SST service requires the following definitions:
 .. Note::
 
     The sectors must be consecutive.
+    The platform may implement ``tfm_spm_hal_sst_flash_block()`` as an alternative
+    to defining ``SST_FLASH_AREA_ADDR`` and ``SST_FLASH_AREA_SIZE``.
 
 Internal Trusted Storage (ITS) Service definitions
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -251,6 +253,8 @@ The ITS service requires the following definitions:
 .. Note::
 
     The sectors must be consecutive.
+    The platform may implement ``tfm_spm_hal_its_flash_block()`` as an alternative
+    to defining ``ITS_FLASH_AREA_ADDR`` and ``ITS_FLASH_AREA_SIZE``.
 
 ***************************************
 Expose target support for HW components

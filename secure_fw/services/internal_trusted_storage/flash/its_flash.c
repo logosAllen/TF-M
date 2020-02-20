@@ -9,17 +9,22 @@
 
 #define MAX_BLOCK_DATA_COPY 256
 
-extern const struct its_flash_info_t its_flash_info_internal;
-extern const struct its_flash_info_t its_flash_info_external;
+extern struct its_flash_info_t its_flash_info_internal;
+extern struct its_flash_info_t its_flash_info_external;
 
-static const struct its_flash_info_t *const flash_infos[] = {
+static struct its_flash_info_t *const flash_infos[] = {
     [ITS_FLASH_ID_INTERNAL] = &its_flash_info_internal,
     [ITS_FLASH_ID_EXTERNAL] = &its_flash_info_external,
 };
 
 const struct its_flash_info_t *its_flash_get_info(enum its_flash_id_t id)
 {
-    return flash_infos[id];
+    struct its_flash_info_t *ret = flash_infos[id];
+
+    /* Ensure that the struct we're return is fully-populated */
+    ret->complete(ret);
+
+    return ret;
 }
 
 psa_status_t its_flash_block_to_block_move(const struct its_flash_info_t *info,
