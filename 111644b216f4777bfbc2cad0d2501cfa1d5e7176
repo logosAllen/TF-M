@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "577f5689_c3a1b09a",
+        "filename": "tools/tfm_generated_file_list.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-02-20T09:54:24Z",
+      "side": 1,
+      "message": "New entries have been added. Do we need to update the version number?",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 21
+      },
+      "revId": "111644b216f4777bfbc2cad0d2501cfa1d5e7176",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d15b966_e811ff87",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-02-20T09:54:24Z",
+      "side": 1,
+      "message": "Appending .replace(\"\\\\\",\"/\")) will ensure no bad include paths are added to cmake or c files under windows.\nI think both python, cmake and C compilers are happy with / used as directory separator even on windows. Are we using these paths somewhere else?\n\n(Note: I tested the fix and it seems to work on windows both from git-bash and cmd.exe.)",
+      "revId": "111644b216f4777bfbc2cad0d2501cfa1d5e7176",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
