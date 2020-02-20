@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -11,6 +11,7 @@
 #ifndef __TFM_INTERNAL_H__
 #define __TFM_INTERNAL_H__
 
+#ifndef TFM_PSA_API
 #ifdef TFM_MULTI_CORE_TOPOLOGY
 typedef void (*nsfptr_t) (void);
 #else
@@ -63,11 +64,6 @@ void tfm_core_get_caller_client_id_handler(const uint32_t svc_args[]);
 void tfm_core_memory_permission_check_handler(const uint32_t svc_args[]);
 
 /**
- * \brief Handle an SPM request by a secure service
- */
-void tfm_core_spm_request_handler(const struct tfm_state_context_t *svc_ctx);
-
-/**
  * \brief Check whether a buffer is ok for writing to by the privileged API
  *        function.
  *
@@ -87,20 +83,6 @@ int32_t tfm_core_check_buffer_access(uint32_t  partition_idx,
                                      void     *start_addr,
                                      size_t    len,
                                      uint32_t  alignment);
-
-/**
- * \brief Retrieve secure partition related data from shared memory area, which
- *        stores shared data between bootloader and runtime firmware.
- *
- * \param[in] args  Pointer to stack frame, which carries input parameters.
- */
-void tfm_core_get_boot_data_handler(uint32_t args[]);
-
-/**
- * \brief Validate the content of shared memory area, which stores the shared
- *        data between bootloader and runtime firmware.
- */
-void tfm_core_validate_boot_data(void);
 
 /**
  * \brief Handle deprivileged request
@@ -132,10 +114,31 @@ void tfm_core_psa_wait(uint32_t *svc_args);
  * \brief Handle request to record IRQ processed
  */
 void tfm_core_psa_eoi(uint32_t *svc_args);
+#else /* !defined(TFM_PSA_API) */
 
 /**
  * \brief Move to handler mode by a SVC for specific purpose
  */
 void tfm_core_handler_mode(void);
+#endif /* !defined(TFM_PSA_API) */
+
+/**
+ * \brief Retrieve secure partition related data from shared memory area, which
+ *        stores shared data between bootloader and runtime firmware.
+ *
+ * \param[in] args  Pointer to stack frame, which carries input parameters.
+ */
+void tfm_core_get_boot_data_handler(uint32_t args[]);
+
+/**
+ * \brief Validate the content of shared memory area, which stores the shared
+ *        data between bootloader and runtime firmware.
+ */
+void tfm_core_validate_boot_data(void);
+
+/**
+ * \brief Handle an SPM request by a secure service
+ */
+void tfm_core_spm_request_handler(const struct tfm_state_context_t *svc_ctx);
 
 #endif /* __TFM_INTERNAL_H__ */
