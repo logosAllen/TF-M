@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbc98a0b_07dd7a54",
+        "filename": "platform/ext/target/musca_a/target_cfg.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-02-20T10:33:21Z",
+      "side": 1,
+      "message": "What does this comment exactly mean? Do this regions need to appear in the linker configuration file? For what purposes?",
+      "range": {
+        "startLine": 130,
+        "startChar": 31,
+        "endLine": 130,
+        "endChar": 70
+      },
+      "revId": "cf6eaf88ade03ddd65e6930f4888ec9b122435e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18ca4d18_babd8ef9",
+        "filename": "platform/ext/target/musca_a/target_cfg.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-02-20T10:33:21Z",
+      "side": 1,
+      "message": "Can the magic numbers be removed from here as well? (and other files if there is any)",
+      "range": {
+        "startLine": 130,
+        "startChar": 8,
+        "endLine": 130,
+        "endChar": 18
+      },
+      "revId": "cf6eaf88ade03ddd65e6930f4888ec9b122435e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e30c5401_9befa5df",
+        "filename": "platform/ext/target/musca_a/target_cfg.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-02-20T10:33:21Z",
+      "side": 1,
+      "message": "This is done automatically by the TF-M core for every interrupt that is registered for a service. See the call        \n\n        irq_target_state \u003d tfm_spm_hal_set_irq_target_state(\n                                          tfm_core_irq_signals[i].irq_line,\n                                          TFM_IRQ_TARGET_STATE_SECURE);\nin int32_t tfm_core_init(void)",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 6
+      },
+      "revId": "cf6eaf88ade03ddd65e6930f4888ec9b122435e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab88c43c_d8cc8e11",
+        "filename": "platform/ext/target/musca_b1/target_cfg.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-02-20T10:33:21Z",
+      "side": 1,
+      "message": "magic numbers",
+      "range": {
+        "startLine": 162,
+        "startChar": 8,
+        "endLine": 162,
+        "endChar": 18
+      },
+      "revId": "cf6eaf88ade03ddd65e6930f4888ec9b122435e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
