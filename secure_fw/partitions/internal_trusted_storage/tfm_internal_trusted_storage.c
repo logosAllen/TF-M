@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2019-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -16,10 +17,10 @@
 #include "its_utils.h"
 
 #ifndef ITS_BUF_SIZE
-/* By default, set the ITS buffer size to the max asset size so that all
+/* By default, set the ITS buffer size to the block size so that all
  * requests can be handled in one iteration.
  */
-#define ITS_BUF_SIZE ITS_MAX_ASSET_SIZE
+#define ITS_BUF_SIZE (ITS_SECTORS_PER_BLOCK * ITS_SECTOR_SIZE)
 #endif
 
 /* Buffer to store asset data from the caller.

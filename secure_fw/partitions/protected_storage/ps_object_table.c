@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -15,6 +16,7 @@
 #include "nv_counters/ps_nv_counters.h"
 #include "psa/internal_trusted_storage.h"
 #include "tfm_memory_utils.h"
+#include "ps_object_defs.h"
 #include "ps_utils.h"
 #include "tfm_ps_defs.h"
 
@@ -43,18 +45,12 @@ struct ps_obj_table_entry_t {
     int32_t client_id;              /*!< Client ID */
 };
 
-/* Specifies number of entries in the table. The number of entries is the
- * number of assets, defined in asset_defs.h, plus one extra entry to store
- * a new object when the code processes a change in a file.
- */
-#define PS_OBJ_TABLE_ENTRIES (PS_NUM_ASSETS + 1)
-
 /*!
- * \struct ps_obj_table_t
+ * \struct ps_obj_table_hdr_t
  *
- * \brief Object table structure.
+ * \brief Object table header structure.
  */
-struct ps_obj_table_t {
+struct ps_obj_table_hdr_t {
 #ifdef PS_ENCRYPTION
   union ps_crypto_t crypto;      /*!< Crypto metadata. */
 #endif
@@ -66,6 +62,24 @@ struct ps_obj_table_t {
                                   *   object tables.
                                   */
 #endif /* PS_ROLLBACK_PROTECTION */
+};
+
+#define PS_OBJ_TABLE_HDR_SIZE sizeof(struct ps_obj_table_hdr_t)
+
+/* Specifies the maximum possible number of entries in the table.
+ * This needs to be greater than or equal to the number of assets plus one
+ * extra entry to store a new object when the code processes a change in a file.
+ */
+#define PS_OBJ_TABLE_ENTRIES ((PS_MAX_OBJECT_DATA_SIZE - PS_OBJ_TABLE_HDR_SIZE) \
+                               / sizeof(struct ps_obj_table_entry_t))
+
+/*!
+ * \struct ps_obj_table_t
+ *
+ * \brief Object table structure.
+ */
+struct ps_obj_table_t {
+  struct ps_obj_table_hdr_t hdr; /*!< Header. */
 
   struct ps_obj_table_entry_t obj_db[PS_OBJ_TABLE_ENTRIES]; /*!< Table's
                                                              *   entries
@@ -175,7 +189,7 @@ struct ps_crypto_assoc_data_t {
 
 /* Check at compilation time if metadata fits in g_ps_object.data */
 PS_UTILS_BOUND_CHECK(OBJ_TABLE_NOT_FIT_IN_STATIC_OBJ_DATA_BUF,
-                     PS_OBJ_TABLE_SIZE, PS_MAX_ASSET_SIZE);
+                     PS_OBJ_TABLE_SIZE, PS_MAX_OBJECT_DATA_SIZE);
 
 enum ps_obj_table_state {
     PS_OBJ_TABLE_VALID = 0,   /*!< Table content is valid */
@@ -334,7 +348,7 @@ __STATIC_INLINE psa_status_t ps_object_table_nvc_generate_auth_tag(
                                               struct ps_obj_table_t *obj_table)
 {
     struct ps_crypto_assoc_data_t assoc_data;
-    union ps_crypto_t *crypto = &obj_table->crypto;
+    union ps_crypto_t *crypto = &obj_table->hdr.crypto;
 
     /* Get new IV */
     ps_crypto_get_iv(crypto);
@@ -359,7 +373,7 @@ static void ps_object_table_authenticate(uint8_t table_idx,
                                        struct ps_obj_table_init_ctx_t *init_ctx)
 {
     struct ps_crypto_assoc_data_t assoc_data;
-    union ps_crypto_t *crypto = &init_ctx->p_table[table_idx]->crypto;
+    union ps_crypto_t *crypto = &init_ctx->p_table[table_idx]->hdr.crypto;
     psa_status_t err;
 
     /* Init associated data with NVC 1 */
@@ -458,7 +472,7 @@ __attribute__ ((always_inline))
 __STATIC_INLINE psa_status_t ps_object_table_generate_auth_tag(
                                               struct ps_obj_table_t *obj_table)
 {
-    union ps_crypto_t *crypto = &obj_table->crypto;
+    union ps_crypto_t *crypto = &obj_table->hdr.crypto;
 
     /* Get new IV */
     ps_crypto_get_iv(crypto);
@@ -480,7 +494,7 @@ __STATIC_INLINE void ps_object_table_authenticate_ctx_tables(
 {
     psa_status_t err;
     union ps_crypto_t *crypto =
-                                &init_ctx->p_table[PS_OBJ_TABLE_IDX_0]->crypto;
+                                &init_ctx->p_table[PS_OBJ_TABLE_IDX_0]->hdr.crypto;
 
     /* Authenticate table 0 if data is valid */
     if (init_ctx->table_state[PS_OBJ_TABLE_IDX_0] != PS_OBJ_TABLE_INVALID) {
@@ -494,7 +508,7 @@ __STATIC_INLINE void ps_object_table_authenticate_ctx_tables(
 
     /* Authenticate table 1 if data is valid */
     if (init_ctx->table_state[PS_OBJ_TABLE_IDX_1] != PS_OBJ_TABLE_INVALID) {
-        crypto = &init_ctx->p_table[PS_OBJ_TABLE_IDX_1]->crypto;
+        crypto = &init_ctx->p_table[PS_OBJ_TABLE_IDX_1]->hdr.crypto;
 
         err = ps_crypto_authenticate(crypto,
                                      PS_CRYPTO_ASSOCIATED_DATA(crypto),
@@ -601,12 +615,12 @@ __STATIC_INLINE void ps_object_table_validate_version(
      * FIXME: backward compatibility could be considered in future revisions.
      */
     if (PS_OBJECT_SYSTEM_VERSION !=
-        init_ctx->p_table[PS_OBJ_TABLE_IDX_0]->version) {
+        init_ctx->p_table[PS_OBJ_TABLE_IDX_0]->hdr.version) {
         init_ctx->table_state[PS_OBJ_TABLE_IDX_0] = PS_OBJ_TABLE_INVALID;
     }
 
     if (PS_OBJECT_SYSTEM_VERSION !=
-        init_ctx->p_table[PS_OBJ_TABLE_IDX_1]->version) {
+        init_ctx->p_table[PS_OBJ_TABLE_IDX_1]->hdr.version) {
         init_ctx->table_state[PS_OBJ_TABLE_IDX_1] = PS_OBJ_TABLE_INVALID;
     }
 }
@@ -820,7 +834,7 @@ psa_status_t ps_object_table_create(void)
     ps_obj_table_ctx.active_table  = PS_OBJ_TABLE_IDX_1;
     ps_obj_table_ctx.scratch_table = PS_OBJ_TABLE_IDX_0;
 
-    p_table->version = PS_OBJECT_SYSTEM_VERSION;
+    p_table->hdr.version = PS_OBJECT_SYSTEM_VERSION;
 
     /* Save object table contents */
     return ps_object_table_save_table(p_table);
@@ -891,7 +905,7 @@ psa_status_t ps_object_table_init(uint8_t *obj_data)
 #endif /* PS_ROLLBACK_PROTECTION */
 
 #ifdef PS_ENCRYPTION
-    ps_crypto_set_iv(&ps_obj_table_ctx.obj_table.crypto);
+    ps_crypto_set_iv(&ps_obj_table_ctx.obj_table.hdr.crypto);
 #endif
 
     return PSA_SUCCESS;
@@ -975,7 +989,7 @@ psa_status_t ps_object_table_set_obj_tbl_info(psa_storage_uid_t uid,
     (void)tfm_memcpy(p_table->obj_db[idx].tag, obj_tbl_info->tag,
                      PS_TAG_LEN_BYTES);
 #else
-    p_table->obj_db[idx].version = obj_tbl_info->version;
+    p_table->obj_db[idx].hdr.version = obj_tbl_info->hdr.version;
 #endif
 
     err = ps_object_table_save_table(p_table);
@@ -1011,7 +1025,7 @@ psa_status_t ps_object_table_get_obj_tbl_info(psa_storage_uid_t uid,
     (void)tfm_memcpy(obj_tbl_info->tag, p_table->obj_db[idx].tag,
                      PS_TAG_LEN_BYTES);
 #else
-    obj_tbl_info->version = p_table->obj_db[idx].version;
+    obj_tbl_info->hdr.version = p_table->obj_db[idx].hdr.version;
 #endif
 
     return PSA_SUCCESS;

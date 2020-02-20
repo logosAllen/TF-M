@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2017-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -232,7 +233,7 @@ psa_status_t ps_object_create(psa_storage_uid_t uid, int32_t client_id,
 #endif
 
     /* Boundary check the incoming request */
-    if (size > PS_MAX_ASSET_SIZE) {
+    if (size > PS_MAX_OBJECT_DATA_SIZE) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 

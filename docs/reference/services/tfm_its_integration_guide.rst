@@ -197,10 +197,6 @@ Internal Trusted Storage Service Definitions
 ============================================
 The ITS service requires the following platform definitions:
 
-- ``ITS_FLASH_AREA_ADDR`` - Defines the flash address where the internal trusted
-  storage area starts.
-- ``ITS_FLASH_AREA_SIZE`` - Defines the size of the dedicated flash area for
-  internal trusted storage in bytes.
 - ``ITS_SECTOR_SIZE`` - Defines the size of the flash sectors (the smallest
   erasable unit) in bytes.
 - ``ITS_SECTORS_PER_BLOCK`` - Defines the number of contiguous ITS_SECTOR_SIZE
@@ -210,15 +206,6 @@ The ITS service requires the following platform definitions:
 - ``ITS_FLASH_PROGRAM_UNIT`` - Defines the smallest flash programmable unit in
   bytes. Valid values are powers of two between 1 and ``ITS_SECTOR_SIZE``
   inclusive.
-- ``ITS_MAX_ASSET_SIZE`` - Defines the maximum asset size to be stored in the
-  ITS area. This size is used to define the temporary buffers used by ITS to
-  read/write the asset content from/to flash. The memory used by the temporary
-  buffers is allocated statically as ITS does not use dynamic memory allocation.
-- ``ITS_NUM_ASSETS`` - Defines the maximum number of assets to be stored in the
-  ITS area. This number is used to dimension statically the filesystem metadata
-  tables in RAM (fast access) and flash (persistent storage). The memory used by
-  the filesystem metadata tables is allocated statically as ITS does not use
-  dynamic memory allocation.
 
 The sectors reserved to be used as internal trusted storage **must** be
 contiguous sectors starting at ``ITS_FLASH_AREA_ADDR``.
@@ -234,6 +221,23 @@ platform information.
 The following optional platform definitions may also be defined in
 ``flash_layout.h`` or set at build time in ``platform/ext/<TARGET_NAME>.cmake``:
 
+- ``ITS_FLASH_AREA_ADDR`` - Defines the flash address where the internal trusted
+  storage area starts.
+  If not defined, the platform must implement ``tfm_its_hal_fs_info()``.
+- ``ITS_FLASH_AREA_SIZE`` - Defines the size of the dedicated flash area for
+  internal trusted storage in bytes.
+  If not defined, the platform must implement ``tfm_its_hal_fs_info()``.
+- ``ITS_MAX_ASSET_SIZE`` - Defines the maximum asset size to be stored in the
+  ITS area. This size is used to define the temporary buffers used by ITS to
+  read/write the asset content from/to flash. The memory used by the temporary
+  buffers is allocated statically as ITS does not use dynamic memory allocation.
+  If not defined, the platform must implement ``tfm_its_hal_fs_info()``.
+- ``ITS_NUM_ASSETS`` - Defines the maximum number of assets to be stored in the
+  ITS area. This number is used to dimension statically the filesystem metadata
+  tables in RAM (fast access) and flash (persistent storage). The memory used by
+  the filesystem metadata tables is allocated statically as ITS does not use
+  dynamic memory allocation.
+  If not defined, the platform must implement ``tfm_its_hal_fs_info()``.
 - ``ITS_BUF_SIZE``- Defines the size of the partition's internal data transfer
   buffer. If not provided, then ``ITS_MAX_ASSET_SIZE`` is used to allow asset
   data to be copied between the client and the filesystem in one iteration.
@@ -282,6 +286,8 @@ needs. The list of ITS services flags are:
   service. This flag is ``OFF`` by default. The ITS regression tests write/erase
   storage multiple time, so enabling this flag can increase the life of flash
   memory when testing.
+  If this flag is set to ``ON``, ITS_RAM_FS_SIZE must also be provided. This
+  specifies the size of the block of RAM to be used to simulate the flash.
 
   .. Note::
     If this flag is disabled when running the regression tests, then it is

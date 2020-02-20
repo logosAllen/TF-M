@@ -211,10 +211,6 @@ Protected Storage Service Definitions
 =====================================
 The PS service requires the following platform definitions:
 
-- ``PS_FLASH_AREA_ADDR`` - Defines the flash address where the protected storage
-  area starts.
-- ``PS_FLASH_AREA_SIZE`` - Defines the size of the dedicated flash area
-  for protected storage in bytes.
 - ``PS_SECTOR_SIZE`` - Defines the size of the flash sectors (the smallest
   erasable unit) in bytes.
 - ``PS_SECTORS_PER_BLOCK`` - Defines the number of contiguous PS_SECTOR_SIZE
@@ -224,15 +220,6 @@ The PS service requires the following platform definitions:
 - ``PS_FLASH_PROGRAM_UNIT`` - Defines the smallest flash programmable unit in
   bytes. Valid values are powers of two between 1 and ``PS_SECTOR_SIZE``
   inclusive.
-- ``PS_MAX_ASSET_SIZE`` - Defines the maximum asset size to be stored in the
-  PS area. This size is used to define the temporary buffers used by PS to
-  read/write the asset content from/to flash. The memory used by the temporary
-  buffers is allocated statically as PS does not use dynamic memory allocation.
-- ``PS_NUM_ASSETS`` - Defines the maximum number of assets to be stored in the
-  PS area. This number is used to dimension statically the object table size in
-  RAM (fast access) and flash (persistent storage). The memory used by the
-  object table is allocated statically as PS does not use dynamic memory
-  allocation.
 
 The sectors reserved to be used as protected storage **must** be contiguous
 sectors starting at ``PS_FLASH_AREA_ADDR``.
@@ -248,6 +235,27 @@ above.
 More information about the ``flash_layout.h`` content, not PS related, is
 available in :doc:`platform readme </platform/ext/readme>` along with other
 platform information.
+
+The following optional platform definitions may also be defined in
+``flash_layout.h`` or set at build time in ``platform/ext/<TARGET_NAME>.cmake``:
+
+- ``PS_FLASH_AREA_ADDR`` - Defines the flash address where the protected storage
+  area starts.
+  If not defined, the platform must implement ``tfm_ps_hal_fs_info()``.
+- ``PS_FLASH_AREA_SIZE`` - Defines the size of the dedicated flash area
+  for protected storage in bytes.
+  If not defined, the platform must implement ``tfm_ps_hal_fs_info()``.
+- ``PS_MAX_ASSET_SIZE`` - Defines the maximum asset size to be stored in the
+  PS area. This size is used to define the temporary buffers used by PS to
+  read/write the asset content from/to flash. The memory used by the temporary
+  buffers is allocated statically as PS does not use dynamic memory allocation.
+  If not defined, the platform must implement ``tfm_ps_hal_fs_info()``.
+- ``PS_NUM_ASSETS`` - Defines the maximum number of assets to be stored in the
+  PS area. This number is used to dimension statically the object table size in
+  RAM (fast access) and flash (persistent storage). The memory used by the
+  object table is allocated statically as PS does not use dynamic memory
+  allocation.
+  If not defined, the platform must implement ``tfm_ps_hal_fs_info()``.
 
 TF-M NV Counter Interface
 =========================
@@ -332,6 +340,8 @@ needs. The list of PS services flags are:
   service. This flag is ``OFF`` by default. The PS regression tests write/erase
   storage multiple time, so enabling this flag can increase the life of flash
   memory when testing.
+  If this flag is set to ``ON``, PS_RAM_FS_SIZE must also be provided. This
+  specifies the size of the block of RAM to be used to simulate the flash.
 
   .. Note::
     If this flag is disabled when running the regression tests, then it is
@@ -359,3 +369,4 @@ needs. The list of PS services flags are:
 --------------
 
 *Copyright (c) 2018-2020, Arm Limited. All rights reserved.*
+*Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.*

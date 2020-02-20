@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -44,7 +45,11 @@ struct ps_obj_header_t {
 };
 
 
-#define PS_MAX_OBJECT_DATA_SIZE  PS_MAX_ASSET_SIZE
+#define PS_OBJECT_HEADER_SIZE    sizeof(struct ps_obj_header_t)
+
+/* Every object, plus its header, must fit in a single block */
+#define PS_MAX_OBJECT_DATA_SIZE  (PS_SECTORS_PER_BLOCK * PS_SECTOR_SIZE \
+                                   - PS_OBJECT_HEADER_SIZE)
 
 /*!
  * \struct ps_object_t
@@ -58,7 +63,6 @@ struct ps_object_t {
 };
 
 
-#define PS_OBJECT_HEADER_SIZE    sizeof(struct ps_obj_header_t)
 #define PS_MAX_OBJECT_SIZE       sizeof(struct ps_object_t)
 
 /*!

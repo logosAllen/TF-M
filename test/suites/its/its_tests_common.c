@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2019-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -13,11 +14,12 @@
 #include "tfm_memory_utils.h"
 #endif
 #include "flash_layout.h"
+#include "tfm_its_hal.h"
 
 #define TEST_019_CYCLES    3U
 
-static const uint8_t write_asset_data[ITS_MAX_ASSET_SIZE] = {0xBF};
-static uint8_t read_asset_data[ITS_MAX_ASSET_SIZE] = {0};
+static const uint8_t write_asset_data[ITS_SECTORS_PER_BLOCK * ITS_SECTOR_SIZE] = {0xBF};
+static uint8_t read_asset_data[ITS_SECTORS_PER_BLOCK * ITS_SECTOR_SIZE] = {0};
 
 void tfm_its_test_common_001(struct test_result_t *ret)
 {
@@ -960,6 +962,13 @@ void tfm_its_test_common_018(struct test_result_t *ret)
     ret->val = TEST_PASSED;
 }
 
+static uint32_t tfm_its_test_max_asset_size(void) {
+    struct flash_fs_info_t fs_info;
+
+    tfm_its_hal_fs_info(&fs_info);
+    return fs_info.max_asset_size;
+}
+
 void tfm_its_test_common_019(struct test_result_t *ret)
 {
     uint8_t cycle;
@@ -971,9 +980,9 @@ void tfm_its_test_common_019(struct test_result_t *ret)
         TEST_UID_2,
         TEST_UID_3};
     const size_t test_asset_sizes[TEST_019_CYCLES] = {
-        ITS_MAX_ASSET_SIZE >> 2,
-        ITS_MAX_ASSET_SIZE >> 1,
-        ITS_MAX_ASSET_SIZE};
+        tfm_its_test_max_asset_size() >> 2,
+        tfm_its_test_max_asset_size() >> 1,
+        tfm_its_test_max_asset_size()};
 
     /* Loop to test different asset sizes and UID's*/
     for (cycle = 0; cycle < TEST_019_CYCLES; cycle++) {

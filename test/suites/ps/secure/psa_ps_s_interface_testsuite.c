@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2019-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -11,6 +12,7 @@
 
 #include "s_test_helpers.h"
 #include "tfm_memory_utils.h"
+#include "tfm_ps_hal.h"
 #include "psa/protected_storage.h"
 #include "test/framework/test_framework_helpers.h"
 #include "flash_layout.h"
@@ -43,8 +45,8 @@
 
 #define TEST_1022_CYCLES         3U
 
-static const uint8_t write_asset_data[PS_MAX_ASSET_SIZE] = {0xBF};
-static uint8_t read_asset_data[PS_MAX_ASSET_SIZE] = {0};
+static const uint8_t write_asset_data[PS_SECTOR_SIZE * PS_SECTORS_PER_BLOCK] = {0xBF};
+static uint8_t read_asset_data[PS_SECTOR_SIZE * PS_SECTORS_PER_BLOCK] = {0};
 static size_t read_asset_datal_len = 0;
 
 /* List of tests */
@@ -1139,6 +1141,13 @@ static void tfm_ps_test_2021(struct test_result_t *ret)
     ret->val = TEST_PASSED;
 }
 
+static uint32_t tfm_ps_test_max_asset_size(void) {
+    struct flash_fs_info_t fs_info;
+
+    tfm_ps_hal_fs_info(&fs_info);
+    return fs_info.max_asset_size;
+}
+
 /**
  * \brief Tests set, get_info, get and remove function with:
  * - Valid UID's
@@ -1154,9 +1163,9 @@ static void tfm_ps_test_2022(struct test_result_t *ret)
         TEST_UID_2,
         TEST_UID_3};
     const uint32_t test_asset_sizes[TEST_1022_CYCLES] = {
-        PS_MAX_ASSET_SIZE >> 2,
-        PS_MAX_ASSET_SIZE >> 1,
-        PS_MAX_ASSET_SIZE};
+        tfm_ps_test_max_asset_size() >> 2,
+        tfm_ps_test_max_asset_size() >> 1,
+        tfm_ps_test_max_asset_size()};
 
     /* Loop to test different asset sizes and UID's*/
     for (cycle = 0; cycle < TEST_1022_CYCLES; cycle++) {

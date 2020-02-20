@@ -226,6 +226,9 @@ The PS service requires the following definitions:
 .. Note::
 
     The sectors must be consecutive.
+    The platform may implement ``tfm_ps_hal_fs_info()`` as an alternative
+    to defining ``PS_FLASH_AREA_ADDR``, ``PS_FLASH_AREA_SIZE``,
+    ``PS_MAX_ASSET_SIZE``, and ``PS_NUM_ASSETS``.
 
 Internal Trusted Storage (ITS) Service definitions
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -251,6 +254,9 @@ The ITS service requires the following definitions:
 .. Note::
 
     The sectors must be consecutive.
+    The platform may implement ``tfm_its_hal_fs_info()`` as an alternative
+    to defining ``ITS_FLASH_AREA_ADDR``, ``ITS_FLASH_AREA_SIZE``,
+    ``ITS_MAX_ASSET_SIZE``, and ``ITS_NUM_ASSETS``.
 
 ***************************************
 Expose target support for HW components
@@ -266,3 +272,4 @@ HW components:
 --------------
 
 *Copyright (c) 2017-2020, Arm Limited. All rights reserved.*
+*Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.*
