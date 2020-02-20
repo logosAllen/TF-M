@@ -218,6 +218,17 @@ void PPC_Handler(void)
     tfm_access_violation_handler();
 }
 
+#ifdef PSA_API_TEST_IPC
+void NMI_Handler(void)
+{
+    /* Print fault message*/
+    ERROR_MSG("Oops... NMI fault!!!");
+
+    /* Trigger warm-reset */
+    tfm_spm_hal_system_reset();
+}
+#endif
+
 uint32_t tfm_spm_hal_get_ns_VTOR(void)
 {
     return memory_regions.non_secure_code_start;
