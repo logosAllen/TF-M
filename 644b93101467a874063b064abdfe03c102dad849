@@ -1,0 +1,917 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c136018_b513fde4",
+        "filename": "docs/design_documents/tfm_crypto_design.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "2019-2020.\nHi,sorry, we should modify the year here first, others patch is based on this.",
+      "range": {
+        "startLine": 198,
+        "startChar": 15,
+        "endLine": 198,
+        "endChar": 19
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91919b51_014c9d95",
+        "filename": "docs/user_guides/services/tfm_crypto_integration_guide.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 90,
+        "startChar": 20,
+        "endLine": 90,
+        "endChar": 24
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f4f5127_9adac2ee",
+        "filename": "interface/include/psa/crypto_compat.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 14,
+        "startChar": 18,
+        "endLine": 14,
+        "endChar": 22
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8be0c6b3_04de4649",
+        "filename": "interface/include/psa/crypto_extra.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "388c70bb_fa57594c",
+        "filename": "interface/include/psa/crypto_extra.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "remove the line.",
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cb35bf5_40ef0e38",
+        "filename": "interface/include/psa/crypto_struct.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "remove those spaces at the end of each line.",
+      "range": {
+        "startLine": 32,
+        "startChar": 73,
+        "endLine": 32,
+        "endChar": 74
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b3f5163_dec6fda5",
+        "filename": "interface/include/psa/crypto_struct.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "remove those two extra lines.",
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7605e6d_8d668727",
+        "filename": "interface/include/tfm_veneers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "2020\nneed to modify the template file.",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8185512_b5c7f709",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7b60198_92ecb1b4",
+        "filename": "interface/src/tfm_crypto_ipc_api.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c961b12f_ffd7a74b",
+        "filename": "platform/ext/target/mps2/an519/partition/region_defs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "032a1afe_6d470725",
+        "filename": "platform/ext/target/mps2/an521/partition/region_defs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27ec3fa7_aa9a85a6",
+        "filename": "platform/ext/target/mps2/an539/partition/region_defs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "2019-2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "669445dd_fa29573b",
+        "filename": "platform/ext/target/mps3/an524/partition/region_defs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "2019-2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e360a370_765ce8cd",
+        "filename": "platform/ext/target/musca_a/partition/region_defs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66cf341b_0553a227",
+        "filename": "platform/ext/target/musca_s1/partition/region_defs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e682b3e_9c9e6f73",
+        "filename": "platform/ext/target/sse-200_aws/partition/region_defs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f185179_9f308af8",
+        "filename": "secure_fw/ns_callable/tfm_veneers.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "2020\nneed to modify the template file.",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54e6de5c_9daa9d0c",
+        "filename": "secure_fw/services/crypto/CMakeLists.inc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 25
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd24806c_0a87128b",
+        "filename": "secure_fw/services/crypto/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 25
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f79e25ee_6e28fd9e",
+        "filename": "secure_fw/services/crypto/crypto_aead.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "2019-2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eef71505_b3470d91",
+        "filename": "secure_fw/services/crypto/crypto_alloc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a177185_130ee9bf",
+        "filename": "secure_fw/services/crypto/crypto_asymmetric.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "2019-2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57e0195b_b29a053c",
+        "filename": "secure_fw/services/crypto/crypto_cipher.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e69ae7bd_0f2d3f74",
+        "filename": "secure_fw/services/crypto/crypto_hash.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae03aa73_edd8bfe1",
+        "filename": "secure_fw/services/crypto/crypto_key.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "488779ce_851e255f",
+        "filename": "secure_fw/services/crypto/crypto_key.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "remove the line",
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04f76cd9_66e3c3c1",
+        "filename": "secure_fw/services/crypto/crypto_key_derivation.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce10c5fb_8393346f",
+        "filename": "secure_fw/services/crypto/crypto_key_derivation.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "move the tab",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 1
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15088c88_4533a41c",
+        "filename": "secure_fw/services/crypto/crypto_key_derivation.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "delete them",
+      "range": {
+        "startLine": 277,
+        "startChar": 4,
+        "endLine": 278,
+        "endChar": 25
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "551f2864_a8f08ef4",
+        "filename": "secure_fw/services/crypto/crypto_key_derivation.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "if doesn\u0027t need them, remove them.",
+      "range": {
+        "startLine": 287,
+        "startChar": 3,
+        "endLine": 292,
+        "endChar": 6
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78e4742c_59ca8de8",
+        "filename": "secure_fw/services/crypto/crypto_key_derivation.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "remove them.",
+      "range": {
+        "startLine": 294,
+        "startChar": 4,
+        "endLine": 298,
+        "endChar": 6
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "820efa58_855d3e11",
+        "filename": "secure_fw/services/crypto/crypto_key_derivation.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "remove the tabs",
+      "range": {
+        "startLine": 444,
+        "startChar": 0,
+        "endLine": 444,
+        "endChar": 3
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d4d6732_d34f2572",
+        "filename": "secure_fw/services/crypto/crypto_mac.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "2019-2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "336660e9_33511179",
+        "filename": "secure_fw/services/crypto/crypto_spe.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "2019-2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37f386a0_41cd8024",
+        "filename": "secure_fw/services/crypto/tfm_crypto_api.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69eaad4b_2f8857e8",
+        "filename": "secure_fw/services/crypto/tfm_crypto_api.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "remove the line",
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c76dd68a_ac70a29b",
+        "filename": "secure_fw/services/crypto/tfm_crypto_secure_api.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "2019-2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "205344d6_d0b8cb81",
+        "filename": "secure_fw/services/crypto/tfm_crypto_secure_api.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "remove those two lines.",
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "156289a1_723e1e58",
+        "filename": "secure_fw/services/crypto/tfm_crypto_secure_api.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1537,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "remove the tab",
+      "range": {
+        "startLine": 1537,
+        "startChar": 0,
+        "endLine": 1537,
+        "endChar": 1
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4e6d8ff_e30c7b46",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-21T03:37:12Z",
+      "side": 1,
+      "message": "2019-2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "644b93101467a874063b064abdfe03c102dad849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
