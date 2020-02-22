@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "baca90a3_718fac1e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-02-22T03:29:34Z",
+      "side": 1,
+      "message": "Please describe a detail here to introduce whey WD IRQ goes into NMI handler. Since the code change is done in NMI but here you mentioned WD IRQ. Maybe one more word could work, such as:\n\nas part of the watchdog timeout interrupt (Take place in NMI).\n\n...",
+      "range": {
+        "startLine": 11,
+        "startChar": 7,
+        "endLine": 12,
+        "endChar": 37
+      },
+      "revId": "65624d424a06e25e6ea699fab991edfae343037d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
