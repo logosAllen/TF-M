@@ -22,6 +22,30 @@
       "revId": "e8f6ce5a2218edee62d352a6fe535c08cedfa8ce",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "188ab2d4_f8c22b61",
+        "filename": "platform/ext/target/cypress/psoc64/spm_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-02-23T12:46:50Z",
+      "side": 1,
+      "message": "Never run it on PSOC64 board, cannot answer your question. But it should be not related with this patch.",
+      "parentUuid": "a7a3f84d_4f2f0b04",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 10
+      },
+      "revId": "e8f6ce5a2218edee62d352a6fe535c08cedfa8ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
