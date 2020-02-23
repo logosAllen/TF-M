@@ -156,6 +156,13 @@ option(TFM_PARTITION_INTERNAL_TRUSTED_STORAGE "Enable the TF-M internal trusted 
 option(TFM_PARTITION_CRYPTO "Enable the TF-M crypto partition" ON)
 option(TFM_PARTITION_INITIAL_ATTESTATION "Enable the TF-M initial attestation partition" ON)
 
+# Default Function Enable Configuration
+option(CONFIG_TFM_ENABLE_MEMORY_PROTECT "Enable the TF-M memory protect function" OFF)
+
+if(NOT TFM_LVL EQUAL 1)
+	set (CONFIG_TFM_ENABLE_MEMORY_PROTECT ON)
+endif()
+
 if (TFM_PARTITION_INITIAL_ATTESTATION OR TFM_PARTITION_SECURE_STORAGE)
 	#PSA Initial Attestation and Protected storage rely on Cryptography API
 	set(TFM_PARTITION_CRYPTO ON)
@@ -307,6 +314,10 @@ endif()
 
 if (TFM_PARTITION_TEST_SECURE_SERVICES)
 	add_definitions(-DTFM_PARTITION_TEST_SECURE_SERVICES)
+endif()
+
+if (CONFIG_TFM_ENABLE_MEMORY_PROTECT)
+	add_definitions(-DCONFIG_TFM_ENABLE_MEMORY_PROTECT)
 endif()
 
 if (PSA_API_TEST)
