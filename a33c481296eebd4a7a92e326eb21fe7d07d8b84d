@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3397805f_c75645d1",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000061
+      },
+      "writtenOn": "2020-02-24T04:02:02Z",
+      "side": 1,
+      "message": "It is good practice to enable the MPU protection regardless of the isolation level. At least, following should be even true for isolation level-1:\n\n\"Only Code is executable - Rationale:Preventing execution of writable data mitigates the primary buffer-overrun attack vector.\nOnly Private data is writable - Rationale:Preventing modification of Code and Constant data assets mitigates accidental or malicious attempts to corrupt the execution control flow.\"\n\nI can see in the other patch that MPU configuration has been enabled for PFA FF tests even for isolation level-1. Why can\u0027t we enable this in the default TFM compilation? If customer doesn\u0027t want to support it, they can alway use CONFIG_TFM_ENABLE_MEMORY_PROTECT option to disable the MPU.\n\nOne more point - Above condition is also gives freedom to the user to disable MPU configuration even for Isolation Level \u003e 1. We should enhance the condition to set CONFIG_TFM_ENABLE_MEMORY_PROTECT\u003dON if IsoLevel \u003e1 and ignore the user choice.",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 7
+      },
+      "revId": "a33c481296eebd4a7a92e326eb21fe7d07d8b84d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
