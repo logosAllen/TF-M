@@ -43,9 +43,9 @@ Jamie Fox
 Crypto
 ~~~~~~
 
-Antonio de Angelis
-    :email: `Antonio.DeAngelis@arm.com <Antonio.DeAngelis@arm.com>`__
-    :github: `adeaarm <https://github.com/adeaarm>`__
+Soby Mathew
+    :email: `Soby.Mathew@arm.com <Soby.Mathew@arm.com>`__
+    :github: `soby-mathew <https://github.com/soby-mathew>`__
 
 SPM & IPC
 ~~~~~~~~~
