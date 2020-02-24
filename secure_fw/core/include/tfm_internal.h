@@ -41,7 +41,7 @@ void jump_to_ns_code(void);
  * \brief Called if veneer is running in thread mode
  */
 uint32_t tfm_spm_partition_request_svc_handler(
-        const uint32_t *svc_args, uint32_t lr);
+        uint32_t *svc_args, uint32_t lr);
 
 /**
  * \brief Called when secure service returns
@@ -51,17 +51,17 @@ uint32_t tfm_spm_partition_return_handler(uint32_t lr);
 /**
  * \brief Called by secure service to check if client is secure
  */
-void tfm_spm_validate_secure_caller_handler(const uint32_t svc_args[]);
+void tfm_spm_validate_secure_caller_handler(uint32_t *svc_args);
 
 /**
  * \brief Stores caller's client id in state context
  */
-void tfm_spm_get_caller_client_id_handler(const uint32_t svc_args[]);
+void tfm_spm_get_caller_client_id_handler(uint32_t *svc_args);
 
 /**
  * \brief Checks if a secure service's access to a memory location is permitted
  */
-void tfm_spm_memory_permission_check_handler(const uint32_t svc_args[]);
+void tfm_spm_memory_permission_check_handler(uint32_t *svc_args);
 
 /**
  * \brief Check whether a buffer is ok for writing to by the privileged API
