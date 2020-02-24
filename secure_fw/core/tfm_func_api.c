@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -894,11 +894,13 @@ void tfm_core_memory_permission_check_handler(uint32_t *svc_args)
 
 /* This SVC handler is called if veneer is running in thread mode */
 uint32_t tfm_core_partition_request_svc_handler(
-        const struct tfm_state_context_t *svc_ctx, uint32_t excReturn)
+        uint32_t *svc_args, uint32_t lr)
 {
     struct tfm_sfn_req_s *desc_ptr;
+    struct tfm_state_context_t *svc_ctx =
+                                (struct tfm_state_context_t *)svc_args;
 
-    if (!(excReturn & EXC_RETURN_STACK_PROCESS)) {
+    if (!(lr & EXC_RETURN_STACK_PROCESS)) {
         /* Service request SVC called with MSP active.
          * Either invalid configuration for Thread mode or SVC called
          * from Handler mode, which is not supported.
@@ -910,7 +912,7 @@ uint32_t tfm_core_partition_request_svc_handler(
 
     desc_ptr = (struct tfm_sfn_req_s *)svc_ctx->r0;
 
-    if (tfm_core_sfn_request_handler(desc_ptr, excReturn) != TFM_SUCCESS) {
+    if (tfm_core_sfn_request_handler(desc_ptr, lr) != TFM_SUCCESS) {
         tfm_secure_api_error_handler();
     }
 

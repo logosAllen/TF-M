@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -40,7 +40,7 @@ void jump_to_ns_code(void);
  * \brief Called if veneer is running in thread mode
  */
 uint32_t tfm_core_partition_request_svc_handler(
-        const uint32_t *svc_args, uint32_t lr);
+        uint32_t *svc_args, uint32_t lr);
 
 /**
  * \brief Called when secure service returns
@@ -50,17 +50,17 @@ uint32_t tfm_core_partition_return_handler(uint32_t lr);
 /**
  * \brief Called by secure service to check if client is secure
  */
-void tfm_core_validate_secure_caller_handler(const uint32_t svc_args[]);
+void tfm_core_validate_secure_caller_handler(uint32_t *svc_args);
 
 /**
  * \brief Stores caller's client id in state context
  */
-void tfm_core_get_caller_client_id_handler(const uint32_t svc_args[]);
+void tfm_core_get_caller_client_id_handler(uint32_t *svc_args);
 
 /**
  * \brief Checks if a secure service's access to a memory location is permitted
  */
-void tfm_core_memory_permission_check_handler(const uint32_t svc_args[]);
+void tfm_core_memory_permission_check_handler(uint32_t *svc_args);
 
 /**
  * \brief Handle an SPM request by a secure service
