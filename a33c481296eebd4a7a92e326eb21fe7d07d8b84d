@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "6772781d_479800cb",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000061
+      },
+      "writtenOn": "2020-02-24T08:09:23Z",
+      "side": 1,
+      "message": "I\u0027m fine with this as long as it is in plan to enhance this in future.",
+      "parentUuid": "a3df615c_ecb02447",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 7
+      },
+      "revId": "a33c481296eebd4a7a92e326eb21fe7d07d8b84d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5980ab4e_a71fe050",
         "filename": "platform/ext/target/mps2/an521/spm_hal.c",
         "patchSetId": 3
