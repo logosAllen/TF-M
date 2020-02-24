@@ -22,6 +22,30 @@
       "revId": "3b5efd73d46247258239f4a421955ff88744f75e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f943685_6523ed9f",
+        "filename": "platform/ext/target/mps2/an521/spm_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-02-24T05:13:36Z",
+      "side": 1,
+      "message": "No, the MPU only needs to be configured in the unprivileged mode here. The input parameter can be privileged or unprivileged, they are all used.",
+      "parentUuid": "6fcc0664_146a1c39",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 22
+      },
+      "revId": "3b5efd73d46247258239f4a421955ff88744f75e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
