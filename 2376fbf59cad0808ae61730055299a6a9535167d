@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "ae941b5b_8a880f37",
+        "filename": "platform/ext/target/mps2/an519/spm_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-24T03:08:14Z",
+      "side": 1,
+      "message": "since you return the error code to caller, it is better to add function for platform_data \u003d\u003d NULL:\nif (platform_data) {\n\n} else {\n   return TFM_PLAT_ERR_INVALID_INPUT;\n}",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 23
+      },
+      "revId": "2376fbf59cad0808ae61730055299a6a9535167d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae2c9742_aff55b51",
+        "filename": "platform/ext/target/mps2/an519/spm_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-24T03:08:14Z",
+      "side": 1,
+      "message": "better to add else check for it and return an error code.",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 72
+      },
+      "revId": "2376fbf59cad0808ae61730055299a6a9535167d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f8080a93_6565952a",
         "filename": "platform/ext/target/mps2/an521/spm_hal.c",
         "patchSetId": 2
