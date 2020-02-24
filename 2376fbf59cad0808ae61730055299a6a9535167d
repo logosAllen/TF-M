@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c40291e2_ef198b62",
+        "filename": "platform/ext/target/mps2/an519/spm_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-02-24T03:13:00Z",
+      "side": 1,
+      "message": "Good point, agree this. will update it.",
+      "parentUuid": "ae941b5b_8a880f37",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 23
+      },
+      "revId": "2376fbf59cad0808ae61730055299a6a9535167d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae2c9742_aff55b51",
         "filename": "platform/ext/target/mps2/an519/spm_hal.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2020-02-24T03:08:14Z",
       "side": 1,
       "message": "better to add else check for it and return an error code.",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 72
+      },
+      "revId": "2376fbf59cad0808ae61730055299a6a9535167d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e04c2e6_adc8ee9e",
+        "filename": "platform/ext/target/mps2/an519/spm_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-02-24T03:13:00Z",
+      "side": 1,
+      "message": "Actually, it is ok if the type is PPC_SP_DO_NOT_CONFIGURE. It means it does not need to do the PPC configure.",
+      "parentUuid": "ae2c9742_aff55b51",
       "range": {
         "startLine": 49,
         "startChar": 8,
