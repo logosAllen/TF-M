@@ -22,6 +22,29 @@
       "revId": "a33c481296eebd4a7a92e326eb21fe7d07d8b84d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5980ab4e_a71fe050",
+        "filename": "platform/ext/target/mps2/an521/spm_hal.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-02-24T04:13:28Z",
+      "side": 1,
+      "message": "just curious why others are \"ifdef CONFIG_TFM_ENABLE_MEMORY_PROTECT\", but here is \"if defined(CONFIG_TFM_ENABLE_MEMORY_PROTECT) \u0026\u0026 (TFM_LVL !\u003d 1)\"?\n\nThe default value is \"OFF\" and it is set to \"ON\" when the isolation level greater than 1. seems CONFIG_TFM_ENABLE_MEMORY_PROTECT alredy contains TFM_LVL !\u003d 1.",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 63
+      },
+      "revId": "a33c481296eebd4a7a92e326eb21fe7d07d8b84d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
