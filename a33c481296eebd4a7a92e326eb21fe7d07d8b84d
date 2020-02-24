@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a3df615c_ecb02447",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-02-24T05:27:16Z",
+      "side": 1,
+      "message": "Good point.\nThis patch is just to follow the current work mode which the MPU is disabled in isolation level 1.\nI know we should enable it to align with PSA FF. But it needs a big enhancement in current MPU configuration. For example, we do not need 6 MPU regions, maybe 3 is enough. And we need to change the liker file also. So I suggest doing these in the future.\nFor set CONFIG_TFM_ENABLE_MEMORY_PROTECT\u003dON if IsoLevel \u003e1, I am thinking there are very different types of hardware devices, maybe some platforms do not include the memory protection function, which means they are memory hardware isolation. In this case, they maybe do not need to enable it.",
+      "parentUuid": "3397805f_c75645d1",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 7
+      },
+      "revId": "a33c481296eebd4a7a92e326eb21fe7d07d8b84d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5980ab4e_a71fe050",
         "filename": "platform/ext/target/mps2/an521/spm_hal.c",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2020-02-24T04:13:28Z",
       "side": 1,
       "message": "just curious why others are \"ifdef CONFIG_TFM_ENABLE_MEMORY_PROTECT\", but here is \"if defined(CONFIG_TFM_ENABLE_MEMORY_PROTECT) \u0026\u0026 (TFM_LVL !\u003d 1)\"?\n\nThe default value is \"OFF\" and it is set to \"ON\" when the isolation level greater than 1. seems CONFIG_TFM_ENABLE_MEMORY_PROTECT alredy contains TFM_LVL !\u003d 1.",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 63
+      },
+      "revId": "a33c481296eebd4a7a92e326eb21fe7d07d8b84d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20ca6d92_204247bc",
+        "filename": "platform/ext/target/mps2/an521/spm_hal.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-02-24T05:27:16Z",
+      "side": 1,
+      "message": "This is actually is used in the future to enable MPU in isolation level 1. In level 1, all RoT services work in privileged mode, the peripheral is covered by the default system memory map. So it does not need to configure this then.",
+      "parentUuid": "5980ab4e_a71fe050",
       "range": {
         "startLine": 61,
         "startChar": 4,
