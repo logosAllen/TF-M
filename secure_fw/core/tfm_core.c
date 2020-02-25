@@ -147,7 +147,7 @@ int main(void)
         tfm_core_panic();
     }
 
-    if (tfm_spm_init() != SPM_ERR_OK) {
+    if (TFM_CALL_SPM_INIT((uint32_t)tfm_spm_init) != SPM_ERR_OK) {
         tfm_core_panic();
     }
 }

@@ -1416,7 +1416,7 @@ void tfm_spm_request_handler(const struct tfm_state_context_t *svc_ctx)
     }
 }
 
-enum spm_err_t tfm_spm_init(void)
+uint32_t tfm_spm_init(void)
 {
     if (tfm_spm_db_init() != SPM_ERR_OK) {
         return SPM_ERR_INVALID_CONFIG;

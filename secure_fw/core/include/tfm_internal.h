@@ -27,12 +27,6 @@ extern nsfptr_t ns_entry;
  * \brief Jumps to non-secure code.
  */
 void jump_to_ns_code(void);
-#else /* !defined(TFM_PSA_API) */
-
-/**
- * \brief Move to handler mode by a SVC for specific purpose
- */
-void tfm_core_handler_mode(void);
 #endif /* !defined(TFM_PSA_API) */
 
 /**

@@ -13,6 +13,7 @@
 #include "spm_partition_defs.h"
 #include "tfm_secure_api.h"
 #include <stdbool.h>
+#include "tfm_arch.h"
 #ifdef TFM_PSA_API
 #include "tfm_list.h"
 #include "tfm_wait.h"
@@ -51,6 +52,14 @@ enum spm_err_t {
 #define TFM_HANDLE_STATUS_IDLE          0
 #define TFM_HANDLE_STATUS_ACTIVE        1
 #define TFM_HANDLE_STATUS_CONNECT_ERROR 2
+
+#ifdef TFM_PSA_API
+#define TFM_CALL_SPM_INIT TFM_SPM_INIT_PRIVILEGED_EXE
+#else
+#define TFM_CALL_SPM_INIT TFM_SPM_INIT_UNPRIVILEGED_EXE
+#endif
+#define TFM_SPM_INIT_UNPRIVILEGED_EXE(fn) fn()
+#define TFM_SPM_INIT_PRIVILEGED_EXE(fn) tfm_arch_privileged_execution(fn)
 
 #ifndef TFM_PSA_API
 /**
@@ -236,7 +245,20 @@ void tfm_spm_request_handler(const struct tfm_state_context_t *svc_ctx);
  *
  * \return Error code \ref spm_err_t
  */
-enum spm_err_t tfm_spm_init(void);
+
+/**
+ * \brief                   SPM initialization implementation
+ *
+ * \details                 This function must be called under handler mode in
+ *                          IPC model, thread mode in library model.
+ * \retval                  For IPC model, this function returns an EXC_RETURN
+ *                          value, Other faults would panic the execution and
+ *                          never returned.
+ *                          For library model, this function returns SPM_ERR_OK
+ *                          in success situation. Other faults would return
+ *                          error code.
+ */
+uint32_t tfm_spm_init(void);
 
 /*********************** library definitions ***********************/
 
@@ -665,16 +687,6 @@ int32_t tfm_memory_check(const void *buffer, size_t len, bool ns_caller,
  *  this function will be obsoleted later.
  */
 void tfm_pendsv_do_schedule(struct tfm_arch_ctx_t *p_actx);
-
-/**
- * \brief                      SPM initialization implementation
- *
- * \details                    This function must be called under handler mode.
- * \retval                     This function returns an EXC_RETURN value. Other
- *                             faults would panic the execution and never
- *                             returned.
- */
-uint32_t tfm_spm_ipc_init(void);
 
 /*
  * \brief This function get the current PSA RoT lifecycle state.

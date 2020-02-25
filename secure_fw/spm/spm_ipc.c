@@ -607,20 +607,7 @@ int32_t tfm_memory_check(const void *buffer, size_t len, bool ns_caller,
     return IPC_ERROR_MEMORY_CHECK;
 }
 
-enum spm_err_t tfm_spm_init(void)
-{
-    /*
-     * IPC SPM needs to update non-secure entry thread context in PSP,
-     * while this thread shared the same stack with initial thread mode.
-     * So, move the SPM initialization to handler mode in IPC and finally
-     * return to thread mode from handler mode.
-     */
-    tfm_core_handler_mode();
-
-    return SPM_ERR_OK;
-}
-
-uint32_t tfm_spm_ipc_init(void)
+uint32_t tfm_spm_init(void)
 {
     uint32_t i, j, num;
     struct spm_partition_desc_t *partition;

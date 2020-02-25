@@ -137,4 +137,9 @@ void tfm_arch_init(void);
  * Secure fault (if present) must have the highest possible priority
  */
 void tfm_arch_enable_fault_handlers(void);
+
+/*
+ * Trigger privileged execution.
+ */
+uint32_t tfm_arch_privileged_execution(uint32_t fn);
 #endif

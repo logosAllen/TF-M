@@ -120,6 +120,9 @@ static int32_t SVC_Handler_IPC(tfm_svc_number_t svc_num, uint32_t *ctx,
 uint32_t tfm_core_svc_handler(uint32_t *svc_args, uint32_t exc_return)
 {
     uint8_t svc_number = 0;
+    typedef uint32_t (*init_func_t)(void);
+    init_func_t spm_init;
+
     /*
      * Stack contains:
      * r0, r1, r2, r3, r12, r14 (lr), the return address and xPSR
@@ -138,9 +141,10 @@ uint32_t tfm_core_svc_handler(uint32_t *svc_args, uint32_t exc_return)
         tfm_core_panic();
     }
     switch (svc_number) {
-    case TFM_SVC_HANDLER_MODE:
+    case TFM_SVC_PRIVILEGED_EXE:
+        spm_init = (init_func_t)svc_args[0];
         tfm_arch_clear_fp_status();
-        exc_return = tfm_spm_ipc_init();
+        exc_return = spm_init();
         break;
     case TFM_SVC_GET_BOOT_DATA:
         tfm_core_get_boot_data_handler(svc_args);
@@ -151,13 +155,6 @@ uint32_t tfm_core_svc_handler(uint32_t *svc_args, uint32_t exc_return)
     }
 
     return exc_return;
-}
-
-__attribute__ ((naked)) void tfm_core_handler_mode(void)
-{
-    __ASM volatile("SVC %0           \n"
-                   "BX LR            \n"
-                   : : "I" (TFM_SVC_HANDLER_MODE));
 }
 
 void tfm_access_violation_handler(void)
