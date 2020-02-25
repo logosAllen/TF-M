@@ -22,6 +22,30 @@
       "revId": "6d0bfb9bd6dc31ce89715a07a461ec38d6d06108",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "340ffdc9_2cc799d8",
+        "filename": "platform/ext/target/cypress/psoc64/spm_hal.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-02-25T07:56:55Z",
+      "side": 1,
+      "message": "Thanks for pointing it out. I will update the function documentation.",
+      "parentUuid": "4956b549_79ae025a",
+      "range": {
+        "startLine": 53,
+        "startChar": 7,
+        "endLine": 53,
+        "endChar": 42
+      },
+      "revId": "6d0bfb9bd6dc31ce89715a07a461ec38d6d06108",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
