@@ -267,6 +267,11 @@ Reset_Handler:
     blt    .L_loop3
 #endif /* __STARTUP_CLEAR_BSS_MULTIPLE || __STARTUP_CLEAR_BSS */
 
+    ldr     r0, = Image$$ARM_LIB_STACK$$ZI$$Base
+    msr     psplim, r0
+    ldr     r0, = Image$$ARM_LIB_STACK_MSP$$ZI$$Base
+    msr     msplim, r0
+
     mrs     r0, control    /* Get control value */
     orr     r0, r0, #2     /* Select switch to PSP */
     msr     control, r0

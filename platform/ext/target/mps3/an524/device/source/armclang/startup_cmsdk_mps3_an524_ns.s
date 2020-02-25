@@ -26,6 +26,8 @@
 ; </h>
 
     IMPORT |Image$$ARM_LIB_STACK_MSP$$ZI$$Limit|
+    IMPORT |Image$$ARM_LIB_STACK_MSP$$ZI$$Base|
+    IMPORT |Image$$ARM_LIB_STACK$$ZI$$Base|
 
 ; Vector Table Mapped to Address 0 at Reset
 
@@ -195,6 +197,11 @@ Reset_Handler \
     PROC
     EXPORT  Reset_Handler             [WEAK]
     IMPORT  __main
+    LDR     R0, =|Image$$ARM_LIB_STACK_MSP$$ZI$$Base|
+    MSR     MSPLIM, R0    ; Set the MSPLIM
+    LDR     R0, =|Image$$ARM_LIB_STACK$$ZI$$Base|
+    MSR     PSPLIM, R0    ; Set the PSPLIM
+
     MRS     R0, control    ; Get control value
     ORR     R0, R0, #2     ; Select switch to PSP
     MSR     control, R0
