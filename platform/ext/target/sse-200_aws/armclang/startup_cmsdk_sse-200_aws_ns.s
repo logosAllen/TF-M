@@ -1,5 +1,5 @@
 ;/*
-; * Copyright (c) 2016-2019 Arm Limited
+; * Copyright (c) 2016-2020 Arm Limited
 ; *
 ; * Licensed under the Apache License, Version 2.0 (the "License");
 ; * you may not use this file except in compliance with the License.
@@ -26,6 +26,8 @@
 ; </h>
 
                 IMPORT |Image$$ARM_LIB_STACK_MSP$$ZI$$Limit|
+                IMPORT |Image$$ARM_LIB_STACK_MSP$$ZI$$Base|
+                IMPORT |Image$$ARM_LIB_STACK$$ZI$$Base|
 
 ; Vector Table Mapped to Address 0 at Reset
 
@@ -161,6 +163,10 @@ __Vectors_Size  EQU     __Vectors_End - __Vectors
 Reset_Handler   PROC
                 EXPORT  Reset_Handler             [WEAK]
                 IMPORT  __main
+                LDR     R0, =|Image$$ARM_LIB_STACK_MSP$$ZI$$Base|
+                MSR     MSPLIM, R0    ; Set the MSPLIM
+                LDR     R0, =|Image$$ARM_LIB_STACK$$ZI$$Base|
+                MSR     PSPLIM, R0    ; Set the PSPLIM
                 MRS     R0, control    ; Get control value
                 ORR     R0, R0, #1     ; Select switch to unprivilage mode
                 ORR     R0, R0, #2     ; Select switch to PSP
