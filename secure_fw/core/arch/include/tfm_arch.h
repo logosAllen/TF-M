@@ -135,4 +135,9 @@ void tfm_arch_init(void);
  * Secure fault (if present) must have the highest possible priority
  */
 void tfm_arch_enable_fault_handlers(void);
+
+/*
+ * Trigger handler mode.
+ */
+uint32_t tfm_spm_handler_mode_request(uint32_t fn);
 #endif

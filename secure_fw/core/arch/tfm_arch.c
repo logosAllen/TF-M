@@ -7,6 +7,7 @@
 
 #include "tfm_arch.h"
 #include "tfm_core_utils.h"
+#include "core/tfm_core_svc.h"
 
 /* Macros to pick linker symbols and allow to form the partition data base */
 #define REGION(a, b, c) a##b##c
@@ -71,4 +72,12 @@ void tfm_arch_init(void)
 
     tfm_arch_prioritize_secure_exception();
     tfm_arch_set_pendsv_priority();
+}
+
+__attribute__((naked))
+uint32_t tfm_spm_handler_mode_request(uint32_t fn)
+{
+    __ASM volatile("SVC %0         \n"
+                   "BX LR          \n"
+                   : : "I" (TFM_SVC_HANDLER_MODE));
 }
