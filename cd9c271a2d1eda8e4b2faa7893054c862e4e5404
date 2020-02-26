@@ -22,6 +22,30 @@
       "revId": "cd9c271a2d1eda8e4b2faa7893054c862e4e5404",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25ce84a0_77e91b73",
+        "filename": "platform/ext/target/mps2/an521/armclang/startup_cmsdk_mps2_an521_ns.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-02-26T08:42:48Z",
+      "side": 1,
+      "message": "1. an521 is cm33 based which has the PSPLIM_NS and MSPLIM_NS register. So I set the PSPLIM/MSPLIM register here.\n2. Even though the compiler will set the SP register in __main, but from my debug experience, push operation can happen before the SP register assignment. This is why I added the SP assignment manually here.",
+      "parentUuid": "e01ad830_6c7e3cf5",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 55
+      },
+      "revId": "cd9c271a2d1eda8e4b2faa7893054c862e4e5404",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
