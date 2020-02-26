@@ -88,6 +88,24 @@
       "revId": "74a0b1abb90dc0c907ceaf1894f221a9b362c40e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99219553_f971e8ef",
+        "filename": "test/framework/non_secure_suites.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-02-26T15:05:53Z",
+      "side": 0,
+      "message": "Hi Alamy,\n\nI have tested with the commit \n\n$ git log -n 1\ncommit 68deaeea44484260dc6bb5f9b7d3db4d9f121663 (HEAD)\nAuthor: Alamy Liu \u003calamy.liu@cypress.com\u003e\nDate:   Fri Nov 22 15:29:07 2019 -0800\n\n    Build: S-IRQ: remove restriction to build Core Positive test suite\n\n    for ConfigRegressionIPCTfmLevel2.cmake\n\n    Change-Id: I567d55f623d88896a14326ffcdc3ec2a34442342\n    Signed-off-by: Alamy Liu \u003calamy.liu@cypress.com\u003e\n\nI created Debug build with GNUARM toolchain, config RegressionIPCTfmLevel2.\nI tested on Musca-A, Musca-S1, and FVP_MPS2_AEMv8M FVP. \n\nIn all the cases the execution hangs in \u0027TFM_CORE_TEST_1017 Test secure irq\u0027. I attached a debugger to the model, and the execution is in the Memmanage fault handler.\n\nI have to admit that I don\u0027t know the details of the twincpu implementation, but I assume that the MPU is configured a bit differently for that platform. Can you try the patch on a target that has single v8M core?",
+      "parentUuid": "effd4438_91d1f4f8",
+      "revId": "74a0b1abb90dc0c907ceaf1894f221a9b362c40e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
