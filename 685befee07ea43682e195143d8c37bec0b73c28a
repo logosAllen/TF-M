@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c80b0cf3_cdf0f8dd",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-02-27T10:44:38Z",
+      "side": 1,
+      "message": "Does it related to SPRTL?",
+      "range": {
+        "startLine": 13,
+        "startChar": 49,
+        "endLine": 13,
+        "endChar": 64
+      },
+      "revId": "685befee07ea43682e195143d8c37bec0b73c28a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82ea45c5_b774b796",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-02-27T10:44:38Z",
+      "side": 1,
+      "message": "We can simplify it like this:\nIn isolation level 1, the toolchain provided runtime library works well in TF-M.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 54
+      },
+      "revId": "685befee07ea43682e195143d8c37bec0b73c28a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e04de06_0195f4e3",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-02-27T10:44:38Z",
+      "side": 1,
+      "message": "But with the evolves of TF-M, this model cannot serve well due to:",
+      "range": {
+        "startLine": 15,
+        "startChar": 55,
+        "endLine": 16,
+        "endChar": 78
+      },
+      "revId": "685befee07ea43682e195143d8c37bec0b73c28a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c57dc059_85aa05a9",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-02-27T10:44:38Z",
+      "side": 1,
+      "message": "The following section describes the types and design requirements of the first two API.\nWhat about the last two APIS? No need to describe them in this file or other places?",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 13
+      },
+      "revId": "685befee07ea43682e195143d8c37bec0b73c28a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcecb684_81a4d89a",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-02-27T10:44:38Z",
+      "side": 1,
+      "message": "Must it support these 2 requirements? If that, we should highlight them and change to these:\ntoolchain MUST show ...",
+      "range": {
+        "startLine": 69,
+        "startChar": 46,
+        "endLine": 70,
+        "endChar": 34
+      },
+      "revId": "685befee07ea43682e195143d8c37bec0b73c28a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e2f978f_023e77f8",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-02-27T10:44:38Z",
+      "side": 1,
+      "message": "I think we should add a note in some content, not just for the list.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 38
+      },
+      "revId": "685befee07ea43682e195143d8c37bec0b73c28a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbc7b4ed_e2409ef1",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-02-27T10:44:38Z",
+      "side": 1,
+      "message": "Can we move these requirements to the above function? It will be more clear we can see more detail from the APIs.",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 16
+      },
+      "revId": "685befee07ea43682e195143d8c37bec0b73c28a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7097ccc3_5903c8b7",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-02-27T10:44:38Z",
+      "side": 1,
+      "message": "I think we can see more detail about what APIs, for example, developer APIs.",
+      "range": {
+        "startLine": 195,
+        "startChar": 8,
+        "endLine": 195,
+        "endChar": 11
+      },
+      "revId": "685befee07ea43682e195143d8c37bec0b73c28a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
