@@ -114,13 +114,6 @@ void ppc_clear_irq(void);
 void sau_and_idau_cfg(void);
 
 /**
- * \brief Enables the fault handlers and sets priorities.
- *
- * \return Returns values as specified by the \ref tfm_plat_err_t
- */
-enum tfm_plat_err_t enable_fault_handlers(void);
-
-/**
  * \brief Configures the system reset request properties
  *
  * \return Returns values as specified by the \ref tfm_plat_err_t

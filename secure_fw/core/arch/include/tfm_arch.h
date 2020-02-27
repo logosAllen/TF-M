@@ -130,4 +130,11 @@ void tfm_arch_init_context(struct tfm_arch_ctx_t *p_actx,
  * Initialize CPU architecture basic registers.
  */
 void tfm_arch_init(void);
+
+/**
+ * \brief Enables the fault handlers and sets priorities.
+ *
+ * Secure fault (if present) must have the highest possible priority
+ */
+void tfm_arch_enable_fault_handlers(void);
 #endif

@@ -149,15 +149,6 @@ enum tfm_plat_err_t tfm_spm_hal_configure_default_isolation(
 enum tfm_plat_err_t tfm_spm_hal_init_debug(void);
 
 /**
- * \brief Enables the fault handlers and sets priorities.
- *
- * Secure fault (if present) must have the highest possible priority
- *
- * \return Returns values as specified by the \ref tfm_plat_err_t
- */
-enum tfm_plat_err_t tfm_spm_hal_enable_fault_handlers(void);
-
-/**
  * \brief Configures the system reset request properties
  *
  * \return Returns values as specified by the \ref tfm_plat_err_t

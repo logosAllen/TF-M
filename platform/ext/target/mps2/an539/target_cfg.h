@@ -69,12 +69,6 @@ struct tfm_spm_partition_platform_data_t {
 struct mpu_armv8m_region_cfg_t;
 
 /**
- * \brief Enables the fault handlers BusFault, UsageFault,
- *        MemManageFault and SecureFault.
- */
-enum tfm_plat_err_t enable_fault_handlers(void);
-
-/**
  * \brief Configures the system reset request properties
  *
  * \return Returns values as specified by the \ref tfm_plat_err_t

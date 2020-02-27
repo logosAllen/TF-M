@@ -119,15 +119,6 @@ struct tfm_spm_partition_platform_data_t tfm_peripheral_timer0 = {
         CMSDK_TIMER0_APB_PPC_POS
 };
 
-enum tfm_plat_err_t enable_fault_handlers(void)
-{
-    /* Secure fault is not present in the Baseline implementation. */
-    /* Fault handler enable registers are not present in a Baseline
-     * implementation.
-     */
-    return TFM_PLAT_ERR_SUCCESS;
-}
-
 enum tfm_plat_err_t system_reset_cfg(void)
 {
     struct sysctrl_t *sysctrl = (struct sysctrl_t *)CMSDK_SYSCTRL_BASE_S;
