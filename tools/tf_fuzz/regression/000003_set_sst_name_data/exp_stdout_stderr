@@ -1,0 +1,18 @@
+Trusted Firmware Fuzzer (TF-Fuzz) starting...
+
+Info:  random seed was not specified.
+
+Using seed value of ******** (0x********).
+Purpose line:  to show that TF-Fuzz can infer results
+ASSET_IDENTIFIER:  "john"
+SST-asset identifier list:  "data"
+LITERAL:  "I am the eggman"
+SST-create from literal data:  ""I am the eggman""
+Set SST command:  ""I am the eggman""
+Set command:  ""I am the eggman""
+Command with no expect:  ";"
+Lines:  Line number 3.
+Lines:  Line number 3.
+Writing test file, test.c.
+
+TF-Fuzz test generation complete.

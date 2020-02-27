@@ -1,0 +1,19 @@
+Trusted Firmware Fuzzer (TF-Fuzz) starting...
+
+Info:  random seed was not specified.
+
+Using seed value of ******** (0x********).
+Purpose line:  to give assets a human name
+ASSET_IDENTIFIER:  "the_beatles"
+SST-asset identifier list:  "data"
+LITERAL:  "she loves you, yeah yeah yeah!"
+SST-create from literal data:  ""she loves you, yeah yeah yeah!""
+Set SST command:  ""she loves you, yeah yeah yeah!""
+Set command:  ""she loves you, yeah yeah yeah!""
+Expect nothing clause:  "nothing"
+Command with expect:  ";"
+Lines:  Line number 3.
+Lines:  Line number 3.
+Writing test file, test.c.
+
+TF-Fuzz test generation complete.

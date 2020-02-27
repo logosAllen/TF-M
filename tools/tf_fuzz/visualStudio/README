@@ -1,0 +1,15 @@
+.../tf_fuzz/visualStudio directory contents:
+
+unistd.c  unistd.h
+
+--------------------------------------------------------------------------------
+
+This is just things to support running and debug under Microsoft Visual Studio.
+Notably, it "fakes out" the unistd.h library, and more specifically, the
+isatty() call in that library, which is used by Lex&YACC.  At some time in the
+future, an up-coming "interactive mode" for interactively creating test templates
+may need an actual working isatty(), but that's not ready yet.
+
+--------------
+
+*Copyright (c) 2019-2020, Arm Limited. All rights reserved.*
