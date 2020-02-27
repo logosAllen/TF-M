@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018 Arm Limited
+ * Copyright (c) 2018-2020 Arm Limited
  * Copyright (c) 2019-2020, Cypress Semiconductor Corporation. All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -77,11 +77,6 @@ struct tfm_spm_partition_platform_data_t tfm_peripheral_timer0 = {
         -1,
         -1
 };
-
-void enable_fault_handlers(void)
-{
-    /* Fault handles enable registers are not present in Cortex-M0+ */
-}
 
 void system_reset_cfg(void)
 {

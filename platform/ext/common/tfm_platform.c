@@ -41,12 +41,6 @@ int32_t tfm_platform_init(void)
     enum tfm_plat_err_t plat_err = TFM_PLAT_ERR_SYSTEM_ERR;
     enum irq_target_state_t irq_target_state = TFM_IRQ_TARGET_STATE_SECURE;
 
-    /* Enables fault handlers */
-    plat_err = tfm_spm_hal_enable_fault_handlers();
-    if (plat_err != TFM_PLAT_ERR_SUCCESS) {
-        return TFM_ERROR_GENERIC;
-    }
-
     /* Configures the system reset request properties */
     plat_err = tfm_spm_hal_system_reset_cfg();
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {

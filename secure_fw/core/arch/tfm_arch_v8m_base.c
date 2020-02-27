@@ -239,3 +239,12 @@ void tfm_arch_prioritize_secure_exception(void)
 void tfm_arch_clear_fp_status(void)
 {
 }
+
+/*
+ * Secure fault is not present in the Baseline implementation.
+ * Fault handler enable registers are not present in a Baseline
+ * implementation.
+ */
+void tfm_arch_enable_fault_handlers(void)
+{
+}

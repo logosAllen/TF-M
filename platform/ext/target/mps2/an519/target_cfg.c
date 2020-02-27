@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2019 Arm Limited
+ * Copyright (c) 2018-2020 Arm Limited
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -123,15 +123,6 @@ struct tfm_spm_partition_platform_data_t tfm_peripheral_timer0 = {
         PPC_SP_APB_PPC0,
         CMSDK_TIMER0_APB_PPC_POS
 };
-
-enum tfm_plat_err_t enable_fault_handlers(void)
-{
-    /* Secure fault is not present in the Baseline implementation. */
-    /* Fault handler enable registers are not present in a Baseline
-     * implementation.
-     */
-    return TFM_PLAT_ERR_SUCCESS;
-}
 
 enum tfm_plat_err_t system_reset_cfg(void)
 {
