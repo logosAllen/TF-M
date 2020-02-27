@@ -189,19 +189,6 @@ struct tfm_spm_partition_platform_data_t
 };
 #endif
 
-enum tfm_plat_err_t enable_fault_handlers(void)
-{
-    /* Explicitly set secure fault priority to the highest */
-    NVIC_SetPriority(SecureFault_IRQn, 0);
-
-    /* Enables BUS, MEM, USG and Secure faults */
-    SCB->SHCSR |= SCB_SHCSR_USGFAULTENA_Msk
-                  | SCB_SHCSR_BUSFAULTENA_Msk
-                  | SCB_SHCSR_MEMFAULTENA_Msk
-                  | SCB_SHCSR_SECUREFAULTENA_Msk;
-    return TFM_PLAT_ERR_SUCCESS;
-}
-
 enum tfm_plat_err_t system_reset_cfg(void)
 {
     struct sysctrl_t *sysctrl = (struct sysctrl_t *)CMSDK_SYSCTRL_BASE_S;

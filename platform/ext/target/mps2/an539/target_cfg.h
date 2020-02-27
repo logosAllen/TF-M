@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019 Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2020 Arm Limited. All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -67,12 +67,6 @@ struct tfm_spm_partition_platform_data_t {
  * \brief Forward declaration
  */
 struct mpu_armv8m_region_cfg_t;
-
-/**
- * \brief Enables the fault handlers BusFault, UsageFault,
- *        MemManageFault and SecureFault.
- */
-enum tfm_plat_err_t enable_fault_handlers(void);
 
 /**
  * \brief Configures the system reset request properties
