@@ -66,6 +66,8 @@ void tfm_arch_init(void)
                                                $$ZI$$Base));
     tfm_arch_set_msplim((uint32_t)&REGION_NAME(Image$$, ARM_LIB_STACK_MSP,
                                                $$ZI$$Base));
+    /* Enables fault handlers */
+    tfm_arch_enable_fault_handlers();
 
     tfm_arch_prioritize_secure_exception();
     tfm_arch_set_pendsv_priority();

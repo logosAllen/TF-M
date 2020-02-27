@@ -156,3 +156,7 @@ void tfm_arch_clear_fp_status(void)
 {
 }
 #endif
+
+void tfm_arch_enable_fault_handlers(void)
+{
+}

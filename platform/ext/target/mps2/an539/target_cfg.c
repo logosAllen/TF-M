@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019 Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2020 Arm Limited. All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -131,16 +131,6 @@ static DRIVER_PPC_SSE123 *const ppc_bank_drivers[] = {
 };
 
 #define PPC_BANK_COUNT (sizeof(ppc_bank_drivers)/sizeof(ppc_bank_drivers[0]))
-
-enum tfm_plat_err_t enable_fault_handlers(void)
-{
-    /* Secure fault is not present in the Baseline implementation. */
-    /* Fault handler enable registers are not present in a Baseline
-     * implementation.
-     */
-
-    return TFM_PLAT_ERR_SUCCESS;
-}
 
 enum tfm_plat_err_t system_reset_cfg(void)
 {

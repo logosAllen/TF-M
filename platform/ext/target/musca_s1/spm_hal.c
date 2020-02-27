@@ -278,11 +278,6 @@ enum irq_target_state_t tfm_spm_hal_set_irq_target_state(
     }
 }
 
-enum tfm_plat_err_t tfm_spm_hal_enable_fault_handlers(void)
-{
-    return enable_fault_handlers();
-}
-
 enum tfm_plat_err_t tfm_spm_hal_system_reset_cfg(void)
 {
     return system_reset_cfg();
