@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6f4a175a_e077131c",
+        "filename": "docs/user_guides/services/tfm_its_integration_guide.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-02-28T20:33:14Z",
+      "side": 1,
+      "message": "Looks like I should remove it for consistency.",
+      "parentUuid": "237d6019_cda907f7",
+      "range": {
+        "startLine": 235,
+        "startChar": 9,
+        "endLine": 235,
+        "endChar": 10
+      },
+      "revId": "98a2d321df2d0229b44259edca5c7b1d4a512acc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "81dfee4d_927ae34e",
         "filename": "docs/user_guides/services/tfm_its_integration_guide.rst",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2020-02-28T11:45:29Z",
       "side": 1,
       "message": "Shall we add descriptions to the new functionalities of tfm_spm_hal_its_flash_block() in document?",
+      "range": {
+        "startLine": 238,
+        "startChar": 49,
+        "endLine": 238,
+        "endChar": 76
+      },
+      "revId": "98a2d321df2d0229b44259edca5c7b1d4a512acc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24a5d30f_f4850cc3",
+        "filename": "docs/user_guides/services/tfm_its_integration_guide.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-02-28T20:33:14Z",
+      "side": 1,
+      "message": "I\u0027m open to doing so, but there are no other function descriptions in this document (but also no other HAL-type functions). I also worry that it would be easy for the document and the code to get out-of-sync - we\u0027d be duplicating information between here and the doxygen comment block in the .h file.",
+      "parentUuid": "81dfee4d_927ae34e",
       "range": {
         "startLine": 238,
         "startChar": 49,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "281a070d_c49cc888",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-02-28T20:33:14Z",
+      "side": 1,
+      "message": "I see. Yes, I guess that would be consistent with tfm_attest_hal.h.",
+      "parentUuid": "b88a4adc_3563043e",
+      "range": {
+        "startLine": 332,
+        "startChar": 5,
+        "endLine": 332,
+        "endChar": 32
+      },
+      "revId": "98a2d321df2d0229b44259edca5c7b1d4a512acc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2c1a6db7_3bd60560",
         "filename": "platform/include/tfm_spm_hal.h",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "98a2d321df2d0229b44259edca5c7b1d4a512acc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92f53ba5_7723c715",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-02-28T20:33:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2c1a6db7_3bd60560",
+      "range": {
+        "startLine": 342,
+        "startChar": 5,
+        "endLine": 342,
+        "endChar": 32
+      },
+      "revId": "98a2d321df2d0229b44259edca5c7b1d4a512acc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "5cf21673_ee14876b",
+        "filename": "secure_fw/services/internal_trusted_storage/flash/its_flash_info_internal.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-02-28T20:33:14Z",
+      "side": 1,
+      "message": "I prefer to derive it from the existing defines. If we move this into the cmake file, it becomes another flag that must be set correctly - why make it manual when it can be done automatically?\n\nIf we do that, we then have to deal with 8 possibilities rather than 4 because any of ITS_FLASH_AREA_SIZE, ITS_FLASH_AREA_ADDR and RUNTIME_FLASH_AREA could be defined or not.\n\nWhat would be the advantage to providing more ways to break the build?",
+      "parentUuid": "7a2eb73a_192648b5",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 26
+      },
+      "revId": "98a2d321df2d0229b44259edca5c7b1d4a512acc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32bd835a_bbae56c9",
         "filename": "secure_fw/services/internal_trusted_storage/flash_fs/its_flash_fs.c",
         "patchSetId": 5
@@ -128,6 +248,30 @@
       "writtenOn": "2020-02-28T11:45:29Z",
       "side": 1,
       "message": "Cannot find validation of base address as defined in API description. :)\nIs it necessary to make sure if the address is in valid secure area?",
+      "range": {
+        "startLine": 486,
+        "startChar": 5,
+        "endLine": 486,
+        "endChar": 33
+      },
+      "revId": "98a2d321df2d0229b44259edca5c7b1d4a512acc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edac58d0_964805e3",
+        "filename": "secure_fw/services/internal_trusted_storage/flash_fs/its_flash_fs.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-02-28T20:33:14Z",
+      "side": 1,
+      "message": "I will rework the function description.\nThe intent here is simply to replicate the checks that cannot be done at compile-time.",
+      "parentUuid": "32bd835a_bbae56c9",
       "range": {
         "startLine": 486,
         "startChar": 5,
