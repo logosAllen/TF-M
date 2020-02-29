@@ -74,8 +74,8 @@ psa_status_t tfm_sst_set(int32_t client_id,
  * \param[in]  uid          Unique identifier for the data
  * \param[in]  data_offset  The offset within the data associated with the `uid`
  *                          to start retrieving data
- * \param[in]  data_length  The amount of data to read (and the minimum
- *                          allocated size of the `p_data` buffer)
+ * \param[in]  data_size    The amount of data to read
+ * \param[out] p_data_length The actual size of data retrieved
  *
  * \return A status indicating the success/failure of the operation as specified
  *         in \ref psa_status_t
