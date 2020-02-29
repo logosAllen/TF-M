@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7736bea4_617025ee",
+        "filename": "secure_fw/spm/spm_func.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-02-29T05:25:23Z",
+      "side": 1,
+      "message": "This error code is not used at all in the existing implementation. Remove it and change the function related to it.",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 20
+      },
+      "revId": "86904bfe3119863154fa4b197881a2b2ccd39405",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
