@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "340c1337_a3d5facb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-03-02T03:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "447aa7d4_d67a54cc",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "5c0d2ee0d1848971cf51e35f0b0ed00d57044192",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bbe5e82_16e83533",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-03-02T03:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fac9dc9_178198e4",
+      "range": {
+        "startLine": 7,
+        "startChar": 6,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "5c0d2ee0d1848971cf51e35f0b0ed00d57044192",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "877921a2_a67aa9c3",
         "filename": "secure_fw/spm/spm_ipc.c",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2020-02-29T05:32:59Z",
       "side": 1,
       "message": "This one is not used by IPC model I think. double-check and remove it.",
+      "range": {
+        "startLine": 1116,
+        "startChar": 9,
+        "endLine": 1116,
+        "endChar": 28
+      },
+      "revId": "5c0d2ee0d1848971cf51e35f0b0ed00d57044192",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b78e04a3_9a7739c4",
+        "filename": "secure_fw/spm/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-03-02T03:01:08Z",
+      "side": 1,
+      "message": "I checked, used.",
+      "parentUuid": "877921a2_a67aa9c3",
       "range": {
         "startLine": 1116,
         "startChar": 9,
