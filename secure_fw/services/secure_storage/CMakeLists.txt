@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2017-2019, Arm Limited. All rights reserved.
+# Copyright (c) 2017-2020, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -33,6 +33,7 @@ endif()
 add_library(tfm_storage STATIC ${ALL_SRC_ASM} ${ALL_SRC_C})
 
 #Set common compiler and linker flags
+embedded_set_target_compile_flags(TARGET tfm_storage LANGUAGE C APPEND FLAGS ${CMSE_FLAGS})
 config_setting_shared_compiler_flags(tfm_storage)
 config_setting_shared_linker_flags(tfm_storage)
 

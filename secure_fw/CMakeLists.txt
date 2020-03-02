@@ -151,6 +151,7 @@ if (DEFINED TFM_PLATFORM_SECURE_DEFS)
 endif()
 
 #Set common compiler flags
+embedded_set_target_compile_flags(TARGET ${PROJECT_OBJ_LIB} LANGUAGE C APPEND FLAGS ${CMSE_FLAGS})
 config_setting_shared_compiler_flags(${PROJECT_OBJ_LIB})
 
 if(NOT DEFINED TARGET_NV_COUNTERS_ENABLE)

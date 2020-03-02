@@ -101,6 +101,8 @@ endif()
 #Specify what we build (for the crypto service, build as a static library)
 add_library(tfm_crypto STATIC ${ALL_SRC_ASM} ${ALL_SRC_C})
 embedded_set_target_compile_defines(TARGET tfm_crypto LANGUAGE C DEFINES ${TFM_CRYPTO_C_DEFINES_LIST})
+embedded_set_target_compile_flags(TARGET tfm_crypto LANGUAGE C APPEND FLAGS ${CMSE_FLAGS})
+
 if (CRYPTO_ENGINE_MBEDTLS)
 	#Add a dependency on the Mbed Crypto install target.
 	add_dependencies(tfm_crypto ${MBEDCRYPTO_TARGET_NAME}_install)
