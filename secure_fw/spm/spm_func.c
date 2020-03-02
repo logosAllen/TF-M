@@ -22,13 +22,10 @@
 #include "region_defs.h"
 #include "tfm_internal.h"
 #include "log/tfm_log.h"
+#include "tfm_config.h"
 
 #define EXC_RETURN_SECURE_FUNCTION 0xFFFFFFFD
 #define EXC_RETURN_SECURE_HANDLER  0xFFFFFFF1
-
-#ifndef TFM_LVL
-#error TFM_LVL is not defined!
-#endif
 
 /* Macros to pick linker symbols and allow references to sections */
 #define REGION(a, b, c) a##b##c

@@ -1,24 +1,21 @@
 /*
- * Copyright (c) 2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 #include <stdbool.h>
 
-#include "platform/include/tfm_spm_hal.h"
 #include "region_defs.h"
 #include "secure_utilities.h"
-#include "secure_fw/spm/spm_api.h"
+#include "spm_api.h"
 #include "spm_db.h"
+#include "tfm_config.h"
 #include "tfm_internal.h"
 #include "tfm_multi_core.h"
 #include "tfm_secure_api.h"
+#include "tfm_spm_hal.h"
 #include "tfm_utils.h"
-
-#ifndef TFM_LVL
-#error TFM_LVL is not defined!
-#endif
 
 /* Follow CMSE flag definitions */
 #define MEM_CHECK_MPU_READWRITE         (1 << 0x0)

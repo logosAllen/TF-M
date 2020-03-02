@@ -5,32 +5,11 @@
  *
  */
 
+#include "tfm_config.h"
 #include "tfm_internal.h"
 #include "tfm_spm_hal.h"
 #include "tfm_version.h"
 #include "log/tfm_log.h"
-
-/*
- * Avoids the semihosting issue
- * FixMe: describe 'semihosting issue'
- */
-#if defined(__ARMCC_VERSION) && (__ARMCC_VERSION >= 6010050)
-__asm("  .global __ARM_use_no_argv\n");
-#endif
-
-#ifndef TFM_LVL
-#error TFM_LVL is not defined!
-#endif
-
-#ifdef TFM_PSA_API
-#if (TFM_LVL != 1) && (TFM_LVL != 2)
-#error Only TFM_LVL 1 and 2 are supported for IPC model!
-#endif
-#else
-#if (TFM_LVL != 1)
-#error Only TFM_LVL 1 is supported for library model!
-#endif
-#endif
 
 int main(void)
 {
