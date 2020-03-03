@@ -228,7 +228,7 @@ __attribute__((naked)) void UsageFault_Handler(void)
     __ASM volatile("b    .");
 }
 
-void tfm_arch_prioritize_secure_exception(void)
+static void tfm_arch_prioritize_secure_exception(void)
 {
     uint32_t VECTKEY;
     SCB_Type *scb = SCB;
@@ -242,16 +242,13 @@ void tfm_arch_prioritize_secure_exception(void)
                  (AIRCR & ~SCB_AIRCR_VECTKEY_Msk);
 }
 
-/* There is no FPCA in baseline. */
-void tfm_arch_clear_fp_status(void)
+void tfm_arch_init(void)
 {
-}
+    /* Set Stack Pointer limit */
+    __set_PSPLIM((uint32_t)&REGION_NAME(Image$$, ARM_LIB_STACK, $$ZI$$Base));
+    __set_MSPLIM((uint32_t)&REGION_NAME(Image$$, ARM_LIB_STACK_MSP,
+                                        $$ZI$$Base));
 
-/*
- * Secure fault is not present in the Baseline implementation.
- * Fault handler enable registers are not present in a Baseline
- * implementation.
- */
-void tfm_arch_enable_fault_handlers(void)
-{
+    tfm_arch_prioritize_secure_exception();
+    tfm_arch_set_pendsv_priority();
 }

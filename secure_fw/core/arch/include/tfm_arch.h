@@ -113,16 +113,6 @@ __STATIC_INLINE void __set_CONTROL_SPSEL(uint32_t SPSEL)
 void tfm_arch_init_actx(struct tfm_arch_ctx_t *p_actx,
                         uint32_t sp, uint32_t sp_limit);
 
-/*
- * Prioritize Secure exceptions
- */
-void tfm_arch_prioritize_secure_exception(void);
-
-/*
- * Clear float point status.
- */
-void tfm_arch_clear_fp_status(void);
-
 void tfm_arch_init_context(struct tfm_arch_ctx_t *p_actx,
                            void *param, uintptr_t pfn,
                            uintptr_t stk_btm, uintptr_t stk_top);
@@ -131,10 +121,4 @@ void tfm_arch_init_context(struct tfm_arch_ctx_t *p_actx,
  */
 void tfm_arch_init(void);
 
-/**
- * \brief Enables the fault handlers and sets priorities.
- *
- * Secure fault (if present) must have the highest possible priority
- */
-void tfm_arch_enable_fault_handlers(void);
 #endif

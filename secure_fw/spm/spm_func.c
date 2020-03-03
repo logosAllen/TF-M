@@ -394,7 +394,7 @@ static enum tfm_status_e tfm_start_partition(
                                                     iovec_args,
                                                     (uint32_t *)partition_psp);
         __set_PSP(psp);
-        tfm_arch_set_psplim(partition_psplim);
+        __set_PSPLIM(partition_psplim);
     }
 
     tfm_spm_partition_set_state(caller_partition_idx,
@@ -502,10 +502,9 @@ static enum tfm_status_e tfm_return_from_partition(uint32_t *excReturn)
             (struct tfm_state_context_t *)ret_part_data->stack_ptr);
         *excReturn = ret_part_data->lr;
         __set_PSP(ret_part_data->stack_ptr);
-        REGION_DECLARE_T(Image$$, ARM_LIB_STACK, $$ZI$$Base, uint32_t)[];
         uint32_t psp_stack_bottom =
-            (uint32_t)REGION_NAME(Image$$, ARM_LIB_STACK, $$ZI$$Base);
-        tfm_arch_set_psplim(psp_stack_bottom);
+            (uint32_t)&REGION_NAME(Image$$, ARM_LIB_STACK, $$ZI$$Base);
+        __set_PSPLIM(psp_stack_bottom);
 
         iovec_args = &REGION_NAME(Image$$, TFM_SECURE_STACK, $$ZI$$Limit)[-1];
 

@@ -143,13 +143,10 @@ __attribute__((naked)) void UsageFault_Handler(void)
     __ASM volatile("b    .");
 }
 
-void tfm_arch_prioritize_secure_exception(void)
-{
-}
-
 /* There is no FPCA in v6m */
 #ifndef __ARM_ARCH_6M__
-__attribute__((naked, noinline)) void tfm_arch_clear_fp_status(void)
+__attribute__((naked, noinline))
+static void tfm_arch_clear_fp_status(void)
 {
     __ASM volatile(
                    ".syntax unified          \n"
@@ -161,11 +158,13 @@ __attribute__((naked, noinline)) void tfm_arch_clear_fp_status(void)
                   );
 }
 #else
-void tfm_arch_clear_fp_status(void)
+static void tfm_arch_clear_fp_status(void)
 {
 }
 #endif
 
-void tfm_arch_enable_fault_handlers(void)
+void tfm_arch_init(void)
 {
+    tfm_arch_set_pendsv_priority();
+    tfm_arch_clear_fp_status();
 }

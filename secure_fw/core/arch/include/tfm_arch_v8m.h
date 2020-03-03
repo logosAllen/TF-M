@@ -67,6 +67,14 @@ struct tfm_arch_ctx_t {
 /* Enable NS exceptions by setting NS PRIMASK to 0 */
 #define TFM_NS_EXC_ENABLE()     __TZ_set_PRIMASK_NS(0)
 
+/* Macros to pick linker symbols and allow to form the partition data base */
+#define REGION(a, b, c) a##b##c
+#define REGION_NAME(a, b, c) REGION(a, b, c)
+#define REGION_DECLARE(a, b, c) extern uint32_t REGION_NAME(a, b, c)
+
+REGION_DECLARE(Image$$, ARM_LIB_STACK, $$ZI$$Base);
+REGION_DECLARE(Image$$, ARM_LIB_STACK_MSP, $$ZI$$Base);
+
 /**
  * \brief Check whether Secure or Non-secure stack is used to restore stack
  *        frame on exception return.
@@ -98,16 +106,6 @@ __STATIC_INLINE bool is_stack_alloc_fp_space(uint32_t lr)
 }
 
 /**
- * \brief Set PSPLIM register.
- *
- * \param[in] psplim        Register value to be written into PSPLIM.
- */
-__STATIC_INLINE void tfm_arch_set_psplim(uint32_t psplim)
-{
-    __set_PSPLIM(psplim);
-}
-
-/**
  * \brief Update architecture context value into hardware
  *
  * \param[in] p_actx        Pointer of context data
@@ -116,16 +114,6 @@ __STATIC_INLINE void tfm_arch_update_ctx(struct tfm_arch_ctx_t *p_actx)
 {
     __set_PSP(p_actx->sp);
     __set_PSPLIM(p_actx->sp_limit);
-}
-
-/**
- * \brief Set MSPLIM register.
- *
- * \param[in] msplim        Register value to be written into MSPLIM.
- */
-__STATIC_INLINE void tfm_arch_set_msplim(uint32_t msplim)
-{
-    __set_MSPLIM(msplim);
 }
 
 #endif

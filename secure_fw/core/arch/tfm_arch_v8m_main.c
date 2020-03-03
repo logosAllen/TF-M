@@ -20,16 +20,7 @@
 #error "Unsupported ARM Architecture."
 #endif
 
-struct tfm_fault_context_s {
-    uint32_t R0;
-    uint32_t R1;
-    uint32_t R2;
-    uint32_t R3;
-    uint32_t R12;
-    uint32_t LR;
-    uint32_t ReturnAddress;
-    uint32_t RETPSR;
-} tfm_fault_context;
+struct tfm_state_context_t ctx;
 
 #ifdef TFM_PSA_API
 /*
@@ -171,12 +162,12 @@ void SecureFault_Handler(void)
 
     /* Only save the context if sp is valid */
     if ((sp >=  S_DATA_START &&
-         sp <=  (S_DATA_LIMIT - sizeof(tfm_fault_context)) + 1) ||
+         sp <=  (S_DATA_LIMIT - sizeof(struct tfm_state_context_t)) + 1) ||
         (sp >= NS_DATA_START &&
-         sp <= (NS_DATA_LIMIT - sizeof(tfm_fault_context)) + 1)) {
-        tfm_core_util_memcpy(&tfm_fault_context,
+         sp <= (NS_DATA_LIMIT - sizeof(struct tfm_state_context_t)) + 1)) {
+        tfm_core_util_memcpy(&ctx,
                              (const void *)sp,
-                             sizeof(tfm_fault_context));
+                             sizeof(struct tfm_state_context_t));
     }
 
     ERROR_MSG("Oops... Secure fault!!! You're not going anywhere!");
@@ -220,7 +211,7 @@ __attribute__((naked)) void UsageFault_Handler(void)
     __ASM volatile("b    .");
 }
 
-void tfm_arch_prioritize_secure_exception(void)
+static void tfm_arch_prioritize_secure_exception(void)
 {
     uint32_t VECTKEY;
     SCB_Type *scb = SCB;
@@ -234,7 +225,11 @@ void tfm_arch_prioritize_secure_exception(void)
                  (AIRCR & ~SCB_AIRCR_VECTKEY_Msk);
 }
 
-__attribute__((naked, noinline)) void tfm_arch_clear_fp_status(void)
+/*
+ * Clear float point status.
+ */
+__attribute__((naked, noinline))
+static void tfm_arch_clear_fp_status(void)
 {
     __ASM volatile(
                    "mrs  r0, control         \n"
@@ -245,7 +240,11 @@ __attribute__((naked, noinline)) void tfm_arch_clear_fp_status(void)
                   );
 }
 
-void tfm_arch_enable_fault_handlers(void)
+/*
+ * Enables the fault handlers and sets priorities.
+ * Secure fault must have the highest possible priority
+ */
+static void tfm_arch_enable_fault_handlers(void)
 {
     /* Explicitly set secure fault priority to the highest */
     NVIC_SetPriority(SecureFault_IRQn, 0);
@@ -255,4 +254,18 @@ void tfm_arch_enable_fault_handlers(void)
                   | SCB_SHCSR_BUSFAULTENA_Msk
                   | SCB_SHCSR_MEMFAULTENA_Msk
                   | SCB_SHCSR_SECUREFAULTENA_Msk;
+}
+
+void tfm_arch_init(void)
+{
+    /* Set Stack Pointer limit */
+    __set_PSPLIM((uint32_t)&REGION_NAME(Image$$, ARM_LIB_STACK, $$ZI$$Base));
+    __set_MSPLIM((uint32_t)&REGION_NAME(Image$$, ARM_LIB_STACK_MSP,
+                                        $$ZI$$Base));
+    /* Enables fault handlers */
+    tfm_arch_enable_fault_handlers();
+
+    tfm_arch_prioritize_secure_exception();
+    tfm_arch_set_pendsv_priority();
+    tfm_arch_clear_fp_status();
 }

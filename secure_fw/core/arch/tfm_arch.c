@@ -8,14 +8,6 @@
 #include "tfm_arch.h"
 #include "tfm_core_utils.h"
 
-/* Macros to pick linker symbols and allow to form the partition data base */
-#define REGION(a, b, c) a##b##c
-#define REGION_NAME(a, b, c) REGION(a, b, c)
-#define REGION_DECLARE(a, b, c) extern uint32_t REGION_NAME(a, b, c)
-
-REGION_DECLARE(Image$$, ARM_LIB_STACK, $$ZI$$Base);
-REGION_DECLARE(Image$$, ARM_LIB_STACK_MSP, $$ZI$$Base);
-
 #ifdef TFM_PSA_API
 static void tfm_arch_init_state_ctx(struct tfm_state_context_t *p_stat_ctx,
                                     void *param, uintptr_t pfn)
@@ -58,17 +50,3 @@ void tfm_arch_init_context(struct tfm_arch_ctx_t *p_actx,
 }
 
 #endif /* TFM_PSA_API */
-
-void tfm_arch_init(void)
-{
-    /* Set Stack Pointer limit */
-    tfm_arch_set_psplim((uint32_t)&REGION_NAME(Image$$, ARM_LIB_STACK,
-                                               $$ZI$$Base));
-    tfm_arch_set_msplim((uint32_t)&REGION_NAME(Image$$, ARM_LIB_STACK_MSP,
-                                               $$ZI$$Base));
-    /* Enables fault handlers */
-    tfm_arch_enable_fault_handlers();
-
-    tfm_arch_prioritize_secure_exception();
-    tfm_arch_set_pendsv_priority();
-}
