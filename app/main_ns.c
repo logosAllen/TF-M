@@ -70,6 +70,8 @@ static const osThreadAttr_t thread_attr = {
 };
 #endif
 
+static uint64_t verbose_thrd_stack[48];
+
 /**
  * \brief Static globals to hold RTOS related quantities,
  *        main thread
@@ -167,6 +169,13 @@ __WEAK int32_t tfm_ns_platform_uninit(void)
     return ARM_DRIVER_OK;
 }
 
+void ns_verbose_thread(void *arg)
+{
+    LOG_MSG("NS verbose thread running\r\n");
+
+    osThreadExit();
+}
+
 /**
  * \brief main() function
  */
@@ -201,6 +210,14 @@ int main(void)
     UNUSED_VARIABLE(thread_id);
     UNUSED_VARIABLE(thread_func);
 #endif
+
+    osThreadAttr_t verbose_thrd_attr = {
+        .priority = osPriorityHigh,
+        .stack_mem = verbose_thrd_stack,
+        .stack_size = sizeof(verbose_thrd_stack),
+    };
+
+    osThreadNew(ns_verbose_thread, NULL, &verbose_thrd_attr);
 
     status = osKernelStart();
 
