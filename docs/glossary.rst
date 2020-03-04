@@ -45,9 +45,13 @@ TF-M related
     Secure Function
         The function entry to a secure service. Multiple SFN per SS are permitted.
 
-    SST : TF-M related
-    Secure Storage Service
-        Secure storage service provided by TF-M.
+    PS : TF-M related
+    Protected Storage
+        Protected storage service provided by TF-M.
+
+    ITS : TF-M related
+    Internal Trusted Storage
+        Internal Trusted Storage service provided by TF-M.
 
 ****************
 SSE-200 platform
