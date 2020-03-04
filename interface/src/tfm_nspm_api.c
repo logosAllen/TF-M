@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -59,6 +59,9 @@ static uint32_t get_client_id(void)
 
     return 0;
 }
+#if defined(__ICCARM__)
+#pragma diag_suppress = Pe940
+#endif
 
 __attribute__ ((naked))
 static uint32_t tfm_nspm_svc_register_client(uint32_t client_id)
