@@ -10,7 +10,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "tfm_arch.h"
-#include "cmsis_compiler.h"
+#include "platform_setting.h"
 
 /* State code */
 #define THRD_STATE_CREATING       0

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -10,7 +10,6 @@
 
 #include <stdbool.h>
 #include "tfm_hal_device_header.h"
-#include "cmsis_compiler.h"
 
 #define EXC_NUM_THREAD_MODE     (0)
 #define EXC_NUM_SVCALL          (11)

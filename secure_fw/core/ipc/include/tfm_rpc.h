@@ -17,7 +17,7 @@
 
 #include <stdbool.h>
 #include <stdint.h>
-#include "cmsis_compiler.h"
+#include "platform_setting.h"
 #include "psa/client.h"
 #include "psa/service.h"
 #include "tfm_thread.h"
