@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -24,6 +24,10 @@
  *   exception returns, no leakage of secure state information and no
  *   interference between two sides.
  */
+
+#if defined(__ICCARM__)
+#pragma diag_suppress = Pe940
+#endif
 
 __tfm_psa_secure_gateway_attributes__
 uint32_t tfm_psa_framework_version_veneer(void)
