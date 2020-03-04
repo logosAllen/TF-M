@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2020, Arm Limited. All rights reserved.
  * Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -30,7 +30,7 @@
 #define TOSTRING(x) #x
 #define CORE_TEST_DESCRIPTION(number, fn, description) \
     {fn, "TFM_CORE_TEST_"TOSTRING(number),\
-     description, {0} }
+     description, {TEST_PASSED} }
 
 #ifndef TFM_PSA_API
 static void tfm_core_test_permissions(struct test_result_t *ret);
