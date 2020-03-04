@@ -148,7 +148,7 @@ listed above.
 
          - ``PSA_API_TEST_ATTESTATION``
          - ``PSA_API_TEST_CRYPTO``
-         - ``PSA_API_TEST_SECURE_STORAGE``
+         - ``PSA_API_TEST_PROTECTED_STORAGE``
          - ``PSA_API_TEST_INTERNAL_TRUSTED_STORAGE``
 
 .. code-block:: bash
@@ -231,7 +231,7 @@ listed above.
 
          - ``PSA_API_TEST_ATTESTATION``
          - ``PSA_API_TEST_CRYPTO``
-         - ``PSA_API_TEST_SECURE_STORAGE``
+         - ``PSA_API_TEST_PROTECTED_STORAGE``
          - ``PSA_API_TEST_INTERNAL_TRUSTED_STORAGE``
 
 .. code-block:: bash
@@ -245,7 +245,7 @@ listed above.
         -G"Unix Makefiles" \
         -DPROJ_CONFIG=`readlink -f ../configs/ConfigPsaApiTestIPCTfmLevel2.cmake` \
         -DPSA_API_TEST_BUILD_PATH=../psa-arch-tests/api-tests/BUILD_PS.GNUARM
-        -DPSA_API_TEST_SECURE_STORAGE=1 \
+        -DPSA_API_TEST_PROTECTED_STORAGE=1 \
         -DTARGET_PLATFORM=psoc64 \
         -DCOMPILER=ARMCLANG \
         -DCMAKE_BUILD_TYPE=Release
@@ -369,7 +369,7 @@ run the following commands:
             -c "init; reset init; flash write_image erase ${BUILD_DIR}/tfm_ns_signed.hex" \
             -c "resume; reset; exit"
 
-Optionally, erase SST partition:
+Optionally, erase PS partition:
 
 .. code-block:: bash
 
@@ -381,7 +381,7 @@ Optionally, erase SST partition:
             -c "flash erase_address 0x101c0000 0x10000" \
             -c "shutdown"
 
-Note that the ``0x101C0000`` in the command above must match the SST start
+Note that the ``0x101C0000`` in the command above must match the PS start
 address of the secure primary image specified in the file:
 
     platform/ext/target/cypress/psoc64/partition/flash_layout.h
@@ -406,12 +406,12 @@ run the following commands:
 
     pyocd flash  -t cy8c64xa_cm4_full_flash ${BUILD_DIR}/tfm_ns_signed.hex
 
-Optionally, erase SST partition:
+Optionally, erase PS partition:
 
 .. code-block:: bash
 
     pyocd erase -t cy8c64xa_cm4_full_flash 0x101c0000+0x10000
 
-*Copyright (c) 2017-2019, Arm Limited. All rights reserved.*
+*Copyright (c) 2017-2020, Arm Limited. All rights reserved.*
 
 *Copyright (c) 2019-2020, Cypress Semiconductor Corporation. All rights reserved.*
