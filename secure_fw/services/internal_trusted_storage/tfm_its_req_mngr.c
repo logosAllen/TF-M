@@ -12,7 +12,7 @@
 #include "psa/storage_common.h"
 #include "tfm_internal_trusted_storage.h"
 #include "its_utils.h"
-#include "secure_fw/services/secure_storage/sst_object_defs.h"
+#include "secure_fw/services/protected_storage/ps_object_defs.h"
 
 #ifdef TFM_PSA_API
 #include "psa/service.h"
