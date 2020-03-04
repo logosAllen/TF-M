@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -9,6 +9,10 @@
 #include "core/tfm_core_svc.h"
 #include "psa/client.h"
 #include "tfm_api.h"
+
+#if defined(__ICCARM__)
+#pragma diag_suppress = Pe940
+#endif
 
 __attribute__((naked))
 uint32_t psa_framework_version(void)
