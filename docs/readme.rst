@@ -46,7 +46,7 @@ This release includes:
     - A secure fw model with NS application example.
     - Secure services running within this SPE:
 
-        - Secure Storage Service (PSA Protected Storage API - 1.0-beta-2)
+        - Protected Storage Service (PSA Protected Storage API - 1.0-beta-2)
         - Attestation (PSA API 1.0-beta-0)
         - Crypto Service (PSA API 1.0-beta-1)
         - TF-M Audit Log
@@ -152,4 +152,4 @@ Version history
 
 --------------
 
-*Copyright (c) 2017-2019, Arm Limited. All rights reserved.*
+*Copyright (c) 2017-2020, Arm Limited. All rights reserved.*
