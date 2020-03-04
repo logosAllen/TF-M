@@ -9,7 +9,7 @@
 
 #include <stddef.h>
 
-#include "cmsis_compiler.h"
+#include "platform_setting.h"
 
 /* The magic number has two purposes: corruption detection and debug */
 #define TFM_EVENT_MAGIC               0x65766e74

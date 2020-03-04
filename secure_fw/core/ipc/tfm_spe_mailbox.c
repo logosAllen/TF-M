@@ -5,7 +5,7 @@
  *
  */
 
-#include "cmsis_compiler.h"
+#include "platform_setting.h"
 
 #include "psa/error.h"
 #include "tfm_core_utils.h"

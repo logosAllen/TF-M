@@ -1,12 +1,12 @@
 /*
- * Copyright (c) 2017-2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
  */
 
 #include <stdio.h>
-#include "cmsis_compiler.h"
+#include "platform/ext/common/platform_setting.h"
 
 #ifndef __TFM_NS_SVC_H__
 #define __TFM_NS_SVC_H__

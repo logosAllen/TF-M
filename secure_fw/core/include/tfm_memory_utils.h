@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -9,7 +9,7 @@
 #define __TFM_MEMORY_UTILS_H__
 
 #include <string.h>
-#include "cmsis_compiler.h"
+#include "platform_setting.h"
 
 #ifdef __cplusplus
 extern "C" {

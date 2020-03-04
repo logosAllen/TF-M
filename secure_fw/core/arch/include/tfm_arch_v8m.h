@@ -10,7 +10,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-#include "cmsis_compiler.h"
+#include "platform_setting.h"
 
 #define EXC_RETURN_INDICATOR                    (0xFF << 24)
 #define EXC_RETURN_RES1                         (0x1FFFF << 7)

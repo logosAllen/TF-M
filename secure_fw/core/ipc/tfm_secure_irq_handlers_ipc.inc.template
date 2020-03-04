@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -10,7 +10,7 @@
 {% for header in utilities.manifest_header_list %}
 #include "{{header}}"
 {% endfor %}
-#include "cmsis_compiler.h"
+#include "platform_setting.h"
 {% macro _irq_record(partition_name, signal, line, priority) -%}
 { {{ partition_name }}, {{ signal }}, {{ line }}, {{ priority }} },
 {%- endmacro %}

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -12,7 +12,7 @@
 #include "psa/client.h"
 #include "psa/service.h"
 #include "tfm_internal_defines.h"
-#include "cmsis_compiler.h"
+#include "platform_setting.h"
 #include "tfm_utils.h"
 #include "tfm_list.h"
 #include "tfm_pools.h"
