@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -21,6 +21,10 @@ void jump_to_ns_code(void)
     /* Calls the non-secure Reset_Handler to jump to the non-secure binary */
     ns_entry();
 }
+
+#if defined(__ICCARM__)
+#pragma diag_suppress = Pe940
+#endif
 
 #ifndef TFM_PSA_API
 __attribute__((naked))
