@@ -7,9 +7,8 @@
 #ifndef __TFM_ARCH_V8M_H__
 #define __TFM_ARCH_V8M_H__
 
-#include <stdint.h>
 #include <stdbool.h>
-
+#include <stdint.h>
 #include "cmsis_compiler.h"
 
 #define EXC_RETURN_INDICATOR                    (0xFF << 24)
@@ -115,5 +114,7 @@ __STATIC_INLINE void tfm_arch_update_ctx(struct tfm_arch_ctx_t *p_actx)
     __set_PSP(p_actx->sp);
     __set_PSPLIM(p_actx->sp_limit);
 }
+
+void tfm_arch_prioritize_secure_exception(void);
 
 #endif

@@ -31,11 +31,14 @@ endif()
 if (NOT DEFINED ARM_CPU_ARCHITECTURE)
 	message(FATAL_ERROR "Incomplete build configuration: architecture is not specified.")
 elseif (${ARM_CPU_ARCHITECTURE} STREQUAL "ARMv8.1-M.MAIN")
-	set(TFM_ARCH_C_SRC "${TFM_ARCH_DIR}/tfm_arch_v8m_main.c")
+	set(TFM_ARCH_C_SRC "${TFM_ARCH_DIR}/tfm_arch_v8m_main.c"
+			"${TFM_ARCH_DIR}/tfm_arch_v8m.c")
 elseif (${ARM_CPU_ARCHITECTURE} STREQUAL "ARMv8-M.MAIN")
-	set(TFM_ARCH_C_SRC "${TFM_ARCH_DIR}/tfm_arch_v8m_main.c")
+	set(TFM_ARCH_C_SRC "${TFM_ARCH_DIR}/tfm_arch_v8m_main.c"
+			"${TFM_ARCH_DIR}/tfm_arch_v8m.c")
 elseif (${ARM_CPU_ARCHITECTURE} STREQUAL "ARMv8-M.BASE")
-	set(TFM_ARCH_C_SRC "${TFM_ARCH_DIR}/tfm_arch_v8m_base.c")
+	set(TFM_ARCH_C_SRC "${TFM_ARCH_DIR}/tfm_arch_v8m_base.c"
+			"${TFM_ARCH_DIR}/tfm_arch_v8m.c")
 elseif (${ARM_CPU_ARCHITECTURE} STREQUAL "ARMv7-M" OR
 		${ARM_CPU_ARCHITECTURE} STREQUAL "ARMv6-M" OR
 		${ARM_CPU_ARCHITECTURE} STREQUAL "ARMv6S-M")

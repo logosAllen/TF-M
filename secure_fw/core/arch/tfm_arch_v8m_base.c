@@ -6,16 +6,12 @@
  */
 
 #include <inttypes.h>
-#include "tfm_hal_device_header.h"
 #include "secure_utilities.h"
-#include "tfm_arch.h"
-#include "tfm_secure_api.h"
 #include "spm_api.h"
+#include "tfm_arch.h"
+#include "tfm_hal_device_header.h"
+#include "tfm_secure_api.h"
 #include "core/tfm_core_svc.h"
-
-#if !defined(__ARM_ARCH_8M_BASE__)
-#error "Unsupported ARM Architecture."
-#endif
 
 #ifdef TFM_PSA_API
 /*
@@ -79,13 +75,6 @@ __attribute__((naked)) void PendSV_Handler(void)
     );
 }
 
-void tfm_arch_init_actx(struct tfm_arch_ctx_t *p_actx,
-                        uint32_t sp, uint32_t sp_limit)
-{
-    p_actx->sp = sp;
-    p_actx->sp_limit = sp_limit;
-    p_actx->lr = EXC_RETURN_THREAD_S_PSP;
-}
 #else
 __attribute__((section("SFN"), naked))
 int32_t tfm_core_sfn_request(const struct tfm_sfn_req_s *desc_ptr)
@@ -173,23 +162,6 @@ void priv_irq_handler_main(uint32_t partition_id,
 }
 #endif
 
-/**
- * \brief Overwrites default Hard fault handler.
- *
- * In case of a baseline implementation fault conditions that would generate a
- * SecureFault in a mainline implementation instead generate a Secure HardFault.
- */
-void HardFault_Handler(void)
-{
-    /* In a baseline implementation there is no way, to find out whether this is
-     * a hard fault triggered directly, or another fault that has been
-     * escalated.
-     */
-    while (1) {
-        ;
-    }
-}
-
 #if defined(__ICCARM__)
 uint32_t tfm_core_svc_handler(uint32_t *svc_args, uint32_t exc_return);
 #pragma required = tfm_core_svc_handler
@@ -211,35 +183,6 @@ __attribute__((naked)) void SVC_Handler(void)
     "BL      tfm_core_svc_handler           \n"
     "BX      r0                             \n"
     );
-}
-
-/* Reserved for future usage */
-__attribute__((naked)) void MemManage_Handler(void)
-{
-    __ASM volatile("b    .");
-}
-
-__attribute__((naked)) void BusFault_Handler(void)
-{
-    __ASM volatile("b    .");
-}
-__attribute__((naked)) void UsageFault_Handler(void)
-{
-    __ASM volatile("b    .");
-}
-
-static void tfm_arch_prioritize_secure_exception(void)
-{
-    uint32_t VECTKEY;
-    SCB_Type *scb = SCB;
-    uint32_t AIRCR;
-
-    /* Set PRIS flag in AIRCR */
-    AIRCR = scb->AIRCR;
-    VECTKEY = (~AIRCR & SCB_AIRCR_VECTKEYSTAT_Msk);
-    scb->AIRCR = SCB_AIRCR_PRIS_Msk |
-                 VECTKEY |
-                 (AIRCR & ~SCB_AIRCR_VECTKEY_Msk);
 }
 
 void tfm_arch_init(void)

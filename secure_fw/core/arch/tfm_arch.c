@@ -8,6 +8,26 @@
 #include "tfm_arch.h"
 #include "tfm_core_utils.h"
 
+/* Reserved for future usage */
+__attribute__((naked)) void HardFault_Handler(void)
+{
+    __ASM volatile("b    .");
+}
+__attribute__((naked)) void MemManage_Handler(void)
+{
+    __ASM volatile("b    .");
+}
+
+__attribute__((naked)) void BusFault_Handler(void)
+{
+    __ASM volatile("b    .");
+}
+
+__attribute__((naked)) void UsageFault_Handler(void)
+{
+    __ASM volatile("b    .");
+}
+
 #ifdef TFM_PSA_API
 static void tfm_arch_init_state_ctx(struct tfm_state_context_t *p_stat_ctx,
                                     void *param, uintptr_t pfn)

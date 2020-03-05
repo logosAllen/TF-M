@@ -6,19 +6,15 @@
  */
 
 #include <inttypes.h>
-#include "tfm_hal_device_header.h"
 #include "region_defs.h"
 #include "secure_utilities.h"
-#include "tfm_arch.h"
-#include "tfm_memory_utils.h"
-#include "tfm_core_utils.h"
-#include "tfm_secure_api.h"
 #include "spm_api.h"
+#include "tfm_arch.h"
+#include "tfm_core_utils.h"
+#include "tfm_hal_device_header.h"
+#include "tfm_memory_utils.h"
+#include "tfm_secure_api.h"
 #include "core/tfm_core_svc.h"
-
-#if !defined(__ARM_ARCH_8M_MAIN__) && !defined(__ARM_ARCH_8_1M_MAIN__)
-#error "Unsupported ARM Architecture."
-#endif
 
 struct tfm_state_context_t ctx;
 
@@ -73,13 +69,6 @@ __attribute__((naked)) void PendSV_Handler(void)
     );
 }
 
-void tfm_arch_init_actx(struct tfm_arch_ctx_t *p_actx,
-                        uint32_t sp, uint32_t sp_limit)
-{
-    p_actx->sp = sp;
-    p_actx->sp_limit = sp_limit;
-    p_actx->lr = EXC_RETURN_THREAD_S_PSP;
-}
 #else
 __attribute__((section("SFN"), naked))
 int32_t tfm_core_sfn_request(const struct tfm_sfn_req_s *desc_ptr)
@@ -194,35 +183,6 @@ __attribute__((naked)) void SVC_Handler(void)
     "BL      tfm_core_svc_handler           \n"
     "BX      r0                             \n"
     );
-}
-
-/* Reserved for future usage */
-__attribute__((naked)) void MemManage_Handler(void)
-{
-    __ASM volatile("b    .");
-}
-
-__attribute__((naked)) void BusFault_Handler(void)
-{
-    __ASM volatile("b    .");
-}
-__attribute__((naked)) void UsageFault_Handler(void)
-{
-    __ASM volatile("b    .");
-}
-
-static void tfm_arch_prioritize_secure_exception(void)
-{
-    uint32_t VECTKEY;
-    SCB_Type *scb = SCB;
-    uint32_t AIRCR;
-
-    /* Set PRIS flag in AIRCR */
-    AIRCR = scb->AIRCR;
-    VECTKEY = (~AIRCR & SCB_AIRCR_VECTKEYSTAT_Msk);
-    scb->AIRCR = SCB_AIRCR_PRIS_Msk |
-                 VECTKEY |
-                 (AIRCR & ~SCB_AIRCR_VECTKEY_Msk);
 }
 
 /*

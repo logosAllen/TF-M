@@ -9,10 +9,10 @@
 
 /* This header file collects the architecture related operations. */
 
-#include <stddef.h>
 #include <inttypes.h>
-#include "tfm_hal_device_header.h"
+#include <stddef.h>
 #include "cmsis_compiler.h"
+#include "tfm_hal_device_header.h"
 
 #if defined(__ARM_ARCH_8_1M_MAIN__) || \
     defined(__ARM_ARCH_8M_MAIN__)  || defined(__ARM_ARCH_8M_BASE__)

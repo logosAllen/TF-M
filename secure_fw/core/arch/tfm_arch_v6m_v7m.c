@@ -6,15 +6,8 @@
  */
 
 #include <inttypes.h>
-#include "tfm_hal_device_header.h"
 #include "tfm_arch.h"
-
-#if !defined(__ARM_ARCH_6M__) && !defined(__ARM_ARCH_7M__) && \
-    !defined(__ARM_ARCH_7EM__)
-#error "Unsupported ARM Architecture."
-#endif
-
-extern uint32_t SVCHandler_main(uint32_t *svc_args, uint32_t lr);
+#include "tfm_hal_device_header.h"
 
 /*
  * Stack status at PendSV entry:
@@ -105,42 +98,6 @@ __attribute__((naked)) void SVC_Handler(void)
     "BL      tfm_core_svc_handler  \n"
     "BX      r0                    \n"
     );
-}
-
-/**
- * \brief Overwrites default Hard fault handler.
- */
-#if defined(__ARM_ARCH_7M__) || defined(__ARM_ARCH_7EM__)
-void HardFault_Handler(void)
-{
-    /* HFSR can be read to provide further information of cause of HardFault */
-     __ASM volatile("b    .");
-}
-#elif defined(__ARM_ARCH_6M__)
-void HardFault_Handler(void)
-{
-    /* In a baseline implementation there is no way, to find out whether this is
-     * a hard fault triggered directly, or another fault that has been
-     * escalated.
-     */
-     __ASM volatile("b    .");
-}
-#endif
-
-/* Reserved for future usage */
-__attribute__((naked)) void MemManage_Handler(void)
-{
-    __ASM volatile("b    .");
-}
-
-__attribute__((naked)) void BusFault_Handler(void)
-{
-    __ASM volatile("b    .");
-}
-
-__attribute__((naked)) void UsageFault_Handler(void)
-{
-    __ASM volatile("b    .");
 }
 
 /* There is no FPCA in v6m */

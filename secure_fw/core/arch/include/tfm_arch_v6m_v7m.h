@@ -7,8 +7,8 @@
 #ifndef __TFM_ARCH_V6M_V7M_H__
 #define __TFM_ARCH_V6M_V7M_H__
 
-#include <stdint.h>
 #include <stdbool.h>
+#include <stdint.h>
 #include "cmsis_compiler.h"
 
 #if !TFM_MULTI_CORE_TOPOLOGY
