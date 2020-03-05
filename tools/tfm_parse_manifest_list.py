@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2018-2019, Arm Limited. All rights reserved.
+# Copyright (c) 2018-2020, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -105,7 +105,7 @@ def process_manifest(manifest_list_file, append):
         manifest_dir, manifest_name = os.path.split(manifest_path)
         outfile_name = manifest_name.replace('yaml', 'h').replace('json', 'h')
         context['file_name'] = outfile_name.replace('.h', '')
-        outfile_name = os.path.join(manifest_dir, "psa_manifest", outfile_name)
+        outfile_name = os.path.join(manifest_dir, "psa_manifest", outfile_name).replace("\\", "/")
 
         manifest_header_list.append(outfile_name)
 
@@ -149,7 +149,7 @@ def gen_files(context, gen_file_list, append):
         file_list.extend(file_list_yaml["file_list"])
 
     for file in file_list:
-        outfile_name = os.path.expandvars(file["output"])
+        outfile_name = os.path.expandvars(file["output"]).replace("\\", "/")
         templatefile_name = os.path.expandvars(file["template"])
 
         if OUT_DIR is not None:
