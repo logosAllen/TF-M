@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2018-2019, Arm Limited. All rights reserved.
+# Copyright (c) 2018-2020, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -107,6 +107,7 @@ def process_manifest(manifest_list_file, append):
         context['file_name'] = outfile_name.replace('.h', '')
         outfile_name = os.path.join(manifest_dir, "psa_manifest", outfile_name)
 
+        outfile_name = outfile_name.replace("\\", "/")
         manifest_header_list.append(outfile_name)
 
         if OUT_DIR is not None:
