@@ -1,8 +1,10 @@
 .../tf_fuzz directory contents:
 
-assets       calls               demo      parser    tests        regression
-backupStuff  class_forwards.hpp  lib       README    tf_fuzz.cpp  utility
-boilerplate  commands            Makefile  template  tf_fuzz.hpp  visualStudio
+assets              generate_test_suite.sh  regression   utility
+boilerplate         lib                     template     visualStudio
+calls               Makefile                tests
+class_forwards.hpp  parser                  tf_fuzz.cpp
+demo                README                  tf_fuzz.hpp
 
 TF-Fuzz root directory.
 
@@ -17,6 +19,39 @@ this at least, presentations available at:
 --------------------------------------------------------------------------------
 
 To build tf_fuzz, simply type "make".  Executable is placed in this directory.
+
+--------------------------------------------------------------------------------
+
+To generate a testsuite for TF-M from a set of template files, use
+generate_test_suite.sh.
+
+Usage: generate_test_suite.sh <template_dir> <suites_dir>
+
+Where:
+    template_dir: The directory containing template files for the
+                  fuzzing tool
+    suites_dir: The suites directory in the TF-M working copy.
+                i.e.: $TF-M_ROOT/test/suites
+
+After the test suite is generated, the new test suite needs to be added to the
+CMake system and the test framework:
+
+The line
+
+    include(${CMAKE_CURRENT_LIST_DIR}/suites/tf_fuzz/CMakeLists.inc)
+
+must be added to test/CMakeLists.inc file.
+
+The include line
+
+    #include "test/suites/tf_fuzz/non_secure/tf_fuzz_testsuite.h"
+
+must be added to the list of included files, and the line
+
+    {&register_testsuite_tf_fuzz_test, 0, 0, 0},
+
+must be added in the test_suites[] array in the file
+test/framework/non_secure_suites.c
 
 --------------------------------------------------------------------------------
 
