@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f4d3554b_3afa44d7",
+        "filename": "tools/tf_fuzz/demo/10",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000125
+      },
+      "writtenOn": "2020-03-06T20:49:56Z",
+      "side": 1,
+      "message": "Ah, good catch!  I\u0027ll remove the quotes for now, but add to my list (not super-high-priority) to \\ any quotes there might be in the string.  Also, it\u0027s called \"read\" now rather thant \"show\" (older name), so I\u0027ll fix that too.",
+      "parentUuid": "9cd7dad1_925ff7df",
+      "range": {
+        "startLine": 1,
+        "startChar": 38,
+        "endLine": 1,
+        "endChar": 39
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "76fb352d_f0ff5e56",
         "filename": "tools/tf_fuzz/demo/12",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-03-06T14:48:33Z",
       "side": 1,
       "message": "This define doesn\u0027t exist in TF-M.",
+      "range": {
+        "startLine": 2,
+        "startChar": 54,
+        "endLine": 2,
+        "endChar": 74
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b458064_2c6a3af3",
+        "filename": "tools/tf_fuzz/demo/12",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000125
+      },
+      "writtenOn": "2020-03-06T20:49:56Z",
+      "side": 1,
+      "message": "OK, however, for the record, I wasn\u0027t really intending this to actually be run under TF-M.  This is ultimately just a \"demo\" directory.  The point was just to illustrate that you can force any error type you want, thus just generically saying \"...ANOTHER_ERROR\"\n\nNevertheless, OK, I could change that to existing error type, although that test wouldn\u0027t pass, since the correct error would be PSA_PS_ERROR_UID_NOT_FOUND.",
+      "parentUuid": "76fb352d_f0ff5e56",
       "range": {
         "startLine": 2,
         "startChar": 54,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "a4c4a211_96248356",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000125
+      },
+      "writtenOn": "2020-03-06T20:49:56Z",
+      "side": 1,
+      "message": "Good catch. Done.",
+      "parentUuid": "e63f28d7_57984466",
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e8dfa64_f58426ff",
         "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
         "patchSetId": 1
@@ -85,6 +151,30 @@
       "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b983bdb2_324c2159",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000125
+      },
+      "writtenOn": "2020-03-06T20:49:56Z",
+      "side": 1,
+      "message": "Done (in my world;  will check in shortly).",
+      "parentUuid": "6e8dfa64_f58426ff",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 22
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "d4acf3fe_55c380ad",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000125
+      },
+      "writtenOn": "2020-03-06T20:49:56Z",
+      "side": 1,
+      "message": "Ah, I think it was used earlier, in some other usage scenario, but not anymore.  Done.",
+      "parentUuid": "6e8ca665_3cf2cd07",
+      "range": {
+        "startLine": 64,
+        "startChar": 14,
+        "endLine": 64,
+        "endChar": 15
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "202b6e9d_590a6f96",
         "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
         "patchSetId": 1
@@ -131,6 +245,30 @@
       "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ab4e6e3_8a6a39b5",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000125
+      },
+      "writtenOn": "2020-03-06T20:49:56Z",
+      "side": 1,
+      "message": "OK, reasonable.",
+      "parentUuid": "202b6e9d_590a6f96",
+      "range": {
+        "startLine": 66,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 16
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "20a373d8_df1661f2",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000125
+      },
+      "writtenOn": "2020-03-06T20:49:56Z",
+      "side": 1,
+      "message": "Done (in my world;  again, will check-in shortly).",
+      "parentUuid": "d0eaa49d_3a085838",
+      "range": {
+        "startLine": 71,
+        "startChar": 9,
+        "endLine": 71,
+        "endChar": 17
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d5a8285_0d1c9654",
         "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
         "patchSetId": 1
@@ -177,6 +339,30 @@
       "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "838ae62b_8eaaa669",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000125
+      },
+      "writtenOn": "2020-03-06T20:49:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d5a8285_0d1c9654",
+      "range": {
+        "startLine": 78,
+        "startChar": 21,
+        "endLine": 78,
+        "endChar": 31
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "4db90e01_dfd7aef2",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000125
+      },
+      "writtenOn": "2020-03-06T20:49:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4fbd0b5_d3e28b3c",
+      "range": {
+        "startLine": 86,
+        "startChar": 9,
+        "endLine": 86,
+        "endChar": 17
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66e5b2ab_995ca4df",
         "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
         "patchSetId": 1
@@ -214,6 +424,30 @@
       "writtenOn": "2020-03-06T14:48:33Z",
       "side": 1,
       "message": "The function should access a \u0027struct test_result_t *ret\u0027 parameter, as the  TEST_FAIL macro assumes that there is a variable \u0027ret\u0027 of type \u0027struct test_result_t *\u0027 declared in the current scope",
+      "range": {
+        "startLine": 102,
+        "startChar": 18,
+        "endLine": 102,
+        "endChar": 22
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f11eda5b_84f64f7d",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000125
+      },
+      "writtenOn": "2020-03-06T20:49:56Z",
+      "side": 1,
+      "message": "OK, I\u0027m glad you brought this up.  Admittedly, that declaration was something of a placeholder.  \n\nSo, I\u0027m looking at (just as an example), .../trusted-firmware-m/test/suites/sst/non_secure/psa_ps_ns_interface_testsuite.c\n\nI presume that what you\u0027re saying here is that I should declare this function along the lines of what I see in the \"List of tests,\" lines 51-77 in that file, that is:\n\n/* List of tests */\nstatic void tfm_sst_test_1001(struct test_result_t *ret);\n...\n\nTrue?\n\nHowever, in that file, the ... things ... I see that **actually make PSA calls** look to be invocations of the macro, TFM_SST_NS_TEST():\n\nTFM_SST_NS_TEST(1001, \"Thread_A\")\n{\n    psa_status_t status;\n    const psa_storage_uid_t uid \u003d TEST_UID_1;\n    const psa_storage_create_flags_t flags \u003d PSA_STORAGE_FLAG_NONE;\n    const uint32_t data_len \u003d 0;\n    const uint8_t write_data[] \u003d {0};\n\n    /* Set with no data and no flags and a valid UID */\n    status \u003d psa_ps_set(uid, data_len, write_data, flags);\n    if (status !\u003d PSA_SUCCESS) {\n        TEST_FAIL(\"Set should not fail with valid UID\");\n        return;\n    }\n...\n\nI intend to add the ability for TF-Fuzz to generate entire suites, including the psa_ps_ns_tests[] array and such, but I\u0027m not quite there yet.  So, it would seem like the generated code should be like we see above:   An invocation of the TFM_SST_NS_TEST macro, so that (again, for now) external scripting can generate the list-of-tests and test_t array?  Conceptually at least, the first macro parameter, 1001 above, could be a label based upon the purpose text, assumed to be #defined elsewhere?",
+      "parentUuid": "66e5b2ab_995ca4df",
       "range": {
         "startLine": 102,
         "startChar": 18,
@@ -272,6 +506,54 @@
     },
     {
       "key": {
+        "uuid": "9194c777_e51cd738",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000125
+      },
+      "writtenOn": "2020-03-06T20:49:56Z",
+      "side": 1,
+      "message": "Oop!  Got it, thanks.",
+      "parentUuid": "061920a1_9e0f035b",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 20
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "af6b110b_49ce5a4c",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000125
+      },
+      "writtenOn": "2020-03-06T20:49:56Z",
+      "side": 1,
+      "message": "OK, I\u0027ll do that for now, but I\u0027m also adding to my \"to do list\" to create a mechanism whereby this variable is created or not, with the correct type, based upon which types of calls are generated in the test.",
+      "parentUuid": "6fb0947f_c405e9ad",
+      "range": {
+        "startLine": 104,
+        "startChar": 20,
+        "endLine": 104,
+        "endChar": 30
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0aa2605_deaab46f",
         "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
         "patchSetId": 1
@@ -295,6 +577,30 @@
     },
     {
       "key": {
+        "uuid": "385393d7_782863fa",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000125
+      },
+      "writtenOn": "2020-03-06T20:49:56Z",
+      "side": 1,
+      "message": "Aha!  Got it.",
+      "parentUuid": "e0aa2605_deaab46f",
+      "range": {
+        "startLine": 126,
+        "startChar": 22,
+        "endLine": 126,
+        "endChar": 36
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f24232e_7fc33160",
         "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
         "patchSetId": 1
@@ -315,6 +621,30 @@
       "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a89d426e_460a293b",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000125
+      },
+      "writtenOn": "2020-03-06T20:49:56Z",
+      "side": 1,
+      "message": "Fixed.  Thanks.",
+      "parentUuid": "4f24232e_7fc33160",
+      "range": {
+        "startLine": 142,
+        "startChar": 24,
+        "endLine": 142,
+        "endChar": 50
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -364,6 +694,54 @@
     },
     {
       "key": {
+        "uuid": "06aa2f9c_f8935ab3",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000125
+      },
+      "writtenOn": "2020-03-06T20:49:56Z",
+      "side": 1,
+      "message": "That\u0027s odd:  I thought I saw an example of this earlier, but undoubtedly I\u0027m just remembering incorrectly.  Thanks.\n\nDo we by chance have any easily-available itoa()-type functionality available somewhere, or even better, something that can spit out the PSA_ERROR_* value?  grep\u0027ing through the code, I don\u0027t immediately see anything such thing, but ... just asking.",
+      "parentUuid": "a0539b73_8390c547",
+      "range": {
+        "startLine": 147,
+        "startChar": 54,
+        "endLine": 147,
+        "endChar": 57
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c632dfd8_1e552ca3",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000125
+      },
+      "writtenOn": "2020-03-06T20:49:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbdd20fc_108d4b09",
+      "range": {
+        "startLine": 147,
+        "startChar": 57,
+        "endLine": 147,
+        "endChar": 58
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f40158a_3d7ab7fe",
         "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
         "patchSetId": 1
@@ -410,6 +788,30 @@
     },
     {
       "key": {
+        "uuid": "2470ab46_c6b8e410",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000125
+      },
+      "writtenOn": "2020-03-06T20:49:56Z",
+      "side": 1,
+      "message": "Whoop!  I went brain-dead there:  I was thinking \u0026 rather than *, but even a \u0026 isn\u0027t right.",
+      "parentUuid": "8f40158a_3d7ab7fe",
+      "range": {
+        "startLine": 151,
+        "startChar": 52,
+        "endLine": 151,
+        "endChar": 53
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b3a4348_e4a9913e",
         "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
         "patchSetId": 1
@@ -433,6 +835,30 @@
     },
     {
       "key": {
+        "uuid": "9ca32185_3c6d0258",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000125
+      },
+      "writtenOn": "2020-03-06T20:49:56Z",
+      "side": 1,
+      "message": "Ah, good point!",
+      "parentUuid": "8b3a4348_e4a9913e",
+      "range": {
+        "startLine": 170,
+        "startChar": 28,
+        "endLine": 170,
+        "endChar": 41
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1768dee2_bc76af16",
         "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
         "patchSetId": 1
@@ -453,6 +879,30 @@
       "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4dbcfb0_1a1484fc",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000125
+      },
+      "writtenOn": "2020-03-06T20:49:56Z",
+      "side": 1,
+      "message": "Ah, missed one!  Thanks.",
+      "parentUuid": "1768dee2_bc76af16",
+      "range": {
+        "startLine": 178,
+        "startChar": 8,
+        "endLine": 178,
+        "endChar": 17
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
