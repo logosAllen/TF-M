@@ -1,0 +1,504 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9cd7dad1_925ff7df",
+        "filename": "tools/tf_fuzz/demo/10",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-03-06T14:48:33Z",
+      "side": 1,
+      "message": "Don\u0027t use double quote in purpose description as the text is substituted in a print.",
+      "range": {
+        "startLine": 1,
+        "startChar": 38,
+        "endLine": 1,
+        "endChar": 39
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76fb352d_f0ff5e56",
+        "filename": "tools/tf_fuzz/demo/12",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-03-06T14:48:33Z",
+      "side": 1,
+      "message": "This define doesn\u0027t exist in TF-M.",
+      "range": {
+        "startLine": 2,
+        "startChar": 54,
+        "endLine": 2,
+        "endChar": 74
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e63f28d7_57984466",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-03-06T14:48:33Z",
+      "side": 1,
+      "message": "Add the include \n\n    #include \"tfm_memory_utils.h\"",
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e8dfa64_f58426ff",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-03-06T14:48:33Z",
+      "side": 1,
+      "message": "Remove these includes as they don\u0027t seem to be necessary but cause build errors.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 22
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e8ca665_3cf2cd07",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-03-06T14:48:33Z",
+      "side": 1,
+      "message": "j is not used.",
+      "range": {
+        "startLine": 64,
+        "startChar": 14,
+        "endLine": 64,
+        "endChar": 15
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "202b6e9d_590a6f96",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-03-06T14:48:33Z",
+      "side": 1,
+      "message": "This function should be static",
+      "range": {
+        "startLine": 66,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 16
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0eaa49d_3a085838",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-03-06T14:48:33Z",
+      "side": 1,
+      "message": "This function should be static",
+      "range": {
+        "startLine": 71,
+        "startChar": 9,
+        "endLine": 71,
+        "endChar": 17
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d5a8285_0d1c9654",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-03-06T14:48:33Z",
+      "side": 1,
+      "message": "polynomial is not declared",
+      "range": {
+        "startLine": 78,
+        "startChar": 21,
+        "endLine": 78,
+        "endChar": 31
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4fbd0b5_d3e28b3c",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-03-06T14:48:33Z",
+      "side": 1,
+      "message": "This function should be static",
+      "range": {
+        "startLine": 86,
+        "startChar": 9,
+        "endLine": 86,
+        "endChar": 17
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66e5b2ab_995ca4df",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-03-06T14:48:33Z",
+      "side": 1,
+      "message": "The function should access a \u0027struct test_result_t *ret\u0027 parameter, as the  TEST_FAIL macro assumes that there is a variable \u0027ret\u0027 of type \u0027struct test_result_t *\u0027 declared in the current scope",
+      "range": {
+        "startLine": 102,
+        "startChar": 18,
+        "endLine": 102,
+        "endChar": 22
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fb0947f_c405e9ad",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-03-06T14:48:33Z",
+      "side": 1,
+      "message": "This variable might not be used by a testcase, which generates warning.\nAdd\n    (void)sst_status;",
+      "range": {
+        "startLine": 104,
+        "startChar": 20,
+        "endLine": 104,
+        "endChar": 30
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "061920a1_9e0f035b",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-03-06T14:48:33Z",
+      "side": 1,
+      "message": "There is no such type in TF-M. This should be \u0027psa_status_t\u0027",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 20
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0aa2605_deaab46f",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-03-06T14:48:33Z",
+      "side": 1,
+      "message": "PSA_PS_SUCCESS doesn\u0027t exist anymore, please use \u0027PSA_SUCCESS\u0027",
+      "range": {
+        "startLine": 126,
+        "startChar": 22,
+        "endLine": 126,
+        "endChar": 36
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f24232e_7fc33160",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-03-06T14:48:33Z",
+      "side": 1,
+      "message": "Has been renamed to PSA_ERROR_DOES_NOT_EXIST",
+      "range": {
+        "startLine": 142,
+        "startChar": 24,
+        "endLine": 142,
+        "endChar": 50
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbdd20fc_108d4b09",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-03-06T14:48:33Z",
+      "side": 1,
+      "message": "Missing closing doublequote",
+      "range": {
+        "startLine": 147,
+        "startChar": 57,
+        "endLine": 147,
+        "endChar": 58
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0539b73_8390c547",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-03-06T14:48:33Z",
+      "side": 1,
+      "message": "\u0027TEST_FAIL()\u0027 doesn\u0027t support format string (it expects a single parameter)",
+      "range": {
+        "startLine": 147,
+        "startChar": 54,
+        "endLine": 147,
+        "endChar": 57
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f40158a_3d7ab7fe",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-03-06T14:48:33Z",
+      "side": 1,
+      "message": "The function expects a pointer type: no need to dereference here (remove \u0027*\u0027)",
+      "range": {
+        "startLine": 151,
+        "startChar": 52,
+        "endLine": 151,
+        "endChar": 53
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65164448_543f6020",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-03-06T14:48:33Z",
+      "side": 1,
+      "message": "psa_ps_get now expects an 5th parameter: the actual length of the returned data\n\nSee https://review.trustedfirmware.org/c/trusted-firmware-m/+/3461",
+      "range": {
+        "startLine": 151,
+        "startChar": 17,
+        "endLine": 151,
+        "endChar": 27
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b3a4348_e4a9913e",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-03-06T14:48:33Z",
+      "side": 1,
+      "message": "The data variable is unsigned, while strlen expects signed. (cast to (char*))",
+      "range": {
+        "startLine": 170,
+        "startChar": 28,
+        "endLine": 170,
+        "endChar": 41
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1768dee2_bc76af16",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-03-06T14:48:33Z",
+      "side": 1,
+      "message": "In case of test fail the testcase should return",
+      "range": {
+        "startLine": 178,
+        "startChar": 8,
+        "endLine": 178,
+        "endChar": 17
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12116ff2_713d7e83",
+        "filename": "tools/tf_fuzz/template/sst_template_line.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-03-06T14:48:33Z",
+      "side": 1,
+      "message": "Flag has been renamed to PSA_STORAGE_FLAG_WRITE_ONCE",
+      "range": {
+        "startLine": 39,
+        "startChar": 34,
+        "endLine": 39,
+        "endChar": 56
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b0fd61a_8a240b0d",
+        "filename": "tools/tf_fuzz/template/sst_template_line.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-03-06T14:48:33Z",
+      "side": 1,
+      "message": "Flag has been renamed to PSA_STORAGE_FLAG_NONE",
+      "range": {
+        "startLine": 39,
+        "startChar": 61,
+        "endLine": 39,
+        "endChar": 77
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
