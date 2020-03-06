@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b02d2092_14c9f7ef",
+        "filename": "tools/tf_fuzz/demo/10",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000125
+      },
+      "writtenOn": "2020-03-06T22:06:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4d3554b_3afa44d7",
+      "range": {
+        "startLine": 1,
+        "startChar": 38,
+        "endLine": 1,
+        "endChar": 39
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76fb352d_f0ff5e56",
         "filename": "tools/tf_fuzz/demo/12",
         "patchSetId": 1
@@ -805,6 +829,30 @@
         "startChar": 52,
         "endLine": 151,
         "endChar": 53
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "50c78d00_31ea13a8",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000125
+      },
+      "writtenOn": "2020-03-06T22:06:21Z",
+      "side": 1,
+      "message": "OK, have written and compiled to code to emit code to capture actual length.  Testing now, and will check in.",
+      "parentUuid": "65164448_543f6020",
+      "range": {
+        "startLine": 151,
+        "startChar": 17,
+        "endLine": 151,
+        "endChar": 27
       },
       "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
