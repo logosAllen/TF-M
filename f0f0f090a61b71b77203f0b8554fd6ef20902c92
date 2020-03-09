@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "102edebb_64242c02",
+        "filename": "tools/tf_fuzz/demo/12",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-03-09T09:35:41Z",
+      "side": 1,
+      "message": "I understand that this might not be an actually useful testcase just demonstration, however I think it would be nice to keep demonstrations in a state that if someone experiments with them, still gets something that works (even is the test that is generated, fails). PSA_PS_ERROR_UID_NOT_FOUND is a good one I think.",
+      "parentUuid": "8b458064_2c6a3af3",
+      "range": {
+        "startLine": 2,
+        "startChar": 54,
+        "endLine": 2,
+        "endChar": 74
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e63f28d7_57984466",
         "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
         "patchSetId": 1
@@ -472,6 +496,30 @@
       "side": 1,
       "message": "OK, I\u0027m glad you brought this up.  Admittedly, that declaration was something of a placeholder.  \n\nSo, I\u0027m looking at (just as an example), .../trusted-firmware-m/test/suites/sst/non_secure/psa_ps_ns_interface_testsuite.c\n\nI presume that what you\u0027re saying here is that I should declare this function along the lines of what I see in the \"List of tests,\" lines 51-77 in that file, that is:\n\n/* List of tests */\nstatic void tfm_sst_test_1001(struct test_result_t *ret);\n...\n\nTrue?\n\nHowever, in that file, the ... things ... I see that **actually make PSA calls** look to be invocations of the macro, TFM_SST_NS_TEST():\n\nTFM_SST_NS_TEST(1001, \"Thread_A\")\n{\n    psa_status_t status;\n    const psa_storage_uid_t uid \u003d TEST_UID_1;\n    const psa_storage_create_flags_t flags \u003d PSA_STORAGE_FLAG_NONE;\n    const uint32_t data_len \u003d 0;\n    const uint8_t write_data[] \u003d {0};\n\n    /* Set with no data and no flags and a valid UID */\n    status \u003d psa_ps_set(uid, data_len, write_data, flags);\n    if (status !\u003d PSA_SUCCESS) {\n        TEST_FAIL(\"Set should not fail with valid UID\");\n        return;\n    }\n...\n\nI intend to add the ability for TF-Fuzz to generate entire suites, including the psa_ps_ns_tests[] array and such, but I\u0027m not quite there yet.  So, it would seem like the generated code should be like we see above:   An invocation of the TFM_SST_NS_TEST macro, so that (again, for now) external scripting can generate the list-of-tests and test_t array?  Conceptually at least, the first macro parameter, 1001 above, could be a label based upon the purpose text, assumed to be #defined elsewhere?",
       "parentUuid": "66e5b2ab_995ca4df",
+      "range": {
+        "startLine": 102,
+        "startChar": 18,
+        "endLine": 102,
+        "endChar": 22
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "646c6fad_0899d004",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-03-09T09:35:41Z",
+      "side": 1,
+      "message": "If you have a look at the preprocessed files, it turns out that the macro is expanded do a number of declarations. So the specific example you cite:\n\n    TFM_SST_NS_TEST(1001, \"Thread_A\")\n    {\n        psa_status_t status;\n        const psa_storage_uid_t uid \u003d TEST_UID_1;\n        const psa_storage_create_flags_t flags \u003d PSA_STORAGE_FLAG_NONE;\n        const uint32_t data_len \u003d 0;\n        const uint8_t write_data[] \u003d {0};\n\n        /* Set with no data and no flags and a valid UID */\n        status \u003d psa_ps_set(uid, data_len, write_data, flags);\n    ...\n    }\n\nis expanded to \n\n    static void tfm_sst_test_1001_task(struct test_result_t *ret); \n\n    static void tfm_sst_test_1001(struct test_result_t *ret) \n    { \n        tfm_sst_run_test(\"Thread_A\", ret, tfm_sst_test_1001_task); \n    } \n\n    static void tfm_sst_test_1001_task(struct test_result_t *ret)\n    {\n        psa_status_t status;\n        const psa_storage_uid_t uid \u003d 2U;\n        const psa_storage_create_flags_t flags \u003d 0u;\n        const uint32_t data_len \u003d 0;\n        const uint8_t write_data[] \u003d {0};\n\n\n        status \u003d psa_ps_set(uid, data_len, write_data, flags);\n    ...\n    }\n    \nSo in the end, the function body receives a header with a single parameter \u0027struct test_result_t *ret\u0027. This aligns with the testcase functions in the other non-secure test suites. \n\nThe reason for complexity in the SST tests is that TF-M can assign client IDs to threads (if compiled that way), and SST supports preventing data to be accessed by clients other than the ones created it. And that is why testcases are specified which thread to be run in.\n\nIn this case the function to be called is \u0027tfm_sst_test_1001\u0027, that\u0027s why it is the one mentioned in the \u0027psa_ps_ns_tests\u0027 array, which is then iterated by the test framework, and the functions registered are executed one by one.\n\nAs a  result of the things summarized above, there shouldn\u0027t be a macro \u00271001\u0027 be defined anywhere in the system.",
+      "parentUuid": "f11eda5b_84f64f7d",
       "range": {
         "startLine": 102,
         "startChar": 18,
