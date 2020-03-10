@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "a8c2b3a5_2adb87c9",
+        "filename": "platform/ext/target/cypress/psoc64/cypress_psoc64_spec.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-03-10T13:06:59Z",
+      "side": 1,
+      "message": "This is not valid restructured text.It may be better change it to a list\n\n* tfm_\u003cs/ns\u003e_signed.hex    - signed image for programming\n* tfm_\u003cs/ns\u003e_unsigned.hex  - a copy of original unsigned hex file for reference\n* tfm_\u003cs/ns\u003e_upgrade.hex   - signed image for upgrade (if device policy specifies\n  upgrade slot). Flashing this image into device will\n  trigger the image update. Upgrade image from the\n  secondary slot will be moved to the primary slot.",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 76
+      },
+      "revId": "11596af07d4598d0eeae5f679f4c532bf1549767",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4af0f817_0cb79b64",
         "filename": "platform/ext/target/cypress/psoc64/cypress_psoc64_spec.rst",
         "patchSetId": 1
