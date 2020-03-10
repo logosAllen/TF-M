@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2503584_e4afd8a5",
+        "filename": "docs/design_documents/tfm_profile_1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-03-10T13:29:33Z",
+      "side": 1,
+      "message": "It worth to investigate to enable multi image boot: \n- Multi image boot feature has a very low overhead (few hundred bytes) in bootloader code.\n- Flash partitioning might introduce more wasted flash, but not sure.",
+      "range": {
+        "startLine": 70,
+        "startChar": 10,
+        "endLine": 70,
+        "endChar": 27
+      },
+      "revId": "3c8019155d2c3d0acb69851a80026d6d7d928424",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57239313_d73744ad",
+        "filename": "docs/design_documents/tfm_profile_1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-03-10T13:29:33Z",
+      "side": 1,
+      "message": "It is a bit confusing to me as I know level 3 isolation does not matter with NSPE internal isolation.",
+      "range": {
+        "startLine": 116,
+        "startChar": 43,
+        "endLine": 116,
+        "endChar": 47
+      },
+      "revId": "3c8019155d2c3d0acb69851a80026d6d7d928424",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
