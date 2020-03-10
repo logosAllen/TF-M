@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "4e3cec95_e342d742",
+        "filename": "docs/design_documents/tfm_profile_1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-03-10T16:01:59Z",
+      "side": 1,
+      "message": "redundant word, remove it",
+      "range": {
+        "startLine": 25,
+        "startChar": 26,
+        "endLine": 25,
+        "endChar": 33
+      },
+      "revId": "3c8019155d2c3d0acb69851a80026d6d7d928424",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f951fa53_0268143e",
+        "filename": "docs/design_documents/tfm_profile_1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-03-10T16:01:59Z",
+      "side": 1,
+      "message": "I find this part of the sentence a bit unclear.",
+      "range": {
+        "startLine": 29,
+        "startChar": 15,
+        "endLine": 29,
+        "endChar": 74
+      },
+      "revId": "3c8019155d2c3d0acb69851a80026d6d7d928424",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d621a45_036d48a0",
+        "filename": "docs/design_documents/tfm_profile_1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-03-10T16:01:59Z",
+      "side": 1,
+      "message": "basic reference designs",
+      "range": {
+        "startLine": 28,
+        "startChar": 64,
+        "endLine": 29,
+        "endChar": 13
+      },
+      "revId": "3c8019155d2c3d0acb69851a80026d6d7d928424",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b2503584_e4afd8a5",
         "filename": "docs/design_documents/tfm_profile_1.rst",
         "patchSetId": 2
@@ -18,6 +87,53 @@
         "startChar": 10,
         "endLine": 70,
         "endChar": 27
+      },
+      "revId": "3c8019155d2c3d0acb69851a80026d6d7d928424",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fbc44c9_bce88ac1",
+        "filename": "docs/design_documents/tfm_profile_1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-03-10T16:01:59Z",
+      "side": 1,
+      "message": "Completely agree with Tamas, I raised the same point in the workshop back in France. The potential saving does not seem worth the logistical issues it can cause IMHO. But I welcome other opinions.",
+      "parentUuid": "b2503584_e4afd8a5",
+      "range": {
+        "startLine": 70,
+        "startChar": 10,
+        "endLine": 70,
+        "endChar": 27
+      },
+      "revId": "3c8019155d2c3d0acb69851a80026d6d7d928424",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a304827f_ce84d6e3",
+        "filename": "docs/design_documents/tfm_profile_1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-03-10T16:01:59Z",
+      "side": 1,
+      "message": "I believe the Mac0 variant should be enabled in order to meet the certification criteria.\n\nAnd there should be a security note about using preshared keys.",
+      "range": {
+        "startLine": 75,
+        "startChar": 22,
+        "endLine": 75,
+        "endChar": 29
       },
       "revId": "3c8019155d2c3d0acb69851a80026d6d7d928424",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
@@ -64,6 +180,29 @@
         "startChar": 0,
         "endLine": 265,
         "endChar": 16
+      },
+      "revId": "3c8019155d2c3d0acb69851a80026d6d7d928424",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "212c8002_589e0369",
+        "filename": "docs/design_documents/tfm_profile_1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-03-10T16:01:59Z",
+      "side": 1,
+      "message": "Wrong name. This should say Platform Security Architecture",
+      "range": {
+        "startLine": 624,
+        "startChar": 16,
+        "endLine": 624,
+        "endChar": 48
       },
       "revId": "3c8019155d2c3d0acb69851a80026d6d7d928424",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
