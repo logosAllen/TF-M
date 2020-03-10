@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "f9a50a8b_bf2e9add",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-10T02:37:25Z",
+      "side": 1,
+      "message": "Thanks for your review firstly.\nThe PSP region defined in the .sct/.ld file is only used before the Non-Secure tasks start scheduling(before the test suites start running). The stack of each task is allocated from the DATA region.\nThe MSP region defined in the .sct/.ld file is mainly for the handler mode. And the interrupt handling in the Non-Secure side seems to take a very limited stack.\nSo the increasing of test cases seems to does not impact the required size of the PSP and MSP region defined in .sct/.ld file.",
+      "parentUuid": "3d4432a5_256535f3",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 21
+      },
+      "revId": "cd9c271a2d1eda8e4b2faa7893054c862e4e5404",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e01ad830_6c7e3cf5",
         "filename": "platform/ext/target/mps2/an521/armclang/startup_cmsdk_mps2_an521_ns.s",
         "patchSetId": 1
