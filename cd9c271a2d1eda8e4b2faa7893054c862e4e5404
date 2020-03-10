@@ -97,6 +97,53 @@
     },
     {
       "key": {
+        "uuid": "ccb774ea_57dd530d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-03-10T12:51:58Z",
+      "side": 1,
+      "message": "I agree with Sherry, until we use RTX number of test cases has no effects on the utilisation of MSP/PSP.",
+      "parentUuid": "f9a50a8b_bf2e9add",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 21
+      },
+      "revId": "cd9c271a2d1eda8e4b2faa7893054c862e4e5404",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a5a86d5_57eb9af8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-03-10T12:51:58Z",
+      "side": 1,
+      "message": "typo: ttt",
+      "range": {
+        "startLine": 12,
+        "startChar": 26,
+        "endLine": 12,
+        "endChar": 35
+      },
+      "revId": "cd9c271a2d1eda8e4b2faa7893054c862e4e5404",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e01ad830_6c7e3cf5",
         "filename": "platform/ext/target/mps2/an521/armclang/startup_cmsdk_mps2_an521_ns.s",
         "patchSetId": 1
@@ -132,6 +179,30 @@
       "side": 1,
       "message": "1. an521 is cm33 based which has the PSPLIM_NS and MSPLIM_NS register. So I set the PSPLIM/MSPLIM register here.\n2. Even though the compiler will set the SP register in __main, but from my debug experience, push operation can happen before the SP register assignment. This is why I added the SP assignment manually here.",
       "parentUuid": "e01ad830_6c7e3cf5",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 55
+      },
+      "revId": "cd9c271a2d1eda8e4b2faa7893054c862e4e5404",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c220a8b3_14f641c8",
+        "filename": "platform/ext/target/mps2/an521/armclang/startup_cmsdk_mps2_an521_ns.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-03-10T12:51:58Z",
+      "side": 1,
+      "message": "How can a push happen before SP setting? I have assumed that this handled by low level startup code, added by compiler, so I expect to be error free.\n\nBut anyhow I advice to split this commit to three separate change:\n- Reduce stack usage\n- Set stack limit registers. But better to do from C code with intrinsic functions like in S code.\n- AN539 fix",
+      "parentUuid": "25ce84a0_77e91b73",
       "range": {
         "startLine": 167,
         "startChar": 0,
