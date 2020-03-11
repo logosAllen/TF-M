@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e3dc3aea_b7e35e24",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-03-11T17:31:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7dfaedf_7c5098b2",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "04b8a9e06c02de8ea831de544df4a0da4de64667",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13d35357_4aaa7275",
         "filename": "secure_fw/core/include/tfm_version.h",
         "patchSetId": 1
