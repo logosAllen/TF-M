@@ -212,6 +212,30 @@
       "revId": "cd9c271a2d1eda8e4b2faa7893054c862e4e5404",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c67e3ea_0c5170f8",
+        "filename": "platform/ext/target/mps2/an521/armclang/startup_cmsdk_mps2_an521_ns.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-11T03:07:24Z",
+      "side": 1,
+      "message": "From my debug experience, push can happen in a function named likely __decompress which is called in __start and before the SP is set in __start. This caused HardFault, so I added the SP setting explicitly here.\nYes, we can separate into three changes: The first one should be setting stack limit as it will not inform users that the stack is overflow without stack limit setting in this case.",
+      "parentUuid": "c220a8b3_14f641c8",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 55
+      },
+      "revId": "cd9c271a2d1eda8e4b2faa7893054c862e4e5404",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
