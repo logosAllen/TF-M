@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "13450813_bbc3eb52",
+        "filename": "docs/design_documents/tfm_profile_1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-03-11T04:41:03Z",
+      "side": 1,
+      "message": "Very reasonable suggestion.\nIMOO, it is not mandatory (maybe I should highlight it a bit more in boot section). Platforms can select different settings according to their own use case and boot loader implementation.\nI\u0027d like to keep as few requirements as possible in Profile 1, especially in implementation-defined boot loader.\n\nHowever, if multi-image boot is the default boot loader feature and it costs platform additional time to develop single-image boot, the default setting could be multi-boot image instead.",
+      "parentUuid": "6fbc44c9_bce88ac1",
+      "range": {
+        "startLine": 70,
+        "startChar": 10,
+        "endLine": 70,
+        "endChar": 27
+      },
+      "revId": "3c8019155d2c3d0acb69851a80026d6d7d928424",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a304827f_ce84d6e3",
         "filename": "docs/design_documents/tfm_profile_1.rst",
         "patchSetId": 2
