@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "569c045f_8c921e7b",
+        "filename": "platform/ext/target/cypress/psoc64/cypress_psoc64_spec.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-03-11T02:24:15Z",
+      "side": 1,
+      "message": "Good point. Maybe this patch won\u0027t address the change. This file owner maybe is Chris or Andrei from Cypress.\nDavid Hu also worked on Psoc 6 before.",
+      "parentUuid": "a8c2b3a5_2adb87c9",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 76
+      },
+      "revId": "11596af07d4598d0eeae5f679f4c532bf1549767",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4af0f817_0cb79b64",
         "filename": "platform/ext/target/cypress/psoc64/cypress_psoc64_spec.rst",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "11596af07d4598d0eeae5f679f4c532bf1549767",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3163cc3b_48e44785",
+        "filename": "platform/ext/target/cypress/psoc64/cypress_psoc64_spec.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-03-11T02:24:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4af0f817_0cb79b64",
+      "range": {
+        "startLine": 415,
+        "startChar": 20,
+        "endLine": 415,
+        "endChar": 24
+      },
+      "revId": "11596af07d4598d0eeae5f679f4c532bf1549767",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
