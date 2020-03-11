@@ -17,6 +17,7 @@
 #include "secure_fw/include/tfm_spm_services_api.h"
 #include "tfm_irq_list.h"
 #include "tfm_utils.h"
+#include "tfm_version.h"
 #include "spm_db.h"
 #include "log/tfm_log.h"
 #ifdef TFM_PSA_API
@@ -243,6 +244,10 @@ int main(void)
     tfm_spm_partition_set_state(TFM_SP_CORE_ID, SPM_PARTITION_STATE_CLOSED);
     tfm_spm_partition_set_state(TFM_SP_NON_SECURE_ID,
                                 SPM_PARTITION_STATE_RUNNING);
+
+    /* Print the TF-M version */
+    LOG_MSG("\033[1;34mBooted TFM: v%d.%d\033[0m\r\n",
+            VERSION_MAJOR, VERSION_MINOR);
 
 #ifdef TFM_CORE_DEBUG
     /* Jumps to non-secure code */
