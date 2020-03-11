@@ -308,6 +308,30 @@
       "revId": "cd9c271a2d1eda8e4b2faa7893054c862e4e5404",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb521606_82be159f",
+        "filename": "platform/ext/target/mps2/an521/armclang/startup_cmsdk_mps2_an521_ns.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-03-11T09:58:57Z",
+      "side": 1,
+      "message": "I prefer C code over assembly, easier to understand and maintain. There are architecture dependent wrapper functions for setting stack limit registers in secure_fw/core/arch/include. I think they can be reused in NS code as well, they are not secure code specific, but pls check with Ken.",
+      "parentUuid": "d0be59b7_e61e4624",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 55
+      },
+      "revId": "cd9c271a2d1eda8e4b2faa7893054c862e4e5404",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
