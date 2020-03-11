@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7dfaedf_7c5098b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-03-11T16:30:25Z",
+      "side": 1,
+      "message": "Core:",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "04b8a9e06c02de8ea831de544df4a0da4de64667",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13d35357_4aaa7275",
+        "filename": "secure_fw/core/include/tfm_version.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-03-11T16:30:25Z",
+      "side": 1,
+      "message": "avoid tabs",
+      "range": {
+        "startLine": 14,
+        "startChar": 20,
+        "endLine": 14,
+        "endChar": 23
+      },
+      "revId": "04b8a9e06c02de8ea831de544df4a0da4de64667",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe7936cc_b7c489b5",
+        "filename": "secure_fw/core/include/tfm_version.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-03-11T16:30:25Z",
+      "side": 1,
+      "message": "I do not know whether is it relevant but we usually add the C++ guard to each header.",
+      "revId": "04b8a9e06c02de8ea831de544df4a0da4de64667",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
