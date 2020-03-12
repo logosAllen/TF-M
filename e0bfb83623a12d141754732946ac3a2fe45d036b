@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "3c391dd2_df265c5b",
+        "filename": "platform/ext/target/cypress/psoc64/cypress_psoc64_spec.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-03-12T14:31:10Z",
+      "side": 1,
+      "message": "the 80 char limits is not strictly enforced in documentation,but this can easily move to the next line",
+      "parentUuid": "d9152ce3_3b718c4f",
+      "range": {
+        "startLine": 315,
+        "startChar": 80,
+        "endLine": 315,
+        "endChar": 81
+      },
+      "revId": "e0bfb83623a12d141754732946ac3a2fe45d036b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1720498f_46228ecc",
         "filename": "platform/ext/target/cypress/psoc64/cypress_psoc64_spec.rst",
         "patchSetId": 1
@@ -82,6 +106,30 @@
       "writtenOn": "2020-03-12T13:59:54Z",
       "side": 1,
       "message": "was more readable with indent",
+      "range": {
+        "startLine": 316,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 2
+      },
+      "revId": "e0bfb83623a12d141754732946ac3a2fe45d036b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a8d1fad_0e812ca9",
+        "filename": "platform/ext/target/cypress/psoc64/cypress_psoc64_spec.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-03-12T14:31:10Z",
+      "side": 1,
+      "message": "Yes but it was invalid rst.",
+      "parentUuid": "1720498f_46228ecc",
       "range": {
         "startLine": 316,
         "startChar": 0,
@@ -140,6 +188,54 @@
     },
     {
       "key": {
+        "uuid": "8eb6618c_b4271e41",
+        "filename": "platform/ext/target/musca_b1/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-03-12T14:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7851f78_44456153",
+      "range": {
+        "startLine": 14,
+        "startChar": 60,
+        "endLine": 14,
+        "endChar": 68
+      },
+      "revId": "e0bfb83623a12d141754732946ac3a2fe45d036b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "af7e48bb_292440df",
+        "filename": "platform/ext/target/musca_b1/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-03-12T14:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "829fef60_dca26eb1",
+      "range": {
+        "startLine": 14,
+        "startChar": 18,
+        "endLine": 14,
+        "endChar": 25
+      },
+      "revId": "e0bfb83623a12d141754732946ac3a2fe45d036b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f312df2_16ed0bb6",
         "filename": "platform/ext/target/musca_b1/readme.rst",
         "patchSetId": 1
@@ -160,6 +256,30 @@
       "revId": "e0bfb83623a12d141754732946ac3a2fe45d036b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5899dc0f_41d6686c",
+        "filename": "platform/ext/target/musca_b1/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-03-12T14:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f312df2_16ed0bb6",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 9
+      },
+      "revId": "e0bfb83623a12d141754732946ac3a2fe45d036b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
