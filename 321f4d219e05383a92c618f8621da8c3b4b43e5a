@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4de0e415_8bbde185",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2020-03-12T02:54:42Z",
+      "side": 1,
+      "message": "Is this the earliest place that we can (e.g. uart/stack init) print this message? I see the code above may have the chance to fail or panic. (not sure about the reality) In that case, we can\u0027t get the version number maybe.",
+      "revId": "321f4d219e05383a92c618f8621da8c3b4b43e5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
