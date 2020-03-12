@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "d1f03a04_45fffed6",
+        "filename": "tools/tf_fuzz/demo/12",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000125
+      },
+      "writtenOn": "2020-03-12T17:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "102edebb_64242c02",
+      "range": {
+        "startLine": 2,
+        "startChar": 54,
+        "endLine": 2,
+        "endChar": 74
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e63f28d7_57984466",
         "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
         "patchSetId": 1
@@ -553,6 +577,30 @@
       "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "849600e6_38f90cf1",
+        "filename": "tools/tf_fuzz/lib/tfm_boilerplate.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000125
+      },
+      "writtenOn": "2020-03-12T17:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5484b7d3_dc99111f",
+      "range": {
+        "startLine": 102,
+        "startChar": 18,
+        "endLine": 102,
+        "endChar": 22
+      },
+      "revId": "f0f0f090a61b71b77203f0b8554fd6ef20902c92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
