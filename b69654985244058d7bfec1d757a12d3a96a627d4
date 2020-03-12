@@ -1,0 +1,372 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02644d75_3018c549",
+        "filename": "docs/about/maintainers.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-03-12T00:08:37Z",
+      "side": 1,
+      "message": "Better to keep it as \"Secure Storage\", which can then mean to both PS and ITS. Could go for \"Secure Storage (ITS and PS)\" or something as well",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 17
+      },
+      "revId": "b69654985244058d7bfec1d757a12d3a96a627d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87a65901_4879592e",
+        "filename": "docs/glossary.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-03-12T00:08:37Z",
+      "side": 1,
+      "message": "Guess we should add ITS as well",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 6
+      },
+      "revId": "b69654985244058d7bfec1d757a12d3a96a627d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f211a535_e907f2f6",
+        "filename": "docs/user_guides/services/tfm_ps_integration_guide.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-03-12T00:08:37Z",
+      "side": 1,
+      "message": "more than 80 chars",
+      "range": {
+        "startLine": 237,
+        "startChar": 75,
+        "endLine": 237,
+        "endChar": 83
+      },
+      "revId": "b69654985244058d7bfec1d757a12d3a96a627d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb275734_8d8a86fb",
+        "filename": "docs/user_guides/services/tfm_ps_integration_guide.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-03-12T00:08:37Z",
+      "side": 1,
+      "message": "more than 80 chars",
+      "range": {
+        "startLine": 299,
+        "startChar": 77,
+        "endLine": 299,
+        "endChar": 82
+      },
+      "revId": "b69654985244058d7bfec1d757a12d3a96a627d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "917094c2_55218434",
+        "filename": "platform/ext/target/cypress/psoc64/dummy_nv_counters.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-03-12T00:08:37Z",
+      "side": 1,
+      "message": "more than 80 chars",
+      "range": {
+        "startLine": 9,
+        "startChar": 80,
+        "endLine": 9,
+        "endChar": 82
+      },
+      "revId": "b69654985244058d7bfec1d757a12d3a96a627d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a178954b_42f88fcd",
+        "filename": "platform/ext/target/cypress/psoc64/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-03-12T00:08:37Z",
+      "side": 1,
+      "message": "needs re-aligning",
+      "range": {
+        "startLine": 88,
+        "startChar": 39,
+        "endLine": 88,
+        "endChar": 40
+      },
+      "revId": "b69654985244058d7bfec1d757a12d3a96a627d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e1b9c31_738a656d",
+        "filename": "platform/ext/target/cypress/psoc64/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-03-12T00:08:37Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 90,
+        "startChar": 39,
+        "endLine": 90,
+        "endChar": 40
+      },
+      "revId": "b69654985244058d7bfec1d757a12d3a96a627d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61a56c90_10244420",
+        "filename": "secure_fw/services/protected_storage/crypto/ps_crypto_interface.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-03-12T00:08:37Z",
+      "side": 1,
+      "message": "needs aligning",
+      "range": {
+        "startLine": 146,
+        "startChar": 40,
+        "endLine": 146,
+        "endChar": 41
+      },
+      "revId": "b69654985244058d7bfec1d757a12d3a96a627d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f17ef63_911e6526",
+        "filename": "secure_fw/services/protected_storage/crypto/ps_crypto_interface.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-03-12T00:08:37Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 173,
+        "startChar": 41,
+        "endLine": 173,
+        "endChar": 42
+      },
+      "revId": "b69654985244058d7bfec1d757a12d3a96a627d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3022c57_88ad549a",
+        "filename": "secure_fw/services/protected_storage/dir_protected_storage.dox",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-03-12T00:08:37Z",
+      "side": 1,
+      "message": "more than 80 chars",
+      "range": {
+        "startLine": 14,
+        "startChar": 72,
+        "endLine": 14,
+        "endChar": 83
+      },
+      "revId": "b69654985244058d7bfec1d757a12d3a96a627d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "132605da_6132f0ab",
+        "filename": "secure_fw/services/protected_storage/ps_utils.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-03-12T00:08:37Z",
+      "side": 1,
+      "message": "needs aligning",
+      "range": {
+        "startLine": 11,
+        "startChar": 42,
+        "endLine": 11,
+        "endChar": 43
+      },
+      "revId": "b69654985244058d7bfec1d757a12d3a96a627d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b927a6ae_2363fbd0",
+        "filename": "secure_fw/services/protected_storage/tfm_protected_storage.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-03-12T00:08:37Z",
+      "side": 1,
+      "message": "needs aligning, same for other functions",
+      "range": {
+        "startLine": 47,
+        "startChar": 25,
+        "endLine": 47,
+        "endChar": 26
+      },
+      "revId": "b69654985244058d7bfec1d757a12d3a96a627d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "754c106b_78b947df",
+        "filename": "secure_fw/services/protected_storage/tfm_protected_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-03-12T00:08:37Z",
+      "side": 1,
+      "message": "needs re-aligning, same for other functions in file",
+      "range": {
+        "startLine": 67,
+        "startChar": 25,
+        "endLine": 67,
+        "endChar": 26
+      },
+      "revId": "b69654985244058d7bfec1d757a12d3a96a627d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2ffec93_5ed9740a",
+        "filename": "secure_fw/services/protected_storage/tfm_ps_req_mngr.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-03-12T00:08:37Z",
+      "side": 1,
+      "message": "needs aligning, same for others",
+      "range": {
+        "startLine": 34,
+        "startChar": 29,
+        "endLine": 34,
+        "endChar": 30
+      },
+      "revId": "b69654985244058d7bfec1d757a12d3a96a627d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d9430bd_083517da",
+        "filename": "test/suites/ps/secure/ps_rollback_protection_testsuite.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-03-12T00:08:37Z",
+      "side": 1,
+      "message": "table needs re-aligning",
+      "range": {
+        "startLine": 41,
+        "startChar": 15,
+        "endLine": 41,
+        "endChar": 16
+      },
+      "revId": "b69654985244058d7bfec1d757a12d3a96a627d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02d505e8_7f25f166",
+        "filename": "test/test_services/tfm_ps_test_service/tfm_ps_test_service.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-03-12T00:08:37Z",
+      "side": 1,
+      "message": "needs aligning",
+      "range": {
+        "startLine": 18,
+        "startChar": 34,
+        "endLine": 18,
+        "endChar": 35
+      },
+      "revId": "b69654985244058d7bfec1d757a12d3a96a627d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
