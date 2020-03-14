@@ -34,10 +34,11 @@ CCError_t CC_PalDataBufferAttrGet(const unsigned char *pDataBuffer,
     CC_UNUSED_PARAM(buffType);
 
     *pBuffNs = DATA_BUFFER_IS_SECURE;
+#if defined(__ARM_ARCH_8M_MAIN__) || defined(__ARM_ARCH_8M_BASE__)
     if (cmse_check_address_range((void*)pDataBuffer, buffSize, CMSE_NONSECURE)) {
         *pBuffNs = DATA_BUFFER_IS_NONSECURE;
     }
-
+#endif
     return CC_OK;
 }
 
