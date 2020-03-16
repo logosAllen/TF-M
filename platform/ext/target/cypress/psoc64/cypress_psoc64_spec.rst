@@ -12,9 +12,8 @@ https://www.cypress.com/documentation/software-and-drivers/psoc-64-secure-mcu-se
 Use the following policy file for provisioning and signing:
 policy_multi_img_CM0p_CM4_debug_2M.json
 
-
 Please make sure you have all required software installed as explained in the
-:doc:`software requirements </docs/user_guides/tfm_sw_requirement>`.
+:doc:`software requirements <tfm_sw_requirement>`.
 
 Please also make sure that all the source code are fetched by following
 :doc:`general building instruction </docs/user_guides/tfm_build_instruction>`.
@@ -23,10 +22,10 @@ Install CySecureTools.
 
 .. code-block:: bash
 
-    pip3 install cysecuretools==1.3.3
+    pip3 install cysecuretools==1.4.0
 
 For more details please refer to
-`CySecureTools <https://pypi.org/project/cysecuretools/1.3.3/>`_ page.
+`CySecureTools <https://pypi.org/project/cysecuretools>`_ page.
 
 Install OpenOCD with PSoC6 support. It can be obtained from the Cypress
 Programmer, download it from:
@@ -282,40 +281,44 @@ platform/ext/target/cypress/psoc64/security/keys:
 Note: provisioned board in SECURE claimed state is required, otherwise refer to
 Cypress documentation for details on the provisioning process.
 
-Sign the images (sign.py overwrites unsigned files with signed ones):
+Sign the images using CySecureTools CLI tool (overwrites unsigned file with a signed one,
+but creates an unsigned copy <filename>_unsigned.hex).
+
+SPE image:
 
 .. code-block:: bash
 
-    ./platform/ext/target/cypress/psoc64/security/sign.py \
-      -p platform/ext/target/cypress/psoc64/security/policy_multi_img_CM0p_CM4_debug_2M.json \
-      -d cy8ckit-064b0s2-4343w \
-      -s <build folder>/tfm_s.hex \
-      -n <build folder>/tfm_ns.hex
+    cysecuretools \
+    --policy platform/ext/target/cypress/psoc64/security/policy_multi_img_CM0p_CM4_debug_2M.json \
+    --target cy8ckit-064b0s2-4343w \
+    sign-image \
+    --hex <build folder>/tfm_s.hex \
+    --image-type BOOT \
+    --image-id 1
 
-Note: each image can be signed individually, for example:
-
-.. code-block:: bash
-
-    ./platform/ext/target/cypress/psoc64/security/sign.py \
-      -p platform/ext/target/cypress/psoc64/security/policy_multi_img_CM0p_CM4_debug_2M.json \
-      -d cy8ckit-064b0s2-4343w \
-      -n <build folder>/tfm_ns.hex
+NSPE image:
 
 .. code-block:: bash
 
-    ./platform/ext/target/cypress/psoc64/security/sign.py \
-      -p platform/ext/target/cypress/psoc64/security/policy_multi_img_CM0p_CM4_debug_2M.json \
-      -d cy8ckit-064b0s2-4343w \
-      -s <build folder>/tfm_s.hex
+    cysecuretools \
+    --policy platform/ext/target/cypress/psoc64/security/policy_multi_img_CM0p_CM4_debug_2M.json \
+    --target cy8ckit-064b0s2-4343w \
+    sign-image \
+    --hex <build folder>/tfm_ns.hex \
+    --image-type BOOT \
+    --image-id 16
 
-Running the sign.py script will result in creation of the following files:
+* CySecureTools sign-image overwrites unsigned file with a signed one,
+  also it creates an unsigned copy _unsigned.hex.
 
-* tfm_<s/ns>_signed.hex    - signed image for programming
-* tfm_<s/ns>_unsigned.hex  - a copy of original unsigned hex file for reference
-* tfm_<s/ns>_upgrade.hex   - signed image for upgrade (if device policy
-  specifies upgrade slot). Flashing this image into device will
-  trigger the image update. Upgrade image from the
-  secondary slot will be moved to the primary slot.
+* image-type option: "--image-type BOOT" creates a signed hex file with offsets for the primary image
+  slot. Use "--image-type UPGRADE" if you want to create an image for the secondary "upgrade" slot.
+  When booting, CyBootloader will validate image in the secondary slot and copy it to the primary boot
+  slot.
+
+* image-id option: Each image has its own ID. By default, SPE image running on CM0P core has ID=1,
+  NSPE image running on CM4 core has ID=16. Refer to the policy file for the actual ID's.
+
 
 **********************
 Programming the Device
@@ -356,18 +359,18 @@ run the following commands:
     ${OPENOCD_PATH}/bin/openocd \
             -s ${OPENOCD_PATH}/scripts \
             -f interface/kitprog3.cfg \
-            -c "set ENABLE_ACQUIRE 0" \
             -f target/psoc6_2m_secure.cfg \
-            -c "init; reset init; flash write_image erase ${BUILD_DIR}/tfm_s_signed.hex" \
-            -c "resume; reset; exit"
+            -c "init; reset run; sleep 5000; halt" \
+            -c "flash write_image erase ${BUILD_DIR}/tfm_s.hex" \
+            -c "shutdown"
 
     ${OPENOCD_PATH}/bin/openocd \
             -s ${OPENOCD_PATH}/scripts \
             -f interface/kitprog3.cfg \
-            -c "set ENABLE_ACQUIRE 0" \
             -f target/psoc6_2m_secure.cfg \
-            -c "init; reset init; flash write_image erase ${BUILD_DIR}/tfm_ns_signed.hex" \
-            -c "resume; reset; exit"
+            -c "init; reset run; sleep 5000; halt" \
+            -c "flash write_image erase ${BUILD_DIR}/tfm_ns.hex" \
+            -c "shutdown"
 
 Optionally, erase SST partition:
 
@@ -377,7 +380,7 @@ Optionally, erase SST partition:
             -s ${OPENOCD_PATH}/scripts \
             -f interface/kitprog3.cfg \
             -f target/psoc6_2m_secure.cfg \
-            -c "init; reset init" \
+            -c "init; reset run; sleep 5000; halt" \
             -c "flash erase_address 0x101c0000 0x10000" \
             -c "shutdown"
 
