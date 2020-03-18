@@ -22,6 +22,30 @@
       "revId": "8e602698713ebbebe4ac17fbbfbdf2d6fd3e814f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e4b8ead_deb38beb",
+        "filename": "platform/ext/target/cypress/psoc64/security/policy_multi_img_CM0p_CM4_debug_2M.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2020-03-18T20:38:13Z",
+      "side": 1,
+      "message": "Yeah. It was an eyesore for a while, but it was too minor to create a dedicated patch for it. Basically, we want to keep provisioning packets in the same \"security\" directory, like the rest.",
+      "parentUuid": "b35e9f02_c43b33da",
+      "range": {
+        "startLine": 172,
+        "startChar": 8,
+        "endLine": 172,
+        "endChar": 33
+      },
+      "revId": "8e602698713ebbebe4ac17fbbfbdf2d6fd3e814f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
