@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b85e9b88_c88ef5c8",
+        "filename": "secure_fw/services/crypto/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-19T06:53:37Z",
+      "side": 1,
+      "message": "Just out of curiosity, why not add the assignment in the BuildMbedCrypto.cmake. I noticed that some MBEDCRYPTO_C_FLAGS setting is implemented in that file.",
+      "revId": "ed64f43eebf50575073d6f3fcfc60d6a68b11a2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5947b8af_109ff50c",
+        "filename": "secure_fw/services/crypto/crypto_key.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-19T06:53:37Z",
+      "side": 1,
+      "message": "I think it would be better to add a NULL check of the arguments here.",
+      "revId": "ed64f43eebf50575073d6f3fcfc60d6a68b11a2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96811d7f_162408cf",
+        "filename": "secure_fw/services/crypto/crypto_key.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-19T06:53:37Z",
+      "side": 1,
+      "message": "I think it would be better to add a NULL check of the arguments here.",
+      "revId": "ed64f43eebf50575073d6f3fcfc60d6a68b11a2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
