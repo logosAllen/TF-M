@@ -314,11 +314,11 @@ and ``tfm_ns.bin``:
 
 - Windows::
 
-    srec_cat.exe app\secure_fw\tfm_s.bin -Binary -offset 0xA000000 app\tfm_ns.bin -Binary -offset 0xA060000 -o tfm.hex -Intel
+    srec_cat.exe unit_test\tfm_s.bin -Binary -offset 0xA000000 app\tfm_ns.bin -Binary -offset 0xA060000 -o tfm.hex -Intel
 
 - Linux::
 
-    srec_cat app/secure_fw/tfm_s.bin -Binary -offset 0xA000000 app/tfm_ns.bin -Binary -offset 0xA060000 -o tfm.hex -Intel
+    srec_cat unit_test/tfm_s.bin -Binary -offset 0xA000000 app/tfm_ns.bin -Binary -offset 0xA060000 -o tfm.hex -Intel
 
 ********************************************************
 Execute TF-M example and regression tests on MPS3 boards
@@ -430,7 +430,7 @@ Example application without BL2 bootloader
     IMAGE0ADDRESS: 0x00000000          ;Please select the required executable program
     IMAGE0FILE: \SOFTWARE\tfm_s.bin
     IMAGE1UPDATE: AUTO
-    IMAGE1ADDRESS: 0x00080000
+    IMAGE1ADDRESS: 0x000C0000
     IMAGE1FILE: \SOFTWARE\tfm_ns.bin
 
 #. Close ``<MPS3 device name>/MB/HBI0309B/AN521/images.txt``
