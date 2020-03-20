@@ -34,6 +34,24 @@
       "revId": "e39a76e4afccf142aec9d0266c768bd027653bdf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e58711b2_dcef4470",
+        "filename": "app/main_ns.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-03-20T10:07:01Z",
+      "side": 1,
+      "message": "Thanks for the explanation. It is interesting, if an unpriviledged code can spawn priviledged thread. A comment here explaining the same will be useful.",
+      "parentUuid": "c95b838b_a300cbe5",
+      "revId": "e39a76e4afccf142aec9d0266c768bd027653bdf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
