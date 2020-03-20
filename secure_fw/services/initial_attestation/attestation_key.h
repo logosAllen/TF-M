@@ -51,6 +51,26 @@ attest_unregister_initial_attestation_key();
  */
 enum psa_attest_err_t
 attest_get_symmetric_iak_handle(psa_key_handle_t *key_handle);
+
+/**
+ * \brief Get the Instance ID data
+ *
+ * \param[out] id_buf  The buffer to be written with the Instance ID data
+ * \param[in]  buf_len The length of the buffer
+ * \param[out] id_len  The actual length of Instance ID data
+ *
+ * \retval  PSA_ATTEST_ERR_SUCCESS            Instance ID was successfully
+ *                                            returned.
+ * \retval  PSA_ATTEST_ERR_CLAIM_UNAVAILABLE  Instance ID is unavailable
+ * \retval  PSA_ATTEST_ERR_BUFFER_OVERFLOW    The buffer size is too small to
+ *                                            contain the Instance ID. The
+ *                                            required length is returned in
+ *                                            id_len.
+ * \retval  PSA_ATTEST_ERR_GENERAL            Instance ID could not be returned.
+ */
+enum psa_attest_err_t
+attest_get_symmetric_instance_id(uint8_t *id_buf, size_t buf_len,
+                                 size_t *id_len);
 #else /* SYMMETRIC_INITIAL_ATTESTATION */
 /**
  * \brief Get a handle to the attestion private key.
