@@ -591,6 +591,44 @@ attest_add_boot_seed_claim(struct attest_token_ctx *token_ctx)
     return PSA_ATTEST_ERR_SUCCESS;
 }
 
+#ifdef SYMMETRIC_INITIAL_ATTESTATION
+/*!
+ * \brief Static function to add instance id claim to attestation token.
+ *
+ * \param[in]  token_ctx  Token encoding context
+ *
+ * \note This mandatory claim represents the unique identifier of the instance.
+ *       So far, only GUID type is supported.
+ *
+ * \return Returns error code as specified in \ref psa_attest_err_t
+ */
+static enum psa_attest_err_t
+attest_add_instance_id_claim(struct attest_token_ctx *token_ctx)
+{
+    struct q_useful_buf_c claim_value;
+    uint8_t id_buf[INSTANCE_ID_MAX_SIZE];
+    size_t id_len;;
+    enum psa_attest_err_t err;
+
+    /* Leave the first byte for GUID */
+    err = attest_get_symmetric_instance_id(id_buf + 1, sizeof(id_buf) - 1,
+                                           &id_len);
+    if (err != PSA_ATTEST_ERR_SUCCESS) {
+        return err;
+    }
+
+    /* Only support GUID so far */
+    id_buf[0] = 0x01;
+
+    claim_value.ptr = id_buf;
+    claim_value.len = id_len + 1;
+    attest_token_add_bstr(token_ctx,
+                          EAT_CBOR_ARM_LABEL_UEID,
+                          &claim_value);
+
+    return PSA_ATTEST_ERR_SUCCESS;
+}
+#else /* SYMMETRIC_INITIAL_ATTESTATION */
 /*!
  * \brief Static function to add instance id claim to attestation token.
  *
@@ -655,6 +693,7 @@ attest_add_instance_id_claim(struct attest_token_ctx *token_ctx)
 
     return PSA_ATTEST_ERR_SUCCESS;
 }
+#endif /* SYMMETRIC_INITIAL_ATTESTATION */
 
 /*!
  * \brief Static function to add implementation id claim to attestation token.
