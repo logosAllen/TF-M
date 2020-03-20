@@ -141,6 +141,30 @@
       "revId": "d8a637f443cf8ff2298e61d4537497eae4fe0b4d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49d10ada_cafebb90",
+        "filename": "app/main_ns.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-03-20T01:49:53Z",
+      "side": 1,
+      "message": "Yes, it is.\nThis will come up for all the configurations, even for test configurations.\nAnd it should print very early as the thread as a \u0027high\u0027 priority.",
+      "parentUuid": "6e6ba547_aee7edb0",
+      "range": {
+        "startLine": 174,
+        "startChar": 13,
+        "endLine": 174,
+        "endChar": 38
+      },
+      "revId": "d8a637f443cf8ff2298e61d4537497eae4fe0b4d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
