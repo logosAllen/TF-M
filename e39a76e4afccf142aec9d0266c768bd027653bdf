@@ -70,6 +70,24 @@
       "revId": "e39a76e4afccf142aec9d0266c768bd027653bdf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c08bef55_937cb37a",
+        "filename": "app/main_ns.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-03-23T10:26:06Z",
+      "side": 1,
+      "message": "OK, I need to understand the threat model. What I mean is, if an unpriv code can spawn a priv thread to do work, then it makes the priv level protection invalid. I would have thought unpriv code will only be able to spawn unpriv thread and priv code can spawn either priv or unpriv thread.\n\nAnyway, a comment on the lines of \n\n\"We need to spawn a priv thread to print a message as on some hardware platforms UART registers are WI/RAZ from Non-Secure Unprivileged code.\"\n\nwould be useful.",
+      "parentUuid": "ec5be8a4_e3e03c28",
+      "revId": "e39a76e4afccf142aec9d0266c768bd027653bdf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
