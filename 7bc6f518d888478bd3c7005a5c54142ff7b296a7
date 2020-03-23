@@ -116,6 +116,30 @@
       "revId": "7bc6f518d888478bd3c7005a5c54142ff7b296a7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb37c7a7_a7ba6b41",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-03-23T03:15:22Z",
+      "side": 0,
+      "message": "I remove this wrapper function and directly call \u0027tfm_spm_hal_set_secure_irq_priority\u0027, move it to \u0027tfm_platform_init\u0027, see\nhttps://review.trustedfirmware.org/c/trusted-firmware-m/+/3565/2/platform/ext/common/tfm_platform.c@124",
+      "parentUuid": "b663c964_661037bb",
+      "range": {
+        "startLine": 183,
+        "startChar": 8,
+        "endLine": 183,
+        "endChar": 48
+      },
+      "revId": "7bc6f518d888478bd3c7005a5c54142ff7b296a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
