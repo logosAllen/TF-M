@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "89fde676_1b9afe5f",
+        "filename": "docs/design_documents/iat_static_token.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-03-23T15:19:45Z",
+      "side": 1,
+      "message": "Fixed after internal discussion in ARM. Really thanks to spot potential vulnerability!",
+      "parentUuid": "4f7cc91f_892cc225",
+      "range": {
+        "startLine": 98,
+        "startChar": 24,
+        "endLine": 99,
+        "endChar": 13
+      },
+      "revId": "7651e5247a1e8dcc652ec0de6a76cbc98a08dc7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "62653f3b_7142c47d",
         "filename": "docs/design_documents/iat_static_token.rst",
         "patchSetId": 1
@@ -65,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "b72ad2cd_d182ae0e",
+        "filename": "docs/design_documents/iat_static_token.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-03-23T15:19:45Z",
+      "side": 1,
+      "message": "Ack, I removed the sentence.",
+      "parentUuid": "62653f3b_7142c47d",
+      "range": {
+        "startLine": 105,
+        "startChar": 36,
+        "endLine": 106,
+        "endChar": 26
+      },
+      "revId": "7651e5247a1e8dcc652ec0de6a76cbc98a08dc7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "58c8a761_a5b81e8b",
         "filename": "docs/design_documents/iat_static_token.rst",
         "patchSetId": 1
@@ -76,6 +124,24 @@
       "writtenOn": "2020-02-12T12:37:05Z",
       "side": 1,
       "message": "A client can also be a secure service. Thus Client ID value can still vary even if there is no isolation of NS apps.",
+      "revId": "7651e5247a1e8dcc652ec0de6a76cbc98a08dc7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de154658_7cfa1add",
+        "filename": "docs/design_documents/iat_static_token.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-03-23T15:19:45Z",
+      "side": 1,
+      "message": "Yes, it is true. AFAIK the NS code need to implement and call the tfm_register_client_id() interface and TZ_* API. My concern is that in a constrained device which might has not too many thread this info might not carry to much value to the verification service and relying party. But since the length of encoded value could be vary based on its value (bigger number need more byte to encode) it makes the static token encoding a bit complicated. So might better to use a fixed value which results a fixed length claim in the token.",
+      "parentUuid": "58c8a761_a5b81e8b",
       "revId": "7651e5247a1e8dcc652ec0de6a76cbc98a08dc7d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -141,6 +207,30 @@
       "side": 1,
       "message": "Also, if you don\u0027t use COSE format for signing, then this probably can\u0027t be called EAT or be considered standards compatible. It would be a proprietary attestation format. Common tools for verifying and processing these attestations may not support it.",
       "parentUuid": "bb333eab_67c8808f",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 50
+      },
+      "revId": "7651e5247a1e8dcc652ec0de6a76cbc98a08dc7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e27442a3_5dda33fd",
+        "filename": "docs/design_documents/iat_static_token.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-03-23T15:19:45Z",
+      "side": 1,
+      "message": "I think it is worth to split the conversation among these topics:\n- Is COSE_Mac0 acceptable and compliant with EAT or IETF WG spec?\n- If COSE_Mac0 is acceptable then how to encode the token? Add the feature to t_cose/QCBOR or even use an optimized version of these.\n- Create an implementation which use a token template and just updating few fields at runtime.\n\nIt would be interesting to compare the code size in both case. First I bound the static token approach and the COSE_Mac0 authentication tag together, but it might better to split them and handle them as two independent feature.\n\n--------------------------------------------------------------------\n\n\u003e Can we use external CBOR or COSE tool to generate the static token?\n\u003e Besides, is it a option to collect some pieces from CBOR/COSE library to generate the dynamic fields runtime?\n\nSome part of the token (SW_COMPONENTS) is already generated by a Python script at build time. This claim is part of the signed image manifest, attached as binary data. It is updated by the bootloader (final image measurment) and passed to runtime secure firmware with data sharing to include in the attestation token. \n\nThe rest of the token also could be generated with Python script,but it might harder to integrate this binary data to the usual build flow. I try to compare the two approach:\n- Use initialised array with hard-coded content in a C file: Just compile the file as usual and token template  will be part of data section. Harder to maintain because in case of adding/removing claims several field must be updated to be compliant with CBOR encoding. Also offsets to dynamic fields must be updated. \n- Use external tool to create template token: Python script can generate any token based on a Yaml template. Binary data must be dumped to a C file which can be compiled to the project. Generation need to be done once claim is added/removed from the token. C file can be checked in to the project  Easy to add/remove claims, CBOR encoding is done by the script. But still the offsets to dynamic fields must be updated, it is not done by the script.\n\nIn general adding/removing claims to token is a rare occasion, since the content is standardised.",
+      "parentUuid": "c1c976b3_8b46963f",
       "range": {
         "startLine": 146,
         "startChar": 0,
