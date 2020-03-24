@@ -2,6 +2,80 @@
   "comments": [
     {
       "key": {
+        "uuid": "76a433d6_3c1d1180",
+        "filename": "docs/design_documents/iat_static_token.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000352
+      },
+      "writtenOn": "2020-03-24T15:38:00Z",
+      "side": 1,
+      "message": "Maybe remove this; the latest PSA SM (ver alpha 3) says: \"The ecosystem may permit symmetric cryptography if the device cannot support asymmetric operations.\"",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 78
+      },
+      "revId": "7651e5247a1e8dcc652ec0de6a76cbc98a08dc7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a201365_8ac0de7d",
+        "filename": "docs/design_documents/iat_static_token.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000352
+      },
+      "writtenOn": "2020-03-24T15:38:00Z",
+      "side": 1,
+      "message": "Just a silly terminology note: instead of \"relying party\" we should use \"verifier\".",
+      "revId": "7651e5247a1e8dcc652ec0de6a76cbc98a08dc7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe2c5b7b_7dec6ec7",
+        "filename": "docs/design_documents/iat_static_token.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000352
+      },
+      "writtenOn": "2020-03-24T15:38:00Z",
+      "side": 1,
+      "message": "As noted in the above comment about latest PSA SM, this might not be the case anymore.",
+      "revId": "7651e5247a1e8dcc652ec0de6a76cbc98a08dc7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3c4c996_682eb5d5",
+        "filename": "docs/design_documents/iat_static_token.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000352
+      },
+      "writtenOn": "2020-03-24T15:38:00Z",
+      "side": 1,
+      "message": "I suggest we add one more row here (or maybe replace this one) to express more clearly the requirements for the verifier\u0027s DB: with ECDSA the DB needs to be integrity protected (to prevent an attacker to modify or insert public keys), whereas with HMAC the DB needs both integrity protection and confidentiality.",
+      "revId": "7651e5247a1e8dcc652ec0de6a76cbc98a08dc7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cee25712_13bad131",
         "filename": "docs/design_documents/iat_static_token.rst",
         "patchSetId": 1
@@ -13,6 +87,46 @@
       "writtenOn": "2020-02-12T13:46:09Z",
       "side": 1,
       "message": "This is a nice table!\n\nWith all the data breaches these days on the server / cloud side, the big downside here is the expense of protecting the keys on the server / cloud. Probably most IoT device vendors will get this wrong. It may preclude use of AWS / Azure even though they offer HSM options.",
+      "revId": "7651e5247a1e8dcc652ec0de6a76cbc98a08dc7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f3cff35_de287c79",
+        "filename": "docs/design_documents/iat_static_token.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000352
+      },
+      "writtenOn": "2020-03-24T15:38:00Z",
+      "side": 1,
+      "message": "Latest available version is 1.0.2 instead of 1.0.1-2",
+      "revId": "7651e5247a1e8dcc652ec0de6a76cbc98a08dc7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f01a42c0_1a8ca22d",
+        "filename": "docs/design_documents/iat_static_token.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000352
+      },
+      "writtenOn": "2020-03-24T15:38:00Z",
+      "side": 1,
+      "message": "I think this should be RAND instead.",
+      "range": {
+        "startLine": 98,
+        "startChar": 19,
+        "endLine": 98,
+        "endChar": 23
+      },
       "revId": "7651e5247a1e8dcc652ec0de6a76cbc98a08dc7d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -54,6 +168,30 @@
       "side": 1,
       "message": "Fixed after internal discussion in ARM. Really thanks to spot potential vulnerability!",
       "parentUuid": "4f7cc91f_892cc225",
+      "range": {
+        "startLine": 98,
+        "startChar": 24,
+        "endLine": 99,
+        "endChar": 13
+      },
+      "revId": "7651e5247a1e8dcc652ec0de6a76cbc98a08dc7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8ba4195_bd76bc9c",
+        "filename": "docs/design_documents/iat_static_token.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000352
+      },
+      "writtenOn": "2020-03-24T15:38:00Z",
+      "side": 1,
+      "message": "\u003e Really thanks to spot potential vulnerability!\n\n+1",
+      "parentUuid": "89fde676_1b9afe5f",
       "range": {
         "startLine": 98,
         "startChar": 24,
@@ -113,6 +251,29 @@
     },
     {
       "key": {
+        "uuid": "1f1de9c1_3885123a",
+        "filename": "docs/design_documents/iat_static_token.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000352
+      },
+      "writtenOn": "2020-03-24T15:38:00Z",
+      "side": 1,
+      "message": "Just a question: what do you mean by \"delegated\" here?\n\nA more general thought: the scope assumption made here seems reasonable to me.  However, I\u0027d be more at ease if we had this proposal directly associated with a specific TF-M \"profile\" -- so that we know exactly which assumptions can be made, and it\u0027s not just common sense / sanity that drives us :-)",
+      "range": {
+        "startLine": 114,
+        "startChar": 51,
+        "endLine": 114,
+        "endChar": 60
+      },
+      "revId": "7651e5247a1e8dcc652ec0de6a76cbc98a08dc7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "58c8a761_a5b81e8b",
         "filename": "docs/design_documents/iat_static_token.rst",
         "patchSetId": 1
@@ -142,6 +303,58 @@
       "side": 1,
       "message": "Yes, it is true. AFAIK the NS code need to implement and call the tfm_register_client_id() interface and TZ_* API. My concern is that in a constrained device which might has not too many thread this info might not carry to much value to the verification service and relying party. But since the length of encoded value could be vary based on its value (bigger number need more byte to encode) it makes the static token encoding a bit complicated. So might better to use a fixed value which results a fixed length claim in the token.",
       "parentUuid": "58c8a761_a5b81e8b",
+      "revId": "7651e5247a1e8dcc652ec0de6a76cbc98a08dc7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5441f89_b20c584a",
+        "filename": "docs/design_documents/iat_static_token.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000352
+      },
+      "writtenOn": "2020-03-24T15:38:00Z",
+      "side": 1,
+      "message": "\u003e A client can also be a secure service. Thus Client ID value can still vary even if there is no isolation of NS apps.\n\nIf there\u0027s no isolation how can you trust the authenticity of the client ID?",
+      "parentUuid": "de154658_7cfa1add",
+      "revId": "7651e5247a1e8dcc652ec0de6a76cbc98a08dc7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43b87021_8f3a7df3",
+        "filename": "docs/design_documents/iat_static_token.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000352
+      },
+      "writtenOn": "2020-03-24T15:38:00Z",
+      "side": 1,
+      "message": "Why is \"Profile definition\" left out?  It\u0027s just a static, fixed size string (\"PSA_IOT_PROFILE_1\").  It\u0027s very cheap and IMHO useful.",
+      "revId": "7651e5247a1e8dcc652ec0de6a76cbc98a08dc7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4816f02b_08a4495b",
+        "filename": "docs/design_documents/iat_static_token.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000352
+      },
+      "writtenOn": "2020-03-24T15:38:00Z",
+      "side": 1,
+      "message": "Just a silly ref note: the target is now https://datatracker.ietf.org/doc/draft-ietf-rats-eat/",
       "revId": "7651e5247a1e8dcc652ec0de6a76cbc98a08dc7d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
