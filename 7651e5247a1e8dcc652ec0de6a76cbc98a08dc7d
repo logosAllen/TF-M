@@ -453,6 +453,30 @@
       "revId": "7651e5247a1e8dcc652ec0de6a76cbc98a08dc7d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68479973_4ce239ec",
+        "filename": "docs/design_documents/iat_static_token.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2020-03-24T16:00:12Z",
+      "side": 1,
+      "message": "EAT/IETF should accept COSE_Mac0. CWT does today. I personally think it must be supported.\n\nYou will always have a fresh nonce / challenge, so the CBOR structure has to be constructed and HMAC\u0027d on the device. It will never be entirely static. There must be some code to do CBOR encoding for the claim set and nonce and some COSE code to create the COSE_Mac0.\n\nIf you break the code down into three: 1) claims collection and formatting, 2) COSE construction, 3) crypto, the place you will save code with COSE_Mac0 is in the crypto since you don\u0027t have to have the ECC. Probably COSE_MAC0 will be a little smaller than COSE_Sign1.",
+      "parentUuid": "e27442a3_5dda33fd",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 50
+      },
+      "revId": "7651e5247a1e8dcc652ec0de6a76cbc98a08dc7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
