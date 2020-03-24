@@ -124,6 +124,24 @@
       "revId": "e39a76e4afccf142aec9d0266c768bd027653bdf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba20a86f_df1e1a8f",
+        "filename": "app/main_ns.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-03-24T09:22:11Z",
+      "side": 1,
+      "message": "Sure. Ideally, it\u0027s better to change the NS boot \u0027thread\u0027 to privileged mode as the RTOS thread could be changed to unprivileged mode then this patch wouldn\u0027t work for Musca-B1 again. Let\u0027s do it after 1.0.\nWhat kind of comments are you expecting? Explain why a thread is created to print the log rather print before KernelStart()?",
+      "parentUuid": "1de7d208_74a63e05",
+      "revId": "e39a76e4afccf142aec9d0266c768bd027653bdf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
