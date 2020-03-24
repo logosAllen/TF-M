@@ -154,7 +154,7 @@
 /* Same as MUSCA_B1_QSPI_FLASH_S_BASE */
 #define QSPI_FLASH_BASE_ADDRESS         (0x10000000)
 #define FLASH_SST_AREA_OFFSET           (0x0)
-#define FLASH_SST_AREA_SIZE             (5 * QSPI_FLASH_AREA_IMAGE_SECTOR_SIZE)
+#define FLASH_SST_AREA_SIZE             (2 * QSPI_FLASH_AREA_IMAGE_SECTOR_SIZE)
 
 /* Flash device name used by BL2
  * Name is defined in flash driver file: Driver_Flash.c
@@ -177,7 +177,7 @@
 /* Number of SST_SECTOR_SIZE per block */
 #define SST_SECTORS_PER_BLOCK   (0x1)
 /* Specifies the smallest flash programmable unit in bytes */
-#define SST_FLASH_PROGRAM_UNIT  (0x4)
+#define SST_FLASH_PROGRAM_UNIT  (0x1)
 /* The maximum asset size to be stored in the SST area */
 #define SST_MAX_ASSET_SIZE      (2048)
 /* The maximum number of assets to be stored in the SST area */
