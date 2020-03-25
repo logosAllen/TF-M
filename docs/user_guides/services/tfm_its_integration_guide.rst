@@ -279,6 +279,12 @@ needs. The list of ITS services flags are:
   flag is set by default in the regression tests, if it is not defined by the
   platform. The ITS regression tests reduce the life of the flash memory
   as they write/erase multiple times in the memory.
+  .. Note::
+  If this flag is manually disabled when running the regression tests,
+  then the storage flash area should also be erased before running the tests
+  to ensure they run successfully. The type of storage flash area is platform
+  specific (QSPI, eFlash, etc.) and it is described in corresponding
+  flash_layout.h
 
 --------------
 
