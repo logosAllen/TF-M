@@ -71,6 +71,33 @@ attest_get_symmetric_iak_handle(psa_key_handle_t *key_handle);
 enum psa_attest_err_t
 attest_get_symmetric_instance_id(uint8_t *id_buf, size_t buf_len,
                                  size_t *id_len);
+
+#ifdef INCLUDE_COSE_KEY_ID
+/**
+ * \brief Get the key identifier of the symmetric Initial Attestation Key as the
+ *        'kid' parameter in COSE Header
+ *        The internal structure of 'kid' is not defined in RFC7152 and the max
+ *        length is unknown. As a result, request the address of key id buffer
+ *        or string.
+ *
+ * \param[out] ptr  The pointer to key id buffer or string
+ * \param[out] len  The length of key id buffer or string
+ *
+ * \retval  PSA_ATTEST_ERR_SUCCESS            key id was successfully returned.
+ * \retval  PSA_ATTEST_ERR_GENERAL            key id could not be returned.
+ */
+enum psa_attest_err_t
+attest_get_symmetric_iak_id(const void **ptr, size_t *len);
+#else /* INCLUDE_COSE_KEY_ID */
+static inline enum psa_attest_err_t
+attest_get_symmetric_iak_id(const void **ptr, size_t *len)
+{
+    *ptr = NULL;
+    *len = 0;
+
+    return PSA_ATTEST_ERR_SUCCESS;
+}
+#endif /* INCLUDE_COSE_KEY_ID */
 #else /* SYMMETRIC_INITIAL_ATTESTATION */
 /**
  * \brief Get a handle to the attestion private key.

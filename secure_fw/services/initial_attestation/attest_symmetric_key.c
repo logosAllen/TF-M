@@ -20,12 +20,24 @@
 /* Hash algorithm for calculating Instance ID */
 #define INSTANCE_ID_HASH_ALG          PSA_ALG_SHA_256
 
+#ifdef INCLUDE_COSE_KEY_ID
+/* Length of kid buffer */
+#define KID_BUF_LEN                   32
+#endif
+
 /* Symmetric IAK handle */
 static psa_key_handle_t symmetric_iak_handle = 0;
 
 /* Instance ID for symmetric IAK */
 static uint8_t instance_id_buf[PSA_HASH_SIZE(INSTANCE_ID_HASH_ALG)];
 static size_t instance_id_len = 0;
+
+#ifdef INCLUDE_COSE_KEY_ID
+/* kid buffer */
+static uint8_t kid_buf[KID_BUF_LEN];
+/* Actual kid length */
+static size_t kid_len;
+#endif
 
 static psa_status_t destory_iak(psa_key_handle_t *iak_handle)
 {
@@ -226,3 +238,40 @@ attest_get_symmetric_instance_id(uint8_t *id_buf, size_t buf_len,
 
     return PSA_ATTEST_ERR_SUCCESS;
 }
+
+#ifdef INCLUDE_COSE_KEY_ID
+enum psa_attest_err_t
+attest_get_symmetric_iak_id(const void **ptr, size_t *len)
+{
+    enum tfm_plat_err_t plat_res;
+
+    if (!ptr || !len) {
+        return PSA_ATTEST_ERR_GENERAL;
+    }
+
+    plat_res = attest_plat_get_symmetric_iak_id(kid_buf, sizeof(kid_buf),
+                                                &kid_len);
+    /* In case the buffer size was not checked, although unlikely */
+    if (sizeof(kid_buf) < kid_len) {
+        /*
+         * Something critical following kid_buf may be overwitten.
+         * Directly jump into fatal error handling.
+         *
+         * TODO: Should be replaced by a call to psa_panic() when it
+         * becomes available.
+         */
+        while (1) {
+            ;
+        }
+    }
+
+    if (plat_res != TFM_PLAT_ERR_SUCCESS) {
+        return PSA_ATTEST_ERR_GENERAL;
+    }
+
+    *ptr = kid_buf;
+    *len = kid_len;
+
+    return PSA_ATTEST_ERR_SUCCESS;
+}
+#endif /* INCLUDE_COSE_KEY_ID */
