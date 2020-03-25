@@ -103,6 +103,29 @@ enum tfm_plat_err_t tfm_plat_get_huk_derived_key(const uint8_t *label,
 enum tfm_plat_err_t tfm_plat_get_symmetric_iak(uint8_t *key_buf, size_t buf_len,
                                                size_t *key_len,
                                                psa_algorithm_t *key_alg);
+
+#ifdef INCLUDE_COSE_KEY_ID
+/**
+ * \brief Get the key identifier of the symmetric Initial Attestation Key as the
+ *        'kid' parameter in COSE Header
+ *        The internal structure of 'kid' is not defined in RFC8152 and the max
+ *        length is unknown. As a result, request the address of key id buffer
+ *        or string.
+ *
+ * \note This `kid` parameter is included in COSE Header. Please don't confuse
+ *       it with that `kid` in COSE_Key structure.
+ *
+ * \note Platform should provide a correct length of the kid. Otherwise, the
+ *       critical asset nearby kid can be disclosed in the public token.
+ *
+ * \param[out] ptr  The pointer to key id buffer or string
+ * \param[out] len  The length of key id buffer or string
+ *
+ * \return Returns error code specified in \ref tfm_plat_err_t.
+ */
+enum tfm_plat_err_t attest_plat_get_symmetric_iak_id(const void **ptr,
+                                                     size_t *len);
+#endif
 #else /* SYMMETRIC_INITIAL_ATTESTATION */
 /**
  * \brief Get the initial attestation key

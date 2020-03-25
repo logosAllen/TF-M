@@ -14,8 +14,10 @@
  * limitations under the License.
  */
 
-#include "platform/include/tfm_plat_crypto_keys.h"
 #include <stddef.h>
+#include <string.h>
+
+#include "platform/include/tfm_plat_crypto_keys.h"
 #include "psa/crypto_types.h"
 
 /* FIXME: Functions in this file should be implemented by platform vendor. For
@@ -34,6 +36,7 @@ static const uint8_t sample_tfm_key[TFM_KEY_LEN_BYTES] =
 extern const psa_algorithm_t tfm_attest_hmac_sign_alg;
 extern const uint8_t initial_attestation_hmac_sha256_key[];
 extern const size_t initial_attestation_hmac_sha256_key_size;
+extern const char *initial_attestation_kid;
 #else /* SYMMETRIC_INITIAL_ATTESTATION */
 extern const psa_ecc_curve_t initial_attestation_curve_type;
 extern const uint8_t  initial_attestation_private_key[];
@@ -105,6 +108,20 @@ enum tfm_plat_err_t tfm_plat_get_symmetric_iak(uint8_t *key_buf, size_t buf_len,
 
     *key_alg = tfm_attest_hmac_sign_alg;
     *key_len = initial_attestation_hmac_sha256_key_size;
+
+    return TFM_PLAT_ERR_SUCCESS;
+}
+
+enum tfm_plat_err_t attest_plat_get_symmetric_iak_id(const void **ptr,
+                                                     size_t *len)
+{
+    if (!ptr || !len) {
+        return TFM_PLAT_ERR_INVALID_INPUT;
+    }
+
+    *ptr = initial_attestation_kid;
+    /* kid is string in this example. '\0' is ignore. */
+    *len = strlen(initial_attestation_kid);
 
     return TFM_PLAT_ERR_SUCCESS;
 }

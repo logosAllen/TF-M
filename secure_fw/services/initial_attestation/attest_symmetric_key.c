@@ -213,3 +213,22 @@ attest_get_symmetric_instance_id(uint8_t *id_buf, size_t buf_len,
 
     return PSA_ATTEST_ERR_SUCCESS;
 }
+
+#ifdef INCLUDE_COSE_KEY_ID
+enum psa_attest_err_t
+attest_get_symmetric_iak_id(const void **ptr, size_t *len)
+{
+    enum tfm_plat_err_t plat_res;
+
+    if (!ptr || !len) {
+        return PSA_ATTEST_ERR_GENERAL;
+    }
+
+    plat_res = attest_plat_get_symmetric_iak_id(ptr, len);
+    if (plat_res == TFM_PLAT_ERR_SUCCESS) {
+        return PSA_ATTEST_ERR_SUCCESS;
+    }
+
+    return PSA_ATTEST_ERR_GENERAL;
+}
+#endif /* INCLUDE_COSE_KEY_ID */
