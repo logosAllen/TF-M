@@ -52,16 +52,6 @@ extern "C" {
 
 
 /**
- * Pass this as \c option_flags to allow verification of short-circuit
- * signatures. This should only be used as a test mode as
- * short-circuit signatures are not secure.
- *
- * See also \ref T_COSE_OPT_SHORT_CIRCUIT_SIG.
- */
-#define T_COSE_OPT_ALLOW_SHORT_CIRCUIT 0x00000001
-
-
-/**
  * Normally this will decode the CBOR presented as a \c COSE_Sign1
  * message whether it is tagged using QCBOR tagging as such or not.
  * If this option is set, then \ref T_COSE_ERR_INCORRECTLY_TAGGED is
