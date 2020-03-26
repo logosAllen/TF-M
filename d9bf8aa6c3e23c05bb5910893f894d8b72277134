@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "99613585_9603bd1d",
+        "filename": "docs/user_guides/services/tfm_its_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-03-26T10:48:26Z",
+      "side": 1,
+      "message": "Well this is a general document, I would avoid to put platform dependent info to it. The we need to update it when new platform is added.  Flash_layout.h contains the address range of the ITS and SST area, it might also contains the type of the storage medium. But definitely based on TRM and address range the storage type can be find out.",
+      "parentUuid": "1803162d_5a3bd02d",
+      "range": {
+        "startLine": 283,
+        "startChar": 7,
+        "endLine": 283,
+        "endChar": 29
+      },
+      "revId": "d9bf8aa6c3e23c05bb5910893f894d8b72277134",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5fb78af6_53dc2e18",
         "filename": "docs/user_guides/services/tfm_its_integration_guide.rst",
         "patchSetId": 1
