@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "955cd386_8931d52c",
+        "filename": "test/test_services/tfm_core_test/tfm_ss_core_test.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-03-26T19:05:44Z",
+      "side": 0,
+      "message": "I suspect that removing out_buf_1 is the wrong fix here - I didn\u0027t go through the code in detail, but it looks like the intent here might be this:\n\nout_buf_1 \u003d data_buf_ptr;\ndata_buf_ptr +\u003d in_vec[1].len;\nout_vec[1].base \u003d out_buf_1;\nout_vec[1].len \u003d data_buf_ptr - out_buf_1;",
+      "range": {
+        "startLine": 331,
+        "startChar": 4,
+        "endLine": 334,
+        "endChar": 46
+      },
+      "revId": "f865221e77b7eb628f515ea8bc340da0fa6105c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}

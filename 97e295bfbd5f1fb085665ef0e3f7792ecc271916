@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1023e9e3_d1a25ad6",
+        "filename": "app/main_ns.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-03-26T19:05:44Z",
+      "side": 1,
+      "message": "Can we just remove these unused variables altogether?",
+      "range": {
+        "startLine": 207,
+        "startChar": 4,
+        "endLine": 207,
+        "endChar": 28
+      },
+      "revId": "97e295bfbd5f1fb085665ef0e3f7792ecc271916",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "213475d7_51057cc7",
+        "filename": "interface/src/psa/psa_client.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-03-26T19:05:44Z",
+      "side": 1,
+      "message": "This change doesn\u0027t seem to fix the commit message, which at least implies that the code is changed to get rid of the warnings, whereas this change just suppresses the warning itself.\n\nWould be nice to at least know what this warning is about. I\u0027d suggest updating the commit message to add that information.\n\nIn fact, there are probably enough of these that it would make sense to split them all out into a separate review. That would result in two more reasonable-sized and more internally-consistent reviews.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 6
+      },
+      "revId": "97e295bfbd5f1fb085665ef0e3f7792ecc271916",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef08cf3e_816eba7d",
+        "filename": "platform/ext/target/cypress/psoc64/spm_hal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-03-26T19:05:44Z",
+      "side": 1,
+      "message": "I don\u0027t understand the need for this typecast. From platform/ext/target/cypress/psoc64/Native_Driver/include/cy_ipc_drv.h:\ncy_en_ipcdrv_status_t    Cy_IPC_Drv_SendMsgWord (IPC_STRUCT_Type * base, uint32_t notifyEventIntr, uint32_t message);",
+      "range": {
+        "startLine": 243,
+        "startChar": 13,
+        "endLine": 243,
+        "endChar": 36
+      },
+      "revId": "97e295bfbd5f1fb085665ef0e3f7792ecc271916",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e496532d_48833bc7",
+        "filename": "platform/ext/target/cypress/psoc64/target_cfg.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-03-26T19:05:44Z",
+      "side": 1,
+      "message": "Hmmm. It\u0027s probably cleaner to move the declaration of ret inside the block in the for loop, actually...\n\nfor (...)\n{\n    cy_en_prot_status_t ret \u003d PPU_Configure(ppu_init_table[i]);\n...",
+      "range": {
+        "startLine": 1192,
+        "startChar": 4,
+        "endLine": 1192,
+        "endChar": 14
+      },
+      "revId": "97e295bfbd5f1fb085665ef0e3f7792ecc271916",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a2c6676_a3494000",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_req_mngr.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-03-26T19:05:44Z",
+      "side": 1,
+      "message": "The changes to this file look correct, but it does beg the question of why the behaviour is so different with and without TFM_PSA_API #defined - if it is #defined, nonzero err causes an abort, whereas if it isn\u0027t defined, that error just gets returned...",
+      "range": {
+        "startLine": 198,
+        "startChar": 4,
+        "endLine": 198,
+        "endChar": 14
+      },
+      "revId": "97e295bfbd5f1fb085665ef0e3f7792ecc271916",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "924ee381_08aa9724",
+        "filename": "test/test_services/tfm_core_test_2/tfm_ss_core_test_2.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-03-26T19:05:44Z",
+      "side": 1,
+      "message": "Should probably change this, too (in fact, I\u0027d suggest that sizeof(irq_test_scenario) is better practice).",
+      "range": {
+        "startLine": 418,
+        "startChar": 62,
+        "endLine": 418,
+        "endChar": 70
+      },
+      "revId": "97e295bfbd5f1fb085665ef0e3f7792ecc271916",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "828f38d4_5e59b80a",
+        "filename": "test/test_services/tfm_core_test_2/tfm_ss_core_test_2.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-03-26T19:05:44Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 442,
+        "startChar": 62,
+        "endLine": 442,
+        "endChar": 70
+      },
+      "revId": "97e295bfbd5f1fb085665ef0e3f7792ecc271916",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6e2a7e4_ceea7052",
+        "filename": "test/test_services/tfm_irq_test_service_1/tfm_irq_test_service_1.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-03-26T19:05:44Z",
+      "side": 1,
+      "message": "Again, this should change, too.",
+      "range": {
+        "startLine": 275,
+        "startChar": 62,
+        "endLine": 275,
+        "endChar": 70
+      },
+      "revId": "97e295bfbd5f1fb085665ef0e3f7792ecc271916",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
