@@ -1,5 +1,5 @@
 /*
- * t_cose_psa_crypto.c
+ * t_cose_psa_crypto_ecdsa.c
  *
  * Copyright 2019, Laurence Lundblade
  *
@@ -10,13 +10,12 @@
 
 
 /**
- * \file t_cose_psa_crypto.c
+ * \file t_cose_psa_crypto_ecdsa.c
  *
- * \brief Crypto Adaptation for t_cose to use ARM's PSA ECDSA and hashes.
+ * \brief Crypto Adaptation for t_cose to use ARM's PSA ECDSA.
  *
  * This connects up the abstract interface in t_cose_crypto.h to the
- * implementations of ECDSA signing and hashing in ARM's PSA crypto
- * library.
+ * implementations of ECDSA signing in ARM's PSA crypto library.
  *
  * This adapter layer doesn't bloat the implementation as everything
  * here had to be done anyway -- the mapping of algorithm IDs, the
@@ -288,122 +287,4 @@ enum t_cose_err_t t_cose_crypto_sig_size(int32_t           cose_algorithm_id,
     return_value = T_COSE_SUCCESS;
 Done:
     return return_value;
-}
-
-
-
-
-/**
- * \brief Convert COSE hash algorithm ID to a PSA hash algorithm ID
- *
- * \param[in] cose_hash_alg_id   The COSE-based ID for the
- *
- * \return PSA-based hash algorithm ID, or USHRT_MAX on error.
- *
- */
-static inline psa_algorithm_t
-cose_hash_alg_id_to_psa(int32_t cose_hash_alg_id)
-{
-    return cose_hash_alg_id == COSE_ALGORITHM_SHA_256 ? PSA_ALG_SHA_256 :
-#ifndef T_COSE_DISABLE_ES384
-           cose_hash_alg_id == COSE_ALGORITHM_SHA_384 ? PSA_ALG_SHA_384 :
-#endif
-#ifndef T_COSE_DISABLE_ES512
-           cose_hash_alg_id == COSE_ALGORITHM_SHA_512 ? PSA_ALG_SHA_512 :
-#endif
-                                                        UINT16_MAX;
-}
-
-
-/**
- * \brief Map a PSA error into a t_cose error for hashes.
- *
- * \param[in] status   The PSA status.
- *
- * \return The \ref t_cose_err_t.
- */
-static enum t_cose_err_t
-psa_status_to_t_cose_error_hash(psa_status_t status)
-{
-    /* Intentionally limited to just this minimum set of errors to
-     * save object code as hashes don't really fail much
-     */
-    return status == PSA_SUCCESS                ? T_COSE_SUCCESS :
-           status == PSA_ERROR_NOT_SUPPORTED    ? T_COSE_ERR_UNSUPPORTED_HASH :
-           status == PSA_ERROR_BUFFER_TOO_SMALL ? T_COSE_ERR_HASH_BUFFER_SIZE :
-                                                  T_COSE_ERR_HASH_GENERAL_FAIL;
-}
-
-
-/*
- * See documentation in t_cose_crypto.h
- */
-enum t_cose_err_t t_cose_crypto_hash_start(struct t_cose_crypto_hash *hash_ctx,
-                                           int32_t cose_hash_alg_id)
-{
-    psa_algorithm_t      psa_alg;
-
-    /* Map the algorithm ID */
-    psa_alg = cose_hash_alg_id_to_psa(cose_hash_alg_id);
-
-    /* initialize PSA hash context */
-    hash_ctx->ctx = psa_hash_operation_init();
-
-    /* Actually do the hash set up */
-    hash_ctx->status = psa_hash_setup(&(hash_ctx->ctx), psa_alg);
-
-    /* Map errors and return */
-    return psa_status_to_t_cose_error_hash((psa_status_t)hash_ctx->status);
-}
-
-
-/*
- * See documentation in t_cose_crypto.h
- */
-void t_cose_crypto_hash_update(struct t_cose_crypto_hash *hash_ctx,
-                               struct q_useful_buf_c      data_to_hash)
-{
-    if(hash_ctx->status != PSA_SUCCESS) {
-        /* In error state. Nothing to do. */
-        return;
-    }
-
-    if(data_to_hash.ptr == NULL) {
-        /* This allows for NULL buffers to be passed in all the way at
-         * the top of signer or message creator when all that is
-         * happening is the size of the result is being computed.
-         */
-        return;
-    }
-
-    /* Actually hash the data */
-    hash_ctx->status = psa_hash_update(&(hash_ctx->ctx),
-                                       data_to_hash.ptr,
-                                       data_to_hash.len);
-}
-
-
-/*
- * See documentation in t_cose_crypto.h
- */
-enum t_cose_err_t
-t_cose_crypto_hash_finish(struct t_cose_crypto_hash *hash_ctx,
-                          struct q_useful_buf        buffer_to_hold_result,
-                          struct q_useful_buf_c     *hash_result)
-{
-    if(hash_ctx->status != PSA_SUCCESS) {
-        /* Error state. Nothing to do */
-        goto Done;
-    }
-
-    /* Actually finish up the hash */
-    hash_ctx->status = psa_hash_finish(&(hash_ctx->ctx),
-                                         buffer_to_hold_result.ptr,
-                                         buffer_to_hold_result.len,
-                                       &(hash_result->len));
-
-    hash_result->ptr = buffer_to_hold_result.ptr;
-
-Done:
-    return psa_status_to_t_cose_error_hash(hash_ctx->status);
 }
