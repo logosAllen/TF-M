@@ -191,6 +191,14 @@ t_cose_encode_parameters(struct t_cose_sign_ctx *me,
         return_value = T_COSE_ERR_SHORT_CIRCUIT_SIG_DISABLED;
         goto Done;
 #endif
+    } else if(me->option_flags & T_COSE_OPT_SHORT_CIRCUIT_TAG) {
+#ifndef T_COSE_DISABLE_SHORT_CIRCUIT_SIGN
+        /* Skip the kid parameter */
+        kid = NULL_Q_USEFUL_BUF_C;
+#else
+        return_value = T_COSE_ERR_SHORT_CIRCUIT_SIG_DISABLED;
+        goto Done;
+#endif
     }
 
     return_value = add_unprotected_parameters(me, kid, cbor_encode_ctx);

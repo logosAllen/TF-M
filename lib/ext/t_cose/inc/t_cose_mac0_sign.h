@@ -29,7 +29,8 @@ extern "C" {
  *
  * Initialize the \ref t_cose_sign_ctx context. Typically, no
  * \c option_flags are needed and 0 is passed. A \c cose_algorithm_id
- * must always be given.
+ * must always be given. See \ref T_COSE_OPT_SHORT_CIRCUIT_TAG and
+ * related for possible option flags.
  *
  * The algorithm ID space is from
  * [COSE (RFC8152)](https://tools.ietf.org/html/rfc8152) and the
@@ -54,6 +55,10 @@ t_cose_mac0_sign_init(struct t_cose_sign_ctx *me,
  *
  * This needs to be called to set the signing key to use. The \c kid
  * may be omitted by giving \c NULL_Q_USEFUL_BUF_C.
+ *
+ * If short-circuit signing is used,
+ * \ref T_COSE_OPT_SHORT_CIRCUIT_TAG, then this does not need to be
+ * called.
  */
 static void t_cose_mac0_set_signing_key(struct t_cose_sign_ctx *context,
                                         struct t_cose_key       signing_key,
