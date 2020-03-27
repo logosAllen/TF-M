@@ -59,6 +59,8 @@ def evaluate_macro(file, regexp, matchGroupKey, matchGroupData):
     macroValue = {}
     with open(configFile, 'r') as macros_preprocessed_file:
         for line in macros_preprocessed_file:
+            line=line.replace("(","")
+            line=line.replace(")","")
             m = regexp_compiled.match(line)
             if m is not None:
                 macroValue[m.group(matchGroupKey)] = \

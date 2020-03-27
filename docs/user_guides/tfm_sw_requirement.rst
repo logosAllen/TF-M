@@ -137,6 +137,13 @@ with trustedfirmware-m
    `CMSIS release notes <https://github.com/ARM-software/CMSIS_5/releases>`__.
    for guidance.
 
+************************
+Tools for setting boards
+************************
+
+For setting stm32l5xx boards, STM32_Programmer_CLI is required.(see https://www.st.com/en/development-tools/stm32cubeprog.html)
+a version is available for Linux and Windows host machine.
+
 **************
 Example setups
 **************
