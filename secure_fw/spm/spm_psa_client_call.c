@@ -120,6 +120,7 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle, int32_t type,
     struct tfm_msg_body_t *msg;
     int i, j;
     int32_t client_id;
+    struct tfm_conn_handle_t *conn_handle;
 
     /* It is a fatal error if in_len + out_len > PSA_MAX_IOVEC. */
     if ((in_num > PSA_MAX_IOVEC) ||
@@ -134,20 +135,20 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle, int32_t type,
         client_id = tfm_spm_partition_get_running_partition_id();
     }
 
+    conn_handle =
+        (struct tfm_conn_handle_t *)tfm_spm_to_handle_instance(handle);
     /* It is a fatal error if an invalid handle was passed. */
-    if (tfm_spm_validate_conn_handle((struct tfm_conn_handle_t *)handle,
-                                     client_id) != IPC_SUCCESS) {
+    if (tfm_spm_validate_conn_handle(conn_handle, client_id) != IPC_SUCCESS) {
         tfm_core_panic();
     }
-    service = tfm_spm_get_service_by_handle((struct tfm_conn_handle_t *)handle);
+    service = tfm_spm_get_service_by_handle(conn_handle);
     if (!service) {
         /* FixMe: Need to implement one mechanism to resolve this failure. */
         tfm_core_panic();
     }
 
     /* It is a fatal error if the connection is currently handling a request. */
-    if (((struct tfm_conn_handle_t *)handle)->status ==
-                                                     TFM_HANDLE_STATUS_ACTIVE) {
+    if (conn_handle->status == TFM_HANDLE_STATUS_ACTIVE) {
         tfm_core_panic();
     }
 
@@ -155,8 +156,7 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle, int32_t type,
      * Return PSA_ERROR_PROGRAMMER_ERROR immediately for the connection
      * has been terminated by the RoT Service.
      */
-    if (((struct tfm_conn_handle_t *)handle)->status ==
-                                              TFM_HANDLE_STATUS_CONNECT_ERROR) {
+    if (conn_handle->status == TFM_HANDLE_STATUS_CONNECT_ERROR) {
         return PSA_ERROR_PROGRAMMER_ERROR;
     }
 
@@ -229,15 +229,14 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle, int32_t type,
      * FixMe: Need to check if the message is unrecognized by the RoT
      * Service or incorrectly formatted.
      */
-    msg = tfm_spm_get_msg_buffer_from_conn_handle(
-                                            (struct tfm_conn_handle_t *)handle);
+    msg = tfm_spm_get_msg_buffer_from_conn_handle(conn_handle);
     if (!msg) {
         /* FixMe: Need to implement one mechanism to resolve this failure. */
         tfm_core_panic();
     }
 
-    tfm_spm_fill_msg(msg, service, (struct tfm_conn_handle_t *)handle, type,
-                     client_id, invecs, in_num, outvecs, out_num, outptr);
+    tfm_spm_fill_msg(msg, service, conn_handle, type, client_id, invecs, in_num,
+                     outvecs, out_num, outptr);
 
     /*
      * Send message and wake up the SP who is waiting on message queue,
@@ -255,6 +254,7 @@ void tfm_spm_client_psa_close(psa_handle_t handle, bool ns_caller)
     struct tfm_spm_service_t *service;
     struct tfm_msg_body_t *msg;
     int32_t client_id;
+    struct tfm_conn_handle_t *conn_handle;
 
     /* It will have no effect if called with the NULL handle */
     if (handle == PSA_NULL_HANDLE) {
@@ -267,36 +267,35 @@ void tfm_spm_client_psa_close(psa_handle_t handle, bool ns_caller)
         client_id = tfm_spm_partition_get_running_partition_id();
     }
 
+    conn_handle =
+        (struct tfm_conn_handle_t *)tfm_spm_to_handle_instance(handle);
     /*
      * It is a fatal error if an invalid handle was provided that is not the
      * null handle.
      */
-    if (tfm_spm_validate_conn_handle((struct tfm_conn_handle_t *)handle,
-                                     client_id) != IPC_SUCCESS) {
+    if (tfm_spm_validate_conn_handle(conn_handle, client_id) != IPC_SUCCESS) {
         tfm_core_panic();
     }
-    service = tfm_spm_get_service_by_handle((struct tfm_conn_handle_t *)handle);
+    service = tfm_spm_get_service_by_handle(conn_handle);
     if (!service) {
         /* FixMe: Need to implement one mechanism to resolve this failure. */
         tfm_core_panic();
     }
 
-    msg = tfm_spm_get_msg_buffer_from_conn_handle(
-                                            (struct tfm_conn_handle_t *)handle);
+    msg = tfm_spm_get_msg_buffer_from_conn_handle(conn_handle);
     if (!msg) {
         /* FixMe: Need to implement one mechanism to resolve this failure. */
         tfm_core_panic();
     }
 
     /* It is a fatal error if the connection is currently handling a request. */
-    if (((struct tfm_conn_handle_t *)handle)->status ==
-                                                     TFM_HANDLE_STATUS_ACTIVE) {
+    if (conn_handle->status == TFM_HANDLE_STATUS_ACTIVE) {
         tfm_core_panic();
     }
 
     /* No input or output needed for close message */
-    tfm_spm_fill_msg(msg, service, (struct tfm_conn_handle_t *)handle,
-                     PSA_IPC_DISCONNECT, client_id, NULL, 0, NULL, 0, NULL);
+    tfm_spm_fill_msg(msg, service, conn_handle, PSA_IPC_DISCONNECT, client_id,
+                     NULL, 0, NULL, 0, NULL);
 
     /*
      * Send message and wake up the SP who is waiting on message queue,
