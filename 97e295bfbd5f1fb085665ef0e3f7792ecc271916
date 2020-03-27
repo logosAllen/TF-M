@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bae1e7de_07d2bc3f",
+        "filename": "app/main_ns.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-03-27T15:37:48Z",
+      "side": 1,
+      "message": "I would be happy to see them gone. The only reason I can see for keeping them is for debugging purposes.\nI have removed them.",
+      "parentUuid": "1023e9e3_d1a25ad6",
+      "range": {
+        "startLine": 207,
+        "startChar": 4,
+        "endLine": 207,
+        "endChar": 28
+      },
+      "revId": "97e295bfbd5f1fb085665ef0e3f7792ecc271916",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "213475d7_51057cc7",
         "filename": "interface/src/psa/psa_client.c",
         "patchSetId": 13
@@ -45,6 +69,30 @@
       "revId": "97e295bfbd5f1fb085665ef0e3f7792ecc271916",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b81e3b27_531cef43",
+        "filename": "interface/src/psa/psa_client.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-03-27T15:37:48Z",
+      "side": 1,
+      "message": "Added note in commit message",
+      "parentUuid": "213475d7_51057cc7",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 6
+      },
+      "revId": "97e295bfbd5f1fb085665ef0e3f7792ecc271916",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7911ea65_0a75c2a3",
+        "filename": "platform/ext/target/cypress/psoc64/spm_hal.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-03-27T15:37:48Z",
+      "side": 1,
+      "message": "Probably a mixup with the needed cast on line 247 below. Have removed this cast.",
+      "parentUuid": "ef08cf3e_816eba7d",
+      "range": {
+        "startLine": 243,
+        "startChar": 13,
+        "endLine": 243,
+        "endChar": 36
+      },
+      "revId": "97e295bfbd5f1fb085665ef0e3f7792ecc271916",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e496532d_48833bc7",
         "filename": "platform/ext/target/cypress/psoc64/target_cfg.c",
         "patchSetId": 13
@@ -91,6 +163,30 @@
       "revId": "97e295bfbd5f1fb085665ef0e3f7792ecc271916",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46d47960_a95581da",
+        "filename": "platform/ext/target/cypress/psoc64/target_cfg.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-03-27T15:37:48Z",
+      "side": 1,
+      "message": "Agree, cleaned that up.",
+      "parentUuid": "e496532d_48833bc7",
+      "range": {
+        "startLine": 1192,
+        "startChar": 4,
+        "endLine": 1192,
+        "endChar": 14
+      },
+      "revId": "97e295bfbd5f1fb085665ef0e3f7792ecc271916",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "879e160a_6770d679",
+        "filename": "secure_fw/services/initial_attestation/tfm_attestation_req_mngr.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-03-27T15:37:48Z",
+      "side": 1,
+      "message": "The warning is about the \"return ret\" not being reachable if TFM_PSA_API is defined. While fixing that I simplified the #ifdefs, which I believe made it clearer.",
+      "parentUuid": "6a2c6676_a3494000",
+      "range": {
+        "startLine": 198,
+        "startChar": 4,
+        "endLine": 198,
+        "endChar": 14
+      },
+      "revId": "97e295bfbd5f1fb085665ef0e3f7792ecc271916",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "924ee381_08aa9724",
         "filename": "test/test_services/tfm_core_test_2/tfm_ss_core_test_2.c",
         "patchSetId": 13
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "80e9cb97_1a29aad2",
+        "filename": "test/test_services/tfm_core_test_2/tfm_ss_core_test_2.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-03-27T15:37:48Z",
+      "side": 1,
+      "message": "Thanks for catching this.\nTurns out I had to revert this change and use a cast instead. The size of the enum and the data in the message didn\u0027t match, and it turned out to be hard to get right in the caller end.",
+      "parentUuid": "924ee381_08aa9724",
+      "range": {
+        "startLine": 418,
+        "startChar": 62,
+        "endLine": 418,
+        "endChar": 70
+      },
+      "revId": "97e295bfbd5f1fb085665ef0e3f7792ecc271916",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "828f38d4_5e59b80a",
         "filename": "test/test_services/tfm_core_test_2/tfm_ss_core_test_2.c",
         "patchSetId": 13
@@ -160,6 +304,30 @@
       "revId": "97e295bfbd5f1fb085665ef0e3f7792ecc271916",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d2a29d3_c021da45",
+        "filename": "test/test_services/tfm_core_test_2/tfm_ss_core_test_2.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-03-27T15:37:48Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "828f38d4_5e59b80a",
+      "range": {
+        "startLine": 442,
+        "startChar": 62,
+        "endLine": 442,
+        "endChar": 70
+      },
+      "revId": "97e295bfbd5f1fb085665ef0e3f7792ecc271916",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
