@@ -33,6 +33,7 @@
 #include "tfm_pools.h"
 #include "region_defs.h"
 #include "tfm_spm_services_api.h"
+#include "tfm_nspm.h"
 
 #include "secure_fw/services/tfm_service_list.inc"
 
@@ -51,6 +52,95 @@ void tfm_irq_handler(uint32_t partition_id, psa_signal_t signal,
                      IRQn_Type irq_line);
 
 #include "tfm_secure_irq_handlers_ipc.inc"
+
+/*********************** Connection handle conversion APIs *******************/
+
+/* Set a minimal value here for feature expansion. */
+#define CLIENT_HANDLE_VALUE_MIN        32
+
+#define CONVERSION_FACTOR_BITOFFSET    3
+#define CONVERSION_FACTOR_VALUE        (1 << CONVERSION_FACTOR_BITOFFSET)
+/* Set 32 as the maximum */
+#define CONVERSION_FACTOR_VALUE_MAX    0x20
+
+#if CONVERSION_FACTOR_VALUE > CONVERSION_FACTOR_VALUE_MAX
+#error "CONVERSION FACTOR OUT OF RANGE"
+#endif
+
+static uint32_t loop_index;
+
+/*
+ * A handle instance psa_handle_t allocated inside SPM is actually a memory
+ * address among the handle pool. Return this handle to the client directly
+ * exposes information of secure memory address. In this case, converting the
+ * handle into another value does not represent the memory address to avoid
+ * exposing secure memory directly to clients.
+ *
+ * This function converts the handle instance into another value by scaling the
+ * handle in pool offset, the converted value is named as a user handle.
+ *
+ * The formula:
+ *  user_handle = (handle_instance - POOL_START) * CONVERSION_FACTOR_VALUE +
+ *                CLIENT_HANDLE_VALUE_MIN + loop_index
+ * where:
+ *  CONVERSION_FACTOR_VALUE = 1 << CONVERSION_FACTOR_BITOFFSET, and should not
+ *  exceed CONVERSION_FACTOR_VALUE_MAX.
+ *
+ *  handle_instance in RANGE[POOL_START, POOL_END]
+ *  user_handle     in RANGE[CLIENT_HANDLE_VALUE_MIN, 0x3FFFFFFF]
+ *  loop_index      in RANGE[0, CONVERSION_FACTOR_VALUE - 1]
+ *
+ *  note:
+ *  loop_index is used to promise same handle instance is converted into
+ *  different user handles in short time.
+ */
+static psa_handle_t tfm_spm_to_user_handle(psa_handle_t handle_instance)
+{
+    psa_handle_t user_handle;
+
+    loop_index = (loop_index + 1) % CONVERSION_FACTOR_VALUE;
+    user_handle = (psa_handle_t)((((uintptr_t)handle_instance -
+                  (uintptr_t)conn_handle_pool) << CONVERSION_FACTOR_BITOFFSET) +
+                  CLIENT_HANDLE_VALUE_MIN + loop_index);
+
+    return user_handle;
+}
+
+/*
+ * This function converts a user handle into a corresponded handle instance.
+ * The converted value is validated before returning, an invalid handle instance
+ * is returned as PSA_NULL_HANDLE.
+ *
+ * The formula:
+ *  handle_instance = ((user_handle - CLIENT_HANDLE_VALUE_MIN) /
+ *                    CONVERSION_FACTOR_VALUE) + POOL_START
+ * where:
+ *  CONVERSION_FACTOR_VALUE = 1 << CONVERSION_FACTOR_BITOFFSET, and should not
+ *  exceed CONVERSION_FACTOR_VALUE_MAX.
+ *
+ *  handle_instance in RANGE[POOL_START, POOL_END]
+ *  user_handle     in RANGE[CLIENT_HANDLE_VALUE_MIN, 0x3FFFFFFF]
+ *  loop_index      in RANGE[0, CONVERSION_FACTOR_VALUE - 1]
+ */
+static psa_handle_t tfm_spm_to_handle_instance(psa_handle_t user_handle)
+{
+    psa_handle_t handle_instance;
+
+    if (user_handle == PSA_NULL_HANDLE) {
+        return PSA_NULL_HANDLE;
+    }
+
+    handle_instance = (psa_handle_t)((((uintptr_t)user_handle -
+                      CLIENT_HANDLE_VALUE_MIN) >> CONVERSION_FACTOR_BITOFFSET) +
+                      (uintptr_t)conn_handle_pool);
+
+    if (is_valid_chunk_data_in_pool(conn_handle_pool,
+                                    (uint8_t *)handle_instance) != true) {
+        return PSA_NULL_HANDLE;
+    }
+
+    return handle_instance;
+}
 
 /* Service handle management functions */
 psa_handle_t tfm_spm_create_conn_handle(struct tfm_spm_service_t *service,
@@ -797,10 +887,22 @@ psa_status_t tfm_spm_psa_call(uint32_t *args, bool ns_caller, uint32_t lr)
     uint32_t privileged;
     int32_t type;
     struct tfm_control_parameter_t ctrl_param;
+    int32_t stored_client_id;
+    uint32_t running_client_id;
 
     TFM_CORE_ASSERT(args != NULL);
-    handle = (psa_handle_t)args[0];
+    handle = tfm_spm_to_handle_instance((psa_handle_t)args[0]);
 
+    stored_client_id = ((struct tfm_conn_handle_t *)handle)->client_id;
+    if (ns_caller) {
+        running_client_id = tfm_nspm_get_current_client_id();
+    } else {
+        running_client_id = tfm_spm_partition_get_running_partition_id();
+    }
+
+    if (stored_client_id != running_client_id) {
+        tfm_core_panic();
+    }
     partition = tfm_spm_get_running_partition();
     if (!partition) {
         tfm_core_panic();
@@ -840,9 +942,21 @@ psa_status_t tfm_spm_psa_call(uint32_t *args, bool ns_caller, uint32_t lr)
 void tfm_spm_psa_close(uint32_t *args, bool ns_caller)
 {
     psa_handle_t handle;
+    int32_t stored_client_id;
+    uint32_t running_client_id;
 
     TFM_CORE_ASSERT(args != NULL);
-    handle = args[0];
+    handle = tfm_spm_to_handle_instance(args[0]);
+    stored_client_id = ((struct tfm_conn_handle_t *)handle)->client_id;
+    if (ns_caller) {
+        running_client_id = tfm_nspm_get_current_client_id();
+    } else {
+        running_client_id = tfm_spm_partition_get_running_partition_id();
+    }
+
+    if (stored_client_id != running_client_id) {
+        tfm_core_panic();
+    }
 
     tfm_spm_client_psa_close(handle, ns_caller);
 }
@@ -1268,7 +1382,7 @@ void tfm_spm_psa_reply(uint32_t *args)
          * input status.
          */
         if (status == PSA_SUCCESS) {
-            ret = msg->handle;
+            ret = tfm_spm_to_user_handle(msg->handle);
         } else if (status == PSA_ERROR_CONNECTION_REFUSED) {
             /* Refuse the client connection, indicating a permanent error. */
             tfm_spm_free_conn_handle(service, msg->handle);
