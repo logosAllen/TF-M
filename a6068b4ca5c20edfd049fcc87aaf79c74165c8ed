@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7444dd56_4456017f",
+        "filename": "docs/user_guides/services/tfm_its_integration_guide.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-03-27T07:37:41Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to render as a note. \n\nIt should be something similar to this:\n\n    ...\n    platform. The ITS regression tests reduce the life of the flash memory\n    as they write/erase multiple times in the memory.\n  \n    .. Note::\n      If this flag is manually disabled when running the regression tests,\n      then the storage flash area should also be erased before running the tests\n      to ensure they run successfully. The type of storage flash area is platform\n      specific (QSPI, eFlash, etc.) and it is described in corresponding\n      flash_layout.h\n\n(Please note the keyword \u0027.. Note::\u0027, the newline before the keyword, and that the text of the note is indented compared to the keyword)",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 16
+      },
+      "revId": "a6068b4ca5c20edfd049fcc87aaf79c74165c8ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
