@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "d4c9c288_21c735bf",
+        "filename": "docs/changelog.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-03-27T10:06:34Z",
+      "side": 1,
+      "message": "The platform limitation as I had in mind goes something along these lines, These are hardware limitations/bugs for which there is no easy software fix.\n\nThe below known issues are TF-M specific or other software components in which needs investigation from a software POV and might have a software resolution. I agree some of the known issues are grey areas like the eflash issue which could either be a hardware problem or a driver issue. \n\nIt might be good to separate the known hardware problems from other software issues and hence the separation. But I have no strong opinion and we could merge everything under known issues.",
+      "parentUuid": "84ce6ce7_ead7bdcf",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 12
+      },
+      "revId": "8ff1c0a671830527222158aec723711a0ce04daf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "af64df48_89c5019b",
         "filename": "docs/changelog.rst",
         "patchSetId": 5
