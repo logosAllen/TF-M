@@ -283,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "5abc3e39_c5a7a318",
+        "filename": "docs/index.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-03-27T10:44:17Z",
+      "side": 1,
+      "message": "oops, good find",
+      "parentUuid": "231dcd0d_ad0b97b9",
+      "range": {
+        "startLine": 21,
+        "startChar": 9,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "8ff1c0a671830527222158aec723711a0ce04daf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "805bbd72_4fdbd899",
         "filename": "docs/readme.rst",
         "patchSetId": 5
@@ -294,6 +318,30 @@
       "writtenOn": "2020-03-27T09:57:49Z",
       "side": 1,
       "message": "I would get rid of that section all-together and use the referencing feature in the version table bellow i.e:\n\n:ref:`docs/change-log:Version 1.0`",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 2
+      },
+      "revId": "8ff1c0a671830527222158aec723711a0ce04daf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42da4194_b4119040",
+        "filename": "docs/readme.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-03-27T10:44:17Z",
+      "side": 1,
+      "message": "Ah, I see, though it is important to be captured more centrally as the previous \"feature\" list of TF-M is now moved to release notes. So this needs to be kept central in read-me to help divert more attention.\n\nThe release notes will be a running log of the past releases, and each releasenote is a diff on the previous one. So pointing to a specific header in the release note is also not accurate.",
+      "parentUuid": "805bbd72_4fdbd899",
       "range": {
         "startLine": 38,
         "startChar": 0,
@@ -326,6 +374,30 @@
       "revId": "8ff1c0a671830527222158aec723711a0ce04daf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b221417f_c58060ec",
+        "filename": "docs/readme.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-03-27T10:44:17Z",
+      "side": 1,
+      "message": "Done, that\u0027s the last one I think.",
+      "parentUuid": "4a6897e2_5e7f25ce",
+      "range": {
+        "startLine": 40,
+        "startChar": 43,
+        "endLine": 40,
+        "endChar": 53
+      },
+      "revId": "8ff1c0a671830527222158aec723711a0ce04daf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
