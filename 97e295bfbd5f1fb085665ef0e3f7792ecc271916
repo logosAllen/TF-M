@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "7fe7d382_53c63d7d",
+        "filename": "interface/src/psa/psa_client.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-03-30T09:26:34Z",
+      "side": 1,
+      "message": "Disabled the warning in CommonConfig.cmake instead to avoid cluttering up the source.",
+      "parentUuid": "b81e3b27_531cef43",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 6
+      },
+      "revId": "97e295bfbd5f1fb085665ef0e3f7792ecc271916",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef08cf3e_816eba7d",
         "filename": "platform/ext/target/cypress/psoc64/spm_hal.c",
         "patchSetId": 13
