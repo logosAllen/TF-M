@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d783be9_40293653",
+        "filename": "tools/iat-verifier/iatverifier/util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000187
+      },
+      "writtenOn": "2020-03-30T09:40:39Z",
+      "side": 1,
+      "message": "You can use https://docs.python.org/3/library/base64.html#base64.b16encode instead of doing this byte-by-byte",
+      "revId": "56d8c3c8a3cc401fb71f393f29015531939ab23e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
