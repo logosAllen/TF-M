@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec6ce93c_dad246b2",
+        "filename": "platform/ext/target/cypress/psoc64/nv_counters.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-03-30T02:11:36Z",
+      "side": 1,
+      "message": "Not sure if 80-char is critical to Cypress coding sytle.",
+      "range": {
+        "startLine": 102,
+        "startChar": 80,
+        "endLine": 102,
+        "endChar": 81
+      },
+      "revId": "d18d27ae780be14e429c2ce58860663bb2ecad9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10b1fd79_5ca746b9",
+        "filename": "platform/ext/target/cypress/psoc64/nv_counters.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-03-30T02:11:36Z",
+      "side": 1,
+      "message": "Indentation mismatch.",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 1
+      },
+      "revId": "d18d27ae780be14e429c2ce58860663bb2ecad9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b37d921c_d8d0d974",
+        "filename": "platform/ext/target/cypress/psoc64/nv_counters.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-03-30T02:11:36Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 1
+      },
+      "revId": "d18d27ae780be14e429c2ce58860663bb2ecad9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
