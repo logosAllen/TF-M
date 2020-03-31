@@ -416,6 +416,11 @@ Compile time switches:
     ``LOG_LEVEL_INFO`` by default. In case of different kinds of ``Release``
     builds its value is set to ``LOG_LEVEL_OFF`` (any other value will be
     overridden).
+- MCUBOOT_ENCRYPT_RSA:
+    - **ON:** Enable encrypted image support when upgrading.
+
+    Any other value is ignored, and results in encryption support being
+    disabled.
 
 Image versioning
 ================

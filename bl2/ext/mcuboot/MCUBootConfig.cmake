@@ -37,6 +37,11 @@ if (BL2)
 				" Your choice was overriden (MCUBOOT_HW_KEY=Off).")
 		endif()
 		set(MCUBOOT_HW_KEY Off)
+
+		if(MCUBOOT_ENCRYPT_RSA STREQUAL "ON")
+			set(MCUBOOT_ENC_IMAGES On)
+			set(MCUBOOT_ENCRYPT_RSA On)
+		endif()
 	endif()
 
 	set(MCUBOOT_LOG_LEVEL "LOG_LEVEL_INFO" CACHE STRING "Configure the level of logging in MCUBoot.")
