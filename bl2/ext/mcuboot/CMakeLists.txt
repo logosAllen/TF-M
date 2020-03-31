@@ -104,12 +104,19 @@ else()
 			"${MCUBOOT_DIR}/bootutil/src/swap_scratch.c"
 			"${MCUBOOT_DIR}/bootutil/src/swap_move.c"
 			"${MCUBOOT_DIR}/bootutil/src/swap_misc.c"
+			"${MCUBOOT_DIR}/bootutil/src/encrypted.c"
 	)
 endif()
 
 #Define location of Mbed Crypto source, build, and installation directory.
 set(MBEDTLS_CONFIG_FILE "config-rsa.h")
-set(MBEDTLS_CONFIG_PATH "${TFM_ROOT_DIR}/bl2/ext/mcuboot/include")
+
+if (MCUBOOT_REPO STREQUAL "TF-M")
+	set(MBEDTLS_CONFIG_PATH "${TFM_ROOT_DIR}/bl2/ext/mcuboot/include")
+else()
+	set(MBEDTLS_CONFIG_PATH "${TFM_ROOT_DIR}/../mcuboot/boot/zephyr/include")
+endif()
+
 get_filename_component(MBEDCRYPTO_SOURCE_DIR "${TFM_ROOT_DIR}/../mbed-crypto" ABSOLUTE)
 if(NOT EXISTS ${MBEDCRYPTO_SOURCE_DIR})
     message(FATAL_ERROR "Missing mbed-crypto. Please clone the mbed-crypto repo to directory \"${MBEDCRYPTO_SOURCE_DIR}\".")
@@ -123,6 +130,24 @@ if (CRYPTO_HW_ACCELERATOR OR CRYPTO_HW_ACCELERATOR_OTP_STATE STREQUAL "PROVISION
 	endif()
 	include(${CRYPTO_HW_ACCELERATOR_CMAKE_BUILD})
 endif()
+
+if(MCUBOOT_SIGNATURE_TYPE STREQUAL "RSA-3072")
+	if (MCUBOOT_REPO STREQUAL "TF-M")
+		set(MCUBOOT_MBEDCRYPTO_SIGNATURE " -DMCUBOOT_SIGN_RSA_LEN=3072")
+	else()
+		set(MCUBOOT_MBEDCRYPTO_SIGNATURE "-DCONFIG_BOOT_SIGNATURE_TYPE_RSA_LEN=3072")
+	endif()
+elseif(MCUBOOT_SIGNATURE_TYPE STREQUAL "RSA-2048")
+	if (MCUBOOT_REPO STREQUAL "TF-M")
+		set(MCUBOOT_MBEDCRYPTO_SIGNATURE " -DMCUBOOT_SIGN_RSA_LEN=2048")
+	else()
+		set(MCUBOOT_MBEDCRYPTO_SIGNATURE "-DCONFIG_BOOT_SIGNATURE_TYPE_RSA_LEN=2048")
+	endif()
+else()
+	set(MCUBOOT_MBEDCRYPTO_SIGNATURE "")
+endif()
+
+string(APPEND MBEDCRYPTO_C_FLAGS_BL2 " ${MCUBOOT_MBEDCRYPTO_SIGNATURE} -I${MBEDTLS_CONFIG_PATH}")
 
 #Build Mbed Crypto as external project.
 #This ensures Mbed Crypto is built with exactly defined settings.
@@ -139,6 +164,7 @@ embedded_target_include_directories(TARGET ${PROJECT_NAME} PATH ${TFM_ROOT_DIR}/
 embedded_target_include_directories(TARGET ${PROJECT_NAME} PATH ${MCUBOOT_DIR}/bootutil/include ABSOLUTE APPEND)
 embedded_target_include_directories(TARGET ${PROJECT_NAME} PATH ${MBEDCRYPTO_INSTALL_DIR}/include ABSOLUTE APPEND)
 embedded_target_include_directories(TARGET ${PROJECT_NAME} PATH ${CMAKE_CURRENT_BINARY_DIR} ABSOLUTE APPEND)
+embedded_target_include_directories(TARGET ${PROJECT_NAME} PATH ${MCUBOOT_DIR}/zephyr/include ABSOLUTE APPEND)
 
 #Define linker file
 if(NOT DEFINED BL2_LINKER_CONFIG)
