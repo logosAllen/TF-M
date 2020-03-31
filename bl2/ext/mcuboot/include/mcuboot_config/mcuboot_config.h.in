@@ -49,6 +49,9 @@ extern "C" {
 #cmakedefine MCUBOOT_HW_KEY
 #cmakedefine MCUBOOT_USE_UPSTREAM
 
+#cmakedefine MCUBOOT_ENC_IMAGES
+#cmakedefine MCUBOOT_ENCRYPT_RSA
+
 /*
  * Cryptographic settings
  */
