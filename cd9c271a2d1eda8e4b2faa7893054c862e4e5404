@@ -332,6 +332,30 @@
       "revId": "cd9c271a2d1eda8e4b2faa7893054c862e4e5404",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50cdd1f3_d848855d",
+        "filename": "platform/ext/target/mps2/an521/armclang/startup_cmsdk_mps2_an521_ns.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-03-31T08:07:26Z",
+      "side": 1,
+      "message": "The limit register can only be accessed in privileged mode. So to set the register in C code, we need to raise to privileged more firstly in C code. To achieve this, we need to add a SVC number to raise to privileged mode. But the file tfm_nspm_svc_handler.c is currently dedicated to the ns client service and the build system only include the file when the macro TFM_NS_CLIENT_IDENTIFICATION is set \"ON\".\nAbove all, to configure the limit register in C code takes much effort. So I prefer keeping the setting in RESET_HANDLER.",
+      "parentUuid": "bb521606_82be159f",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 55
+      },
+      "revId": "cd9c271a2d1eda8e4b2faa7893054c862e4e5404",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
