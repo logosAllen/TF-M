@@ -414,8 +414,8 @@ static enum tfm_status_e tfm_start_partition(
 }
 
 static enum tfm_status_e tfm_start_partition_for_irq_handling(
-                                                uint32_t excReturn,
-                                                struct tfm_state_context_t *svc_ctx)
+                                            uint32_t excReturn,
+                                            struct tfm_state_context_t *svc_ctx)
 {
     uint32_t handler_partition_id = svc_ctx->r0;
     sfn_t unpriv_handler = (sfn_t)svc_ctx->r1;
@@ -619,12 +619,12 @@ static enum tfm_status_e tfm_core_check_sfn_req_rules(
     return TFM_SUCCESS;
 }
 
-void tfm_secure_api_init_done(void)
+void tfm_spm_secure_api_init_done(void)
 {
     tfm_secure_api_initializing = 0;
 }
 
-enum tfm_status_e tfm_core_sfn_request_handler(
+enum tfm_status_e tfm_spm_sfn_request_handler(
                              struct tfm_sfn_req_s *desc_ptr, uint32_t excReturn)
 {
     enum tfm_status_e res;
@@ -669,7 +669,7 @@ enum tfm_status_e tfm_core_sfn_request_handler(
     return res;
 }
 
-int32_t tfm_core_sfn_request_thread_mode(struct tfm_sfn_req_s *desc_ptr)
+int32_t tfm_spm_sfn_request_thread_mode(struct tfm_sfn_req_s *desc_ptr)
 {
     enum tfm_status_e res;
     int32_t *args;
@@ -682,7 +682,7 @@ int32_t tfm_core_sfn_request_thread_mode(struct tfm_sfn_req_s *desc_ptr)
     }
 
     /* No excReturn value is needed as no exception handling is used */
-    res = tfm_core_sfn_request_handler(desc_ptr, 0);
+    res = tfm_spm_sfn_request_handler(desc_ptr, 0);
 
     if (res != TFM_SUCCESS) {
         tfm_secure_api_error_handler();
@@ -707,7 +707,7 @@ int32_t tfm_core_sfn_request_thread_mode(struct tfm_sfn_req_s *desc_ptr)
     return (int32_t)res;
 }
 
-void tfm_core_validate_secure_caller_handler(uint32_t *svc_args)
+void tfm_spm_validate_secure_caller_handler(uint32_t *svc_args)
 {
 
     enum tfm_status_e res = TFM_ERROR_GENERIC;
@@ -739,7 +739,7 @@ void tfm_core_validate_secure_caller_handler(uint32_t *svc_args)
     svc_args[0] = (uint32_t)res;
 }
 
-int32_t tfm_core_check_buffer_access(uint32_t  partition_idx,
+int32_t tfm_spm_check_buffer_access(uint32_t  partition_idx,
                                      void     *start_addr,
                                      size_t    len,
                                      uint32_t  alignment)
@@ -772,7 +772,7 @@ int32_t tfm_core_check_buffer_access(uint32_t  partition_idx,
     return 0;
 }
 
-void tfm_core_get_caller_client_id_handler(uint32_t *svc_args)
+void tfm_spm_get_caller_client_id_handler(uint32_t *svc_args)
 {
     uintptr_t result_ptr_value = svc_args[0];
     uint32_t running_partition_idx =
@@ -798,10 +798,10 @@ void tfm_core_get_caller_client_id_handler(uint32_t *svc_args)
     /* Make sure that the output pointer points to a memory area that is owned
      * by the partition
      */
-    res = tfm_core_check_buffer_access(running_partition_idx,
-                                       (void *)result_ptr_value,
-                                       sizeof(curr_part_data->caller_client_id),
-                                       2);
+    res = tfm_spm_check_buffer_access(running_partition_idx,
+                                      (void *)result_ptr_value,
+                                      sizeof(curr_part_data->caller_client_id),
+                                      2);
     if (!res) {
         /* Not in accessible range, return error */
         svc_args[0] = (uint32_t)TFM_ERROR_INVALID_PARAMETER;
@@ -814,7 +814,7 @@ void tfm_core_get_caller_client_id_handler(uint32_t *svc_args)
     svc_args[0] = (uint32_t)TFM_SUCCESS;
 }
 
-void tfm_core_memory_permission_check_handler(uint32_t *svc_args)
+void tfm_spm_memory_permission_check_handler(uint32_t *svc_args)
 {
     void *ptr = (void *)svc_args[0];
     uint32_t size = svc_args[1];
@@ -893,7 +893,7 @@ void tfm_core_memory_permission_check_handler(uint32_t *svc_args)
 }
 
 /* This SVC handler is called if veneer is running in thread mode */
-uint32_t tfm_core_partition_request_svc_handler(
+uint32_t tfm_spm_partition_request_svc_handler(
         const struct tfm_state_context_t *svc_ctx, uint32_t excReturn)
 {
     struct tfm_sfn_req_s *desc_ptr;
@@ -910,7 +910,7 @@ uint32_t tfm_core_partition_request_svc_handler(
 
     desc_ptr = (struct tfm_sfn_req_s *)svc_ctx->r0;
 
-    if (tfm_core_sfn_request_handler(desc_ptr, excReturn) != TFM_SUCCESS) {
+    if (tfm_spm_sfn_request_handler(desc_ptr, excReturn) != TFM_SUCCESS) {
         tfm_secure_api_error_handler();
     }
 
@@ -920,7 +920,7 @@ uint32_t tfm_core_partition_request_svc_handler(
 /* This SVC handler is called, if a thread mode execution environment is to
  * be set up, to run an unprivileged IRQ handler
  */
-uint32_t tfm_core_depriv_req_handler(uint32_t *svc_args, uint32_t excReturn)
+uint32_t tfm_spm_depriv_req_handler(uint32_t *svc_args, uint32_t excReturn)
 {
     struct tfm_state_context_t *svc_ctx = (struct tfm_state_context_t *)svc_args;
 
@@ -947,7 +947,7 @@ uint32_t tfm_core_depriv_req_handler(uint32_t *svc_args, uint32_t excReturn)
 }
 
 /* This SVC handler is called when sfn returns */
-uint32_t tfm_core_partition_return_handler(uint32_t lr)
+uint32_t tfm_spm_partition_return_handler(uint32_t lr)
 {
     enum tfm_status_e res;
 
@@ -974,7 +974,7 @@ uint32_t tfm_core_partition_return_handler(uint32_t lr)
 /* This SVC handler is called if a deprivileged IRQ handler was executed, and
  * the execution environment is to be set back for the privileged handler mode
  */
-uint32_t tfm_core_depriv_return_handler(uint32_t *irq_svc_args, uint32_t lr)
+uint32_t tfm_spm_depriv_return_handler(uint32_t *irq_svc_args, uint32_t lr)
 {
     struct tfm_state_context_t *irq_svc_ctx =
                                          (struct tfm_state_context_t *)irq_svc_args;
@@ -1028,13 +1028,7 @@ static int32_t get_irq_line_for_signal(int32_t partition_id,
     return -1;
 }
 
-/* FIXME: tfm_core_psa_eoi, tfm_core_enable_irq_handler and
- * tfm_core_disable_irq_handler function has an implementation in
- * tfm_svcalls.c for the IPC model.
- * The two implementations should be merged as part of restructuring common code
- * among library and IPC model.
- */
-void tfm_core_enable_irq_handler(uint32_t *svc_args)
+void tfm_spm_enable_irq_handler(uint32_t *svc_args)
 {
     struct tfm_state_context_t *svc_ctx = (struct tfm_state_context_t *)svc_args;
     psa_signal_t irq_signal = svc_ctx->r0;
@@ -1060,7 +1054,7 @@ void tfm_core_enable_irq_handler(uint32_t *svc_args)
     tfm_spm_hal_enable_irq(irq_line);
 }
 
-void tfm_core_disable_irq_handler(uint32_t *svc_args)
+void tfm_spm_disable_irq_handler(uint32_t *svc_args)
 {
     struct tfm_state_context_t *svc_ctx = (struct tfm_state_context_t *)svc_args;
     psa_signal_t irq_signal = svc_ctx->r0;
@@ -1086,7 +1080,7 @@ void tfm_core_disable_irq_handler(uint32_t *svc_args)
     tfm_spm_hal_disable_irq(irq_line);
 }
 
-void tfm_core_psa_wait(uint32_t *svc_args)
+void tfm_spm_psa_wait(uint32_t *svc_args)
 {
     /* Look for partition that is ready for run */
     struct tfm_state_context_t *svc_ctx = (struct tfm_state_context_t *)svc_args;
@@ -1116,7 +1110,7 @@ void tfm_core_psa_wait(uint32_t *svc_args)
     svc_ctx->r0 = curr_part_data->signal_mask;
 }
 
-void tfm_core_psa_eoi(uint32_t *svc_args)
+void tfm_spm_psa_eoi(uint32_t *svc_args)
 {
     struct tfm_state_context_t *svc_ctx = (struct tfm_state_context_t *)svc_args;
     psa_signal_t irq_signal =  svc_ctx->r0;
@@ -1208,7 +1202,7 @@ enum spm_err_t tfm_spm_partition_init(void)
         }
     }
 
-    tfm_secure_api_init_done();
+    tfm_spm_secure_api_init_done();
 
     if (fail_cnt == 0) {
         return SPM_ERR_OK;
