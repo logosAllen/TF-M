@@ -30,6 +30,7 @@ set (LIBSPRT_C_SRC
     "${LIBSPRT_DIR}/tfm_libsprt_c_memmove.c"
     "${LIBSPRT_DIR}/tfm_libsprt_c_memcmp.c"
     "${LIBSPRT_DIR}/service_api.c"
+    "${LIBSPRT_DIR}/tfm_libsprt_c_heap.c"
     "${LIBSPRT_DIR}/sprt_partition_metadata_indicator.c"
     "${TFM_ROOT_DIR}/interface/src/log/tfm_log_raw.c")
 
