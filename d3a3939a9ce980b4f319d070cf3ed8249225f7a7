@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e22d44b2_e414db90",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-04-01T05:36:24Z",
+      "side": 1,
+      "message": "Just say that should be ok: Refine TF-M Core.",
+      "range": {
+        "startLine": 7,
+        "startChar": 6,
+        "endLine": 7,
+        "endChar": 45
+      },
+      "revId": "d3a3939a9ce980b4f319d070cf3ed8249225f7a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cdd7e58_de6f8505",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-04-01T05:36:24Z",
+      "side": 1,
+      "message": "Remove un-used included header from tfm_core.c and sort them in order.",
+      "range": {
+        "startLine": 9,
+        "startChar": 2,
+        "endLine": 9,
+        "endChar": 53
+      },
+      "revId": "d3a3939a9ce980b4f319d070cf3ed8249225f7a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94d0b19a_465178df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-04-01T05:36:24Z",
+      "side": 1,
+      "message": "Move \u0027tfm_core_spm_request_handler\u0027 to spm module and rename it to \u0027tfm_spm_request_handler\u0027 since it is an SPM function.",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 40
+      },
+      "revId": "d3a3939a9ce980b4f319d070cf3ed8249225f7a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd72c731_71b85ed6",
+        "filename": "secure_fw/core/include/tfm_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-04-01T05:36:24Z",
+      "side": 1,
+      "message": "As I understand, most of the functions in this file are only used by the library model. Please check them.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 27
+      },
+      "revId": "d3a3939a9ce980b4f319d070cf3ed8249225f7a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2219b9a7_deae52f7",
+        "filename": "secure_fw/core/tfm_spm_services.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-04-01T05:36:24Z",
+      "side": 1,
+      "message": "If this file is only used by the library model, we can decide if to build it in cmake configure file.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "d3a3939a9ce980b4f319d070cf3ed8249225f7a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
