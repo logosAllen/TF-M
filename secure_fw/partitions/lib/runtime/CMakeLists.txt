@@ -21,6 +21,7 @@ target_sources(tfm_sprt
         ./crt_memmove.c
         ./crt_strnlen.c
         ./service_api.c
+        ./tfm_libsprt_c_heap.c
         ${CMAKE_SOURCE_DIR}/secure_fw/shared/crt_memcpy.c
         ${CMAKE_SOURCE_DIR}/secure_fw/shared/crt_memset.c
         $<$<BOOL:${CONFIG_TFM_PARTITION_META}>:./sprt_partition_metadata_indicator.c>
