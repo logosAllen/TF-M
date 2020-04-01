@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e4b5410_e4777f20",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-04-01T03:34:46Z",
+      "side": 1,
+      "message": "YOu can create a patch to rename spm_api_XXX.c to spm_XXX.c. Use one patch to do it for ipc and library.",
+      "range": {
+        "startLine": 10,
+        "startChar": 39,
+        "endLine": 10,
+        "endChar": 55
+      },
+      "revId": "580967218ba303c90a6c63eff93d9d9ee3bb72c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de3147fe_b26a8192",
+        "filename": "secure_fw/spm/spm_func.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-04-01T03:34:46Z",
+      "side": 1,
+      "message": "Change the module name from \"core\" to \"spm\".",
+      "range": {
+        "startLine": 1119,
+        "startChar": 9,
+        "endLine": 1119,
+        "endChar": 13
+      },
+      "revId": "580967218ba303c90a6c63eff93d9d9ee3bb72c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
