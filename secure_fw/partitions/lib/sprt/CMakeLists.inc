@@ -32,6 +32,7 @@ set (LIBSPRT_C_SRC
     "${LIBSPRT_DIR}/tfm_libsprt.c"
     "${LIBSPRT_DIR}/sprt_partition_metadata_indicator.c"
     "${LIBSPRT_DIR}/service_api.c"
+    "${LIBSPRT_DIR}/tfm_libsprt_c_heap.c"
     "${TFM_ROOT_DIR}/interface/src/log/tfm_log_raw.c")
 
 if (TFM_PSA_API)
