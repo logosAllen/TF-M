@@ -49,6 +49,52 @@
     },
     {
       "key": {
+        "uuid": "f0e1b96e_fe2b8312",
+        "filename": "platform/ext/common/tfm_platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-04-01T07:23:19Z",
+      "side": 1,
+      "message": "I do not think it is a good idea to do it now, I mean to put this patch in the front of patch sets. There are still many confusing functions name. We should make them all clear and then do this patch.",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 25
+      },
+      "revId": "a427ee1a4a048c49ab714cfea19bc10428b6bcbb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "890acc80_d5627b08",
+        "filename": "platform/ext/common/tfm_platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-04-01T07:23:19Z",
+      "side": 1,
+      "message": "This function can be put int tfm_core.c, we should validate the boot data first and then do other init.",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 31
+      },
+      "revId": "a427ee1a4a048c49ab714cfea19bc10428b6bcbb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5157b091_fdfc376f",
         "filename": "platform/ext/common/tfm_platform.c",
         "patchSetId": 1
@@ -89,6 +135,29 @@
         "startChar": 4,
         "endLine": 85,
         "endChar": 21
+      },
+      "revId": "a427ee1a4a048c49ab714cfea19bc10428b6bcbb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdb52e87_4c2308cd",
+        "filename": "platform/ext/common/tfm_platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-04-01T07:23:19Z",
+      "side": 1,
+      "message": "These data belong to tf-m core, we should not use them in the platform directly.",
+      "range": {
+        "startLine": 97,
+        "startChar": 42,
+        "endLine": 97,
+        "endChar": 62
       },
       "revId": "a427ee1a4a048c49ab714cfea19bc10428b6bcbb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
