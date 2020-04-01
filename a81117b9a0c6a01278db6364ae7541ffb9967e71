@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b61f0dce_281eed2f",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-01T13:36:11Z",
+      "side": 1,
+      "message": "Should not the same APPEND keyword added to embedded_set_target_link_flags? I know that unrelated to the change, but might has the same issue there.",
+      "range": {
+        "startLine": 118,
+        "startChar": 61,
+        "endLine": 118,
+        "endChar": 67
+      },
+      "revId": "a81117b9a0c6a01278db6364ae7541ffb9967e71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a8bf52f_e9a5158b",
+        "filename": "app/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-01T13:36:11Z",
+      "side": 1,
+      "message": "Where are these macros used? As I understood some code use the __ARM_FEATURE_CMSE macro to distinguish between S and NS code. Cannot be the these macros removed and rely only on __ARM_FEATURE_CMSE?",
+      "range": {
+        "startLine": 201,
+        "startChar": 42,
+        "endLine": 201,
+        "endChar": 77
+      },
+      "revId": "a81117b9a0c6a01278db6364ae7541ffb9967e71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a82d4042_888df13e",
+        "filename": "cmake/Common/CompilerArmClangCommon.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-01T13:36:11Z",
+      "side": 1,
+      "message": "Is this change related to the removal of -mcmse?",
+      "range": {
+        "startLine": 87,
+        "startChar": 65,
+        "endLine": 87,
+        "endChar": 71
+      },
+      "revId": "a81117b9a0c6a01278db6364ae7541ffb9967e71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c22cb0e_f8ea2604",
+        "filename": "secure_fw/services/initial_attestation/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-01T13:36:11Z",
+      "side": 1,
+      "message": "Sorry, also unrelated: id service behaves differently depending on isolation level. Could we remove these from service targets?",
+      "range": {
+        "startLine": 42,
+        "startChar": 84,
+        "endLine": 42,
+        "endChar": 102
+      },
+      "revId": "a81117b9a0c6a01278db6364ae7541ffb9967e71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48bf5e17_1f9b703a",
+        "filename": "secure_fw/services/initial_attestation/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-01T13:36:11Z",
+      "side": 1,
+      "message": "I know that unrelated: But do you know why this set in case of some targets but not for others?",
+      "range": {
+        "startLine": 42,
+        "startChar": 73,
+        "endLine": 42,
+        "endChar": 83
+      },
+      "revId": "a81117b9a0c6a01278db6364ae7541ffb9967e71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
