@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "7230d2cf_70c990cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-02T16:02:39Z",
+      "side": 1,
+      "message": "Might simpler:\nPlatform: Add support for stm32l5xx",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e846a73_a439e493",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-02T16:02:39Z",
+      "side": 1,
+      "message": "Could you give come more details:\n- Which boards/compilers/build_configs are supported\n- Might list platform limitations if there is any.\n- etc. what you think is useful info at first glance",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 0
+      },
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8875b136_e9a2d46e",
         "filename": "platform/ext/target/stm/stm32l5xx/Device/Source/gcc/startup_stm32l552xx_bl2.S",
         "patchSetId": 2
@@ -179,6 +225,121 @@
     },
     {
       "key": {
+        "uuid": "8f286552_5a63deb2",
+        "filename": "platform/ext/target/stm/stm32l5xx/nucleo_l552ze_q.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-02T16:02:39Z",
+      "side": 1,
+      "message": "Currently the ConfigRegression* build configs set *_RAM_FS to true. So if you are not disabling them on platform level then SST and ITS will use RAM instead of real flash to store assets. Is it the intention?\n\nComments in this file are applicable to the other board cmake file as well.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 20
+      },
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e32077a_9dc78614",
+        "filename": "platform/ext/target/stm/stm32l5xx/nucleo_l552ze_q.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-02T16:02:39Z",
+      "side": 1,
+      "message": "This can be deleted this, this comes from top-level MCUBootConfig.cmake",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 27
+      },
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaccd913_1256a681",
+        "filename": "platform/ext/target/stm/stm32l5xx/nucleo_l552ze_q.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-02T16:02:39Z",
+      "side": 1,
+      "message": "minor thing. I suggest not use space in \"set (...\"",
+      "range": {
+        "startLine": 29,
+        "startChar": 7,
+        "endLine": 29,
+        "endChar": 8
+      },
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c8db2c1_82841fbd",
+        "filename": "platform/ext/target/stm/stm32l5xx/nucleo_l552ze_q.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-02T16:02:39Z",
+      "side": 1,
+      "message": "why this is needed?",
+      "range": {
+        "startLine": 40,
+        "startChar": 88,
+        "endLine": 40,
+        "endChar": 107
+      },
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "948996e8_0d48ea10",
+        "filename": "platform/ext/target/stm/stm32l5xx/nucleo_l552ze_q.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-02T16:02:39Z",
+      "side": 1,
+      "message": "Do you planning to address it later?",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 33
+      },
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d7490bb_ca182dfb",
         "filename": "platform/ext/target/stm/stm32l5xx/nucleo_l552ze_q.cmake",
         "patchSetId": 2
@@ -202,6 +363,98 @@
     },
     {
       "key": {
+        "uuid": "44c30649_5412fe21",
+        "filename": "platform/ext/target/stm/stm32l5xx/nucleo_l552ze_q.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-02T16:02:39Z",
+      "side": 1,
+      "message": "same check is present in line 117. migth merge them?",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 43
+      },
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abdff1f7_3910550c",
+        "filename": "platform/ext/target/stm/stm32l5xx/nucleo_l552ze_q.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-02T16:02:39Z",
+      "side": 1,
+      "message": "this code is not intended to use in production. Is NV counters available on ST boards? Did you have port for it?",
+      "range": {
+        "startLine": 129,
+        "startChar": 42,
+        "endLine": 129,
+        "endChar": 72
+      },
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9076577b_59dd948a",
+        "filename": "platform/ext/target/stm/stm32l5xx/nucleo_l552ze_q.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-02T16:02:39Z",
+      "side": 1,
+      "message": "overriden",
+      "range": {
+        "startLine": 137,
+        "startChar": 92,
+        "endLine": 137,
+        "endChar": 100
+      },
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca072567_ee5f62cf",
+        "filename": "platform/ext/target/stm/stm32l5xx/nucleo_l552ze_q.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-02T16:02:39Z",
+      "side": 1,
+      "message": "this seems to contradict with the code.  should not be like: OVERWRITE_ONLY upgrade strategy is preferred...",
+      "range": {
+        "startLine": 147,
+        "startChar": 18,
+        "endLine": 147,
+        "endChar": 30
+      },
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "752b5734_c2c46939",
         "filename": "platform/ext/target/stm/stm32l5xx/readme.rst",
         "patchSetId": 2
@@ -213,6 +466,92 @@
       "writtenOn": "2020-04-01T19:41:45Z",
       "side": 1,
       "message": "Please add Copyright notice",
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40d4743a_c5d17807",
+        "filename": "platform/ext/target/stm/stm32l5xx/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-02T16:02:39Z",
+      "side": 1,
+      "message": "its a bit too long, looks strange in the rendered documentation",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 49
+      },
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80e692b8_6e2fd715",
+        "filename": "platform/ext/target/stm/stm32l5xx/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-02T16:02:39Z",
+      "side": 1,
+      "message": "Could you add a link to external documentation of the supported boards?",
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5270e147_4c826cde",
+        "filename": "platform/ext/target/stm/stm32l5xx/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-02T16:02:39Z",
+      "side": 1,
+      "message": "might better to also include in docs/user_guides/tfm_sw_requirement.rst",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 97
+      },
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c456da4_d6df38d8",
+        "filename": "platform/ext/target/stm/stm32l5xx/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-02T16:02:39Z",
+      "side": 1,
+      "message": "this is a bit misleading to me, indicating that without cmake I can build the code for STM boards.",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 13
+      },
       "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -298,6 +637,29 @@
         "startChar": 0,
         "endLine": 91,
         "endChar": 1
+      },
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a87deeda_9821adb7",
+        "filename": "platform/ext/target/stm/stm32l5xx/stm32l5xx.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-02T16:02:39Z",
+      "side": 1,
+      "message": "might remove if not needed anymore",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 64
       },
       "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
