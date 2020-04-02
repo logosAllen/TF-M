@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "23ef100e_e2ed7bbe",
+        "filename": "app/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-02T14:42:33Z",
+      "side": 1,
+      "message": "Hmm, It seems that this problem is already mentioned in the issue that this change addresses: https://developer.trustedfirmware.org/T304\n\nEither way, I still think that the __DOMAIN_NS macros should be eliminated in a separate commit, And let this commit only solve part of the problem raised by the ticket.",
+      "parentUuid": "07979088_f0129e19",
+      "range": {
+        "startLine": 201,
+        "startChar": 42,
+        "endLine": 201,
+        "endChar": 77
+      },
+      "revId": "a81117b9a0c6a01278db6364ae7541ffb9967e71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a82d4042_888df13e",
         "filename": "cmake/Common/CompilerArmClangCommon.cmake",
         "patchSetId": 2
@@ -350,6 +374,54 @@
         "startChar": 73,
         "endLine": 42,
         "endChar": 83
+      },
+      "revId": "a81117b9a0c6a01278db6364ae7541ffb9967e71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cddac8c5_ccdd0970",
+        "filename": "secure_fw/services/initial_attestation/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-02T14:42:33Z",
+      "side": 1,
+      "message": "Issue created: https://developer.trustedfirmware.org/T704",
+      "parentUuid": "c008cda1_438eefcb",
+      "range": {
+        "startLine": 42,
+        "startChar": 73,
+        "endLine": 42,
+        "endChar": 83
+      },
+      "revId": "a81117b9a0c6a01278db6364ae7541ffb9967e71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f857b70f_b00a5696",
+        "filename": "secure_fw/services/initial_attestation/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-02T14:42:33Z",
+      "side": 1,
+      "message": "Issue created: https://developer.trustedfirmware.org/T705",
+      "parentUuid": "b0e39160_a9293d6e",
+      "range": {
+        "startLine": 42,
+        "startChar": 84,
+        "endLine": 42,
+        "endChar": 102
       },
       "revId": "a81117b9a0c6a01278db6364ae7541ffb9967e71",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
