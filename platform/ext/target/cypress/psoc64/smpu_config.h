@@ -240,8 +240,43 @@
 
 /* SMPU7 and SMPU10 should exactly cover the privileged secure SRAM */
 #if ((6*REGIONSIZE_TO_BYTES(SMPU7_REGIONSIZE)/8) + \
-     REGIONSIZE_TO_BYTES(SMPU10_REGIONSIZE)) != S_PRIV_DATA_SIZE
+     REGIONSIZE_TO_BYTES(SMPU10_REGIONSIZE)) != (S_PRIV_DATA_SIZE + S_RAM_CODE_SIZE)
 #error "SMPU7_REGIONSIZE+SMPU10_REGIONSIZE should match S_PRIV_DATA_SIZE"
+#endif
+
+/* SMPU11 - 2KB of privileged executable data in SRAM
+ * Note: Region resides in subregion 7 of SMPU 10*/
+#define SMPU11_BASE         S_RAM_CODE_START
+#define SMPU11_REGIONSIZE   PROT_SIZE_2KB_BIT_SHIFT
+#define SMPU11_SLAVE_CONFIG {\
+    .address = (void *)SMPU11_BASE, \
+    .regionSize = SMPU11_REGIONSIZE, \
+    .subregions = ALL_ENABLED, \
+    .userPermission = CY_PROT_PERM_DISABLED, \
+    .privPermission = CY_PROT_PERM_RX, \
+    .secure = false, \
+    .pcMatch = false, \
+    .pcMask = SECURE_PCS_MASK, \
+}
+#define SMPU11_MASTER_CONFIG COMMON_SMPU_MASTER_CONFIG
+
+/* SMPU requires base address aligned to size */
+#if SMPU11_BASE % REGIONSIZE_TO_BYTES(SMPU11_REGIONSIZE)
+#error "Flash layout has changed - SMPU11 needs updating"
+#endif
+
+#if S_RAM_CODE_SIZE != REGIONSIZE_TO_BYTES(SMPU11_REGIONSIZE)
+#error "SMPU11_REGIONSIZE is not equal S_RAM_CODE_SIZE"
+#endif
+
+/* SMPU11 should be contained within SMPU10 */
+#if SMPU11_BASE < SMPU10_BASE
+#error "SMPU11 is below SMPU10"
+#endif
+
+#if (SMPU11_BASE + REGIONSIZE_TO_BYTES(SMPU11_REGIONSIZE)) > \
+    (SMPU10_BASE + REGIONSIZE_TO_BYTES(SMPU10_REGIONSIZE))
+#error "SMPU11 is not within SMPU10"
 #endif
 
 #endif /* __SMPU_CONFIG_H__ */
