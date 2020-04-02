@@ -61,53 +61,6 @@ void attest_token_decode_init(struct attest_token_decode_context *me,
 }
 
 
-static enum attest_token_err_t t_cose_verify_error_map[] = {
-    /*     T_COSE_SUCCESS = 0 */
-    ATTEST_TOKEN_ERR_SUCCESS,
-    /*     T_COSE_ERR_UNSUPPORTED_SIGNING_ALG */
-    ATTEST_TOKEN_ERR_UNSUPPORTED_SIG_ALG,
-    /*     T_COSE_ERR_PROTECTED_HEADERS */
-    ATTEST_TOKEN_ERR_GENERAL,
-    /*     T_COSE_ERR_UNSUPPORTED_HASH */
-    ATTEST_TOKEN_ERR_HASH_UNAVAILABLE,
-    /*     T_COSE_ERR_HASH_GENERAL_FAIL */
-    ATTEST_TOKEN_ERR_GENERAL,
-    /*     T_COSE_ERR_HASH_BUFFER_SIZE */
-    ATTEST_TOKEN_ERR_GENERAL,
-    /*     T_COSE_ERR_SIG_BUFFER_SIZE */
-    ATTEST_TOKEN_ERR_GENERAL,
-    /*     T_COSE_ERR_KEY_BUFFER_SIZE */
-    ATTEST_TOKEN_ERR_GENERAL,
-    /*     T_COSE_ERR_SIGN1_FORMAT */
-    ATTEST_TOKEN_ERR_COSE_SIGN1_FORMAT,
-    /*     T_COSE_ERR_CBOR_NOT_WELL_FORMED */
-    ATTEST_TOKEN_ERR_CBOR_NOT_WELL_FORMED,
-    /*     T_COSE_ERR_NO_ALG_ID */
-    ATTEST_TOKEN_ERR_COSE_SIGN1_FORMAT,
-    /*     T_COSE_ERR_NO_KID */
-    ATTEST_TOKEN_ERR_COSE_SIGN1_FORMAT,
-    /*     T_COSE_ERR_SIG_VERIFY */
-    ATTEST_TOKEN_ERR_COSE_SIGN1_VALIDATION,
-    /*     T_COSE_ERR_BAD_SHORT_CIRCUIT_KID */
-    ATTEST_TOKEN_ERR_COSE_SIGN1_FORMAT,
-    /*     T_COSE_ERR_INVALID_ARGUMENT */
-    ATTEST_TOKEN_ERR_GENERAL,
-    /*     T_COSE_ERR_INSUFFICIENT_MEMORY */
-    ATTEST_TOKEN_ERR_INSUFFICIENT_MEMORY,
-    /*     T_COSE_ERR_FAIL */
-    ATTEST_TOKEN_ERR_GENERAL,
-    /*     T_COSE_ERR_TAMPERING_DETECTED */
-    ATTEST_TOKEN_ERR_TAMPERING_DETECTED,
-    /*     T_COSE_ERR_UNKNOWN_KEY */
-    ATTEST_TOKEN_ERR_VERIFICATION_KEY,
-    /*     T_COSE_ERR_WRONG_TYPE_OF_KEY */
-    ATTEST_TOKEN_ERR_VERIFICATION_KEY,
-    /*     T_COSE_ERR_SIG_STRUCT */
-    ATTEST_TOKEN_ERR_COSE_SIGN1_FORMAT,
-    /*     T_COSE_ERR_SHORT_CIRCUIT_SIG */
-    ATTEST_TOKEN_ERR_COSE_SIGN1_VALIDATION
-};
-
 /**
 
  \brief Map t_cose errors into attestation token errors
@@ -124,13 +77,118 @@ map_t_cose_errors(enum t_cose_err_t t_cose_error)
      * compiler makes enums as small as possible.
      */
     enum attest_token_err_t return_value;
-    const size_t map_size = sizeof(t_cose_verify_error_map)/
-                                sizeof(enum attest_token_err_t);
 
-    if(t_cose_error > map_size) {
+    switch (t_cose_error) {
+    case T_COSE_SUCCESS:
+        return_value = ATTEST_TOKEN_ERR_SUCCESS;
+	break;
+    case T_COSE_ERR_UNSUPPORTED_SIGNING_ALG:
+        return_value = ATTEST_TOKEN_ERR_UNSUPPORTED_SIG_ALG;
+	break;
+    case T_COSE_ERR_MAKING_PROTECTED:
         return_value = ATTEST_TOKEN_ERR_GENERAL;
-    } else {
-        return_value = t_cose_verify_error_map[t_cose_error];
+	break;
+    case T_COSE_ERR_UNSUPPORTED_HASH:
+        return_value = ATTEST_TOKEN_ERR_HASH_UNAVAILABLE;
+	break;
+    case T_COSE_ERR_HASH_GENERAL_FAIL:
+        return_value = ATTEST_TOKEN_ERR_GENERAL;
+	break;
+    case T_COSE_ERR_HASH_BUFFER_SIZE:
+        return_value = ATTEST_TOKEN_ERR_GENERAL;
+	break;
+    case T_COSE_ERR_SIG_BUFFER_SIZE:
+        return_value = ATTEST_TOKEN_ERR_GENERAL;
+	break;
+    case T_COSE_ERR_SIGN1_FORMAT:
+        return_value = ATTEST_TOKEN_ERR_COSE_SIGN1_FORMAT;
+	break;
+    case T_COSE_ERR_CBOR_NOT_WELL_FORMED:
+        return_value = ATTEST_TOKEN_ERR_CBOR_NOT_WELL_FORMED;
+	break;
+    case T_COSE_ERR_PARAMETER_CBOR:
+        return_value = ATTEST_TOKEN_ERR_CBOR_STRUCTURE;
+	break;
+    case T_COSE_ERR_NO_ALG_ID:
+        return_value = ATTEST_TOKEN_ERR_COSE_SIGN1_FORMAT;
+	break;
+    case T_COSE_ERR_NO_KID:
+        return_value = ATTEST_TOKEN_ERR_COSE_SIGN1_FORMAT;
+	break;
+    case T_COSE_ERR_SIG_VERIFY:
+        return_value = ATTEST_TOKEN_ERR_COSE_SIGN1_VALIDATION;
+	break;
+    case T_COSE_ERR_BAD_SHORT_CIRCUIT_KID:
+        return_value = ATTEST_TOKEN_ERR_COSE_SIGN1_FORMAT;
+	break;
+    case T_COSE_ERR_INVALID_ARGUMENT:
+        return_value = ATTEST_TOKEN_ERR_GENERAL;
+	break;
+    case T_COSE_ERR_INSUFFICIENT_MEMORY:
+        return_value = ATTEST_TOKEN_ERR_INSUFFICIENT_MEMORY;
+	break;
+    case T_COSE_ERR_FAIL:
+        return_value = ATTEST_TOKEN_ERR_GENERAL;
+	break;
+    case T_COSE_ERR_TAMPERING_DETECTED:
+        return_value = ATTEST_TOKEN_ERR_TAMPERING_DETECTED;
+	break;
+    case T_COSE_ERR_UNKNOWN_KEY:
+        return_value = ATTEST_TOKEN_ERR_VERIFICATION_KEY;
+	break;
+    case T_COSE_ERR_WRONG_TYPE_OF_KEY:
+        return_value = ATTEST_TOKEN_ERR_VERIFICATION_KEY;
+	break;
+    case T_COSE_ERR_SIG_STRUCT:
+        return_value = ATTEST_TOKEN_ERR_COSE_SIGN1_FORMAT;
+	break;
+    case T_COSE_ERR_SHORT_CIRCUIT_SIG:
+        return_value = ATTEST_TOKEN_ERR_COSE_SIGN1_VALIDATION;
+	break;
+    case T_COSE_ERR_SIG_FAIL:
+        return_value = ATTEST_TOKEN_ERR_GENERAL;
+	break;
+    case T_COSE_ERR_CBOR_FORMATTING:
+        return_value = ATTEST_TOKEN_ERR_CBOR_FORMATTING;
+	break;
+    case T_COSE_ERR_TOO_SMALL:
+        return_value = ATTEST_TOKEN_ERR_TOO_SMALL;
+	break;
+    case T_COSE_ERR_TOO_MANY_PARAMETERS:
+        return_value = ATTEST_TOKEN_ERR_GENERAL;
+	break;
+    case T_COSE_ERR_UNKNOWN_CRITICAL_PARAMETER:
+        return_value = ATTEST_TOKEN_ERR_GENERAL;
+	break;
+    case T_COSE_ERR_SHORT_CIRCUIT_SIG_DISABLED:
+        return_value = ATTEST_TOKEN_ERR_GENERAL;
+	break;
+    case T_COSE_ERR_INCORRECT_KEY_FOR_LIB:
+        return_value = ATTEST_TOKEN_ERR_GENERAL;
+	break;
+    case T_COSE_ERR_NON_INTEGER_ALG_ID:
+        return_value = ATTEST_TOKEN_ERR_CBOR_STRUCTURE;
+	break;
+    case T_COSE_ERR_BAD_CONTENT_TYPE:
+        return_value = ATTEST_TOKEN_ERR_GENERAL;
+	break;
+    case T_COSE_ERR_INCORRECTLY_TAGGED:
+        return_value = ATTEST_TOKEN_ERR_GENERAL;
+	break;
+    case T_COSE_ERR_EMPTY_KEY:
+        return_value = ATTEST_TOKEN_ERR_GENERAL;
+	break;
+    case T_COSE_ERR_DUPLICATE_PARAMETER:
+        return_value = ATTEST_TOKEN_ERR_GENERAL;
+	break;
+    case T_COSE_ERR_PARAMETER_NOT_PROTECTED:
+        return_value = ATTEST_TOKEN_ERR_GENERAL;
+	break;
+    case T_COSE_ERR_CRIT_PARAMETER:
+        return_value = ATTEST_TOKEN_ERR_GENERAL;
+	break;
+    default:
+        return_value = ATTEST_TOKEN_ERR_GENERAL;
     }
 
     return return_value;
