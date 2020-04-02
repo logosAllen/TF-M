@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54603edd_f20f3a0e",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-02T07:54:56Z",
+      "side": 1,
+      "message": "I think calling psa_set_key_lifetime() to set the key as a persistent key is needed. Otherwise, a volatile key will be created other than a persistent key.",
+      "revId": "3d6829a01b335c11f951c6c80b391d589e73659c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
