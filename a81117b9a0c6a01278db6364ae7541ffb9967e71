@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7e1fc0f6_879e140c",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-02T06:07:04Z",
+      "side": 1,
+      "message": "I only run into issues with embedded_set_target_compile_flags, and added APPEND only to those. \n\nUsing APPEND for linker seems natural, but won\u0027t cause a problem as currently only called at most a single time for each target. So I wouldn\u0027t change that as it is no related to the change, and won\u0027t cause a problem in the short term.",
+      "parentUuid": "b61f0dce_281eed2f",
+      "range": {
+        "startLine": 118,
+        "startChar": 61,
+        "endLine": 118,
+        "endChar": 67
+      },
+      "revId": "a81117b9a0c6a01278db6364ae7541ffb9967e71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1a8bf52f_e9a5158b",
         "filename": "app/CMakeLists.txt",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "70922f68_23450171",
+        "filename": "app/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-02T06:07:04Z",
+      "side": 1,
+      "message": "Some of the Flash drivers still use the __DOMAIN_NS macro\n\n\t$ grep -rn __DOMAIN_NS .\n\t./app/CMakeLists.txt:201:set(TARGET_COMPILE_DEFINITIONS __thumb2__ __DOMAIN_NS\u003d1 DOMAIN_NS\u003d__DOMAIN_NS __ARM_FEATURE_CMSE\u003d${ARM_FEATURE_CMSE})\n\t./platform/ext/target/mps2/an519/cmsis_core/system_cmsdk_mps2_an519.c:45:#if __DOMAIN_NS !\u003d 1U\n\t./platform/ext/target/mps2/an519/cmsis_core/system_cmsdk_mps2_an519.c:52:#endif /* __DOMAIN_NS !\u003d 1U */\n\t./platform/ext/target/mps2/an519/cmsis_drivers/Driver_Flash.c:123:#if (__DOMAIN_NS \u003d\u003d 1)\n\t./platform/ext/target/mps2/an519/cmsis_drivers/Driver_Flash.c:127:#endif /* __DOMAIN_NS \u003d\u003d 1 */\n\t./platform/ext/target/mps2/an521/cmsis_core/system_cmsdk_mps2_an521.c:45:#if __DOMAIN_NS !\u003d 1U\n\t./platform/ext/target/mps2/an521/cmsis_core/system_cmsdk_mps2_an521.c:52:#endif /* __DOMAIN_NS !\u003d 1U */\n\t./platform/ext/target/mps2/an521/cmsis_drivers/Driver_Flash.c:123:#if (__DOMAIN_NS \u003d\u003d 1)\n\t./platform/ext/target/mps2/an521/cmsis_drivers/Driver_Flash.c:127:#endif /* __DOMAIN_NS \u003d\u003d 1 */\n\t./platform/ext/target/mps2/an539/cmsis_drivers/Driver_Flash.c:129:#if (__DOMAIN_NS \u003d\u003d 1)\n\t./platform/ext/target/mps2/an539/cmsis_drivers/Driver_Flash.c:133:#endif /* __DOMAIN_NS \u003d\u003d 1 */\n\t./platform/ext/target/mps3/an524/cmsis_drivers/Driver_Flash.c:128:#if (__DOMAIN_NS \u003d\u003d 1)\n\t./platform/ext/target/mps3/an524/cmsis_drivers/Driver_Flash.c:132:#endif /* __DOMAIN_NS \u003d\u003d 1 */\n\t./platform/ext/target/musca_s1/CMSIS_Driver/Driver_Flash_MRAM.c:123:#if (__DOMAIN_NS \u003d\u003d 1)\n\t./platform/ext/target/musca_s1/CMSIS_Driver/Driver_Flash_MRAM.c:127:#endif /* __DOMAIN_NS \u003d\u003d 1 */\n\t./platform/ext/target/sse-200_aws/cmsis_core/system_cmsdk_sse-200_aws.c:43:#if __DOMAIN_NS !\u003d 1U\n\t./platform/ext/target/sse-200_aws/cmsis_core/system_cmsdk_sse-200_aws.c:50:#endif /* __DOMAIN_NS !\u003d 1U */\n\t./platform/ext/target/sse-200_aws/cmsis_drivers/Driver_Flash.c:123:#if (__DOMAIN_NS \u003d\u003d 1)\n\t./platform/ext/target/sse-200_aws/cmsis_drivers/Driver_Flash.c:127:#endif /* __DOMAIN_NS \u003d\u003d 1 */\n\t./secure_fw/CMakeLists.txt:222: set(TARGET_COMPILE_DEFINITIONS __thumb2__ __DOMAIN_NS\u003d0 DOMAIN_NS\u003d__DOMAIN_NS __ARM_FEATURE_CMSE\u003d${ARM_FEATURE_CMSE} TFM_LVL\u003d${TFM_LVL} ${DEBUG_AUTHENTICATION})\n\t./test/CMakeLists.txt:194:      set(TARGET_COMPILE_DEFINITIONS __thumb2__ __DOMAIN_NS\u003d1 DOMAIN_NS\u003d__DOMAIN_NS __ARM_FEATURE_CMSE\u003d${ARM_FEATURE_CMSE} TFM_LVL\u003d${TFM_LVL})",
+      "parentUuid": "1a8bf52f_e9a5158b",
+      "range": {
+        "startLine": 201,
+        "startChar": 42,
+        "endLine": 201,
+        "endChar": 77
+      },
+      "revId": "a81117b9a0c6a01278db6364ae7541ffb9967e71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a82d4042_888df13e",
         "filename": "cmake/Common/CompilerArmClangCommon.cmake",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2020-04-01T13:36:11Z",
       "side": 1,
       "message": "Is this change related to the removal of -mcmse?",
+      "range": {
+        "startLine": 87,
+        "startChar": 65,
+        "endLine": 87,
+        "endChar": 71
+      },
+      "revId": "a81117b9a0c6a01278db6364ae7541ffb9967e71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38dc884b_c31aaf98",
+        "filename": "cmake/Common/CompilerArmClangCommon.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-02T06:07:04Z",
+      "side": 1,
+      "message": "This is necessary because if APPEND is not present, then if this function is called after -mcmse is added with embedded_set_target_compile_flags, then the it gets overwritten by the flags added here.",
+      "parentUuid": "a82d4042_888df13e",
       "range": {
         "startLine": 87,
         "startChar": 65,
@@ -110,6 +182,54 @@
         "startChar": 73,
         "endLine": 42,
         "endChar": 83
+      },
+      "revId": "a81117b9a0c6a01278db6364ae7541ffb9967e71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55159fce_920ce09d",
+        "filename": "secure_fw/services/initial_attestation/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-02T06:07:04Z",
+      "side": 1,
+      "message": "This define seems to be checked by some intrinsics and some inline assembly related macros. So it doesn\u0027t make a difference for files that won\u0027t use those. Although I would expect this to be set by the compiler, if the correct architecture is selected. However this should be checked.",
+      "parentUuid": "48bf5e17_1f9b703a",
+      "range": {
+        "startLine": 42,
+        "startChar": 73,
+        "endLine": 42,
+        "endChar": 83
+      },
+      "revId": "a81117b9a0c6a01278db6364ae7541ffb9967e71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdaf1c0f_3853f44d",
+        "filename": "secure_fw/services/initial_attestation/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-02T06:07:04Z",
+      "side": 1,
+      "message": "If the define affects the behavior, then it should be set to be aligned with the Core settings shouldn\u0027t it? If not, then it can be removed, but that should happen in a separate commit.",
+      "parentUuid": "4c22cb0e_f8ea2604",
+      "range": {
+        "startLine": 42,
+        "startChar": 84,
+        "endLine": 42,
+        "endChar": 102
       },
       "revId": "a81117b9a0c6a01278db6364ae7541ffb9967e71",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
