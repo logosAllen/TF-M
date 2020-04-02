@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9da2d948_04997ca9",
+        "filename": "cmake/SphinxDesignDocStatus.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-02T02:55:46Z",
+      "side": 1,
+      "message": "Yes, of course.",
+      "parentUuid": "a2bb1d33_a80ce39d",
+      "range": {
+        "startLine": 37,
+        "startChar": 15,
+        "endLine": 37,
+        "endChar": 24
+      },
+      "revId": "afd13af7ffefdbcc713c669d46126401d77aedc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "afdebb20_72a281a5",
         "filename": "cmake/SphinxDesignDocStatus.cmake",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "823a10c9_1309b6a1",
+        "filename": "cmake/SphinxDesignDocStatus.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-02T02:55:46Z",
+      "side": 1,
+      "message": "Yes, invalid is more precise.",
+      "parentUuid": "afdebb20_72a281a5",
+      "range": {
+        "startLine": 40,
+        "startChar": 20,
+        "endLine": 40,
+        "endChar": 34
+      },
+      "revId": "afd13af7ffefdbcc713c669d46126401d77aedc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "55f8a98e_30cf9028",
         "filename": "cmake/SphinxDesignDocStatus.cmake",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2020-04-01T10:42:58Z",
       "side": 1,
       "message": "Is the expected behavior to break the build if a document does not provide a valid message? Would it not be preferable to ignore the document instead of throwing a Fatal Error?",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 8
+      },
+      "revId": "afd13af7ffefdbcc713c669d46126401d77aedc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5549164e_01aa394b",
+        "filename": "cmake/SphinxDesignDocStatus.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-02T02:55:46Z",
+      "side": 1,
+      "message": "The intention is to keep the original logic. But, indeed, it is more reasonable to just skip it.",
+      "parentUuid": "55f8a98e_30cf9028",
       "range": {
         "startLine": 192,
         "startChar": 0,
