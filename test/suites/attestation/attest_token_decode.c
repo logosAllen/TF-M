@@ -66,7 +66,7 @@ static enum attest_token_err_t t_cose_verify_error_map[] = {
     ATTEST_TOKEN_ERR_SUCCESS,
     /*     T_COSE_ERR_UNSUPPORTED_SIGNING_ALG */
     ATTEST_TOKEN_ERR_UNSUPPORTED_SIG_ALG,
-    /*     T_COSE_ERR_PROTECTED_HEADERS */
+    /*     T_COSE_ERR_MAKING_PROTECTED */
     ATTEST_TOKEN_ERR_GENERAL,
     /*     T_COSE_ERR_UNSUPPORTED_HASH */
     ATTEST_TOKEN_ERR_HASH_UNAVAILABLE,
@@ -82,6 +82,8 @@ static enum attest_token_err_t t_cose_verify_error_map[] = {
     ATTEST_TOKEN_ERR_COSE_SIGN1_FORMAT,
     /*     T_COSE_ERR_CBOR_NOT_WELL_FORMED */
     ATTEST_TOKEN_ERR_CBOR_NOT_WELL_FORMED,
+    /*     T_COSE_ERR_PARAMETER_CBOR */
+    ATTEST_TOKEN_ERR_CBOR_STRUCTURE,
     /*     T_COSE_ERR_NO_ALG_ID */
     ATTEST_TOKEN_ERR_COSE_SIGN1_FORMAT,
     /*     T_COSE_ERR_NO_KID */
@@ -105,7 +107,35 @@ static enum attest_token_err_t t_cose_verify_error_map[] = {
     /*     T_COSE_ERR_SIG_STRUCT */
     ATTEST_TOKEN_ERR_COSE_SIGN1_FORMAT,
     /*     T_COSE_ERR_SHORT_CIRCUIT_SIG */
-    ATTEST_TOKEN_ERR_COSE_SIGN1_VALIDATION
+    ATTEST_TOKEN_ERR_COSE_SIGN1_VALIDATION,
+    /*     T_COSE_ERR_SIG_FAIL */
+    ATTEST_TOKEN_ERR_GENERAL,
+    /*     T_COSE_ERR_CBOR_FORMATTING */
+    ATTEST_TOKEN_ERR_CBOR_FORMATTING,
+    /*     T_COSE_ERR_TOO_SMALL */
+    ATTEST_TOKEN_ERR_TOO_SMALL,
+    /*     T_COSE_ERR_TOO_MANY_PARAMETERS */
+    ATTEST_TOKEN_ERR_GENERAL,
+    /*     T_COSE_ERR_UNKNOWN_CRITICAL_PARAMETER */
+    ATTEST_TOKEN_ERR_GENERAL,
+    /*     T_COSE_ERR_SHORT_CIRCUIT_SIG_DISABLED */
+    ATTEST_TOKEN_ERR_GENERAL,
+    /*     T_COSE_ERR_INCORRECT_KEY_FOR_LIB */
+    ATTEST_TOKEN_ERR_GENERAL,
+    /*     T_COSE_ERR_NON_INTEGER_ALG_ID */
+    ATTEST_TOKEN_ERR_CBOR_STRUCTURE,
+    /*     T_COSE_ERR_BAD_CONTENT_TYPE */
+    ATTEST_TOKEN_ERR_GENERAL,
+    /*     T_COSE_ERR_INCORRECTLY_TAGGED */
+    ATTEST_TOKEN_ERR_GENERAL,
+    /*     T_COSE_ERR_EMPTY_KEY */
+    ATTEST_TOKEN_ERR_GENERAL,
+    /*     T_COSE_ERR_DUPLICATE_PARAMETER */
+    ATTEST_TOKEN_ERR_GENERAL,
+    /*     T_COSE_ERR_PARAMETER_NOT_PROTECTED */
+    ATTEST_TOKEN_ERR_GENERAL,
+    /*     T_COSE_ERR_CRIT_PARAMETER */
+    ATTEST_TOKEN_ERR_GENERAL,
 };
 
 /**
@@ -127,10 +157,10 @@ map_t_cose_errors(enum t_cose_err_t t_cose_error)
     const size_t map_size = sizeof(t_cose_verify_error_map)/
                                 sizeof(enum attest_token_err_t);
 
-    if(t_cose_error > map_size) {
-        return_value = ATTEST_TOKEN_ERR_GENERAL;
-    } else {
+    if(t_cose_error < map_size) {
         return_value = t_cose_verify_error_map[t_cose_error];
+    } else {
+        return_value = ATTEST_TOKEN_ERR_GENERAL;
     }
 
     return return_value;
