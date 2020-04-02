@@ -163,8 +163,6 @@ Reset_Handler   PROC
                 EXPORT  Reset_Handler             [WEAK]
                 IMPORT  __main
                 MRS     R0, control    ; Get control value
-                MOVS    R1, #1
-                ORRS    R0, R0, R1     ; Select switch to unprivileged mode
                 MOVS    R1, #2
                 ORRS    R0, R0, R1     ; Select switch to PSP
                 MSR     control, R0

@@ -301,7 +301,6 @@ Reset_Handler:
     blt    .L_loop3
 #endif /* __STARTUP_CLEAR_BSS_MULTIPLE || __STARTUP_CLEAR_BSS */
     mrs     r0, control    /* Get control value */
-    orr     r0, r0, #1     /* Select switch to unprivilage mode */
     orr     r0, r0, #2     /* Select switch to PSP */
     msr     control, r0
     ldr     r0, =Image$$ARM_LIB_STACK$$ZI$$Limit

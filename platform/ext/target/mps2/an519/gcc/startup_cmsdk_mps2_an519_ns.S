@@ -306,8 +306,6 @@ Reset_Handler:
 #endif /* __STARTUP_CLEAR_BSS_MULTIPLE || __STARTUP_CLEAR_BSS */
 
     mrs     r0, control    /* Get control value */
-    movs    r1, #1
-    orrs    r0, r0, r1     /* Select switch to unprivileged mode */
     movs    r1, #2
     orrs    r0, r0, r1     /* Select switch to PSP */
     msr     control, r0

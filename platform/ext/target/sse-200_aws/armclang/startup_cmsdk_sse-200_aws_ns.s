@@ -162,7 +162,6 @@ Reset_Handler   PROC
                 EXPORT  Reset_Handler             [WEAK]
                 IMPORT  __main
                 MRS     R0, control    ; Get control value
-                ORR     R0, R0, #1     ; Select switch to unprivilage mode
                 ORR     R0, R0, #2     ; Select switch to PSP
                 MSR     control, R0
                 LDR     R0, =__main
