@@ -16,6 +16,24 @@
       "revId": "3d6829a01b335c11f951c6c80b391d589e73659c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97c26406_bb7fa4d5",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-04-02T08:02:22Z",
+      "side": 1,
+      "message": "ah, the liftime is set as persistent when the id is set. Looks weird. But anyway it is designed in this way in the spec.",
+      "parentUuid": "54603edd_f20f3a0e",
+      "revId": "3d6829a01b335c11f951c6c80b391d589e73659c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
