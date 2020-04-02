@@ -219,6 +219,23 @@
     },
     {
       "key": {
+        "uuid": "abcaa7e4_4c1e3bcc",
+        "filename": "platform/ext/target/stm/stm32l5xx/secure/target_cfg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-02T14:58:04Z",
+      "side": 1,
+      "message": "Some of the function names in this file seems not to be reflecting the actual peripherals that they initialise. \n\nFor example mpc_init_cfg and ppc_init_cfg are like this. \n\nThese should be renamed to reflect what they actually do, to avoid confusion, and to make it obvious that they are not configuring the same peripherals as the currently supported ARM platforms.\n\nSo the names should look like \n- gtzc_tzsc_init_cfg\n- pinmux_init_cfg\nor similar",
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d4370033_9d0b8fc3",
         "filename": "platform/ext/target/stm/stm32l5xx/secure/tfm_platform_system.c",
         "patchSetId": 2
