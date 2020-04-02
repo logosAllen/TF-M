@@ -29,13 +29,40 @@
 #include "cy_prot.h"
 #include "pc_config.h"
 #include "driver_dap.h"
+#include "utils/cy_secure_utils/cy_secure_utils.h"
 
 /* Get address of memory regions to configure MPU */
 extern const struct memory_region_limits memory_regions;
 
+static void test_mode_handler(void)
+{
+    if (cy_access_port_control(CY_CM4_AP, CY_AP_EN) == 0) {
+        /* The delay is required after Access port was enabled for
+        * debugger/programmer to connect and set TEST BIT */
+        Cy_SysLib_Delay(100);
+        printf("CM4_AP DAP control is enabled\n");
+    }
+
+    /* Stop if we are in the TEST MODE */
+    if((CY_GET_REG32(CY_SRSS_TST_MODE_ADDR) & TST_MODE_TEST_MODE_MASK) != 0UL)
+    {
+        printf("TEST MODE\r\n");
+        __disable_irq();
+        Cy_SysEnableCM4(CY_BL_CM4_ROM_LOOP_ADDR);
+        Cy_SysLib_Delay(1);
+        CPUSS->CM4_VECTOR_TABLE_BASE = tfm_spm_hal_get_ns_VTOR();
+        __enable_irq();
+        Cy_Utils_AcquireWindow();
+        Cy_SysDisableCM4();
+    }
+}
+
 enum tfm_plat_err_t tfm_spm_hal_init_isolation_hw(void)
 {
     Cy_PDL_Init(CY_DEVICE_CFG);
+
+    test_mode_handler();
+
     smpu_init_cfg();
     ppu_init_cfg();
     bus_masters_cfg();
@@ -220,14 +247,13 @@ void tfm_spm_hal_boot_ns_cpu(uintptr_t start_addr)
 {
     smpu_print_config();
 
-    if (cy_access_port_control(CY_CM4_AP, CY_AP_EN) == 0) {
-        /* The delay is required after Access port was enabled for
-        * debugger/programmer to connect and set TEST BIT */
-        Cy_SysLib_Delay(100);
-        printf("Enabled CM4_AP DAP control\n");
+    printf("Starting Cortex-M4 at 0x%x\r\n", start_addr);
+
+    while(!Cy_SCB_UART_IsTxComplete(SCB5))
+    {
+        /* Wait until UART transmission complete */
     }
 
-    printf("Starting Cortex-M4 at 0x%x\r\n", start_addr);
     Cy_SysEnableCM4(start_addr);
 }
 

@@ -180,8 +180,12 @@ endif()
 if (NOT DEFINED BUILD_TARGET_CFG)
   message(FATAL_ERROR "Configuration variable BUILD_TARGET_CFG (true|false) is undefined!")
 elseif(BUILD_TARGET_CFG)
+  # Define where the utils package are stored
+  set(CY_UTILS_DIR "${PLATFORM_DIR}/target/cypress/psoc64/utils")
+
   list(APPEND ALL_SRC_C "${PLATFORM_DIR}/target/cypress/psoc64/target_cfg.c")
   list(APPEND ALL_SRC_C_S "${PLATFORM_DIR}/target/cypress/psoc64/spm_hal.c")
+  list(APPEND ALL_SRC_C_S "${CY_UTILS_DIR}/cy_secure_utils/cy_secure_utils.c")
   list(APPEND ALL_SRC_C_S "${PLATFORM_DIR}/target/cypress/psoc64/attest_hal.c")
   if (TFM_PARTITION_PLATFORM)
     list(APPEND ALL_SRC_C_S "${PLATFORM_DIR}/target/cypress/psoc64/services/src/tfm_platform_system.c")
