@@ -751,6 +751,10 @@ uint32_t tfm_spm_init(void)
         (uintptr_t *)&partition_meta_indicator_pos, &len) != TFM_HAL_SUCCESS) {
         tfm_core_panic();
     }
+    if ((int)partition_meta_indicator_pos & 0x3 ||
+        len < sizeof(partition_meta_indicator_pos)) {
+        tfm_core_panic();
+    }
 
     /*
      * All threads initialized, start the scheduler.

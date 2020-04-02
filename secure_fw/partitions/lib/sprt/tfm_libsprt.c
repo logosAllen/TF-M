@@ -9,11 +9,14 @@
 #include "sprt_partition_metadata_indicator.h"
 #include "tfm_libsprt.h"
 #include "psa/service.h"
+#include "tfm_libsprt_c_heap.h"
 
 void sprt_main(void)
 {
     struct sprt_runtime_t *meta = PARTITION_METADATA_INDICATOR;
 
+    sprt_heap_init(&(meta->heap_instance), (void *)(meta->heap_sa),
+                   meta->heap_sz);
     meta->thread_entry();
 
     /* Should not go here */

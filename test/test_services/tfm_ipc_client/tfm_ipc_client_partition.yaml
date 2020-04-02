@@ -12,6 +12,7 @@
   "priority": "NORMAL",
   "entry_point": "ipc_client_test_main",
   "stack_size": "0x0300",
+  "heap_size": "0x0100",
   "secure_functions": [
   ],
   "services" : [

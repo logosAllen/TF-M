@@ -415,6 +415,15 @@ SECTIONS
     } > RAM
     Image$${{manifest.manifest.name}}_LINKER_STACK$$ZI$$Base = ADDR(.{{manifest.manifest.name}}_LINKER_STACK);
     Image$${{manifest.manifest.name}}_LINKER_STACK$$ZI$$Limit = ADDR(.{{manifest.manifest.name}}_LINKER_STACK) + SIZEOF(.{{manifest.manifest.name}}_LINKER_STACK);
+    {% if manifest.manifest.heap_size %}
+
+    .{{manifest.manifest.name}}_LINKER_HEAP : ALIGN(128)
+    {
+        . += {{manifest.manifest.heap_size}};
+    } > RAM
+    Image$${{manifest.manifest.name}}_LINKER_HEAP$$ZI$$Base = ADDR(.{{manifest.manifest.name}}_LINKER_HEAP);
+    Image$${{manifest.manifest.name}}_LINKER_HEAP$$ZI$$Limit = ADDR(.{{manifest.manifest.name}}_LINKER_HEAP) + SIZEOF(.{{manifest.manifest.name}}_LINKER_HEAP);
+    {% endif %}
 #endif
     {% endif %}
 
@@ -565,6 +574,15 @@ SECTIONS
     } > RAM
     Image$${{manifest.manifest.name}}_LINKER_STACK$$ZI$$Base = ADDR(.{{manifest.manifest.name}}_LINKER_STACK);
     Image$${{manifest.manifest.name}}_LINKER_STACK$$ZI$$Limit = ADDR(.{{manifest.manifest.name}}_LINKER_STACK) + SIZEOF(.{{manifest.manifest.name}}_LINKER_STACK);
+    {% if manifest.manifest.heap_size %}
+
+    .{{manifest.manifest.name}}_LINKER_HEAP : ALIGN(128)
+    {
+        . += {{manifest.manifest.heap_size}};
+    } > RAM
+    Image$${{manifest.manifest.name}}_LINKER_HEAP$$ZI$$Base = ADDR(.{{manifest.manifest.name}}_LINKER_HEAP);
+    Image$${{manifest.manifest.name}}_LINKER_HEAP$$ZI$$Limit = ADDR(.{{manifest.manifest.name}}_LINKER_HEAP) + SIZEOF(.{{manifest.manifest.name}}_LINKER_HEAP);
+    {% endif %}
 #endif
     {% endif %}
 

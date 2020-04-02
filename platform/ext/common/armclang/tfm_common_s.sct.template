@@ -195,11 +195,19 @@ LR_CODE S_CODE_START {
 #if defined (TFM_PSA_API)
     {{manifest.manifest.name}}_LINKER_STACK +0 ALIGN 128 EMPTY {{manifest.manifest.stack_size}} {
     }
+    {% if manifest.manifest.heap_size %}
+    {{manifest.manifest.name}}_LINKER_HEAP +0 ALIGN 128 EMPTY {{manifest.manifest.heap_size}} {
+    }
+    {% endif %}
 #endif
     {% else %}
 #if defined (TFM_PSA_API)
     {{manifest.manifest.name}}_LINKER_STACK +0 ALIGN 128 EMPTY 0 {
     }
+    {% if manifest.manifest.heap_size %}
+    {{manifest.manifest.name}}_LINKER_HEAP +0 ALIGN 128 EMPTY 0 {
+    }
+    {% endif %}
 #endif
     {% endif %}
     {% if manifest.attr.conditional %}
@@ -278,11 +286,19 @@ LR_CODE S_CODE_START {
 #if defined (TFM_PSA_API)
     {{manifest.manifest.name}}_LINKER_STACK +0 ALIGN 128 EMPTY {{manifest.manifest.stack_size}} {
     }
+    {% if manifest.manifest.heap_size %}
+    {{manifest.manifest.name}}_LINKER_HEAP +0 ALIGN 128 EMPTY {{manifest.manifest.heap_size}} {
+    }
+    {% endif %}
 #endif
     {% else %}
 #if defined (TFM_PSA_API)
     {{manifest.manifest.name}}_LINKER_STACK +0 ALIGN 128 EMPTY 0 {
     }
+    {% if manifest.manifest.heap_size %}
+    {{manifest.manifest.name}}_LINKER_HEAP +0 ALIGN 128 EMPTY 0 {
+    }
+    {% endif %}
 #endif
     {% endif %}
     {% if manifest.attr.conditional %}

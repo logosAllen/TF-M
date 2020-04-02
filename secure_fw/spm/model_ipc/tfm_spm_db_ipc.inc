@@ -12,6 +12,7 @@
 
 #include "tfm/spm_api.h"
 #include "psa_manifest/sid.h"
+#include "tfm_libsprt.h"
 
 /**************************************************************************/
 /** IRQ count per partition */
@@ -289,6 +290,8 @@ REGION_DECLARE(Image$$, TFM_SP_IPC_CLIENT_TEST_LINKER, _DATA$$ZI$$Base);
 REGION_DECLARE(Image$$, TFM_SP_IPC_CLIENT_TEST_LINKER, _DATA$$ZI$$Limit);
 REGION_DECLARE(Image$$, TFM_SP_IPC_CLIENT_TEST_LINKER, _STACK$$ZI$$Base);
 REGION_DECLARE(Image$$, TFM_SP_IPC_CLIENT_TEST_LINKER, _STACK$$ZI$$Limit);
+REGION_DECLARE(Image$$, TFM_SP_IPC_CLIENT_TEST_LINKER, _HEAP$$ZI$$Base);
+REGION_DECLARE(Image$$, TFM_SP_IPC_CLIENT_TEST_LINKER, _HEAP$$ZI$$Limit);
 #endif /* TFM_PARTITION_TEST_CORE_IPC */
 
 #ifdef TFM_ENABLE_IRQ_TEST
@@ -346,6 +349,16 @@ REGION_DECLARE(Image$$, TFM_SP_MULTI_CORE_TEST_LINKER, _STACK$$ZI$$Limit);
 /**************************************************************************/
 /** Metadata declarations */
 /**************************************************************************/
+#ifdef TFM_PARTITION_TEST_CORE_IPC
+struct sprt_runtime_t meta_TFM_SP_IPC_CLIENT_TEST =
+{
+    .heap_sa       = PART_REGION_ADDR(TFM_SP_IPC_CLIENT_TEST_LINKER, _HEAP$$ZI$$Base),
+    .heap_sz       = 0x0100,
+    .thread_entry  = ipc_client_test_main,
+    .heap_instance = {0},
+};
+#endif /* TFM_PARTITION_TEST_CORE_IPC */
+
 /**************************************************************************/
 /** Dependencies array for Secure Partition */
 /**************************************************************************/
@@ -612,8 +625,8 @@ const struct spm_partition_static_data_t static_data_list[] =
                               | SPM_PART_FLAG_APP_ROT
                               ,
         .partition_priority   = TFM_PRIORITY(NORMAL),
-        .partition_init       = ipc_client_test_main,
-        .metadata             = NULL,
+        .partition_init       = sprt_main,
+        .metadata             = &meta_TFM_SP_IPC_CLIENT_TEST,
         .dependencies_num     = 4,
         .p_dependencies       = dependencies_TFM_SP_IPC_CLIENT_TEST,
     },

@@ -12,13 +12,8 @@
 
 #include "tfm/spm_api.h"
 #include "psa_manifest/sid.h"
+#include "tfm_libsprt.h"
 
-{# Produce a build error if heap_size is presented in the manifest, because of the dynamic memory allocation is not supported now. #}
-{% for manifest in manifests %}
-    {% if manifest.manifest.heap_size %}
-#error "Please do not add 'heap_size' for partition '{{manifest.manifest.name}}', the dynamic memory allocation is not supported now!"
-    {% endif %}
-{% endfor %}
 /**************************************************************************/
 /** IRQ count per partition */
 /**************************************************************************/
@@ -72,6 +67,10 @@ REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LINKER, _DATA$$ZI$$Base);
 REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LINKER, _DATA$$ZI$$Limit);
 REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LINKER, _STACK$$ZI$$Base);
 REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LINKER, _STACK$$ZI$$Limit);
+    {% if manifest.manifest.heap_size %}
+REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LINKER, _HEAP$$ZI$$Base);
+REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LINKER, _HEAP$$ZI$$Limit);
+    {% endif %}
     {% if manifest.attr.conditional %}
 #endif /* {{manifest.attr.conditional}} */
     {% endif %}
@@ -87,7 +86,10 @@ REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LINKER, _STACK$$ZI$$Limit);
         {% endif %}
 struct sprt_runtime_t meta_{{manifest.manifest.name}} =
 {
-    .thread_entry = {{manifest.manifest.entry_point}},
+    .heap_sa       = PART_REGION_ADDR({{manifest.manifest.name}}_LINKER, _HEAP$$ZI$$Base),
+    .heap_sz       = {{manifest.manifest.heap_size}},
+    .thread_entry  = {{manifest.manifest.entry_point}},
+    .heap_instance = {0},
 };
         {% if manifest.attr.conditional %}
 #endif /* {{manifest.attr.conditional}} */
