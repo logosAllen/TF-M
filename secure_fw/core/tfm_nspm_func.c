@@ -136,6 +136,8 @@ TZ_MemoryId_t TZ_AllocModuleContext_S (TZ_ModuleId_t module)
     tz_id = (TZ_MemoryId_t)free_index + 1;
     NsClientIdList[free_index].ns_client_id = get_next_ns_client_id();
     free_index = NsClientIdList[free_index].next_free_index;
+#else /* TFM_NS_CLIENT_IDENTIFICATION */
+    tz_id = 1;
 #endif /* TFM_NS_CLIENT_IDENTIFICATION */
 #else /* CONFIG_TFM_ENABLE_CTX_MGMT */
     tz_id = 1;
