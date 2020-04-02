@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "4c3d75f3_ee86cc02",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-02T07:22:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7e1fc0f6_879e140c",
+      "range": {
+        "startLine": 118,
+        "startChar": 61,
+        "endLine": 118,
+        "endChar": 67
+      },
+      "revId": "a81117b9a0c6a01278db6364ae7541ffb9967e71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a8bf52f_e9a5158b",
         "filename": "app/CMakeLists.txt",
         "patchSetId": 2
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Some of the Flash drivers still use the __DOMAIN_NS macro\n\n\t$ grep -rn __DOMAIN_NS .\n\t./app/CMakeLists.txt:201:set(TARGET_COMPILE_DEFINITIONS __thumb2__ __DOMAIN_NS\u003d1 DOMAIN_NS\u003d__DOMAIN_NS __ARM_FEATURE_CMSE\u003d${ARM_FEATURE_CMSE})\n\t./platform/ext/target/mps2/an519/cmsis_core/system_cmsdk_mps2_an519.c:45:#if __DOMAIN_NS !\u003d 1U\n\t./platform/ext/target/mps2/an519/cmsis_core/system_cmsdk_mps2_an519.c:52:#endif /* __DOMAIN_NS !\u003d 1U */\n\t./platform/ext/target/mps2/an519/cmsis_drivers/Driver_Flash.c:123:#if (__DOMAIN_NS \u003d\u003d 1)\n\t./platform/ext/target/mps2/an519/cmsis_drivers/Driver_Flash.c:127:#endif /* __DOMAIN_NS \u003d\u003d 1 */\n\t./platform/ext/target/mps2/an521/cmsis_core/system_cmsdk_mps2_an521.c:45:#if __DOMAIN_NS !\u003d 1U\n\t./platform/ext/target/mps2/an521/cmsis_core/system_cmsdk_mps2_an521.c:52:#endif /* __DOMAIN_NS !\u003d 1U */\n\t./platform/ext/target/mps2/an521/cmsis_drivers/Driver_Flash.c:123:#if (__DOMAIN_NS \u003d\u003d 1)\n\t./platform/ext/target/mps2/an521/cmsis_drivers/Driver_Flash.c:127:#endif /* __DOMAIN_NS \u003d\u003d 1 */\n\t./platform/ext/target/mps2/an539/cmsis_drivers/Driver_Flash.c:129:#if (__DOMAIN_NS \u003d\u003d 1)\n\t./platform/ext/target/mps2/an539/cmsis_drivers/Driver_Flash.c:133:#endif /* __DOMAIN_NS \u003d\u003d 1 */\n\t./platform/ext/target/mps3/an524/cmsis_drivers/Driver_Flash.c:128:#if (__DOMAIN_NS \u003d\u003d 1)\n\t./platform/ext/target/mps3/an524/cmsis_drivers/Driver_Flash.c:132:#endif /* __DOMAIN_NS \u003d\u003d 1 */\n\t./platform/ext/target/musca_s1/CMSIS_Driver/Driver_Flash_MRAM.c:123:#if (__DOMAIN_NS \u003d\u003d 1)\n\t./platform/ext/target/musca_s1/CMSIS_Driver/Driver_Flash_MRAM.c:127:#endif /* __DOMAIN_NS \u003d\u003d 1 */\n\t./platform/ext/target/sse-200_aws/cmsis_core/system_cmsdk_sse-200_aws.c:43:#if __DOMAIN_NS !\u003d 1U\n\t./platform/ext/target/sse-200_aws/cmsis_core/system_cmsdk_sse-200_aws.c:50:#endif /* __DOMAIN_NS !\u003d 1U */\n\t./platform/ext/target/sse-200_aws/cmsis_drivers/Driver_Flash.c:123:#if (__DOMAIN_NS \u003d\u003d 1)\n\t./platform/ext/target/sse-200_aws/cmsis_drivers/Driver_Flash.c:127:#endif /* __DOMAIN_NS \u003d\u003d 1 */\n\t./secure_fw/CMakeLists.txt:222: set(TARGET_COMPILE_DEFINITIONS __thumb2__ __DOMAIN_NS\u003d0 DOMAIN_NS\u003d__DOMAIN_NS __ARM_FEATURE_CMSE\u003d${ARM_FEATURE_CMSE} TFM_LVL\u003d${TFM_LVL} ${DEBUG_AUTHENTICATION})\n\t./test/CMakeLists.txt:194:      set(TARGET_COMPILE_DEFINITIONS __thumb2__ __DOMAIN_NS\u003d1 DOMAIN_NS\u003d__DOMAIN_NS __ARM_FEATURE_CMSE\u003d${ARM_FEATURE_CMSE} TFM_LVL\u003d${TFM_LVL})",
       "parentUuid": "1a8bf52f_e9a5158b",
+      "range": {
+        "startLine": 201,
+        "startChar": 42,
+        "endLine": 201,
+        "endChar": 77
+      },
+      "revId": "a81117b9a0c6a01278db6364ae7541ffb9967e71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07979088_f0129e19",
+        "filename": "app/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-02T07:22:52Z",
+      "side": 1,
+      "message": "Could you open a ticket to track this issue? Would be good to rid of manually defined macros for S / NS distinction and rely only on compiler defined.",
+      "parentUuid": "70922f68_23450171",
       "range": {
         "startLine": 201,
         "startChar": 42,
@@ -140,6 +188,30 @@
       "revId": "a81117b9a0c6a01278db6364ae7541ffb9967e71",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e73ce1c_7639182f",
+        "filename": "cmake/Common/CompilerArmClangCommon.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-02T07:22:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "38dc884b_c31aaf98",
+      "range": {
+        "startLine": 87,
+        "startChar": 65,
+        "endLine": 87,
+        "endChar": 71
+      },
+      "revId": "a81117b9a0c6a01278db6364ae7541ffb9967e71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -230,6 +302,54 @@
         "startChar": 84,
         "endLine": 42,
         "endChar": 102
+      },
+      "revId": "a81117b9a0c6a01278db6364ae7541ffb9967e71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0e39160_a9293d6e",
+        "filename": "secure_fw/services/initial_attestation/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-02T07:22:52Z",
+      "side": 1,
+      "message": "Could you open a ticket to track the issue?",
+      "parentUuid": "bdaf1c0f_3853f44d",
+      "range": {
+        "startLine": 42,
+        "startChar": 84,
+        "endLine": 42,
+        "endChar": 102
+      },
+      "revId": "a81117b9a0c6a01278db6364ae7541ffb9967e71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c008cda1_438eefcb",
+        "filename": "secure_fw/services/initial_attestation/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-02T07:22:52Z",
+      "side": 1,
+      "message": "Could you open a ticket to track the issue?",
+      "parentUuid": "55159fce_920ce09d",
+      "range": {
+        "startLine": 42,
+        "startChar": 73,
+        "endLine": 42,
+        "endChar": 83
       },
       "revId": "a81117b9a0c6a01278db6364ae7541ffb9967e71",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
