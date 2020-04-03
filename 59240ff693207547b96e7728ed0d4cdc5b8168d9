@@ -70,6 +70,24 @@
       "revId": "59240ff693207547b96e7728ed0d4cdc5b8168d9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd6611b9_e8b1daa8",
+        "filename": "platform/ext/target/mps2/an539/device/source/armclang/startup_cmsdk_an539_mps2_ns.s",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-04-03T11:30:57Z",
+      "side": 1,
+      "message": "To me it looks like it won\u0027t work at all. I don\u0027t have an MPS2 though so difficult to test",
+      "parentUuid": "b999cc3b_1dd90962",
+      "revId": "59240ff693207547b96e7728ed0d4cdc5b8168d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
