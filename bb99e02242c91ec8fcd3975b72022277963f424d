@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "35ee3bf5_b340a0f9",
+        "filename": "secure_fw/core/arch/include/tfm_arch.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-04-03T03:27:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76a6b01c_e2cf05ce",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 25
+      },
+      "revId": "bb99e02242c91ec8fcd3975b72022277963f424d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18ff9640_08058678",
         "filename": "secure_fw/core/arch/tfm_arch.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2020-04-01T08:10:41Z",
       "side": 1,
       "message": "This set only needed by the library model.",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 23
+      },
+      "revId": "bb99e02242c91ec8fcd3975b72022277963f424d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e562816_4bb738b6",
+        "filename": "secure_fw/core/arch/tfm_arch.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-04-03T03:27:36Z",
+      "side": 1,
+      "message": "Yes, but it is okay to set in IPC model.\nSo, to simplify the code, do not differentiate them.",
+      "parentUuid": "18ff9640_08058678",
       "range": {
         "startLine": 66,
         "startChar": 4,
