@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "19140b5e_a46aba20",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-04-03T02:49:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e22d44b2_e414db90",
+      "range": {
+        "startLine": 7,
+        "startChar": 6,
+        "endLine": 7,
+        "endChar": 45
+      },
+      "revId": "d3a3939a9ce980b4f319d070cf3ed8249225f7a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7cdd7e58_de6f8505",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "d3a3939a9ce980b4f319d070cf3ed8249225f7a7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40644fb6_ac2d1287",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-04-03T02:49:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cdd7e58_de6f8505",
+      "range": {
+        "startLine": 9,
+        "startChar": 2,
+        "endLine": 9,
+        "endChar": 53
+      },
+      "revId": "d3a3939a9ce980b4f319d070cf3ed8249225f7a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "95442442_5374ac8b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-04-03T02:49:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94d0b19a_465178df",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 40
+      },
+      "revId": "d3a3939a9ce980b4f319d070cf3ed8249225f7a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd72c731_71b85ed6",
         "filename": "secure_fw/core/include/tfm_internal.h",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "f828537a_eeab53e2",
+        "filename": "secure_fw/core/include/tfm_internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-04-03T02:49:58Z",
+      "side": 1,
+      "message": "This point is done in patch \"Sort out tfm_internal.h\", and move this change into that patch too.",
+      "parentUuid": "bd72c731_71b85ed6",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 27
+      },
+      "revId": "d3a3939a9ce980b4f319d070cf3ed8249225f7a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2219b9a7_deae52f7",
         "filename": "secure_fw/core/tfm_spm_services.c",
         "patchSetId": 3
@@ -105,6 +201,30 @@
       "writtenOn": "2020-04-01T05:36:24Z",
       "side": 1,
       "message": "If this file is only used by the library model, we can decide if to build it in cmake configure file.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "d3a3939a9ce980b4f319d070cf3ed8249225f7a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c9b7cad_ab2e44cc",
+        "filename": "secure_fw/core/tfm_spm_services.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-04-03T02:49:58Z",
+      "side": 1,
+      "message": "some of functions in this file are used in IPC model.",
+      "parentUuid": "2219b9a7_deae52f7",
       "range": {
         "startLine": 17,
         "startChar": 0,
