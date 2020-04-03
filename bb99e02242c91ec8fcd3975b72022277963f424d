@@ -93,6 +93,30 @@
       "revId": "bb99e02242c91ec8fcd3975b72022277963f424d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad3b6b0c_3be484ce",
+        "filename": "secure_fw/core/arch/tfm_arch.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-04-03T05:48:59Z",
+      "side": 1,
+      "message": "In the current code, the psp limit only is set in the library model. After re-think, the IPC model should also set this too to protect the stack overflow in the boot stage.",
+      "parentUuid": "7e562816_4bb738b6",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 23
+      },
+      "revId": "bb99e02242c91ec8fcd3975b72022277963f424d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
