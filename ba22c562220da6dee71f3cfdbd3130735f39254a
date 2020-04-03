@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea48c8c6_5eef8e29",
+        "filename": "interface/include/tfm_platform_api.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-04-03T17:39:20Z",
+      "side": 1,
+      "message": "This header will not be exported, so will cause compile failures in NS apps. Best to just use uint32_t for ID rather than expose platform types",
+      "range": {
+        "startLine": 15,
+        "startChar": 9,
+        "endLine": 15,
+        "endChar": 50
+      },
+      "revId": "ba22c562220da6dee71f3cfdbd3130735f39254a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5adcc46_530b5f45",
+        "filename": "interface/include/tfm_platform_api.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-04-03T17:39:20Z",
+      "side": 1,
+      "message": "This should be done as part of service initialisation, rather than exposed as an API",
+      "range": {
+        "startLine": 76,
+        "startChar": 24,
+        "endLine": 76,
+        "endChar": 52
+      },
+      "revId": "ba22c562220da6dee71f3cfdbd3130735f39254a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb7d7d95_a77515fd",
+        "filename": "secure_fw/services/platform/platform_sp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-04-03T17:39:20Z",
+      "side": 1,
+      "message": "better to check that msg-\u003ein_size[0] is the expected size for this API, and the same for the other APIs",
+      "range": {
+        "startLine": 99,
+        "startChar": 12,
+        "endLine": 99,
+        "endChar": 23
+      },
+      "revId": "ba22c562220da6dee71f3cfdbd3130735f39254a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c43b5a6f_7153386a",
+        "filename": "secure_fw/services/platform/platform_sp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-04-03T17:39:20Z",
+      "side": 1,
+      "message": "The service needs to implement some access control, to prevent one partition from modifying or reading the NV counter belonging to another partition.",
+      "range": {
+        "startLine": 109,
+        "startChar": 14,
+        "endLine": 109,
+        "endChar": 43
+      },
+      "revId": "ba22c562220da6dee71f3cfdbd3130735f39254a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdbca1ee_d1d08a09",
+        "filename": "secure_fw/services/platform/platform_sp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-04-03T17:39:20Z",
+      "side": 1,
+      "message": "This should be an error, as it means an invalid type has been passed to the function",
+      "range": {
+        "startLine": 127,
+        "startChar": 15,
+        "endLine": 127,
+        "endChar": 39
+      },
+      "revId": "ba22c562220da6dee71f3cfdbd3130735f39254a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f1d520e_3c91d8b1",
+        "filename": "secure_fw/services/platform/platform_sp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-04-03T17:39:20Z",
+      "side": 1,
+      "message": "can be merged with the PSA_IPC_CALL case",
+      "range": {
+        "startLine": 218,
+        "startChar": 4,
+        "endLine": 220,
+        "endChar": 42
+      },
+      "revId": "ba22c562220da6dee71f3cfdbd3130735f39254a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "149e655e_1bc6372f",
+        "filename": "secure_fw/services/platform/platform_sp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-04-03T17:39:20Z",
+      "side": 1,
+      "message": "these should start at line 65 with the other library model api",
+      "revId": "ba22c562220da6dee71f3cfdbd3130735f39254a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55b0cb67_9983bb1d",
+        "filename": "secure_fw/services/platform/platform_sp.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-04-03T17:39:20Z",
+      "side": 1,
+      "message": "Need to check that num_invec, num_outvec and in_vec[0].size are correct, and similar for the other API",
+      "revId": "ba22c562220da6dee71f3cfdbd3130735f39254a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
