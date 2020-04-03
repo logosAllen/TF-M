@@ -22,6 +22,30 @@
       "revId": "deed3f9101611ed6b26aa3a7ffd70f4b94e42bd3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df536dfe_49790063",
+        "filename": "platform/ext/target/cypress/psoc64/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-04-03T16:51:34Z",
+      "side": 1,
+      "message": "Here, we\u0027re printing a uint32_t, which could be \"int\" or \"long\". If it\u0027s \"int\", PRIx32 will be \"x\". If it\u0027s \"long\", PRIx32 will be \"lx\". So the answer is \"it depends on how uint32_t is declared by the compiler\".",
+      "parentUuid": "bbe7d4f6_c2dcbbeb",
+      "range": {
+        "startLine": 253,
+        "startChar": 54,
+        "endLine": 253,
+        "endChar": 60
+      },
+      "revId": "deed3f9101611ed6b26aa3a7ffd70f4b94e42bd3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
