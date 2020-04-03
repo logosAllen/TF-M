@@ -22,6 +22,30 @@
       "revId": "c07262ef500eb8865e51b804172b41dc5e61991e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3f4fa3b_45aaf64e",
+        "filename": "platform/ext/target/cypress/psoc64/CMSIS_Driver/Config/RTE_Device.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2020-04-03T20:08:18Z",
+      "side": 1,
+      "message": "SMPU11 overrides SMPU10 with +x attribute on the covered RAM region.",
+      "parentUuid": "4ab39fb8_f32cca01",
+      "range": {
+        "startLine": 80,
+        "startChar": 10,
+        "endLine": 80,
+        "endChar": 20
+      },
+      "revId": "c07262ef500eb8865e51b804172b41dc5e61991e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
