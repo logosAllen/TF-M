@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "161c60f9_2cfb60c0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-04-03T06:18:06Z",
+      "side": 1,
+      "message": "Create dedicated SPM init function",
+      "range": {
+        "startLine": 7,
+        "startChar": 6,
+        "endLine": 7,
+        "endChar": 40
+      },
+      "revId": "d6e6c4a07aee7ce8722534bfea7f83e87b044b87",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebf63aad_634a7e5c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-04-03T06:18:06Z",
+      "side": 1,
+      "message": "Do not need to mention that.",
+      "range": {
+        "startLine": 9,
+        "startChar": 2,
+        "endLine": 9,
+        "endChar": 55
+      },
+      "revId": "d6e6c4a07aee7ce8722534bfea7f83e87b044b87",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "04cb6fe9_e272250d",
         "filename": "secure_fw/core/include/tfm_internal.h",
         "patchSetId": 2
