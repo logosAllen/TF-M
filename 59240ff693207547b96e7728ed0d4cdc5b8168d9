@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a7d86f4_b153db7c",
+        "filename": "platform/ext/target/mps2/an539/device/source/armclang/startup_cmsdk_an539_mps2_ns.s",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-04-03T09:05:08Z",
+      "side": 1,
+      "message": "looks like the corresponding GCC change is missing for AN539",
+      "revId": "59240ff693207547b96e7728ed0d4cdc5b8168d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
