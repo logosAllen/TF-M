@@ -131,6 +131,24 @@
     },
     {
       "key": {
+        "uuid": "b9b9d752_5a7ca834",
+        "filename": "platform/ext/target/cypress/psoc64/security/common/prebuilt/readme.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2020-04-03T01:23:05Z",
+      "side": 1,
+      "message": "I removed this file as the new cysecuretools won\u0027t need prebuilt dir and related files for device identity creation for image signing.",
+      "parentUuid": "06cf38c1_b5bc26e9",
+      "revId": "931a60485617e11d838367efdcab4a60f4cdb5f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a64fb60c_4e905b9b",
         "filename": "platform/ext/target/cypress/psoc64/security/policy_multi_img_CM0p_CM4_debug_2M.json",
         "patchSetId": 4
