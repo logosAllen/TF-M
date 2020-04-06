@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a865767b_e00e4bd3",
+        "filename": "bl2/ext/mcuboot/include/mcuboot_config/mcuboot_config.h.in",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-04-06T14:21:48Z",
+      "side": 1,
+      "message": "Please move this to line 54 (after MCUBOOT_INDIVIDUAL_CLAIMS).",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 27
+      },
+      "revId": "3ec2c66d3c92e182725aeb4863a10e1430afbb52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1102fb6_02ac7529",
+        "filename": "bl2/ext/mcuboot/include/mcuboot_config/mcuboot_config.h.in",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-04-06T14:21:48Z",
+      "side": 1,
+      "message": "Please move this to line 55 (after MCUBOOT_INDIVIDUAL_CLAIMS and MCUBOOT_HW_KEY).",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 33
+      },
+      "revId": "3ec2c66d3c92e182725aeb4863a10e1430afbb52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ded5e5f_e464f42c",
+        "filename": "bl2/ext/mcuboot/include/mcuboot_config/mcuboot_config.h.in",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-04-06T14:21:48Z",
+      "side": 1,
+      "message": "Please move this to the \"Logging\" section.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 40
+      },
+      "revId": "3ec2c66d3c92e182725aeb4863a10e1430afbb52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
