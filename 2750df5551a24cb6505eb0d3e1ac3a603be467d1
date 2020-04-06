@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f7c3e77_45c66270",
+        "filename": "interface/include/psa_manifest/sid.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-06T11:40:59Z",
+      "side": 1,
+      "message": "Minor comment: Despite that this is a auto-generated file, should not this be updated? Might update the script?",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "2750df5551a24cb6505eb0d3e1ac3a603be467d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b649000_48aea0f7",
+        "filename": "secure_fw/services/tfm_service_list.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-06T11:40:59Z",
+      "side": 1,
+      "message": "same concern",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "2750df5551a24cb6505eb0d3e1ac3a603be467d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
