@@ -316,6 +316,11 @@ function(set_up_secure_fw_build)
 		embedded_set_target_link_defines(TARGET ${EXE_NAME} DEFINES "TFM_PARTITION_TEST_CORE")
 	endif()
 
+	#Add platform specific libraries
+	if(DEFINED PLATFORM_LIB_PATH)
+		target_link_libraries(${EXE_NAME} "${PLATFORM_LIB_PATH}")
+	endif()
+
 	embedded_set_target_link_includes(TARGET ${EXE_NAME} INCLUDES "${PLATFORM_LINK_INCLUDES}")
 
 	if (TFM_ENABLE_IRQ_TEST)
