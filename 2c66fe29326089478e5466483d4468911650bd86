@@ -1,0 +1,1085 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22b3f6e0_d9452c83",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "core",
+      "range": {
+        "startLine": 21,
+        "startChar": 70,
+        "endLine": 21,
+        "endChar": 75
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aac3e932_da47c0a4",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "Secure Partitions.",
+      "range": {
+        "startLine": 31,
+        "startChar": 18,
+        "endLine": 31,
+        "endChar": 38
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8c8f9bd_f7466a52",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "It is strange to use a note for every list.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 9
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fd6c216_28453a03",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "describes",
+      "range": {
+        "startLine": 81,
+        "startChar": 7,
+        "endLine": 81,
+        "endChar": 20
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "764ffc63_49ac4579",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "the C standard library",
+      "range": {
+        "startLine": 81,
+        "startChar": 36,
+        "endLine": 81,
+        "endChar": 49
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8ef018c_7e16a99e",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "small",
+      "range": {
+        "startLine": 81,
+        "startChar": 23,
+        "endLine": 81,
+        "endChar": 28
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a8c602c_1d3e0da2",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "meet",
+      "range": {
+        "startLine": 82,
+        "startChar": 36,
+        "endLine": 82,
+        "endChar": 46
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b80335c_4235bcfa",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "separately implemented",
+      "range": {
+        "startLine": 86,
+        "startChar": 55,
+        "endLine": 86,
+        "endChar": 67
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cdf7a6c_30e29301",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "functions",
+      "range": {
+        "startLine": 112,
+        "startChar": 41,
+        "endLine": 112,
+        "endChar": 44
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "901d6f89_d1fa8319",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "level",
+      "range": {
+        "startLine": 112,
+        "startChar": 14,
+        "endLine": 112,
+        "endChar": 19
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "343769bc_00d9256c",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "above",
+      "range": {
+        "startLine": 114,
+        "startChar": 22,
+        "endLine": 114,
+        "endChar": 39
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3f61a9e_4a638b4d",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "following runtime APIs",
+      "range": {
+        "startLine": 114,
+        "startChar": 45,
+        "endLine": 114,
+        "endChar": 70
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d3b05eb_7c352275",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "Beside the APIs",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 11
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bcbdb30_9210d6f0",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "are required",
+      "range": {
+        "startLine": 114,
+        "startChar": 71,
+        "endLine": 115,
+        "endChar": 12
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3670eac2_e9054511",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "as the",
+      "range": {
+        "startLine": 129,
+        "startChar": 63,
+        "endLine": 129,
+        "endChar": 65
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09e77e33_91bc489c",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "of their",
+      "range": {
+        "startLine": 131,
+        "startChar": 39,
+        "endLine": 131,
+        "endChar": 41
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e15c2e3_6b366302",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "uses the",
+      "range": {
+        "startLine": 138,
+        "startChar": 21,
+        "endLine": 138,
+        "endChar": 34
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a4941d6_9e1b0bd8",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "For example:",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 25
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a724f41f_586b37c0",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "and can be provided as a simpler and more",
+      "range": {
+        "startLine": 159,
+        "startChar": 46,
+        "endLine": 159,
+        "endChar": 63
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac053df3_ef8cc446",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "example encapsulates the",
+      "range": {
+        "startLine": 159,
+        "startChar": 5,
+        "endLine": 159,
+        "endChar": 29
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "490b5e8d_9918a087",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "possible",
+      "range": {
+        "startLine": 160,
+        "startChar": 24,
+        "endLine": 160,
+        "endChar": 34
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80daafac_82c7cb4e",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "statically link",
+      "range": {
+        "startLine": 160,
+        "startChar": 38,
+        "endLine": 160,
+        "endChar": 42
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7171e0c_c15affdd",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "to call",
+      "range": {
+        "startLine": 160,
+        "startChar": 8,
+        "endLine": 160,
+        "endChar": 12
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "134ac276_e110b7c8",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "space",
+      "range": {
+        "startLine": 161,
+        "startChar": 75,
+        "endLine": 161,
+        "endChar": 79
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ca7d5a9_04daefde",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "(remove this)",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 43
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6492c00_09ee11c9",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "If a",
+      "range": {
+        "startLine": 171,
+        "startChar": 59,
+        "endLine": 171,
+        "endChar": 68
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b9b4ea6_681abaa0",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "encapsulation",
+      "range": {
+        "startLine": 172,
+        "startChar": 66,
+        "endLine": 172,
+        "endChar": 79
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee0653c2_0f0451c1",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "is context heavy, then",
+      "range": {
+        "startLine": 172,
+        "startChar": 12,
+        "endLine": 172,
+        "endChar": 60
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68fb6582_9ef791ad",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "inside a context",
+      "range": {
+        "startLine": 173,
+        "startChar": 49,
+        "endLine": 173,
+        "endChar": 63
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35df9496_3090b65d",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "to include",
+      "range": {
+        "startLine": 173,
+        "startChar": 15,
+        "endLine": 173,
+        "endChar": 28
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60f99868_04d3988f",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "APIs",
+      "range": {
+        "startLine": 187,
+        "startChar": 16,
+        "endLine": 187,
+        "endChar": 19
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c119d78_7449a075",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": ". This",
+      "range": {
+        "startLine": 188,
+        "startChar": 65,
+        "endLine": 188,
+        "endChar": 72
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66633289_2f6ff5d7",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": ". The definition of psa_call is the following:",
+      "range": {
+        "startLine": 190,
+        "startChar": 14,
+        "endLine": 190,
+        "endChar": 15
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ffe500a_65293542",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "on",
+      "range": {
+        "startLine": 198,
+        "startChar": 61,
+        "endLine": 198,
+        "endChar": 63
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e860ef5_cf8decb5",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": ".This is because",
+      "range": {
+        "startLine": 219,
+        "startChar": 41,
+        "endLine": 219,
+        "endChar": 47
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "361d3ea4_01160302",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "read",
+      "range": {
+        "startLine": 221,
+        "startChar": 14,
+        "endLine": 221,
+        "endChar": 17
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a54e17ca_576dcd21",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "registers",
+      "range": {
+        "startLine": 221,
+        "startChar": 26,
+        "endLine": 221,
+        "endChar": 34
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d1ddde3_b4b03561",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "for retrieving",
+      "range": {
+        "startLine": 221,
+        "startChar": 54,
+        "endLine": 221,
+        "endChar": 65
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "487de2bb_2f4487b7",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "executing in unprivileged mode",
+      "range": {
+        "startLine": 222,
+        "startChar": 23,
+        "endLine": 222,
+        "endChar": 48
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3d70727_39816649",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "versions of the ARM architecture",
+      "range": {
+        "startLine": 223,
+        "startChar": 30,
+        "endLine": 223,
+        "endChar": 50
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14e44a3c_3b496811",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "a",
+      "range": {
+        "startLine": 226,
+        "startChar": 34,
+        "endLine": 226,
+        "endChar": 37
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "102f63ae_7332b208",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "APIs that need",
+      "range": {
+        "startLine": 226,
+        "startChar": 68,
+        "endLine": 227,
+        "endChar": 10
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eaabead9_57cc3a47",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "parameters",
+      "range": {
+        "startLine": 235,
+        "startChar": 36,
+        "endLine": 235,
+        "endChar": 45
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebede606_183dd76b",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "This is not quite true. The entry point is generated and the symbol name is dependent on a manifest attribute. \n\nBetter to say \"PSA-FF requires each Secure Partition to have an entry point. For example:\"",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 25
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2e343d5_e117735a",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "for heap tracking and other runtime state",
+      "range": {
+        "startLine": 247,
+        "startChar": 46,
+        "endLine": 249,
+        "endChar": 32
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21b7e884_fc526146",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "specific name",
+      "range": {
+        "startLine": 250,
+        "startChar": 43,
+        "endLine": 250,
+        "endChar": 59
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8eba36bb_54cdd56f",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-04-06T16:39:02Z",
+      "side": 1,
+      "message": "APIs",
+      "range": {
+        "startLine": 331,
+        "startChar": 16,
+        "endLine": 331,
+        "endChar": 19
+      },
+      "revId": "2c66fe29326089478e5466483d4468911650bd86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
