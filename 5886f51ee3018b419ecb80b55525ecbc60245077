@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c20cdfd_0c89b1cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-07T14:25:53Z",
+      "side": 1,
+      "message": "Please capitalise: \nPlatform:",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 1
+      },
+      "revId": "5886f51ee3018b419ecb80b55525ecbc60245077",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed06b268_6527889b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-07T14:25:53Z",
+      "side": 1,
+      "message": "This change is already merged, I think it could be removed from the commit msg.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 51
+      },
+      "revId": "5886f51ee3018b419ecb80b55525ecbc60245077",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d117ea1_524d5344",
+        "filename": "docs/user_guides/tfm_secure_boot.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-07T14:25:53Z",
+      "side": 1,
+      "message": "when not explicitly turn off BL2 then the error msg is not obvious:\n\u003e CMake Error at bl2/ext/mcuboot/CMakeLists.txt:138 (message):\n\u003e ERROR: Incomplete Configuration: BL2_LINKER_CONFIG is not defined.",
+      "range": {
+        "startLine": 234,
+        "startChar": 15,
+        "endLine": 234,
+        "endChar": 20
+      },
+      "revId": "5886f51ee3018b419ecb80b55525ecbc60245077",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d81aa14_ebb16fd3",
+        "filename": "platform/ext/lpc55s69.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-07T14:25:53Z",
+      "side": 1,
+      "message": "Is it planned to add BL2 support later. If not then might remove these commented lines.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 127
+      },
+      "revId": "5886f51ee3018b419ecb80b55525ecbc60245077",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94ed71f1_d21f64e8",
+        "filename": "platform/ext/lpc55s69.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-07T14:25:53Z",
+      "side": 1,
+      "message": "migth remove space \"set (\" -\u003e \"set(\". multiple occurrence.",
+      "range": {
+        "startLine": 34,
+        "startChar": 7,
+        "endLine": 34,
+        "endChar": 9
+      },
+      "revId": "5886f51ee3018b419ecb80b55525ecbc60245077",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34f20299_1b3f2c54",
+        "filename": "platform/ext/lpc55s69.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-07T14:25:53Z",
+      "side": 1,
+      "message": "you can remove this block if bl2 unsupported",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 8
+      },
+      "revId": "5886f51ee3018b419ecb80b55525ecbc60245077",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19a7dc48_34fc6bf6",
+        "filename": "platform/ext/lpc55s69.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-07T14:25:53Z",
+      "side": 1,
+      "message": "unused?",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 114
+      },
+      "revId": "5886f51ee3018b419ecb80b55525ecbc60245077",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0265f66c_10b747be",
+        "filename": "platform/ext/lpc55s69.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-07T14:25:53Z",
+      "side": 1,
+      "message": "unused?",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 103
+      },
+      "revId": "5886f51ee3018b419ecb80b55525ecbc60245077",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d9d58aa_fbe4b037",
+        "filename": "platform/ext/lpc55s69.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-07T14:25:53Z",
+      "side": 1,
+      "message": "you can ignore this comment: For me it was not obvious at first glance that same variables get values more then once, might merge them. However I see the point in your version as well.",
+      "range": {
+        "startLine": 121,
+        "startChar": 3,
+        "endLine": 149,
+        "endChar": 108
+      },
+      "revId": "5886f51ee3018b419ecb80b55525ecbc60245077",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36408bea_ceec3eea",
+        "filename": "platform/ext/lpc55s69.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-07T14:25:53Z",
+      "side": 1,
+      "message": "Please check the commented lines whether they might will be needed later and keep or delete them according to it.",
+      "range": {
+        "startLine": 158,
+        "startChar": 3,
+        "endLine": 158,
+        "endChar": 8
+      },
+      "revId": "5886f51ee3018b419ecb80b55525ecbc60245077",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15531f01_7046f759",
+        "filename": "platform/ext/lpc55s69.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-07T14:25:53Z",
+      "side": 1,
+      "message": "Both file is needed?",
+      "range": {
+        "startLine": 205,
+        "startChar": 1,
+        "endLine": 206,
+        "endChar": 80
+      },
+      "revId": "5886f51ee3018b419ecb80b55525ecbc60245077",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
