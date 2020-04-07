@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "baf8c960_2cd6e683",
+        "filename": "platform/ext/target/cypress/psoc64/smpu_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2020-04-07T23:22:19Z",
+      "side": 1,
+      "message": "Pls see below",
+      "parentUuid": "e154c5b8_ccca9cb2",
+      "range": {
+        "startLine": 220,
+        "startChar": 18,
+        "endLine": 220,
+        "endChar": 29
+      },
+      "revId": "c07262ef500eb8865e51b804172b41dc5e61991e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1987636e_565c7ba9",
         "filename": "platform/ext/target/cypress/psoc64/smpu_config.h",
         "patchSetId": 1
@@ -106,6 +130,30 @@
       "writtenOn": "2020-04-07T07:11:38Z",
       "side": 1,
       "message": "Since SMPU11 occupies the last subregion of SMPU10, the size of SMPU 11 region should be 8KB (64/8).\nTherefore, it looks that 2 SMPU is required here to achieve a 2KB region:\n1st SMPU: size 8KB, the last subregion of SMPU10, privileged data. Last 2 subregions disabled for Executable SRAM.\n2nd SMPU: Executable SRAM with size 2KB. Last 2 subregions of 1st SMPU.",
+      "range": {
+        "startLine": 250,
+        "startChar": 28,
+        "endLine": 250,
+        "endChar": 51
+      },
+      "revId": "c07262ef500eb8865e51b804172b41dc5e61991e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80434754_05370be3",
+        "filename": "platform/ext/target/cypress/psoc64/smpu_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2020-04-07T23:22:19Z",
+      "side": 1,
+      "message": "This is correct - if we wanted to disable 7th region of SMPU10 and create two areas with two different sets of permissions we would need two SMPU\u0027s.\nFortunately, we don\u0027t need this as the most of this 8K area requires the same permissions as the rest of SMPU10\u0027s regions. This patch uses just one SMPU11 that overrides SMPU10 permissions on the last 2K (with +X -W).",
+      "parentUuid": "1987636e_565c7ba9",
       "range": {
         "startLine": 250,
         "startChar": 28,
