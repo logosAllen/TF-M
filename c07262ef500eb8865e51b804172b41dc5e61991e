@@ -46,6 +46,75 @@
       "revId": "c07262ef500eb8865e51b804172b41dc5e61991e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db5d4a90_72403e93",
+        "filename": "platform/ext/target/cypress/psoc64/partition/region_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-07T07:11:38Z",
+      "side": 1,
+      "message": "2KB?",
+      "range": {
+        "startLine": 124,
+        "startChar": 11,
+        "endLine": 124,
+        "endChar": 15
+      },
+      "revId": "c07262ef500eb8865e51b804172b41dc5e61991e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e154c5b8_ccca9cb2",
+        "filename": "platform/ext/target/cypress/psoc64/smpu_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-07T07:11:38Z",
+      "side": 1,
+      "message": "If SMPU11 overwrites the subregion 7, the subregion 7 of SMPU 10 should be disabled explicitly here. Right?",
+      "range": {
+        "startLine": 220,
+        "startChar": 18,
+        "endLine": 220,
+        "endChar": 29
+      },
+      "revId": "c07262ef500eb8865e51b804172b41dc5e61991e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1987636e_565c7ba9",
+        "filename": "platform/ext/target/cypress/psoc64/smpu_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-07T07:11:38Z",
+      "side": 1,
+      "message": "Since SMPU11 occupies the last subregion of SMPU10, the size of SMPU 11 region should be 8KB (64/8).\nTherefore, it looks that 2 SMPU is required here to achieve a 2KB region:\n1st SMPU: size 8KB, the last subregion of SMPU10, privileged data. Last 2 subregions disabled for Executable SRAM.\n2nd SMPU: Executable SRAM with size 2KB. Last 2 subregions of 1st SMPU.",
+      "range": {
+        "startLine": 250,
+        "startChar": 28,
+        "endLine": 250,
+        "endChar": 51
+      },
+      "revId": "c07262ef500eb8865e51b804172b41dc5e61991e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
