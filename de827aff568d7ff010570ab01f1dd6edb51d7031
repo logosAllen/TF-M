@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18a0536a_e4efdf20",
+        "filename": "test/suites/attestation/attest_token_decode.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-07T04:03:28Z",
+      "side": 1,
+      "message": "Why not just \"return ATTEST_TOKEN_ERR_SUCCESS\". Thus return_value and break can be removed.",
+      "range": {
+        "startLine": 79,
+        "startChar": 8,
+        "endLine": 79,
+        "endChar": 22
+      },
+      "revId": "de827aff568d7ff010570ab01f1dd6edb51d7031",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
