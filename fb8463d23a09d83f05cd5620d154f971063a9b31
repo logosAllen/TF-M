@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3be962c_2cfc4b34",
+        "filename": "platform/ext/target/cypress/psoc64/nv_counters.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-07T06:29:32Z",
+      "side": 1,
+      "message": "I\u0027d like to put the `init_value` at the beginning of `nv_counters_t`.\nOtherwise, a rare corner case may (actually we did meet it before) occur:\n1. The number of nv counters decreases\n2. The value of removed counter, in which `init_value` currently stays, had the same value of NV_COUNTER_INITIALIZED.\n3. The nv_counters are considered as initialized by mistake.",
+      "revId": "fb8463d23a09d83f05cd5620d154f971063a9b31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f8dca27_35bb4085",
+        "filename": "platform/ext/target/cypress/psoc64/nv_counters.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-07T06:29:32Z",
+      "side": 1,
+      "message": "May I suggest to read back-up nv_counters before checking the `init_value`?\nIf it corrupts during/before nv_counters are written in nv_counters setting, the nv_counter value is valid but out-of-date.\nTherefore, we have to copy the updated back-up counters to the nv_counters.",
+      "revId": "fb8463d23a09d83f05cd5620d154f971063a9b31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
