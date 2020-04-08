@@ -918,7 +918,9 @@ GetNext_FullItem(QCBORDecodeContext *me, QCBORItem *pDecodedItem)
 Done:
    if(nReturn != QCBOR_SUCCESS && !UsefulBuf_IsNULLC(FullString)) {
       // Getting the item failed, clean up the allocated memory
-      StringAllocator_Free(pAllocator, UNCONST_POINTER(FullString.ptr));
+      if(pAllocator) {
+         StringAllocator_Free(pAllocator, UNCONST_POINTER(FullString.ptr));
+      }
    }
 
    return nReturn;
