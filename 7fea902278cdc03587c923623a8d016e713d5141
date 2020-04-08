@@ -2,6 +2,125 @@
   "comments": [
     {
       "key": {
+        "uuid": "1c6c5fb0_90450941",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/Device/Include/cmsis.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-08T10:43:55Z",
+      "side": 1,
+      "message": "Please add copyright and license",
+      "revId": "7fea902278cdc03587c923623a8d016e713d5141",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d5e8c12_b8fc1254",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/Device/Include/platform_irq.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-08T10:43:55Z",
+      "side": 1,
+      "message": "The internal file structure of a TF-M platform directory can be decided by the platform implementation. So if a file that exists in other platform, but has no relevance in this platform, can be deleted from the commit.",
+      "revId": "7fea902278cdc03587c923623a8d016e713d5141",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bffe4228_ef7e625e",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/Device/Source/armclang/LPC55S69_cm33_core0_s.sct",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-08T10:43:55Z",
+      "side": 1,
+      "message": "Secure scatter files (along with linker scripts) should be generated from template",
+      "revId": "7fea902278cdc03587c923623a8d016e713d5141",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c145974f_ade507d0",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/Device/Source/armgcc/LPC55S69_cm33_core0_ns.lds",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-08T10:43:55Z",
+      "side": 1,
+      "message": "The preprocessed version of the linker script should be created by the build system, so no need to add this file.",
+      "revId": "7fea902278cdc03587c923623a8d016e713d5141",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "116ad46f_841ee87f",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/Device/Source/armgcc/LPC55S69_cm33_core0_s.lds",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-08T10:43:55Z",
+      "side": 1,
+      "message": "The preprocessed version of the linker script should be created by the build system, so no need to add this file.",
+      "revId": "7fea902278cdc03587c923623a8d016e713d5141",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31d1d7b2_def54532",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/Native_Driver/LPC55S69.yml",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-08T10:43:55Z",
+      "side": 1,
+      "message": "Is it a good idea to upstream this file?\n\nI\u0027m not sure what the purpose if it, but it seems to be containing information about the TF-M source as well, not only the platform directory. This can be problematic, as the project evolves, the TF-M structure might fail, and maintaining this file seems to be nontrivial.",
+      "revId": "7fea902278cdc03587c923623a8d016e713d5141",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bee74416_360165a9",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/Native_Driver/components/serial_manager/serial_manager.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-08T10:43:55Z",
+      "side": 1,
+      "message": "I\u0027m confused about the content of this directory. \n\nThe source code sems to be some kind of FreeRTOS driver, or app, and there seems to be windows driver in it (I giess from the inf file)\n\nI don\u0027t think this should be upstreamed to TF-M. Could you please elaborate on the reasons why this needs to be added?",
+      "revId": "7fea902278cdc03587c923623a8d016e713d5141",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8b4edfb4_15472a07",
         "filename": "platform/ext/target/nxp/lpcxpresso55s69/README.rst",
         "patchSetId": 6
@@ -211,6 +330,144 @@
       "revId": "7fea902278cdc03587c923623a8d016e713d5141",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "26c3d648_15de128f",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/spm_hal.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-08T10:43:55Z",
+      "side": 1,
+      "message": "Please rename the function to better reflect the peripheral being configured (e.g. ahb_secure_control_memory_init or similar)",
+      "range": {
+        "startLine": 45,
+        "startChar": 10,
+        "endLine": 45,
+        "endChar": 22
+      },
+      "revId": "7fea902278cdc03587c923623a8d016e713d5141",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "579e58a6_bd1680b9",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/spm_hal.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-08T10:43:55Z",
+      "side": 1,
+      "message": "Please rename the function to better reflect the peripheral being configured (e.g. ahb_secure_control_peripheral_init or similar)",
+      "range": {
+        "startLine": 49,
+        "startChar": 10,
+        "endLine": 49,
+        "endChar": 22
+      },
+      "revId": "7fea902278cdc03587c923623a8d016e713d5141",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70ec3098_6466faaf",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/spm_hal.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-08T10:43:55Z",
+      "side": 1,
+      "message": "It should be OK to change the text to Security violation. Currently nothing depends on this (e.g. automated test), and later if we want to use this, we can put the uniform text in tfm_access_violation_handler();",
+      "range": {
+        "startLine": 239,
+        "startChar": 14,
+        "endLine": 239,
+        "endChar": 32
+      },
+      "revId": "7fea902278cdc03587c923623a8d016e713d5141",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a50a0833_14e93299",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/target_cfg.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-08T10:43:55Z",
+      "side": 1,
+      "message": "Please update comment",
+      "range": {
+        "startLine": 156,
+        "startChar": 4,
+        "endLine": 156,
+        "endChar": 60
+      },
+      "revId": "7fea902278cdc03587c923623a8d016e713d5141",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03b12725_89929c8f",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/target_cfg.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-08T10:43:55Z",
+      "side": 1,
+      "message": "Please update comment",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 166,
+        "endChar": 36
+      },
+      "revId": "7fea902278cdc03587c923623a8d016e713d5141",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc2ddaaa_24b7202c",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-08T10:43:55Z",
+      "side": 1,
+      "message": "Please check whether it is defined:\n\n    if(DEFINED PLATFORM_LIB_PATH)\n        ...",
+      "range": {
+        "startLine": 320,
+        "startChar": 1,
+        "endLine": 320,
+        "endChar": 22
+      },
+      "revId": "7fea902278cdc03587c923623a8d016e713d5141",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
