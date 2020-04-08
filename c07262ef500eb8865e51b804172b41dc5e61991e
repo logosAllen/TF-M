@@ -187,6 +187,30 @@
       "revId": "c07262ef500eb8865e51b804172b41dc5e61991e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26f62767_aa8e8ce3",
+        "filename": "platform/ext/target/cypress/psoc64/smpu_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-04-08T16:15:59Z",
+      "side": 1,
+      "message": "When two SMPUs cover the same address space, the higher-numbered one wins, so if it\u0027s covered by SMPU11, SMPU10 doesn\u0027t matter.",
+      "parentUuid": "80434754_05370be3",
+      "range": {
+        "startLine": 250,
+        "startChar": 28,
+        "endLine": 250,
+        "endChar": 51
+      },
+      "revId": "c07262ef500eb8865e51b804172b41dc5e61991e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
