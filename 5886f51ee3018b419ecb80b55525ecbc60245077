@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ef24d8d7_ab291a39",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-08T06:29:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c20cdfd_0c89b1cd",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 1
+      },
+      "revId": "5886f51ee3018b419ecb80b55525ecbc60245077",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed06b268_6527889b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "5886f51ee3018b419ecb80b55525ecbc60245077",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "011baf1f_8c828d15",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-08T06:29:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed06b268_6527889b",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 51
+      },
+      "revId": "5886f51ee3018b419ecb80b55525ecbc60245077",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "19fcbe73_251d87c3",
+        "filename": "docs/user_guides/tfm_secure_boot.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-08T06:29:31Z",
+      "side": 1,
+      "message": "This should have been No, and you will now get an error message when BL2 is defined.",
+      "parentUuid": "0d117ea1_524d5344",
+      "range": {
+        "startLine": 234,
+        "startChar": 15,
+        "endLine": 234,
+        "endChar": 20
+      },
+      "revId": "5886f51ee3018b419ecb80b55525ecbc60245077",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d81aa14_ebb16fd3",
         "filename": "platform/ext/lpc55s69.cmake",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "5886f51ee3018b419ecb80b55525ecbc60245077",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2296893e_b1d39c33",
+        "filename": "platform/ext/lpc55s69.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-08T06:29:31Z",
+      "side": 1,
+      "message": "It is planned to add BL2 support, but getting the board support files merged in before that work is complete seemed to still be useful to allow TF-M testing on the LPC55S69, which is relatively easy and affordable to source as a platform.",
+      "parentUuid": "3d81aa14_ebb16fd3",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 127
+      },
+      "revId": "5886f51ee3018b419ecb80b55525ecbc60245077",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "93a2b8bb_0990e7a2",
+        "filename": "platform/ext/lpc55s69.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-08T06:29:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94ed71f1_d21f64e8",
+      "range": {
+        "startLine": 34,
+        "startChar": 7,
+        "endLine": 34,
+        "endChar": 9
+      },
+      "revId": "5886f51ee3018b419ecb80b55525ecbc60245077",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34f20299_1b3f2c54",
         "filename": "platform/ext/lpc55s69.cmake",
         "patchSetId": 3
@@ -137,6 +257,30 @@
       "revId": "5886f51ee3018b419ecb80b55525ecbc60245077",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72b97794_291c4299",
+        "filename": "platform/ext/lpc55s69.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-08T06:29:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34f20299_1b3f2c54",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 8
+      },
+      "revId": "5886f51ee3018b419ecb80b55525ecbc60245077",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "0b1b5463_ecfbce8b",
+        "filename": "platform/ext/lpc55s69.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-08T06:29:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19a7dc48_34fc6bf6",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 114
+      },
+      "revId": "5886f51ee3018b419ecb80b55525ecbc60245077",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0265f66c_10b747be",
         "filename": "platform/ext/lpc55s69.cmake",
         "patchSetId": 3
@@ -183,6 +351,30 @@
       "revId": "5886f51ee3018b419ecb80b55525ecbc60245077",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b02b4338_357720aa",
+        "filename": "platform/ext/lpc55s69.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-08T06:29:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0265f66c_10b747be",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 103
+      },
+      "revId": "5886f51ee3018b419ecb80b55525ecbc60245077",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "b1f302de_78a7b918",
+        "filename": "platform/ext/lpc55s69.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-08T06:29:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d9d58aa_fbe4b037",
+      "range": {
+        "startLine": 121,
+        "startChar": 3,
+        "endLine": 149,
+        "endChar": 108
+      },
+      "revId": "5886f51ee3018b419ecb80b55525ecbc60245077",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36408bea_ceec3eea",
         "filename": "platform/ext/lpc55s69.cmake",
         "patchSetId": 3
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "eea31098_90554063",
+        "filename": "platform/ext/lpc55s69.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-08T06:29:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36408bea_ceec3eea",
+      "range": {
+        "startLine": 158,
+        "startChar": 3,
+        "endLine": 158,
+        "endChar": 8
+      },
+      "revId": "5886f51ee3018b419ecb80b55525ecbc60245077",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15531f01_7046f759",
         "filename": "platform/ext/lpc55s69.cmake",
         "patchSetId": 3
@@ -252,6 +492,30 @@
       "revId": "5886f51ee3018b419ecb80b55525ecbc60245077",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37e4bce3_5097a14a",
+        "filename": "platform/ext/lpc55s69.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-08T06:29:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15531f01_7046f759",
+      "range": {
+        "startLine": 205,
+        "startChar": 1,
+        "endLine": 206,
+        "endChar": 80
+      },
+      "revId": "5886f51ee3018b419ecb80b55525ecbc60245077",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }

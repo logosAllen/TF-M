@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b8a358ae_68915e17",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-08T06:29:31Z",
+      "side": 1,
+      "message": "Updated to point to a .rst file instead. Included in the most recent patch set (#3).",
+      "parentUuid": "20acac99_19131441",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 53
+      },
+      "revId": "9165a7d675d860ddbd981f3f8b9f4e3dc9a34db6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13a5805b_11fe7f34",
         "filename": "platform/ext/lpc55s69.cmake",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "9165a7d675d860ddbd981f3f8b9f4e3dc9a34db6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac2a9e19_f51b0c72",
+        "filename": "platform/ext/lpc55s69.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-08T06:29:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13a5805b_11fe7f34",
+      "range": {
+        "startLine": 3,
+        "startChar": 16,
+        "endLine": 3,
+        "endChar": 22
+      },
+      "revId": "9165a7d675d860ddbd981f3f8b9f4e3dc9a34db6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "10b3e2c7_4deec386",
+        "filename": "platform/ext/lpc55s69.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-08T06:29:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8949eb1a_e067631d",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 26
+      },
+      "revId": "9165a7d675d860ddbd981f3f8b9f4e3dc9a34db6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "587cad32_4222ff42",
         "filename": "platform/ext/lpc55s69.cmake",
         "patchSetId": 1
@@ -114,6 +186,30 @@
       "revId": "9165a7d675d860ddbd981f3f8b9f4e3dc9a34db6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f67256a9_f78ddd60",
+        "filename": "platform/ext/lpc55s69.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-08T06:29:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "587cad32_4222ff42",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 1
+      },
+      "revId": "9165a7d675d860ddbd981f3f8b9f4e3dc9a34db6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
