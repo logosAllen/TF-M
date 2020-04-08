@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "59c1d9de_d2278a8a",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/README.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-08T09:40:43Z",
+      "side": 1,
+      "message": "Added back in with patch 8, inside the scripts folder upon request. Platform-agnostic Python versions can be added at a later time (for Windows users).",
+      "parentUuid": "d6cd0172_ba66ee3f",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 30
+      },
+      "revId": "7fea902278cdc03587c923623a8d016e713d5141",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ed958b8_a0438d70",
         "filename": "platform/ext/target/nxp/lpcxpresso55s69/README.rst",
         "patchSetId": 6
