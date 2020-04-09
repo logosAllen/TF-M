@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "da6f1db5_bf080994",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-04-09T06:09:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e4b5410_e4777f20",
+      "range": {
+        "startLine": 10,
+        "startChar": 39,
+        "endLine": 10,
+        "endChar": 55
+      },
+      "revId": "580967218ba303c90a6c63eff93d9d9ee3bb72c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de3147fe_b26a8192",
         "filename": "secure_fw/spm/spm_func.c",
         "patchSetId": 4
