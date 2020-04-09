@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b14680d7_93ea45f0",
+        "filename": "secure_fw/services/internal_trusted_storage/flash/its_flash.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-09T08:36:54Z",
+      "side": 1,
+      "message": "\"complete\" is a little confusing. Is \"setup\" or \"prepare\" better?\nSorry about my poor vocabulary. :)",
+      "range": {
+        "startLine": 73,
+        "startChar": 11,
+        "endLine": 73,
+        "endChar": 19
+      },
+      "revId": "a62d64017d04938f90ac00abae30843717704535",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b5160a0_a447c6fe",
+        "filename": "secure_fw/services/internal_trusted_storage/flash/its_flash_info_external.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-09T08:36:54Z",
+      "side": 1,
+      "message": "It may be necessary to add a line `(void)info;` here. Otherwise, some compilers may throw out a warning.\nAlternatively, a macro is more simple when no return is required.",
+      "revId": "a62d64017d04938f90ac00abae30843717704535",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0324689f_6e1453ed",
+        "filename": "secure_fw/services/internal_trusted_storage/flash_fs/its_flash_fs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-09T08:36:54Z",
+      "side": 1,
+      "message": "Is it better to return an error code to caller?",
+      "range": {
+        "startLine": 497,
+        "startChar": 0,
+        "endLine": 498,
+        "endChar": 13
+      },
+      "revId": "a62d64017d04938f90ac00abae30843717704535",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "996e8fe4_18473e49",
+        "filename": "secure_fw/services/internal_trusted_storage/flash_fs/its_flash_fs.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-09T08:36:54Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 504,
+        "startChar": 0,
+        "endLine": 505,
+        "endChar": 9
+      },
+      "revId": "a62d64017d04938f90ac00abae30843717704535",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0573dcaa_b0b1ce2d",
+        "filename": "secure_fw/services/internal_trusted_storage/flash_fs/its_flash_fs_check_info.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-09T08:36:54Z",
+      "side": 1,
+      "message": "Do you mind fixing the over-80-chars?",
+      "range": {
+        "startLine": 34,
+        "startChar": 79,
+        "endLine": 34,
+        "endChar": 82
+      },
+      "revId": "a62d64017d04938f90ac00abae30843717704535",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
