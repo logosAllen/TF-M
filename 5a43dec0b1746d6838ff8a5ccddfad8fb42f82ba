@@ -22,6 +22,30 @@
       "revId": "5a43dec0b1746d6838ff8a5ccddfad8fb42f82ba",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9045df9_f391ba8f",
+        "filename": "test/suites/attestation/attest_token_decode.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-04-09T17:43:37Z",
+      "side": 1,
+      "message": "Yeah, I thought about that.\n\nThere\u0027s nothing to explicitly dictate the style here in docs/about/coding_guide.rst.\n\nLooking at the existing code under secure_fw, there are three similar switch statements:\nt_cose_err_to_attest_err() has return without break.\nerror_mapping_to_psa_status_t() has return with break.\nerror_mapping_to_psa_attest_err_t() has return with break.\nSo I went with the 2/3 majority as \"the TFM style\".",
+      "parentUuid": "081aae9e_ca18a5cd",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 78,
+        "endChar": 13
+      },
+      "revId": "5a43dec0b1746d6838ff8a5ccddfad8fb42f82ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
