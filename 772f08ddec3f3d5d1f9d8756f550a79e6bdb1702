@@ -589,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "37f10db2_ec9af802",
+        "filename": "platform/ext/target/stm/stm32l5xx/nucleo_l552ze_q.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-09T08:54:12Z",
+      "side": 1,
+      "message": "I have checked and proprietary licenses are not allowed in TF-M. If you can publish the file with BSD-3 that would be great (dual license might also acceptable, but not sure), otherwise the template implementation is fine.",
+      "parentUuid": "f258ff6a_808065ed",
+      "range": {
+        "startLine": 129,
+        "startChar": 42,
+        "endLine": 129,
+        "endChar": 72
+      },
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9076577b_59dd948a",
         "filename": "platform/ext/target/stm/stm32l5xx/nucleo_l552ze_q.cmake",
         "patchSetId": 2
