@@ -46,6 +46,30 @@
       "revId": "a7ea46f7b09e277b2497f57778f52ccc26832d24",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfddbc9e_fd89ee1c",
+        "filename": "secure_fw/core/ipc/tfm_wait.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-10T09:06:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "49280cb8_6b4a4b04",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "a7ea46f7b09e277b2497f57778f52ccc26832d24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
