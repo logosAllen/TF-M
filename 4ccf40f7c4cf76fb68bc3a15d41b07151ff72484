@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c376bf3_87afead4",
+        "filename": "secure_fw/core/tfm_core_svcalls_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-04-13T11:02:00Z",
+      "side": 1,
+      "message": "If you want to adjust the order of the header files, this one should be put at the end of those headers since it includes path.\nAlso, take care of other headers in alphabetical order.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 30
+      },
+      "revId": "4ccf40f7c4cf76fb68bc3a15d41b07151ff72484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ea4a2a9_19e96ba1",
+        "filename": "secure_fw/spm/spm_api.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-04-13T11:02:00Z",
+      "side": 1,
+      "message": "defined(TFM_PSA_API)",
+      "range": {
+        "startLine": 859,
+        "startChar": 10,
+        "endLine": 859,
+        "endChar": 28
+      },
+      "revId": "4ccf40f7c4cf76fb68bc3a15d41b07151ff72484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e334a500_c012ce61",
+        "filename": "secure_fw/spm/spm_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-04-13T11:02:00Z",
+      "side": 1,
+      "message": "miss static?",
+      "range": {
+        "startLine": 539,
+        "startChar": 0,
+        "endLine": 540,
+        "endChar": 1
+      },
+      "revId": "4ccf40f7c4cf76fb68bc3a15d41b07151ff72484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03df450e_43fb15ed",
+        "filename": "secure_fw/spm/spm_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1329,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-04-13T11:02:00Z",
+      "side": 1,
+      "message": "add a \\breif introduction for this function.",
+      "range": {
+        "startLine": 1329,
+        "startChar": 1,
+        "endLine": 1329,
+        "endChar": 3
+      },
+      "revId": "4ccf40f7c4cf76fb68bc3a15d41b07151ff72484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c5a4f65_675754ae",
+        "filename": "secure_fw/spm/spm_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-04-13T11:02:00Z",
+      "side": 1,
+      "message": "static function?",
+      "range": {
+        "startLine": 1391,
+        "startChar": 0,
+        "endLine": 1391,
+        "endChar": 20
+      },
+      "revId": "4ccf40f7c4cf76fb68bc3a15d41b07151ff72484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
