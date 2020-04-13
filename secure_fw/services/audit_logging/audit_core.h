@@ -130,7 +130,7 @@ struct log_tlr {
  * \brief Initializes the Audit logging service
  *        during the TFM boot up process
  *
- * \return Returns PSA_STATUS_T_SUCCESS if init has been completed,
+ * \return Returns PSA_SUCCESS if init has been completed,
  *         otherwise error as specified in \ref psa_status_t
  */
 psa_status_t audit_core_init(void);
