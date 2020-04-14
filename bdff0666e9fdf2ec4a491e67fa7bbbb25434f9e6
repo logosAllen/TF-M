@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d612cef7_92d591e5",
+        "filename": "secure_fw/core/include/tfm_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-04-14T06:49:49Z",
+      "side": 1,
+      "message": "Do we need to put these two headers under line 12?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 21
+      },
+      "revId": "bdff0666e9fdf2ec4a491e67fa7bbbb25434f9e6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
