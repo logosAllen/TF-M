@@ -22,6 +22,30 @@
       "revId": "10a0e0a2892280019515479451064b6786369797",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c441810d_e42bbcb5",
+        "filename": "secure_fw/services/audit_logging/audit_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-14T07:40:21Z",
+      "side": 1,
+      "message": "I guess Cypress copyright should be added if necessary.",
+      "parentUuid": "7293e60d_28674328",
+      "range": {
+        "startLine": 2,
+        "startChar": 3,
+        "endLine": 2,
+        "endChar": 61
+      },
+      "revId": "10a0e0a2892280019515479451064b6786369797",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
