@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c172f411_d0f0a2be",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-04-14T08:28:02Z",
+      "side": 1,
+      "message": "Suggest using a full name when it first met.",
+      "range": {
+        "startLine": 12,
+        "startChar": 41,
+        "endLine": 12,
+        "endChar": 47
+      },
+      "revId": "431c94e00c201929700428bd387c3685dc114083",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc2b8e41_737944b8",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-04-14T08:28:02Z",
+      "side": 1,
+      "message": "Only list the shortage of the toolchain provides runtime library. What about the others? Such as more memory usage without a shared API library. Do we need to mention that?",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 21
+      },
+      "revId": "431c94e00c201929700428bd387c3685dc114083",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57a3afae_a85cd275",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-04-14T08:28:02Z",
+      "side": 1,
+      "message": "I think it will be better to say as \"A new runtime library\". And this is only the aim this doc wants to say.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 17
+      },
+      "revId": "431c94e00c201929700428bd387c3685dc114083",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8956cb83_d49686a3",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-04-14T08:28:02Z",
+      "side": 1,
+      "message": "I think you should add a chapter for these requirements, such as \"Mandatory Requirements\" for the above context will refer to these.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 26
+      },
+      "revId": "431c94e00c201929700428bd387c3685dc114083",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f99a5f1_3fbf98d2",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-04-14T08:28:02Z",
+      "side": 1,
+      "message": "What is listed here are some security requirements. What about change this name to security?",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 15
+      },
+      "revId": "431c94e00c201929700428bd387c3685dc114083",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8989313_cd8cde62",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-04-14T08:28:02Z",
+      "side": 1,
+      "message": "As the above say, Design Principal is the 1st level chapter, this chapter also belongs to the Design Principal chapter. I think we should add a dedicated 2nd level chapter the requirement and refer it here.",
+      "range": {
+        "startLine": 79,
+        "startChar": 58,
+        "endLine": 79,
+        "endChar": 74
+      },
+      "revId": "431c94e00c201929700428bd387c3685dc114083",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b897245_03683c16",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-04-14T08:28:02Z",
+      "side": 1,
+      "message": "system-provided",
+      "range": {
+        "startLine": 222,
+        "startChar": 2,
+        "endLine": 222,
+        "endChar": 17
+      },
+      "revId": "431c94e00c201929700428bd387c3685dc114083",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61294496_08772f77",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-04-14T08:28:02Z",
+      "side": 1,
+      "message": "are:",
+      "range": {
+        "startLine": 224,
+        "startChar": 12,
+        "endLine": 224,
+        "endChar": 13
+      },
+      "revId": "431c94e00c201929700428bd387c3685dc114083",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04a2f7e5_4f0cdc57",
+        "filename": "docs/design_documents/tfm_secure_partition_runtime_library.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-04-14T08:28:02Z",
+      "side": 1,
+      "message": "Does this requirement apply to isolation level 1? If yes, we need MPU to do that?",
+      "range": {
+        "startLine": 227,
+        "startChar": 21,
+        "endLine": 227,
+        "endChar": 33
+      },
+      "revId": "431c94e00c201929700428bd387c3685dc114083",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
