@@ -178,6 +178,24 @@
     },
     {
       "key": {
+        "uuid": "30b57db8_13c68b19",
+        "filename": "platform/ext/target/musca_s1/services/src/tfm_ioctl_ns_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-14T12:10:55Z",
+      "side": 1,
+      "message": "Fair enough, thanks for clarification. I did not noticed that this pattern already exist.",
+      "parentUuid": "7eff1600_7908e5b1",
+      "revId": "eda9765c2cf7256883f1004371fa3ea9f5767df8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "84d82ddb_d19970c4",
         "filename": "platform/ext/target/musca_s1/services/src/tfm_ioctl_ns_api.c",
         "patchSetId": 1
@@ -295,6 +313,30 @@
       "side": 1,
       "message": "The referred change is not yet merged, should I rebase my changes onto that, or just wait for it to get merged?",
       "parentUuid": "0c3454b4_582c14bc",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 24
+      },
+      "revId": "eda9765c2cf7256883f1004371fa3ea9f5767df8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02cd5844_62c0f4e8",
+        "filename": "platform/ext/target/musca_s1/services/src/tfm_platform_system.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-14T12:10:55Z",
+      "side": 1,
+      "message": "Please rebase onto that change, otherwise it is very likely that this newly introduced check won\u0027t be removed.",
+      "parentUuid": "cc0bc894_2dea16cc",
       "range": {
         "startLine": 17,
         "startChar": 0,
