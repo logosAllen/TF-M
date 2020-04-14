@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dee357ea_9510ca26",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-14T13:15:29Z",
+      "side": 1,
+      "message": "In case of asymmetric key the instance_id is calculated only in attestation_core.c: attest_add_instance_id_claim(). However it is true that it could be done earlier in attest_register_initial_attestation_key(). Do you plan to move the calculation of instance_id in both case to there?",
+      "range": {
+        "startLine": 149,
+        "startChar": 55,
+        "endLine": 149,
+        "endChar": 96
+      },
+      "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebc04e36_8aa91ab7",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-14T13:15:29Z",
+      "side": 1,
+      "message": "I\u0027m wondering whether is it worth to extend the HAL API with a new function call or instead reuse the existing \n\ntfm_plat_get_initial_attest_key(uint8_t          *key_buf,\n                                uint32_t          size,\n                                struct ecc_key_t *ecc_key,\n                                psa_ecc_curve_t  *curve_type)\n\nfunction and refactor to fit the purpose:\n\ntfm_plat_get_initial_attest_key(uint8_t          *key_buf,\n                                size_t            key_buf_len,\n                                size_t           *key_len,\n                                psa_algorithm_t  *key_alg\n                                psa_ecc_curve_t  *curve_type)",
+      "range": {
+        "startLine": 495,
+        "startChar": 2,
+        "endLine": 495,
+        "endChar": 28
+      },
+      "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "009a075c_891b29da",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-14T13:15:29Z",
+      "side": 1,
+      "message": "I might miss something, but there is a key_id calculation in attestation_key.c: attest_get_cose_key_id() -\u003e attest_encode_key_to_cose_key(). Is it only applicable for asymmetric keys?",
+      "range": {
+        "startLine": 523,
+        "startChar": 0,
+        "endLine": 523,
+        "endChar": 64
+      },
+      "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00450591_ddf62393",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-14T13:15:29Z",
+      "side": 1,
+      "message": "Is it the pair of attest_get_initial_attestation_key_id()?",
+      "range": {
+        "startLine": 529,
+        "startChar": 24,
+        "endLine": 529,
+        "endChar": 56
+      },
+      "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9182305_fb380f2d",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-14T13:15:29Z",
+      "side": 1,
+      "message": "So far the design pattern was in the HAL layer that caller must allocate a buffer, where the platform specific implementation copies the data. This is the opposite.",
+      "range": {
+        "startLine": 535,
+        "startChar": 6,
+        "endLine": 535,
+        "endChar": 10
+      },
+      "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
