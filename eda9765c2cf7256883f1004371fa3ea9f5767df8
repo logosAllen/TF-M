@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "757ce272_e140e9d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-14T08:20:32Z",
+      "side": 1,
+      "message": "this platform",
+      "range": {
+        "startLine": 10,
+        "startChar": 33,
+        "endLine": 10,
+        "endChar": 48
+      },
+      "revId": "eda9765c2cf7256883f1004371fa3ea9f5767df8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce2ec7ad_302e4b94",
+        "filename": "platform/ext/musca_s1.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-14T08:20:32Z",
+      "side": 1,
+      "message": "only style comment:\n- Please move it next to uart_pl011_drv.c to have the ALL_SRC_C file in the same place\n- either use single list() for file which appended to the same list, or has a list() call per file, usually this is the style.",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 91
+      },
+      "revId": "eda9765c2cf7256883f1004371fa3ea9f5767df8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1ddc99f_003b9a31",
+        "filename": "platform/ext/target/musca_s1/Native_Driver/gpio_cmsdk_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-14T08:20:32Z",
+      "side": 1,
+      "message": "80 char",
+      "range": {
+        "startLine": 184,
+        "startChar": 68,
+        "endLine": 184,
+        "endChar": 84
+      },
+      "revId": "eda9765c2cf7256883f1004371fa3ea9f5767df8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd15c72a_bbfe6e95",
+        "filename": "platform/ext/target/musca_s1/services/src/tfm_ioctl_ns_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-14T08:20:32Z",
+      "side": 1,
+      "message": "I\u0027m not sure that this file is in the right folder. Should not this be moved to to interface/src folder? Usually NS API files are there.",
+      "revId": "eda9765c2cf7256883f1004371fa3ea9f5767df8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84d82ddb_d19970c4",
+        "filename": "platform/ext/target/musca_s1/services/src/tfm_ioctl_ns_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-14T08:20:32Z",
+      "side": 1,
+      "message": "Style comment, please check all func, also in other similar file:\n\n    some code\n\n    return \u003cvalue\u003e\n}",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 15
+      },
+      "revId": "eda9765c2cf7256883f1004371fa3ea9f5767df8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1891746_bb055fbe",
+        "filename": "platform/ext/target/musca_s1/services/src/tfm_ioctl_ns_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-14T08:20:32Z",
+      "side": 1,
+      "message": "one empty line is enough",
+      "revId": "eda9765c2cf7256883f1004371fa3ea9f5767df8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c3454b4_582c14bc",
+        "filename": "platform/ext/target/musca_s1/services/src/tfm_platform_system.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-14T08:20:32Z",
+      "side": 1,
+      "message": "recently there was a change which removed these individual checks:\nhttps://review.trustedfirmware.org/c/trusted-firmware-m/+/3484\nPlease check, whether this check is really necessary here.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 24
+      },
+      "revId": "eda9765c2cf7256883f1004371fa3ea9f5767df8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4af7c19f_52f6d59f",
+        "filename": "platform/ext/target/musca_s1/services/src/tfm_platform_system.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-14T08:20:32Z",
+      "side": 1,
+      "message": "see comment above",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 24
+      },
+      "revId": "eda9765c2cf7256883f1004371fa3ea9f5767df8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
