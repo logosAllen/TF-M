@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "690cb1da_d458a551",
+        "filename": "docs/design_documents/tfm_profile_small.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-15T03:35:10Z",
+      "side": 1,
+      "message": "Thx for review, David. Sorry for delayed reply.\n\nActually, there were much more discussions on Profile naming, than on its features. All proposals sounded reasonable. Your suggestion makes sense as well. :)\nIt sounds more formal and unified to put \"Profile\" at first, if I must find a reason to keep current naming. :P\n\nIMOO, the naming is not the most urgent so far. May I suggest to focus on the feature list details now? We can discuss the naming later and it is very convenient to replace the names.",
+      "parentUuid": "612de620_84e71d66",
+      "revId": "6b67815a8d5be49ddfb78e845a41c19b57c6dfa5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d64b00c4_c91712b0",
         "filename": "docs/design_documents/tfm_profile_small.rst",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2020-04-10T00:29:32Z",
       "side": 1,
       "message": "I realize this is still being defined. What I envision this small profile working like is that secure calls are implemented as simple secure function calls.  It should be possible to allow the NS scheduler to interrupt these, but as stated below, the NS code should use some kind of mechanism to make sure there aren\u0027t multiple secure calls.\n\nAlternatively, if there are no real resources used on the secure side, the secure \"context\" would merely just be the NS scheduler\u0027s context.  The main reason I can think of to forbid multiple calls is because the secure side should have its own stack.\n\nI think it is important to define this in such a way that secure calls can be made without the need for context switches.  The secure call would be made from thread mode, and the secure code would run in thread mode.  In simple cases where the secure side is not managing hardware (many of these constrained devices do not have any special crypto hardware), there would be no need to drop into handler mode on the secure side.\n\nThis would allow there to be an SPE even in environments where CPU performance is a limiting factor, as these secure calls would only cost a few instructions.",
+      "revId": "6b67815a8d5be49ddfb78e845a41c19b57c6dfa5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "013a7df4_6d92f100",
+        "filename": "docs/design_documents/tfm_profile_small.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-15T03:35:10Z",
+      "side": 1,
+      "message": "In current TF-M implementation, a mutex is used in PSA API interface in NS to prevent multiple secure contexts. Please check section `Single secure context` below. According to my own understanding of Library model implementation, Library model does run in thread mode in secure world.\n\nIMO, the actual implementation and optimization of Library model, is actually out of scope of Profile Small definition.",
+      "parentUuid": "d64b00c4_c91712b0",
       "revId": "6b67815a8d5be49ddfb78e845a41c19b57c6dfa5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
