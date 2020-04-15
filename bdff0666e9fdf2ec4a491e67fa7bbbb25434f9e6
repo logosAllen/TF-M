@@ -22,6 +22,53 @@
       "revId": "bdff0666e9fdf2ec4a491e67fa7bbbb25434f9e6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b86df000_4cd19a48",
+        "filename": "secure_fw/core/include/tfm_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-04-15T03:25:49Z",
+      "side": 1,
+      "message": "Yes, should move to line 12.",
+      "parentUuid": "d612cef7_92d591e5",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 21
+      },
+      "revId": "bdff0666e9fdf2ec4a491e67fa7bbbb25434f9e6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa580c1c_3cfbf448",
+        "filename": "secure_fw/core/include/tfm_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-04-15T03:25:49Z",
+      "side": 1,
+      "message": "Please make sure it is suitable to put it here. It will include the multi-core which works in the IPC mode currently.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 19
+      },
+      "revId": "bdff0666e9fdf2ec4a491e67fa7bbbb25434f9e6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
