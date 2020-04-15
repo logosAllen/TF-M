@@ -71,6 +71,75 @@
     },
     {
       "key": {
+        "uuid": "7a759600_2d62d653",
+        "filename": "secure_fw/spm/spm_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-04-15T06:30:01Z",
+      "side": 1,
+      "message": "SPM functions",
+      "range": {
+        "startLine": 760,
+        "startChar": 27,
+        "endLine": 760,
+        "endChar": 38
+      },
+      "revId": "4ccf40f7c4cf76fb68bc3a15d41b07151ff72484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee1b74bd_0824f896",
+        "filename": "secure_fw/spm/spm_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-04-15T06:30:01Z",
+      "side": 1,
+      "message": "I think we should move this function to SPM too. But we need to think about how o name it to skip conflict with tfm_spm_psa_version().",
+      "range": {
+        "startLine": 774,
+        "startChar": 11,
+        "endLine": 774,
+        "endChar": 26
+      },
+      "revId": "4ccf40f7c4cf76fb68bc3a15d41b07151ff72484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b490c433_c2f818d3",
+        "filename": "secure_fw/spm/spm_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-04-15T06:30:01Z",
+      "side": 1,
+      "message": "SPM functions",
+      "range": {
+        "startLine": 858,
+        "startChar": 25,
+        "endLine": 858,
+        "endChar": 36
+      },
+      "revId": "4ccf40f7c4cf76fb68bc3a15d41b07151ff72484",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03df450e_43fb15ed",
         "filename": "secure_fw/spm/spm_ipc.c",
         "patchSetId": 7
