@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "3311d9bf_1b9dd7ed",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-15T14:44:29Z",
+      "side": 1,
+      "message": "Good idea. I assume this will be handled the same way regardless symmetric or asymmetric key authentication.",
+      "parentUuid": "abaa8955_ec593b7c",
+      "range": {
+        "startLine": 149,
+        "startChar": 55,
+        "endLine": 149,
+        "endChar": 96
+      },
+      "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ebc04e36_8aa91ab7",
         "filename": "docs/design_documents/symmetric_initial_attest.rst",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "I\u0027d like to keep a dedicated set of APIs for symmetric key based Initial Attestation.\n\nThe last parameter, curve_type, will become confusing in symmetric Initial Attestation use case. It will also bring unnecessary definitions in symmetric Initial Attestation.",
       "parentUuid": "ebc04e36_8aa91ab7",
+      "range": {
+        "startLine": 495,
+        "startChar": 2,
+        "endLine": 495,
+        "endChar": 28
+      },
+      "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "145491e0_1aed16c1",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-15T14:44:29Z",
+      "side": 1,
+      "message": "I have a slightly different view. I do not see the value to define almost the same API twice, when the difference is only a single parameter. This can be easily made clear in the HAL API documentation.",
+      "parentUuid": "17e21885_1e66fb95",
       "range": {
         "startLine": 495,
         "startChar": 2,
@@ -178,6 +226,30 @@
       "side": 1,
       "message": "It looks similar but it seems that attest_get_initial_attestation_key_id() construct the `COSE_Key` instead of a simple `kid` in COSE Header.\nThus I\u0027d like to also add a specific kid API for symmetric Initial Attestation.",
       "parentUuid": "00450591_ddf62393",
+      "range": {
+        "startLine": 529,
+        "startChar": 24,
+        "endLine": 529,
+        "endChar": 56
+      },
+      "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c25f446_39c16d5a",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-15T14:44:29Z",
+      "side": 1,
+      "message": "The result of attest_get_initial_attestation_key_id() is added to the unprotected header. So it seems it serves the same purpose like attest_plat_get_symmetric_iak_id(). I cannot precisely recall but it migth was decided during attestation service implementation that the hash of COSE_Key will be used as kid in unprotected header. We might should ask Laurence. But if is true then would be better to be aligned in case of symmetric key as well.",
+      "parentUuid": "c3b8bd8b_7912a6d1",
       "range": {
         "startLine": 529,
         "startChar": 24,
