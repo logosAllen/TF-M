@@ -73,6 +73,40 @@
     },
     {
       "key": {
+        "uuid": "baf122e3_19b76997",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2020-04-15T15:26:35Z",
+      "side": 1,
+      "message": "I prefer everything to be in t_cose_psa_crypto.c and that it not be split apart. This is so as t_cose supports more crypto libraries there\u0027s just one t_cose_xxx_crypto.c per library.\n\nThere would a #define that disables pub key and a #define that disables hmac that would be used to reduce object code. If neither were defined, the default, then both HMAC and pub key would be supported.",
+      "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71b13482_0773ad29",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2020-04-15T15:26:35Z",
+      "side": 1,
+      "message": "My thought has been to put Mac0 under the current API. Mac0 would be selected by the caller by passing a cose_algorithm_id that is a MAC. The t_cose_key would have to be a symmetric key. That would be the main two differences in the interface.\n\nIf done this way t_cose_sign1_sign_init() and such should probably be renamed t_cose_sign_init()  so they aren\u0027t specific to sign1. The idea would be the same interface would be used for Sign1, Mac0 and eventually maybe even multiple recipients.\n\nThere is a lot of code that is in common to Sign1 and Mac0, for example the header parameter stuff.  With the API proposed here, it seems a lot of code will be copied.\n\nOn the other hand, it will be a bit messy with a lot of if()\u0027s and #ifdef\u0027s to combine them. One reason to combine them is so that when both are being used at the same time, the object code is smaller. And I understand that is probably not a goal for this work.\n\nTo decide what to do, I\u0027d probably try a partial implementation both ways and see what turns out better. \n\nThe API proposed for mac0 here seems exactly right as a separate API.",
+      "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ebc04e36_8aa91ab7",
         "filename": "docs/design_documents/symmetric_initial_attest.rst",
         "patchSetId": 1
@@ -297,6 +331,30 @@
       "side": 1,
       "message": "Yeah, it is a issue. RFC8152 doesn\u0027t provide an encoding of `kid` in COSE Header. Thus it is unlikely to pre-allocate a static buffer without knowing the max length.",
       "parentUuid": "e9182305_fb380f2d",
+      "range": {
+        "startLine": 535,
+        "startChar": 6,
+        "endLine": 535,
+        "endChar": 10
+      },
+      "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba547543_34264c4f",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2020-04-15T15:26:35Z",
+      "side": 1,
+      "message": "For ARM PSA Attestation, you could just set a max kid for use with Mac0 as 32-bytes or maybe 64-bytes to be really safe. There\u0027s little reason I can see for a kid longer than that no matter how you do it. The APIs you have here are ARM-specific, not general 8152.",
+      "parentUuid": "421008cd_5abd5c46",
       "range": {
         "startLine": 535,
         "startChar": 6,
