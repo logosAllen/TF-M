@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "abaa8955_ec593b7c",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-15T13:40:38Z",
+      "side": 1,
+      "message": "Sorry for confusing you.\n\nThe value of Instance ID is calculated in attest_register_initial_attestation_key(). The result is stored in a static buffer.\n\nWhen adding the Instance ID *claim*, the result will be fetched from that buffer and add the label to construct the claim field.\n\nI will clarify this step. Thx.",
+      "parentUuid": "dee357ea_9510ca26",
+      "range": {
+        "startLine": 149,
+        "startChar": 55,
+        "endLine": 149,
+        "endChar": 96
+      },
+      "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ebc04e36_8aa91ab7",
         "filename": "docs/design_documents/symmetric_initial_attest.rst",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-04-14T13:15:29Z",
       "side": 1,
       "message": "I\u0027m wondering whether is it worth to extend the HAL API with a new function call or instead reuse the existing \n\ntfm_plat_get_initial_attest_key(uint8_t          *key_buf,\n                                uint32_t          size,\n                                struct ecc_key_t *ecc_key,\n                                psa_ecc_curve_t  *curve_type)\n\nfunction and refactor to fit the purpose:\n\ntfm_plat_get_initial_attest_key(uint8_t          *key_buf,\n                                size_t            key_buf_len,\n                                size_t           *key_len,\n                                psa_algorithm_t  *key_alg\n                                psa_ecc_curve_t  *curve_type)",
+      "range": {
+        "startLine": 495,
+        "startChar": 2,
+        "endLine": 495,
+        "endChar": 28
+      },
+      "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17e21885_1e66fb95",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-15T13:40:38Z",
+      "side": 1,
+      "message": "I\u0027d like to keep a dedicated set of APIs for symmetric key based Initial Attestation.\n\nThe last parameter, curve_type, will become confusing in symmetric Initial Attestation use case. It will also bring unnecessary definitions in symmetric Initial Attestation.",
+      "parentUuid": "ebc04e36_8aa91ab7",
       "range": {
         "startLine": 495,
         "startChar": 2,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "92fc9392_41fc26e7",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-15T13:40:38Z",
+      "side": 1,
+      "message": "There are two `kid` defined in RFC8152.\nThe first one is the field in COSE Header unprotected parameter bucket, as a key identifier. No specific structure is defined for it.\nThe second one is the field in `COSE_Key` structure. Its encoding is defined.\n\nHere the `kid` is the first one in RFC8152: a simple key identifier as a hint for symmetric key.",
+      "parentUuid": "009a075c_891b29da",
+      "range": {
+        "startLine": 523,
+        "startChar": 0,
+        "endLine": 523,
+        "endChar": 64
+      },
+      "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "00450591_ddf62393",
         "filename": "docs/design_documents/symmetric_initial_attest.rst",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "c3b8bd8b_7912a6d1",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-15T13:40:38Z",
+      "side": 1,
+      "message": "It looks similar but it seems that attest_get_initial_attestation_key_id() construct the `COSE_Key` instead of a simple `kid` in COSE Header.\nThus I\u0027d like to also add a specific kid API for symmetric Initial Attestation.",
+      "parentUuid": "00450591_ddf62393",
+      "range": {
+        "startLine": 529,
+        "startChar": 24,
+        "endLine": 529,
+        "endChar": 56
+      },
+      "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e9182305_fb380f2d",
         "filename": "docs/design_documents/symmetric_initial_attest.rst",
         "patchSetId": 1
@@ -105,6 +201,30 @@
       "writtenOn": "2020-04-14T13:15:29Z",
       "side": 1,
       "message": "So far the design pattern was in the HAL layer that caller must allocate a buffer, where the platform specific implementation copies the data. This is the opposite.",
+      "range": {
+        "startLine": 535,
+        "startChar": 6,
+        "endLine": 535,
+        "endChar": 10
+      },
+      "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "421008cd_5abd5c46",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-15T13:40:38Z",
+      "side": 1,
+      "message": "Yeah, it is a issue. RFC8152 doesn\u0027t provide an encoding of `kid` in COSE Header. Thus it is unlikely to pre-allocate a static buffer without knowing the max length.",
+      "parentUuid": "e9182305_fb380f2d",
       "range": {
         "startLine": 535,
         "startChar": 6,
