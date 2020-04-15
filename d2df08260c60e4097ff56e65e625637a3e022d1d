@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "725c5c61_ffdbc7de",
+        "filename": "docs/user_guides/tfm_build_instruction.rst",
+        "patchSetId": 28
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-04-15T03:00:55Z",
+      "side": 1,
+      "message": "https://github.com/ARM-software/CMSIS_5/tree/5.7.0\n\nHi Thomas\nIt seems the CMSIS 5.7.0 released 11 hours ago which has your changes to support IAR, great!\nCould you please update the document?",
+      "revId": "d2df08260c60e4097ff56e65e625637a3e022d1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a8df5de_e2c5845a",
+        "filename": "docs/user_guides/tfm_build_instruction.rst",
+        "patchSetId": 28
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-04-15T03:00:55Z",
+      "side": 1,
+      "message": "https://github.com/ARMmbed/mbed-crypto/tree/mbedcrypto-3.1.0\n\nBut the latest tag of mbedcrypto is 3.1.0, it seems not with the changes below. I will check with tech lead if this is allowed and then back to you soon.",
+      "revId": "d2df08260c60e4097ff56e65e625637a3e022d1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
