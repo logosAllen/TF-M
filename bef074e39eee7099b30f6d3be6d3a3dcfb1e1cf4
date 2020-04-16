@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "81a43d73_ab7d1918",
+        "filename": "secure_fw/core/ipc/include/tfm_svcalls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-04-16T02:48:12Z",
+      "side": 1,
+      "message": "as discussed, remove input param \"args\"",
+      "parentUuid": "d33e255d_34fd9f88",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 42
+      },
+      "revId": "bef074e39eee7099b30f6d3be6d3a3dcfb1e1cf4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9eaa88c1_44817fef",
         "filename": "secure_fw/core/ipc/include/tfm_svcalls.h",
         "patchSetId": 1
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "b2b88866_04eea9e4",
+        "filename": "secure_fw/core/ipc/include/tfm_svcalls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-04-16T02:48:12Z",
+      "side": 1,
+      "message": "added",
+      "parentUuid": "9eaa88c1_44817fef",
+      "revId": "bef074e39eee7099b30f6d3be6d3a3dcfb1e1cf4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2aa2d895_2da9445d",
         "filename": "secure_fw/core/ipc/include/tfm_svcalls.h",
         "patchSetId": 1
@@ -56,6 +98,24 @@
       "revId": "bef074e39eee7099b30f6d3be6d3a3dcfb1e1cf4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32b71ce8_688a7ef2",
+        "filename": "secure_fw/core/ipc/include/tfm_svcalls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-04-16T02:48:12Z",
+      "side": 1,
+      "message": "added",
+      "parentUuid": "2aa2d895_2da9445d",
+      "revId": "bef074e39eee7099b30f6d3be6d3a3dcfb1e1cf4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -79,6 +139,30 @@
       "revId": "bef074e39eee7099b30f6d3be6d3a3dcfb1e1cf4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9c9e4f9_4b4aa759",
+        "filename": "secure_fw/spm/spm_db.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-04-16T02:48:12Z",
+      "side": 1,
+      "message": "in this file:\nline 56, \u0027struct spm_partition_runtime_data_t\u0027 is defined in \"spm_api.h\";\nline 59, \u0027struct tfm_spm_partition_platform_data_t\u0027 is defined in \"target_cfg.h\".\n\nPreviously, the C source file included above two header files before including this header file, thus no error occurred.\nAnd I think all the data types used in this header file need inclusion of a header file, where the data type is defined.",
+      "parentUuid": "337accb7_4c4f4f2c",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 23
+      },
+      "revId": "bef074e39eee7099b30f6d3be6d3a3dcfb1e1cf4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
