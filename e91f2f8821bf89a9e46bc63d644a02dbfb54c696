@@ -132,6 +132,24 @@
     },
     {
       "key": {
+        "uuid": "efdc1e40_af31d307",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2020-04-16T18:59:57Z",
+      "side": 1,
+      "message": "Agree that the things you are concerned about are worthing being concerned about. \n\nAt the moment crypto adapters are only 500 lines, which I don\u0027t consider large. These concerns don\u0027t seem big enough yet to split into separate files.\n\nBut most important, now that I think some more, the HMAC API should probably be a sub-class of the hash API in t_cose_crypto.h. The HMAC API should add a key set up method.  This is because the data fed into the HMAC is the same as the data fed into the hash. That will allow all the code that hashes the headers and the payload to be exactly the same.\n\nAlso note that the implementation of create_tbs_hash() in my GitHub it ahead of what is in TF-M. The new one is less code, uses less RAM, and can handle arbitrarily sized headers. \n\nThis relevant because create_tbs_hash() is the code that does the hashing and should also do the HMAC\u0027ing.\n\nYou could bring this latest version of t_cose in as part of the Mac0 project. The API is fully compatible with what you are using and you have the version of QCBOR you need to use it already integrated.",
+      "parentUuid": "898e2cb1_5f35cc59",
+      "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "71b13482_0773ad29",
         "filename": "docs/design_documents/symmetric_initial_attest.rst",
         "patchSetId": 1
@@ -161,6 +179,24 @@
       "side": 1,
       "message": "Yes. There are lost of common parts which can be shared by Mac0 and Sign1. The purpose of this prototype is mainly to prove the symmetric Initial Attestation and demonstrate what can be required. I will make some optimizations on those common parts if necessary. Alternatively, we can directly import your Mac0 support in t_cose if our schedulers match.\n\nFrom the perspective of t_cose, it is definitely reasonable to maintain a single set of APIs, when multiple COSE structures are required in a single case, to save the memory footprint.\n\nOn the other side, from the perspective of TF-M and Profile Small use case, it can be very rare that both COSE_Sign1 and COSE_Mac0 IAT are required in a single use scenario. Therefore, additional #if/#else in code and data types may bring troubles in integrating t_cose in TF-M. Runtime check of different COSE types may cost more memory footprint and adds latency.\n\nSo, selfishly :), I\u0027d prefer dedicated APIs for each COSE type. But I may quickly change my mind if it finally turns out the overhead of a single set of APIs is very tiny. :)",
       "parentUuid": "71b13482_0773ad29",
+      "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d4efa86_eb3328a5",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2020-04-16T18:59:57Z",
+      "side": 1,
+      "message": "Understand that TF-M will rarely want both Mac0 and Sign1 support in one device. \n\nOn the other hand, my goal with t_cose is a general COSE implementation for which all features work out-of-the box so people have a pleasant initial use experience. Then if they want to optimize, they will disable parts. Many will not care about optimizing. If used to implement a PSA verifier, then it will want both. It is not really possible for the standard t_cose distribution pre-optimize.\n\nThe largest amount of code in t_cose is header decoding for verification. Header encoding is also a fair percentage of code. That code is common to Sign1 and Mac0.\n\nAll that said, :-), it seems fine to do proceed as you proposed. I just wanted you to know what I am thinking about for the design.\n\nI\u0027m not working on a separate Mac0 implementation. I have lots of other things to work on at the moment. If you and everyone else is OK with it, I\u0027d like to consider bringing yours into t_cose when it is done. Then, I\u0027d extend ctoken (my open source EAT project) to support it too.\n\nYou definitely seem to be on the right track.",
+      "parentUuid": "4641f777_8e2a35a2",
       "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -487,6 +523,30 @@
       "side": 1,
       "message": "I cannot find a description of kid in PSA Attestation API. Are you talking about `Instance ID` or `Client ID`?\n\nFrom my very own understanding RFC8152, the kid in COSE Header is just a hint to help verifier to find out the key more quickly. Please correct me if I\u0027m wrong. I expect it as a srting, as shown in the examples of RFC8152.\n\nThis API fetches device specific kid. The kid data will be put into Mac0 sign context and eventually filled into Mac0 Header unprotected parameters, as the same as Sign1 does.\nIt is optional (sorry for forgetting to mention it) in this prototype.",
       "parentUuid": "ba547543_34264c4f",
+      "range": {
+        "startLine": 535,
+        "startChar": 6,
+        "endLine": 535,
+        "endChar": 10
+      },
+      "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b52beac_e8d17cd5",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2020-04-16T18:59:57Z",
+      "side": 1,
+      "message": "I think of PSA Attestation (or any attestation) as an end-end system involving manufacturing, verification services and so on. PSA is already making some limit choices for this end-end system, for example in selecting particular algorithms and by certain ways of looking up the key material (instance ID...). So it can make one more choice to limit kid size when kid is used.\n\nAlso, I think this issue of key look up is kind of messy and a bit unresolved. We\u0027re having discussion about it now in the RATS list. I also think COSE is (intentionally) open-ended about it. To really know how to use it, I think use-case specific documents and/or standards are needed.",
+      "parentUuid": "55ec0166_46995a20",
       "range": {
         "startLine": 535,
         "startChar": 6,
