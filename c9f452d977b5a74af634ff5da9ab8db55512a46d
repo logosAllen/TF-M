@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "efdddfcc_8b073d35",
+        "filename": "secure_fw/spm/spm_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-04-16T01:51:25Z",
+      "side": 1,
+      "message": "I think we can move this function to tfm_func.c and tfm_ipc.c directly.",
+      "range": {
+        "startLine": 126,
+        "startChar": 5,
+        "endLine": 126,
+        "endChar": 28
+      },
+      "revId": "c9f452d977b5a74af634ff5da9ab8db55512a46d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
