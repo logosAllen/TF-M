@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "51c3966d_22f45f7d",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-16T03:44:20Z",
+      "side": 1,
+      "message": "It is not so critical in asymmetric part since the public key is always public.",
+      "parentUuid": "3311d9bf_1b9dd7ed",
+      "range": {
+        "startLine": 149,
+        "startChar": 55,
+        "endLine": 149,
+        "endChar": 96
+      },
+      "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "baf122e3_19b76997",
         "filename": "docs/design_documents/symmetric_initial_attest.rst",
         "patchSetId": 1
@@ -90,6 +114,24 @@
     },
     {
       "key": {
+        "uuid": "898e2cb1_5f35cc59",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-16T03:44:20Z",
+      "side": 1,
+      "message": "It concerns me a little about the size and maintenance of `t_cose_pas_crypto.c`.\n\n- If all the crypto algorithms are put into a single file, this file can be a huge one as the COSE structure types increase and require more algorithms. It may become difficult to read and maintain.\n- The #if/#ifdef may make code structure complex. For example, right now we require a pair #if COSE_Mac0 to include HMAC, a pair of #if COSE_Sign1 to include ECDSA, and a pair of (#if SHORT_CIRCUIT || #if COSE_Sign1) for Hash. Similarly, it may become worse if more algorithms are added.\n- The PSA Crypto APIs are still being updated. Frequently updating a single huge file can be a pain from the perspective of maintenance.\n\nBut I understand that too many PSA specific crypto files may also be a problem, especially when t_cose also supports other crypto implementations.\nThus, does it sound reasonable to you if we add a dedicated folder to collect all the PSA crypto .c under `crypto_adapter.c`? It may look not that messy under `crypto_adapters`. :)",
+      "parentUuid": "baf122e3_19b76997",
+      "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "71b13482_0773ad29",
         "filename": "docs/design_documents/symmetric_initial_attest.rst",
         "patchSetId": 1
@@ -101,6 +143,24 @@
       "writtenOn": "2020-04-15T15:26:35Z",
       "side": 1,
       "message": "My thought has been to put Mac0 under the current API. Mac0 would be selected by the caller by passing a cose_algorithm_id that is a MAC. The t_cose_key would have to be a symmetric key. That would be the main two differences in the interface.\n\nIf done this way t_cose_sign1_sign_init() and such should probably be renamed t_cose_sign_init()  so they aren\u0027t specific to sign1. The idea would be the same interface would be used for Sign1, Mac0 and eventually maybe even multiple recipients.\n\nThere is a lot of code that is in common to Sign1 and Mac0, for example the header parameter stuff.  With the API proposed here, it seems a lot of code will be copied.\n\nOn the other hand, it will be a bit messy with a lot of if()\u0027s and #ifdef\u0027s to combine them. One reason to combine them is so that when both are being used at the same time, the object code is smaller. And I understand that is probably not a goal for this work.\n\nTo decide what to do, I\u0027d probably try a partial implementation both ways and see what turns out better. \n\nThe API proposed for mac0 here seems exactly right as a separate API.",
+      "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4641f777_8e2a35a2",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-16T03:44:20Z",
+      "side": 1,
+      "message": "Yes. There are lost of common parts which can be shared by Mac0 and Sign1. The purpose of this prototype is mainly to prove the symmetric Initial Attestation and demonstrate what can be required. I will make some optimizations on those common parts if necessary. Alternatively, we can directly import your Mac0 support in t_cose if our schedulers match.\n\nFrom the perspective of t_cose, it is definitely reasonable to maintain a single set of APIs, when multiple COSE structures are required in a single case, to save the memory footprint.\n\nOn the other side, from the perspective of TF-M and Profile Small use case, it can be very rare that both COSE_Sign1 and COSE_Mac0 IAT are required in a single use scenario. Therefore, additional #if/#else in code and data types may bring troubles in integrating t_cose in TF-M. Runtime check of different COSE types may cost more memory footprint and adds latency.\n\nSo, selfishly :), I\u0027d prefer dedicated APIs for each COSE type. But I may quickly change my mind if it finally turns out the overhead of a single set of APIs is very tiny. :)",
+      "parentUuid": "71b13482_0773ad29",
       "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -166,6 +226,30 @@
       "side": 1,
       "message": "I have a slightly different view. I do not see the value to define almost the same API twice, when the difference is only a single parameter. This can be easily made clear in the HAL API documentation.",
       "parentUuid": "17e21885_1e66fb95",
+      "range": {
+        "startLine": 495,
+        "startChar": 2,
+        "endLine": 495,
+        "endChar": 28
+      },
+      "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3a3699a_e45ae20e",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-16T03:44:20Z",
+      "side": 1,
+      "message": "IMHO, the last parameter, curev_type, is very confusing.\n\nBesides, I\u0027d like to highlight that the current symmetric APIs are just a prototype. It may vary after get more input about symmetric key provisioning and maintenance from real use cases. It may also be changed if the tagging algorithms changes, for example, AES signature preferred later.\nIt may be possible to combine the APIs now, but may be impossible later.\n\nTherefore, I\u0027d prefer to keep a separated set of APIs for symmetric Initial Attestation for flexibility.",
+      "parentUuid": "145491e0_1aed16c1",
       "range": {
         "startLine": 495,
         "startChar": 2,
@@ -296,6 +380,30 @@
     },
     {
       "key": {
+        "uuid": "bb93bbd2_0d3cd675",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-16T03:44:20Z",
+      "side": 1,
+      "message": "The concept is similar but the implementations are quite different.\n\nThe asymmetric implementation construct a `COSE_Key` to contain the public key and calculate the hash. While symmetric implementation just fetches a piece of data (string) from device.\n\nIt can be better if two implementations can be unified. But I have to sync-up with Laurence to check if my understanding of kid is correct. Besides, a similar risk may also exist that symmetric IA requires a very different behavior to construct this kid field.",
+      "parentUuid": "8c25f446_39c16d5a",
+      "range": {
+        "startLine": 529,
+        "startChar": 24,
+        "endLine": 529,
+        "endChar": 56
+      },
+      "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e9182305_fb380f2d",
         "filename": "docs/design_documents/symmetric_initial_attest.rst",
         "patchSetId": 1
@@ -355,6 +463,30 @@
       "side": 1,
       "message": "For ARM PSA Attestation, you could just set a max kid for use with Mac0 as 32-bytes or maybe 64-bytes to be really safe. There\u0027s little reason I can see for a kid longer than that no matter how you do it. The APIs you have here are ARM-specific, not general 8152.",
       "parentUuid": "421008cd_5abd5c46",
+      "range": {
+        "startLine": 535,
+        "startChar": 6,
+        "endLine": 535,
+        "endChar": 10
+      },
+      "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55ec0166_46995a20",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-16T03:44:20Z",
+      "side": 1,
+      "message": "I cannot find a description of kid in PSA Attestation API. Are you talking about `Instance ID` or `Client ID`?\n\nFrom my very own understanding RFC8152, the kid in COSE Header is just a hint to help verifier to find out the key more quickly. Please correct me if I\u0027m wrong. I expect it as a srting, as shown in the examples of RFC8152.\n\nThis API fetches device specific kid. The kid data will be put into Mac0 sign context and eventually filled into Mac0 Header unprotected parameters, as the same as Sign1 does.\nIt is optional (sorry for forgetting to mention it) in this prototype.",
+      "parentUuid": "ba547543_34264c4f",
       "range": {
         "startLine": 535,
         "startChar": 6,
