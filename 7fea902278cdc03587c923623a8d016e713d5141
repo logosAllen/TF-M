@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "558d8893_729419ac",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/Device/Include/cmsis.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-16T20:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c6c5fb0_90450941",
+      "revId": "7fea902278cdc03587c923623a8d016e713d5141",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d5e8c12_b8fc1254",
         "filename": "platform/ext/target/nxp/lpcxpresso55s69/Device/Include/platform_irq.h",
         "patchSetId": 6
@@ -70,6 +88,24 @@
     },
     {
       "key": {
+        "uuid": "51bc5b24_f104b1f6",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/Device/Source/armgcc/LPC55S69_cm33_core0_ns.lds",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-16T20:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c145974f_ade507d0",
+      "revId": "7fea902278cdc03587c923623a8d016e713d5141",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "116ad46f_841ee87f",
         "filename": "platform/ext/target/nxp/lpcxpresso55s69/Device/Source/armgcc/LPC55S69_cm33_core0_s.lds",
         "patchSetId": 6
@@ -84,6 +120,24 @@
       "revId": "7fea902278cdc03587c923623a8d016e713d5141",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "373f8717_dc39d9b2",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/Device/Source/armgcc/LPC55S69_cm33_core0_s.lds",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-16T20:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "116ad46f_841ee87f",
+      "revId": "7fea902278cdc03587c923623a8d016e713d5141",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -104,6 +158,24 @@
     },
     {
       "key": {
+        "uuid": "22e303d8_e21a8d7b",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/Native_Driver/LPC55S69.yml",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-16T20:00:24Z",
+      "side": 1,
+      "message": "This file should not have been included, and was removed in the latest patch set.",
+      "parentUuid": "31d1d7b2_def54532",
+      "revId": "7fea902278cdc03587c923623a8d016e713d5141",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bee74416_360165a9",
         "filename": "platform/ext/target/nxp/lpcxpresso55s69/Native_Driver/components/serial_manager/serial_manager.h",
         "patchSetId": 6
@@ -118,6 +190,24 @@
       "revId": "7fea902278cdc03587c923623a8d016e713d5141",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab16c493_2fba69c3",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/Native_Driver/components/serial_manager/serial_manager.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-16T20:00:24Z",
+      "side": 1,
+      "message": "Other parts of the NXP SDK rely on this as an abstraction layer in various places, though all of the unused files have now been removed (including the Windows CDC driver .inf file), leaving only code relating to the UART implementation, which is redirected through the serial port to the on-board J-Link/DAPLink debugger.",
+      "parentUuid": "bee74416_360165a9",
+      "revId": "7fea902278cdc03587c923623a8d016e713d5141",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -402,6 +492,30 @@
     },
     {
       "key": {
+        "uuid": "4c14dec0_7aba180b",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/spm_hal.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-16T20:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70ec3098_6466faaf",
+      "range": {
+        "startLine": 239,
+        "startChar": 14,
+        "endLine": 239,
+        "endChar": 32
+      },
+      "revId": "7fea902278cdc03587c923623a8d016e713d5141",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a50a0833_14e93299",
         "filename": "platform/ext/target/nxp/lpcxpresso55s69/target_cfg.c",
         "patchSetId": 6
@@ -468,6 +582,30 @@
       "revId": "7fea902278cdc03587c923623a8d016e713d5141",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a410f162_d4bd97a5",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-16T20:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc2ddaaa_24b7202c",
+      "range": {
+        "startLine": 320,
+        "startChar": 1,
+        "endLine": 320,
+        "endChar": 22
+      },
+      "revId": "7fea902278cdc03587c923623a8d016e713d5141",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
