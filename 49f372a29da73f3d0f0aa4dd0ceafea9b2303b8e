@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d96b0771_9485b5dc",
+        "filename": "test/test_services/tfm_irq_test_service_1/tfm_irq_test_service_1.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-04-16T01:04:26Z",
+      "side": 1,
+      "message": "The enum here will result in an error when taking the pointer of the variable at the following. The compiler may not pop up compliant, but the data will be not correct.",
+      "revId": "49f372a29da73f3d0f0aa4dd0ceafea9b2303b8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a689347_d730e451",
+        "filename": "test/test_services/tfm_irq_test_service_1/tfm_irq_test_service_1.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-04-16T01:04:26Z",
+      "side": 1,
+      "message": "The reference would be variable.",
+      "range": {
+        "startLine": 275,
+        "startChar": 35,
+        "endLine": 275,
+        "endChar": 53
+      },
+      "revId": "49f372a29da73f3d0f0aa4dd0ceafea9b2303b8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
