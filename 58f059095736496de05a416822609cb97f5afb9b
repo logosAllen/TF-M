@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "71034816_8b33215f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2020-04-17T17:54:13Z",
+      "side": 1,
+      "message": "reworked the commit and commit message has changed.",
+      "parentUuid": "bd1dd8b4_d57a9f81",
+      "range": {
+        "startLine": 15,
+        "startChar": 28,
+        "endLine": 15,
+        "endChar": 33
+      },
+      "revId": "58f059095736496de05a416822609cb97f5afb9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6dfbce0_1b45e4ab",
         "filename": "cmake/Common/FindGNUARM.cmake",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "33fb33f5_bf0510b8",
+        "filename": "cmake/Common/FindGNUARM.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2020-04-17T17:54:13Z",
+      "side": 1,
+      "message": "It wasn\u0027t added, _GCC_BINARY_NAME was there before.  I changed how we set it.",
+      "parentUuid": "f6dfbce0_1b45e4ab",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "revId": "58f059095736496de05a416822609cb97f5afb9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56406977_f3ccb4e4",
         "filename": "cmake/Compiler/GNUARM.cmake",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "58f059095736496de05a416822609cb97f5afb9b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "593113df_cc509103",
+        "filename": "cmake/Compiler/GNUARM.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000092
+      },
+      "writtenOn": "2020-04-17T17:54:13Z",
+      "side": 1,
+      "message": "This has been reworked.",
+      "parentUuid": "56406977_f3ccb4e4",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 7
+      },
+      "revId": "58f059095736496de05a416822609cb97f5afb9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
