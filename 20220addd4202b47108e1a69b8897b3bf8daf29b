@@ -25,6 +25,93 @@
     },
     {
       "key": {
+        "uuid": "fd0d91dd_f55d30b3",
+        "filename": "secure_fw/services/crypto/crypto_key.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-04-17T10:22:45Z",
+      "side": 1,
+      "message": "Ok, I see that there is a difference in the key_attributes_t struct between client and mbedcrypto.\n\nIn this case, would prefer to name in psa_client_key_attributes_t.",
+      "parentUuid": "9b2de6ad_217f4c26",
+      "range": {
+        "startLine": 210,
+        "startChar": 10,
+        "endLine": 210,
+        "endChar": 34
+      },
+      "revId": "20220addd4202b47108e1a69b8897b3bf8daf29b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17b88e47_37df214a",
+        "filename": "secure_fw/services/crypto/crypto_key.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-04-17T10:22:45Z",
+      "side": 1,
+      "message": "call the variable `client_key_attr`",
+      "range": {
+        "startLine": 210,
+        "startChar": 36,
+        "endLine": 210,
+        "endChar": 50
+      },
+      "revId": "20220addd4202b47108e1a69b8897b3bf8daf29b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "719960bf_c2c839be",
+        "filename": "secure_fw/services/crypto/crypto_key.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-04-17T10:22:45Z",
+      "side": 1,
+      "message": "suggest : client_key_id\n\nSimilar comments to other functions below.",
+      "range": {
+        "startLine": 272,
+        "startChar": 21,
+        "endLine": 272,
+        "endChar": 28
+      },
+      "revId": "20220addd4202b47108e1a69b8897b3bf8daf29b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "866bd286_879c68af",
+        "filename": "secure_fw/services/crypto/tfm_crypto_api.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-04-17T10:22:45Z",
+      "side": 1,
+      "message": "Add a note here.\n\n\"This struct represents the key_attributes_t struct exposed to the client. Because the mbedcrypto lib needs a different abstraction for key_attributes_t, this intermediate struct is defined.\n\nTODO: Cleanup client side PSA abstraction from crypto implementation details.\"",
+      "revId": "20220addd4202b47108e1a69b8897b3bf8daf29b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ef60b8e_b98c31d1",
         "filename": "secure_fw/services/crypto/tfm_crypto_secure_api.c",
         "patchSetId": 6
@@ -36,6 +123,30 @@
       "writtenOn": "2020-04-17T09:07:20Z",
       "side": 1,
       "message": "shouldn\u0027t this also be the new type introduced ?",
+      "range": {
+        "startLine": 139,
+        "startChar": 43,
+        "endLine": 139,
+        "endChar": 63
+      },
+      "revId": "20220addd4202b47108e1a69b8897b3bf8daf29b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63fdfc5a_632e4b8d",
+        "filename": "secure_fw/services/crypto/tfm_crypto_secure_api.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-04-17T10:22:45Z",
+      "side": 1,
+      "message": "Ignore this.",
+      "parentUuid": "3ef60b8e_b98c31d1",
       "range": {
         "startLine": 139,
         "startChar": 43,
