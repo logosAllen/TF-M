@@ -150,6 +150,24 @@
     },
     {
       "key": {
+        "uuid": "39650392_390b442f",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-17T05:58:28Z",
+      "side": 1,
+      "message": "Yes. It looks like the size of a single PSA crypto file won\u0027t be so scary. But I\u0027d like to point it out, even though it is a little off-topic, that PSA Crypto defines APIs for *MAC*, other than specially for *H*MAC. The MAC operations also cover CMAC and GMAC. Thus, I\u0027d suggest to avoid coupling Hash and HMAC operations too tightly in t_cose, conceptually, although their processes and implementation may look similar.\n\nI totally agree that to-be-hashed and to-be-maced are almost identical. I‘m just not sure if we shall simply combine tbs() and tbm() into a single one. Term To-be-Maced is specified in RFC8152 and we shall keep it. The actual MAC algorithms may vary and require additional steps. Thus I\u0027d suggest to extract the common parts and wrap it with tbs() and tbm() in Sign1 and Mac0 respectively.\n\nI\u0027m not sure if I will spend much time on optimization. I think the current PoC will eventually be replaced by the official Mac0 support in t_cose. Why to optimize it when you can wait and copy? :)",
+      "parentUuid": "efdc1e40_af31d307",
+      "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "71b13482_0773ad29",
         "filename": "docs/design_documents/symmetric_initial_attest.rst",
         "patchSetId": 1
@@ -197,6 +215,24 @@
       "side": 1,
       "message": "Understand that TF-M will rarely want both Mac0 and Sign1 support in one device. \n\nOn the other hand, my goal with t_cose is a general COSE implementation for which all features work out-of-the box so people have a pleasant initial use experience. Then if they want to optimize, they will disable parts. Many will not care about optimizing. If used to implement a PSA verifier, then it will want both. It is not really possible for the standard t_cose distribution pre-optimize.\n\nThe largest amount of code in t_cose is header decoding for verification. Header encoding is also a fair percentage of code. That code is common to Sign1 and Mac0.\n\nAll that said, :-), it seems fine to do proceed as you proposed. I just wanted you to know what I am thinking about for the design.\n\nI\u0027m not working on a separate Mac0 implementation. I have lots of other things to work on at the moment. If you and everyone else is OK with it, I\u0027d like to consider bringing yours into t_cose when it is done. Then, I\u0027d extend ctoken (my open source EAT project) to support it too.\n\nYou definitely seem to be on the right track.",
       "parentUuid": "4641f777_8e2a35a2",
+      "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d780446_b06e19b6",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-17T05:58:28Z",
+      "side": 1,
+      "message": "Agree that common part should be optimized.\n\nI just wonder whether we shall keep a single set of public APIs for both Sign1 and Mac0, or keep two sets. The APIs and structures look similar. But I\u0027m worried about the potential big changes. It will require to make a lot modifications to existing Initial Attestation service and t_cose implementation.",
+      "parentUuid": "6d4efa86_eb3328a5",
       "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -547,6 +583,30 @@
       "side": 1,
       "message": "I think of PSA Attestation (or any attestation) as an end-end system involving manufacturing, verification services and so on. PSA is already making some limit choices for this end-end system, for example in selecting particular algorithms and by certain ways of looking up the key material (instance ID...). So it can make one more choice to limit kid size when kid is used.\n\nAlso, I think this issue of key look up is kind of messy and a bit unresolved. We\u0027re having discussion about it now in the RATS list. I also think COSE is (intentionally) open-ended about it. To really know how to use it, I think use-case specific documents and/or standards are needed.",
       "parentUuid": "55ec0166_46995a20",
+      "range": {
+        "startLine": 535,
+        "startChar": 6,
+        "endLine": 535,
+        "endChar": 10
+      },
+      "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa656145_f835ea54",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-17T05:58:28Z",
+      "side": 1,
+      "message": "Make sense. Will update the API to provide a pre-allocated buffer with limited size instead. Thx",
+      "parentUuid": "8b52beac_e8d17cd5",
       "range": {
         "startLine": 535,
         "startChar": 6,
