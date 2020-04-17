@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa8172e3_f85c421e",
+        "filename": "test/suites/attestation/attest_token_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-17T12:46:45Z",
+      "side": 1,
+      "message": "client_id is defined as int32_t, so its value cannot be bigger than INT32_MAX and also its value cannot be smaller than INT32_MIN. So better to remove those conditions checks. It makes the condition clearer.\n\nSomthing like this: \n\n            /* Valid secure range:     1..INT32_MAX\n             * Valid non-secure range: INT32_MIN..-1\n             */\n            if((__ARM_FEATURE_CMSE \u003d\u003d 3U) \u0026\u0026 (simple_claims-\u003eclient_id \u003c 1) ||\n              ((__ARM_FEATURE_CMSE !\u003d 3U) \u0026\u0026 (simple_claims-\u003eclient_id \u003e -1) {",
+      "range": {
+        "startLine": 428,
+        "startChar": 0,
+        "endLine": 433,
+        "endChar": 78
+      },
+      "revId": "fd9b241f323014e318eb8e0057488178ba33a7ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe2b1a11_9c5009dd",
+        "filename": "test/suites/attestation/attest_token_test_values.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-17T12:46:45Z",
+      "side": 1,
+      "message": "just put a comment that in case of client_id the range is checked and actual 0 value is invalid, it is just used to trigger the range check",
+      "range": {
+        "startLine": 153,
+        "startChar": 35,
+        "endLine": 153,
+        "endChar": 36
+      },
+      "revId": "fd9b241f323014e318eb8e0057488178ba33a7ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
