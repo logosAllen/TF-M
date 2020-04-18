@@ -2,6 +2,7 @@
  *  t_cose_test.c
  *
  * Copyright 2019-2020, Laurence Lundblade
+ * Copyright (c) 2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -22,8 +23,8 @@
  */
 int_fast32_t short_circuit_self_test()
 {
-    struct t_cose_sign1_sign_ctx    sign_ctx;
-    struct t_cose_sign1_verify_ctx  verify_ctx;
+    struct t_cose_sign_ctx          sign_ctx;
+    struct t_cose_verify_ctx        verify_ctx;
     enum t_cose_err_t               return_value;
     Q_USEFUL_BUF_MAKE_STACK_UB(     signed_cose_buffer, 200);
     struct q_useful_buf_c           signed_cose;
@@ -80,8 +81,8 @@ int_fast32_t short_circuit_self_test()
  */
 int_fast32_t short_circuit_verify_fail_test()
 {
-    struct t_cose_sign1_sign_ctx    sign_ctx;
-    struct t_cose_sign1_verify_ctx  verify_ctx;
+    struct t_cose_sign_ctx          sign_ctx;
+    struct t_cose_verify_ctx        verify_ctx;
     enum t_cose_err_t               return_value;
     Q_USEFUL_BUF_MAKE_STACK_UB(     signed_cose_buffer, 200);
     struct q_useful_buf_c           signed_cose;
@@ -145,7 +146,7 @@ int_fast32_t short_circuit_verify_fail_test()
  */
 int_fast32_t short_circuit_signing_error_conditions_test()
 {
-    struct t_cose_sign1_sign_ctx sign_ctx;
+    struct t_cose_sign_ctx       sign_ctx;
     QCBOREncodeContext           cbor_encode;
     enum t_cose_err_t            return_value;
     Q_USEFUL_BUF_MAKE_STACK_UB(  signed_cose_buffer, 300);
@@ -223,8 +224,8 @@ int_fast32_t short_circuit_signing_error_conditions_test()
  */
 int_fast32_t short_circuit_make_cwt_test()
 {
-    struct t_cose_sign1_sign_ctx    sign_ctx;
-    struct t_cose_sign1_verify_ctx  verify_ctx;
+    struct t_cose_sign_ctx          sign_ctx;
+    struct t_cose_verify_ctx        verify_ctx;
     QCBOREncodeContext              cbor_encode;
     enum t_cose_err_t               return_value;
     Q_USEFUL_BUF_MAKE_STACK_UB(     signed_cose_buffer, 200);
@@ -349,8 +350,8 @@ int_fast32_t short_circuit_make_cwt_test()
  */
 int_fast32_t short_circuit_decode_only_test()
 {
-    struct t_cose_sign1_sign_ctx    sign_ctx;
-    struct t_cose_sign1_verify_ctx  verify_ctx;
+    struct t_cose_sign_ctx          sign_ctx;
+    struct t_cose_verify_ctx        verify_ctx;
     QCBOREncodeContext              cbor_encode;
     enum t_cose_err_t               return_value;
     Q_USEFUL_BUF_MAKE_STACK_UB(     signed_cose_buffer, 200);
@@ -476,7 +477,7 @@ int_fast32_t cose_example_test()
     enum t_cose_err_t             return_value;
     Q_USEFUL_BUF_MAKE_STACK_UB(   signed_cose_buffer, 200);
     struct q_useful_buf_c         output;
-    struct t_cose_sign1_sign_ctx  sign_ctx;
+    struct t_cose_sign_ctx        sign_ctx;
     struct q_useful_buf_c         head_actual;
     struct q_useful_buf_c         head_exp;
 
@@ -515,8 +516,8 @@ int_fast32_t cose_example_test()
 
 static enum t_cose_err_t run_test_sign_and_verify(uint32_t test_mess_options)
 {
-    struct t_cose_sign1_sign_ctx    sign_ctx;
-    struct t_cose_sign1_verify_ctx  verify_ctx;
+    struct t_cose_sign_ctx          sign_ctx;
+    struct t_cose_verify_ctx        verify_ctx;
     QCBOREncodeContext              cbor_encode;
     enum t_cose_err_t               return_value;
     Q_USEFUL_BUF_MAKE_STACK_UB(     signed_cose_buffer, 200);
@@ -603,8 +604,8 @@ int_fast32_t all_header_parameters_test()
     struct q_useful_buf_c           output;
     struct q_useful_buf_c           payload;
     struct t_cose_parameters        parameters;
-    struct t_cose_sign1_sign_ctx    sign_ctx;
-    struct t_cose_sign1_verify_ctx  verify_ctx;
+    struct t_cose_sign_ctx          sign_ctx;
+    struct t_cose_verify_ctx        verify_ctx;
 
 
     t_cose_sign1_sign_init(&sign_ctx,
@@ -789,12 +790,12 @@ int_fast32_t content_type_test()
 #ifndef T_COSE_DISABLE_CONTENT_TYPE
 
     struct t_cose_parameters        parameters;
-    struct t_cose_sign1_sign_ctx    sign_ctx;
+    struct t_cose_sign_ctx          sign_ctx;
     Q_USEFUL_BUF_MAKE_STACK_UB(     signed_cose_buffer, 200);
     struct q_useful_buf_c           output;
     struct q_useful_buf_c           payload;
     enum t_cose_err_t               return_value;
-    struct t_cose_sign1_verify_ctx  verify_ctx;
+    struct t_cose_verify_ctx        verify_ctx;
 
 
     /* -- integer content type -- */
@@ -918,7 +919,7 @@ int_fast32_t sign1_structure_decode_test(void)
     const struct sign1_sample      *sample;
     struct q_useful_buf_c           payload;
     enum t_cose_err_t               result;
-    struct t_cose_sign1_verify_ctx  verify_ctx;
+    struct t_cose_verify_ctx        verify_ctx;
 
 
     for(sample = sign1_sample_inputs; !q_useful_buf_c_is_null(sample->CBOR); sample++) {
@@ -955,7 +956,7 @@ extern int hash_test_mode;
  */
 int_fast32_t short_circuit_hash_fail_test()
 {
-    struct t_cose_sign1_sign_ctx sign_ctx;
+    struct t_cose_sign_ctx       sign_ctx;
     enum t_cose_err_t            return_value;
     struct q_useful_buf_c        wrapped_payload;
     Q_USEFUL_BUF_MAKE_STACK_UB(  signed_cose_buffer, 200);

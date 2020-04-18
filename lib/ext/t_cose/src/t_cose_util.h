@@ -2,6 +2,7 @@
  *  t_cose_util.h
  *
  * Copyright 2019, Laurence Lundblade
+ * Copyright (c) 2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -103,7 +104,7 @@ int32_t hash_alg_id_from_sig_alg_id(int32_t cose_algorithm_id);
  *
  * \retval T_COSE_ERR_SIG_STRUCT
  *         Most likely this is because the protected_parameters passed in
- *         is larger than \c T_COSE_SIGN1_MAX_SIZE_PROTECTED_PARAMETERS.
+ *         is larger than \c T_COSE_SIGN_MAX_SIZE_PROTECTED_PARAMETERS.
  * \retval T_COSE_ERR_UNSUPPORTED_HASH
  *         If the hash algorithm is not known.
  * \retval T_COSE_ERR_HASH_GENERAL_FAIL

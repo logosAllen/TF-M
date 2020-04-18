@@ -2,6 +2,7 @@
  * t_cose_sign1_sign.c
  *
  * Copyright (c) 2018-2019, Laurence Lundblade. All rights reserved.
+ * Copyright (c) 2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -230,8 +231,8 @@ add_unprotected_parameters(const struct t_cose_sign1_sign_ctx *me,
  * Public function. See t_cose_sign1_sign.h
  */
 enum t_cose_err_t
-t_cose_sign1_encode_parameters(struct t_cose_sign1_sign_ctx *me,
-                               QCBOREncodeContext           *cbor_encode_ctx)
+t_cose_sign1_encode_parameters(struct t_cose_sign_ctx *me,
+                               QCBOREncodeContext     *cbor_encode_ctx)
 {
     /* approximate stack use on 32-bit machine:
      *    48 bytes local use
@@ -310,8 +311,8 @@ Done:
  * Public function. See t_cose_sign1_sign.h
  */
 enum t_cose_err_t
-t_cose_sign1_encode_signature(struct t_cose_sign1_sign_ctx *me,
-                              QCBOREncodeContext           *cbor_encode_ctx)
+t_cose_sign1_encode_signature(struct t_cose_sign_ctx *me,
+                              QCBOREncodeContext     *cbor_encode_ctx)
 {
     /* approximate stack use on 32-bit machine:
      *   32 bytes local use
@@ -425,10 +426,10 @@ Done:
  * Public function. See t_cose_sign1_sign.h
  */
 enum t_cose_err_t
-t_cose_sign1_sign(struct t_cose_sign1_sign_ctx *me,
-                  struct q_useful_buf_c         payload,
-                  struct q_useful_buf           out_buf,
-                  struct q_useful_buf_c        *result)
+t_cose_sign1_sign(struct t_cose_sign_ctx *me,
+                  struct q_useful_buf_c   payload,
+                  struct q_useful_buf     out_buf,
+                  struct q_useful_buf_c  *result)
 {
     QCBOREncodeContext  encode_context;
     enum t_cose_err_t   return_value;

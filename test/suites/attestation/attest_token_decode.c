@@ -155,7 +155,7 @@ attest_token_decode_validate_token(struct attest_token_decode_context *me,
     enum attest_token_err_t        return_value;
     enum psa_attest_err_t          attest_ret;
     int32_t                        t_cose_options = 0;
-    struct t_cose_sign1_verify_ctx verify_ctx;
+    struct t_cose_verify_ctx       verify_ctx;
     struct t_cose_key              attest_key;
     psa_key_handle_t               public_key;
 

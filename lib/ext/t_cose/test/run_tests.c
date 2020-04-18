@@ -2,6 +2,7 @@
  run_tests.c -- test aggregator and results reporting
 
  Copyright (c) 2018-2020, Laurence Lundblade. All rights reserved.
+ Copyright (c) 2020, Arm Limited. All rights reserved.
 
  SPDX-License-Identifier: BSD-3-Clause
 
@@ -290,7 +291,7 @@ void PrintSizesTCose(OutputStringCB pfOutput, void *pOutCtx)
    // Type and size of return from sizeof() varies. These will never be large
    // so cast is safe.
     PrintSize("sizeof(struct t_cose_sign1_ctx)",
-              (uint32_t)sizeof(struct t_cose_sign1_sign_ctx),
+              (uint32_t)sizeof(struct t_cose_sign_ctx),
               pfOutput, pOutCtx);
     PrintSize("sizeof(struct t_cose_signing_key)",
               (uint32_t)sizeof(struct t_cose_key),
@@ -301,8 +302,8 @@ void PrintSizesTCose(OutputStringCB pfOutput, void *pOutCtx)
     PrintSize("sizeof(struct t_cose_parameters)",
               (uint32_t)sizeof(struct t_cose_parameters),
               pfOutput, pOutCtx);
-    PrintSize("sizeof(struct t_cose_sign1_verify_ctx)",
-              (uint32_t)sizeof(struct t_cose_sign1_verify_ctx),
+    PrintSize("sizeof(struct t_cose_verify_ctx)",
+              (uint32_t)sizeof(struct t_cose_verify_ctx),
               pfOutput, pOutCtx);
     (*pfOutput)("", pOutCtx, 1);
 }

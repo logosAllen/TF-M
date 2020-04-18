@@ -2,6 +2,7 @@
  *  t_cose_sign1_verify.h
  *
  * Copyright 2019, Laurence Lundblade
+ * Copyright (c) 2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -15,6 +16,7 @@
 #include <stdint.h>
 #include "q_useful_buf.h"
 #include "t_cose_common.h"
+#include "t_cose_verify.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -143,18 +145,6 @@ struct t_cose_parameters {
 #define T_COSE_OPT_DECODE_ONLY  0x00000008
 
 
-
-/**
- * Context for signature verification.  It is about 24 bytes on a
- * 64-bit machine and 12 bytes on a 32-bit machine.
- */
-struct t_cose_sign1_verify_ctx {
-    /* Private data structure */
-    struct t_cose_key     verification_key;
-    int32_t               option_flags;
-};
-
-
 /**
  * \brief Initialize for \c COSE_Sign1 message verification.
  *
@@ -164,8 +154,8 @@ struct t_cose_sign1_verify_ctx {
  * This must be called before using the verification context.
  */
 static void
-t_cose_sign1_verify_init(struct t_cose_sign1_verify_ctx *context,
-                         int32_t                         option_flags);
+t_cose_sign1_verify_init(struct t_cose_verify_ctx *context,
+                         int32_t                   option_flags);
 
 
 /**
@@ -216,8 +206,8 @@ t_cose_sign1_verify_init(struct t_cose_sign1_verify_ctx *context,
  * adaptor supports 1 and 2.
  */
 static void
-t_cose_sign1_set_verification_key(struct t_cose_sign1_verify_ctx *context,
-                                  struct t_cose_key               verification_key);
+t_cose_sign1_set_verification_key(struct t_cose_verify_ctx *context,
+                                  struct t_cose_key         verification_key);
 
 
 /**
@@ -267,10 +257,10 @@ t_cose_sign1_set_verification_key(struct t_cose_sign1_verify_ctx *context,
  * payload is an indefinite length byte string, this error will be
  * returned.
  */
-enum t_cose_err_t t_cose_sign1_verify(struct t_cose_sign1_verify_ctx *context,
-                                      struct q_useful_buf_c           sign1,
-                                      struct q_useful_buf_c          *payload,
-                                      struct t_cose_parameters       *parameters);
+enum t_cose_err_t t_cose_sign1_verify(struct t_cose_verify_ctx *context,
+                                      struct q_useful_buf_c     sign1,
+                                      struct q_useful_buf_c    *payload,
+                                      struct t_cose_parameters *parameters);
 
 
 
@@ -279,8 +269,8 @@ enum t_cose_err_t t_cose_sign1_verify(struct t_cose_sign1_verify_ctx *context,
  * Inline implementations of public functions defined above.
  */
 static inline void
-t_cose_sign1_verify_init(struct t_cose_sign1_verify_ctx *me,
-                         int32_t                option_flags)
+t_cose_sign1_verify_init(struct t_cose_verify_ctx *me,
+                         int32_t                   option_flags)
 {
     me->option_flags = option_flags;
     me->verification_key = T_COSE_NULL_KEY;
@@ -288,8 +278,8 @@ t_cose_sign1_verify_init(struct t_cose_sign1_verify_ctx *me,
 
 
 static inline void
-t_cose_sign1_set_verification_key(struct t_cose_sign1_verify_ctx *me,
-                                  struct t_cose_key               verification_key)
+t_cose_sign1_set_verification_key(struct t_cose_verify_ctx *me,
+                                  struct t_cose_key         verification_key)
 {
     me->verification_key = verification_key;
 }

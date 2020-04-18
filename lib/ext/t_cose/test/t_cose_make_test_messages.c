@@ -2,6 +2,7 @@
  * t_cose_make_test_messages.c
  *
  * Copyright (c) 2019-2020, Laurence Lundblade. All rights reserved.
+ * Copyright (c) 2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -117,7 +118,7 @@ Done:
  *
  * This returns \c NULL_Q_USEFUL_BUF_C if buffer_for_protected_parameters was
  * too small. See also definition of
- * \c T_COSE_SIGN1_MAX_SIZE_PROTECTED_PARAMETERS.
+ * \c T_COSE_SIGN_MAX_SIZE_PROTECTED_PARAMETERS.
  */
 static inline struct q_useful_buf_c
 encode_protected_parameters(uint32_t             test_message_options,
@@ -384,9 +385,9 @@ add_unprotected_parameters(uint32_t              test_message_options,
  * output various good and bad messages for testing verification.
  */
 static enum t_cose_err_t
-t_cose_sign1_test_message_encode_parameters(struct t_cose_sign1_sign_ctx *me,
-                                            uint32_t                       test_mess_options,
-                                            QCBOREncodeContext           *cbor_encode_ctx)
+t_cose_sign1_test_message_encode_parameters(struct t_cose_sign_ctx *me,
+                                            uint32_t                test_mess_options,
+                                            QCBOREncodeContext     *cbor_encode_ctx)
 {
     enum t_cose_err_t      return_value;
     struct q_useful_buf    buffer_for_protected_parameters;
@@ -462,7 +463,7 @@ Done:
  * output various good and bad messages for testing verification.
  */
 static enum t_cose_err_t
-t_cose_sign1_test_message_output_signature(struct t_cose_sign1_sign_ctx *me,
+t_cose_sign1_test_message_output_signature(struct t_cose_sign_ctx *me,
                                            QCBOREncodeContext *cbor_encode_ctx)
 {
     /* approximate stack use on 32-bit machine:
@@ -564,11 +565,11 @@ Done:
  * Public function. See t_cose_make_test_messages.h
  */
 enum t_cose_err_t
-t_cose_test_message_sign1_sign(struct t_cose_sign1_sign_ctx *me,
-                               uint32_t                      test_message_options,
-                               struct q_useful_buf_c         payload,
-                               struct q_useful_buf           out_buf,
-                               struct q_useful_buf_c        *result)
+t_cose_test_message_sign1_sign(struct t_cose_sign_ctx *me,
+                               uint32_t                test_message_options,
+                               struct q_useful_buf_c   payload,
+                               struct q_useful_buf     out_buf,
+                               struct q_useful_buf_c  *result)
 {
     QCBOREncodeContext  encode_context;
     enum t_cose_err_t   return_value;

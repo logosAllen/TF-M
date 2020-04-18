@@ -2,6 +2,7 @@
  *  t_cose_sign1_verify.c
  *
  * Copyright 2019, Laurence Lundblade
+ * Copyright (c) 2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -67,10 +68,10 @@ Done:
  * Public function. See t_cose_sign1_verify.h
  */
 enum t_cose_err_t
-t_cose_sign1_verify(struct t_cose_sign1_verify_ctx *me,
-                    struct q_useful_buf_c           cose_sign1,
-                    struct q_useful_buf_c          *payload,
-                    struct t_cose_parameters       *parameters)
+t_cose_sign1_verify(struct t_cose_verify_ctx *me,
+                    struct q_useful_buf_c     cose_sign1,
+                    struct q_useful_buf_c    *payload,
+                    struct t_cose_parameters *parameters)
 {
     /* Stack use for 32-bit CPUs:
      *   268 for local except hash output

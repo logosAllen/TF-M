@@ -2,6 +2,7 @@
  *  t_cose_util.c
  *
  * Copyright 2019, Laurence Lundblade
+ * Copyright (c) 2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -82,7 +83,7 @@ int32_t hash_alg_id_from_sig_alg_id(int32_t cose_algorithm_id)
     1 + /* For opening the array */ \
     sizeof(COSE_SIG_CONTEXT_STRING_SIGNATURE1) + /* "Signature1" */ \
     2 + /* Overhead for encoding string */ \
-    T_COSE_SIGN1_MAX_SIZE_PROTECTED_PARAMETERS + /* entire protected params */ \
+    T_COSE_SIGN_MAX_SIZE_PROTECTED_PARAMETERS + /* entire protected params */ \
     1 + /* Empty bstr for absent external_aad */ \
     9 /* The max CBOR length encoding for start of payload */
 

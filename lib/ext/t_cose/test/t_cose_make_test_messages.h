@@ -2,6 +2,7 @@
  * t_cose_make_test_messages.h
  *
  * Copyright (c) 2019, Laurence Lundblade. All rights reserved.
+ * Copyright (c) 2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -134,11 +135,11 @@ extern "C" {
  * \c test_message_options is one of \c T_COSE_TEST_XXX
  */
 enum t_cose_err_t
-t_cose_test_message_sign1_sign(struct t_cose_sign1_sign_ctx *me,
-                               uint32_t                      test_message_options,
-                               struct q_useful_buf_c         payload,
-                               struct q_useful_buf           out_buf,
-                               struct q_useful_buf_c        *result);
+t_cose_test_message_sign1_sign(struct t_cose_sign_ctx *me,
+                               uint32_t                test_message_options,
+                               struct q_useful_buf_c   payload,
+                               struct q_useful_buf     out_buf,
+                               struct q_useful_buf_c  *result);
 
 
 #ifdef __cplusplus

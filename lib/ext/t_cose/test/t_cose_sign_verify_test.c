@@ -2,6 +2,7 @@
  *  t_cose_sign_verify_test.c
  *
  * Copyright 2019-2020, Laurence Lundblade
+ * Copyright (c) 2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -21,13 +22,13 @@
  */
 int_fast32_t sign_verify_basic_test_alg(int32_t cose_alg)
 {
-    struct t_cose_sign1_sign_ctx   sign_ctx;
+    struct t_cose_sign_ctx         sign_ctx;
     int32_t                        return_value;
     Q_USEFUL_BUF_MAKE_STACK_UB(    signed_cose_buffer, 300);
     struct q_useful_buf_c          signed_cose;
     struct t_cose_key              key_pair;
     struct q_useful_buf_c          payload;
-    struct t_cose_sign1_verify_ctx verify_ctx;
+    struct t_cose_verify_ctx       verify_ctx;
 
     /* -- Get started with context initialization, selecting the alg -- */
     t_cose_sign1_sign_init(&sign_ctx, 0, cose_alg);
@@ -115,7 +116,7 @@ int_fast32_t sign_verify_basic_test()
  */
 int_fast32_t sign_verify_sig_fail_test()
 {
-    struct t_cose_sign1_sign_ctx   sign_ctx;
+    struct t_cose_sign_ctx         sign_ctx;
     QCBOREncodeContext             cbor_encode;
     int32_t                        return_value;
     Q_USEFUL_BUF_MAKE_STACK_UB(    signed_cose_buffer, 300);
@@ -123,7 +124,7 @@ int_fast32_t sign_verify_sig_fail_test()
     struct t_cose_key              key_pair;
     struct q_useful_buf_c          payload;
     QCBORError                     cbor_error;
-    struct t_cose_sign1_verify_ctx verify_ctx;
+    struct t_cose_verify_ctx       verify_ctx;
     size_t                         tamper_offset;
 
 
@@ -197,7 +198,7 @@ Done:
  */
 int_fast32_t sign_verify_make_cwt_test()
 {
-    struct t_cose_sign1_sign_ctx   sign_ctx;
+    struct t_cose_sign_ctx         sign_ctx;
     QCBOREncodeContext             cbor_encode;
     int32_t                        return_value;
     Q_USEFUL_BUF_MAKE_STACK_UB(    signed_cose_buffer, 300);
@@ -205,7 +206,7 @@ int_fast32_t sign_verify_make_cwt_test()
     struct t_cose_key              key_pair;
     struct q_useful_buf_c          payload;
     QCBORError                     cbor_error;
-    struct t_cose_sign1_verify_ctx verify_ctx;
+    struct t_cose_verify_ctx       verify_ctx;
     struct q_useful_buf_c          expected_rfc8392_first_part;
     struct q_useful_buf_c          expected_payload;
     struct q_useful_buf_c          actual_rfc8392_first_part;
@@ -338,7 +339,7 @@ static int size_test(int32_t               cose_algorithm_id,
                      struct q_useful_buf_c kid,
                      struct t_cose_key     key_pair)
 {
-    struct t_cose_sign1_sign_ctx   sign_ctx;
+    struct t_cose_sign_ctx         sign_ctx;
     QCBOREncodeContext             cbor_encode;
     enum t_cose_err_t              return_value;
     struct q_useful_buf            nil_buf;

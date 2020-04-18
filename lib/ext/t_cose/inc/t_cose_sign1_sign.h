@@ -2,6 +2,7 @@
  * t_cose_sign1_sign.h
  *
  * Copyright (c) 2018-2019, Laurence Lundblade. All rights reserved.
+ * Copyright (c) 2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -15,6 +16,7 @@
 #include <stdbool.h>
 #include "qcbor.h"
 #include "t_cose_common.h"
+#include "t_cose_sign.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -60,66 +62,6 @@ extern "C" {
 
 
 /**
- * This is the context for creating a \c COSE_Sign1 structure. The
- * caller should allocate it and pass it to the functions here.  This
- * is about 100 bytes so it fits easily on the stack.
- */
-struct t_cose_sign1_sign_ctx {
-    /* Private data structure */
-    uint8_t               protected_parameters_buffer[T_COSE_SIGN1_MAX_SIZE_PROTECTED_PARAMETERS];
-    struct q_useful_buf_c protected_parameters; /* The encoded protected parameters */
-    int32_t               cose_algorithm_id;
-    struct t_cose_key     signing_key;
-    int32_t               option_flags;
-    struct q_useful_buf_c kid;
-#ifndef T_COSE_DISABLE_CONTENT_TYPE
-    uint32_t              content_type_uint;
-    const char *          content_type_tstr;
-#endif
-};
-
-
-/**
- * This selects a signing test mode called _short_ _circuit_
- * _signing_. This mode is useful when there is no signing key
- * available, perhaps because it has not been provisioned or
- * configured for the particular device. It may also be because the
- * public key cryptographic functions have not been connected up in
- * the cryptographic adaptation layer.
- *
- * It has no value for security at all. Data signed this way MUST NOT
- * be trusted as anyone can sign like this.
- *
- * In this mode, the signature is the hash of that which would
- * normally be signed by the public key algorithm. To make the
- * signature the correct size for the particular algorithm, instances
- * of the hash are concatenated to pad it out.
- *
- * This mode is very useful for testing because all the code except
- * the actual signing algorithm is run exactly as it would if a proper
- * signing algorithm was run. This can be used for end-end system
- * testing all the way to a server or relying party, not just for
- * testing device code as t_cose_sign1_verify() supports it too.
- */
-#define T_COSE_OPT_SHORT_CIRCUIT_SIG 0x00000001
-
-
-/**
- * An \c option_flag for t_cose_sign1_sign_init() to not add the CBOR
- * type 6 tag for \c COSE_Sign1 whose value is 18. Some uses of COSE
- * may require this tag be absent because it is known that it is a \c
- * COSE_Sign1 from surrounding context.
- *
- * Or said another way, per the COSE RFC, this code produces a \c
- * COSE_Sign1_Tagged by default and a \c COSE_Sign1 when this flag is
- * set.  The only difference between these two is the CBOR tag.
- */
-#define T_COSE_OPT_OMIT_CBOR_TAG 0x00000002
-
-
-
-
-/**
  * \brief  Initialize to start creating a \c COSE_Sign1.
  *
  * \param[in] context            The t_cose signing context.
@@ -144,9 +86,9 @@ struct t_cose_sign1_sign_ctx {
  * t_cose_sign1_encode_parameters() is called.
  */
 static void
-t_cose_sign1_sign_init(struct t_cose_sign1_sign_ctx *context,
-                       int32_t                       option_flags,
-                       int32_t                       cose_algorithm_id);
+t_cose_sign1_sign_init(struct t_cose_sign_ctx *context,
+                       int32_t                 option_flags,
+                       int32_t                 cose_algorithm_id);
 
 
 /**
@@ -168,9 +110,9 @@ t_cose_sign1_sign_init(struct t_cose_sign1_sign_ctx *context,
  * by t_cose_sign1_verify().
  */
 static void
-t_cose_sign1_set_signing_key(struct t_cose_sign1_sign_ctx *context,
-                             struct t_cose_key             signing_key,
-                             struct q_useful_buf_c         kid);
+t_cose_sign1_set_signing_key(struct t_cose_sign_ctx *context,
+                             struct t_cose_key       signing_key,
+                             struct q_useful_buf_c   kid);
 
 
 
@@ -191,8 +133,8 @@ t_cose_sign1_set_signing_key(struct t_cose_sign1_sign_ctx *context,
  * [here](https://www.iana.org/assignments/core-parameters/core-parameters.xhtml#content-formats).
  */
 static inline void
-t_cose_sign1_set_content_type_uint(struct t_cose_sign1_sign_ctx *context,
-                                   uint16_t                      content_type);
+t_cose_sign1_set_content_type_uint(struct t_cose_sign_ctx *context,
+                                   uint16_t                content_type);
 
 /**
  * \brief Set the payload content type using MIME content types.
@@ -211,8 +153,8 @@ t_cose_sign1_set_content_type_uint(struct t_cose_sign1_sign_ctx *context,
  * These have been known as MIME types in the past.
  */
 static inline void
-t_cose_sign1_set_content_type_tstr(struct t_cose_sign1_sign_ctx *context,
-                                   const char                   *content_type);
+t_cose_sign1_set_content_type_tstr(struct t_cose_sign_ctx *context,
+                                   const char             *content_type);
 #endif /* T_COSE_DISABLE_CONTENT_TYPE */
 
 
@@ -258,10 +200,10 @@ t_cose_sign1_set_content_type_tstr(struct t_cose_sign1_sign_ctx *context,
  * to use, but avoid the two copies of the payload.
  */
 enum t_cose_err_t
-t_cose_sign1_sign(struct t_cose_sign1_sign_ctx *context,
-                  struct q_useful_buf_c         payload,
-                  struct q_useful_buf           out_buf,
-                  struct q_useful_buf_c        *result);
+t_cose_sign1_sign(struct t_cose_sign_ctx *context,
+                  struct q_useful_buf_c  payload,
+                  struct q_useful_buf    out_buf,
+                  struct q_useful_buf_c  *result);
 
 
 /**
@@ -300,8 +242,8 @@ t_cose_sign1_sign(struct t_cose_sign1_sign_ctx *context,
  * QCBOREncode_FinishGetSize() to get the length.
  */
 enum t_cose_err_t
-t_cose_sign1_encode_parameters(struct t_cose_sign1_sign_ctx *context,
-                               QCBOREncodeContext           *cbor_encode_ctx);
+t_cose_sign1_encode_parameters(struct t_cose_sign_ctx *context,
+                               QCBOREncodeContext     *cbor_encode_ctx);
 
 
 /**
@@ -321,8 +263,8 @@ t_cose_sign1_encode_parameters(struct t_cose_sign1_sign_ctx *context,
  * \c cbor_encode_ctx by calling \c QCBOREncode_Finish().
  */
 enum t_cose_err_t
-t_cose_sign1_encode_signature(struct t_cose_sign1_sign_ctx *context,
-                              QCBOREncodeContext           *cbor_encode_ctx);
+t_cose_sign1_encode_signature(struct t_cose_sign_ctx *context,
+                              QCBOREncodeContext     *cbor_encode_ctx);
 
 
 
@@ -333,9 +275,9 @@ t_cose_sign1_encode_signature(struct t_cose_sign1_sign_ctx *context,
  * Inline implementations of public functions defined above.
  */
 static inline void
-t_cose_sign1_sign_init(struct t_cose_sign1_sign_ctx *me,
-                       int32_t                       option_flags,
-                       int32_t                       cose_algorithm_id)
+t_cose_sign1_sign_init(struct t_cose_sign_ctx *me,
+                       int32_t                 option_flags,
+                       int32_t                 cose_algorithm_id)
 {
     memset(me, 0, sizeof(*me));
 #ifndef T_COSE_DISABLE_CONTENT_TYPE
@@ -349,9 +291,9 @@ t_cose_sign1_sign_init(struct t_cose_sign1_sign_ctx *me,
 
 
 static inline void
-t_cose_sign1_set_signing_key(struct t_cose_sign1_sign_ctx *me,
-                             struct t_cose_key             signing_key,
-                             struct q_useful_buf_c         kid)
+t_cose_sign1_set_signing_key(struct t_cose_sign_ctx *me,
+                             struct t_cose_key       signing_key,
+                             struct q_useful_buf_c   kid)
 {
     me->kid         = kid;
     me->signing_key = signing_key;
@@ -360,16 +302,16 @@ t_cose_sign1_set_signing_key(struct t_cose_sign1_sign_ctx *me,
 
 #ifndef T_COSE_DISABLE_CONTENT_TYPE
 static inline void
-t_cose_sign1_set_content_type_uint(struct t_cose_sign1_sign_ctx *me,
-                                   uint16_t                     content_type)
+t_cose_sign1_set_content_type_uint(struct t_cose_sign_ctx *me,
+                                   uint16_t                content_type)
 {
     me->content_type_uint = content_type;
 }
 
 
 static inline void
-t_cose_sign1_set_content_type_tstr(struct t_cose_sign1_sign_ctx *me,
-                                   const char                   *content_type)
+t_cose_sign1_set_content_type_tstr(struct t_cose_sign_ctx *me,
+                                   const char             *content_type)
 {
     me->content_type_tstr = content_type;
 }
