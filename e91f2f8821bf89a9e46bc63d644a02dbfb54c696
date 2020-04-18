@@ -186,6 +186,24 @@
     },
     {
       "key": {
+        "uuid": "5c816a32_4d59b236",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2020-04-18T21:01:00Z",
+      "side": 1,
+      "message": "MAC API COMMENTS\n------------\nAgree that this should not just be HMAC. COSE also supports AES-CBC-MAC. Probably GMAC will eventually be added. The APIs should work for all of these.\n\nOne way to do this is to add one param to tbs(), the mac key.  If the key is NULL, then it is just a plain hash, if not a MAC. It already gets the algorithm ID.\n\nI\u0027m pretty sure that the only difference for the API in t_cose_crypto.h is that the initialization needs a key. Maybe just add t_cose_crypto_mac_start() along side of t_cose_crypto_hash_start() as a way to initialize. Then t_cose_crypto_hash_update() and t_cose_crypto_hash_finish() are the same.\n\nPROJECT COMMENTS\n----------------\nI\u0027m not working on a COSE_Mac0 implementation (other than commenting here). I was going to work on one with Thomas Fossati, but nothing happened there. \n\nOne possibility is that David makes a PR against my GitHub and then it goes into TF-M. I can\u0027t promise anything on schedule for that though, so if you need it on schedule that is probably not the best idea.  Sometimes I write code 2 or 3 different ways to see which is best. Also, I have to make it work with OpenSSL before releasing and stuff like that.\n\nAnother is that David does it in TF-M, then I integrate into my GitHub and then it goes back to TF-M. That\u0027s OK too. I can probably do a lot of code reviewing in that work.\n\nLATEST T_COSE\n-------------\nOn https://github.com/laurencelundblade/t_cose/commit/7222ad0201ae8de49338e191071311d8f3b5832c and other. \n\nThere\u0027s a few things added to t_cose that are not in TF-M. One is the improved tbs() calculation that reduces code and memory size.  Another is more fixes for compiler warnings and static analyzers. Another is some rearranging of the include files. All of these are backwards compatible except maybe for some very minor tweaks like file path names. I don\u0027t think any of them are essential for PSA so no hurry on the integration.\n\nHowever, it\u0027s best that David\u0027s work be based on the tip or t_cose in my GitHub to avoid extra merge work later.",
+      "parentUuid": "120844d4_1ded2c8a",
+      "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "71b13482_0773ad29",
         "filename": "docs/design_documents/symmetric_initial_attest.rst",
         "patchSetId": 1
@@ -269,6 +287,24 @@
       "side": 1,
       "message": "As I see keeping two sets of API leads a lot of code duplication, which by default a maintenance headache. I would vote for two sets of API for two reason:\n- if it would result a much bigger code size\n- due to conditional branches (or might due to #ifdef-s to keep code size small) the code complexity would significantly increased.\n\nI tried two compare the two sets of API and its implementation. Some cases they were almost that same, just name differences. In other cases it was more significant but hard to assess how much code could be commonly use.\n\nIMHO I would vote to keep common API (renaming functions, types, struct to be neutral) where possible and just make difference when it is mandatory.\n\nHow much of these code is common, the impl. seems different at first glance, but checking in the RFC it might should not be:\n- t_cose_\u003csign1 | mac0\u003e_encode_parameters\n- t_cose_\u003csign1 | mac0\u003e_encode_tag\n\nThe rest of the API seems reusable in bot case easily.",
       "parentUuid": "7d780446_b06e19b6",
+      "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25e54828_2aedc350",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2020-04-18T21:01:00Z",
+      "side": 1,
+      "message": "Agree with the thoughts here, but don\u0027t know which will turn out better yet. I have a slight leaning to one API. With one API, I would rename it, but keep the old name for backwards compatibility.",
+      "parentUuid": "1f54b63a_714032e9",
       "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
