@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e125960_b1240e8d",
+        "filename": "secure_fw/core/include/tfm_nspm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-20T07:31:17Z",
+      "side": 1,
+      "message": "Another common way is to remove the #ifndef TFM_PSA_API preprocess flag check around tfm_nspm_configure_clients() from tfm_spm_db_init(). Then define an empty tfm_nspm_configure_clients() for IPC model here.\n\nActually this patch sounds good to me. Please ignore the alternative above if it is unnecessary.",
+      "revId": "c071161c062fcbc05b767ed5b5a0f2aacbf748ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
