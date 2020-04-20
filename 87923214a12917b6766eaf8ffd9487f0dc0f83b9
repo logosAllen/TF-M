@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b4c7064_1f853737",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-04-20T06:58:50Z",
+      "side": 1,
+      "message": "prefix",
+      "range": {
+        "startLine": 12,
+        "startChar": 38,
+        "endLine": 12,
+        "endChar": 44
+      },
+      "revId": "87923214a12917b6766eaf8ffd9487f0dc0f83b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db47c338_ae91bf58",
+        "filename": "secure_fw/spm/spm_func.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-04-20T06:58:50Z",
+      "side": 1,
+      "message": "It can be put in the upper line.",
+      "range": {
+        "startLine": 109,
+        "startChar": 12,
+        "endLine": 109,
+        "endChar": 54
+      },
+      "revId": "87923214a12917b6766eaf8ffd9487f0dc0f83b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c98c4aea_7acfba25",
+        "filename": "secure_fw/spm/spm_func.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-04-20T06:58:50Z",
+      "side": 1,
+      "message": "remove the line",
+      "revId": "87923214a12917b6766eaf8ffd9487f0dc0f83b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37875335_99384251",
+        "filename": "secure_fw/spm/spm_func.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-04-20T06:58:50Z",
+      "side": 1,
+      "message": "align the parameter, if over 80 columns then just ignore the comment.",
+      "range": {
+        "startLine": 209,
+        "startChar": 31,
+        "endLine": 209,
+        "endChar": 38
+      },
+      "revId": "87923214a12917b6766eaf8ffd9487f0dc0f83b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c04ec00_de93c2ce",
+        "filename": "secure_fw/spm/spm_func.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-04-20T06:58:50Z",
+      "side": 1,
+      "message": "two spaces here.",
+      "range": {
+        "startLine": 727,
+        "startChar": 73,
+        "endLine": 727,
+        "endChar": 75
+      },
+      "revId": "87923214a12917b6766eaf8ffd9487f0dc0f83b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c24fe34_87234a3a",
+        "filename": "secure_fw/spm/spm_func.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-04-20T06:58:50Z",
+      "side": 1,
+      "message": "two spaces",
+      "range": {
+        "startLine": 790,
+        "startChar": 73,
+        "endLine": 790,
+        "endChar": 75
+      },
+      "revId": "87923214a12917b6766eaf8ffd9487f0dc0f83b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9672342d_80bc1f31",
+        "filename": "secure_fw/spm/spm_func.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-04-20T06:58:50Z",
+      "side": 1,
+      "message": "remove the line.",
+      "revId": "87923214a12917b6766eaf8ffd9487f0dc0f83b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28a77f43_25a4376d",
+        "filename": "secure_fw/spm/spm_func.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-04-20T06:58:50Z",
+      "side": 1,
+      "message": "parameter declare should be put at the beginning of the function.",
+      "range": {
+        "startLine": 993,
+        "startChar": 4,
+        "endLine": 993,
+        "endChar": 26
+      },
+      "revId": "87923214a12917b6766eaf8ffd9487f0dc0f83b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
