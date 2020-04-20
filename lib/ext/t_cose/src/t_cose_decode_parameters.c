@@ -1,5 +1,5 @@
 /*
- * t_cose_parameters.c
+ * t_cose_decode_parameters.c
  *
  * Copyright 2019, Laurence Lundblade
  *
@@ -9,12 +9,12 @@
  */
 
 
-#include "t_cose_parameters.h"
+#include "t_cose_decode_parameters.h"
 #include "t_cose_standard_constants.h"
 
 
 /**
- * \file t_cose_headers.c
+ * \file t_cose_decode_parameters.c
  *
  * \brief Implementation of the header parsing functions.
  *

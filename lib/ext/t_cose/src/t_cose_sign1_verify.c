@@ -15,7 +15,7 @@
 #include "t_cose_crypto.h"
 #include "q_useful_buf.h"
 #include "t_cose_util.h"
-#include "t_cose_parameters.h"
+#include "t_cose_decode_parameters.h"
 
 
 /**

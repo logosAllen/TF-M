@@ -30,14 +30,14 @@ endif()
 list(APPEND ALL_SRC_C_SIGN
 	"${T_COSE_DIR}/src/t_cose_sign1_sign.c"
 	"${T_COSE_DIR}/src/t_cose_util.c"
-	"${T_COSE_DIR}/src/t_cose_parameters.c"
+	"${T_COSE_DIR}/src/t_cose_encode_parameters.c"
 	"${T_COSE_DIR}/crypto_adapters/t_cose_psa_crypto.c"
 	)
 
 list(APPEND ALL_SRC_C_VERIFY
 	"${T_COSE_DIR}/src/t_cose_sign1_verify.c"
 	"${T_COSE_DIR}/src/t_cose_util.c"
-	"${T_COSE_DIR}/src/t_cose_parameters.c"
+	"${T_COSE_DIR}/src/t_cose_decode_parameters.c"
 	"${T_COSE_DIR}/crypto_adapters/t_cose_psa_crypto.c"
 	)
 

@@ -1,5 +1,5 @@
 /*
- * t_cose_parameters.h
+ * t_cose_decode_parameters.h
  *
  * Copyright 2019, Laurence Lundblade
  *
@@ -9,10 +9,10 @@
  */
 
 
-#ifndef t_cose_parameters_h
-#define t_cose_parameters_h
+#ifndef t_cose_decode_parameters_h
+#define t_cose_decode_parameters_h
 
-#include "t_cose_sign1_verify.h"
+#include "t_cose_verify.h"
 #include "q_useful_buf.h"
 #include "t_cose_common.h"
 #include <stdint.h>
@@ -20,7 +20,7 @@
 
 
 /**
- * \file t_cose_parameters.h
+ * \file t_cose_decode_parameters.h
  *
  * \brief A list of COSE parameter labels, both integer and string.
  *
@@ -183,4 +183,4 @@ is_label_list_clear(const struct t_cose_label_list *list)
            q_useful_buf_c_is_null_or_empty(list->tstr_labels[0]);
 }
 
-#endif /* t_cose_parameters_h */
+#endif /* t_cose_decode_parameters_h */
