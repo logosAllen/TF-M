@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11eff1a7_994daa9b",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-04-20T09:08:52Z",
+      "side": 1,
+      "message": "This can abstracted in the test common include and not have this conditional within the test, something to keep in mind.",
+      "range": {
+        "startLine": 961,
+        "startChar": 18,
+        "endLine": 961,
+        "endChar": 28
+      },
+      "revId": "fa62b2ca6e12cea4cab3bc2ddc391472de86d5b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
