@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d7560af_1c65bc70",
+        "filename": "configs/ConfigPsaApiTest.cmake",
+        "patchSetId": 14
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-20T09:17:00Z",
+      "side": 1,
+      "message": "It seems that the PSA API tests are not supporting this platform. So I would suggest not to include the platform in this file, only when the support is added to the API test. https://github.com/ARM-software/psa-arch-tests/tree/master/api-tests/platform/targets\n(The same applies to all the *PsaApiTest*.cmake files)",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 71
+      },
+      "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8807ce2a_f9bb81a8",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/Device/Source/armgcc/LPC55S69_cm33_core0_s.ld",
+        "patchSetId": 14
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-20T09:17:00Z",
+      "side": 1,
+      "message": "The ld file still seems not to be added to the generated file list. This will cause problem on this platform if a new partition is added/removed, or the template of the linker script changes.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 79
+      },
+      "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cd7f7f0_4966d4ea",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/README.rst",
+        "patchSetId": 14
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-20T09:17:00Z",
+      "side": 1,
+      "message": "$FILE",
+      "range": {
+        "startLine": 177,
+        "startChar": 13,
+        "endLine": 177,
+        "endChar": 24
+      },
+      "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed49c551_8cf33e14",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/scripts/build.sh",
+        "patchSetId": 14
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-20T09:17:00Z",
+      "side": 1,
+      "message": "please specify license as well.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 50
+      },
+      "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e6e6490_91eca66d",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/scripts/flash.sh",
+        "patchSetId": 14
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-20T09:17:00Z",
+      "side": 1,
+      "message": "please specify license as well.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 50
+      },
+      "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7a22836_a004510c",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/scripts/flash.sh",
+        "patchSetId": 14
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-20T09:17:00Z",
+      "side": 1,
+      "message": "$FILE",
+      "range": {
+        "startLine": 14,
+        "startChar": 9,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36ed14b0_95acc78b",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/spm_hal.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-20T09:17:00Z",
+      "side": 1,
+      "message": "Please remove if not used in this platform",
+      "range": {
+        "startLine": 94,
+        "startChar": 45,
+        "endLine": 94,
+        "endChar": 73
+      },
+      "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2b5b1bd_fb0c2609",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/spm_hal.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-20T09:17:00Z",
+      "side": 1,
+      "message": "typo - \u0027Unprivileged\u0027",
+      "range": {
+        "startLine": 132,
+        "startChar": 18,
+        "endLine": 132,
+        "endChar": 31
+      },
+      "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d599bfb7_4a37101c",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/spm_hal.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-20T09:17:00Z",
+      "side": 1,
+      "message": "Other platforms doesn\u0027t contain debug prints for MPU config. Are these left here intentionally? (If the answer is yes, then it is fine)",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 89
+      },
+      "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8580624b_7629ce76",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/target_cfg.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-20T09:17:00Z",
+      "side": 1,
+      "message": "Please remove unnecessary defines",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 60
+      },
+      "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69ac7144_0c42d2a9",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/target_cfg.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-20T09:17:00Z",
+      "side": 1,
+      "message": "The definition of the tfm_spm_partition_platform_data_t structure is totally up to the platform implementation, so it is OK to chenge the fields\u0027 definition in this platform. See Section \u0027mmio_regions\u0027 in docs/user_guides/services/tfm_secure_partition_addition.rst",
+      "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "712ee61f_dbb158f8",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/target_cfg.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-20T09:17:00Z",
+      "side": 1,
+      "message": "It is OK to remove these fields if not used.",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 48
+      },
+      "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "056d370d_6d81104a",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/target_cfg.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-04-20T09:17:00Z",
+      "side": 1,
+      "message": "It is OK to rename the fields to reflect their meaning",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 85
+      },
+      "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
