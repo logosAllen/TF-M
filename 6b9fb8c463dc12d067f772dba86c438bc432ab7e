@@ -2,6 +2,115 @@
   "comments": [
     {
       "key": {
+        "uuid": "b8474b1e_91386e8e",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000352
+      },
+      "writtenOn": "2020-04-20T17:04:29Z",
+      "side": 1,
+      "message": "suggestion: \"cryptography signature scheme\"",
+      "range": {
+        "startLine": 18,
+        "startChar": 41,
+        "endLine": 18,
+        "endChar": 53
+      },
+      "revId": "6b9fb8c463dc12d067f772dba86c438bc432ab7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f3257be_b786fb9d",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000352
+      },
+      "writtenOn": "2020-04-20T17:04:29Z",
+      "side": 1,
+      "message": "From the pic (btw, nice stuff!) it looks like every time a new token is generated, key registration and instance ID computation are re-evaluated.  Is that the case?  If so, is there any specific reason for not doing that once at initialisation?",
+      "revId": "6b9fb8c463dc12d067f772dba86c438bc432ab7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e11f935_871e530c",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000352
+      },
+      "writtenOn": "2020-04-20T17:04:29Z",
+      "side": 1,
+      "message": "suggestion: \"implementation resides\"",
+      "range": {
+        "startLine": 114,
+        "startChar": 30,
+        "endLine": 114,
+        "endChar": 40
+      },
+      "revId": "6b9fb8c463dc12d067f772dba86c438bc432ab7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb89c240_aec9632e",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000352
+      },
+      "writtenOn": "2020-04-20T17:04:29Z",
+      "side": 1,
+      "message": "suggestion: \"added\"",
+      "range": {
+        "startLine": 117,
+        "startChar": 30,
+        "endLine": 117,
+        "endChar": 33
+      },
+      "revId": "6b9fb8c463dc12d067f772dba86c438bc432ab7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96321658_6b4e68e2",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000352
+      },
+      "writtenOn": "2020-04-20T17:04:29Z",
+      "side": 1,
+      "message": "Here and in the rest of the text: \"tag\" is slightly ambiguous, in this context it might refer to \"authentication tag\" as well as \"CBOR tag.\"  Suggestion: add the appropriate qualifier to avoid confusion.",
+      "range": {
+        "startLine": 135,
+        "startChar": 91,
+        "endLine": 135,
+        "endChar": 94
+      },
+      "revId": "6b9fb8c463dc12d067f772dba86c438bc432ab7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6e58fcb2_0edf8f48",
         "filename": "docs/design_documents/symmetric_initial_attest.rst",
         "patchSetId": 2
@@ -41,6 +150,29 @@
         "startChar": 0,
         "endLine": 192,
         "endChar": 39
+      },
+      "revId": "6b9fb8c463dc12d067f772dba86c438bc432ab7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b53c4e72_c1b4baa5",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000352
+      },
+      "writtenOn": "2020-04-20T17:04:29Z",
+      "side": 1,
+      "message": "what do you mean by \"GUID\" in this context?",
+      "range": {
+        "startLine": 244,
+        "startChar": 23,
+        "endLine": 244,
+        "endChar": 27
       },
       "revId": "6b9fb8c463dc12d067f772dba86c438bc432ab7e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
