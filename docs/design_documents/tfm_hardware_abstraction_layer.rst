@@ -1,0 +1,1533 @@
+###############################
+TF-M Hardware Abstraction Layer
+###############################
+
+:Author: Edison Ai
+:Organization: Arm Limited
+:Contact: Edison Ai <edison.ai@arm.com>
+
+*******************
+About this document
+*******************
+Release Information
+===================
+
+.. table::
+  :widths: auto
+
+  ============ ============== =================================================
+  Date         Version        Change
+  ============ ============== =================================================
+  May 2020     0.9            Initial version.
+  ============ ============== =================================================
+
+Terms and Abbreviations
+=======================
+Refer the document :doc:`Glossary </docs/glossary>` for terms and abbreviations.
+
+************
+Introduction
+************
+:term:`TF-M` :term:`HAL` is the interface to abstract hardware-oriented
+operations and provides a set of APIs to the upper layers(:term:`SPM`,
+:term:`RoT Service`). This design mainly focuses on the :term:`HAL` API in the
+:term:`SPE` side used by :term:`TF-M` Core and Secure Partitions. The platform
+related architecture operations are covered in defined :term:`HAL` interfaces.
+Other architecture operations such as context management are architecture
+common, not platform-specific. The data types and APIs of :term:`HAL` are
+defined in this document.
+
+.. note::
+  :term:`TBSA-M` provides the hardware requirements for security purposes.
+  :term:`TF-M` :term:`HAL` design tries to reference :term:`TBSA-M`
+  recommendations in the interfaces but from the software perspective only.
+  Please reference :term:`TBSA-M` for your security hardware design.
+
+Design Goals
+============
+Abstraction of Hardware
+-----------------------
+:term:`TF-M` :term:`HAL` is designed to simplify the integration effort on
+different platforms. As :term:`TF-M` runs on resource-constrained devices, the
+:term:`TF-M` :term:`HAL` avoids a multiple level abstraction design which costs
+more resources. Part of the :term:`HAL` interfaces does not focus on exact
+hardware component operations such as power on/off or PIN manipulation. Instead,
+it proposes higher-level interfaces to reserve the implementation flexibility to
+the platform vendors.
+
+:term:`TF-M` :term:`HAL` is designed to make it easy to use the hardware and
+make it easy to develop the Core and RoT Services that need to access the
+devices.
+
+Portability
+-----------
+More and more platforms will be supported in :term:`TF-M` in the future, this
+design provides direction to the platform porting and lets the platform vendor
+more easy and quick to port :term:`TF-M` to their platform.
+
+********
+Overview
+********
+This section provides an overview of the abstraction layer structure.
+
+.. figure:: media/tfm_hal_structure.png
+
+:term:`TF-M` :term:`HAL` defines the data types and API prototypes only. The
+actual implementation of these interfaces is provided by the platform related
+sources.
+Here lists a minimal set of necessary functionalities.:
+
+- **Isolation API**: Provides the necessary isolation functionalities required
+  by the :term:`PSA FF` and :term:`TBSA-M`, and provides functions to
+  :term:`SPM` to check the validate of memory access.
+- **Platform API**: Provides the platform initialization, platform-specific
+  profile getting, system reset, etc.
+- **Loader API**: Provides the function to load partition and service and
+  provides the necessary data to :term:`SPM`.
+- **Log dev API**: Provides the log system functions.
+- **Interrupt API**: Provides the interrupt functions.
+
+.. note::
+  - There is a non-secure :term:`HAL` that focuses on the mailbox operation API
+    for Dual-core topology. For more information please refer to
+    :doc:`Mailbox Design in TF-M on Dual-core System
+    </docs/design_documents/mailbox_design_on_dual_core_system>`.
+  - With the minimal set of :term:`HAL`, :term:`TF-M` is working while Secure
+    Partitions is still using customized peripheral interfaces. To provide
+    easier portability for the Secure Partitions, a Secure Partition :term:`HAL`
+    design would come as a supplement for this :term:`HAL` design.
+  - The debug mechanisms give the external entity the corresponding right to
+    access the system assets. The :term:`TF-M` ensures that the external entity
+    is permitted access to those assets. Currently, :term:`TF-M` only needs the
+    debug authentication. The whole debug mechanism and related :term:`HAL` will
+    be enhanced in the future. Please refer to the :doc:`Debug authentication
+    settings section </platform/readme>` for more detail.
+
+Sequence Diagrams
+=================
+The following diagrams are to help to make the border between the platform and
+:term:`SPM` stand out, and make it more easy to understand the :term:`HAL` API.
+
+Initialization Sequence
+-----------------------
+
+.. uml::
+
+  @startuml
+
+  title Initialization Sequence
+
+  participant pendSV
+  participant SPM
+  participant platform
+
+  SPM -> platform: tfm_hal_init_platform()
+  platform -> platform: init_isolation()
+  platform -> platform: init_debug()
+  platform -> platform: init_log()
+  platform -> platform: config_ns_code()
+  platform -> platform: init_interrupt()
+  platform --> SPM: return
+
+  loop for all Platform Profile Types
+  SPM -> platform: tfm_hal_get_platform_profile()
+  return return
+  end loop
+
+  loop For all partitions
+    SPM -> platform: tfm_hal_load_partition()
+    return return
+    SPM -> platform: tfm_hal_create_isolation_region()
+    return return
+    rnote over SPM
+    Run time context initialization
+    endrnote
+    loop For all services in partition
+      SPM->platform: tfm_hal_load_service()
+      return return
+      rnote over SPM
+      Initialize service related source
+      Insert service to partition list
+      endrnote
+    end ' services
+    loop For all interrupts in partition
+      SPM -> platform: tfm_hal_config_irq()
+      rnote over platform
+      IRQ target state, priority setting, pending status clear and interrupt enable.
+      endrnote
+      return return
+    end ' interrupts
+  end ' partitions
+  SPM -> pendSV: tfm_core_thrd_start_scheduler()
+
+  ... TF-M is in operational state ...
+
+  @enduml
+
+Partition Scheduling and operation
+----------------------------------
+
+.. uml::
+
+  @startuml
+
+  title Partition scheduling and operation
+
+  skinparam ParticipantPadding 30
+
+  participant "Secure Partition" as SP
+  participant SPM
+  participant platform
+
+  ... TF-M is in operational state ...
+
+  rnote over SPM
+  Select partition to be scheduled next.
+  The selected partition is **not** the currently
+  active partition
+  end rnote
+
+  rnote over SPM
+  Check access right of caller partition to the
+  parameters in the iovecs
+  end rnote
+
+  loop For all in_vecs
+      SPM -> platform: tfm_hal_access_to_region()\nmode=TFM_HAL_ACCESS_MODE_READ
+      return return
+  end
+
+  loop For all out_vecs
+      SPM -> platform: tfm_hal_access_to_region()\nmode=TFM_HAL_ACCESS_MODE_READWRITE
+      return return
+  end
+
+  SPM -> platform: tfm_hal_switch_isolation_regions()
+  rnote over platform
+  Deactivate the active partition,
+  and activate the new one
+  end rnote
+  return return
+
+  SPM --> SP: schedule
+
+  opt on print operations
+      SP -> platform: tfm_hal_output_service_log()
+      return return
+  end opt
+
+  SP -> SPM: psa_*()
+
+  ... TF-M is in operational state ...
+
+  @enduml
+
+Partition Interrupt handling
+----------------------------
+
+.. uml::
+
+  @startuml
+
+  title Interrupt handling
+
+  participant "Secure Partition" as SP
+  participant SPM
+  participant platform
+
+  ... TF-M is in operational state ...
+
+  [-> SPM: interrupt
+
+  SPM -> SPM: __disable_irq()
+
+  SPM -> platform: clear device controller interrupt status
+  return return
+
+  SPM -> SPM: __enable_irq()
+
+  SPM --> SP: schedule
+
+  ... handle interrupt signal ...
+
+  SP -> SPM: psa_eoi()
+
+  SPM -> platform: call device driver API to process interrupt
+  return return
+
+  SPM -->[: return
+
+  ... TF-M is in operational state ...
+
+  @enduml
+
+Partition closing
+-----------------
+
+.. uml::
+
+  @startuml
+
+  title Partition closing
+
+  ... TF-M is in operational state ...
+
+  participant SPM
+  participant platform
+
+  rnote over SPM
+  Close partition (make it unavailable for Secure and
+  Non-Secure callers)
+  end rnote
+
+  SPM-> platform: tfm_hal_destroy_isolation_region()
+  return return
+
+  ... TF-M is in operational state with one less partition ...
+
+  @enduml
+
+System reset
+------------
+
+.. uml::
+
+  @startuml
+
+  title System reset
+
+  participant SPM
+  participant platform
+
+  ... TF-M is in operational state ...
+
+  rnote over SPM
+  SPM decides to reset the hardware
+  end rnote
+
+  SPM -> platform: tfm_hal_reset_platform()
+
+  rnote over platform
+  This function executes system reset.
+
+  **This function never returns**
+  end rnote
+
+  ... Restart ...
+
+  @enduml
+
+****************
+Design Principle
+****************
+This section is mainly to describe the guideline used in the design of
+:term:`HAL`, include the function naming, macro, prototype, etc.
+
+Function
+========
+Name
+----
+The function naming follows this rule:
+
+  ``tfm_hal_[function]``
+
+- **tfm**: indicates this is belong to :term:`TF-M` project.
+- **hal**: indicates this is a :term:`HAL` function.
+- **[function]**: indicates the real function name.
+
+Description
+-----------
+The function description should include these information:
+
+- **Prototype**: Function prototype.
+- **Description**: Basic description of what is this function does.
+- **Parameter**: The type of every input and output parameter, and their usages.
+- **Return Values**: Return values and descriptions.
+- **Usage**: Describe how to use this function.
+- **Condition Required**: Required execution mode(privileged or unprivileged)
+  and availability in isolation levels (All level needed if not mention).
+- **Note**: More addition.
+
+Macro
+=====
+The macro naming is same as function naming, the format is this:
+
+``TFM_HAL_[XXX]``
+
+Types
+=====
+The type naming is same as function naming, the format is this:
+
+``tfm_hal_[xxx]_t``
+
+Addition to the function naming:
+
+- **t**: indicates it is a type;
+
+************
+Source Files
+************
+This section describes the source file of the :term:`TF-M` :term:`HAL`, includes
+the header and c files.
+
+tfm_hal_defs.h
+==============
+This file contains the common macro and type definitions, please refer to
+`Status Codes`_ for the detail definitions.
+
+tfm_hal_[module].[h/c]
+======================
+Other header and c files are classified by the modules, such as isolation,
+platform, interrupt, devices, etc.
+
+.. note::
+  There are some shared files in the platform folder include the implemented
+  :term:`HAL` APIs. The platform vendor can use them directly but need to
+  implement all the sub APIs.
+
+************
+Status Codes
+************
+These are common status and error codes for all :term:`HAL` APIs.
+
+TFM_HAL_VERSION
+===============
+This macro indicates the version of the :term:`HAL` design the current
+:term:`TF-M` or platform conforms to.
+
+.. code-block:: c
+
+  #define TFM_HAL_VERSION (0x0009u)
+
+The version value is a 16-bit integer with the major version in bits[15:8] and
+the minor version in bits[7:0]. An implementation of this version of the design,
+v0.9, must be 0x0009.
+
+:term:`TF-M` inquires the platform-implemented :term:`HAL` version by
+`tfm_hal_version()`_ and compares to its implemented version to check the
+compatibility of the different versions between :term:`TF-M` and the platforms.
+
+Error Codes
+===========
+All error codes are negative types. Here is the general list. Detail usage of
+each error code would be described in the API introduction section.
+
+TFM_HAL_SUCCESS
+---------------
+Status code to indicate general success.
+
+.. code-block:: c
+
+  #define TFM_HAL_SUCCESS ((tfm_hal_status_t)0)
+
+TFM_HAL_ERROR_GENERIC_ERROR
+---------------------------
+Status code to indicate an error that does not correspond to any defined failure
+cause.
+
+.. code-block:: c
+
+  #define TFM_HAL_ERROR_GENERIC_ERROR ((tfm_hal_status_t)-1)
+
+TFM_HAL_ERROR_NOT_INIT
+----------------------
+Status code to indicate that the module is not initialed.
+
+.. code-block:: c
+
+  #define TFM_HAL_ERROR_NOT_INIT ((tfm_hal_status_t)-2)
+
+TFM_HAL_ERROR_INVALID_INPUT
+---------------------------
+Status code to indicate that the input is invalid.
+
+.. code-block:: c
+
+  #define TFM_HAL_ERROR_INVALID_INPUT ((tfm_hal_status_t)-3)
+
+TFM_HAL_ERROR_NOT_SUPPORTED
+---------------------------
+Status code to indicate that the requested operation or a parameter is not
+supported.
+
+.. code-block:: c
+
+  #define TFM_HAL_ERROR_NOT_SUPPORTED ((tfm_hal_status_t)-4)
+
+TFM_HAL_ERROR_BAD_STATE
+-----------------------
+Status code to indicate that the requested action cannot be performed in the
+current state.
+
+.. code-block:: c
+
+  #define TFM_HAL_ERROR_BAD_STATE ((tfm_hal_status_t)-5)
+
+TFM_HAL_ERROR_MAX_VALUE
+-----------------------
+Status code to indicate that current number has got the max value.
+
+.. code-block:: c
+
+  #define TFM_HAL_ERROR_MAX_VALUE ((tfm_hal_status_t)-6)
+
+TFM_HAL_ERROR_MEM_CHECK
+-----------------------
+Status code to indicate that the memory check failed.
+
+.. code-block:: c
+
+  #define TFM_HAL_ERROR_MEM_CHECK ((tfm_hal_status_t)-7)
+
+Types
+=====
+tfm_hal_status_t
+----------------
+This is a status code to be used as the return type of :term:`HAL` APIs.
+
+.. code-block:: c
+
+  typedef int32_t tfm_hal_status_t
+
+****************************
+API Definition for TF-M Core
+****************************
+Platform API
+============
+The platform API is a higher-level abstraction layer of the platform, other than
+a dedicated API set for a special hardware device.
+
+Macros
+------
+Platform Measurement Type
+^^^^^^^^^^^^^^^^^^^^^^^^^
+The measurement type provides hints that a platform should do.
+
+It provides a way to check the alignment between :term:`TF-M` and platform. For
+example, in the TrustZone(TZ) system, :term:`SPM` would assign TrustZone related
+settings, and if the platform does not implement that there would be problems.
+This is also a potential expansion for implementing the measured boot.
+
+The platform needs to unclear the related bit after each operation.
+
+TFM_HAL_MEASUREMENT_ISOLATION
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Properties: Required.
+This value indicates a isolation measurement type.
+
+.. code-block:: c
+
+  #define TFM_HAL_MEASUREMENT_ISOLATION (0x0001)
+
+TFM_HAL_MEASUREMENT_NS_CODE
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Properties: Required.
+This value indicates a non-secure code measurement type.
+
+.. code-block:: c
+
+  #define TFM_HAL_MEASUREMENT_NS_CODE (0x0002)
+
+TFM_HAL_MEASUREMENT_INTERRUPT
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Properties: Required if interrupt function is enable.
+This value indicates a interrupt measurement type.
+
+.. code-block:: c
+
+  #define TFM_HAL_MEASUREMENT_INTERRUPT (0x0004)
+
+TFM_HAL_MEASUREMENT_RESET
+~~~~~~~~~~~~~~~~~~~~~~~~~
+Properties: Required.
+This value indicates a system reset measurement type.
+
+.. code-block:: c
+
+  #define TFM_HAL_MEASUREMENT_RESET (0x0008)
+
+TFM_HAL_MEASUREMENT_CLOCK
+~~~~~~~~~~~~~~~~~~~~~~~~~
+Properties: Optional.
+This value indicates a clock measurement type.
+
+.. code-block:: c
+
+  #define TFM_HAL_MEASUREMENT_CLOCK (0x0010)
+
+TFM_HAL_MEASUREMENT_CORE_LOG
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Properties: Required if core log function is enable.
+This value indicates a core log measurement type.
+
+.. code-block:: c
+
+  #define TFM_HAL_MEASUREMENT_CORE_LOG (0x0020)
+
+TFM_HAL_MEASUREMENT_PARTITION_LOG
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Properties: Required if the service log function is enable.
+This value indicates a service log measurement type.
+
+.. code-block:: c
+
+  #define TFM_HAL_MEASUREMENT_CORE_LOG (0x0040)
+
+TFM_HAL_MEASUREMENT_DEBUG
+~~~~~~~~~~~~~~~~~~~~~~~~~
+Properties: Required if debug function is enable.
+This value indicates a debug measurement type.
+
+.. code-block:: c
+
+  #define TFM_HAL_MEASUREMENT_DEBUG (0x0080)
+
+Platform Profile Type
+^^^^^^^^^^^^^^^^^^^^^
+TFM_HAL_PLATFORM_DATA_VENEER
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+This value is a Platform Profile Type that indicate a veneer data region.
+
+.. code-block:: c
+
+  #define TFM_HAL_PLATFORM_DATA_VENEER (1)
+
+TFM_HAL_PLATFORM_DATA_PARTITION_META
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+This value is a Platform Profile Type that indicates a partition metadata
+region. For more information about metadata please refer to
+:doc:`Secure Partition Runtime Library
+</docs/design_documents/tfm_secure_partition_runtime_library>`.
+
+.. code-block:: c
+
+  #define TFM_HAL_PLATFORM_DATA_PARTITION_META (2)
+
+TFM_HAL_PLATFORM_DATA_NS_ENTRY
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+This value is a Platform Profile Type that indicates the entry point of the
+non-secure image.
+
+.. code-block:: c
+
+  #define TFM_HAL_PLATFORM_DATA_NS_ENTRY (3)
+
+Functions
+---------
+tfm_hal_version()
+^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  uint32_t tfm_hal_version(void)
+
+**Description**
+
+Retrieves the version of the :term:`HAL` API that the platform is implemented.
+
+**Parameter**
+
+- ``void`` - None
+
+**Return Values**
+
+- version - The :term:`HAL` version the platform is aligned to.
+
+**Usage**
+
+This function is used by :term:`TF-M` to check the alignment of the different
+:term:`HAL` versions with the platforms.
+
+An implementation of this version of the design, must return `TFM_HAL_VERSION`_.
+
+**Condition Required**
+
+- Privileged execution.
+
+**Note**
+
+None.
+
+tfm_hal_init_platform()
+^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t tfm_hal_init_platform(uint32_t measurements)
+
+**Description**
+
+Initials platform specific resource.
+
+**Parameter**
+
+- ``measurements`` - Measurements type, refer to `Platform Measurement Type`_.
+
+**Return Values**
+
+- ``>= 0`` - Success, measurement status.
+- ``TFM_HAL_ERROR_GENERIC_ERROR`` - Fail.
+
+**Usage**
+
+This function is used to do the platform specific initialization, override arch
+initial setting are possible.
+
+- `TFM_HAL_MEASUREMENT_ISOLATION`_: The isolation initialization is done here
+  if it is not done yet and shrink the accessible region into the :term:`TF-M`
+  core region only if possible.
+
+  The isolation initialization initials the hardware used for isolation and sets
+  the default configuration for them. The below items should be done for the
+  isolation:
+
+  - Separate the secure world from the non-secure world, include all memory and
+    peripherals.
+  - Configure the secure memory access rules according to the below memory
+    access table:
+
+    .. table:: Memory access table
+        :widths: auto
+
+        ================== ============== ================== =================
+        **Type**            **Readable**  **Writable**       **Executable**
+        ================== ============== ================== =================
+        Code                Yes                              Yes
+        Constant data       Yes
+        Private data        Yes           Yes
+        ================== ============== ================== =================
+
+  - The platform can decide if to do some default configuration to the memory
+    and peripherals. And these default configurations could be re-configured
+    when the partition initialing by `tfm_hal_create_isolation_region()`_.
+  - In isolation level 2, separate the :term:`Application RoT` from
+    :term:`PSA RoT`.
+
+- `TFM_HAL_MEASUREMENT_NS_CODE`_: Before starting the non-secure world, secure
+  needs to do some necessary configuration for the non-secure code, such as set
+  the vector table, NS MSP, etc.
+
+- `TFM_HAL_MEASUREMENT_INTERRUPT`_: The interrupt initialization configures all
+  external interrupts to target the NS state, apart for the ones that are
+  associated with peripherals providing isolation (either secure/non-secure or
+  :term:`Application RoT`/:term:`PSA RoT`).
+
+- `TFM_HAL_MEASUREMENT_RESET`_: Configures the system reset request properties.
+
+- `TFM_HAL_MEASUREMENT_CLOCK`_: Configures the system clock.
+
+- `TFM_HAL_MEASUREMENT_CORE_LOG`_: Configures the log device used by the
+  :term:`TF-M` core.
+
+- `TFM_HAL_MEASUREMENT_PARTITION_LOG`_: Configures the log device used by the
+  Secure Partition.
+
+- `TFM_HAL_MEASUREMENT_DEBUG`_: For debug initialization, please refer to
+  :doc:`Debug authentication settings section </platform/readme>`.
+
+The platform resource(memory and peripheral devices) belong to the Secure
+Partition could be not included here.
+
+This function is called during system core early startup after architecture
+initialization finish.
+
+:term:`TF-M` inputs the necessary measurement types through the
+``measurements``, and the platform need unclear the related bit after each
+operation and return the final status to :term:`TF-M`. Clear all bits without
+finishing the initialization breaks the principle of this function. :term:`TF-M`
+checks final measurement status to confirm the alignment with the platform.
+Please refer to `Platform Measurement Type`_ to see what type is required.
+
+**Condition Required**
+
+- Privileged execution.
+
+**Note**
+
+- This could be a common initial function which all platform use use it directly
+  and all related functions must be implemented too.
+- For the security of the system, there is no un-initialize function for the
+  isolation.
+- Vendor can double-check the security related hardware setting again here to
+  ensure they are set correctly. For platforms have a earlier protection
+  initialization, there would be chance the protection setup being skipped by
+  hardware attacks like glitching.
+
+tfm_hal_reset_platform()
+^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  void tfm_hal_reset_platform(void)
+
+**Description**
+
+Requires the system reset.
+
+**Parameter**
+
+- ``void`` - None
+
+**Return Values**
+
+- ``void`` - None
+
+**Usage**
+
+This function is used to trigger a system warm reset.
+
+The platform can uninitialize some resources before reset.
+
+**Condition Required**
+
+- Privileged execution.
+
+**Note**
+
+This function should not return.
+
+tfm_hal_get_platform_profile()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t tfm_hal_get_platform_profile(uint32_t type,
+                                                uintptr_t *base,
+                                                size_t *len)
+
+**Description**
+
+Receives specific platform profile.
+
+**Parameter**
+
+- ``type`` - Which target want to receive. Refer to `Platform Profile Type`_ for
+  more detail.
+- ``base`` - Output. The base address of the target.
+- ``len`` - Output. The length of the target.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_GENERIC_ERROR`` - Fail.
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - Invalid input parameter.
+
+**Usage**
+
+This function is used by :term:`SPM` to receive below necessary platform
+information:
+
+- The base address and length of the veneer region.
+- The base address and length of the secure partition metadata.
+- The NS entry point.
+
+**Condition Required**
+
+- Privileged execution.
+
+**Note**
+
+Platform must provides the necessary data according the
+`Platform Profile Type`_.
+
+Loader API
+==========
+The Loader API is used to load the secure partition and secure services, and
+provide necessary data to :term:`SPM`.
+
+- The platform needs to provide the whole memory space of the partition
+  information to :term:`SPM`, includes the platform data space used by platform
+  and runtime data space used by :term:`SPM`.
+- The platform data provided by the platform, include memory information,
+  device resources, irqs, etc.
+- The runtime data is only used and managed by the :term:`SPM`.
+- The platform can decide how to place data memory. But at least, the runtime
+  data needs to be writable.
+
+Macros
+------
+TFM_HAL_PARTITION_RUNTIME_SIZE
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+This value indicates the partition runtime memory size in byte needed by the
+:term:`SPM`. The platform must provide the related memory with the same size
+according to this macro.
+
+TFM_HAL_SERVICE_RUNTIME_SIZE
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+This value indicates the service runtime memory size needed by the :term:`SPM`.
+The platform must provide the related memory with the same size according to
+this macro.
+
+Types
+-----
+Partition Platform Data
+^^^^^^^^^^^^^^^^^^^^^^^
+This structure provides the platform information of a secure partition. It is
+just a forward declaration in the :term:`HAL` header file and the actual
+definition must be provided by the platform. It may have a different definition
+for each platform.
+
+The platform information include these two parts:
+
+- All the properties of memory regions  for the :term:`HAL` API functions that
+  are prototyped in this document and are responsible for configuring the
+  isolation of the secure partition. Such as code region, data region,
+  zero-initialized region, stack region and heap region(if exists).
+- All the properties of MMIO regions of the partition that are prototyped in
+  this document and are responsible for configuring the isolation of the
+  peripherals.
+
+.. code-block:: c
+
+  struct tfm_hal_partition_platform_t;
+
+Partition Information
+^^^^^^^^^^^^^^^^^^^^^
+This structure is used to describe the necessary information about the secure
+partition. All platforms should provide the whole memory related to this
+structure.
+
+.. code-block:: c
+
+  struct tfm_hal_partition_t {
+      struct tfm_hal_partition_static_t *static_data;
+      struct tfm_hal_partition_platform_t *platform;
+      struct tfm_hal_interrupt_t *interrupts;
+      uint8_t runtime_data[TFM_HAL_PARTITION_RUNTIME_SIZE];
+  };
+
+Each of the attribute is described in the detail below:
+
+- **static_data**
+
+  The static data are constant data for the partitions. The definition of its
+  structure is this:
+
+  .. code-block:: c
+
+    struct tfm_hal_partition_static_t {
+        uint32_t psa_ff_ver;
+        uint32_t pid;
+        uint32_t flags;
+        uint32_t priority;
+        sp_entry_point entry;
+        uintptr_t stack_addr;
+        size_t stack_size;
+        uint32_t ndeps;
+        uint32_t deps[];
+    };
+
+  The description for each attribute are:
+
+  - **psa_ff_ver**: The version value of the PSA FF exported by the manifest
+    file.
+  - **pid**: The Partition ID created by tools.
+  - **flags**: The flags of the partition:
+
+    - 0x01 - APPLICATION-ROT
+    - 0x02 - PSA-ROT
+    - 0x04 - IPC module
+
+  - **priority**: The priority value of the partition thread according to
+    the "priority" of the manifest file:
+
+    - 0xFF - Low
+    - 0x7F - Normal
+    - 0x00 - High
+
+  - **entry**: The entry point of the partition exported by the manifest file.
+    The signature of sp_entry_point is:
+
+    .. code-block:: c
+
+      void sp_entry_point(void);
+
+  - **stack_addr**: The stack base of the partition.
+  - **stack_size**: The stack size of the partition.
+  - **ndeps**: The actually dependencies number of the partition.
+  - **deps**: Dependencies array exported by the manifest file.
+
+- **platform**
+
+  The necessary memory data of the partition, such as code, data, RO, ZI region
+  and MMIOs. Please refer to `Partition Platform Data`_
+
+- **interrupts**
+
+  The interrupt information of the partition. Please refer to `Interrupt
+  Information`_ for more detail.
+
+- **runtime_data**
+
+  This is a reserve region used by :term:`SPM` as partition run-time data, the
+  memory size is provided by platform according to
+  `TFM_HAL_PARTITION_RUNTIME_SIZE`_.
+
+Service Information
+^^^^^^^^^^^^^^^^^^^
+This structure is used to describe the necessary information of the secure
+service.
+
+.. code-block:: c
+
+  struct tfm_hal_service_t {
+      struct tfm_hal_service_static_t *static_data;
+      uint8_t runtime_data[TFM_HAL_SERVICE_RUNTIME_SIZE];
+  };
+
+Each of the attribute is described in the detail below:
+
+- **static_data**
+
+  The static data are constant data for the service. The definition of its
+  structure is this:
+
+  .. code-block:: c
+
+    struct tfm_hal_service_static_t {
+        uint32_t signal;
+        uint32_t sid;
+        uint32_t non_secure_client;
+        uint32_t version;
+        uint32_t version_policy;
+    };
+
+  The description for each attribute are:
+
+  - **signal**: Service signal.
+  - **sid**: Service identifier.
+  - **non_secure_client**: If can be called by non secure client.
+
+    - 1: Non secure client can access.
+    - 0: Non secure client cannot access.
+
+  - **version**: Service version.
+  - **version_policy**: Service version policy.
+
+- **runtime_data**
+
+  This is a reserve region used by :term:`SPM` as service run-time data, the
+  memory size is provided by platform according to
+  `TFM_HAL_SERVICE_RUNTIME_SIZE`_.
+
+Functions
+---------
+tfm_hal_load_partition()
+^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  struct tfm_hal_partition_t *tfm_hal_load_partition(uint32_t *load_data)
+
+**Description**
+
+Load a secure partition and return the partition description pointer.
+
+**Parameter**
+
+- ``load_data`` - in/out. Load data pointer. It is used by platform to save the
+  necessary to find the related partition.
+
+  - In the first call, the value of ``load_data`` must be zero to indicate that
+    no partition has been loaded. The platform needs to resign a new value to it
+    for the following calling.
+  - For others, it inputs the former output value.
+
+**Return Values**
+
+- ``NULL`` - Load finish, end of the load list.
+- Not ``NULL`` - Success, Pointer to the loaded partition information.
+
+**Usage**
+
+This function is used to load the secure partition and return the partition
+information.
+
+**Condition Required**
+
+- Privileged execution.
+
+**Note**
+
+The platform should provide all the memory resource the :term:`SPM` needed.
+
+tfm_hal_load_service()
+^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  struct tfm_hal_service_t *tfm_hal_load_service(uint32_t *load_data)
+
+**Description**
+
+Load a secure service and return the service description pointer.
+
+**Parameter**
+
+- ``load_data`` - in/out. Load data pointer. It is used by platform to save the
+  necessary to find the related service.
+
+  - In the first call, the value of ``load_data`` must be zero to indicate that
+    no service has been loaded. The platform needs to resign a new value to it
+    for the following calling.
+  - For others, it inputs the former output value.
+
+**Return Values**
+
+- ``NULL`` - Load finish, end of the load list.
+- Not ``NULL`` - Success, Pointer to the load service information.
+
+**Usage**
+
+This function is used to load the secure service and return the service
+information.
+
+**Condition Required**
+
+ - Privileged execution.
+
+**Note**
+
+The platform should provide all the memory resource the :term:`SPM` needed.
+
+Isolation API
+=============
+There are 3 isolation levels and a memory access rule in PSA FF. The isolation
+API provides the functions to implement the above requirements.
+
+The platforms perform the actual protection hardware operations, while
+:term:`SPM` provides the indicator and purpose for these operations - the
+Isolation API connects these two layers.
+
+Macros
+------
+TFM_HAL_ACCESS_MODE_READ
+^^^^^^^^^^^^^^^^^^^^^^^^
+This value is used by `tfm_hal_access_to_region()`_ to indicate the read access
+mode.
+
+.. code-block:: c
+
+  #define TFM_HAL_ACCESS_MODE_READ (0)
+
+TFM_HAL_ACCESS_MODE_READWRITE
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+This value is used by `tfm_hal_access_to_region()`_ to indicate the read-write
+access mode.
+
+.. code-block:: c
+
+  #define TFM_HAL_ACCESS_MODE_READWRITE (1)
+
+Functions
+---------
+tfm_hal_create_isolation_region()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t
+    tfm_hal_create_isolation_region(struct tfm_hal_partition_t *sp)
+
+**Description**
+
+Creates an isolation region and associates it with given partition-specific
+platform data.
+
+**Parameter**
+
+- ``sp`` - Partition information pointer, return by `tfm_hal_load_partition()`_.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_GENERIC_ERROR`` - Fail.
+- ``TFM_HAL_ERROR_NOT_INIT`` - The isolation is not initialized.
+- ``TFM_HAL_ERROR_MAX_VALUE`` - The supported region has got the limitation.
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - Invalid input parameter.
+
+**Usage**
+
+This function is used to create an isolation region for a secure partition and
+associated it with the given partition-specific platform data:
+
+- There is a "mmio_regions" in PSA FF which is a list of MMIO region objects the
+  Secure Partition needs access to. The MMIO can be either peripheral or memory.
+  Platform needs to configure all the mmio_region according to the permission
+  attribute before the Secure Partition accesses them for isolation level 1, 2,
+  and 3.
+
+**Condition Required**
+
+- Privileged execution.
+
+**Note**
+
+- This function must be called before the jump to the secure partition.
+- The "mmio_regions" could be a "number_region" or "named_region". For
+  "number_region" which consists of address and size, it needs a tool to parse
+  numbered elements and replace it to a pointer. For "named_region",
+  :term:`TF-M` needs to know the detailed information about region address and
+  size to catch the error that the MMIO regions overlap.
+- There are some permission attribute in PSA FF, tools need to convert it to the
+  real configuration value to different platform and put in the data structure.
+
+tfm_hal_destroy_isolation_region()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t
+    tfm_hal_destroy_isolation_region(struct tfm_hal_partition_t *sp)
+
+**Description**
+
+Destroys an isolation region and disassociates it from given partition-specific
+platform data.
+
+**Parameter**
+
+- ``sp`` - Partition information pointer, return by `tfm_hal_load_partition()`_.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_GENERIC_ERROR`` - Fail.
+- ``TFM_HAL_ERROR_NOT_INIT`` - The isolation is not initialized.
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - Invalid input parameter.
+
+**Usage**
+
+This function is used to destroy an isolation region for a partition and
+disassociate it from given partition-specific platform data.
+
+**Condition Required**
+
+- Privileged execution.
+
+**Note**
+
+The platform should decide what detailed action needs to do. But the platform
+should think about more about not to leak any security data. For example, keep
+the attribute of peripheral in the secure state to prevent exposing it to the
+non-secure world.
+
+tfm_hal_switch_isolation_regions()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t
+    tfm_hal_switch_isolation_regions(struct tfm_hal_partition_t *p_activate,
+                                     struct tfm_hal_partition_t *p_deactivate)
+
+**Description**
+
+Switches the isolation regions.
+
+**Parameter**
+
+- ``p_activate`` - The activated partition information pointer.
+- ``p_deactivate`` - The deactivated partition information pointer.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_GENERIC_ERROR`` - Fail.
+- ``TFM_HAL_ERROR_NOT_INIT`` - The isolation is not initialized.
+
+**Usage**
+
+This function is used to switch the active isolation region by deactivating the
+region for 'p_deactivate' and activating the 'p_activate'.
+
+**Condition Required**
+
+- Privileged execution.
+
+**Note**
+
+The parameters can be NULL to skip region-setting for absent partitions.
+
+tfm_hal_access_to_region()
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t tfm_hal_access_to_region(const void *p,
+                                            size_t s,
+                                            uint32_t mode,
+                                            bool ns_caller,
+                                            bool privileged)
+
+**Description**
+
+Checks whether the current partition has access to a memory range.
+
+**Parameter**
+
+- ``p`` -  The start address of the range to check.
+- ``s`` -  The size of the range to check.
+- ``mode`` - Access mode:
+
+  - `TFM_HAL_ACCESS_MODE_READ`_ for read.
+  - `TFM_HAL_ACCESS_MODE_READWRITE`_ for write.
+
+- ``ns_caller`` - Whether the current partition is non-secure:
+
+  - ``true`` for non-secure.
+  - ``false`` for secure.
+
+- `privileged` - Privileged execution or unprivileged execution:
+
+  - ``true`` for privileged execution.
+  - ``false`` for unprivileged execution.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_MEM_CHECK`` - Fail.
+
+**Usage**
+
+:term:`SPM` needs to check if the caller of the PSA API is permitted to access
+this memory range. The caller could come from secure or non-secure with
+privileged execution or unprivileged execution.
+
+**Condition Required**
+
+- Privileged execution.
+
+**Note**
+
+None.
+
+Log API
+=======
+The :term:`TF-M` log :term:`HAL` API is used by the :term:`TF-M` log system. The
+log device could be uart, memory, usb, etc.
+
+Macros
+------
+Log Type
+^^^^^^^^
+These values are used by `tfm_hal_output_core_log()`_ to indicate the log types.
+
+TFM_LOG_TYPE_RAW
+~~~~~~~~~~~~~~~~
+This value indicates this is a RAW message.
+
+.. code-block:: c
+
+  #define TFM_LOG_TYPE_RAW  0xfc790001
+
+TFM_LOG_TYPE_FMT1
+~~~~~~~~~~~~~~~~~
+This value indicates this is a formatted string staging flush.
+
+.. code-block:: c
+
+  #define TFM_LOG_TYPE_FMT1 0xfc790002
+
+TFM_LOG_TYPE_FMT2
+~~~~~~~~~~~~~~~~~
+This value indicates this is a formatted string end flush.
+
+.. code-block:: c
+
+  #define TFM_LOG_TYPE_FMT2 0xfc790003
+
+Functions
+---------
+tfm_hal_output_service_log()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  int32_t tfm_hal_output_service_log(const unsigned char *str, uint32_t len)
+
+**Description**
+
+Outputs the service log.
+
+**Parameter**
+
+- ``str`` - The pointer to the output string.
+- ``len`` - String length in bytes.
+
+**Return Values**
+
+- ``number`` - How many characters are output through this function.
+- ``TFM_HAL_ERROR_NOT_INIT`` - The device is not initialed.
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - This ``str`` is ``NULL`` or the ``len`` is
+  zero.
+
+**Usage**
+
+This function is used to output the service log through the log device.
+
+**Condition Required**
+
+- Unprivileged execution.
+
+**Note**
+
+None.
+
+tfm_hal_output_core_log()
+^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  int32_t tfm_hal_output_core_log(uint32_t type, void *pval, size_t size)
+
+**Description**
+
+Outputs the core log.
+
+**Parameter**
+
+- ``type`` - Log type, refer to `Log Type`_.
+- ``pval`` - The pointer to the output buffer.
+- ``size`` - Buffer size in bytes.
+
+**Return Values**
+
+- ``number`` - How many characters are output through this function.
+- ``TFM_HAL_ERROR_NOT_INIT`` - The device is not initialed.
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - This ``str`` is ``NULL`` or the ``len`` is
+  zero.
+
+**Usage**
+
+This function is used to output the core log through the log device.
+
+**Condition Required**
+
+- Privileged execution.
+
+**Note**
+
+None.
+
+Interrupt API
+=============
+The interrupt API is only a system-level interrupt operation to control the
+external interrupts, such as NVIC. The device interrupt is covered by every
+device module. The architecture interrupt is covered by the arch module.
+
+Types
+-----
+IRQ Function Pointer
+^^^^^^^^^^^^^^^^^^^^
+This attribute indicates the pointer of the IRQ hander function.
+
+.. code-block:: c
+
+  void (*tfm_hal_interrupt_isr_t)(struct tfm_hal_partition_t *sp,
+                                  psa_signal_t signal);
+
+Interrupt information
+^^^^^^^^^^^^^^^^^^^^^
+The interrupt information of the partition. The definition of its structure is
+this:
+
+.. code-block:: c
+
+  struct tfm_hal_interrupt_t {
+      size_t count;
+      struct tfm_hal_irq_data_t irqs[];
+  };
+
+The description for each attribute are:
+
+- **count**: The number of IRQ's assigned to this partition (effectively the
+  length of the 'irqs' array)
+- **irqs**: The array of the IRQ information, refer to `IRQ information`_.
+
+IRQ information
+^^^^^^^^^^^^^^^
+The information of the IRQ. The definition of its structure is this:
+
+.. code-block:: c
+
+  struct tfm_hal_irq_data_t {
+      int32_t line;
+      psa_signal_t signal;
+      uint32_t priority;
+      bool secure_state;
+      struct tfm_hal_partition_t *sp;
+      tfm_hal_interrupt_isr_t isr;
+  };
+
+The description for each attribute are:
+
+- **line**: The IRQ line number.
+- **signal**: The signal value created by tools.
+- **priority**: The priority of the IRQ.
+- **secure_state**:
+
+  - 'true' for secure.
+  - 'false' for non-secure.
+- **sp**: The owner secure partition pointer.
+- **isr**: The ISR function pointer.
+
+Functions
+---------
+tfm_hal_config_irq()
+^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: cInitiat
+
+  tfm_hal_status_t tfm_hal_config_irq(struct tfm_hal_interrupt_t *intr)
+
+**Description**
+
+Configures the IRQ.
+
+**Parameter**
+
+- ``intr`` - Interrupt information pointer.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_GENERIC_ERROR`` - Fail.
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - Invalid input parameter.
+
+**Usage**
+
+This function is used to do the IRQ configuration:
+
+- Sets the priority.
+- Sets target state.
+- Clear pending status.
+- Enable interrupt.
+
+The precision of the priority value might be adjusted to match the available
+priority bits in the underlying target platform.
+
+**Condition Required**
+
+- Privileged execution.
+
+**Note**
+
+The function will overwrite the default target state.
+
+--------------
+
+*Copyright (c) 2020, Arm Limited. All rights reserved.*
