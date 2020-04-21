@@ -204,6 +204,24 @@
     },
     {
       "key": {
+        "uuid": "b8aa69b9_82332b55",
+        "filename": "docs/design_documents/symmetric_initial_attest.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-21T10:16:37Z",
+      "side": 1,
+      "message": "Hi Laurence, please check the latest design on https://review.trustedfirmware.org/c/trusted-firmware-m/+/3898 and the PoC patches on https://review.trustedfirmware.org/q/topic:%22symmetric-attest%22+(status:open%20OR%20status:merged).\n\nI put all the PSA cryptos in `t_cose_psa_crypto.c` now as you suggested. It is a little messy now with several new preprocessor flags, probably requires some refine. Although the latest design proposes to put all PSA crypto into the single `t_cose_psa_crypto.c`, I still prefer to separating crypto algorithms into multiple files, due to the annoying preprocessor flags. :)\n\nCommon signing/verification contexts are renamed and shared by COSE_Sign1 and COSE_Mac0. Common encoding processes are extracted. More files are added, also as an overhead. Please check https://review.trustedfirmware.org/c/trusted-firmware-m/+/3951 and https://review.trustedfirmware.org/c/trusted-firmware-m/+/3952 to see if they meet your expectation.\n\nI still keep separated APIs for Sign1 and Mac0 currently,\n- it may take more time to optimize decoding process.\n- Half of APIs are implemented as inline functions. Thus eventually they will be inserted into other code. The overhead of keeping them can be tiny.\n- In my very own opinion, at the beginning of development, it can be more clear to keep a dedicated API set for COSE_Mac0, also without corrupting existing COSE_Sign1.\n\nThe main purpose of this design is to support TF-M Profile Small. Therefore, most of the design will be proposed from the perspective of TF-M implementation.\nBut I will be very glad if we can contribute it back to t_cose. Some further optimization can be a mid-term or long-term task. We can discuss in detail in a separated thread.\n\nShall we move the discussion to the page of latest version of this design document? :)",
+      "parentUuid": "5c816a32_4d59b236",
+      "revId": "e91f2f8821bf89a9e46bc63d644a02dbfb54c696",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "71b13482_0773ad29",
         "filename": "docs/design_documents/symmetric_initial_attest.rst",
         "patchSetId": 1
