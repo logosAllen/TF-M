@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "659f3b0f_b68dd91e",
+        "filename": "platform/ext/common/cc312/cc312_provisioning.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000211
+      },
+      "writtenOn": "2020-04-21T08:39:40Z",
+      "side": 1,
+      "message": "suggest moving this macro to mbedtls_cc_mng_int.h file. It is the same kinds as \n\n#define CC_READ_MRAM_WORD(mramOffs, mramData)                               \\\n    do {                                                                    \\\n        mramData \u003d (*((volatile uint32_t *)(DX_MRAM_CC + (mramOffs))));     \\\n    }while(0)",
+      "revId": "ef6c6f173025dcf0fe96c2b2af03c0b889923974",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1b46141_5cea8e8d",
+        "filename": "platform/ext/common/cc312/cc312_provisioning.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000211
+      },
+      "writtenOn": "2020-04-21T08:39:40Z",
+      "side": 1,
+      "message": "Suggest moving this line to be the last operation of this function.",
+      "range": {
+        "startLine": 192,
+        "startChar": 4,
+        "endLine": 192,
+        "endChar": 54
+      },
+      "revId": "ef6c6f173025dcf0fe96c2b2af03c0b889923974",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4d06db0_dc44e1b9",
+        "filename": "platform/ext/common/cc312/cc312_provisioning.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000211
+      },
+      "writtenOn": "2020-04-21T08:39:40Z",
+      "side": 1,
+      "message": "Suggest moving this line to be the last operation of this function.",
+      "range": {
+        "startLine": 216,
+        "startChar": 48,
+        "endLine": 216,
+        "endChar": 62
+      },
+      "revId": "ef6c6f173025dcf0fe96c2b2af03c0b889923974",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
