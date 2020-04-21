@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51be0c4a_ced704a4",
+        "filename": "platform/ext/provisioning.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000211
+      },
+      "writtenOn": "2020-04-21T07:01:01Z",
+      "side": 1,
+      "message": "Can you double confirm that S1 MRAM can be programmed many times by TF-M images when CRYPTO_HW_ACCELERATOR_OTP_STATE\u003dPROVISIONING?\n\nAs I know, CPU can repeatedly program MRAM. However, the CryptoCell-312 driver can\u0027t access OTP(MRAM in S1) directly like CPU, CryptoCell-312 accesses MRAM through CryptoCell-NVM. \nThe TF-M images provisioning OTP through CryptoCell-NVM.  I\u0027m not sure if it can succeed when you try to program one bit as zero when it is 1 through CryptoCell-NVM.",
+      "range": {
+        "startLine": 12,
+        "startChar": 37,
+        "endLine": 13,
+        "endChar": 42
+      },
+      "revId": "e27bc8149e57fa68c5f0567aa2c986378fdb07d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
