@@ -21,6 +21,7 @@ target_sources(tfm_sprt
         ./crt_memmove.c
         ./crt_memset.c
         ./service_api.c
+        $<$<BOOL:${TFM_SP_META_PTR}>:./sprt_partition_metadata_indicator.c>
 )
 
 target_link_libraries(tfm_sprt
