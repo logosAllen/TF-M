@@ -26,14 +26,14 @@ extern const struct memory_region_limits memory_regions;
 struct mpu_armv8m_dev_t dev_mpu_s = { MPU_BASE };
 
 #ifdef CONFIG_TFM_ENABLE_MEMORY_PROTECT
-#define MPU_REGION_VENEERS              0
-#define MPU_REGION_TFM_UNPRIV_CODE      1
-#define MPU_REGION_TFM_UNPRIV_DATA      2
-#define MPU_REGION_NS_STACK             3
-#define PARTITION_REGION_RO             4
-#define PARTITION_REGION_RW_STACK       5
-#define PARTITION_REGION_PERIPH_START   6
-#define PARTITION_REGION_PERIPH_MAX_NUM 2
+#define MPU_REGION_VENEERS                           0
+#define MPU_REGION_TFM_UNPRIV_CODE                   1
+#define MPU_REGION_PARTITION_METADATA_INDICATOR      2
+#define MPU_REGION_NS_STACK                          3
+#define PARTITION_REGION_RO                          4
+#define PARTITION_REGION_RW_STACK                    5
+#define PARTITION_REGION_PERIPH_START                6
+#define PARTITION_REGION_PERIPH_MAX_NUM              2
 
 uint32_t periph_num_count = 0;
 #endif /* CONFIG_TFM_ENABLE_MEMORY_PROTECT */
@@ -107,8 +107,8 @@ enum tfm_plat_err_t tfm_spm_hal_configure_default_isolation(
 #ifdef CONFIG_TFM_ENABLE_MEMORY_PROTECT
 REGION_DECLARE(Image$$, TFM_UNPRIV_CODE, $$RO$$Base);
 REGION_DECLARE(Image$$, TFM_UNPRIV_CODE, $$RO$$Limit);
-REGION_DECLARE(Image$$, TFM_UNPRIV_DATA, $$RW$$Base);
-REGION_DECLARE(Image$$, TFM_UNPRIV_DATA, $$ZI$$Limit);
+REGION_DECLARE(Image$$, PARTITION_METADATA_INDICATOR, $$RW$$Base);
+REGION_DECLARE(Image$$, PARTITION_METADATA_INDICATOR, $$RW$$Limit);
 REGION_DECLARE(Image$$, TFM_APP_CODE_START, $$Base);
 REGION_DECLARE(Image$$, TFM_APP_CODE_END, $$Base);
 REGION_DECLARE(Image$$, TFM_APP_RW_STACK_START, $$Base);
@@ -148,12 +148,12 @@ static enum spm_err_t tfm_spm_mpu_init(void)
         return SPM_ERR_INVALID_CONFIG;
     }
 
-    /* TFM Core unprivileged data region */
-    region_cfg.region_nr = MPU_REGION_TFM_UNPRIV_DATA;
+    /* TFM partition metadata indicator region */
+    region_cfg.region_nr = MPU_REGION_PARTITION_METADATA_INDICATOR;
     region_cfg.region_base =
-        (uint32_t)&REGION_NAME(Image$$, TFM_UNPRIV_DATA, $$RW$$Base);
+     (uint32_t)&REGION_NAME(Image$$, PARTITION_METADATA_INDICATOR, $$RW$$Base);
     region_cfg.region_limit =
-        (uint32_t)&REGION_NAME(Image$$, TFM_UNPRIV_DATA, $$ZI$$Limit);
+     (uint32_t)&REGION_NAME(Image$$, PARTITION_METADATA_INDICATOR, $$RW$$Limit);
     region_cfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
     region_cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_UNPRIV;
     region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;

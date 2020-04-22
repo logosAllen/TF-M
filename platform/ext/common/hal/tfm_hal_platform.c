@@ -12,8 +12,8 @@
 
 REGION_DECLARE(Image$$, TFM_UNPRIV_CODE, $$RO$$Base);
 REGION_DECLARE(Image$$, TFM_UNPRIV_CODE, $$RO$$Limit);
-REGION_DECLARE(Image$$, TFM_UNPRIV_DATA, $$RW$$Base);
-REGION_DECLARE(Image$$, TFM_UNPRIV_DATA, $$RW$$Limit);
+REGION_DECLARE(Image$$, PARTITION_METADATA_INDICATOR, $$RW$$Base);
+REGION_DECLARE(Image$$, PARTITION_METADATA_INDICATOR, $$RW$$Limit);
 
 tfm_hal_status_t tfm_hal_get_meminfo(enum tfm_hal_meminfo_t type,
                                      uintptr_t *base, size_t *len)
@@ -33,9 +33,11 @@ tfm_hal_status_t tfm_hal_get_meminfo(enum tfm_hal_meminfo_t type,
                (uintptr_t)&REGION_NAME(Image$$, TFM_UNPRIV_CODE, $$RO$$Base);
         break;
     case TFM_HAL_MEMINFO_PARTITION_META_POINTER:
-        *base = (uintptr_t)&REGION_NAME(Image$$, TFM_UNPRIV_DATA, $$RW$$Base);
-        *len = (uintptr_t)&REGION_NAME(Image$$, TFM_UNPRIV_DATA, $$RW$$Limit) -
-               (uintptr_t)&REGION_NAME(Image$$, TFM_UNPRIV_DATA, $$RW$$Base);
+        *base = (uintptr_t)&REGION_NAME(Image$$, PARTITION_METADATA_INDICATOR,
+                                        $$RW$$Base);
+        *len = (uintptr_t)&REGION_NAME(Image$$, PARTITION_METADATA_INDICATOR,
+               $$RW$$Limit) - (uintptr_t)&REGION_NAME(Image$$,
+               PARTITION_METADATA_INDICATOR, $$RW$$Base);
         break;
     default:
         return TFM_HAL_ERROR_INVALID_INPUT;

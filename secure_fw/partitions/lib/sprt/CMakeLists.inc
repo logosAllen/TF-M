@@ -25,6 +25,7 @@ if(NOT DEFINED TFM_ROOT_DIR)
 endif()
 
 set (LIBSPRT_C_SRC
+    "${LIBSPRT_DIR}/tfm_libsprt.c"
     "${LIBSPRT_DIR}/tfm_libsprt_c_memcpy.c"
     "${LIBSPRT_DIR}/tfm_libsprt_c_memmove.c"
     "${LIBSPRT_DIR}/tfm_libsprt_c_memcmp.c"

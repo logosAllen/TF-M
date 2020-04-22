@@ -191,7 +191,7 @@ define block ARM_LIB_STACK with alignment = 32, size = S_PSP_STACK_SIZE { };
 define block TFM_SECURE_STACK   with size = 0x2000, alignment = 128 {};
 #endif /* !defined(TFM_PSA_API) */
 
-define block TFM_UNPRIV_DATA with alignment = 32 {
+define block PARTITION_METADATA_INDICATOR with alignment = 32 {
        rw object tfm_spm_services.o,
        rw object platform_retarget_dev.o,
        rw object device_definition.o,
@@ -523,7 +523,7 @@ define block DATA with fixed order {
     block TFM_SECURE_STACK,
 #endif /* !defined(TFM_PSA_API) */
 
-    block TFM_UNPRIV_DATA,
+    block PARTITION_METADATA_INDICATOR,
 
     /**** APP RoT DATA start here */
     /*
