@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2017-2019, Arm Limited. All rights reserved.
+# Copyright (c) 2017-2020, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -25,17 +25,17 @@ endfunction()
 #
 #INPUTS:
 #   STRING  - (mandatory) - name of the string to operate on
-#   KEY     - (mandatory) - string to look for
-#   VAL     - (mandatory) - value to put be added to the string
+#   KEY	 - (mandatory) - string to look for
+#   VAL	 - (mandatory) - value to put be added to the string
 #
 #OUTPUTS
 #   STRING is modified as needed.
 #
 function(string_append_unique_item)
 	#Parse our arguments
-	set( _OPTIONS_ARGS )                    #No option (on/off) arguments (e.g. IGNORE_CASE)
+	set( _OPTIONS_ARGS )					#No option (on/off) arguments (e.g. IGNORE_CASE)
 	set( _ONE_VALUE_ARGS  STRING KEY VAL)   #Single option arguments (e.g. PATH "./foo/bar")
-	set( _MULTI_VALUE_ARGS )                #List arguments (e.g. LANGUAGES C ASM CXX)
+	set( _MULTI_VALUE_ARGS )				#List arguments (e.g. LANGUAGES C ASM CXX)
 	cmake_parse_arguments(_MY_PARAMS "${_OPTIONS_ARGS}" "${_ONE_VALUE_ARGS}" "${_MULTI_VALUE_ARGS}" ${ARGN} )
 
 	#Check mandatory parameters
@@ -80,9 +80,9 @@ endfunction()
 #
 function(win_fix_dir_sep)
 	#Parse our arguments
-	set( _OPTIONS_ARGS )            #No option (on/off) arguments (e.g. IGNORE_CASE)
-	set( _ONE_VALUE_ARGS  PATH )    #Single option arguments (e.g. PATH "./foo/bar")
-	set( _MULTI_VALUE_ARGS )        #List arguments (e.g. LANGUAGES C ASM CXX)
+	set( _OPTIONS_ARGS )			#No option (on/off) arguments (e.g. IGNORE_CASE)
+	set( _ONE_VALUE_ARGS  PATH )	#Single option arguments (e.g. PATH "./foo/bar")
+	set( _MULTI_VALUE_ARGS )		#List arguments (e.g. LANGUAGES C ASM CXX)
 	cmake_parse_arguments(_MY_PARAMS "${_OPTIONS_ARGS}" "${_ONE_VALUE_ARGS}" "${_MULTI_VALUE_ARGS}" ${ARGN} )
 
 	#Check mandatory parameters
@@ -103,3 +103,22 @@ function(win_fix_dir_sep)
 		endif()
 	endif()
 endfunction()
+
+macro(compiler_hide_symbols TARGET SHARED_CODE_PATH ORIG_TARGET LIB_LIST)
+	# Find the CMake scripts
+	find_file(HIDE_SYMBOLS_SCRIPT "HideSymbols.cmake" PATHS ${CMAKE_MODULE_PATH} PATH_SUFFIXES Common NO_DEFAULT_PATH)
+
+	add_custom_command(TARGET ${TARGET}
+						PRE_LINK
+
+						COMMAND ${CMAKE_COMMAND}
+							-DLIB_LIST='${LIB_LIST}'
+							-DSHARED_CODE_PATH=${SHARED_CODE_PATH}
+							-P ${HIDE_SYMBOLS_SCRIPT}
+						COMMENT "Hide conflicting symbols in the original libraries")
+
+	# If sharing target is defined by TF-M build then setup dependency
+	if(NOT ${ORIG_TARGET} STREQUAL "EXTERNAL_TARGET")
+		add_dependencies(${TARGET} ${ORIG_TARGET})
+	endif()
+endmacro()
