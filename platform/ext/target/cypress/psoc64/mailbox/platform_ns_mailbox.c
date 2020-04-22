@@ -20,6 +20,15 @@
 #include "tfm_ns_mailbox.h"
 #include "platform_multicore.h"
 
+/*
+ * A magic number to make sure simple handle value won't conflict with
+ * other thread flags used in wait/wake mechanism.
+ */
+#define THREAD_FLAG_MAGIC_NUM           0x64C50000
+
+#define HANDLE_TO_THREAD_FLAG(handle)   ((uint32_t)((uint32_t)(handle) | \
+                                                   THREAD_FLAG_MAGIC_NUM))
+
 static uint8_t saved_irq_state = 1;
 
 /* -------------------------------------- HAL API ------------------------------------ */
@@ -125,7 +134,8 @@ const void *tfm_ns_mailbox_get_task_handle(void)
 
 void tfm_ns_mailbox_hal_wait_reply(mailbox_msg_handle_t handle)
 {
-    os_wrapper_thread_wait_flag((uint32_t)handle, OS_WRAPPER_WAIT_FOREVER);
+    os_wrapper_thread_wait_flag(HANDLE_TO_THREAD_FLAG(handle),
+                                OS_WRAPPER_WAIT_FOREVER);
 }
 
 static cy_en_ipcsema_status_t mailbox_raw_spin_lock(uint32_t ipc_channel,
@@ -293,7 +303,8 @@ void cpuss_interrupts_ipc_5_IRQHandler(void)
 
             task_handle = (void *)tfm_ns_mailbox_get_msg_owner(handle);
             if (task_handle) {
-                os_wrapper_thread_set_flag_isr(task_handle, (uint32_t)handle);
+                os_wrapper_thread_set_flag_isr(task_handle,
+                                               HANDLE_TO_THREAD_FLAG(handle));
             }
         }
     }
