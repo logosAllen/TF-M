@@ -9,6 +9,7 @@
 #define __SPM_DB_H__
 
 #include <stdint.h>
+#include "spm_partition_defs.h"
 #include "target_cfg.h"
 #ifdef TFM_PSA_API
 #include "tfm_spm_hal.h"
@@ -16,8 +17,6 @@
 
 struct spm_partition_desc_t;
 struct spm_partition_db_t;
-
-typedef void(*sp_entry_point)(void);
 
 #define TFM_PARTITION_TYPE_APP   "APPLICATION-ROT"
 #define TFM_PARTITION_TYPE_PSA   "PSA-ROT"
