@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f371bd1_a483fac5",
+        "filename": "interface/src/tfm_ns_interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2020-04-22T04:38:29Z",
+      "side": 1,
+      "message": "The NS interface layer is generic to the bare-metal FW and RTOSes (implemented CMSIS ROTS API or not in the official repository).\nIncluding \"cmsis_os2.h\" requires the NS side includes CMSIS (at least the header files for cmsis_os.h). From TF-M point of view, it\u0027s not friendly to the bare-metal and RTOSes which have no dependencies on CMSIS yet. For example, I have checked FreeRTOS Kernel repository (https://github.com/FreeRTOS/FreeRTOS-Kernel) and didn\u0027t find the CMSIS RTOS API adaption layer supported in this official repository. I believe CMSIS or others implemented this somewhere, but I mean it\u0027s not upstreamed. So, that adds the overhead to the NS integrator but actually the only thing TF-M ns interface needs is just a \"lock\" to prevent multiple secure calls (mutex is not the only way actually).",
+      "range": {
+        "startLine": 12,
+        "startChar": 10,
+        "endLine": 12,
+        "endChar": 21
+      },
+      "revId": "49d1602473b062be67a2a51846b9af4b19b87414",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
