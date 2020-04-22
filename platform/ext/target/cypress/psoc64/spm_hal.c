@@ -58,18 +58,18 @@ enum tfm_plat_err_t tfm_spm_hal_configure_default_isolation(
 
 #ifdef CONFIG_TFM_ENABLE_MEMORY_PROTECT
 
-#define MPU_REGION_TFM_UNPRIV_CODE   1
-#define MPU_REGION_TFM_UNPRIV_DATA   2
-#define MPU_REGION_NS_DATA           3
-#define PARTITION_REGION_RO          4
-#define PARTITION_REGION_RW_STACK    5
-#define PARTITION_REGION_PERIPH      6
-#define PARTITION_REGION_SHARE       7
+#define MPU_REGION_TFM_UNPRIV_CODE                1
+#define MPU_REGION_PARTITION_METADATA_INDICATOR   2
+#define MPU_REGION_NS_DATA                        3
+#define PARTITION_REGION_RO                       4
+#define PARTITION_REGION_RW_STACK                 5
+#define PARTITION_REGION_PERIPH                   6
+#define PARTITION_REGION_SHARE                    7
 
 REGION_DECLARE(Image$$, TFM_UNPRIV_CODE, $$RO$$Base);
 REGION_DECLARE(Image$$, TFM_UNPRIV_CODE, $$RO$$Limit);
-REGION_DECLARE(Image$$, TFM_UNPRIV_RO_DATA, $$RW$$Base);
-REGION_DECLARE(Image$$, TFM_UNPRIV_RO_DATA, $$ZI$$Limit);
+REGION_DECLARE(Image$$, PARTITION_METADATA_INDICATOR, $$RW$$Base);
+REGION_DECLARE(Image$$, PARTITION_METADATA_INDICATOR, $$RW$$Limit);
 REGION_DECLARE(Image$$, TFM_UNPRIV_SCRATCH, $$ZI$$Base);
 REGION_DECLARE(Image$$, TFM_UNPRIV_SCRATCH, $$ZI$$Limit);
 
@@ -93,12 +93,12 @@ static enum tfm_plat_err_t tfm_spm_mpu_init(void)
         return TFM_PLAT_ERR_SYSTEM_ERR;
     }
 
-    /* TFM Core unprivileged data region */
-    region_cfg.region_nr = MPU_REGION_TFM_UNPRIV_DATA;
+    /* TFM partition metadata indicator region */
+    region_cfg.region_nr = MPU_REGION_PARTITION_METADATA_INDICATOR;
     region_cfg.region_base =
-        (uint32_t)&REGION_NAME(Image$$, TFM_UNPRIV_RO_DATA, $$RW$$Base);
+     (uint32_t)&REGION_NAME(Image$$, PARTITION_METADATA_INDICATOR, $$RW$$Base);
     region_cfg.region_limit =
-        (uint32_t)&REGION_NAME(Image$$, TFM_UNPRIV_RO_DATA, $$ZI$$Limit);
+     (uint32_t)&REGION_NAME(Image$$, PARTITION_METADATA_INDICATOR, $$RW$$Limit);
     region_cfg.attr_access = MPU_ARMV8M_AP_RO_PRIV_UNPRIV;
     region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
     region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;

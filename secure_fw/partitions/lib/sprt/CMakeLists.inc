@@ -29,6 +29,8 @@ set (LIBSPRT_C_SRC
     "${LIBSPRT_DIR}/crt_memmove.c"
     "${LIBSPRT_DIR}/crt_memcmp.c"
     "${LIBSPRT_DIR}/crt_memset.c"
+    "${LIBSPRT_DIR}/tfm_libsprt.c"
+    "${LIBSPRT_DIR}/sprt_partition_metadata_indicator.c"
     "${LIBSPRT_DIR}/service_api.c"
     "${TFM_ROOT_DIR}/interface/src/log/tfm_log_raw.c")
 
