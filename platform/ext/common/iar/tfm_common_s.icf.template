@@ -139,9 +139,8 @@ define block TFM_SECURE_STACK   with size = 0x2000, alignment = 128 {};
 keep {block TFM_SECURE_STACK};
 #endif /* !defined(TFM_PSA_API) */
 
-define block TFM_UNPRIV_DATA with alignment = 32 {
-       rw object platform_retarget_dev.o,
-       rw object device_definition.o,
+define block TFM_SP_META_PTR with alignment = 32 {
+       rw object *libtfm_sprt.a,
        };
 
 define block TFM_APP_RW_STACK_START with alignment = 32, size = 0 { };
@@ -365,7 +364,7 @@ define block DATA with fixed order {
     block TFM_SECURE_STACK,
 #endif /* !defined(TFM_PSA_API) */
 
-    block TFM_UNPRIV_DATA,
+    block TFM_SP_META_PTR,
 
     /**** APP RoT DATA start here */
     /*
