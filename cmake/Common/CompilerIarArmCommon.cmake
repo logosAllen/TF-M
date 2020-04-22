@@ -273,3 +273,12 @@ function(compiler_preprocess_file)
 		add_custom_target(${_PREPROCESS_TARGET_NAME} ALL DEPENDS ${_MY_PARAMS_DST})
 	endif()
 endfunction()
+
+function(compiler_create_shared_code)
+	message(FATAL_ERROR "The SHARED_CODE option is currently not supported with this compiler")
+endfunction()
+
+function(compiler_link_shared_code)
+	message(FATAL_ERROR "The SHARED_CODE option is currently not supported with this compiler")
+endfunction()
+

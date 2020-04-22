@@ -526,3 +526,12 @@ set(MBEDCRYPTO_C_FLAGS_BL2 "${CMSE_FLAGS} -D__thumb2__ ${COMMON_COMPILE_FLAGS_ST
 if (MCUBOOT_SIGNATURE_TYPE STREQUAL "RSA-3072")
 	string(APPEND MBEDCRYPTO_C_FLAGS_BL2 " -DMCUBOOT_SIGN_RSA_LEN=3072")
 endif()
+
+#Configure code sharing among independent binaries.
+#Setting 'CODE_SHARING' to 'ON' enables crypto code sharing b/w bootloader and
+#runtime secure firmware.
+#Shared code could come from outside of TF-M repository and build process, its
+#location can be defined by SHARED_CODE_PATH.
+if (NOT BL2 AND CODE_SHARING)
+    message(FATAL_ERROR "CODE_SHARING cannot be ON when BL2 is OFF")
+endif()

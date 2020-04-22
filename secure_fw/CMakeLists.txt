@@ -328,6 +328,20 @@ function(set_up_secure_fw_build)
 		embedded_set_target_link_defines(TARGET ${EXE_NAME} DEFINES "TFM_MULTI_CORE_TEST")
 	endif()
 
+if (CODE_SHARING)
+	if (DEFINED SHARED_CODE_PATH)
+		#Shared code comes outside of TF-M build, its location defined by SHARED_CODE_PATH
+		compiler_link_shared_code(TARGET           ${EXE_NAME}
+								  SHARED_CODE_PATH ${SHARED_CODE_PATH}
+								  ORIG_TARGET      "NO_DEPENDENCY")
+	else()
+		#Shared code comes from MCUBoot, default location is used
+		compiler_link_shared_code(TARGET           ${EXE_NAME}
+								  SHARED_CODE_PATH ${CMAKE_CURRENT_BINARY_DIR}/../bl2/ext/mcuboot
+								  ORIG_TARGET      mcuboot)
+	endif()
+endif()
+
 	#Generate binary file from executable
 	compiler_generate_binary_output(${EXE_NAME})
 

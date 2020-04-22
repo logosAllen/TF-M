@@ -279,3 +279,128 @@ function(compiler_preprocess_file)
 		add_custom_target(${_PREPROCESS_TARGET_NAME} ALL DEPENDS ${_MY_PARAMS_DST})
 	endif()
 endfunction()
+
+# Function for sharing code among independent binaries. This function extracts
+# some parts of the code based on a symbol template file and creates a shared
+# object, which can be linked to the other target.
+#INPUTS:
+#    TARGET -             (mandatory) - Extract the symbols/object from
+#    SHARED_SYMBOL_TEMPLATE - (mandatory) - Extract those symbols which matching with template
+function(compiler_create_shared_code)
+	set( _OPTIONS_ARGS )							#Option (on/off) arguments.
+	set( _ONE_VALUE_ARGS TARGET SHARED_SYMBOL_TEMPLATE )#Single option arguments.
+	set( _MULTI_VALUE_ARGS )						#List arguments
+	cmake_parse_arguments(_MY_PARAMS "${_OPTIONS_ARGS}" "${_ONE_VALUE_ARGS}" "${_MULTI_VALUE_ARGS}" ${ARGN} )
+
+	#Check passed parameters
+	if(NOT DEFINED _MY_PARAMS_TARGET)
+		message(FATAL_ERROR "compiler_create_shared_code: mandatory parameter 'TARGET' is missing.")
+	endif()
+
+	if(NOT DEFINED _MY_PARAMS_SHARED_SYMBOL_TEMPLATE)
+		message(FATAL_ERROR "compiler_create_shared_code: mandatory parameter 'SHARED_SYMBOL_TEMPLATE' is missing.")
+	endif()
+
+	#Create a temporary file, which contains all extracted symbols from 'TARGET'
+	set(ALL_SYMBOLS ${CMAKE_CURRENT_BINARY_DIR}/all_symbols.txt)
+
+	#File which contains shared objects has a fixed name
+	set(SHARED_OBJECTS "shared_code")
+
+	#Find the cmake scriptS
+	find_file(_SYMBOL_FILTER_SCRIPT  "FilterSharedSymbols.cmake"  PATHS ${CMAKE_MODULE_PATH} PATH_SUFFIXES Common NO_DEFAULT_PATH)
+	find_file(_STRIP_UNSHARED_SCRIPT "StripUnsharedCode.cmake"    PATHS ${CMAKE_MODULE_PATH} PATH_SUFFIXES Common NO_DEFAULT_PATH)
+
+	set(FLAG_TO_STRIP_SYMBOL "-K")
+
+	#Multiple steps are required:
+	#  - Extract all symbols from sharing target
+	#  - Filter the unwanted symbols from all symbols
+	#  - Create a stripped axf file which contains only the symbols which are meant to be shared
+	add_custom_command(TARGET ${_MY_PARAMS_TARGET}
+						POST_BUILD
+
+						COMMAND ${CMAKE_GNUARM_NM}
+						ARGS
+							${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}.axf > ${ALL_SYMBOLS}
+						COMMENT "Dumping all symbols"
+
+						COMMAND ${CMAKE_COMMAND}
+							-DSHARED_SYMBOL_TEMPLATE=${_MY_PARAMS_SHARED_SYMBOL_TEMPLATE}
+							-DALL_SYMBOLS=${ALL_SYMBOLS}
+							-P ${_SYMBOL_FILTER_SCRIPT}
+						COMMENT "Filtering shared symbols"
+
+						COMMAND ${CMAKE_COMMAND}
+							-E copy ${CMAKE_CURRENT_BINARY_DIR}/${_MY_PARAMS_TARGET}.axf ${CMAKE_CURRENT_BINARY_DIR}/${SHARED_OBJECTS}.axf
+						COMMENT "Copy and rename ${_MY_PARAMS_TARGET} to strip"
+
+						COMMAND ${CMAKE_COMMAND}
+							-DTOOL=${CMAKE_GNUARM_STRIP}
+							-DFLAG=${FLAG_TO_STRIP_SYMBOL}
+							-DEXECUTABLE_TO_STRIP=${CMAKE_CURRENT_BINARY_DIR}/${SHARED_OBJECTS}.axf
+							-P ${_STRIP_UNSHARED_SCRIPT}
+						COMMENT "Stripping unshared code")
+
+	#Collect shared_code to common location: build/install/export/tfm/shared_code
+	install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${SHARED_OBJECTS}.axf
+			DESTINATION export/tfm/shared_code)
+endfunction()
+
+# Function for linking shared code to given target. Location of shared code could
+# be outside of the TF-M project. Its location can be defined with the CMake
+# command line argument "SHARED_CODE_PATH". The file containing the shared objects
+# must be named "shared_symbols_addr.txt".
+#INPUTS:
+#    TARGET             - (mandatory) - Target to link the shared code to
+#    SHARED_CODE_PATH   - (mandatory) - Shared code located in this folder
+#    ORIG_TARGET        - (optional)  - Target that shared code was extracted from
+function(compiler_link_shared_code)
+	set( _OPTIONS_ARGS  )										#Option (on/off) arguments.
+	set( _ONE_VALUE_ARGS TARGET SHARED_CODE_PATH ORIG_TARGET)	#Single option arguments.
+	set( _MULTI_VALUE_ARGS )									#List arguments
+	cmake_parse_arguments(_MY_PARAMS "${_OPTIONS_ARGS}" "${_ONE_VALUE_ARGS}" "${_MULTI_VALUE_ARGS}" ${ARGN} )
+
+	#Check passed parameters
+	if(NOT DEFINED _MY_PARAMS_TARGET)
+		message(FATAL_ERROR "compiler_link_shared_code: mandatory parameter 'TARGET' is missing.")
+	endif()
+
+	if(NOT DEFINED _MY_PARAMS_SHARED_CODE_PATH)
+		message(FATAL_ERROR "compiler_link_shared_code: mandatory parameter 'SHARED_CODE_PATH' is missing.")
+	endif()
+
+	if(NOT DEFINED _MY_PARAMS_ORIG_TARGET)
+		message(FATAL_ERROR "compiler_link_shared_code: mandatory parameter 'ORIG_TARGET' is missing.")
+	endif()
+
+	#GNUARM requires passing the shared objects to the linker with -R
+	set(SHARED_CODE ${_MY_PARAMS_SHARED_CODE_PATH}/shared_code.axf)
+	embedded_set_target_link_flags(TARGET ${_MY_PARAMS_TARGET} FLAGS -Wl,-R${SHARED_CODE} APPEND)
+
+	get_target_property(ALL_LIBS ${_MY_PARAMS_TARGET} LINK_LIBRARIES)
+	foreach(LIB IN LISTS ALL_LIBS)
+		string(APPEND ALL_LIB_STR "${LIB}+")
+	endforeach()
+
+	#Find the cmake scriptS
+	find_file(_SYMBOL_HIDE_SCRIPT  "HideSymbols.cmake"  PATHS ${CMAKE_MODULE_PATH} PATH_SUFFIXES Common NO_DEFAULT_PATH)
+
+	set(FLAG_TO_HIDE_SYMBOL "-W")
+
+	add_custom_command(TARGET ${_MY_PARAMS_TARGET}
+						PRE_LINK
+
+						COMMAND ${CMAKE_COMMAND}
+							-DTOOL=${CMAKE_GNUARM_OBJCOPY}
+							-DFLAG=${FLAG_TO_HIDE_SYMBOL}
+							-DALL_LIBS=${ALL_LIB_STR}
+							-DSHARED_CODE_PATH=${_MY_PARAMS_SHARED_CODE_PATH}
+							-P ${_SYMBOL_HIDE_SCRIPT}
+						COMMENT "Hide conflicting symbols in the original libraries")
+
+	#If sharing target is defined by TF-M build then setup dependency
+	if(NOT _MY_PARAMS_ORIG_TARGET STREQUAL "NO_DEPENDENCY")
+		add_dependencies(${_MY_PARAMS_TARGET} ${_MY_PARAMS_ORIG_TARGET})
+	endif()
+endfunction()
