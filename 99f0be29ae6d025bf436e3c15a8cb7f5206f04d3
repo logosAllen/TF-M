@@ -46,6 +46,30 @@
       "revId": "99f0be29ae6d025bf436e3c15a8cb7f5206f04d3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b81f3995_abb611ef",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-04-23T15:11:14Z",
+      "side": 1,
+      "message": "I tried to put\n\n__asm(\".syntax unified\");\n\nahead of the function, but it didn\u0027t seem to work.\n\nThis is only needed for some targets (v6/v7) with GNUARM. Not needed with ARMCLANG, but it accept it anyway.\n\nI haven\u0027t seen any command line option for this for GNUARM either.",
+      "parentUuid": "49ea0d85_1a215f98",
+      "range": {
+        "startLine": 82,
+        "startChar": 8,
+        "endLine": 82,
+        "endChar": 24
+      },
+      "revId": "99f0be29ae6d025bf436e3c15a8cb7f5206f04d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
