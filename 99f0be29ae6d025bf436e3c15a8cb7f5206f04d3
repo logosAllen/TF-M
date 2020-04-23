@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49ea0d85_1a215f98",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 37
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-04-23T14:19:32Z",
+      "side": 1,
+      "message": "I wonder if this can be globally defined, like on line 42\n\n```\n#if defined (__ARMCC_VERSION) \u0026\u0026 (__ARMCC_VERSION \u003e\u003d 6010050)\n__asm(\"  .global __ARM_use_no_argv\\n\");\n#endif\n```",
+      "range": {
+        "startLine": 82,
+        "startChar": 8,
+        "endLine": 82,
+        "endChar": 24
+      },
+      "revId": "99f0be29ae6d025bf436e3c15a8cb7f5206f04d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
