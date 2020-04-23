@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b31b780_499b46a0",
+        "filename": "app/main_ns.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-04-23T07:34:40Z",
+      "side": 1,
+      "message": "It can save the MSPLIM setting in each platform startup code, if we put a common MSPLIM setting here.\n\nIMHO, it also makes sense to still keep them in platform startup files.\n- The implementation is more complex in C code here. It requires to identify whether it is Armv8-M, with the CPU flags check, which may grow with more archs. It is more simple to put the setting in platform startup code since each platform knows its arch.\n- MSPLIM setting is very low-level setting, which is not at the same level as other steps in main(). It fits more in startup code.",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 68
+      },
+      "revId": "2e2ebd79c206d2842c086f23f5507313bb6f2c93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
