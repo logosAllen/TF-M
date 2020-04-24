@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "0090fc2e_79bc2475",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/Device/Source/armclang/LPC55S69_cm33_core0_s.sct",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-24T20:46:47Z",
+      "side": 1,
+      "message": "Files removed, armclang not currently tested/supported.",
+      "parentUuid": "bffe4228_ef7e625e",
+      "revId": "7fea902278cdc03587c923623a8d016e713d5141",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c145974f_ade507d0",
         "filename": "platform/ext/target/nxp/lpcxpresso55s69/Device/Source/armgcc/LPC55S69_cm33_core0_ns.lds",
         "patchSetId": 6

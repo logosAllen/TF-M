@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "246c4dfd_e68e3d6b",
+        "filename": "configs/ConfigPsaApiTest.cmake",
+        "patchSetId": 14
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-24T20:46:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d7560af_1c65bc70",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 71
+      },
+      "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8807ce2a_f9bb81a8",
         "filename": "platform/ext/target/nxp/lpcxpresso55s69/Device/Source/armgcc/LPC55S69_cm33_core0_s.ld",
         "patchSetId": 14
@@ -68,6 +92,30 @@
       "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5e89f73_b6b92500",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/README.rst",
+        "patchSetId": 14
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-24T20:46:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be3b2027_d6c1d200",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 45
+      },
+      "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "0a0922a2_c19d71bc",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/scripts/build.sh",
+        "patchSetId": 14
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-24T20:46:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed49c551_8cf33e14",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 50
+      },
+      "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e6e6490_91eca66d",
         "filename": "platform/ext/target/nxp/lpcxpresso55s69/scripts/flash.sh",
         "patchSetId": 14
@@ -137,6 +209,30 @@
       "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bc00c67_38d2ed38",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/scripts/flash.sh",
+        "patchSetId": 14
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-24T20:46:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e6e6490_91eca66d",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 50
+      },
+      "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +259,30 @@
     },
     {
       "key": {
+        "uuid": "cb6e20b5_36ee4bd1",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/scripts/flash.sh",
+        "patchSetId": 14
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-24T20:46:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7a22836_a004510c",
+      "range": {
+        "startLine": 14,
+        "startChar": 9,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36ed14b0_95acc78b",
         "filename": "platform/ext/target/nxp/lpcxpresso55s69/spm_hal.c",
         "patchSetId": 14
@@ -183,6 +303,30 @@
       "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76b60c07_f98491e3",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/spm_hal.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-24T20:46:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36ed14b0_95acc78b",
+      "range": {
+        "startLine": 94,
+        "startChar": 45,
+        "endLine": 94,
+        "endChar": 73
+      },
+      "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +353,30 @@
     },
     {
       "key": {
+        "uuid": "1ec35f69_149c2b9f",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/spm_hal.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-24T20:46:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2b5b1bd_fb0c2609",
+      "range": {
+        "startLine": 132,
+        "startChar": 18,
+        "endLine": 132,
+        "endChar": 31
+      },
+      "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d599bfb7_4a37101c",
         "filename": "platform/ext/target/nxp/lpcxpresso55s69/spm_hal.c",
         "patchSetId": 14
@@ -229,6 +397,30 @@
       "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "223daca6_a57d3f41",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/spm_hal.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-24T20:46:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d599bfb7_4a37101c",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 89
+      },
+      "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +447,30 @@
     },
     {
       "key": {
+        "uuid": "720bb567_f117591d",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/target_cfg.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-24T20:46:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8580624b_7629ce76",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 60
+      },
+      "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69ac7144_0c42d2a9",
         "filename": "platform/ext/target/nxp/lpcxpresso55s69/target_cfg.h",
         "patchSetId": 14
@@ -269,6 +485,24 @@
       "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96a7a2c5_c2644fcd",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/target_cfg.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-24T20:46:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "69ac7144_0c42d2a9",
+      "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -295,6 +529,30 @@
     },
     {
       "key": {
+        "uuid": "e7150e58_aa46537d",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/target_cfg.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-24T20:46:47Z",
+      "side": 1,
+      "message": "These are used, the comment are outdated and have been removed.",
+      "parentUuid": "712ee61f_dbb158f8",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 48
+      },
+      "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "056d370d_6d81104a",
         "filename": "platform/ext/target/nxp/lpcxpresso55s69/target_cfg.h",
         "patchSetId": 14
@@ -315,6 +573,30 @@
       "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81bfe5bc_9083538a",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/target_cfg.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-24T20:46:47Z",
+      "side": 1,
+      "message": "I agree the names are not ideal, but I\u0027m hesistant to change these to remain as close as possible to the code that exists in the NXP SDK.",
+      "parentUuid": "056d370d_6d81104a",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 85
+      },
+      "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
