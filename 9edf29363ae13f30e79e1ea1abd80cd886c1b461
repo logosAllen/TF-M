@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "f47e8599_f4684173",
+        "filename": "platform/ext/provisioning.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-24T12:34:51Z",
+      "side": 1,
+      "message": "use as many equal sing to underscore as long the title\n\nMusca-B1/S1 OTP Provisioning\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 28
+      },
+      "revId": "9edf29363ae13f30e79e1ea1abd80cd886c1b461",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7ae91e3_32975d18",
+        "filename": "platform/ext/provisioning.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-24T12:34:51Z",
+      "side": 1,
+      "message": "I would add this print-out, which marks the end.\n...\nBoard is in invalid lifecycle for provisioning: 5\n...",
+      "revId": "9edf29363ae13f30e79e1ea1abd80cd886c1b461",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8a6031b9_647c5224",
         "filename": "platform/ext/provisioning.rst",
         "patchSetId": 4
@@ -13,6 +53,23 @@
       "writtenOn": "2020-04-24T11:22:51Z",
       "side": 1,
       "message": "add a copyright notice:\n\n--------------\n\n*Copyright (c) 2020, Arm Limited. All rights reserved.*",
+      "revId": "9edf29363ae13f30e79e1ea1abd80cd886c1b461",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cb2375d_1f1bd13b",
+        "filename": "platform/ext/provisioning.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-24T12:34:51Z",
+      "side": 1,
+      "message": "Would be good to emphasise that on a Musca-S1 board the provisioning can be done again after a power cycle, because OTP content lost which reset the LCS to CM. However this is not the case with Musca-B1, where this can be done only exactly once. \n\nAlso for Musca-B1 the side effect of the provisioning can be described:\n- Debug ports will be locked done, because chip remains in Secure enabled lifecycle\n- In this stage debugging or reprogramming the board impossible over USB.\n- DAPLink firmware version v34 is required to force the debug port to re-open and make possible to reprogram or debug a provisioned board.",
       "revId": "9edf29363ae13f30e79e1ea1abd80cd886c1b461",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
