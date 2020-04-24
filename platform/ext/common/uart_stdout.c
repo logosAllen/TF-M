@@ -91,6 +91,7 @@ void stdio_init(void)
     ret = TFM_DRIVER_STDIO.Control(ARM_USART_MODE_ASYNCHRONOUS,
                                    DEFAULT_UART_BAUDRATE);
     ASSERT_HIGH(ret);
+    (void)ret;
 
     (void)TFM_DRIVER_STDIO.Control(ARM_USART_CONTROL_TX, 1);
 }
@@ -103,4 +104,5 @@ void stdio_uninit(void)
 
     ret = TFM_DRIVER_STDIO.Uninitialize();
     ASSERT_HIGH(ret);
+    (void)ret;
 }
