@@ -1,0 +1,197 @@
+###################################
+Trusted Firmware-M Source Structure
+###################################
+
+:Organization: Arm Limited
+:Contact: tf-m@lists.trustedfirmware.org
+
+.. note::
+  Refernce the document :doc:`Glossary </docs/glossary>` for terms and
+  abbreviations.
+
+************
+Introduction
+************
+TF-M is designed to provide a user-friendly source structure to easy
+integration and service development. This document introduces the source
+structure and its design intention of TF-M.
+
+.. note::
+  - This document goes ahead of the implementation so the existing source
+    structure may be different from the description listed here. Staging
+    changes must reference this document since it is the goal of structure
+    design.
+  - Related non-source content like libraries, scripts and binaries are also
+    introduced but briefly since this document focus more on the source code.
+
+****************
+Source Structure
+****************
+The description of the source structure is broken down into subsections, each
+subsection introduces one specific folder.
+
+Root Direcotry
+==============
+This table describes the structure under the root directory. The item with a
+`No` in the `Detailed` field is briefly introduced but not detailed into
+subsections.
+
+============= ==================================== ====================
+Folder name   Purpose                              Detailed
+============= ==================================== ====================
+bl2           The 2nd stage bootloader.            No [1]
+cmake         Cmake files.                         No [2]
+configs       Configuration system files.          No [2]
+docs          The documentations.                  No [2]
+lib           The 3rd party library.               No [1]
+**platform**  Platform intermedia files.           See `'platform'`_
+**secure_fw** The secure firmware.                 See `'secure_fw'`_
+**test**      Test examples.                       See `'test'`_
+tools         Tools in scripts for building.       No [2]
+============= ==================================== ====================
+
+.. note::
+  1. 3rd party project structure is not introduced.
+  2. Non-source content maybe not listed here, or introduction is skipped even
+     they are listed.
+
+.. important::
+  Any code contains 3rd party projects is kept in a specific subfolder named
+  ``ext`` so that it can be isolated if required.
+
+'platform'
+==========
+The platform sources contain necessary platform sources or intermedia files
+pointing to the sources out of TF-M folder. The 'common' folder contains the
+example implementation of the ``HAL`` API bases on common systems (CMSIS e.g.).
+The platform could reference to sources in the 'common' folder directly if
+applicable or apply a customized HAL implementation.
+A ``system`` can have a standalone folder under 'common', depends on how
+'common' this system is.
+Each ``platform vendor`` is assigned with one folder for usage. As the content
+of the ``vendor`` folder comes by the contribution of vendors, the ``vendor``
+manages the structure inside it.
+
+========================= =============================================
+Folder name               Purpose
+========================= =============================================
+ext/common/\*             Common HAL implementation.
+ext/common/<system>       Specific 'system' implementation.
+ext/<vendor>              Vendor specific folder.
+========================= =============================================
+
+'secure_fw'
+===========
+This folder contains components needed by secure firmware, and the exported
+interfaces for application, service development and HAL integration:
+
+============== =========================================== ====================
+Folder name    Purpose                                     Detailed
+============== =========================================== ====================
+**core**       Generic CORE sources.                       See `'core'`_
+**interface**  Interfaces for clients, partition and HAL.  See `'interface'`_
+**partitions** Default services and supportings.           See `'partitions'`_
+**shared**     Sources not only for secure firmware usage. See `'shared'`_
+============== =========================================== ====================
+
+'core'
+------
+The CORE is the first executed component to provide a mechanism for managing
+system resources and other components. SPM one of the functionalities running
+inside CORE.
+
+=================================== ===========================================
+Folder name                         Purpose
+=================================== ===========================================
+arch/\*                             Architecture sources. [1]
+include/\*                          CORE internal headers.
+init/*                              CORE initializing entry. [2]
+runtime/*                           CORE runtime utilities. [3]
+spm_ipc/\*                          PSA-FF-M SPM implementation. [4]
+spm_ipc/services/\*                 PRoT Services not in partitions. [6]
+spm_lib/\*                          The library model SPM implementation. [5]
+=================================== ===========================================
+
+.. note::
+  1. The Architecture source focus on context-related operations.
+  2. CORE startup code.
+  3. The CORE runtime utilities such as memory managing and scheduling.
+  4. A PSA-FF-M-complied SPM implementation.
+  5. A customized library model SPM implementation.
+  6. The services can be implemented as Secure Partitions or partition-less PSA
+     RoT Services. Here puts the partition-less services.
+
+'interface'
+-----------
+This folder holds headers for client, services and platform integration usage.
+
+=========================== =============================================
+Folder name                 Purpose
+=========================== =============================================
+hal/include/core/\*.h       CORE HAL headers.
+hal/include/partition/\*.h  Partition HAL headers.
+usr/include/psa/\*.h        PSA FF headers.
+usr/include/tfm/\*.h        TF-M specific feature headers.
+=========================== =============================================
+
+.. note::
+  TFM applies an explicit including policy. Each module's headers are put into
+  a specific folder which follows the pattern '\*/include', this folder needs
+  to be added into the project's searching path if this project needs to
+  include headers in this folder. The 'include' in a path indicates the end of
+  including-path. If there are subfolders under folder 'include', apply a
+  relative hierarchy including.
+
+'partitions'
+------------
+This folder contains default services implemented as partitions and necessary
+partition runtime utilities provided by TF-M.
+
+================================= =============================================
+Folder name                       Purpose
+================================= =============================================
+lib/sprt/\*                       The SPRTL sources and intermedia files. [1]
+<partition_x>/\*                  Files for 'partition_x'.
+<partition_x>/export/include/\*.h RoT Service API headers of 'partition_x'. [2]
+<partition_x>/export/src/\*.c     RoT Service API sources of 'partition_x'. [2]
+<partition_y>/\*                  Files for 'partition_y'.
+================================= =============================================
+
+.. note::
+  1. The SPRTL sources and intermediate files. SPRTL contains sources from
+     other folders, such as necessary RoT Service API implementation from
+     'partitions' folder.
+  2. Here takes 'partition_x' and 'partition_y' as an example, and showcases
+     a detailed structure of 'partition_x'.
+
+'shared'
+--------
+Here place the sources which are needed by SPE components and shared between
+multiple components (includes NSPE components).
+
+========================= =============================================
+Folder name               Purpose
+========================= =============================================
+shared/psa/\*.c           Shared PSA FF sources.
+shared/tfm/\*.c           Shared TF-M feature sources.
+========================= =============================================
+
+'test'
+======
+The NSPE examples are for test-purpose-specific.
+
+============================== ===========================================
+Folder name                    Purpose
+============================== ===========================================
+test/nspe/ext/rtx/\*           RTX - the example NSPE instance. [1]
+test/*                         Other test related sources. [2]
+============================== ===========================================
+
+.. note::
+  1. This is the example NSPE instance.
+  2. Other sources are managed by the 'test' design. The test purpose secure
+     services are also put under this foler (NOT the `'partitions'`_ folder).
+
+--------------
+
+*Copyright (c) 2020, Arm Limited. All rights reserved.*
