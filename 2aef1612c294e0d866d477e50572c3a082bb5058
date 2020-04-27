@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a877e3f1_1bbe3e69",
+        "filename": "platform/ext/common/cc312/cc312_provisioning.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-04-27T10:55:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "793f614e_3d531d55",
+      "range": {
+        "startLine": 131,
+        "startChar": 74,
+        "endLine": 131,
+        "endChar": 75
+      },
+      "revId": "2aef1612c294e0d866d477e50572c3a082bb5058",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "87e702b0_e7bf7ebc",
         "filename": "platform/ext/common/cc312/cc312_provisioning.c",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2020-04-24T10:28:31Z",
       "side": 1,
       "message": "my recommendation on naming functions:\n- function do something, so better to always include a verb to the name which reflecting to the activity.\n- it makes the understanding much easier\n- i.e.: cc312_copy_attest_key_to_mram, cc312_otp_copy_attestation_key_to_mram, etc.\n\nPlease rename all copy function according to this.",
+      "range": {
+        "startLine": 146,
+        "startChar": 12,
+        "endLine": 146,
+        "endChar": 41
+      },
+      "revId": "2aef1612c294e0d866d477e50572c3a082bb5058",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76918f32_b68a3c30",
+        "filename": "platform/ext/common/cc312/cc312_provisioning.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-04-27T10:55:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87e702b0_e7bf7ebc",
       "range": {
         "startLine": 146,
         "startChar": 12,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7c72397a_45548c1d",
+        "filename": "platform/ext/common/cc312/cc312_provisioning.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-04-27T10:55:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "092bfcdc_1191c193",
+      "range": {
+        "startLine": 154,
+        "startChar": 15,
+        "endLine": 154,
+        "endChar": 37
+      },
+      "revId": "2aef1612c294e0d866d477e50572c3a082bb5058",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6bcaff86_4181304d",
         "filename": "platform/ext/common/cc312/cc312_provisioning.c",
         "patchSetId": 3
@@ -82,6 +154,30 @@
       "writtenOn": "2020-04-24T10:28:31Z",
       "side": 1,
       "message": "missing space",
+      "range": {
+        "startLine": 212,
+        "startChar": 5,
+        "endLine": 212,
+        "endChar": 7
+      },
+      "revId": "2aef1612c294e0d866d477e50572c3a082bb5058",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0574c96b_483b5494",
+        "filename": "platform/ext/common/cc312/cc312_provisioning.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-04-27T10:55:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bcaff86_4181304d",
       "range": {
         "startLine": 212,
         "startChar": 5,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "1dbb23aa_6666a7a7",
+        "filename": "platform/ext/common/cc312/cc312_provisioning.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-04-27T10:55:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41d97d54_5a020080",
+      "range": {
+        "startLine": 322,
+        "startChar": 5,
+        "endLine": 322,
+        "endChar": 7
+      },
+      "revId": "2aef1612c294e0d866d477e50572c3a082bb5058",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fe1533ec_44a46e72",
         "filename": "platform/ext/common/cc312/cc312_provisioning.c",
         "patchSetId": 3
@@ -128,6 +248,30 @@
       "writtenOn": "2020-04-24T10:28:31Z",
       "side": 1,
       "message": "missing space",
+      "range": {
+        "startLine": 361,
+        "startChar": 5,
+        "endLine": 361,
+        "endChar": 7
+      },
+      "revId": "2aef1612c294e0d866d477e50572c3a082bb5058",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93cce40d_6b62c440",
+        "filename": "platform/ext/common/cc312/cc312_provisioning.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-04-27T10:55:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe1533ec_44a46e72",
       "range": {
         "startLine": 361,
         "startChar": 5,
