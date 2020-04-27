@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "34f2fe0d_85f5a9aa",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/Device/Source/armgcc/LPC55S69_cm33_core0_s.ld",
+        "patchSetId": 14
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-04-27T11:28:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8807ce2a_f9bb81a8",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 79
+      },
+      "revId": "f6a71859ae54cfb3c4745dfa6e86c9e9af544577",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be3b2027_d6c1d200",
         "filename": "platform/ext/target/nxp/lpcxpresso55s69/README.rst",
         "patchSetId": 14
