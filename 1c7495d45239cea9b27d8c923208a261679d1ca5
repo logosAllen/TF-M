@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71083e36_792203a6",
+        "filename": "bl2/ext/mcuboot/bootutil/src/loader.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2824,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-04-27T08:59:26Z",
+      "side": 1,
+      "message": "Does the check necessary here?\nJust make sure the pointer here is not NULL before invoking the function.",
+      "range": {
+        "startLine": 2824,
+        "startChar": 31,
+        "endLine": 2824,
+        "endChar": 42
+      },
+      "revId": "1c7495d45239cea9b27d8c923208a261679d1ca5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
