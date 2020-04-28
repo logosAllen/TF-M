@@ -8,7 +8,6 @@
 #include "core_ns_tests.h"
 #include "tfm_api.h"
 #include "app/tfm_integ_test.h"
-#include "test/suites/core/non_secure/core_test_api.h"
 #include "test/test_services/tfm_core_test/core_test_defs.h"
 
 #include <stdio.h>

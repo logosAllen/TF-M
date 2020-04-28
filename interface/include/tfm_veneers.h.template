@@ -10,25 +10,50 @@
 #ifndef __TFM_VENEERS_H__
 #define __TFM_VENEERS_H__
 
+#include <limits.h>
 #include "tfm_api.h"
+#include "psa/client.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
+enum veneer_func_index_e {
+    TFM_SFC_TYPE_INDEX_MIN = -1,
 {% for manifest in manifests %}
     {% if manifest.attr.conditional %}
 #ifdef {{manifest.attr.conditional}}
     {% endif %}
 /******** {{manifest.manifest.name}} ********/
     {% for function in manifest.manifest.secure_functions%}
-psa_status_t tfm_{{function.signal.lower()}}_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
+    {{function.signal}},
     {% endfor %}
     {% if manifest.attr.conditional %}
 #endif /* {{manifest.attr.conditional}} */
     {% endif %}
-
 {% endfor %}
+    TFM_SFC_TYPE_INDEX_MAX
+};
+
+#if (TFM_SFC_TYPE_INDEX_MAX >= INT16_MAX)
+#error "Function index exceeds INT16_MAX."
+#endif
+
+/**
+ * \brief the unified veneer function for secure functions.
+ *
+ * \param[in] ctrl          Packaged control parameters, including a signal to
+ *                          indicate the secure function, number of input
+ *                          \ref psa_invec structures and number of output
+ *                          \ref psa_outvec structures.
+ * \param[in] in_vec        Array of input \ref psa_invec structures.
+ * \param[in/out] out_vec   Array of output \ref psa_outvec structures.
+ *
+ * \return Returns the same return value of the requested veneer function
+ */
+psa_status_t tfm_sfc_call(uint32_t ctrl,
+                          psa_invec *in_vec, psa_outvec *out_vec);
+
 #ifdef __cplusplus
 }
 #endif

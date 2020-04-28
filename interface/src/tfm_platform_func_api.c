@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -12,12 +12,12 @@
 
 enum tfm_platform_err_t tfm_platform_system_reset(void)
 {
-    return (enum tfm_platform_err_t) tfm_ns_interface_dispatch(
-                                (veneer_fn)tfm_platform_sp_system_reset_veneer,
-                                0,
-                                0,
-                                0,
-                                0);
+    return (enum tfm_platform_err_t) tfm_ns_sfc_dispatch(
+                                                    PLATFORM_SP_SYSTEM_RESET,
+                                                    NULL,
+                                                    0,
+                                                    NULL,
+                                                    0);
 }
 
 enum tfm_platform_err_t
@@ -44,9 +44,10 @@ tfm_platform_ioctl(tfm_platform_ioctl_req_t request,
         outlen = 0;
     }
 
-    return (enum tfm_platform_err_t) tfm_ns_interface_dispatch(
-                                (veneer_fn)tfm_platform_sp_ioctl_veneer,
-                                (uint32_t)in_vec, (uint32_t)inlen,
-                                (uint32_t)output, (uint32_t)outlen);
+    return (enum tfm_platform_err_t) tfm_ns_sfc_dispatch(PLATFORM_SP_IOCTL,
+                                                         in_vec,
+                                                         inlen,
+                                                         output,
+                                                         outlen);
 }
 

@@ -11,8 +11,6 @@
 #include "psa/crypto_types.h"
 #include "psa_manifest/sid.h"
 
-#define IOVEC_LEN(x) (sizeof(x)/sizeof(x[0]))
-
 psa_status_t
 psa_initial_attest_get_token(const uint8_t *auth_challenge,
                              size_t         challenge_size,

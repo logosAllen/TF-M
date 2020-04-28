@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -39,6 +39,47 @@ extern "C" {
 
 /* The mask used for timeout values */
 #define PSA_TIMEOUT_MASK        PSA_BLOCK
+
+/* The offset and mask used for generating and parsing control parameters. */
+#define CTRL_INLEN_OFFSET           24
+#define CTRL_OUTLEN_OFFSET          16
+
+#define CTRL_INLEN_MASK             (0xFF << CTRL_INLEN_OFFSET)
+#define CTRL_OUTLEN_MASK            (0xFF << CTRL_OUTLEN_OFFSET)
+#define CTRL_TYPE_MASK              (0xFFFF)
+
+#define EXTRACT_CTRL_INLEN(ctrl)                                        \
+    (uint32_t)((ctrl & CTRL_INLEN_MASK) >> CTRL_INLEN_OFFSET)
+#define EXTRACT_CTRL_OUTLEN(ctrl)                                       \
+    (uint32_t)((ctrl & CTRL_OUTLEN_MASK) >> CTRL_OUTLEN_OFFSET)
+#define EXTRACT_CTRL_TYPE(ctrl)                                         \
+    (uint32_t)(ctrl & CTRL_TYPE_MASK)
+
+#define SET_INLEN(ctrl, v)                                              \
+    ctrl = (uint32_t)((ctrl & (~CTRL_INLEN_MASK)) |                     \
+                      (((v) << CTRL_INLEN_OFFSET) & CTRL_INLEN_MASK))
+#define SET_OUTLEN(ctrl, v)                                             \
+    ctrl = (uint32_t)((ctrl & (~CTRL_OUTLEN_MASK)) |                    \
+                      (((v) << CTRL_OUTLEN_OFFSET) & CTRL_OUTLEN_MASK))
+#define SET_TYPE(ctrl, v)                                               \
+    ctrl = (uint32_t)((ctrl & (~CTRL_TYPE_MASK)) |                      \
+                      ((v) & CTRL_TYPE_MASK))
+
+/**
+ * \brief   The macro to generate control parameters, including length of
+ *          psa_invec, length of psa_outvec, and a 'type' identifier.
+ *
+ * \param[in] inlen     Length of input psa_invec with uint8_t data type.
+ * \param[in] outlen    Length of output psa_outvec with uint_t data type.
+ * \param[in] type      An identifier passed from caller function with uint16_t
+ *                      data type.
+ *
+ * \retval              The combined parameter with uint32_t data type.
+ */
+#define MAKE_CALL_CTRL(inlen, outlen, type)                             \
+    ((((uint32_t)inlen) << CTRL_INLEN_OFFSET) & CTRL_INLEN_MASK) |      \
+    ((((uint32_t)outlen) << CTRL_OUTLEN_OFFSET) & CTRL_OUTLEN_MASK) |   \
+    ((((uint32_t)type) & CTRL_TYPE_MASK))
 
 /* FixMe: sort out DEBUG compile option and limit return value options
  * on external interfaces */

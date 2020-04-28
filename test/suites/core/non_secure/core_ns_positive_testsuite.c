@@ -12,7 +12,6 @@
 #include "core_ns_tests.h"
 #include "tfm_api.h"
 #include "tfm_plat_test.h"
-#include "test/suites/core/non_secure/core_test_api.h"
 #include "test/test_services/tfm_core_test/core_test_defs.h"
 #ifdef TFM_PSA_API
 #include "psa_manifest/sid.h"
@@ -137,8 +136,9 @@ static void tfm_core_test_ns_thread(struct test_result_t *ret)
 #ifndef TFM_PSA_API
     int32_t test_case_id = CORE_TEST_ID_NS_THREAD;
     psa_invec in_vec[] = { {&test_case_id, sizeof(int32_t)} };
+    uint32_t ctrl = MAKE_CALL_CTRL(1, 0, (uint32_t)SPM_CORE_TEST_SFN);
 
-    err = tfm_spm_core_test_sfn_veneer(in_vec, 1, NULL, 0);
+    err = tfm_sfc_call(ctrl, in_vec, NULL);
 #else /* TFM_PSA_API */
     err = psa_test_common(SPM_CORE_TEST_NS_THREAD_SID,
                           SPM_CORE_TEST_NS_THREAD_VERSION,
@@ -161,9 +161,9 @@ static void tfm_core_test_peripheral_access(struct test_result_t *ret)
 #ifndef TFM_PSA_API
     int32_t test_case_id = CORE_TEST_ID_PERIPHERAL_ACCESS;
     psa_invec in_vec[] = { {&test_case_id, sizeof(int32_t)} };
-    struct tfm_core_test_call_args_t args = {in_vec, 1, NULL, 0};
+    uint32_t ctrl = MAKE_CALL_CTRL(1, 0, (uint32_t)SPM_CORE_TEST_SFN);
 
-    err = tfm_core_test_call(tfm_spm_core_test_sfn_veneer, &args);
+    err = tfm_sfc_call(ctrl, in_vec, NULL);
 #else /* TFM_PSA_API */
     err = psa_test_common(SPM_CORE_TEST_PERIPHERAL_ACCESS_SID,
                           SPM_CORE_TEST_PERIPHERAL_ACCESS_VERSION,
@@ -217,7 +217,8 @@ static void tfm_core_test_iovec_sanitization(struct test_result_t *ret)
                                    {NULL, 0}, {NULL, 0}, {NULL, 0}, {NULL, 0} };
 
 #ifndef TFM_PSA_API
-    struct tfm_core_test_call_args_t args = {NULL, 0, NULL, 0};
+    uint32_t ctrl = MAKE_CALL_CTRL(0, 0,
+                                   (uint32_t)SPM_CORE_TEST_2_SLAVE_SERVICE);
 #endif /* TFM_PSA_API */
 
     /* Check a few valid cases */
@@ -226,11 +227,9 @@ static void tfm_core_test_iovec_sanitization(struct test_result_t *ret)
     empty_iovecs(in_vec, out_vec);
 
 #ifndef TFM_PSA_API
-    args.in_vec = NULL;
-    args.in_len = 0;
-    args.out_vec = NULL;
-    args.out_len = 0;
-    err = tfm_core_test_call(tfm_spm_core_test_2_slave_service_veneer, &args);
+    SET_INLEN(ctrl, 0);
+    SET_OUTLEN(ctrl, 0);
+    err = tfm_sfc_call(ctrl, NULL, NULL);
 #else /* TFM_PSA_API */
     err = psa_test_common(SPM_CORE_TEST_2_SLAVE_SERVICE_SID,
                           SPM_CORE_TEST_2_SLAVE_SERVICE_VERSION,
@@ -244,11 +243,9 @@ static void tfm_core_test_iovec_sanitization(struct test_result_t *ret)
     /* Execute a call with valid iovecs (full) */
     full_iovecs(in_vec, out_vec);
 #ifndef TFM_PSA_API
-    args.in_vec = in_vec;
-    args.in_len = 2;
-    args.out_vec = out_vec;
-    args.out_len = PSA_MAX_IOVEC - args.in_len;
-    err = tfm_core_test_call(tfm_spm_core_test_2_slave_service_veneer, &args);
+    SET_INLEN(ctrl, 2);
+    SET_OUTLEN(ctrl, PSA_MAX_IOVEC - EXTRACT_CTRL_INLEN(ctrl));
+    err = tfm_sfc_call(ctrl, in_vec, out_vec);
 #else /* TFM_PSA_API */
     err = psa_test_common(SPM_CORE_TEST_2_SLAVE_SERVICE_SID,
                           SPM_CORE_TEST_2_SLAVE_SERVICE_VERSION,
@@ -262,11 +259,9 @@ static void tfm_core_test_iovec_sanitization(struct test_result_t *ret)
     /* Execute a call with valid iovecs (different number of vectors) */
     full_iovecs(in_vec, out_vec);
 #ifndef TFM_PSA_API
-    args.in_vec = in_vec;
-    args.in_len = 2;
-    args.out_vec = out_vec;
-    args.out_len = 1;
-    err = tfm_core_test_call(tfm_spm_core_test_2_slave_service_veneer, &args);
+    SET_INLEN(ctrl, 2);
+    SET_OUTLEN(ctrl, 1);
+    err = tfm_sfc_call(ctrl, in_vec, out_vec);
 #else /* TFM_PSA_API */
     err = psa_test_common(SPM_CORE_TEST_2_SLAVE_SERVICE_SID,
                           SPM_CORE_TEST_2_SLAVE_SERVICE_VERSION,
@@ -288,11 +283,9 @@ static void tfm_core_test_iovec_sanitization(struct test_result_t *ret)
     full_iovecs(in_vec, out_vec);
     out_vec[1].base = NULL;
 #ifndef TFM_PSA_API
-    args.in_vec = in_vec;
-    args.in_len = 2;
-    args.out_vec = out_vec;
-    args.out_len = 1;
-    err = tfm_core_test_call(tfm_spm_core_test_2_slave_service_veneer, &args);
+    SET_INLEN(ctrl, 2);
+    SET_OUTLEN(ctrl, 1);
+    err = tfm_sfc_call(ctrl, in_vec, out_vec);
 #else /* TFM_PSA_API */
     err = psa_test_common(SPM_CORE_TEST_2_SLAVE_SERVICE_SID,
                           SPM_CORE_TEST_2_SLAVE_SERVICE_VERSION,
@@ -309,11 +302,9 @@ static void tfm_core_test_iovec_sanitization(struct test_result_t *ret)
     full_iovecs(in_vec, out_vec);
     in_vec[2].len = 0;
 #ifndef TFM_PSA_API
-    args.in_vec = in_vec;
-    args.in_len = 2;
-    args.out_vec = out_vec;
-    args.out_len = 1;
-    err = tfm_core_test_call(tfm_spm_core_test_2_slave_service_veneer, &args);
+    SET_INLEN(ctrl, 2);
+    SET_OUTLEN(ctrl, 1);
+    err = tfm_sfc_call(ctrl, in_vec, out_vec);
 #else /* TFM_PSA_API */
     err = psa_test_common(SPM_CORE_TEST_2_SLAVE_SERVICE_SID,
                           SPM_CORE_TEST_2_SLAVE_SERVICE_VERSION,
@@ -329,11 +320,9 @@ static void tfm_core_test_iovec_sanitization(struct test_result_t *ret)
     in_vec[1].len = 0;
     in_vec[1].base = NULL;
 #ifndef TFM_PSA_API
-    args.in_vec = in_vec;
-    args.in_len = 2;
-    args.out_vec = out_vec;
-    args.out_len = 2;
-    err = tfm_core_test_call(tfm_spm_core_test_2_slave_service_veneer, &args);
+    SET_INLEN(ctrl, 2);
+    SET_OUTLEN(ctrl, 2);
+    err = tfm_sfc_call(ctrl, in_vec, out_vec);
 #else /* TFM_PSA_API */
     err = psa_test_common(SPM_CORE_TEST_2_SLAVE_SERVICE_SID,
                           SPM_CORE_TEST_2_SLAVE_SERVICE_VERSION,
@@ -349,11 +338,9 @@ static void tfm_core_test_iovec_sanitization(struct test_result_t *ret)
     out_vec[1].len = 0;
     out_vec[1].base = NULL;
 #ifndef TFM_PSA_API
-    args.in_vec = in_vec;
-    args.in_len = 2;
-    args.out_vec = out_vec;
-    args.out_len = 2;
-    err = tfm_core_test_call(tfm_spm_core_test_2_slave_service_veneer, &args);
+    SET_INLEN(ctrl, 2);
+    SET_OUTLEN(ctrl, 2);
+    err = tfm_sfc_call(ctrl, in_vec, out_vec);
 #else /* TFM_PSA_API */
     err = psa_test_common(SPM_CORE_TEST_2_SLAVE_SERVICE_SID,
                           SPM_CORE_TEST_2_SLAVE_SERVICE_VERSION,
@@ -382,11 +369,12 @@ static void tfm_core_test_outvec_write(struct test_result_t *ret)
                                         {out_buf_1, sizeof(out_buf_1)} };
 #ifndef TFM_PSA_API
     int32_t test_case_id = CORE_TEST_ID_OUTVEC_WRITE;
-    struct tfm_core_test_call_args_t args1 = {in_vec, 2, out_vec, 2};
-    struct tfm_core_test_call_args_t args2 = {in_vec, 1, NULL, 0};
+    uint32_t ctrl1 = MAKE_CALL_CTRL(2, 2,
+                               (uint32_t)SPM_CORE_TEST_2_GET_EVERY_SECOND_BYTE);
 
-    err = tfm_core_test_call(tfm_spm_core_test_2_get_every_second_byte_veneer,
-                                                                        &args1);
+    uint32_t ctrl2 = MAKE_CALL_CTRL(1, 0, (uint32_t)SPM_CORE_TEST_SFN);
+
+    err = tfm_sfc_call(ctrl1, in_vec, out_vec);
 #else /* TFM_PSA_API */
     err = psa_test_common(SPM_CORE_TEST_2_GET_EVERY_SECOND_BYTE_SID,
                           SPM_CORE_TEST_2_GET_EVERY_SECOND_BYTE_VERSION,
@@ -420,7 +408,7 @@ static void tfm_core_test_outvec_write(struct test_result_t *ret)
 #ifndef TFM_PSA_API
     in_vec[0].base = &test_case_id;
     in_vec[0].len = sizeof(int32_t);
-    err = tfm_core_test_call(tfm_spm_core_test_sfn_veneer, &args2);
+    err = tfm_sfc_call(ctrl2, in_vec, NULL);
 #else /* TFM_PSA_API */
     err = psa_test_common(SPM_CORE_TEST_OUTVEC_WRITE_SID,
                           SPM_CORE_TEST_OUTVEC_WRITE_VERSION,
@@ -524,13 +512,19 @@ static int32_t tfm_core_test_irq_scenario(
                  {&execution_data_address,
                                   sizeof(struct irq_test_execution_data_t *)} };
     int32_t err;
+#ifndef TFM_PSA_API
+    uint32_t ctrl = 0;
+#endif
 
 #ifdef TFM_PSA_API
     err = psa_test_common(SPM_CORE_IRQ_TEST_1_PREPARE_TEST_SCENARIO_SID,
                           SPM_CORE_IRQ_TEST_1_PREPARE_TEST_SCENARIO_VERSION,
                           in_vec, 2, NULL, 0);
 #else
-    err = tfm_spm_irq_test_1_prepare_test_scenario_veneer(in_vec, 2, NULL, 0);
+    SET_TYPE(ctrl, (uint32_t)SPM_IRQ_TEST_1_PREPARE_TEST_SCENARIO);
+    SET_INLEN(ctrl, 2);
+    SET_OUTLEN(ctrl, 0);
+    err = tfm_sfc_call(ctrl, in_vec, NULL);
 #endif
     if (err != CORE_TEST_ERRNO_SUCCESS) {
         return err;
@@ -541,7 +535,10 @@ static int32_t tfm_core_test_irq_scenario(
                           SPM_CORE_TEST_2_PREPARE_TEST_SCENARIO_VERSION,
                           in_vec, 2, NULL, 0);
 #else
-    err = tfm_spm_core_test_2_prepare_test_scenario_veneer(in_vec, 2, NULL, 0);
+    SET_TYPE(ctrl, (uint32_t)SPM_CORE_TEST_2_PREPARE_TEST_SCENARIO);
+    SET_INLEN(ctrl, 2);
+    SET_OUTLEN(ctrl, 0);
+    err = tfm_sfc_call(ctrl, in_vec, NULL);
 #endif
     if (err != CORE_TEST_ERRNO_SUCCESS) {
         return err;
@@ -557,7 +554,10 @@ static int32_t tfm_core_test_irq_scenario(
                           SPM_CORE_IRQ_TEST_1_EXECUTE_TEST_SCENARIO_VERSION,
                           in_vec, 2, NULL, 0);
 #else
-    err = tfm_spm_irq_test_1_execute_test_scenario_veneer(in_vec, 1, NULL, 0);
+    SET_TYPE(ctrl, (uint32_t)SPM_IRQ_TEST_1_EXECUTE_TEST_SCENARIO);
+    SET_INLEN(ctrl, 1);
+    SET_OUTLEN(ctrl, 0);
+    err = tfm_sfc_call(ctrl, in_vec, NULL);
 #endif
     if (err != CORE_TEST_ERRNO_SUCCESS) {
         return err;
@@ -568,7 +568,10 @@ static int32_t tfm_core_test_irq_scenario(
                           SPM_CORE_TEST_2_EXECUTE_TEST_SCENARIO_VERSION,
                           in_vec, 2, NULL, 0);
 #else
-    err = tfm_spm_core_test_2_execute_test_scenario_veneer(in_vec, 1, NULL, 0);
+    SET_TYPE(ctrl, (uint32_t)SPM_CORE_TEST_2_EXECUTE_TEST_SCENARIO);
+    SET_INLEN(ctrl, 1);
+    SET_OUTLEN(ctrl, 0);
+    err = tfm_sfc_call(ctrl, in_vec, NULL);
 #endif
     if (err != CORE_TEST_ERRNO_SUCCESS) {
         return err;
@@ -630,9 +633,10 @@ static void tfm_core_test_check_init(struct test_result_t *ret)
 {
     int32_t err;
 #ifndef TFM_PSA_API
-    struct tfm_core_test_call_args_t args = {NULL, 0, NULL, 0};
+    uint32_t ctrl = MAKE_CALL_CTRL(0, 0,
+                                   (uint32_t)SPM_CORE_TEST_SFN_INIT_SUCCESS);
 
-    err = tfm_core_test_call(tfm_spm_core_test_sfn_init_success_veneer, &args);
+    err = tfm_sfc_call(ctrl, NULL, NULL);
 #else /* TFM_PSA_API */
     err = psa_test_common(SPM_CORE_TEST_INIT_SUCCESS_SID,
                           SPM_CORE_TEST_INIT_SUCCESS_VERSION,
@@ -671,16 +675,16 @@ static void tfm_core_test_buffer_check(struct test_result_t *ret)
     uint32_t outbuf[16] = {0};
     int32_t result = 1;
     psa_invec in_vec[] = { {inbuf, sizeof(inbuf)} };
-    psa_outvec outvec[] = { {outbuf, sizeof(outbuf)},
-                           {&result, sizeof(int32_t)} };
+    psa_outvec out_vec[] = { {outbuf, sizeof(outbuf)},
+                             {&result, sizeof(int32_t)} };
 #ifndef TFM_PSA_API
-    struct tfm_core_test_call_args_t args = {in_vec, 1, outvec, 2};
+    uint32_t ctrl = MAKE_CALL_CTRL(1, 2, (uint32_t)SPM_CORE_TEST_2_SFN_INVERT);
 
-    res = tfm_core_test_call(tfm_spm_core_test_2_sfn_invert_veneer, &args);
+    res = tfm_sfc_call(ctrl, in_vec, out_vec);
 #else /* TFM_PSA_API */
     res = psa_test_common(SPM_CORE_TEST_2_INVERT_SID,
                           SPM_CORE_TEST_2_INVERT_VERSION,
-                          in_vec, 1, outvec, 2);
+                          in_vec, 1, out_vec, 2);
 #endif /* TFM_PSA_API */
     if (res != CORE_TEST_ERRNO_SUCCESS) {
         TEST_FAIL("Call to secure service should be successful.");
@@ -714,9 +718,9 @@ static void tfm_core_test_ss_to_ss(struct test_result_t *ret)
 #ifndef TFM_PSA_API
     int32_t test_case_id = CORE_TEST_ID_SS_TO_SS;
     psa_invec in_vec[] = { {&test_case_id, sizeof(int32_t)} };
-    struct tfm_core_test_call_args_t args = {in_vec, 1, NULL, 0};
+    uint32_t ctrl = MAKE_CALL_CTRL(1, 0, (uint32_t)SPM_CORE_TEST_SFN);
 
-    err = tfm_core_test_call(tfm_spm_core_test_sfn_veneer, &args);
+    err = tfm_sfc_call(ctrl, in_vec, NULL);
 #else /* TFM_PSA_API */
     err = psa_test_common(SPM_CORE_TEST_SS_TO_SS_SID,
                           SPM_CORE_TEST_SS_TO_SS_VERSION,
@@ -744,9 +748,9 @@ static void tfm_core_test_ss_to_ss_buffer(struct test_result_t *ret)
     psa_invec in_vec[] = { {&test_case_id, sizeof(int32_t)},
                           {inbuf, sizeof(inbuf)},
                           {&len, sizeof(int32_t)} };
-    struct tfm_core_test_call_args_t args = {in_vec, 3, out_vec, 1};
+    uint32_t ctrl = MAKE_CALL_CTRL(3, 1, (uint32_t)SPM_CORE_TEST_SFN);
 
-    res = tfm_core_test_call(tfm_spm_core_test_sfn_veneer, &args);
+    res = tfm_sfc_call(ctrl, in_vec, out_vec);
 #else /* TFM_PSA_API */
     psa_invec in_vec[] = {{inbuf, sizeof(inbuf)},
                           {&len, sizeof(int32_t)} };
@@ -792,9 +796,9 @@ static void tfm_core_test_get_caller_client_id(struct test_result_t *ret)
     int32_t err;
     int32_t test_case_id = CORE_TEST_ID_GET_CALLER_CLIENT_ID;
     psa_invec in_vec[] = { {&test_case_id, sizeof(int32_t)} };
-    struct tfm_core_test_call_args_t args = {in_vec, 1, NULL, 0};
+    uint32_t ctrl = MAKE_CALL_CTRL(1, 0, (uint32_t)SPM_CORE_TEST_SFN);
 
-    err = tfm_core_test_call(tfm_spm_core_test_sfn_veneer, &args);
+    err = tfm_sfc_call(ctrl, in_vec, NULL);
 
     if (err != CORE_TEST_ERRNO_SUCCESS) {
         TEST_FAIL("The internal service call failed.");
@@ -810,9 +814,9 @@ static void tfm_core_test_spm_request(struct test_result_t *ret)
 #ifndef TFM_PSA_API
     int32_t test_case_id = CORE_TEST_ID_SPM_REQUEST;
     psa_invec in_vec[] = { {&test_case_id, sizeof(int32_t)} };
-    struct tfm_core_test_call_args_t args = {in_vec, 1, NULL, 0};
+    uint32_t ctrl = MAKE_CALL_CTRL(1, 0, (uint32_t)SPM_CORE_TEST_SFN);
 
-    err = tfm_core_test_call(tfm_spm_core_test_sfn_veneer, &args);
+    err = tfm_sfc_call(ctrl, in_vec, NULL);
 #else /* TFM_PSA_API */
     err = psa_test_common(SPM_CORE_TEST_SPM_REQUEST_SID,
                           SPM_CORE_TEST_SPM_REQUEST_VERSION,

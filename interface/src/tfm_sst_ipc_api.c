@@ -10,8 +10,6 @@
 #include "tfm_ns_interface.h"
 #include "psa_manifest/sid.h"
 
-#define IOVEC_LEN(x) (uint32_t)(sizeof(x)/sizeof(x[0]))
-
 psa_status_t psa_ps_set(psa_storage_uid_t uid,
                         size_t data_length,
                         const void *p_data,

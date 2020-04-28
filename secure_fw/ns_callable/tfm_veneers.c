@@ -7,8 +7,17 @@
 
 /*********** WARNING: This is an auto-generated file. Do not edit! ***********/
 
+#include "tfm_api.h"
 #include "tfm_secure_api.h"
+#include "tfm_veneers.h"
+#include "psa/error.h"
 #include "secure_fw/spm/spm_partition_defs.h"
+
+struct sfc_veneer_t
+{
+    uint32_t pid;
+    void* sfn;
+};
 
 #ifdef TFM_PARTITION_SECURE_STORAGE
 /******** TFM_SP_STORAGE ********/
@@ -168,21 +177,14 @@ psa_status_t tfm_secure_client_2_call(psa_invec *, size_t, psa_outvec *, size_t)
 #endif /* TFM_MULTI_CORE_TEST */
 
 
-#define TFM_VENEER_FUNCTION(partition_name, sfn_name) \
-    __tfm_secure_gateway_attributes__ \
-    psa_status_t tfm_##sfn_name##_veneer(psa_invec *in_vec, \
-                                         size_t in_len, \
-                                         psa_outvec *out_vec, \
-                                         size_t out_len) \
-    { \
-        bool is_ns = tfm_core_is_ns_client(); \
-      \
-        TFM_CORE_IOVEC_SFN_REQUEST(partition_name, \
-                                   is_ns, \
-                                   (void *) sfn_name, \
-                                   in_vec, in_len, out_vec, out_len); \
-    }
+#define TFM_VENEER_FUNCTION(partition_name, sfn_name)       \
+    {                                                       \
+        .pid = partition_name,                              \
+        .sfn = (void *)sfn_name,                            \
+    },
 
+const struct sfc_veneer_t sfc_veneer_array[] =
+{
 #ifdef TFM_PARTITION_SECURE_STORAGE
 /******** TFM_SP_STORAGE ********/
 TFM_VENEER_FUNCTION(TFM_SP_STORAGE, tfm_sst_set_req)
@@ -340,3 +342,23 @@ TFM_VENEER_FUNCTION(TFM_SP_SECURE_CLIENT_2, tfm_secure_client_2_call)
 /******** TFM_SP_MULTI_CORE_TEST ********/
 #endif /* TFM_MULTI_CORE_TEST */
 
+};
+
+__tfm_secure_gateway_attributes__
+psa_status_t tfm_sfc_call(uint32_t ctrl, psa_invec *in_vec, psa_outvec *out_vec)
+{
+    bool is_ns = tfm_core_is_ns_client();
+    uint32_t func_index = EXTRACT_CTRL_TYPE(ctrl);
+
+    if (func_index >= TFM_SFC_TYPE_INDEX_MAX || func_index < 0) {
+        return PSA_ERROR_INVALID_ARGUMENT;
+    }
+
+    return tfm_core_partition_request(sfc_veneer_array[func_index].pid,
+                                      is_ns,
+                                      sfc_veneer_array[func_index].sfn,
+                                      (uint32_t)in_vec,
+                                      (uint32_t)EXTRACT_CTRL_INLEN(ctrl),
+                                      (uint32_t)out_vec,
+                                      (uint32_t)EXTRACT_CTRL_OUTLEN(ctrl));
+}

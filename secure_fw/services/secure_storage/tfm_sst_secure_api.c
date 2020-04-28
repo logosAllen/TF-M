@@ -5,13 +5,13 @@
  *
  */
 
+#include "tfm_secure_api.h"
 #include "psa/protected_storage.h"
-#include "tfm_veneers.h"
 #ifdef TFM_PSA_API
 #include "psa_manifest/sid.h"
+#else
+#include "tfm_veneers.h"
 #endif
-
-#define IOVEC_LEN(x) (sizeof(x)/sizeof(x[0]))
 
 __attribute__((section("SFN")))
 psa_status_t psa_ps_set(psa_storage_uid_t uid,
@@ -42,8 +42,7 @@ psa_status_t psa_ps_set(psa_storage_uid_t uid,
     psa_close(handle);
 
 #else
-    status = tfm_tfm_sst_set_req_veneer(in_vec, IOVEC_LEN(in_vec),
-                                        NULL, 0);
+    status = API_DISPATCH_NO_OUTVEC(TFM_SST_SET_REQ);
 #endif
 
    /* A parameter with a buffer pointer pointer that has data length longer
@@ -93,8 +92,7 @@ psa_status_t psa_ps_get(psa_storage_uid_t uid,
     psa_close(handle);
 
 #else
-    status = tfm_tfm_sst_get_req_veneer(in_vec, IOVEC_LEN(in_vec),
-                                        out_vec, IOVEC_LEN(out_vec));
+    status = API_DISPATCH(TFM_SST_GET_REQ);
 
 #endif
 
@@ -140,8 +138,7 @@ psa_status_t psa_ps_get_info(psa_storage_uid_t uid,
     psa_close(handle);
 
 #else
-    status = tfm_tfm_sst_get_info_req_veneer(in_vec, IOVEC_LEN(in_vec),
-                                             out_vec, IOVEC_LEN(out_vec));
+    status = API_DISPATCH(TFM_SST_GET_INFO_REQ);
 #endif
 
     if (status == (psa_status_t)TFM_ERROR_INVALID_PARAMETER) {
@@ -174,8 +171,7 @@ psa_status_t psa_ps_remove(psa_storage_uid_t uid)
     psa_close(handle);
 
 #else
-    status = tfm_tfm_sst_remove_req_veneer(in_vec, IOVEC_LEN(in_vec),
-                                           NULL, 0);
+    status = API_DISPATCH_NO_OUTVEC(TFM_SST_REMOVE_REQ);
 
 #endif
 
@@ -236,8 +232,7 @@ uint32_t psa_ps_get_support(void)
 
     psa_close(handle);
 #else
-    (void)tfm_tfm_sst_get_support_req_veneer(NULL, 0,
-                                             out_vec, IOVEC_LEN(out_vec));
+    (void)API_DISPATCH_NO_INVEC(TFM_SST_GET_SUPPORT_REQ);
 #endif
 
     return support_flags;

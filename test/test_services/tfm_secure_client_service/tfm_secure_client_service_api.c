@@ -1,14 +1,14 @@
 /*
- * Copyright (c) 2018-2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
  */
 
+#include "tfm_api.h"
 #include "tfm_secure_client_service_api.h"
 #ifdef TFM_PSA_API
 #include "psa/client.h"
-#include "tfm_api.h"
 #include "psa_manifest/sid.h"
 #else /* TFM_PSA_API */
 #include "tfm_veneers.h"
@@ -33,7 +33,9 @@ int32_t tfm_secure_client_run_tests(void)
         return TFM_ERROR_GENERIC;
     }
 #else
-    tfm_tfm_secure_client_service_sfn_run_tests_veneer(NULL, 0, NULL, 0);
+    uint32_t ctrl = MAKE_CALL_CTRL(0, 0,
+                            (uint32_t)TFM_SECURE_CLIENT_SERVICE_SFN_RUN_TESTS);
+    (void)tfm_sfc_call(ctrl, NULL, NULL);
 #endif
 
     return 0;

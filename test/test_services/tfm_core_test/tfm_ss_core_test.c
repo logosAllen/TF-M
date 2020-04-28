@@ -100,8 +100,8 @@ psa_status_t spm_core_test_sfn_direct_recursion(
     /* Call to the same service again, should be rejected */
     depth += 1;
     new_vec.base = &depth;
-    int32_t ret = tfm_spm_core_test_sfn_direct_recursion_veneer(&new_vec,
-                                                                1, NULL, 0);
+    int32_t ret = tfm_s_sfc_dispatch(SPM_CORE_TEST_SFN_DIRECT_RECURSION,
+                                     &new_vec, 1, NULL, 0);
 
     if (ret == CORE_TEST_ERRNO_SUCCESS) {
         /* This is an unexpected return value */
@@ -173,7 +173,7 @@ static psa_status_t test_ss_to_ss_buffer(uint32_t *in_ptr, uint32_t *out_ptr,
                           SPM_CORE_TEST_2_INVERT_VERSION,
                           in_vec, 1, outvec, 2);
 #else /* defined(TFM_PSA_API) */
-    res = tfm_spm_core_test_2_sfn_invert_veneer(in_vec, 1, outvec, 2);
+    res = tfm_s_sfc_dispatch(SPM_CORE_TEST_2_SFN_INVERT, in_vec, 1, outvec, 2);
 #endif /* defined(TFM_PSA_API) */
 
     if (res != CORE_TEST_ERRNO_SUCCESS) {
@@ -240,8 +240,8 @@ static psa_status_t test_outvec_write(void)
                           SPM_CORE_TEST_2_GET_EVERY_SECOND_BYTE_VERSION,
                           in_vec, 2, out_vec, 2);
 #else /* defined(TFM_PSA_API) */
-    err = tfm_spm_core_test_2_get_every_second_byte_veneer(in_vec, 2,
-                                                           out_vec, 2);
+    err = tfm_s_sfc_dispatch(SPM_CORE_TEST_2_GET_EVERY_SECOND_BYTE,
+                             in_vec, 2, out_vec, 2);
 #endif /* defined(TFM_PSA_API) */
 
     if (err != CORE_TEST_ERRNO_SUCCESS) {
@@ -275,7 +275,7 @@ static psa_status_t test_ss_to_ss(void)
                           SPM_CORE_TEST_2_SLAVE_SERVICE_VERSION,
                           NULL, 0, NULL, 0);
 #else /* defined(TFM_PSA_API) */
-    ret = tfm_spm_core_test_2_slave_service_veneer(NULL, 0, NULL, 0);
+    ret = tfm_s_sfc_dispatch(SPM_CORE_TEST_2_SLAVE_SERVICE, NULL, 0, NULL, 0);
 #endif /* defined(TFM_PSA_API) */
     if (ret == CORE_TEST_ERRNO_SUCCESS_2) {
         return CORE_TEST_ERRNO_SUCCESS;
@@ -294,7 +294,8 @@ static psa_status_t test_get_caller_client_id(void)
 
     caller_client_id_zi = INVALID_NS_CLIENT_ID;
 
-    ret = tfm_spm_core_test_2_check_caller_client_id_veneer(NULL, 0, NULL, 0);
+    ret = tfm_s_sfc_dispatch(SPM_CORE_TEST_2_CHECK_CALLER_CLIENT_ID,
+                             NULL, 0, NULL, 0);
     if (ret != CORE_TEST_ERRNO_SUCCESS) {
         return CORE_TEST_ERRNO_SLAVE_SP_CALL_FAILURE;
     }

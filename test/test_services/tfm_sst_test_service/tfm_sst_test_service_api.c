@@ -1,10 +1,11 @@
 /*
- * Copyright (c) 2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
  */
 
+#include "tfm_api.h"
 #include "tfm_sst_test_service_api.h"
 
 #ifdef TFM_PSA_API
@@ -32,6 +33,8 @@ psa_status_t tfm_sst_test_system_prepare(void)
 
     return status;
 #else
-    return tfm_tfm_sst_test_prepare_veneer(NULL, 0, NULL, 0);
+    uint32_t ctrl = MAKE_CALL_CTRL(0, 0, (uint32_t)TFM_SST_TEST_PREPARE);
+
+    return tfm_sfc_call(ctrl, NULL, NULL);
 #endif
 }

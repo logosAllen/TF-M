@@ -1,29 +1,13 @@
 /*
- * Copyright (c) 2018-2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
  */
 
 #include "psa_audit_api.h"
+#include "tfm_secure_api.h"
 #include "tfm_veneers.h"
-
-#define ARRAY_SIZE(arr) (sizeof(arr)/sizeof(arr[0]))
-
-#define API_DISPATCH(sfn_name)                               \
-    tfm_##sfn_name##_veneer(                                 \
-        in_vec, ARRAY_SIZE(in_vec),                          \
-        out_vec, ARRAY_SIZE(out_vec))
-
-#define API_DISPATCH_NO_INVEC(sfn_name)                      \
-    tfm_##sfn_name##_veneer(                                 \
-        NULL, 0,                                             \
-        out_vec, ARRAY_SIZE(out_vec))
-
-#define API_DISPATCH_NO_OUTVEC(sfn_name)                     \
-    tfm_##sfn_name##_veneer(                                 \
-        in_vec, ARRAY_SIZE(in_vec),                          \
-        NULL, 0)
 
 __attribute__((section("SFN")))
 psa_status_t psa_audit_retrieve_record(const uint32_t record_index,
@@ -42,7 +26,7 @@ psa_status_t psa_audit_retrieve_record(const uint32_t record_index,
         {.base = buffer, .len = buffer_size},
     };
 
-    status = API_DISPATCH(audit_core_retrieve_record);
+    status = API_DISPATCH(AUDIT_CORE_RETRIEVE_RECORD);
 
     *record_size = out_vec[0].len;
 
@@ -58,7 +42,7 @@ psa_status_t psa_audit_get_info(uint32_t *num_records, uint32_t *size)
         {.base = size, .len = sizeof(uint32_t)},
     };
 
-    status = API_DISPATCH_NO_INVEC(audit_core_get_info);
+    status = API_DISPATCH_NO_INVEC(AUDIT_CORE_GET_INFO);
 
     return status;
 }
@@ -75,7 +59,7 @@ psa_status_t psa_audit_get_record_info(const uint32_t record_index,
         {.base = size, .len = sizeof(uint32_t)},
     };
 
-    status = API_DISPATCH(audit_core_get_record_info);
+    status = API_DISPATCH(AUDIT_CORE_GET_RECORD_INFO);
 
     return status;
 }
@@ -91,7 +75,7 @@ psa_status_t psa_audit_delete_record(const uint32_t record_index,
         {.base = token, .len = token_size},
     };
 
-    status = API_DISPATCH_NO_OUTVEC(audit_core_delete_record);
+    status = API_DISPATCH_NO_OUTVEC(AUDIT_CORE_DELETE_RECORD);
 
     return status;
 }
@@ -104,7 +88,7 @@ psa_status_t psa_audit_add_record(const struct psa_audit_record *record)
         {.base = record, .len = sizeof(struct psa_audit_record)},
     };
 
-    status = API_DISPATCH_NO_OUTVEC(audit_core_add_record);
+    status = API_DISPATCH_NO_OUTVEC(AUDIT_CORE_ADD_RECORD);
 
     return status;
 }

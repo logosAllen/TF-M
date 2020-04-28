@@ -6,6 +6,7 @@
  */
 
 #include "tfm_platform_api.h"
+#include "tfm_secure_api.h"
 #include "tfm_veneers.h"
 #ifdef TFM_PSA_API
 #include "psa_manifest/sid.h"
@@ -34,8 +35,9 @@ enum tfm_platform_err_t tfm_platform_system_reset(void)
         return (enum tfm_platform_err_t) status;
     }
 #else /* TFM_PSA_API */
-    return (enum tfm_platform_err_t) tfm_platform_sp_system_reset_veneer(
-                                                              NULL, 0, NULL, 0);
+    return (enum tfm_platform_err_t) tfm_s_sfc_dispatch(
+                                                    PLATFORM_SP_SYSTEM_RESET,
+                                                    NULL, 0, NULL, 0);
 #endif /* TFM_PSA_API */
 }
 
@@ -85,8 +87,9 @@ tfm_platform_ioctl(tfm_platform_ioctl_req_t request,
         return (enum tfm_platform_err_t) status;
     }
 #else /* TFM_PSA_API */
-    return (enum tfm_platform_err_t) tfm_platform_sp_ioctl_veneer(
-                                                in_vec, inlen, output, outlen);
+    return (enum tfm_platform_err_t) tfm_s_sfc_dispatch(PLATFORM_SP_IOCTL,
+                                                        in_vec, inlen,
+                                                        output, outlen);
 #endif /* TFM_PSA_API */
 }
 
@@ -122,8 +125,9 @@ tfm_platform_nv_counter_increment(uint32_t counter_id)
     }
 #else /* TFM_PSA_API */
     return
-        (enum tfm_platform_err_t) tfm_platform_sp_nv_counter_increment_veneer(
-                                              in_vec, 1, (psa_outvec *)NULL, 0);
+        (enum tfm_platform_err_t) tfm_s_sfc_dispatch(
+                                            PLATFORM_SP_NV_COUNTER_INCREMENT,
+                                            in_vec, 1, (psa_outvec *)NULL, 0);
 #endif /* TFM_PSA_API */
 }
 
@@ -163,7 +167,8 @@ tfm_platform_nv_counter_read(uint32_t counter_id,
         return (enum tfm_platform_err_t) status;
     }
 #else /* TFM_PSA_API */
-    return (enum tfm_platform_err_t) tfm_platform_sp_nv_counter_read_veneer(
-                                                        in_vec, 1, out_vec, 1);
+    return (enum tfm_platform_err_t) tfm_s_sfc_dispatch(
+                                                    PLATFORM_SP_NV_COUNTER_READ,
+                                                    in_vec, 1, out_vec, 1);
 #endif /* TFM_PSA_API */
 }

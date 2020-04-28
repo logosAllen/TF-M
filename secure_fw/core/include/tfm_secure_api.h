@@ -19,6 +19,27 @@
 #include "bl2/include/tfm_boot_status.h"
 #include "psa/service.h"
 
+#define IOVEC_LEN(x) (sizeof(x)/sizeof((x)[0]))
+
+#ifndef TFM_PSA_API
+#include "tfm_veneers.h"
+/* used for s API dispatching */
+#define API_DISPATCH(sfn_id)                                \
+    tfm_s_sfc_dispatch(sfn_id,                              \
+        in_vec, IOVEC_LEN(in_vec),                          \
+        out_vec, IOVEC_LEN(out_vec))
+
+#define API_DISPATCH_NO_INVEC(sfn_id)                       \
+    tfm_s_sfc_dispatch(sfn_id,                              \
+        NULL, 0,                                            \
+        out_vec, IOVEC_LEN(out_vec))
+
+#define API_DISPATCH_NO_OUTVEC(sfn_id)                      \
+    tfm_s_sfc_dispatch(sfn_id,                              \
+        in_vec, IOVEC_LEN(in_vec),                          \
+        NULL, 0)
+#endif /* !defined(TFM_PSA_API) */
+
 #ifndef TFM_MULTI_CORE_TOPOLOGY
 /*!
  * \def __tfm_secure_gateway_attributes__
@@ -115,21 +136,25 @@ enum tfm_status_e check_address_range(const void *p, size_t s,
 void tfm_enable_irq(psa_signal_t irq_signal);
 void tfm_disable_irq(psa_signal_t irq_signal);
 
-#ifdef TFM_PSA_API
-/* The following macros are only valid if secure services can be called
- * using veneer functions. This is not the case if IPC messaging is enabled
+#ifndef TFM_PSA_API
+/**
+ * \brief S interface, veneer function dispatcher for secure functions
+ *
+ * \details This function packages the in/out parameters, and implements
+ *          the dispatching mechanism for the desired veneer function,
+ *          to be called with the parameters described from arg0 to arg3.
+ *
+ * \param[in] index         Index of the requested secure functon in table.
+ * \param[in] in_vec        Array of input \ref psa_invec structures.
+ * \param[in] in_len        Number of input \ref psa_invec structures.
+ * \param[in/out] out_vec   Array of output \ref psa_outvec structures.
+ * \param[in] out_len       Number of output \ref psa_outvec structures.
+ *
+ * \return Returns the same return value of the requested secure function
  */
-#define TFM_CORE_IOVEC_SFN_REQUEST(id, fn, a, b, c, d)               \
-        do {                                                         \
-            ERROR_MSG("Invalid TF-M configuration detected");        \
-            tfm_secure_api_error_handler();                          \
-            /* This point never reached */                           \
-            return (int32_t)TFM_ERROR_GENERIC;                       \
-        } while (0)
-#else
-#define TFM_CORE_IOVEC_SFN_REQUEST(id, is_ns, fn, a, b, c, d)        \
-        return tfm_core_partition_request(id, is_ns, fn,             \
-                (int32_t)a, (int32_t)b, (int32_t)c, (int32_t)d)
+psa_status_t tfm_s_sfc_dispatch(enum veneer_func_index_e index,
+                                psa_invec *in_vec, uint32_t in_len,
+                                psa_outvec *out_vec, uint32_t out_len);
 
 int32_t tfm_core_partition_request(uint32_t id, bool is_ns, void *fn,
             int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4);
@@ -163,6 +188,6 @@ bool tfm_core_is_ns_client(void)
     return (cmse_nonsecure_caller() != 0) ? true : false;
 #endif /* Check for GCC compiler version smaller than 7.3.1 */
 }
-#endif
+#endif /* !defined(TFM_PSA_API) */
 
 #endif /* __TFM_SECURE_API_H__ */

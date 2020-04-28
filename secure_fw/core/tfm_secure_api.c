@@ -6,8 +6,14 @@
  */
 
 #include <stdbool.h>
+#include <stdint.h>
 #include "secure_utilities.h"
+#include "tfm_api.h"
 #include "tfm_secure_api.h"
+#include "psa/error.h"
+#ifndef TFM_PSA_API
+#include "tfm_veneers.h"
+#endif
 
 /* This is the "Big Lock" on the secure side, to guarantee single entry
  * to SPE
@@ -42,13 +48,13 @@ enum tfm_status_e check_address_range(const void *p, size_t s,
     }
 }
 
+#ifndef TFM_PSA_API
 void tfm_secure_api_error_handler(void)
 {
     ERROR_MSG("Security violation when calling secure API");
     tfm_core_panic();
 }
 
-#ifndef TFM_PSA_API
 int32_t tfm_core_partition_request(uint32_t id, bool is_ns, void *fn,
             int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4)
 {
@@ -75,4 +81,13 @@ int32_t tfm_core_partition_request(uint32_t id, bool is_ns, void *fn,
     }
     return TFM_ERROR_GENERIC;
 }
-#endif
+
+int32_t tfm_s_sfc_dispatch(enum veneer_func_index_e index,
+                           psa_invec *in_vec, uint32_t in_len,
+                           psa_outvec *out_vec, uint32_t out_len)
+{
+    uint32_t ctrl = MAKE_CALL_CTRL(in_len, out_len, (uint32_t)index);
+
+    return tfm_sfc_call(ctrl, in_vec, out_vec);
+}
+#endif /* !defined(TFM_PSA_API) */

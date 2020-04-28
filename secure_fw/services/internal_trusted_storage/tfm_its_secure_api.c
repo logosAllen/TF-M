@@ -7,6 +7,7 @@
 
 #include "psa/internal_trusted_storage.h"
 #include "tfm_api.h"
+#include "tfm_secure_api.h"
 
 #ifdef TFM_PSA_API
 #include "psa/client.h"
@@ -14,8 +15,6 @@
 #else
 #include "tfm_veneers.h"
 #endif
-
-#define IOVEC_LEN(x) (sizeof(x)/sizeof(x[0]))
 
 __attribute__((section("SFN")))
 psa_status_t psa_its_set(psa_storage_uid_t uid,
@@ -44,7 +43,7 @@ psa_status_t psa_its_set(psa_storage_uid_t uid,
 
     psa_close(handle);
 #else
-    status = tfm_tfm_its_set_req_veneer(in_vec, IOVEC_LEN(in_vec), NULL, 0);
+    status = API_DISPATCH_NO_OUTVEC(TFM_ITS_SET_REQ);
 #endif
 
     /* A parameter with a buffer pointer where its data length is longer than
@@ -96,8 +95,7 @@ psa_status_t psa_its_get(psa_storage_uid_t uid,
 
     psa_close(handle);
 #else
-    status = tfm_tfm_its_get_req_veneer(in_vec, IOVEC_LEN(in_vec),
-                                        out_vec, IOVEC_LEN(out_vec));
+    status = API_DISPATCH(TFM_ITS_GET_REQ);
 #endif
 
     /* A parameter with a buffer pointer where its data length is longer than
@@ -144,8 +142,7 @@ psa_status_t psa_its_get_info(psa_storage_uid_t uid,
 
     psa_close(handle);
 #else
-    status = tfm_tfm_its_get_info_req_veneer(in_vec, IOVEC_LEN(in_vec),
-                                             out_vec, IOVEC_LEN(out_vec));
+    status = API_DISPATCH(TFM_ITS_GET_INFO_REQ);
 #endif
 
     /* A parameter with a null pointer is treated as a secure violation.
@@ -183,7 +180,7 @@ psa_status_t psa_its_remove(psa_storage_uid_t uid)
     psa_close(handle);
 
 #else
-    status = tfm_tfm_its_remove_req_veneer(in_vec, IOVEC_LEN(in_vec), NULL, 0);
+    status = API_DISPATCH_NO_OUTVEC(TFM_ITS_REMOVE_REQ);
 #endif
 
     return status;

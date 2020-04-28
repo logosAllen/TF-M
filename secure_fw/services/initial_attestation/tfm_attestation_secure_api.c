@@ -6,16 +6,14 @@
  */
 
 #include "psa/initial_attestation.h"
-#include "tfm_veneers.h"
 #include "tfm_memory_utils.h"
 #include "tfm_client.h"
 #include "tfm_secure_api.h"
 #ifdef TFM_PSA_API
 #include "psa_manifest/sid.h"
+#else
+#include "tfm_veneers.h"
 #endif
-#include <string.h>
-
-#define IOVEC_LEN(x) (sizeof(x)/sizeof(x[0]))
 
 __attribute__((section("SFN")))
 psa_status_t
@@ -46,8 +44,7 @@ psa_initial_attest_get_token(const uint8_t *auth_challenge,
                       out_vec, IOVEC_LEN(out_vec));
     psa_close(handle);
 #else
-    status = tfm_initial_attest_get_token_veneer(in_vec, IOVEC_LEN(in_vec),
-                                                 out_vec, IOVEC_LEN(out_vec));
+    status = API_DISPATCH(INITIAL_ATTEST_GET_TOKEN);
 #endif
     if (status == PSA_SUCCESS) {
         *token_size = out_vec[0].len;
@@ -83,8 +80,7 @@ psa_initial_attest_get_token_size(size_t challenge_size,
     psa_close(handle);
 #else
 
-    status = tfm_initial_attest_get_token_size_veneer(in_vec, IOVEC_LEN(in_vec),
-                                                   out_vec, IOVEC_LEN(out_vec));
+    status = API_DISPATCH(INITIAL_ATTEST_GET_TOKEN_SIZE);
 #endif
 
     return status;
@@ -119,8 +115,7 @@ tfm_initial_attest_get_public_key(uint8_t         *public_key,
                       out_vec, IOVEC_LEN(out_vec));
     psa_close(handle);
 #else
-    status = tfm_initial_attest_get_public_key_veneer(NULL, 0,
-                                                out_vec, IOVEC_LEN(out_vec));
+    status = API_DISPATCH_NO_INVEC(INITIAL_ATTEST_GET_PUBLIC_KEY);
 #endif
 
     return status;

@@ -1,10 +1,11 @@
 /*
- * Copyright (c) 2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
  */
 
+#include "tfm_api.h"
 #include "tfm_secure_client_2_api.h"
 #include "psa/client.h"
 
@@ -36,12 +37,13 @@ psa_status_t tfm_secure_client_2_call_test(int32_t id, const void *arg,
 
     return status;
 #else
+    uint32_t ctrl = MAKE_CALL_CTRL(2, 0, (uint32_t)TFM_SECURE_CLIENT_2_CALL);
     /* Pack the ID in the invec */
     psa_invec in_vec[] = {
         { .base = &id, .len = sizeof(id) },
         { .base = arg, .len = arg_len },
     };
 
-    return tfm_tfm_secure_client_2_call_veneer(in_vec, 2, NULL, 0);
+    return tfm_sfc_call(ctrl, in_vec, NULL);
 #endif
 }

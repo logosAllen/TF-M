@@ -10,168 +10,179 @@
 #ifndef __TFM_VENEERS_H__
 #define __TFM_VENEERS_H__
 
+#include <limits.h>
 #include "tfm_api.h"
+#include "psa/client.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
+enum veneer_func_index_e {
+    TFM_SFC_TYPE_INDEX_MIN = -1,
 #ifdef TFM_PARTITION_SECURE_STORAGE
 /******** TFM_SP_STORAGE ********/
-psa_status_t tfm_tfm_sst_set_req_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_sst_get_req_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_sst_get_info_req_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_sst_remove_req_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_sst_get_support_req_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
+    TFM_SST_SET_REQ,
+    TFM_SST_GET_REQ,
+    TFM_SST_GET_INFO_REQ,
+    TFM_SST_REMOVE_REQ,
+    TFM_SST_GET_SUPPORT_REQ,
 #endif /* TFM_PARTITION_SECURE_STORAGE */
-
 #ifdef TFM_PARTITION_INTERNAL_TRUSTED_STORAGE
 /******** TFM_SP_ITS ********/
-psa_status_t tfm_tfm_its_set_req_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_its_get_req_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_its_get_info_req_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_its_remove_req_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
+    TFM_ITS_SET_REQ,
+    TFM_ITS_GET_REQ,
+    TFM_ITS_GET_INFO_REQ,
+    TFM_ITS_REMOVE_REQ,
 #endif /* TFM_PARTITION_INTERNAL_TRUSTED_STORAGE */
-
 #ifdef TFM_PARTITION_AUDIT_LOG
 /******** TFM_SP_AUDIT_LOG ********/
-psa_status_t tfm_audit_core_retrieve_record_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_audit_core_add_record_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_audit_core_get_info_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_audit_core_get_record_info_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_audit_core_delete_record_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
+    AUDIT_CORE_RETRIEVE_RECORD,
+    AUDIT_CORE_ADD_RECORD,
+    AUDIT_CORE_GET_INFO,
+    AUDIT_CORE_GET_RECORD_INFO,
+    AUDIT_CORE_DELETE_RECORD,
 #endif /* TFM_PARTITION_AUDIT_LOG */
-
 #ifdef TFM_PARTITION_CRYPTO
 /******** TFM_SP_CRYPTO ********/
-psa_status_t tfm_tfm_crypto_get_key_attributes_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_open_key_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_close_key_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_reset_key_attributes_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_import_key_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_destroy_key_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_export_key_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_export_public_key_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_copy_key_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_hash_compute_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_hash_compare_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_hash_setup_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_hash_update_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_hash_finish_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_hash_verify_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_hash_abort_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_hash_clone_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_mac_compute_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_mac_verify_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_mac_sign_setup_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_mac_verify_setup_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_mac_update_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_mac_sign_finish_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_mac_verify_finish_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_mac_abort_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_cipher_encrypt_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_cipher_decrypt_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_cipher_encrypt_setup_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_cipher_decrypt_setup_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_cipher_generate_iv_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_cipher_set_iv_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_cipher_update_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_cipher_finish_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_cipher_abort_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_aead_encrypt_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_aead_decrypt_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_aead_encrypt_setup_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_aead_decrypt_setup_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_aead_generate_nonce_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_aead_set_nonce_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_aead_set_lengths_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_aead_update_ad_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_aead_update_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_aead_finish_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_aead_verify_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_aead_abort_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_sign_hash_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_verify_hash_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_asymmetric_encrypt_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_asymmetric_decrypt_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_key_derivation_setup_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_key_derivation_get_capacity_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_key_derivation_set_capacity_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_key_derivation_input_bytes_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_key_derivation_input_key_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_key_derivation_key_agreement_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_key_derivation_output_bytes_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_key_derivation_output_key_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_key_derivation_abort_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_raw_key_agreement_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_generate_random_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_tfm_crypto_generate_key_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
+    TFM_CRYPTO_GET_KEY_ATTRIBUTES,
+    TFM_CRYPTO_OPEN_KEY,
+    TFM_CRYPTO_CLOSE_KEY,
+    TFM_CRYPTO_RESET_KEY_ATTRIBUTES,
+    TFM_CRYPTO_IMPORT_KEY,
+    TFM_CRYPTO_DESTROY_KEY,
+    TFM_CRYPTO_EXPORT_KEY,
+    TFM_CRYPTO_EXPORT_PUBLIC_KEY,
+    TFM_CRYPTO_COPY_KEY,
+    TFM_CRYPTO_HASH_COMPUTE,
+    TFM_CRYPTO_HASH_COMPARE,
+    TFM_CRYPTO_HASH_SETUP,
+    TFM_CRYPTO_HASH_UPDATE,
+    TFM_CRYPTO_HASH_FINISH,
+    TFM_CRYPTO_HASH_VERIFY,
+    TFM_CRYPTO_HASH_ABORT,
+    TFM_CRYPTO_HASH_CLONE,
+    TFM_CRYPTO_MAC_COMPUTE,
+    TFM_CRYPTO_MAC_VERIFY,
+    TFM_CRYPTO_MAC_SIGN_SETUP,
+    TFM_CRYPTO_MAC_VERIFY_SETUP,
+    TFM_CRYPTO_MAC_UPDATE,
+    TFM_CRYPTO_MAC_SIGN_FINISH,
+    TFM_CRYPTO_MAC_VERIFY_FINISH,
+    TFM_CRYPTO_MAC_ABORT,
+    TFM_CRYPTO_CIPHER_ENCRYPT,
+    TFM_CRYPTO_CIPHER_DECRYPT,
+    TFM_CRYPTO_CIPHER_ENCRYPT_SETUP,
+    TFM_CRYPTO_CIPHER_DECRYPT_SETUP,
+    TFM_CRYPTO_CIPHER_GENERATE_IV,
+    TFM_CRYPTO_CIPHER_SET_IV,
+    TFM_CRYPTO_CIPHER_UPDATE,
+    TFM_CRYPTO_CIPHER_FINISH,
+    TFM_CRYPTO_CIPHER_ABORT,
+    TFM_CRYPTO_AEAD_ENCRYPT,
+    TFM_CRYPTO_AEAD_DECRYPT,
+    TFM_CRYPTO_AEAD_ENCRYPT_SETUP,
+    TFM_CRYPTO_AEAD_DECRYPT_SETUP,
+    TFM_CRYPTO_AEAD_GENERATE_NONCE,
+    TFM_CRYPTO_AEAD_SET_NONCE,
+    TFM_CRYPTO_AEAD_SET_LENGTHS,
+    TFM_CRYPTO_AEAD_UPDATE_AD,
+    TFM_CRYPTO_AEAD_UPDATE,
+    TFM_CRYPTO_AEAD_FINISH,
+    TFM_CRYPTO_AEAD_VERIFY,
+    TFM_CRYPTO_AEAD_ABORT,
+    TFM_CRYPTO_SIGN_HASH,
+    TFM_CRYPTO_VERIFY_HASH,
+    TFM_CRYPTO_ASYMMETRIC_ENCRYPT,
+    TFM_CRYPTO_ASYMMETRIC_DECRYPT,
+    TFM_CRYPTO_KEY_DERIVATION_SETUP,
+    TFM_CRYPTO_KEY_DERIVATION_GET_CAPACITY,
+    TFM_CRYPTO_KEY_DERIVATION_SET_CAPACITY,
+    TFM_CRYPTO_KEY_DERIVATION_INPUT_BYTES,
+    TFM_CRYPTO_KEY_DERIVATION_INPUT_KEY,
+    TFM_CRYPTO_KEY_DERIVATION_KEY_AGREEMENT,
+    TFM_CRYPTO_KEY_DERIVATION_OUTPUT_BYTES,
+    TFM_CRYPTO_KEY_DERIVATION_OUTPUT_KEY,
+    TFM_CRYPTO_KEY_DERIVATION_ABORT,
+    TFM_CRYPTO_RAW_KEY_AGREEMENT,
+    TFM_CRYPTO_GENERATE_RANDOM,
+    TFM_CRYPTO_GENERATE_KEY,
 #endif /* TFM_PARTITION_CRYPTO */
-
 #ifdef TFM_PARTITION_PLATFORM
 /******** TFM_SP_PLATFORM ********/
-psa_status_t tfm_platform_sp_system_reset_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_platform_sp_ioctl_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_platform_sp_nv_counter_read_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_platform_sp_nv_counter_increment_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
+    PLATFORM_SP_SYSTEM_RESET,
+    PLATFORM_SP_IOCTL,
+    PLATFORM_SP_NV_COUNTER_READ,
+    PLATFORM_SP_NV_COUNTER_INCREMENT,
 #endif /* TFM_PARTITION_PLATFORM */
-
 #ifdef TFM_PARTITION_INITIAL_ATTESTATION
 /******** TFM_SP_INITIAL_ATTESTATION ********/
-psa_status_t tfm_initial_attest_get_token_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_initial_attest_get_token_size_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_initial_attest_get_public_key_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
+    INITIAL_ATTEST_GET_TOKEN,
+    INITIAL_ATTEST_GET_TOKEN_SIZE,
+    INITIAL_ATTEST_GET_PUBLIC_KEY,
 #endif /* TFM_PARTITION_INITIAL_ATTESTATION */
-
 #ifdef TFM_PARTITION_TEST_CORE
 /******** TFM_SP_CORE_TEST ********/
-psa_status_t tfm_spm_core_test_sfn_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_spm_core_test_sfn_init_success_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_spm_core_test_sfn_direct_recursion_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
+    SPM_CORE_TEST_SFN,
+    SPM_CORE_TEST_SFN_INIT_SUCCESS,
+    SPM_CORE_TEST_SFN_DIRECT_RECURSION,
 #endif /* TFM_PARTITION_TEST_CORE */
-
 #ifdef TFM_PARTITION_TEST_CORE
 /******** TFM_SP_CORE_TEST_2 ********/
-psa_status_t tfm_spm_core_test_2_slave_service_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_spm_core_test_2_sfn_invert_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_spm_core_test_2_check_caller_client_id_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_spm_core_test_2_get_every_second_byte_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_spm_core_test_2_prepare_test_scenario_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_spm_core_test_2_execute_test_scenario_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
+    SPM_CORE_TEST_2_SLAVE_SERVICE,
+    SPM_CORE_TEST_2_SFN_INVERT,
+    SPM_CORE_TEST_2_CHECK_CALLER_CLIENT_ID,
+    SPM_CORE_TEST_2_GET_EVERY_SECOND_BYTE,
+    SPM_CORE_TEST_2_PREPARE_TEST_SCENARIO,
+    SPM_CORE_TEST_2_EXECUTE_TEST_SCENARIO,
 #endif /* TFM_PARTITION_TEST_CORE */
-
 #ifdef TFM_PARTITION_TEST_SECURE_SERVICES
 /******** TFM_SP_SECURE_TEST_PARTITION ********/
-psa_status_t tfm_tfm_secure_client_service_sfn_run_tests_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
+    TFM_SECURE_CLIENT_SERVICE_SFN_RUN_TESTS,
 #endif /* TFM_PARTITION_TEST_SECURE_SERVICES */
-
 #ifdef TFM_PARTITION_TEST_CORE_IPC
 /******** TFM_SP_IPC_SERVICE_TEST ********/
 #endif /* TFM_PARTITION_TEST_CORE_IPC */
-
 #ifdef TFM_PARTITION_TEST_CORE_IPC
 /******** TFM_SP_IPC_CLIENT_TEST ********/
 #endif /* TFM_PARTITION_TEST_CORE_IPC */
-
 #ifdef TFM_ENABLE_IRQ_TEST
 /******** TFM_IRQ_TEST_1 ********/
-psa_status_t tfm_spm_irq_test_1_prepare_test_scenario_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
-psa_status_t tfm_spm_irq_test_1_execute_test_scenario_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
+    SPM_IRQ_TEST_1_PREPARE_TEST_SCENARIO,
+    SPM_IRQ_TEST_1_EXECUTE_TEST_SCENARIO,
 #endif /* TFM_ENABLE_IRQ_TEST */
-
 #ifdef TFM_PARTITION_TEST_SST
 /******** TFM_SP_SST_TEST ********/
-psa_status_t tfm_tfm_sst_test_prepare_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
+    TFM_SST_TEST_PREPARE,
 #endif /* TFM_PARTITION_TEST_SST */
-
 #ifdef TFM_PARTITION_TEST_SECURE_SERVICES
 /******** TFM_SP_SECURE_CLIENT_2 ********/
-psa_status_t tfm_tfm_secure_client_2_call_veneer(psa_invec *in_vec, size_t in_len, psa_outvec *out_vec, size_t out_len);
+    TFM_SECURE_CLIENT_2_CALL,
 #endif /* TFM_PARTITION_TEST_SECURE_SERVICES */
-
 #ifdef TFM_MULTI_CORE_TEST
 /******** TFM_SP_MULTI_CORE_TEST ********/
 #endif /* TFM_MULTI_CORE_TEST */
+    TFM_SFC_TYPE_INDEX_MAX
+};
+
+#if (TFM_SFC_TYPE_INDEX_MAX >= INT16_MAX)
+#error "Function index exceeds INT16_MAX."
+#endif
+
+/**
+ * \brief the unified veneer function for secure functions.
+ *
+ * \param[in] ctrl          Packaged control parameters, including a signal to
+ *                          indicate the secure function, number of input
+ *                          \ref psa_invec structures and number of output
+ *                          \ref psa_outvec structures.
+ * \param[in] in_vec        Array of input \ref psa_invec structures.
+ * \param[in/out] out_vec   Array of output \ref psa_outvec structures.
+ *
+ * \return Returns the same return value of the requested veneer function
+ */
+psa_status_t tfm_sfc_call(uint32_t ctrl,
+                          psa_invec *in_vec, psa_outvec *out_vec);
 
 #ifdef __cplusplus
 }

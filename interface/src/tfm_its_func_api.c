@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -7,11 +7,8 @@
 
 #include "psa/internal_trusted_storage.h"
 #include "tfm_api.h"
-
 #include "tfm_ns_interface.h"
 #include "tfm_veneers.h"
-
-#define IOVEC_LEN(x) (sizeof(x)/sizeof(x[0]))
 
 psa_status_t psa_its_set(psa_storage_uid_t uid,
                          size_t data_length,
@@ -26,9 +23,7 @@ psa_status_t psa_its_set(psa_storage_uid_t uid,
         { .base = &create_flags, .len = sizeof(create_flags) }
     };
 
-    status = tfm_ns_interface_dispatch((veneer_fn)tfm_tfm_its_set_req_veneer,
-                                       (uint32_t)in_vec, IOVEC_LEN(in_vec),
-                                       (uint32_t)NULL, 0);
+    status = API_DISPATCH_NO_OUTVEC(TFM_ITS_SET_REQ);
 
     if (status == (psa_status_t)TFM_ERROR_INVALID_PARAMETER) {
         return PSA_ERROR_INVALID_ARGUMENT;
@@ -58,9 +53,7 @@ psa_status_t psa_its_get(psa_storage_uid_t uid,
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
-    status = tfm_ns_interface_dispatch((veneer_fn)tfm_tfm_its_get_req_veneer,
-                                       (uint32_t)in_vec, IOVEC_LEN(in_vec),
-                                       (uint32_t)out_vec, IOVEC_LEN(out_vec));
+    status = API_DISPATCH(TFM_ITS_GET_REQ);
 
     if (status == (psa_status_t)TFM_ERROR_INVALID_PARAMETER) {
         return PSA_ERROR_INVALID_ARGUMENT;
@@ -84,10 +77,7 @@ psa_status_t psa_its_get_info(psa_storage_uid_t uid,
         { .base = p_info, .len = sizeof(*p_info) }
     };
 
-    status = tfm_ns_interface_dispatch(
-                                     (veneer_fn)tfm_tfm_its_get_info_req_veneer,
-                                     (uint32_t)in_vec, IOVEC_LEN(in_vec),
-                                     (uint32_t)out_vec, IOVEC_LEN(out_vec));
+    status = API_DISPATCH(TFM_ITS_GET_INFO_REQ);
 
     if (status == (psa_status_t)TFM_ERROR_INVALID_PARAMETER) {
         return PSA_ERROR_INVALID_ARGUMENT;
@@ -102,7 +92,5 @@ psa_status_t psa_its_remove(psa_storage_uid_t uid)
         { .base = &uid, .len = sizeof(uid) }
     };
 
-    return tfm_ns_interface_dispatch((veneer_fn)tfm_tfm_its_remove_req_veneer,
-                                     (uint32_t)in_vec, IOVEC_LEN(in_vec),
-                                     (uint32_t)NULL, 0);
+    return API_DISPATCH_NO_OUTVEC(TFM_ITS_REMOVE_REQ);
 }
