@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e38e92b5_def8250b",
+        "filename": "platform/ext/otp_provisioning.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-04-28T11:00:43Z",
+      "side": 1,
+      "message": "Can we please use the following format for H1 headers?\n\n#####\nHeader\n#####",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 28
+      },
+      "revId": "edc6492d3e2d16a3faf7af016dfaeb3cb053e13f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44ce0971_15dd5cf6",
+        "filename": "platform/ext/otp_provisioning.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-04-28T11:00:43Z",
+      "side": 1,
+      "message": "Level two headers should be\n*****\nHeader\n*****\n\nShould that be worded as \nProvisioning on Musca H/W variants\n\nOr something similar?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 29
+      },
+      "revId": "edc6492d3e2d16a3faf7af016dfaeb3cb053e13f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6bb120d_885e47dd",
+        "filename": "platform/ext/otp_provisioning.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-04-28T11:00:43Z",
+      "side": 1,
+      "message": "H3 headers should be suffixed with \u003d\n\nProcess\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\nAlso since this will become a drop-down menu item, the title could be more descriptive.\n\nProvisioning Process?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 1
+      },
+      "revId": "edc6492d3e2d16a3faf7af016dfaeb3cb053e13f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b5f37b2_c5c538b1",
+        "filename": "platform/ext/otp_provisioning.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-04-28T11:00:43Z",
+      "side": 1,
+      "message": "Not sure what this is intended to achieve? If we are aiming for an enumerated list this should be the format\n\nhttps://docutils.sourceforge.io/docs/user/rst/quickref.html#enumerated-lists",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 2
+      },
+      "revId": "edc6492d3e2d16a3faf7af016dfaeb3cb053e13f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17ede933_27678ee0",
+        "filename": "platform/ext/otp_provisioning.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-04-28T11:00:43Z",
+      "side": 1,
+      "message": "This will render as 4+1)\n\nare we aiming for a nested list in a list?",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 4
+      },
+      "revId": "edc6492d3e2d16a3faf7af016dfaeb3cb053e13f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
