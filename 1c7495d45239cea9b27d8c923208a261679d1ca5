@@ -22,6 +22,30 @@
       "revId": "1c7495d45239cea9b27d8c923208a261679d1ca5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91815f74_458e1cf0",
+        "filename": "bl2/ext/mcuboot/bootutil/src/loader.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2824,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-04-28T12:31:38Z",
+      "side": 1,
+      "message": "Which check?\n\nActually I think this warning was a false positive. Control flow cannot reach this line when \u0027selected_image_header\u0027 is NULL. It gets value in line 2711 if there is at least one valid image in the memory, otherwise control go to \u0027out\u0027 label in 2819.",
+      "parentUuid": "71083e36_792203a6",
+      "range": {
+        "startLine": 2824,
+        "startChar": 31,
+        "endLine": 2824,
+        "endChar": 42
+      },
+      "revId": "1c7495d45239cea9b27d8c923208a261679d1ca5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
