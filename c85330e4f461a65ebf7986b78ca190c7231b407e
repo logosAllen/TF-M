@@ -52,6 +52,24 @@
       "revId": "c85330e4f461a65ebf7986b78ca190c7231b407e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce207428_c30dd725",
+        "filename": "platform/ext/target/mps2/an521/tfm_platform_system.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-04-28T14:48:26Z",
+      "side": 1,
+      "message": "I believe the alternative design was already merged in another patch, so this one can be abandoned.",
+      "parentUuid": "1c69469a_c26288f0",
+      "revId": "c85330e4f461a65ebf7986b78ca190c7231b407e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
