@@ -34,6 +34,24 @@
       "revId": "c85330e4f461a65ebf7986b78ca190c7231b407e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c69469a_c26288f0",
+        "filename": "platform/ext/target/mps2/an521/tfm_platform_system.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-04-28T02:31:03Z",
+      "side": 1,
+      "message": "Given that this patch has been outstanding for so long, my opinion would be to merge this and and then a follow up patch to rework as per new proposal.",
+      "parentUuid": "2e5363d1_eadde2db",
+      "revId": "c85330e4f461a65ebf7986b78ca190c7231b407e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
