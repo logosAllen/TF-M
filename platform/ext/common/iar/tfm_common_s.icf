@@ -300,7 +300,7 @@ define block TFM_SP_STORAGE_LINKER_DATA with alignment = 32 {
     };
 
 #if defined (TFM_PSA_API)
-define block TFM_SP_STORAGE_LINKER_STACK with alignment = 128, size = 0x600 { };
+define block TFM_SP_STORAGE_LINKER_STACK with alignment = 128, size = 0x800 { };
 #endif
 #endif /* TFM_PARTITION_SECURE_STORAGE */
 
