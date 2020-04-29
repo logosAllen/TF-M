@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c834e71a_b17b821a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-04-29T06:20:53Z",
+      "side": 1,
+      "message": "I think you just want to disable the compiler optimize. So I think here we should use the commit like this:\nBuild: Void compiler optimize for built-in functions",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "531fdc1153bba0b083f90502bac043fb59600013",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
