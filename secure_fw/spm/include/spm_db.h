@@ -41,6 +41,7 @@ struct spm_partition_db_t;
 struct spm_partition_static_data_t {
 #ifdef TFM_PSA_API
     uint32_t psa_framework_version;
+    struct partition_meta_t *metadata;
 #endif /* defined(TFM_PSA_API) */
     uint32_t partition_id;
     uint32_t partition_flags;
