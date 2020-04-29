@@ -39,6 +39,7 @@
 /**************************************************************************/
 /** Declarations of partition init functions */
 /**************************************************************************/
+extern void sprt_main(void);
 extern void tfm_nspm_thread_entry(void);
 
 {% for manifest in manifests %}
@@ -75,6 +76,24 @@ REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LINKER, _STACK$$ZI$$Limit);
 #endif /* {{manifest.attr.conditional}} */
     {% endif %}
 
+{% endfor %}
+/**************************************************************************/
+/** Metadata declarations */
+/**************************************************************************/
+{% for manifest in manifests %}
+    {% if manifest.manifest.heap_size %}
+        {% if manifest.attr.conditional %}
+#ifdef {{manifest.attr.conditional}}
+        {% endif %}
+struct sprt_runtime_t meta_{{manifest.manifest.name}} =
+{
+    .thread_entry = {{manifest.manifest.entry_point}},
+};
+        {% if manifest.attr.conditional %}
+#endif /* {{manifest.attr.conditional}} */
+        {% endif %}
+
+    {% endif %}
 {% endfor %}
 /**************************************************************************/
 /** Dependencies array for Secure Partition */
@@ -143,7 +162,13 @@ const struct spm_partition_static_data_t static_data_list[] =
     {% endif %}
                               ,
         .partition_priority   = TFM_PRIORITY({{manifest.manifest.priority}}),
+    {% if manifest.manifest.heap_size %}
+        .partition_init       = sprt_main,
+        .metadata             = &meta_{{manifest.manifest.name}},
+    {% else %}
         .partition_init       = {{manifest.manifest.entry_point}},
+        .metadata             = NULL,
+    {% endif %}
         .dependencies_num     = {{manifest.manifest.dependencies | length()}},
     {% if manifest.manifest.dependencies %}
         .p_dependencies       = dependencies_{{manifest.manifest.name}},
