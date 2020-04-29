@@ -33,6 +33,7 @@
 #include "tfm_pools.h"
 #include "region_defs.h"
 #include "tfm/tfm_spm_services_api.h"
+#include "hal/tfm_hal_platform.h"
 
 #include "secure_fw/partitions/tfm_service_list.inc"
 
@@ -42,6 +43,14 @@ extern const struct tfm_spm_service_db_t service_db[];
 
 /* Extern SPM variable */
 extern struct spm_partition_db_t g_spm_partition_db;
+
+/* Indicator point to the partition meta */
+static uintptr_t partition_meta_indicator_pos;
+#define SPM_UPDATE_INDICATOR(pmeta) do {                                 \
+    if (partition_meta_indicator_pos) {                                  \
+        *((uintptr_t *)partition_meta_indicator_pos) = (uintptr_t)pmeta; \
+    }                                                                    \
+} while (0)
 
 /* Pools */
 TFM_POOL_DECLARE(conn_handle_pool, sizeof(struct tfm_conn_handle_t),
@@ -662,6 +671,7 @@ uint32_t tfm_spm_init(void)
     struct spm_partition_desc_t *partition;
     struct tfm_core_thread_t *pth, *p_ns_entry_thread = NULL;
     const struct tfm_spm_partition_platform_data_t **platform_data_p;
+    size_t len;
 
     tfm_pool_init(conn_handle_pool,
                   POOL_BUFFER_SIZE(conn_handle_pool),
@@ -752,6 +762,9 @@ uint32_t tfm_spm_init(void)
                           &service[i].list);
     }
 
+    tfm_hal_get_meminfo(TFM_HAL_MEMINFO_TYPE_PARTITION_RUNTIME_META,
+                        &partition_meta_indicator_pos, &len);
+
     /*
      * All threads initialized, start the scheduler.
      *
@@ -770,16 +783,15 @@ uint32_t tfm_spm_init(void)
 
 void tfm_pendsv_do_schedule(struct tfm_arch_ctx_t *p_actx)
 {
-#if TFM_LVL == 2
     struct spm_partition_desc_t *p_next_partition;
     struct spm_partition_runtime_data_t *r_data;
+#if TFM_LVL == 2
     uint32_t is_privileged;
 #endif
     struct tfm_core_thread_t *pth_next = tfm_core_thrd_get_next_thread();
     struct tfm_core_thread_t *pth_curr = tfm_core_thrd_get_curr_thread();
 
     if (pth_next != NULL && pth_curr != pth_next) {
-#if TFM_LVL == 2
         r_data = TFM_GET_CONTAINER_PTR(pth_next,
                                        struct spm_partition_runtime_data_t,
                                        sp_thrd);
@@ -787,6 +799,7 @@ void tfm_pendsv_do_schedule(struct tfm_arch_ctx_t *p_actx)
                                                  struct spm_partition_desc_t,
                                                  runtime_data);
 
+#if TFM_LVL == 2
         if (p_next_partition->static_data->partition_flags &
             SPM_PART_FLAG_PSA_ROT) {
             is_privileged = TFM_PARTITION_PRIVILEGED_MODE;
@@ -798,6 +811,9 @@ void tfm_pendsv_do_schedule(struct tfm_arch_ctx_t *p_actx)
 #endif
 
         tfm_core_thrd_switch_context(p_actx, pth_curr, pth_next);
+        if (p_next_partition->static_data->metadata) {
+            SPM_UPDATE_INDICATOR(p_next_partition->static_data->metadata);
+        }
     }
 
     /*
