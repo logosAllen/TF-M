@@ -39,6 +39,7 @@
 /**************************************************************************/
 /** Declarations of partition init functions */
 /**************************************************************************/
+extern void sprt_main(void);
 extern void tfm_nspm_thread_entry(void);
 
 {% for manifest in manifests %}
@@ -46,6 +47,9 @@ extern void tfm_nspm_thread_entry(void);
 #ifdef {{manifest.attr.conditional}}
     {% endif %}
 extern void {{manifest.manifest.entry_point}}(void);
+    {% if manifest.manifest.heap_size %}
+extern struct sprt_runtime_t meta_{{manifest.manifest.name}};
+    {% endif %}
     {% if manifest.attr.conditional %}
 #endif /* {{manifest.attr.conditional}} */
     {% endif %}
@@ -143,7 +147,13 @@ const struct spm_partition_static_data_t static_data_list[] =
     {% endif %}
                               ,
         .partition_priority   = TFM_PRIORITY({{manifest.manifest.priority}}),
+    {% if manifest.manifest.heap_size %}
+        .partition_init       = sprt_main,
+        .metadata             = &meta_{{manifest.manifest.name}},
+    {% else %}
         .partition_init       = {{manifest.manifest.entry_point}},
+        .metadata             = NULL,
+    {% endif %}
         .dependencies_num     = {{manifest.manifest.dependencies | length()}},
     {% if manifest.manifest.dependencies %}
         .p_dependencies       = dependencies_{{manifest.manifest.name}},
