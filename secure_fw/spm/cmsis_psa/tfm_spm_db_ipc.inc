@@ -78,6 +78,7 @@
 /**************************************************************************/
 /** Declarations of partition init functions */
 /**************************************************************************/
+extern void sprt_main(void);
 extern void tfm_nspm_thread_entry(void);
 
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
@@ -342,6 +343,9 @@ REGION_DECLARE(Image$$, TFM_SP_MULTI_CORE_TEST_LINKER, _STACK$$ZI$$Limit);
 #endif /* TFM_MULTI_CORE_TEST */
 
 /**************************************************************************/
+/** Metadata declarations */
+/**************************************************************************/
+/**************************************************************************/
 /** Dependencies array for Secure Partition */
 /**************************************************************************/
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
@@ -458,6 +462,7 @@ const struct partition_static_t static_data_list[] =
                               ,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = tfm_ps_req_mngr_init,
+        .p_metadata           = NULL,
         .dependencies_num     = 6,
         .p_dependencies       = dependencies_TFM_SP_PS,
     },
@@ -472,6 +477,7 @@ const struct partition_static_t static_data_list[] =
                               ,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = tfm_its_req_mngr_init,
+        .p_metadata           = NULL,
         .dependencies_num     = 0,
         .p_dependencies       = NULL,
     },
@@ -486,6 +492,7 @@ const struct partition_static_t static_data_list[] =
                               ,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = audit_core_init,
+        .p_metadata           = NULL,
         .dependencies_num     = 0,
         .p_dependencies       = NULL,
     },
@@ -500,6 +507,7 @@ const struct partition_static_t static_data_list[] =
                               ,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = tfm_crypto_init,
+        .p_metadata           = NULL,
         .dependencies_num     = 4,
         .p_dependencies       = dependencies_TFM_SP_CRYPTO,
     },
@@ -514,6 +522,7 @@ const struct partition_static_t static_data_list[] =
                               ,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = platform_sp_init,
+        .p_metadata           = NULL,
         .dependencies_num     = 0,
         .p_dependencies       = NULL,
     },
@@ -528,6 +537,7 @@ const struct partition_static_t static_data_list[] =
                               ,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = attest_partition_init,
+        .p_metadata           = NULL,
         .dependencies_num     = 1,
         .p_dependencies       = dependencies_TFM_SP_INITIAL_ATTESTATION,
     },
@@ -542,6 +552,7 @@ const struct partition_static_t static_data_list[] =
                               ,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = core_test_init,
+        .p_metadata           = NULL,
         .dependencies_num     = 3,
         .p_dependencies       = dependencies_TFM_SP_CORE_TEST,
     },
@@ -556,6 +567,7 @@ const struct partition_static_t static_data_list[] =
                               ,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = core_test_2_init,
+        .p_metadata           = NULL,
         .dependencies_num     = 0,
         .p_dependencies       = NULL,
     },
@@ -570,6 +582,7 @@ const struct partition_static_t static_data_list[] =
                               ,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = tfm_secure_client_service_init,
+        .p_metadata           = NULL,
         .dependencies_num     = 17,
         .p_dependencies       = dependencies_TFM_SP_SECURE_TEST_PARTITION,
     },
@@ -584,6 +597,7 @@ const struct partition_static_t static_data_list[] =
                               ,
         .partition_priority   = TFM_PRIORITY(HIGH),
         .partition_init       = ipc_service_test_main,
+        .p_metadata           = NULL,
         .dependencies_num     = 0,
         .p_dependencies       = NULL,
     },
@@ -598,6 +612,7 @@ const struct partition_static_t static_data_list[] =
                               ,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = ipc_client_test_main,
+        .p_metadata           = NULL,
         .dependencies_num     = 4,
         .p_dependencies       = dependencies_TFM_SP_IPC_CLIENT_TEST,
     },
@@ -612,6 +627,7 @@ const struct partition_static_t static_data_list[] =
                               ,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = tfm_irq_test_1_init,
+        .p_metadata           = NULL,
         .dependencies_num     = 0,
         .p_dependencies       = NULL,
     },
@@ -626,6 +642,7 @@ const struct partition_static_t static_data_list[] =
                               ,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = tfm_ps_test_init,
+        .p_metadata           = NULL,
         .dependencies_num     = 3,
         .p_dependencies       = dependencies_TFM_SP_PS_TEST,
     },
@@ -640,6 +657,7 @@ const struct partition_static_t static_data_list[] =
                               ,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = tfm_secure_client_2_init,
+        .p_metadata           = NULL,
         .dependencies_num     = 2,
         .p_dependencies       = dependencies_TFM_SP_SECURE_CLIENT_2,
     },
@@ -654,6 +672,7 @@ const struct partition_static_t static_data_list[] =
                               ,
         .partition_priority   = TFM_PRIORITY(NORMAL),
         .partition_init       = multi_core_test_main,
+        .p_metadata           = NULL,
         .dependencies_num     = 0,
         .p_dependencies       = NULL,
     },

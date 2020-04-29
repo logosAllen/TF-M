@@ -82,10 +82,9 @@ struct partition_static_t {
     sp_entry_point partition_init;
     uintptr_t stack_base;
     size_t stack_size;
-    uintptr_t heap_base;
-    size_t heap_size;
     uint32_t dependencies_num;
     uint32_t *p_dependencies;
+    void *p_metadata;
 };
 
 /**
@@ -97,7 +96,6 @@ struct partition_t {
     const struct partition_static_t *static_data;
     void *p_platform;
     void *p_interrupts;
-    void *p_metadata;
     /** A list of platform_data pointers */
     const struct tfm_spm_partition_platform_data_t **platform_data_list;
     const struct tfm_spm_partition_memory_data_t *memory_data;

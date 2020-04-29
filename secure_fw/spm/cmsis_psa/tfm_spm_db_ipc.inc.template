@@ -38,6 +38,7 @@
 /**************************************************************************/
 /** Declarations of partition init functions */
 /**************************************************************************/
+extern void sprt_main(void);
 extern void tfm_nspm_thread_entry(void);
 
 {% for manifest in manifests %}
@@ -70,10 +71,34 @@ REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LINKER, _DATA$$ZI$$Base);
 REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LINKER, _DATA$$ZI$$Limit);
 REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LINKER, _STACK$$ZI$$Base);
 REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LINKER, _STACK$$ZI$$Limit);
+    {% if manifest.manifest.heap_size %}
+REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LINKER, _HEAP$$ZI$$Base);
+REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LINKER, _HEAP$$ZI$$Limit);
+    {% endif %}
     {% if manifest.attr.conditional %}
 #endif /* {{manifest.attr.conditional}} */
     {% endif %}
 
+{% endfor %}
+/**************************************************************************/
+/** Metadata declarations */
+/**************************************************************************/
+{% for manifest in manifests %}
+    {% if manifest.manifest.heap_size %}
+        {% if manifest.attr.conditional %}
+#ifdef {{manifest.attr.conditional}}
+        {% endif %}
+struct partition_meta_t meta_{{manifest.manifest.name}} =
+{
+    .thread_entry = {{manifest.manifest.entry_point}},
+    .heap_sa      = PART_REGION_ADDR({{manifest.manifest.name}}_LINKER, _HEAP$$ZI$$Base),
+    .heap_sz      = {{manifest.manifest.heap_size}},
+};
+        {% if manifest.attr.conditional %}
+#endif /* {{manifest.attr.conditional}} */
+        {% endif %}
+
+    {% endif %}
 {% endfor %}
 /**************************************************************************/
 /** Dependencies array for Secure Partition */
@@ -142,7 +167,13 @@ const struct partition_static_t static_data_list[] =
     {% endif %}
                               ,
         .partition_priority   = TFM_PRIORITY({{manifest.manifest.priority}}),
+    {% if manifest.manifest.heap_size %}
+        .partition_init       = sprt_main,
+        .p_metadata           = &meta_{{manifest.manifest.name}},
+    {% else %}
         .partition_init       = {{manifest.manifest.entry_point}},
+        .p_metadata           = NULL,
+    {% endif %}
         .dependencies_num     = {{manifest.manifest.dependencies | length()}},
     {% if manifest.manifest.dependencies %}
         .p_dependencies       = dependencies_{{manifest.manifest.name}},
