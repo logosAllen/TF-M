@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81424143_e33fcf20",
+        "filename": "docs/user_guides/services/tfm_platform_integration_guide.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-04-30T15:34:41Z",
+      "side": 1,
+      "message": "type needs updating, ditto next function",
+      "range": {
+        "startLine": 88,
+        "startChar": 38,
+        "endLine": 88,
+        "endChar": 59
+      },
+      "revId": "36cdf2e87cd2b4892f4de10468ca91cc14ec9cbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "830bdc5e_e3dba2bc",
+        "filename": "secure_fw/services/platform/platform_sp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-04-30T15:34:41Z",
+      "side": 1,
+      "message": "static const",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 5
+      },
+      "revId": "36cdf2e87cd2b4892f4de10468ca91cc14ec9cbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6b8f15e_04137830",
+        "filename": "secure_fw/services/platform/platform_sp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-04-30T15:34:41Z",
+      "side": 1,
+      "message": "To avoid the situation where a change to the enum in tfm_plat_nv_counters.h silently breaks the map, you can initialise the array with explicit indexes\n\n{\n    [PLAT_NV_COUNTER_0] \u003d TFM_SP_STORAGE,\n    [PLAT_NV_COUNTER_1] \u003d TFM_SP_STORAGE,\n    [PLAT_NV_COUNTER_2] \u003d TFM_SP_STORAGE,\n}",
+      "revId": "36cdf2e87cd2b4892f4de10468ca91cc14ec9cbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c525889_5576eb0b",
+        "filename": "secure_fw/services/platform/platform_sp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-04-30T15:34:41Z",
+      "side": 1,
+      "message": "enum tfm_nv_counter_t",
+      "range": {
+        "startLine": 45,
+        "startChar": 55,
+        "endLine": 45,
+        "endChar": 63
+      },
+      "revId": "36cdf2e87cd2b4892f4de10468ca91cc14ec9cbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c81460ca_5c9344bc",
+        "filename": "secure_fw/services/platform/platform_sp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-04-30T15:34:41Z",
+      "side": 1,
+      "message": "req_id",
+      "range": {
+        "startLine": 60,
+        "startChar": 21,
+        "endLine": 60,
+        "endChar": 57
+      },
+      "revId": "36cdf2e87cd2b4892f4de10468ca91cc14ec9cbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1d7fdd1_f423b6a2",
+        "filename": "secure_fw/services/platform/platform_sp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-04-30T15:34:41Z",
+      "side": 1,
+      "message": "too many newline",
+      "revId": "36cdf2e87cd2b4892f4de10468ca91cc14ec9cbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e914f0d6_d7f3b2f7",
+        "filename": "secure_fw/services/platform/platform_sp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-04-30T15:34:41Z",
+      "side": 1,
+      "message": "double space",
+      "range": {
+        "startLine": 349,
+        "startChar": 9,
+        "endLine": 349,
+        "endChar": 11
+      },
+      "revId": "36cdf2e87cd2b4892f4de10468ca91cc14ec9cbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc00f0e8_bf4fef1f",
+        "filename": "secure_fw/services/platform/platform_sp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-04-30T15:34:41Z",
+      "side": 1,
+      "message": "shouldn\u0027t return from init function in IPC model, use psa_panic() instead",
+      "range": {
+        "startLine": 351,
+        "startChar": 8,
+        "endLine": 351,
+        "endChar": 45
+      },
+      "revId": "36cdf2e87cd2b4892f4de10468ca91cc14ec9cbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
