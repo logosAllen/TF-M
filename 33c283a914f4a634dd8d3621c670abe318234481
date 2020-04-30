@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dcbf673e_b84d6a99",
+        "filename": "docs/user_guides/tfm_build_instruction.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000061
+      },
+      "writtenOn": "2020-04-30T07:23:27Z",
+      "side": 1,
+      "message": "TFM can simply run storage tests, let the psa test suite take care the differentiate between ITS, PS and storage. I\u0027ll suggest to remove ITS and PS option, and just have storage option.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 28
+      },
+      "revId": "33c283a914f4a634dd8d3621c670abe318234481",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
