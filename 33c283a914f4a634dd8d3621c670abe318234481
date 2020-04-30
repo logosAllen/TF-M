@@ -22,6 +22,30 @@
       "revId": "33c283a914f4a634dd8d3621c670abe318234481",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1edd440b_56592a12",
+        "filename": "docs/user_guides/tfm_build_instruction.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000335
+      },
+      "writtenOn": "2020-04-30T09:37:19Z",
+      "side": 1,
+      "message": "The legacy options are kept intact.\n-DSTORAGE is for those platform where both ITS and PS are available and make user hassle free in terms of running twice.",
+      "parentUuid": "dcbf673e_b84d6a99",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 28
+      },
+      "revId": "33c283a914f4a634dd8d3621c670abe318234481",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
