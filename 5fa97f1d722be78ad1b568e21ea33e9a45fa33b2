@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59672011_e9bc6323",
+        "filename": "secure_fw/services/platform/platform_sp.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-05-01T10:57:04Z",
+      "side": 1,
+      "message": "Just a heads up.. using explicit indexes for this fixed size array may break the code\nif the tfm_nv_counter_t enum is changed (although it wont\u0027t be silent). I wouldn\u0027t\nexplicitly specify its size. Adding a new counter ID to the map would be more convenient\nand as you said: \"..A gap in the platform counter sequence is assigned a zero( invalid ) partition id\".\nWhat do you think?",
+      "range": {
+        "startLine": 20,
+        "startChar": 36,
+        "endLine": 20,
+        "endChar": 55
+      },
+      "revId": "5fa97f1d722be78ad1b568e21ea33e9a45fa33b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
