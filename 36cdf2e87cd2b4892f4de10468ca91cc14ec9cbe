@@ -202,6 +202,30 @@
     },
     {
       "key": {
+        "uuid": "dba17b99_9bcaf459",
+        "filename": "secure_fw/services/platform/platform_sp.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-05-01T15:16:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6398d2d4_fcd79cd9",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 25
+      },
+      "revId": "36cdf2e87cd2b4892f4de10468ca91cc14ec9cbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "830bdc5e_e3dba2bc",
         "filename": "secure_fw/services/platform/platform_sp.c",
         "patchSetId": 8
