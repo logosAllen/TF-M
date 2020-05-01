@@ -8,6 +8,7 @@ User Guides
 
     *
     services/index
+    tf_fuzz/index
 
 --------------
 
