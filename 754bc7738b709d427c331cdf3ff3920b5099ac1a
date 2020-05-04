@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9da6443f_2fbd28e4",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/spm_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-05-04T06:24:35Z",
+      "side": 1,
+      "message": "Needs \n\n    #include \"region.h\"",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 14
+      },
+      "revId": "754bc7738b709d427c331cdf3ff3920b5099ac1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
