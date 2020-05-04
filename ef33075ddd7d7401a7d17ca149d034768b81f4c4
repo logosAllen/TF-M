@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2042b18_970b24a0",
+        "filename": "platform/ext/target/cypress/psoc64/partition/region_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-05-04T12:55:45Z",
+      "side": 1,
+      "message": "might remove brackets (), not used anywhere else",
+      "range": {
+        "startLine": 41,
+        "startChar": 32,
+        "endLine": 41,
+        "endChar": 43
+      },
+      "revId": "ef33075ddd7d7401a7d17ca149d034768b81f4c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
