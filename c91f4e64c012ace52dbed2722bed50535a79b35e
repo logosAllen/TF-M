@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86383805_2af92abb",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-05-05T12:15:36Z",
+      "side": 1,
+      "message": "you could remove",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 6
+      },
+      "revId": "c91f4e64c012ace52dbed2722bed50535a79b35e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77f8b608_3a673950",
+        "filename": "platform/ext/common/template/tfm_initial_attestation_key_material.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-05-05T12:15:36Z",
+      "side": 1,
+      "message": "key?",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 10
+      },
+      "revId": "c91f4e64c012ace52dbed2722bed50535a79b35e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd825061_ba6d25e9",
+        "filename": "platform/include/tfm_plat_crypto_keys.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-05-05T12:15:36Z",
+      "side": 1,
+      "message": "I still vote for common HAL API in both case. I\u0027m happy to add an item to attestation backlog to sort out this later.",
+      "range": {
+        "startLine": 103,
+        "startChar": 20,
+        "endLine": 103,
+        "endChar": 46
+      },
+      "revId": "c91f4e64c012ace52dbed2722bed50535a79b35e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c056497d_60757603",
+        "filename": "secure_fw/services/initial_attestation/CMakeLists.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-05-05T12:15:36Z",
+      "side": 1,
+      "message": "Later might better to rename: attest_asymmetric_key.c",
+      "range": {
+        "startLine": 50,
+        "startChar": 54,
+        "endLine": 50,
+        "endChar": 71
+      },
+      "revId": "c91f4e64c012ace52dbed2722bed50535a79b35e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d24fb88_042f1db3",
+        "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-05-05T12:15:36Z",
+      "side": 1,
+      "message": "overwritten",
+      "range": {
+        "startLine": 52,
+        "startChar": 55,
+        "endLine": 52,
+        "endChar": 65
+      },
+      "revId": "c91f4e64c012ace52dbed2722bed50535a79b35e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ac64789_221dacc1",
+        "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-05-05T12:15:36Z",
+      "side": 1,
+      "message": "/* some comment\n * more comment\n */",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 6
+      },
+      "revId": "c91f4e64c012ace52dbed2722bed50535a79b35e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a5803db_a6b59e0c",
+        "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-05-05T12:15:36Z",
+      "side": 1,
+      "message": "insert new line between these",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 34
+      },
+      "revId": "c91f4e64c012ace52dbed2722bed50535a79b35e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a948b9af_485e8e1f",
+        "filename": "secure_fw/services/initial_attestation/attestation_key.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-05-05T12:15:36Z",
+      "side": 1,
+      "message": "would be good to use the same function as in case of asymmetric attestation. \n\nI think better to rename and reuse\nattest_get_initial_attestation_private_key_handle --\u003e attest_get_initial_attestation_signing_key_handle",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 31
+      },
+      "revId": "c91f4e64c012ace52dbed2722bed50535a79b35e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
