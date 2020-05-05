@@ -40,6 +40,7 @@ Trusted Firmware-M Documentation
     :hidden:
 
     tools/iat-verifier/*
+    tools/irq_test/*
 
 .. include:: docs/readme.rst
 
