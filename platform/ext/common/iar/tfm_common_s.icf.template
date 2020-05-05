@@ -36,7 +36,15 @@ define block TFM_UNPRIV_CODE with alignment = 32 {
        ro section .rodata object tfm_*_secure_api.o,
        ro object *6M_tl*.a,
        ro object *7M_tl*.a,
-       ro object *libtfmsprt.a
+       ro object *libtfmsprt.a,
+       ro object *psa_client.*,              /* NXP */
+       ro section .rodata object *psa_client.*,
+       ro object *psa_service.*,             /* NXP */
+       ro section .rodata object *psa_service.*,
+       ro object *psa_lifecycle.*,           /* NXP */
+       ro section .rodata object *psa_lifecycle.*,
+       ro object *tfm_log_raw.*,             /* NXP */
+       ro section .rodata object *tfm_log_raw.*
        };
 
     /**** PSA RoT RO part (CODE + RODATA) start here */
