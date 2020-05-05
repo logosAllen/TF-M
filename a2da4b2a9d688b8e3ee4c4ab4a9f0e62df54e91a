@@ -1,0 +1,222 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e54e5564_b031fd55",
+        "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-05-05T12:15:28Z",
+      "side": 1,
+      "message": "Please add doxygen document.",
+      "revId": "a2da4b2a9d688b8e3ee4c4ab4a9f0e62df54e91a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70d6dee0_61181efe",
+        "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-05-05T12:15:28Z",
+      "side": 1,
+      "message": "Please add doxygen document.",
+      "revId": "a2da4b2a9d688b8e3ee4c4ab4a9f0e62df54e91a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f837337b_e58b9ba3",
+        "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-05-05T12:15:28Z",
+      "side": 1,
+      "message": "I suggest to has only a single parameter per line. Makes reading easier and also comparison if changing. \n\nstatic psa_status_t symmetric_iak_hash(const uint8_t *iak_buf,\n                                       size_t         iak_len,\n                                       uint8_t       *hash_buf,\n                                       size_t         hash_size,\n                                       size_t        *hash_len)",
+      "range": {
+        "startLine": 40,
+        "startChar": 39,
+        "endLine": 42,
+        "endChar": 56
+      },
+      "revId": "a2da4b2a9d688b8e3ee4c4ab4a9f0e62df54e91a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afe83678_e4bc40df",
+        "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-05-05T12:15:28Z",
+      "side": 1,
+      "message": "insert empty  line",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 18
+      },
+      "revId": "a2da4b2a9d688b8e3ee4c4ab4a9f0e62df54e91a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2f6daa5_12aaa524",
+        "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-05-05T12:15:28Z",
+      "side": 1,
+      "message": "please use doxygen tags:\n\\note\n\nDocument function parameters.",
+      "range": {
+        "startLine": 68,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 16
+      },
+      "revId": "a2da4b2a9d688b8e3ee4c4ab4a9f0e62df54e91a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e26993f0_f019afac",
+        "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-05-05T12:15:28Z",
+      "side": 1,
+      "message": "same comment as in line 224.",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 10
+      },
+      "revId": "a2da4b2a9d688b8e3ee4c4ab4a9f0e62df54e91a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e089a80e_5f6019d8",
+        "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-05-05T12:15:28Z",
+      "side": 1,
+      "message": "I suggest to call it just attest_get_instance_id().  Then we can have the implementation for asymmetric key use case as well in the attestation_key.c",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 32
+      },
+      "revId": "a2da4b2a9d688b8e3ee4c4ab4a9f0e62df54e91a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be11a725_4d34995d",
+        "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-05-05T12:15:28Z",
+      "side": 1,
+      "message": "you could remove",
+      "range": {
+        "startLine": 210,
+        "startChar": 3,
+        "endLine": 210,
+        "endChar": 6
+      },
+      "revId": "a2da4b2a9d688b8e3ee4c4ab4a9f0e62df54e91a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "736de1cb_9ec58a0d",
+        "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-05-05T12:15:28Z",
+      "side": 1,
+      "message": "avoid using memcpy directly:\n- use SPRTL version: tfm_sprt_c_memcpy\n- call tfm_memcpy",
+      "range": {
+        "startLine": 224,
+        "startChar": 4,
+        "endLine": 224,
+        "endChar": 10
+      },
+      "revId": "a2da4b2a9d688b8e3ee4c4ab4a9f0e62df54e91a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5858a2a_d9cced2a",
+        "filename": "secure_fw/services/initial_attestation/attestation_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-05-05T12:15:28Z",
+      "side": 1,
+      "message": "I prefer unified implementation for both case. Will file a ticket to backlog.",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 606,
+        "endChar": 28
+      },
+      "revId": "a2da4b2a9d688b8e3ee4c4ab4a9f0e62df54e91a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
