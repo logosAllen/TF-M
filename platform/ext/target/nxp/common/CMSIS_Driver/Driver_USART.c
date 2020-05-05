@@ -123,9 +123,7 @@ int32_t ARM_USARTx_Send(USART_Type *base, const uint8_t *data, size_t length)
 
 int32_t ARM_USARTx_Receive(USART_Type *base, uint8_t *data, size_t length)
 {
-    status_t status;
-
-    status = USART_ReadBlocking(base, data, length);
+    (void) USART_ReadBlocking(base, data, length);
 
     return ARM_DRIVER_OK;
 }
@@ -183,12 +181,12 @@ static int32_t ARM_USART0_Transfer(const void *data_out, void *data_in,
 
 static uint32_t ARM_USART0_GetTxCount(void)
 {
-    return ARM_DRIVER_ERROR_UNSUPPORTED;
+    return (uint32_t) ARM_DRIVER_ERROR_UNSUPPORTED;
 }
 
 static uint32_t ARM_USART0_GetRxCount(void)
 {
-    return ARM_DRIVER_ERROR_UNSUPPORTED;
+    return (uint32_t) ARM_DRIVER_ERROR_UNSUPPORTED;
 }
 
 static int32_t ARM_USART0_Control(uint32_t control, uint32_t arg)
