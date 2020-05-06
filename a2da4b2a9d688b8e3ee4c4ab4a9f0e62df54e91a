@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3cebdc69_892f4a2d",
+        "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-06T06:21:37Z",
+      "side": 1,
+      "message": "I don\u0027t think it is necessary to add a doxygen for a static function. IMO, the function name and parameters are self-explanatory.",
+      "parentUuid": "e54e5564_b031fd55",
+      "revId": "a2da4b2a9d688b8e3ee4c4ab4a9f0e62df54e91a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "70d6dee0_61181efe",
         "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
         "patchSetId": 3
@@ -59,6 +77,30 @@
     },
     {
       "key": {
+        "uuid": "a30d8032_1daa4330",
+        "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-06T06:21:37Z",
+      "side": 1,
+      "message": "Thx. Will adjust it.",
+      "parentUuid": "f837337b_e58b9ba3",
+      "range": {
+        "startLine": 40,
+        "startChar": 39,
+        "endLine": 42,
+        "endChar": 56
+      },
+      "revId": "a2da4b2a9d688b8e3ee4c4ab4a9f0e62df54e91a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "afe83678_e4bc40df",
         "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
         "patchSetId": 3
@@ -79,6 +121,30 @@
       "revId": "a2da4b2a9d688b8e3ee4c4ab4a9f0e62df54e91a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ec38df1_6619074d",
+        "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-06T06:21:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "afe83678_e4bc40df",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 18
+      },
+      "revId": "a2da4b2a9d688b8e3ee4c4ab4a9f0e62df54e91a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +171,30 @@
     },
     {
       "key": {
+        "uuid": "ee5072cd_2e8d8272",
+        "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-06T06:21:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b2f6daa5_12aaa524",
+      "range": {
+        "startLine": 68,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 16
+      },
+      "revId": "a2da4b2a9d688b8e3ee4c4ab4a9f0e62df54e91a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e26993f0_f019afac",
         "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
         "patchSetId": 3
@@ -128,6 +218,30 @@
     },
     {
       "key": {
+        "uuid": "6b35049e_875e143b",
+        "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-06T06:21:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e26993f0_f019afac",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 10
+      },
+      "revId": "a2da4b2a9d688b8e3ee4c4ab4a9f0e62df54e91a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e089a80e_5f6019d8",
         "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
         "patchSetId": 3
@@ -139,6 +253,30 @@
       "writtenOn": "2020-05-05T12:15:28Z",
       "side": 1,
       "message": "I suggest to call it just attest_get_instance_id().  Then we can have the implementation for asymmetric key use case as well in the attestation_key.c",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 32
+      },
+      "revId": "a2da4b2a9d688b8e3ee4c4ab4a9f0e62df54e91a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe178d4f_059b2f8c",
+        "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-06T06:21:37Z",
+      "side": 1,
+      "message": "Reasonable. Will update it. Thx",
+      "parentUuid": "e089a80e_5f6019d8",
       "range": {
         "startLine": 203,
         "startChar": 0,
@@ -194,6 +332,30 @@
       "revId": "a2da4b2a9d688b8e3ee4c4ab4a9f0e62df54e91a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e6e0659_dce3cd64",
+        "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-06T06:21:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "736de1cb_9ec58a0d",
+      "range": {
+        "startLine": 224,
+        "startChar": 4,
+        "endLine": 224,
+        "endChar": 10
+      },
+      "revId": "a2da4b2a9d688b8e3ee4c4ab4a9f0e62df54e91a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
