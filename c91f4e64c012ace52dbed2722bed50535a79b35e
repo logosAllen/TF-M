@@ -260,6 +260,29 @@
     },
     {
       "key": {
+        "uuid": "6e9f0798_229f7542",
+        "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-05-06T07:54:41Z",
+      "side": 1,
+      "message": "should not be these removed, because currently only T_COSE_ALGORITHM_HMAC256 is supported?",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 73,
+        "endChar": 53
+      },
+      "revId": "c91f4e64c012ace52dbed2722bed50535a79b35e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3a5803db_a6b59e0c",
         "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
         "patchSetId": 3
