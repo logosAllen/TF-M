@@ -46,6 +46,30 @@
       "revId": "ef33075ddd7d7401a7d17ca149d034768b81f4c4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e487ed3a_ca19f2f3",
+        "filename": "platform/ext/target/cypress/psoc64/partition/region_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-05-06T16:16:08Z",
+      "side": 1,
+      "message": "You\u0027re mis-understanding why brackets are often important in a macro definition.\n\nBrackets here will never make any difference - they\u0027re just noise.\n\nIt\u0027s important to use brackets when a macro definition contains any kind of operator [e.g. #define FOO (5 + 5)] or when it takes a parameter [e.g. #define BAR(X) ((X) + 7)] because without the brackets, the code could be wrong when the macro is expanded [e.g. int x \u003d 3 * FOO; and int y \u003d BAR(3 * 2);].\n\nThere\u0027s no case where the macro expansion of a plain number would need brackets.",
+      "parentUuid": "490fdb59_4437096a",
+      "range": {
+        "startLine": 41,
+        "startChar": 32,
+        "endLine": 41,
+        "endChar": 43
+      },
+      "revId": "ef33075ddd7d7401a7d17ca149d034768b81f4c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
