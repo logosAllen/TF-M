@@ -105,6 +105,24 @@
     },
     {
       "key": {
+        "uuid": "8f40b0a1_ff5d49d9",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_misc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-05-07T06:20:07Z",
+      "side": 1,
+      "message": "BOOTY_MAX_ALIGN is used later in this file as:\n---\n    uint8_t buf[BOOT_MAX_ALIGN];\n---\nThis requires enabling VLA (Variable Length Array), and wastes space for the two variables, which from the naming appears to be macros anyway.",
+      "parentUuid": "9b302dc2_f8b54f1f",
+      "revId": "a556d34daf0d93d20fb0adc12beb0ba411f892ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "072c0319_9eb60402",
         "filename": "bl2/ext/mcuboot/flash_map.c",
         "patchSetId": 1
@@ -163,6 +181,30 @@
     },
     {
       "key": {
+        "uuid": "006638b1_4df61b0f",
+        "filename": "bl2/ext/mcuboot/flash_map.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-05-07T06:20:07Z",
+      "side": 1,
+      "message": "The CMSIS-RTOS API defines an osStatus enum, which defines osErrorValue, which I think would be close in semantics to EINVAL.\n\nThe IAR \u003cerrno.h\u003e only defines the following errors:\n---\n  #define EDOM    33\n  #define ERANGE  34\n  #define EFPOS   35\n  #define EILSEQ  36\n---\nI notice that ARMCLANG defines EINVAL\u003d5 while gcc defines it as 22.\n\nThis should really be replaced with something else.",
+      "parentUuid": "c046afdd_2e28da3a",
+      "range": {
+        "startLine": 22,
+        "startChar": 15,
+        "endLine": 22,
+        "endChar": 17
+      },
+      "revId": "a556d34daf0d93d20fb0adc12beb0ba411f892ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42e1d159_426c241e",
         "filename": "bl2/ext/mcuboot/include/bl2_util.h",
         "patchSetId": 1
@@ -174,6 +216,24 @@
       "writtenOn": "2019-04-30T11:44:07Z",
       "side": 1,
       "message": "Can you please add a comment why disabling the compile time assert is needed?\nDoes IAR have another compile time assert implementation which could be used?",
+      "revId": "a556d34daf0d93d20fb0adc12beb0ba411f892ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6802c78a_51fe84f6",
+        "filename": "bl2/ext/mcuboot/include/bl2_util.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-05-07T06:20:07Z",
+      "side": 1,
+      "message": "The IS_ARRAY() macro uses __typeof__ and __builtin_types_compatible_p, which is non-standard C and is not implemented in our tool.\n\nAs this appears to only be used to catch programming errors, it does not seem to be important to have it work for every tool chain, it would suffice to have it trigger for any tool chain during testing.\n\nIf someone has an alternative, standards compliant solution I\u0027m all ears.",
+      "parentUuid": "42e1d159_426c241e",
       "revId": "a556d34daf0d93d20fb0adc12beb0ba411f892ca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
@@ -340,6 +400,30 @@
       "writtenOn": "2019-04-30T11:44:07Z",
       "side": 1,
       "message": "Why is this needed? This document: http://infocenter.arm.com/help/topic/com.arm.doc.ecm0359818/ECM0359818_armv8m_security_extensions_reqs_on_dev_tools_1_0.pdf defines the return value as void *.",
+      "range": {
+        "startLine": 991,
+        "startChar": 15,
+        "endLine": 991,
+        "endChar": 23
+      },
+      "revId": "a556d34daf0d93d20fb0adc12beb0ba411f892ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8103cae9_73618301",
+        "filename": "secure_fw/core/tfm_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-05-07T06:20:07Z",
+      "side": 1,
+      "message": "This appears to be a problem where we declare cmse_check_address_range as:\n---\nvoid const * cmse_check_address_range(void const * p, size_t size, int flags);\n---\nAs this does not follow the arm spec we will fix this for the next release.\n\nHowever, the TF-M code that triggered the problem looks questionable and I think the code could easily be fixed to avoid this problem.\n\nChanging this to:\n---\n    /* Check if partition access to address would fail */\n    if (cmse_check_address_range((void *)ptr, size, flags) \u003d\u003d NULL) {\n        svc_args[0] \u003d TFM_ERROR_INVALID_PARAMETER;\n        return;\n    }\n\n    /* Get regions associated with address */\n    cmse_address_info_t addr_info \u003d cmse_TT((void *)ptr);\n---\nand removing the rangeptr variable fixes this issue and works with our current definition.",
+      "parentUuid": "27bf4408_4c416d7c",
       "range": {
         "startLine": 991,
         "startChar": 15,
@@ -526,6 +610,24 @@
     },
     {
       "key": {
+        "uuid": "209cc0ea_164f70cd",
+        "filename": "secure_fw/services/secure_storage/sst_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-05-07T06:20:07Z",
+      "side": 1,
+      "message": "It does not change the semantics, it just changes the behavior so that the array size becomes either -1 or 1, originally it was -1 or 0, and zero sized arrays are non-standard C, not accepted by our tools, so both outcomes caused compilation errors.\n\nA similar working construction is already available in bl2_util.h",
+      "parentUuid": "3d19b80d_aed4ed6e",
+      "revId": "a556d34daf0d93d20fb0adc12beb0ba411f892ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a3195f63_655bf796",
         "filename": "test/framework/non_secure_suites.c",
         "patchSetId": 1
@@ -537,6 +639,24 @@
       "writtenOn": "2019-04-30T11:44:07Z",
       "side": 1,
       "message": "Why does IAR need an extra entry?",
+      "revId": "a556d34daf0d93d20fb0adc12beb0ba411f892ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb8994a3_81aff23b",
+        "filename": "test/framework/non_secure_suites.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-05-07T06:20:07Z",
+      "side": 1,
+      "message": "Empty arrays are not standard C and the IAR compiler does not accept this.\nOut of the box this array will be empty at compile time thus the addition of a dummy entry.",
+      "parentUuid": "a3195f63_655bf796",
       "revId": "a556d34daf0d93d20fb0adc12beb0ba411f892ca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
