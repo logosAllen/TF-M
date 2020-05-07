@@ -46,6 +46,30 @@
       "revId": "81fb08cd66c1037a5e6c57e46ad5946bfc8a0d0e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38c47743_3bdb7a00",
+        "filename": "platform/ext/common/uart_stdout.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-05-07T06:18:04Z",
+      "side": 0,
+      "message": "Ok, didn\u0027t know that this seemingly unused variable was references elsewhere.\nAdded the lines back, with conditional.",
+      "parentUuid": "a2371696_1a938693",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 14
+      },
+      "revId": "81fb08cd66c1037a5e6c57e46ad5946bfc8a0d0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }

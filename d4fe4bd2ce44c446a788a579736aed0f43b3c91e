@@ -93,6 +93,30 @@
       "revId": "d4fe4bd2ce44c446a788a579736aed0f43b3c91e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e3abb50_1a99c58d",
+        "filename": "test/framework/non_secure_suites.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-05-07T06:18:04Z",
+      "side": 1,
+      "message": "Yes, this is correct.\nWithout this a standard build causes this array to be zero sized, which is non-standard and our tool does not allow this.",
+      "parentUuid": "1a739ea0_12d5746e",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 16
+      },
+      "revId": "d4fe4bd2ce44c446a788a579736aed0f43b3c91e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }

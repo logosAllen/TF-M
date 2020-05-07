@@ -22,6 +22,30 @@
       "revId": "09892842e69b49984c9e64ad2a8b02f9b050338b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c259988b_b1462db6",
+        "filename": "bl2/ext/mcuboot/bootutil/src/bootutil_misc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-05-07T06:18:04Z",
+      "side": 1,
+      "message": "For some reason neither my armclang or IAR builds had any visible issues for loader.c, which is why I didn\u0027t catch this.\nEnabling vla (Variable Length Arrays) with IAR, which is off by default, fixes this issue so I have reverted my change to this file.",
+      "parentUuid": "682648ac_e454fd24",
+      "range": {
+        "startLine": 44,
+        "startChar": 8,
+        "endLine": 44,
+        "endChar": 22
+      },
+      "revId": "09892842e69b49984c9e64ad2a8b02f9b050338b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
