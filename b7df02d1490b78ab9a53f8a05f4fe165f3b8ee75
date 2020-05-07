@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a8915b8d_a4118123",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-07T09:13:53Z",
+      "side": 1,
+      "message": "Yep, It is redundant if the explicit link dependency is added. It is to mitigate the concern that the linking order is still incorrect.\n\nIt is still reasonable enough to keep the order correct since we still mostly depend on this linking order right now, unless we really decide put lots of effort to go through and specify the dependencies.\nAs the added note suggests, if it is difficult to satisfy the link dependency, for example, some tricks are required (such as adding a library twice), it is recommended to explicitly specify the link dependency inside the dedicated module.",
+      "parentUuid": "32f66dcb_91d659f9",
+      "revId": "b7df02d1490b78ab9a53f8a05f4fe165f3b8ee75",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f86bcd90_adf7e77b",
         "filename": "secure_fw/services/crypto/CMakeLists.inc",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2020-05-07T08:44:29Z",
       "side": 1,
       "message": "Seems we dont have new line for other conditions. can be removed?",
+      "revId": "b7df02d1490b78ab9a53f8a05f4fe165f3b8ee75",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bda49086_f885d7d6",
+        "filename": "secure_fw/services/crypto/CMakeLists.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-07T09:13:53Z",
+      "side": 1,
+      "message": "I intended to separate the Crypto key setting from others, sinhe configuration of Crypto key module is different from others after ITS check is added.\n\nActually, I\u0027d prefer to separate those configuration checks one by one if I have a chance :). It will be much more clear and readable.",
+      "parentUuid": "f86bcd90_adf7e77b",
       "revId": "b7df02d1490b78ab9a53f8a05f4fe165f3b8ee75",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
