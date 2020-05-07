@@ -52,6 +52,24 @@
       "revId": "a28d759650213be090682b6a9d8c57887e8f01a5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "899a4497_f359dfa8",
+        "filename": "app/main_ns.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-07T09:16:29Z",
+      "side": 1,
+      "message": "It is more like platform specific behavior, especially in NS side.\nWe can discuss it later. Let Thomas get this done firstly :)",
+      "parentUuid": "badcc252_46bcb8f5",
+      "revId": "a28d759650213be090682b6a9d8c57887e8f01a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
