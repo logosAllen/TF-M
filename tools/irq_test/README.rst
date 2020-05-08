@@ -268,8 +268,21 @@ For each step, the following activities are executed:
 Each object can have a description field to add comments.
 
 **********************
-How to call the script
+How to run the example
 **********************
+
+Before running the example, the breakpoints.json needs to be generated from the
+TF-M source tree:
+
+.. code:: shell
+    $ cd tools/irq_test/
+    $ python3 tools/generate_breakpoints.py ../.. example/breakpoints.json
+
+The example also require the regression test suite being present in the TF-M
+binary, so either ``ConfigRegressionIPC.cmake`` or ``ConfigRegression.cmake``
+have to be used to compile TF-M. Also ``-DCMAKE_BUILD_TYPE=Debug`` config option
+have to be used in the cmake generation command, to be sure that the debug
+information is generated in the axf files.
 
 Arm Developement Studio
 =======================
@@ -278,7 +291,7 @@ The script can be called directly from the debugger's command window:
 
 .. code:: shell
 
-    source irq_test.py -q irqs.json -b breakpoints_gen.json -t test_01.json
+    source irq_test.py -q example/irqs_AN521.json -b example/breakpoints.json -t example/testcase.json
 
 GDB
 ===
@@ -309,12 +322,11 @@ A typical execution of the script in GDB would look like the following:
 
 .. code::
 
-    (gdb) target remote localhost: 3333
-    (gdb) add-symbol-file /path/to/binaries/tfm_s.axf 0x1A020400
-    (gdb) add-symbol-file /path/to/binaries/tfm_ns.axf 0x0A070400
-    (gdb) add-symbol-file /path/to/binaries/mcuboot.axf 0x1A000000
+    (gdb) target remote localhost: 2331
+    (gdb) add-symbol-file /path/to/binaries/tfm_s.axf 0x10000000
+    (gdb) add-symbol-file /path/to/binaries/tfm_ns.axf 0x00040000
     (gdb) source /path/to/script/irq_test.py
-    (gdb) test_irq -q /path/to/data/irqs.json -b /path/to/data/breakpoints.json -t /path/to/data/test_03.json
+    (gdb) test_irq -q example/irqs_LPC55S69.json -b example/breakpoints.json -t example/testcase.json
 
 .. note::
     ``add-symbol-file`` command is used above as other commands like ``file``
