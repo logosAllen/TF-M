@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9b2dfbb_9e96a211",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-08T08:56:43Z",
+      "side": 1,
+      "message": "Would you mind to change the commit message? This would lead reader to recall the previous behaviours.\n\nJust say:\nThe objects in TFM_UNPRIV_DATA was designed for sharing data between partitions while it is unnecessary now. Remove the objects in it and update the section usage in following up patches.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "c1acbc7111767a1e3c520445fce9bf7538ad673e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
