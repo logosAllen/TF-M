@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "f05ead3f_a46fe449",
+        "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-05-08T13:43:00Z",
+      "side": 1,
+      "message": "Tend to agree in case of a simple function like this. On the other hand we have this rule in the coding guideline:\n\"Document all the private functions in the source file only\"",
+      "parentUuid": "3cebdc69_892f4a2d",
+      "revId": "a2da4b2a9d688b8e3ee4c4ab4a9f0e62df54e91a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "70d6dee0_61181efe",
         "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
         "patchSetId": 3
