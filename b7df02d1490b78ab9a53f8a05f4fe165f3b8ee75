@@ -92,6 +92,30 @@
       "revId": "b7df02d1490b78ab9a53f8a05f4fe165f3b8ee75",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c1b2e02_539c954b",
+        "filename": "secure_fw/services/crypto/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-08T02:35:43Z",
+      "side": 1,
+      "message": "Ah yes. Thx a lot.",
+      "parentUuid": "43295008_80f38fdc",
+      "range": {
+        "startLine": 135,
+        "startChar": 34,
+        "endLine": 135,
+        "endChar": 62
+      },
+      "revId": "b7df02d1490b78ab9a53f8a05f4fe165f3b8ee75",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
