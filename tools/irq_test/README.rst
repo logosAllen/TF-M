@@ -271,8 +271,15 @@ For each step, the following activities are executed:
 Each object can have a description field to add comments.
 
 **********************
-How to call the script
+How to run the example
 **********************
+
+Before running the example, the breakpoints.json needs to be generated from the
+TF-M source tree:
+
+.. code:: shell
+    $ cd tools/irq_test/
+    $ python3 tools/generate_breakpoints.py ../.. example/breakpoints.json
 
 Arm Developement Studio
 =======================
@@ -281,7 +288,7 @@ The script can be called directly from the debugger's command window:
 
 .. code:: shell
 
-    source irq_test.py -q irqs.json -b breakpoints_gen.json -s test_01.json
+    source irq_test.py -q irqs_AN521.json -b breakpoints_gen.json -s testcase.json
 
 GDB
 ===
@@ -312,12 +319,11 @@ A typical execution of the script in GDB would look like the following:
 
 .. code::
 
-    (gdb) target remote localhost: 3333
-    (gdb) add-symbol-file /path/to/binaries/tfm_s.axf 0x1A020400
-    (gdb) add-symbol-file /path/to/binaries/tfm_ns.axf 0x0A070400
-    (gdb) add-symbol-file /path/to/binaries/mcuboot.axf 0x1A000000
+    (gdb) target remote localhost: 2331
+    (gdb) add-symbol-file /path/to/binaries/tfm_s.axf 0x10000000
+    (gdb) add-symbol-file /path/to/binaries/tfm_ns.axf 0x00040000
     (gdb) source /path/to/script/irq_test.py
-    (gdb) test_irq -q /path/to/data/irqs.json -b /path/to/data/breakpoints.json -s /path/to/data/test_03.json
+    (gdb) test_irq -q irqs_LPC55S69.json -b breakpoints_gen.json -s testcase.json
 
 **********************
 Implementation details
