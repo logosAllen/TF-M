@@ -425,10 +425,13 @@ static int_fast16_t check_simple_claims(
         if(TOKEN_TEST_VALUE_CLIENT_ID != INT32_MAX &&
            simple_claims->client_id != TOKEN_TEST_VALUE_CLIENT_ID) {
             /* Check the value range */
-            if(((__ARM_FEATURE_CMSE == 3U) &&
+#ifdef __ARM_FEATURE_CMSE
+            if(((__ARM_FEATURE_CMSE == 3U) && /* Secure caller */
                                         (simple_claims->client_id < 1)) ||
-               ((__ARM_FEATURE_CMSE != 3U) &&
-                                        (simple_claims->client_id > -1))) {
+               ((__ARM_FEATURE_CMSE != 3U) && /* Non-secure caller */
+                                        (simple_claims->client_id > -1)))
+#endif
+           if(simple_claims->client_id > -1) { /* Non ARMv8-M non-secure */
                 return_value = -63;
                 goto Done;
             }
