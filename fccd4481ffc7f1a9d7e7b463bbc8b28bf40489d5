@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4406aa5a_fc31ea1e",
+        "filename": "secure_fw/core/arch/include/tfm_arch.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-11T04:43:45Z",
+      "side": 1,
+      "message": "If this function is only called in the arch folder, we can think about another way. As ken said in the before, we can move tfm_arch_init() to every arch file for there are different implementation between different architecture.\nSo that we do not need this function to declare in the header file.",
+      "range": {
+        "startLine": 139,
+        "startChar": 5,
+        "endLine": 139,
+        "endChar": 35
+      },
+      "revId": "fccd4481ffc7f1a9d7e7b463bbc8b28bf40489d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
