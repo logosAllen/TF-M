@@ -10,6 +10,11 @@
 
 #include "tfm_mailbox.h"
 
+/* A handle to a mailbox message in use */
+typedef int32_t    mailbox_msg_handle_t;
+
+#define MAILBOX_MSG_NULL_HANDLE          ((mailbox_msg_handle_t)0)
+
 /* A single slot structure in SPE mailbox queue */
 struct secure_mailbox_slot_t {
     struct mailbox_msg_t msg;
