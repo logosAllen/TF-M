@@ -82,8 +82,9 @@ if (${TFM_PSA_API})
     if (TFM_MULTI_CORE_TOPOLOGY)
         target_sources(psa_api_ns PRIVATE
             src/tfm_ns_mailbox.c
-            src/tfm_multi_core_api.c
+            src/tfm_multi_core_ns_api.c
             src/tfm_multi_core_psa_ns_api.c
+            src/tfm_ns_mailbox_rtos_api.c
         )
     else()
         target_sources(psa_api_ns PRIVATE
