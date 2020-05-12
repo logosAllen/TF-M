@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "0fa73cec_789a685e",
+        "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-12T05:29:38Z",
+      "side": 1,
+      "message": "Sorry I didn\u0027t notice this before. But I\u0027d argue that it violates common coding convention and Doxygen default setting.\n\nBy default, Doxygen won\u0027t parse static functions unless EXTRACT_STATIC is specially selected. In our TF-M Doxygen output document, static functions are not shown even if Doxygen comments are added.\n\nStatic functions usually are not included in documentation. Otherwise the whole documents should be updated frequently since static functions are updated frequently. It is even worse if documents are out of date, compared with no document.\nIt is also unreadable if putting comments before every static function.\n\nAFAIK, Ken is proposing to remove this rule.",
+      "parentUuid": "f05ead3f_a46fe449",
+      "revId": "a2da4b2a9d688b8e3ee4c4ab4a9f0e62df54e91a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "70d6dee0_61181efe",
         "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
         "patchSetId": 3
