@@ -2,6 +2,69 @@
   "comments": [
     {
       "key": {
+        "uuid": "3fea136e_f79f31b7",
+        "filename": "docs/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-13T08:22:02Z",
+      "side": 1,
+      "message": "What about folder \"tools\"?\nIt also contains 3rd party tool. Besides, some tools inside it may be moved to other repo later.",
+      "revId": "0d5671dd4909fd3b8a446a3d8a3cb2931c60920d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03c7c07b_cf101233",
+        "filename": "docs/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-13T08:22:02Z",
+      "side": 1,
+      "message": "platforms support",
+      "range": {
+        "startLine": 31,
+        "startChar": 45,
+        "endLine": 31,
+        "endChar": 53
+      },
+      "revId": "0d5671dd4909fd3b8a446a3d8a3cb2931c60920d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9927bfb6_6fac822c",
+        "filename": "docs/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-13T08:22:02Z",
+      "side": 1,
+      "message": "\"Those files may have different licenses.\"\nSome platform library may even contain other licenses, other than Apache or BSD.",
+      "range": {
+        "startLine": 32,
+        "startChar": 24,
+        "endLine": 32,
+        "endChar": 48
+      },
+      "revId": "0d5671dd4909fd3b8a446a3d8a3cb2931c60920d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8e3afcec_518a079f",
         "filename": "docs/readme.rst",
         "patchSetId": 1
@@ -36,6 +99,30 @@
       "writtenOn": "2020-05-13T08:13:12Z",
       "side": 1,
       "message": "Would still call it PSA. PSA-FF-M is mainly for the SPM and services provides other PSA defined APIs.",
+      "range": {
+        "startLine": 52,
+        "startChar": 60,
+        "endLine": 52,
+        "endChar": 68
+      },
+      "revId": "0d5671dd4909fd3b8a446a3d8a3cb2931c60920d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfc1a51f_1a57b527",
+        "filename": "docs/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-13T08:22:02Z",
+      "side": 1,
+      "message": "Agree. TF-M also follows a lot of other PSA documents.",
+      "parentUuid": "b23d7605_e76b956b",
       "range": {
         "startLine": 52,
         "startChar": 60,
