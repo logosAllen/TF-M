@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "717a686d_8d334e14",
+        "filename": "docs/design_documents/tfm_profile_small.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2020-05-13T14:21:56Z",
+      "side": 1,
+      "message": "(another David coming in :) )\nAs David H said, it originates from Profile 1. So, to me, it\u0027s like \"Profile-Small\" or \"Profile:Small\". But it might be not a big problem at the moment.",
+      "parentUuid": "690cb1da_d458a551",
+      "revId": "6b67815a8d5be49ddfb78e845a41c19b57c6dfa5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d64b00c4_c91712b0",
         "filename": "docs/design_documents/tfm_profile_small.rst",
         "patchSetId": 4
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "In current TF-M implementation, a mutex is used in PSA API interface in NS to prevent multiple secure contexts. Please check section `Single secure context` below. According to my own understanding of Library model implementation, Library model does run in thread mode in secure world.\n\nIMO, the actual implementation and optimization of Library model, is actually out of scope of Profile Small definition.",
       "parentUuid": "d64b00c4_c91712b0",
+      "revId": "6b67815a8d5be49ddfb78e845a41c19b57c6dfa5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c217679_1e97386e",
+        "filename": "docs/design_documents/tfm_profile_small.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2020-05-13T14:21:56Z",
+      "side": 1,
+      "message": "I think the ns thread -\u003e s thread call proposal from David B makes sense. Also, David H\u0027s comment is correct that it\u0027s out of the Profile Small scope.\nBut I will take the note and push this efficient design later on.",
+      "parentUuid": "013a7df4_6d92f100",
       "revId": "6b67815a8d5be49ddfb78e845a41c19b57c6dfa5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
