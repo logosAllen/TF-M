@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dab0fa9c_155cf25f",
+        "filename": "interface/include/psa/crypto_extra.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-05-13T06:22:59Z",
+      "side": 1,
+      "message": "In mbedcrypto PSA cryptography APIs, it seems that the DSA key type is not supported. If this is correct, then I think we should not add the DSA key type related definitions in TF-M.",
+      "revId": "77b851f894b4ad1b6519b41f6636b98ffc65cfe5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
