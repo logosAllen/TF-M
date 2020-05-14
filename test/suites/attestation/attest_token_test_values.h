@@ -2,7 +2,7 @@
  * attest_token_test_values.h
  *
  * Copyright (c) 2019, Laurence Lundblade.
- * Copyright (c) 2019, Arm Limited.
+ * Copyright (c) 2019-2020, Arm Limited.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -110,6 +110,8 @@
 /* A 32 byte mostly random value. Binary.
  *    platform/ext/common/template/attest_hal.c
  */
+#define TOKEN_TEST_VALUE_BOOT_SEED NULL_Q_USEFUL_BUF_C
+/*
 #define TOKEN_TEST_VALUE_BOOT_SEED \
     (struct q_useful_buf_c) {\
         (uint8_t[]){ \
@@ -120,6 +122,7 @@
         },\
         32\
     }
+*/
 #define TOKEN_TEST_REQUIRE_BOOT_SEED true /* Mandatory claim */
 
 /* A text string in EAN 13 format
