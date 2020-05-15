@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "87a446d9_c514b9c9",
+        "filename": "secure_fw/services/crypto/tfm_mbedcrypto_alt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-15T03:38:55Z",
+      "side": 1,
+      "message": "Adding checks of other cipher modes can be very helpful. But IMOO, developers should already disable other cipher modes when AES_XXX_ALT is selected.\nIt definitely can help developers detect mbed-crypto configuration error with AES_DECRYPT_ALT selected, if adding all the cipher modes in directives. But it may not be the purpose of this directive. The developers should check the mbed-crypto configurations by themselves.",
+      "parentUuid": "3a39d54d_b1ec22d3",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 62
+      },
+      "revId": "3abbf09fe1a90175cbc5e2f17f68b677b17526b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cd2e1b67_dfb9bf3e",
         "filename": "secure_fw/services/crypto/tfm_mbedcrypto_alt.c",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2020-05-14T16:35:51Z",
       "side": 1,
       "message": "better to return an error, such as MBEDTLS_ERR_AES_FEATURE_UNAVAILABLE, to be sure that this function is not used",
+      "range": {
+        "startLine": 38,
+        "startChar": 11,
+        "endLine": 38,
+        "endChar": 12
+      },
+      "revId": "3abbf09fe1a90175cbc5e2f17f68b677b17526b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2d78002_96d1a92b",
+        "filename": "secure_fw/services/crypto/tfm_mbedcrypto_alt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-15T03:38:55Z",
+      "side": 1,
+      "message": "Indeed. Thx for pointing it out.",
+      "parentUuid": "cd2e1b67_dfb9bf3e",
       "range": {
         "startLine": 38,
         "startChar": 11,
@@ -68,6 +116,30 @@
       "revId": "3abbf09fe1a90175cbc5e2f17f68b677b17526b4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25108dab_9a4c50be",
+        "filename": "secure_fw/services/crypto/tfm_mbedcrypto_alt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-15T03:38:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8764b438_d944ac88",
+      "range": {
+        "startLine": 56,
+        "startChar": 11,
+        "endLine": 56,
+        "endChar": 12
+      },
+      "revId": "3abbf09fe1a90175cbc5e2f17f68b677b17526b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
