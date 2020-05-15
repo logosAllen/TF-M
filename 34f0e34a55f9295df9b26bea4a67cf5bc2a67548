@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2954c6aa_917be134",
+        "filename": "secure_fw/core/tfm_core.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-15T06:55:41Z",
+      "side": 1,
+      "message": "I think we should not call it after the spm_init(). There should no return from the tfm_spm_init(). And in the IPC model, if spm init return, it should be a thread works in thread mode unprivileged mode. But the tfm_core_panic() should only be used by the core in the privileged mode.\nWe can change it to a dead loop as this:\n    /* Should not run here */\n    for (;;) {\n    }",
+      "range": {
+        "startLine": 151,
+        "startChar": 8,
+        "endLine": 151,
+        "endChar": 25
+      },
+      "revId": "34f0e34a55f9295df9b26bea4a67cf5bc2a67548",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e577a69_0d7e016a",
+        "filename": "secure_fw/core/tfm_core_svcalls_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-15T06:55:41Z",
+      "side": 1,
+      "message": "Is it possible move this function to arch_init()?",
+      "range": {
+        "startLine": 142,
+        "startChar": 8,
+        "endLine": 142,
+        "endChar": 35
+      },
+      "revId": "34f0e34a55f9295df9b26bea4a67cf5bc2a67548",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
