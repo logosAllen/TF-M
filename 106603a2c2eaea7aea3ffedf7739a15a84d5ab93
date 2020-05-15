@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95d2e562_7277d673",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-15T16:06:11Z",
+      "side": 1,
+      "message": "multiple level abstraction?",
+      "range": {
+        "startLine": 16,
+        "startChar": 52,
+        "endLine": 16,
+        "endChar": 78
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa087c51_b011948d",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-15T16:06:11Z",
+      "side": 1,
+      "message": "Remove \u0027some\u0027.",
+      "range": {
+        "startLine": 19,
+        "startChar": 21,
+        "endLine": 19,
+        "endChar": 26
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3556d7f8_a80497ee",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-15T16:06:11Z",
+      "side": 1,
+      "message": "This line sounds a bit oral. Or: it proposes high-level interfaces to reserve the implementation flexibility to the platform vendors?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 38
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a388ca27_0b33a44a",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-15T16:06:11Z",
+      "side": 1,
+      "message": "Platform related architecture operations are covered in defined HAL interfaces. Other architecture operations such as context management are architecture common, not platform-specific.",
+      "range": {
+        "startLine": 23,
+        "startChar": 52,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20f86ac0_284a0182",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-15T16:06:11Z",
+      "side": 1,
+      "message": "Here looks a bit repeating. These are introduced above. Our HAL is different from other HAL is because:\n- It is mostly a high-level abstraction.\n- It avoids involving many categories of interfaces.",
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
