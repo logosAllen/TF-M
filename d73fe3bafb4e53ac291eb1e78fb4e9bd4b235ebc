@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85bef0bb_f6da79d5",
+        "filename": "secure_fw/core/arch/include/tfm_arch.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-15T07:44:20Z",
+      "side": 1,
+      "message": "Please give the necessary description of the \"fn\". Looks like it must be a function pointer?",
+      "range": {
+        "startLine": 144,
+        "startChar": 39,
+        "endLine": 144,
+        "endChar": 50
+      },
+      "revId": "d73fe3bafb4e53ac291eb1e78fb4e9bd4b235ebc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09043ce1_32934475",
+        "filename": "secure_fw/core/tfm_core_svcalls_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-15T07:44:20Z",
+      "side": 1,
+      "message": "Move it out of the function.",
+      "range": {
+        "startLine": 123,
+        "startChar": 4,
+        "endLine": 123,
+        "endChar": 42
+      },
+      "revId": "d73fe3bafb4e53ac291eb1e78fb4e9bd4b235ebc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c5e724f_e40d4b48",
+        "filename": "secure_fw/core/tfm_core_svcalls_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-15T07:44:20Z",
+      "side": 1,
+      "message": "Looks like the tfm_arch_priviled_exection() is only used to do the spm_init by this.\nPlease check if it is sure. If yes, we do not need input parameter, we can all spm_init() directly here.\nIf no, you should name the spm_init to some other name, for example, \"fn\".",
+      "range": {
+        "startLine": 145,
+        "startChar": 8,
+        "endLine": 145,
+        "endChar": 44
+      },
+      "revId": "d73fe3bafb4e53ac291eb1e78fb4e9bd4b235ebc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a99b1f98_9dcbeacc",
+        "filename": "secure_fw/spm/spm_api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-15T07:44:20Z",
+      "side": 1,
+      "message": "Please check this function return back if success. In my understanding, after the scheduler is targeted, the last thread should be nspm thread and it will just to non-secure directly. So this function should not return back.",
+      "range": {
+        "startLine": 254,
+        "startChar": 28,
+        "endLine": 256,
+        "endChar": 43
+      },
+      "revId": "d73fe3bafb4e53ac291eb1e78fb4e9bd4b235ebc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5899ec3d_afc47fb2",
+        "filename": "secure_fw/spm/spm_api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-15T07:44:20Z",
+      "side": 1,
+      "message": "You had put jump_to_ns_code() in the tfm_spm_init() in the library model, so this function should not return back. please refine it.",
+      "range": {
+        "startLine": 257,
+        "startChar": 28,
+        "endLine": 259,
+        "endChar": 39
+      },
+      "revId": "d73fe3bafb4e53ac291eb1e78fb4e9bd4b235ebc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d924a8f_47d84fcc",
+        "filename": "secure_fw/spm/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-15T07:44:20Z",
+      "side": 1,
+      "message": "I think it will cause a build warning after chang the return type if we enable pedantic-errors building flag.\nWe need to think about return values. I think we can change the enum to int by using the macro definition.",
+      "range": {
+        "startLine": 610,
+        "startChar": 0,
+        "endLine": 610,
+        "endChar": 9
+      },
+      "revId": "d73fe3bafb4e53ac291eb1e78fb4e9bd4b235ebc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
