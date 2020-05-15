@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a34e70b_0d4034ff",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-05-15T11:34:39Z",
+      "side": 1,
+      "message": "static const",
+      "range": {
+        "startLine": 776,
+        "startChar": 0,
+        "endLine": 776,
+        "endChar": 1
+      },
+      "revId": "9dd6b381a23fd6c7ba341c95e0541df63461f51e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb5e842c_a114cb42",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-05-15T11:34:39Z",
+      "side": 1,
+      "message": "I believe this is to prevent the definition a zero-sized array? If so the comment should make that clearer",
+      "range": {
+        "startLine": 792,
+        "startChar": 7,
+        "endLine": 792,
+        "endChar": 26
+      },
+      "revId": "9dd6b381a23fd6c7ba341c95e0541df63461f51e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cf4a361_c328d116",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-05-15T11:34:39Z",
+      "side": 1,
+      "message": "\\r\\n",
+      "range": {
+        "startLine": 808,
+        "startChar": 71,
+        "endLine": 808,
+        "endChar": 72
+      },
+      "revId": "9dd6b381a23fd6c7ba341c95e0541df63461f51e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c8c901c_107c41db",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-05-15T11:34:39Z",
+      "side": 1,
+      "message": "\\r\\n",
+      "range": {
+        "startLine": 838,
+        "startChar": 71,
+        "endLine": 838,
+        "endChar": 72
+      },
+      "revId": "9dd6b381a23fd6c7ba341c95e0541df63461f51e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
