@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b0eefa8c_ab540b04",
+        "filename": "platform/include/tfm_plat_crypto_keys.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-05-15T12:09:29Z",
+      "side": 1,
+      "message": "Ok, let\u0027s have separate HAL first. Then we still can merge them later if we change our mind. Is it planned to have a similar review for per service\u0027s HAL?",
+      "parentUuid": "0d5c8663_e7cdcda9",
+      "range": {
+        "startLine": 103,
+        "startChar": 20,
+        "endLine": 103,
+        "endChar": 46
+      },
+      "revId": "c91f4e64c012ace52dbed2722bed50535a79b35e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c056497d_60757603",
         "filename": "secure_fw/services/initial_attestation/CMakeLists.inc",
         "patchSetId": 3
@@ -260,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "0ed0429f_14a6aa51",
+        "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-05-15T12:09:29Z",
+      "side": 1,
+      "message": "Well then in most case we are not aligned with this rule in the TF-M. Usually there is no first almost-empty line. I have found only two occurrence in the code base: grep -rnw  \u0027/\\* $\u0027\n\nMinor thing but IMHO better to keep consistency.",
+      "parentUuid": "340cc382_9a0d5835",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 6
+      },
+      "revId": "c91f4e64c012ace52dbed2722bed50535a79b35e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6e9f0798_229f7542",
         "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
         "patchSetId": 3
@@ -295,6 +343,30 @@
       "side": 1,
       "message": "Actually, the limitation of HMAC-SHA-256 in T_COSE is brought in by me :)\nSince PSA Attest API doesn\u0027t specify the algorithm for symmetric Initial Attestation so far, it may be more general to allow all the algorithms defined in RFC 8152 from TF-M point of view.\nHow to implement COSE_Mac0 in t_cose is another story.",
       "parentUuid": "6e9f0798_229f7542",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 73,
+        "endChar": 53
+      },
+      "revId": "c91f4e64c012ace52dbed2722bed50535a79b35e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f73ba24e_a9def561",
+        "filename": "secure_fw/services/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-05-15T12:09:29Z",
+      "side": 1,
+      "message": "I agree that better to support more options if COSE_Mac0 implementation can handle them.",
+      "parentUuid": "6487b0a8_8eb5f5bf",
       "range": {
         "startLine": 72,
         "startChar": 8,
@@ -422,6 +494,30 @@
       "revId": "c91f4e64c012ace52dbed2722bed50535a79b35e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bb2dab4_f13c281e",
+        "filename": "secure_fw/services/initial_attestation/attestation_key.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-05-15T12:09:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "73914c9b_b555a6b3",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 31
+      },
+      "revId": "c91f4e64c012ace52dbed2722bed50535a79b35e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
