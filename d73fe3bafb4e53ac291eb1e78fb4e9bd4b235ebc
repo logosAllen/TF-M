@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2709e313_1efd9808",
+        "filename": "secure_fw/spm/spm_func.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-15T07:56:23Z",
+      "side": 0,
+      "message": "I do not think we should do it here. we can remove it directly.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 0
+      },
+      "revId": "d73fe3bafb4e53ac291eb1e78fb4e9bd4b235ebc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
