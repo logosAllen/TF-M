@@ -71,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "e326e3dd_20b09732",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-16T04:03:22Z",
+      "side": 1,
+      "message": "If glossary has this word you can just put one reference at the beginning of this doc, then just SPE.",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 4
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a388ca27_0b33a44a",
         "filename": "docs/design_documents/tfm_abstraction_layer.rst",
         "patchSetId": 1
@@ -186,6 +209,29 @@
     },
     {
       "key": {
+        "uuid": "7186b816_b95cde3d",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-16T04:03:22Z",
+      "side": 1,
+      "message": "Put this to the glossary or add one reference chapter in this document.",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 9
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "20f86ac0_284a0182",
         "filename": "docs/design_documents/tfm_abstraction_layer.rst",
         "patchSetId": 1
@@ -219,6 +265,213 @@
         "startChar": 5,
         "endLine": 50,
         "endChar": 29
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cd85b7b_541091b7",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-16T04:03:22Z",
+      "side": 1,
+      "message": "Use pointer need re-location while building. Is it possible to change to deps[] ?",
+      "range": {
+        "startLine": 591,
+        "startChar": 18,
+        "endLine": 591,
+        "endChar": 22
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e8821f1_4c133537",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-16T04:03:22Z",
+      "side": 1,
+      "message": "The same as the partition. I think this tfm_hal_service_t is the runtime data already, no need to point to other places.\n\n[ runtime data]\n     [const data]\n     [platform data]...",
+      "range": {
+        "startLine": 648,
+        "startChar": 12,
+        "endLine": 648,
+        "endChar": 24
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "284070d9_b0987fe5",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-16T04:03:22Z",
+      "side": 1,
+      "message": "The service name is used for generating signals and SID, we don\u0027t need to keep it here. Nor in the SPM internal structure.",
+      "range": {
+        "startLine": 661,
+        "startChar": 14,
+        "endLine": 661,
+        "endChar": 18
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1629fa85_965467b8",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-16T04:03:22Z",
+      "side": 1,
+      "message": "iteration? indicator? enumerator?",
+      "range": {
+        "startLine": 696,
+        "startChar": 57,
+        "endLine": 696,
+        "endChar": 70
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8848591a_932e2e16",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-16T04:03:22Z",
+      "side": 1,
+      "message": "How could SPM verify if the loaded partition is correct? There is no size member in the structure, just provided a *runtime, which is a pointer.",
+      "range": {
+        "startLine": 696,
+        "startChar": 36,
+        "endLine": 696,
+        "endChar": 56
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0c4a3d8_1dfe2694",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 995,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-16T04:03:22Z",
+      "side": 1,
+      "message": "Remove the _TYPE_ in each definiation.\n\nAnd detail the actions to be done for each measurement.",
+      "range": {
+        "startLine": 995,
+        "startChar": 0,
+        "endLine": 995,
+        "endChar": 34
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f0ce632_9c8e5aec",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-16T04:03:22Z",
+      "side": 1,
+      "message": "Shall we change it into partition log?",
+      "range": {
+        "startLine": 1049,
+        "startChar": 0,
+        "endLine": 1049,
+        "endChar": 36
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8540361_4cd2465c",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1166,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-16T04:03:22Z",
+      "side": 1,
+      "message": "80 column.",
+      "range": {
+        "startLine": 1166,
+        "startChar": 0,
+        "endLine": 1166,
+        "endChar": 81
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2a4de61_d4946279",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-16T04:03:22Z",
+      "side": 1,
+      "message": "Add one more item here:\n\n- The implementation needs to finish the indicated initialization first then clear the corresponded bit. Clear all bits without finishing the initialization breaks the principle of this function.\n\nOr this should be introduced int the measurement step?",
+      "range": {
+        "startLine": 1212,
+        "startChar": 0,
+        "endLine": 1212,
+        "endChar": 1
       },
       "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
