@@ -208,8 +208,9 @@ function(sphinx_configure_index)
 		#Loop over files on the list of this status
 		foreach(_FILE IN LISTS _DD_${_STATUS})
 
-			# Strip path from the filesince index is placed in same location
-			get_filename_component(_FILE ${_FILE} NAME)
+			# Convert the file path into relative one in index.rst.
+			file(RELATIVE_PATH _FILE ${_MY_PARAMS_DOC_DIR} ${_FILE})
+			file(TO_NATIVE_PATH "${_FILE}" _FILE)
 			#Detailed and Draft files go to the same section
 			if (_STATUS STREQUAL ${DETAILED_STATUS})
 				set(_STATUS ${DRAFT_STATUS})
