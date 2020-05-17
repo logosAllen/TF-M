@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "fa0f7830_dfccf0be",
+        "filename": "docs/design_documents/media/tfm_hal_structure.png",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-17T05:02:13Z",
+      "side": 1,
+      "message": "Suggest to change it into SVG. SVG uses a textual description for content, which is not binary and easier to show the difference.",
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "95d2e562_7277d673",
         "filename": "docs/design_documents/tfm_abstraction_layer.rst",
         "patchSetId": 1
@@ -249,6 +266,24 @@
     },
     {
       "key": {
+        "uuid": "47576760_bdcfa78e",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-17T05:02:13Z",
+      "side": 1,
+      "message": "If the content here is too less, move to the above chapter as an \u0027important\u0027 block. We don\u0027t need o make it repeating.",
+      "parentUuid": "20f86ac0_284a0182",
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f996a21b_73bc24c8",
         "filename": "docs/design_documents/tfm_abstraction_layer.rst",
         "patchSetId": 1
@@ -265,6 +300,305 @@
         "startChar": 5,
         "endLine": 50,
         "endChar": 29
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "222cb7f4_6c21fe24",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-17T05:02:13Z",
+      "side": 1,
+      "message": "I heard there was a trick is to not mention suffix, otherwise, the pdf rendering would be in trouble - it is not proved in my side, keep it in mind and let\u0027s see.",
+      "range": {
+        "startLine": 58,
+        "startChar": 35,
+        "endLine": 58,
+        "endChar": 39
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25f69231_cf55b4c3",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-17T05:02:13Z",
+      "side": 1,
+      "message": "TF-M HAL defines the data types and API prototypes only. The actual implementation of these interfaces is provided by the platform related sources. Here lists a minimal set of necessary functionalities.",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 40
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bc35283_e2799e4a",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-17T05:02:13Z",
+      "side": 1,
+      "message": "Say platform initialization.\nAnd separate the platform data out of this item, say:\nplatform-specific profile getting.",
+      "range": {
+        "startLine": 66,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 15
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bea7a5d_72a8e614",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-17T05:02:13Z",
+      "side": 1,
+      "message": "Remove these two. No explicit requirements now.",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 46
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87aa5ac4_12d06fc6",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-17T05:02:13Z",
+      "side": 1,
+      "message": "I suggest move this item out, and make a note for it:\n\nWith the minimal set of HAL, TF-M is working while Secure Partitions is still using customized peripheral interfaces. To provide a easer portability for the Secure Partitions, a Secure Partition HAL design would come as a supplement for this HAL design.",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 39
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8ebb096_62fe18fa",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-17T05:02:13Z",
+      "side": 1,
+      "message": "I am thinking if we need to move this part to the end of the documentation, otherwise, it looks a bit annoying.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 17
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebf34064_93ec4e62",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-17T05:02:13Z",
+      "side": 1,
+      "message": "Interface should be enough? Source file sounds a bit .c style.",
+      "range": {
+        "startLine": 381,
+        "startChar": 0,
+        "endLine": 381,
+        "endChar": 7
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93f7e8a0_bbe0a038",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-17T05:02:13Z",
+      "side": 1,
+      "message": "Build Time? Compile time?",
+      "range": {
+        "startLine": 419,
+        "startChar": 14,
+        "endLine": 419,
+        "endChar": 20
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f098bb2_ad05cde0",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-17T05:02:13Z",
+      "side": 1,
+      "message": "Enough, remove all the rest words in this line.",
+      "range": {
+        "startLine": 424,
+        "startChar": 0,
+        "endLine": 424,
+        "endChar": 33
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9258729d_4d772dd1",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-17T05:02:13Z",
+      "side": 1,
+      "message": "Add one more line here:\nHere is the general list. Detail usage of each error codes would be described in the API introduction section.",
+      "range": {
+        "startLine": 425,
+        "startChar": 45,
+        "endLine": 425,
+        "endChar": 46
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "455021e1_a0f844b8",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-17T05:02:13Z",
+      "side": 1,
+      "message": "TF-M HAL Core Interfaces. Or, remove TFM HAL",
+      "range": {
+        "startLine": 505,
+        "startChar": 0,
+        "endLine": 505,
+        "endChar": 28
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36aab4f5_831d9e6b",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-17T05:02:13Z",
+      "side": 1,
+      "message": "I think we should introduce the platform init first, then loader and isolations?",
+      "range": {
+        "startLine": 507,
+        "startChar": 0,
+        "endLine": 507,
+        "endChar": 10
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac5c4e67_e587b827",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-17T05:02:13Z",
+      "side": 1,
+      "message": "Pointer here was a bit tricky. See the comments in the service part.",
+      "range": {
+        "startLine": 570,
+        "startChar": 12,
+        "endLine": 570,
+        "endChar": 24
       },
       "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
@@ -387,6 +721,52 @@
     },
     {
       "key": {
+        "uuid": "48d2454f_df341700",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-17T05:02:13Z",
+      "side": 1,
+      "message": "You need to list all possible errors here.",
+      "range": {
+        "startLine": 709,
+        "startChar": 0,
+        "endLine": 710,
+        "endChar": 22
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ca7c05c_8ab7b4a2",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-17T05:02:13Z",
+      "side": 1,
+      "message": "Hints: if you changed the description, remember to change here: Platform Initilaizaion API.",
+      "range": {
+        "startLine": 977,
+        "startChar": 0,
+        "endLine": 977,
+        "endChar": 12
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b0c4a3d8_1dfe2694",
         "filename": "docs/design_documents/tfm_abstraction_layer.rst",
         "patchSetId": 1
@@ -472,6 +852,167 @@
         "startChar": 0,
         "endLine": 1212,
         "endChar": 1
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7eb4593_a61f1c7d",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-17T05:02:13Z",
+      "side": 1,
+      "message": "Really don\u0027t like this API, this looks quite specific. Shall we move to unifed interfaces? Such as tfm_hal_platform_control()?",
+      "range": {
+        "startLine": 1221,
+        "startChar": 0,
+        "endLine": 1221,
+        "endChar": 22
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e7913c6_e7346b13",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1255,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-17T05:02:13Z",
+      "side": 1,
+      "message": "platform_profile() as commented. or just get profile.",
+      "range": {
+        "startLine": 1255,
+        "startChar": 0,
+        "endLine": 1255,
+        "endChar": 25
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "026b2cf9_d8ad37a8",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1352,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-17T05:02:13Z",
+      "side": 1,
+      "message": "We decided to use uint32_t instead of four char. Update this part.",
+      "range": {
+        "startLine": 1352,
+        "startChar": 10,
+        "endLine": 1352,
+        "endChar": 28
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d861dda7_68a9fdb6",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1493,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-17T05:02:13Z",
+      "side": 1,
+      "message": "why we should care about secure/nonsecure?",
+      "range": {
+        "startLine": 1493,
+        "startChar": 11,
+        "endLine": 1493,
+        "endChar": 23
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3df2f25e_94207d3d",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1512,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-17T05:02:13Z",
+      "side": 1,
+      "message": "to be discussed. This should be called inside platform so no interface is needed.",
+      "range": {
+        "startLine": 1512,
+        "startChar": 0,
+        "endLine": 1512,
+        "endChar": 24
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25e5de2e_ad7aa2c1",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1730,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-17T05:02:13Z",
+      "side": 1,
+      "message": "Reminder: This document is not accepted, so do not change it in each patchset.",
+      "range": {
+        "startLine": 1730,
+        "startChar": 0,
+        "endLine": 1730,
+        "endChar": 4
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45eebe04_a2b0f4d1",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1732,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-17T05:02:13Z",
+      "side": 1,
+      "message": "Initial",
+      "range": {
+        "startLine": 1732,
+        "startChar": 0,
+        "endLine": 1732,
+        "endChar": 5
       },
       "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
