@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "f8486f9a_3458bab1",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-05-18T11:43:25Z",
+      "side": 1,
+      "message": "Ah yes you are right, I got confused between TEST_FAIL and TEST_LOG",
+      "parentUuid": "ae381eb9_a0dbd281",
+      "range": {
+        "startLine": 808,
+        "startChar": 71,
+        "endLine": 808,
+        "endChar": 72
+      },
+      "revId": "9dd6b381a23fd6c7ba341c95e0541df63461f51e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c8c901c_107c41db",
         "filename": "test/suites/crypto/crypto_tests_common.c",
         "patchSetId": 4
