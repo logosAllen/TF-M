@@ -7,10 +7,27 @@ TF-M related
 ************
 .. glossary::
 
+    HAL
+    Hardware Abstraction Layer
+        Interface to abstract hardware-oriented operations and provides a set of
+        APIs to the upper layers.
+
+    RoT
+    Root of Trust
+        PSA term. See `PSA Firmware Framework specification`_.
+
+    RoT Service
+    Root of Trust Service.
+        PSA term. See `PSA Firmware Framework specification`_.
+
     NSPE : TF-M related
     Non Secure Processing Enviroment
         PSA term. In TF-M this means non secure domain typically running an OS
         using services provided by TF-M.
+
+    PSA
+    Platform Security Architecture
+        PSA term. See `PSA Firmware Framework specification`_.
 
     SFN : TF-M related
     Secure Function
@@ -101,6 +118,15 @@ M-class Generic
     MPU : M-class Generic
     Memory Protection Unit
         Hardware component providing privilege control.
+
+*********
+Reference
+*********
+
+| `PSA Firmware Framework specification`_
+
+.. _PSA Firmware Framework specification: https://pages.arm.com/psa-
+  resources-ff.html?_ga=2.156169596.61580709.1542617040-1290528876.1541647333
 
 --------------
 
