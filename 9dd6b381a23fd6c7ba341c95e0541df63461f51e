@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "ae381eb9_a0dbd281",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-18T02:48:20Z",
+      "side": 1,
+      "message": "I double check the test framework and find out that test framework will automatically add \"\\r\\n\" after each TEST_FAIL message. Besides, it is intended to not adding \"\\r\\n\" after failure log since filename and line number will be appended.\n\nPlease check https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/test/framework/test_framework.c#n19.\n\nTo be honest, I\u0027m not a fan of this. It looks a little vague. But it seems all the other TEST_FAIL()s around are following this implementation. 🤷",
+      "parentUuid": "e7451f8c_1d9fd758",
+      "range": {
+        "startLine": 808,
+        "startChar": 71,
+        "endLine": 808,
+        "endChar": 72
+      },
+      "revId": "9dd6b381a23fd6c7ba341c95e0541df63461f51e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c8c901c_107c41db",
         "filename": "test/suites/crypto/crypto_tests_common.c",
         "patchSetId": 4
