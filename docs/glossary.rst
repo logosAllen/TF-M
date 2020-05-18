@@ -7,10 +7,35 @@ TF-M related
 ************
 .. glossary::
 
+    Application RoT
+    Application Root of Trust
+        PSA term. See `PSA Firmware_Framework for M`_.
+
+    HAL
+    Hardware Abstraction Layer
+        Interface to abstract hardware-oriented operations and provides a set of
+        APIs to the upper layers.
+
+    RoT
+    Root of Trust
+        PSA term. See `PSA Firmware_Framework for M`_.
+
+    RoT Service
+    Root of Trust Service.
+        PSA term. See `PSA Firmware_Framework for M`_.
+
     NSPE : TF-M related
     Non Secure Processing Enviroment
         PSA term. In TF-M this means non secure domain typically running an OS
         using services provided by TF-M.
+
+    PSA
+    Platform Security Architecture
+        PSA term. See `PSA Firmware_Framework for M`_.
+
+    PSA RoT
+    PSA Root of Trust
+        PSA term. See `PSA Firmware_Framework for M`_.
 
     SFN : TF-M related
     Secure Function
@@ -54,6 +79,11 @@ TF-M related
     Trusted Firmware for M-class
         ARM TF-M provides a reference implementation of secure world software
         for ARMv8-M.
+
+    TBSA-M
+    Trusted Base System Architecture for Armv6-M, Armv7-M and Armv8-M
+        TBSA term. See `Trusted Base System Architecture for Armv6-M, Armv7-M
+        and Armv8-M`_
 
 ****************
 SSE-200 platform
@@ -101,6 +131,18 @@ M-class Generic
     SVC
     SuperVisor Call
         ARMv7M assembly instruction to call a privileged handler function
+
+*********
+Reference
+*********
+
+| `PSA Firmware_Framework for M`_
+
+.. _PSA Firmware_Framework for M: https://pages.arm.com/psa-resources-ff.html
+
+| `Trusted Base System Architecture for Armv6-M, Armv7-M and Armv8-M`_
+
+.. _Trusted Base System Architecture for Armv6-M, Armv7-M and Armv8-M: https://pages.arm.com/psa-resources-tbsa-m.html
 
 --------------
 
