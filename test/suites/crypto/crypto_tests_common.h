@@ -12,6 +12,8 @@
 extern "C" {
 #endif
 
+#include <stdbool.h>
+
 #include "psa/crypto.h"
 #include "test/framework/test_framework_helpers.h"
 
@@ -134,13 +136,15 @@ void psa_mac_test(const psa_algorithm_t alg,
 /**
  * \brief Run AEAD tests with different algorithms and key types
  *
- * \param[in]  key_type PSA key type
- * \param[in]  alg      PSA algorithm
- * \param[out] ret      Test result
+ * \param[in]  key_type      PSA key type
+ * \param[in]  alg           PSA algorithm
+ * \param[in]  truncated_tag Whether a truncated authentication tag is required
+ * \param[out] ret           Test result
  *
  */
 void psa_aead_test(const psa_key_type_t key_type,
                    const psa_algorithm_t alg,
+                   bool truncated_tag,
                    struct test_result_t *ret);
 /**
  * \brief Tests invalid key length

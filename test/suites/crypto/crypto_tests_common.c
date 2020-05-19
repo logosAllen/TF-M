@@ -12,6 +12,9 @@
 #endif
 #include "crypto_tests_common.h"
 
+/* The length of truncated authentication tag for AEAD algorithm */
+#define TRUNCATED_AUTH_TAG_LEN          8
+
 void psa_key_interface_test(const psa_key_type_t key_type,
                             struct test_result_t *ret)
 {
@@ -649,6 +652,7 @@ destroy_key_mac:
 
 void psa_aead_test(const psa_key_type_t key_type,
                    const psa_algorithm_t alg,
+                   bool truncated_tag,
                    struct test_result_t *ret)
 {
     psa_key_handle_t key_handle;
@@ -666,12 +670,27 @@ void psa_aead_test(const psa_key_type_t key_type,
     psa_key_attributes_t key_attributes = psa_key_attributes_init();
     psa_key_attributes_t retrieved_attributes = psa_key_attributes_init();
     psa_key_usage_t usage = (PSA_KEY_USAGE_ENCRYPT | PSA_KEY_USAGE_DECRYPT);
+    psa_algorithm_t tmp_alg = alg;
 
     ret->val = TEST_PASSED;
 
+    if (!PSA_ALG_IS_AEAD(alg)) {
+        TEST_FAIL("Incorrect algorithm. An AEAD algorithm is expected.");
+        return;
+    }
+
+    if (truncated_tag) {
+        if (alg == PSA_ALG_CCM) {
+            tmp_alg = PSA_ALG_AEAD_WITH_TAG_LENGTH(alg, TRUNCATED_AUTH_TAG_LEN);
+        } else {
+            TEST_FAIL("Truncated auth tag is vulnerable in current algorithm");
+            return;
+        }
+    }
+
     /* Setup the key policy */
     psa_set_key_usage_flags(&key_attributes, usage);
-    psa_set_key_algorithm(&key_attributes, alg);
+    psa_set_key_algorithm(&key_attributes, tmp_alg);
     psa_set_key_type(&key_attributes, key_type);
 
     /* Import a key */
@@ -700,7 +719,7 @@ void psa_aead_test(const psa_key_type_t key_type,
     psa_reset_key_attributes(&retrieved_attributes);
 
     /* Perform AEAD encryption */
-    status = psa_aead_encrypt(key_handle, alg, nonce, nonce_length,
+    status = psa_aead_encrypt(key_handle, tmp_alg, nonce, nonce_length,
                               associated_data,
                               sizeof(associated_data),
                               plain_text,
@@ -720,13 +739,13 @@ void psa_aead_test(const psa_key_type_t key_type,
     }
 
     if (encrypted_data_length
-        != PSA_AEAD_ENCRYPT_OUTPUT_SIZE(alg, sizeof(plain_text))) {
+        != PSA_AEAD_ENCRYPT_OUTPUT_SIZE(tmp_alg, sizeof(plain_text))) {
         TEST_FAIL("Encrypted data length is different than expected");
         goto destroy_key_aead;
     }
 
     /* Perform AEAD decryption */
-    status = psa_aead_decrypt(key_handle, alg, nonce, nonce_length,
+    status = psa_aead_decrypt(key_handle, tmp_alg, nonce, nonce_length,
                               associated_data,
                               sizeof(associated_data),
                               encrypted_data,

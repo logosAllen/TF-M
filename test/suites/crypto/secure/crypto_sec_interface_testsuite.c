@@ -50,6 +50,9 @@ static void tfm_crypto_test_5032(struct test_result_t *ret);
 static void tfm_crypto_test_5033(struct test_result_t *ret);
 static void tfm_crypto_test_5034(struct test_result_t *ret);
 static void tfm_crypto_test_5035(struct test_result_t *ret);
+#ifdef TFM_CRYPTO_TEST_ALG_CCM
+static void tfm_crypto_test_5036(struct test_result_t *ret);
+#endif /* TFM_CRYPTO_TEST_ALG_CCM */
 
 static struct test_t crypto_tests[] = {
     {&tfm_crypto_test_5001, "TFM_CRYPTO_TEST_5001",
@@ -114,6 +117,11 @@ static struct test_t crypto_tests[] = {
      "Secure persistent key interface", {TEST_PASSED} },
     {&tfm_crypto_test_5035, "TFM_CRYPTO_TEST_5035",
      "Key access control", {TEST_PASSED} },
+#ifdef TFM_CRYPTO_TEST_ALG_CCM
+    {&tfm_crypto_test_5036, "TFM_CRYPTO_TEST_6036",
+     "Secure AEAD interface with truncated auth tag (AES-128-CCM-8)",
+     {TEST_PASSED} },
+#endif /* TFM_CRYPTO_TEST_ALG_CCM */
 };
 
 void register_testsuite_s_crypto_interface(struct test_suite_t *p_test_suite)
@@ -236,14 +244,14 @@ static void tfm_crypto_test_5024(struct test_result_t *ret)
 #ifdef TFM_CRYPTO_TEST_ALG_CCM
 static void tfm_crypto_test_5030(struct test_result_t *ret)
 {
-    psa_aead_test(PSA_KEY_TYPE_AES, PSA_ALG_CCM, ret);
+    psa_aead_test(PSA_KEY_TYPE_AES, PSA_ALG_CCM, false, ret);
 }
 #endif /* TFM_CRYPTO_TEST_ALG_CCM */
 
 #ifdef TFM_CRYPTO_TEST_ALG_GCM
 static void tfm_crypto_test_5031(struct test_result_t *ret)
 {
-    psa_aead_test(PSA_KEY_TYPE_AES, PSA_ALG_GCM, ret);
+    psa_aead_test(PSA_KEY_TYPE_AES, PSA_ALG_GCM, false, ret);
 }
 #endif /* TFM_CRYPTO_TEST_ALG_GCM */
 
@@ -301,3 +309,10 @@ static void tfm_crypto_test_5035(struct test_result_t *ret)
     }
     return;
 }
+
+#ifdef TFM_CRYPTO_TEST_ALG_CCM
+static void tfm_crypto_test_5036(struct test_result_t *ret)
+{
+    psa_aead_test(PSA_KEY_TYPE_AES, PSA_ALG_CCM, true, ret);
+}
+#endif /* TFM_CRYPTO_TEST_ALG_GCM */
