@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e0f12a2b_dc447163",
+        "filename": "docs/design_documents/media/tfm_hal_structure.png",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "Let me try to do that.",
+      "parentUuid": "fa0f7830_dfccf0be",
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "95d2e562_7277d673",
         "filename": "docs/design_documents/tfm_abstraction_layer.rst",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2020-05-15T16:06:11Z",
       "side": 1,
       "message": "multiple level abstraction?",
+      "range": {
+        "startLine": 16,
+        "startChar": 52,
+        "endLine": 16,
+        "endChar": 78
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6bdfc68_047e243a",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "multiple level abstraction will be more make sense here.",
+      "parentUuid": "95d2e562_7277d673",
       "range": {
         "startLine": 16,
         "startChar": 52,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "e0913dc3_6c7f1aca",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fa087c51_b011948d",
+      "range": {
+        "startLine": 19,
+        "startChar": 21,
+        "endLine": 19,
+        "endChar": 26
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3556d7f8_a80497ee",
         "filename": "docs/design_documents/tfm_abstraction_layer.rst",
         "patchSetId": 1
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "6110bfcd_270bf2cc",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3556d7f8_a80497ee",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 38
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e326e3dd_20b09732",
         "filename": "docs/design_documents/tfm_abstraction_layer.rst",
         "patchSetId": 1
@@ -99,6 +189,30 @@
       "writtenOn": "2020-05-16T04:03:22Z",
       "side": 1,
       "message": "If glossary has this word you can just put one reference at the beginning of this doc, then just SPE.",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 4
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ed8d7c9_742007d3",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "Let me check if the glossary.rst has included all the glossary in this design and add them is missed.\nBut I think it will be better if we use the full name in this doc at the first. The user will be more convenient to see the full name in this doc.",
+      "parentUuid": "e326e3dd_20b09732",
       "range": {
         "startLine": 23,
         "startChar": 1,
@@ -154,6 +268,54 @@
       "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae8e350d_2a5540d1",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a388ca27_0b33a44a",
+      "range": {
+        "startLine": 23,
+        "startChar": 52,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "007ff46b_5e7c4f93",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b0bdf533_f6fffb51",
+      "range": {
+        "startLine": 24,
+        "startChar": 34,
+        "endLine": 24,
+        "endChar": 49
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -249,6 +411,102 @@
     },
     {
       "key": {
+        "uuid": "d45784ea_85b1e9b5",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c3dde718_cb0b8abf",
+      "range": {
+        "startLine": 29,
+        "startChar": 33,
+        "endLine": 29,
+        "endChar": 45
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3aabb094_4f10b39b",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "I will add a reference chapter in this doc and the link will be there.",
+      "parentUuid": "d1af26ce_bf9217c5",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 10
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "401c5bb1_c16ccdbb",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "Yes, \u0027provides\u0027 will be better here.",
+      "parentUuid": "915b16ed_7496752a",
+      "range": {
+        "startLine": 29,
+        "startChar": 11,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b69f7010_02dea4f7",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7186b816_b95cde3d",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 9
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20f86ac0_284a0182",
         "filename": "docs/design_documents/tfm_abstraction_layer.rst",
         "patchSetId": 1
@@ -284,6 +542,24 @@
     },
     {
       "key": {
+        "uuid": "62d3baec_54b0af52",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "You are right. But I prefer to put the design goal here to highlight it. So I will move some description in 1st paragraph to here.",
+      "parentUuid": "47576760_bdcfa78e",
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f996a21b_73bc24c8",
         "filename": "docs/design_documents/tfm_abstraction_layer.rst",
         "patchSetId": 1
@@ -307,6 +583,30 @@
     },
     {
       "key": {
+        "uuid": "1a01ff08_64251ced",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f996a21b_73bc24c8",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 29
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "222cb7f4_6c21fe24",
         "filename": "docs/design_documents/tfm_abstraction_layer.rst",
         "patchSetId": 1
@@ -318,6 +618,30 @@
       "writtenOn": "2020-05-17T05:02:13Z",
       "side": 1,
       "message": "I heard there was a trick is to not mention suffix, otherwise, the pdf rendering would be in trouble - it is not proved in my side, keep it in mind and let\u0027s see.",
+      "range": {
+        "startLine": 58,
+        "startChar": 35,
+        "endLine": 58,
+        "endChar": 39
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "211e3551_568acf48",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "Currently, we use the .png suffix in all design docs. So we can change all of them if it is indeed a problem then.",
+      "parentUuid": "222cb7f4_6c21fe24",
       "range": {
         "startLine": 58,
         "startChar": 35,
@@ -353,6 +677,30 @@
     },
     {
       "key": {
+        "uuid": "583ff46a_858c5195",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "Ok, better than current.",
+      "parentUuid": "25f69231_cf55b4c3",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 40
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0bc35283_e2799e4a",
         "filename": "docs/design_documents/tfm_abstraction_layer.rst",
         "patchSetId": 1
@@ -364,6 +712,30 @@
       "writtenOn": "2020-05-17T05:02:13Z",
       "side": 1,
       "message": "Say platform initialization.\nAnd separate the platform data out of this item, say:\nplatform-specific profile getting.",
+      "range": {
+        "startLine": 66,
+        "startChar": 5,
+        "endLine": 66,
+        "endChar": 15
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "157a0349_70f7e7e7",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "Sorry, do you mean split the platform module into 2 modules? But I think it will be more clear if we put them together for they are all platform-related API. But Maybe the \"platform\" is not a good name here, we can say all the APIs in this doc are platform API. Let us call it to the platform now before we find a better name.\nBut I can refine the description as your suggestion.",
+      "parentUuid": "0bc35283_e2799e4a",
       "range": {
         "startLine": 66,
         "startChar": 5,
@@ -399,6 +771,30 @@
     },
     {
       "key": {
+        "uuid": "2152513d_49919fdd",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "For Debug API, after it is coved by the platform\u0027s initial function, we can remove this chapter. I can add a note about the debug here.\nFor interrupt, I think we need more time to think about it, the current API design follows the current interrupt. We can change it after we create another interrupt design.",
+      "parentUuid": "4bea7a5d_72a8e614",
+      "range": {
+        "startLine": 71,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 46
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "87aa5ac4_12d06fc6",
         "filename": "docs/design_documents/tfm_abstraction_layer.rst",
         "patchSetId": 1
@@ -410,6 +806,30 @@
       "writtenOn": "2020-05-17T05:02:13Z",
       "side": 1,
       "message": "I suggest move this item out, and make a note for it:\n\nWith the minimal set of HAL, TF-M is working while Secure Partitions is still using customized peripheral interfaces. To provide a easer portability for the Secure Partitions, a Secure Partition HAL design would come as a supplement for this HAL design.",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 39
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28fe630f_5fd8594d",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "Ok, make sense.",
+      "parentUuid": "87aa5ac4_12d06fc6",
       "range": {
         "startLine": 73,
         "startChar": 2,
@@ -445,6 +865,30 @@
     },
     {
       "key": {
+        "uuid": "ff7bcdce_bc7abee4",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "Just want to give more background and information before the detailed definition.\nLet\u0027s put it here now and see others\u0027 comments about it.",
+      "parentUuid": "a8ebb096_62fe18fa",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 17
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ebf34064_93ec4e62",
         "filename": "docs/design_documents/tfm_abstraction_layer.rst",
         "patchSetId": 1
@@ -456,6 +900,30 @@
       "writtenOn": "2020-05-17T05:02:13Z",
       "side": 1,
       "message": "Interface should be enough? Source file sounds a bit .c style.",
+      "range": {
+        "startLine": 381,
+        "startChar": 0,
+        "endLine": 381,
+        "endChar": 7
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "418ee8ad_cf92ab01",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "I think it should be more clear for the user to know what\u0027s the header and c files are like. But I am not sure if it is suitable to put it here, maybe we can put them in another place. What do you suggest for it?",
+      "parentUuid": "ebf34064_93ec4e62",
       "range": {
         "startLine": 381,
         "startChar": 0,
@@ -491,6 +959,30 @@
     },
     {
       "key": {
+        "uuid": "6f358220_7f444ab1",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "Run time check by tfm_hal_version() api. I will add more information here.",
+      "parentUuid": "93f7e8a0_bbe0a038",
+      "range": {
+        "startLine": 419,
+        "startChar": 14,
+        "endLine": 419,
+        "endChar": 20
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7f098bb2_ad05cde0",
         "filename": "docs/design_documents/tfm_abstraction_layer.rst",
         "patchSetId": 1
@@ -511,6 +1003,30 @@
       "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e950956_fca260b0",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7f098bb2_ad05cde0",
+      "range": {
+        "startLine": 424,
+        "startChar": 0,
+        "endLine": 424,
+        "endChar": 33
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -537,6 +1053,30 @@
     },
     {
       "key": {
+        "uuid": "e10919c1_582d8ffe",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9258729d_4d772dd1",
+      "range": {
+        "startLine": 425,
+        "startChar": 45,
+        "endLine": 425,
+        "endChar": 46
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "455021e1_a0f844b8",
         "filename": "docs/design_documents/tfm_abstraction_layer.rst",
         "patchSetId": 1
@@ -560,6 +1100,30 @@
     },
     {
       "key": {
+        "uuid": "adc64436_d38596ef",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "I think the current chapter name will be more clear. Let\u0027s keep is as this now and see others\u0027s comments about it.",
+      "parentUuid": "455021e1_a0f844b8",
+      "range": {
+        "startLine": 505,
+        "startChar": 0,
+        "endLine": 505,
+        "endChar": 28
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "36aab4f5_831d9e6b",
         "filename": "docs/design_documents/tfm_abstraction_layer.rst",
         "patchSetId": 1
@@ -571,6 +1135,30 @@
       "writtenOn": "2020-05-17T05:02:13Z",
       "side": 1,
       "message": "I think we should introduce the platform init first, then loader and isolations?",
+      "range": {
+        "startLine": 507,
+        "startChar": 0,
+        "endLine": 507,
+        "endChar": 10
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "672168f1_a6eae0f4",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "Yes, it makes sense. The platform init should be the first function the TF-M needs.",
+      "parentUuid": "36aab4f5_831d9e6b",
       "range": {
         "startLine": 507,
         "startChar": 0,
@@ -629,6 +1217,30 @@
     },
     {
       "key": {
+        "uuid": "a86021cb_c0041a9d",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "It is because we use a big array to include all the static array data and it cannot work with the variable-length array. But your suggestion is good, we do no need another deps array and we can try to put it here directly. But we need to change to not use the big array and to find every state data array directly. Let us do to do that.",
+      "parentUuid": "9cd85b7b_541091b7",
+      "range": {
+        "startLine": 591,
+        "startChar": 18,
+        "endLine": 591,
+        "endChar": 22
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4e8821f1_4c133537",
         "filename": "docs/design_documents/tfm_abstraction_layer.rst",
         "patchSetId": 1
@@ -652,6 +1264,30 @@
     },
     {
       "key": {
+        "uuid": "5b7a3399_92d49528",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "I think we can change to runtime_data[TFM_HAL_SERVICE_RUNTIME_SIZE] direclty.",
+      "parentUuid": "4e8821f1_4c133537",
+      "range": {
+        "startLine": 648,
+        "startChar": 12,
+        "endLine": 648,
+        "endChar": 24
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "284070d9_b0987fe5",
         "filename": "docs/design_documents/tfm_abstraction_layer.rst",
         "patchSetId": 1
@@ -663,6 +1299,30 @@
       "writtenOn": "2020-05-16T04:03:22Z",
       "side": 1,
       "message": "The service name is used for generating signals and SID, we don\u0027t need to keep it here. Nor in the SPM internal structure.",
+      "range": {
+        "startLine": 661,
+        "startChar": 14,
+        "endLine": 661,
+        "endChar": 18
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "063d19ed_175c391b",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "Good point, will remove it.",
+      "parentUuid": "284070d9_b0987fe5",
       "range": {
         "startLine": 661,
         "startChar": 14,
@@ -721,6 +1381,54 @@
     },
     {
       "key": {
+        "uuid": "60d1ceac_d874962d",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "After changing the runtime to a array, I think we can calculate the array size by using sizeof() to check it.",
+      "parentUuid": "8848591a_932e2e16",
+      "range": {
+        "startLine": 696,
+        "startChar": 36,
+        "endLine": 696,
+        "endChar": 56
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ac81a48_25bdc78f",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "Hmm, looks like it is not a generic name if using partition pointer as the input parameter. I am thinking we can use another way such as uint32_t *load_data as input so that the platform can choose how to use it by itself.",
+      "parentUuid": "1629fa85_965467b8",
+      "range": {
+        "startLine": 696,
+        "startChar": 57,
+        "endLine": 696,
+        "endChar": 70
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "48d2454f_df341700",
         "filename": "docs/design_documents/tfm_abstraction_layer.rst",
         "patchSetId": 1
@@ -732,6 +1440,30 @@
       "writtenOn": "2020-05-17T05:02:13Z",
       "side": 1,
       "message": "You need to list all possible errors here.",
+      "range": {
+        "startLine": 709,
+        "startChar": 0,
+        "endLine": 710,
+        "endChar": 22
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fc861c8_cb4a4443",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "Current, I think it should be all, for the return type is a pointer, we only can check if it is NLL or not.",
+      "parentUuid": "48d2454f_df341700",
       "range": {
         "startLine": 709,
         "startChar": 0,
@@ -767,6 +1499,30 @@
     },
     {
       "key": {
+        "uuid": "2ac98b48_2a3bb4cd",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "Keep it as it.",
+      "parentUuid": "0ca7c05c_8ab7b4a2",
+      "range": {
+        "startLine": 977,
+        "startChar": 0,
+        "endLine": 977,
+        "endChar": 12
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b0c4a3d8_1dfe2694",
         "filename": "docs/design_documents/tfm_abstraction_layer.rst",
         "patchSetId": 1
@@ -778,6 +1534,30 @@
       "writtenOn": "2020-05-16T04:03:22Z",
       "side": 1,
       "message": "Remove the _TYPE_ in each definiation.\n\nAnd detail the actions to be done for each measurement.",
+      "range": {
+        "startLine": 995,
+        "startChar": 0,
+        "endLine": 995,
+        "endChar": 34
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3ab32d1_5194dcea",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 995,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "Yes, I had add action detail int he function description. May be need a link to the related measurement.",
+      "parentUuid": "b0c4a3d8_1dfe2694",
       "range": {
         "startLine": 995,
         "startChar": 0,
@@ -813,6 +1593,30 @@
     },
     {
       "key": {
+        "uuid": "98120e8d_395d0e3b",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "Yes, the partition log will be better.",
+      "parentUuid": "9f0ce632_9c8e5aec",
+      "range": {
+        "startLine": 1049,
+        "startChar": 0,
+        "endLine": 1049,
+        "endChar": 36
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c8540361_4cd2465c",
         "filename": "docs/design_documents/tfm_abstraction_layer.rst",
         "patchSetId": 1
@@ -836,6 +1640,30 @@
     },
     {
       "key": {
+        "uuid": "c478b73a_feafeedd",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1166,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c8540361_4cd2465c",
+      "range": {
+        "startLine": 1166,
+        "startChar": 0,
+        "endLine": 1166,
+        "endChar": 81
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2a4de61_d4946279",
         "filename": "docs/design_documents/tfm_abstraction_layer.rst",
         "patchSetId": 1
@@ -847,6 +1675,30 @@
       "writtenOn": "2020-05-16T04:03:22Z",
       "side": 1,
       "message": "Add one more item here:\n\n- The implementation needs to finish the indicated initialization first then clear the corresponded bit. Clear all bits without finishing the initialization breaks the principle of this function.\n\nOr this should be introduced int the measurement step?",
+      "range": {
+        "startLine": 1212,
+        "startChar": 0,
+        "endLine": 1212,
+        "endChar": 1
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25b3f56d_02ca145a",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "Actually, it had been added in the line 1200. Let me enhance it as you suggest.",
+      "parentUuid": "d2a4de61_d4946279",
       "range": {
         "startLine": 1212,
         "startChar": 0,
@@ -882,6 +1734,30 @@
     },
     {
       "key": {
+        "uuid": "a18bef7a_071ceebd",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "I think it is simple to use this function to reset the system. I am not sure we have several different operations and need a unified interface to do that.",
+      "parentUuid": "f7eb4593_a61f1c7d",
+      "range": {
+        "startLine": 1221,
+        "startChar": 0,
+        "endLine": 1221,
+        "endChar": 22
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e7913c6_e7346b13",
         "filename": "docs/design_documents/tfm_abstraction_layer.rst",
         "patchSetId": 1
@@ -905,6 +1781,30 @@
     },
     {
       "key": {
+        "uuid": "8039649a_3ac450b6",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1255,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5e7913c6_e7346b13",
+      "range": {
+        "startLine": 1255,
+        "startChar": 0,
+        "endLine": 1255,
+        "endChar": 25
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "026b2cf9_d8ad37a8",
         "filename": "docs/design_documents/tfm_abstraction_layer.rst",
         "patchSetId": 1
@@ -916,6 +1816,30 @@
       "writtenOn": "2020-05-17T05:02:13Z",
       "side": 1,
       "message": "We decided to use uint32_t instead of four char. Update this part.",
+      "range": {
+        "startLine": 1352,
+        "startChar": 10,
+        "endLine": 1352,
+        "endChar": 28
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b4317b2_7ab16087",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1352,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "Thanks, I will update them.",
+      "parentUuid": "026b2cf9_d8ad37a8",
       "range": {
         "startLine": 1352,
         "startChar": 10,
@@ -951,6 +1875,30 @@
     },
     {
       "key": {
+        "uuid": "3bec6ff1_c1685185",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1493,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "It is used by the platform to indicate the security status of the irq. It will be used in the tfm_hal_config_irq(). And it can be extended in the future to support dynamically configure the IRQ as secure or non-secure.",
+      "parentUuid": "d861dda7_68a9fdb6",
+      "range": {
+        "startLine": 1493,
+        "startChar": 11,
+        "endLine": 1493,
+        "endChar": 23
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3df2f25e_94207d3d",
         "filename": "docs/design_documents/tfm_abstraction_layer.rst",
         "patchSetId": 1
@@ -962,6 +1910,30 @@
       "writtenOn": "2020-05-17T05:02:13Z",
       "side": 1,
       "message": "to be discussed. This should be called inside platform so no interface is needed.",
+      "range": {
+        "startLine": 1512,
+        "startChar": 0,
+        "endLine": 1512,
+        "endChar": 24
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1287b88_8fbf534e",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1512,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "This function is used to enable the global interrupt after all the secure partition is initialed(all irq belong to secure partition had configured). There only configure the external interrupts status in the platform init function.",
+      "parentUuid": "3df2f25e_94207d3d",
       "range": {
         "startLine": 1512,
         "startChar": 0,
@@ -997,6 +1969,30 @@
     },
     {
       "key": {
+        "uuid": "5403ece0_930fab29",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1730,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "25e5de2e_ad7aa2c1",
+      "range": {
+        "startLine": 1730,
+        "startChar": 0,
+        "endLine": 1730,
+        "endChar": 4
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45eebe04_a2b0f4d1",
         "filename": "docs/design_documents/tfm_abstraction_layer.rst",
         "patchSetId": 1
@@ -1017,6 +2013,30 @@
       "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ca42def_86bea114",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1732,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-19T10:17:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "45eebe04_a2b0f4d1",
+      "range": {
+        "startLine": 1732,
+        "startChar": 0,
+        "endLine": 1732,
+        "endChar": 5
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
