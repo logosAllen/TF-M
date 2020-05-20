@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e27c179_5d5abe70",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-05-20T14:10:43Z",
+      "side": 1,
+      "message": "let\u0027s not do parameter verification in the tests, that is the implementation\u0027s job",
+      "range": {
+        "startLine": 677,
+        "startChar": 4,
+        "endLine": 680,
+        "endChar": 5
+      },
+      "revId": "be386e55c015e1b4b4e84f1e7795d2892cc1c543",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a129779c_dfab6fc4",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-05-20T14:10:43Z",
+      "side": 1,
+      "message": "Why not pass alg \u003d PSA_ALG_AEAD_WITH_TAG_LENGTH(PSA_ALG_CCM, 8) as the input to the test in the first place?",
+      "range": {
+        "startLine": 684,
+        "startChar": 22,
+        "endLine": 684,
+        "endChar": 79
+      },
+      "revId": "be386e55c015e1b4b4e84f1e7795d2892cc1c543",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
