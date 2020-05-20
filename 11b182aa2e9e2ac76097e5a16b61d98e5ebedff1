@@ -91,6 +91,30 @@
       "revId": "11b182aa2e9e2ac76097e5a16b61d98e5ebedff1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "363b1fca_b9168a50",
+        "filename": "secure_fw/spm/spm_func.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-20T06:19:30Z",
+      "side": 1,
+      "message": "I find it too, I think it should be ok for this file is only for the library model. But please check it again.",
+      "parentUuid": "3d53d0c9_12c48dcb",
+      "range": {
+        "startLine": 397,
+        "startChar": 8,
+        "endLine": 397,
+        "endChar": 20
+      },
+      "revId": "11b182aa2e9e2ac76097e5a16b61d98e5ebedff1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
