@@ -1,0 +1,28 @@
+diff --git a/library/platform.c b/library/platform.c
+index 420d09ea1..b3a135ca2 100644
+--- a/library/platform.c
++++ b/library/platform.c
+@@ -59,8 +59,8 @@ static void platform_free_uninit( void *ptr )
+ #define MBEDTLS_PLATFORM_STD_FREE     platform_free_uninit
+ #endif /* !MBEDTLS_PLATFORM_STD_FREE */
+ 
+-static void * (*mbedtls_calloc_func)( size_t, size_t ) = MBEDTLS_PLATFORM_STD_CALLOC;
+-static void (*mbedtls_free_func)( void * ) = MBEDTLS_PLATFORM_STD_FREE;
++void * (*mbedtls_calloc_func)( size_t, size_t ) = MBEDTLS_PLATFORM_STD_CALLOC;
++void (*mbedtls_free_func)( void * ) = MBEDTLS_PLATFORM_STD_FREE;
+ 
+ void * mbedtls_calloc( size_t nmemb, size_t size )
+ {
+diff --git a/library/platform_util.c b/library/platform_util.c
+index b1f745097..29b440384 100644
+--- a/library/platform_util.c
++++ b/library/platform_util.c
+@@ -68,7 +68,7 @@
+  * mbedtls_platform_zeroize() to use a suitable implementation for their
+  * platform and needs.
+  */
+-static void * (* const volatile memset_func)( void *, int, size_t ) = memset;
++void * (* const volatile memset_func)( void *, int, size_t ) = memset;
+ 
+ void mbedtls_platform_zeroize( void *buf, size_t len )
+ {

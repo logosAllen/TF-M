@@ -112,4 +112,22 @@ target_link_libraries(mbedcrypto_bl2
 
 if (TFM_CODE_SHARING)
     compiler_create_shared_code(bl2 ${CMAKE_CURRENT_SOURCE_DIR}/src/shared_symbol_template.txt)
+
+    find_program(GIT_COMMAND git)
+    if (GIT_COMMAND)
+        message(STATUS "Applying code-sharing patch to mbedtls")
+        execute_process(COMMAND ${GIT_COMMAND}
+                        -C ${MBEDCRYPTO_PATH}
+                        apply --ignore-whitespace ${CMAKE_CURRENT_LIST_DIR}/src/mbed_share.patch
+                        OUTPUT_VARIABLE _RES
+                        ERROR_VARIABLE  _RES
+                        RESULT_VARIABLE _STATUS_CODE
+                        OUTPUT_STRIP_TRAILING_WHITESPACE
+        )
+        if (_STATUS_CODE GREATER 0)
+            message(FATAL_ERROR "ERROR: Failed to execute ${GIT_COMMAND} ${_RES} Hint: Patch might already applied.")
+        endif()
+    else()
+        message(FATAL_ERROR "Failed to find git. It must be installed and available on the PATH.")
+    endif()
 endif()
