@@ -139,6 +139,30 @@
       "revId": "11b182aa2e9e2ac76097e5a16b61d98e5ebedff1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5659b892_1d0cd3ff",
+        "filename": "secure_fw/spm/spm_func.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-20T11:42:03Z",
+      "side": 1,
+      "message": "If we create one thing good for everybody then itself won\u0027t be good enough. Now I have the plan to shrink the library model into one specific folder and shift it to SFN model step by step. So let do not cover library model while we are creating patches - if we have to, for example, the partition list thing ;(",
+      "parentUuid": "c5da776f_c8ef2a66",
+      "range": {
+        "startLine": 397,
+        "startChar": 8,
+        "endLine": 397,
+        "endChar": 20
+      },
+      "revId": "11b182aa2e9e2ac76097e5a16b61d98e5ebedff1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
