@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1cc2233_7212e427",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-20T06:13:33Z",
+      "side": 1,
+      "message": "This is not related to this topic, I suggest to create a new patch for it.",
+      "range": {
+        "startLine": 14,
+        "startChar": 3,
+        "endLine": 14,
+        "endChar": 69
+      },
+      "revId": "11b182aa2e9e2ac76097e5a16b61d98e5ebedff1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3554da83_680c2fd7",
+        "filename": "secure_fw/core/arch/include/tfm_arch_v8m.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-20T06:13:33Z",
+      "side": 1,
+      "message": "Please check if need adds them here, or we only need to add them in the atfm_arch_v8m.c.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 55
+      },
+      "revId": "11b182aa2e9e2ac76097e5a16b61d98e5ebedff1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
