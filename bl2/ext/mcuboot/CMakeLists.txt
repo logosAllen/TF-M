@@ -159,6 +159,17 @@ config_setting_shared_linker_flags(${PROJECT_NAME})
 
 if (CODE_SHARING)
 	compiler_create_shared_code(TARGET ${PROJECT_NAME} SHARED_SYMBOL_TEMPLATE ${TFM_ROOT_DIR}/bl2/src/shared_symbol_template.txt)
+
+   find_program(GIT_COMMAND git)
+    if (GIT_COMMAND)
+		message("-- Applying code-sharing patch to mbed-crypto")
+        execute_process(COMMAND ${GIT_COMMAND}
+						-C ${MBEDCRYPTO_SOURCE_DIR}
+						apply --ignore-whitespace ${TFM_ROOT_DIR}/bl2/src/mbed_share.patch
+						OUTPUT_QUIET ERROR_QUIET)
+	else()
+		message(FATAL_ERROR "Failed to find git. It must be installed and available on the PATH.")
+	endif()
 endif()
 
 #Add BL2 and MCUBOOT_IMAGE_NUMBER defines to linker to resolve symbols in region_defs.h and flash_layout.h
