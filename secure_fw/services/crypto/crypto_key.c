@@ -4,7 +4,6 @@
  * SPDX-License-Identifier: BSD-3-Clause
  *
  */
-
 #include <stddef.h>
 #include <stdint.h>
 
@@ -17,6 +16,7 @@
 
 #include "tfm_crypto_api.h"
 #include "tfm_crypto_defs.h"
+#include "psa/crypto_client_key_attr.h"
 #include <stdbool.h>
 
 #ifndef TFM_CRYPTO_MAX_KEY_HANDLES
@@ -37,7 +37,6 @@ static struct tfm_crypto_handle_owner_s
  * \defgroup public Public functions
  *
  */
-
 /*!@{*/
 psa_status_t tfm_crypto_key_attributes_from_client(
                              const psa_client_key_attributes_t *client_key_attr,
@@ -48,19 +47,17 @@ psa_status_t tfm_crypto_key_attributes_from_client(
         return PSA_ERROR_PROGRAMMER_ERROR;
     }
 
-    /* Domain parameters are not supported, ignore any passed by the client */
-    key_attributes->domain_parameters = NULL;
-    key_attributes->domain_parameters_size = 0;
+    *key_attributes = psa_key_attributes_init();
 
     /* Copy core key attributes from the client core key attributes */
-    key_attributes->core.type = client_key_attr->core.type;
-    key_attributes->core.lifetime = client_key_attr->core.lifetime;
-    key_attributes->core.policy = client_key_attr->core.policy;
-    key_attributes->core.bits = client_key_attr->core.bits;
-    key_attributes->core.flags = client_key_attr->core.flags;
+    key_attributes->core.type = client_key_attr->type;
+    key_attributes->core.lifetime = client_key_attr->lifetime;
+    key_attributes->core.policy.usage = client_key_attr->usage;
+    key_attributes->core.policy.alg = client_key_attr->alg;
+    key_attributes->core.bits = client_key_attr->bits;
 
     /* Use the client key id as the key_id and its partition id as the owner */
-    key_attributes->core.id.key_id = client_key_attr->core.id;
+    key_attributes->core.id.key_id = client_key_attr->id;
     key_attributes->core.id.owner = client_id;
 
     return PSA_SUCCESS;
@@ -74,19 +71,18 @@ psa_status_t tfm_crypto_key_attributes_to_client(
         return PSA_ERROR_PROGRAMMER_ERROR;
     }
 
-    /* Domain parameters are not supported, avoid passing any to the client */
-    client_key_attr->domain_parameters = NULL;
-    client_key_attr->domain_parameters_size = 0;
+    psa_client_key_attributes_t v = PSA_CLIENT_KEY_ATTRIBUTES_INIT;
+    *client_key_attr = v;
 
-    /* Copy core key attributes to the client core key attributes */
-    client_key_attr->core.type = key_attributes->core.type;
-    client_key_attr->core.lifetime = key_attributes->core.lifetime;
-    client_key_attr->core.policy = key_attributes->core.policy;
-    client_key_attr->core.bits = key_attributes->core.bits;
-    client_key_attr->core.flags = key_attributes->core.flags;
+    /* Copy core key attributes from the client core key attributes */
+    client_key_attr->type = key_attributes->core.type;
+    client_key_attr->lifetime = key_attributes->core.lifetime;
+    client_key_attr->usage = key_attributes->core.policy.usage;
+    client_key_attr->alg = key_attributes->core.policy.alg;
+    client_key_attr->bits = key_attributes->core.bits;
 
     /* Return the key_id as the client key id, do not return the owner */
-    client_key_attr->core.id = key_attributes->core.id.key_id;
+    client_key_attr->id = key_attributes->core.id.key_id;
 
     return PSA_SUCCESS;
 }
