@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a5b0aad_91edb8ae",
+        "filename": "interface/include/tfm_veneers.h.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000090
+      },
+      "writtenOn": "2020-05-21T02:21:39Z",
+      "side": 1,
+      "message": "As long as the application that uses these enumeration values is ALWAYS rebuilt WHENEVER the secure image that recognizes these enumeration values is rebuilt, this design works. Otherwise, the enumeration symbol values an application was built with could be come out of sync with the secure image.",
+      "revId": "08814d6598752c3a3270fbe46531f72b4165ba3b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
