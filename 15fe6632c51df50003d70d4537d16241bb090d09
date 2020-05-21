@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1994e963_f29cbf49",
+        "filename": "lib/ext/t_cose/crypto_adapters/t_cose_psa_crypto.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-21T09:17:08Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "ac32ccc1_594d2a26",
+      "range": {
+        "startLine": 425,
+        "startChar": 9,
+        "endLine": 425,
+        "endChar": 33
+      },
+      "revId": "15fe6632c51df50003d70d4537d16241bb090d09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12e09566_09d3ba8d",
         "filename": "lib/ext/t_cose/crypto_adapters/t_cose_psa_crypto.c",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2020-05-21T07:50:40Z",
       "side": 1,
       "message": "might aligned with this. 80 char rule violated anyway, but readability would be improved.",
+      "range": {
+        "startLine": 448,
+        "startChar": 53,
+        "endLine": 448,
+        "endChar": 59
+      },
+      "revId": "15fe6632c51df50003d70d4537d16241bb090d09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a409abe0_97fad2ef",
+        "filename": "lib/ext/t_cose/crypto_adapters/t_cose_psa_crypto.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-21T09:17:08Z",
+      "side": 1,
+      "message": "Convincing.",
+      "parentUuid": "12e09566_09d3ba8d",
       "range": {
         "startLine": 448,
         "startChar": 53,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3580fa99_4646a9f7",
+        "filename": "lib/ext/t_cose/crypto_adapters/t_cose_psa_crypto.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-21T09:17:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "74423ccf_0ac2ebc1",
+      "range": {
+        "startLine": 479,
+        "startChar": 8,
+        "endLine": 479,
+        "endChar": 15
+      },
+      "revId": "15fe6632c51df50003d70d4537d16241bb090d09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "863c091b_d34828b2",
         "filename": "lib/ext/t_cose/crypto_adapters/t_cose_psa_crypto.c",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "15fe6632c51df50003d70d4537d16241bb090d09",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d4cc2cc_1ecf092d",
+        "filename": "lib/ext/t_cose/crypto_adapters/t_cose_psa_crypto.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-21T09:17:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "863c091b_d34828b2",
+      "range": {
+        "startLine": 490,
+        "startChar": 4,
+        "endLine": 490,
+        "endChar": 52
+      },
+      "revId": "15fe6632c51df50003d70d4537d16241bb090d09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "5f5cd270_9b41fe49",
+        "filename": "lib/ext/t_cose/crypto_adapters/t_cose_psa_crypto.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-21T09:17:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ade93862_3c7bb00f",
+      "range": {
+        "startLine": 508,
+        "startChar": 3,
+        "endLine": 508,
+        "endChar": 52
+      },
+      "revId": "15fe6632c51df50003d70d4537d16241bb090d09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06faf7e7_879e6895",
         "filename": "lib/ext/t_cose/inc/t_cose_common.h",
         "patchSetId": 3
@@ -128,6 +248,30 @@
       "writtenOn": "2020-05-21T07:50:40Z",
       "side": 1,
       "message": "might add others as well",
+      "range": {
+        "startLine": 102,
+        "startChar": 8,
+        "endLine": 102,
+        "endChar": 33
+      },
+      "revId": "15fe6632c51df50003d70d4537d16241bb090d09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03211518_d320b2d2",
+        "filename": "lib/ext/t_cose/inc/t_cose_common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-21T09:17:08Z",
+      "side": 1,
+      "message": "Will do",
+      "parentUuid": "06faf7e7_879e6895",
       "range": {
         "startLine": 102,
         "startChar": 8,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "b96ceaf1_76cd1513",
+        "filename": "lib/ext/t_cose/inc/t_cose_mac0_sign.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-21T09:17:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b39ef2f1_714c002d",
+      "range": {
+        "startLine": 36,
+        "startChar": 15,
+        "endLine": 36,
+        "endChar": 16
+      },
+      "revId": "15fe6632c51df50003d70d4537d16241bb090d09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c649119_bd97fb6c",
         "filename": "lib/ext/t_cose/src/t_cose_crypto.h",
         "patchSetId": 3
@@ -174,6 +342,30 @@
       "writtenOn": "2020-05-21T07:50:40Z",
       "side": 1,
       "message": "should not be ideally all `in` parameter be `const \u003cTYPE\u003e \u003cVARIABLE\u003e`?",
+      "range": {
+        "startLine": 536,
+        "startChar": 10,
+        "endLine": 536,
+        "endChar": 12
+      },
+      "revId": "15fe6632c51df50003d70d4537d16241bb090d09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63ade74a_a93a31e1",
+        "filename": "lib/ext/t_cose/src/t_cose_crypto.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-21T09:17:08Z",
+      "side": 1,
+      "message": "Hmmm. It looks like a both \u0027in\u0027 and \u0027out\u0027 context, according to other operations above.",
+      "parentUuid": "4c649119_bd97fb6c",
       "range": {
         "startLine": 536,
         "startChar": 10,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "d61b2f17_6d60b8c0",
+        "filename": "lib/ext/t_cose/src/t_cose_crypto.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-21T09:17:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a7eea2a3_fe797e2e",
+      "range": {
+        "startLine": 550,
+        "startChar": 0,
+        "endLine": 552,
+        "endChar": 69
+      },
+      "revId": "15fe6632c51df50003d70d4537d16241bb090d09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c19b16a2_46e4e177",
         "filename": "lib/ext/t_cose/src/t_cose_mac0_sign.c",
         "patchSetId": 3
@@ -220,6 +436,30 @@
       "writtenOn": "2020-05-21T07:50:40Z",
       "side": 1,
       "message": "Are these updated compared to Sign1?",
+      "range": {
+        "startLine": 50,
+        "startChar": 3,
+        "endLine": 54,
+        "endChar": 7
+      },
+      "revId": "15fe6632c51df50003d70d4537d16241bb090d09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "808fd032_bfddde9f",
+        "filename": "lib/ext/t_cose/src/t_cose_mac0_sign.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-21T09:17:08Z",
+      "side": 1,
+      "message": "The execution is actually exactly the same as that in Sign1. So the stack cost should be the same, approximately.",
+      "parentUuid": "c19b16a2_46e4e177",
       "range": {
         "startLine": 50,
         "startChar": 3,
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "d538e374_2061ea78",
+        "filename": "lib/ext/t_cose/src/t_cose_mac0_sign.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-21T09:17:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b64040d1_47e71156",
+      "range": {
+        "startLine": 132,
+        "startChar": 13,
+        "endLine": 132,
+        "endChar": 37
+      },
+      "revId": "15fe6632c51df50003d70d4537d16241bb090d09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bee49e7e_2d5ca499",
         "filename": "lib/ext/t_cose/src/t_cose_mac0_sign.c",
         "patchSetId": 3
@@ -275,6 +539,30 @@
       "revId": "15fe6632c51df50003d70d4537d16241bb090d09",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3974ce48_1a16b726",
+        "filename": "lib/ext/t_cose/src/t_cose_mac0_sign.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-21T09:17:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bee49e7e_2d5ca499",
+      "range": {
+        "startLine": 166,
+        "startChar": 27,
+        "endLine": 166,
+        "endChar": 29
+      },
+      "revId": "15fe6632c51df50003d70d4537d16241bb090d09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -324,6 +612,54 @@
     },
     {
       "key": {
+        "uuid": "1fd2d5fd_3b4506be",
+        "filename": "lib/ext/t_cose/src/t_cose_mac0_sign.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-21T09:17:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "36ad8cba_61ab6f9b",
+      "range": {
+        "startLine": 177,
+        "startChar": 61,
+        "endLine": 177,
+        "endChar": 63
+      },
+      "revId": "15fe6632c51df50003d70d4537d16241bb090d09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb14167a_a96a90ba",
+        "filename": "lib/ext/t_cose/src/t_cose_mac0_sign.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-21T09:17:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e0964394_912e5b2f",
+      "range": {
+        "startLine": 177,
+        "startChar": 9,
+        "endLine": 177,
+        "endChar": 13
+      },
+      "revId": "15fe6632c51df50003d70d4537d16241bb090d09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa23af68_b5d0c935",
         "filename": "lib/ext/t_cose/src/t_cose_mac0_sign.c",
         "patchSetId": 3
@@ -347,6 +683,30 @@
     },
     {
       "key": {
+        "uuid": "517a3e8e_17ce5d59",
+        "filename": "lib/ext/t_cose/src/t_cose_mac0_sign.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-21T09:17:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fa23af68_b5d0c935",
+      "range": {
+        "startLine": 210,
+        "startChar": 51,
+        "endLine": 210,
+        "endChar": 54
+      },
+      "revId": "15fe6632c51df50003d70d4537d16241bb090d09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6fabc544_278b742c",
         "filename": "lib/ext/t_cose/src/t_cose_mac0_sign.c",
         "patchSetId": 3
@@ -358,6 +718,30 @@
       "writtenOn": "2020-05-21T07:50:40Z",
       "side": 1,
       "message": "might  easier to read To-Be-Maced, please replace all occurnace",
+      "range": {
+        "startLine": 268,
+        "startChar": 46,
+        "endLine": 268,
+        "endChar": 55
+      },
+      "revId": "15fe6632c51df50003d70d4537d16241bb090d09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd0c753d_f5a320e5",
+        "filename": "lib/ext/t_cose/src/t_cose_mac0_sign.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-21T09:17:08Z",
+      "side": 1,
+      "message": "I specially change it from To-Be-Maced to ToBeMaced, since ToBeMaced is the standard term defined in RFC8152",
+      "parentUuid": "6fabc544_278b742c",
       "range": {
         "startLine": 268,
         "startChar": 46,
@@ -393,6 +777,30 @@
     },
     {
       "key": {
+        "uuid": "10b865b7_d7edea9c",
+        "filename": "lib/ext/t_cose/src/t_cose_standard_constants.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-21T09:17:08Z",
+      "side": 1,
+      "message": "Oh no. Didn\u0027t notice this when I copied it from plain patches.",
+      "parentUuid": "b44d5ddd_37f352af",
+      "range": {
+        "startLine": 405,
+        "startChar": 0,
+        "endLine": 410,
+        "endChar": 4
+      },
+      "revId": "15fe6632c51df50003d70d4537d16241bb090d09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "42def2fb_de79b810",
         "filename": "lib/ext/t_cose/src/t_cose_util.c",
         "patchSetId": 3
@@ -413,6 +821,30 @@
       "revId": "15fe6632c51df50003d70d4537d16241bb090d09",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55bdf7bd_dacd2ae8",
+        "filename": "lib/ext/t_cose/src/t_cose_util.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-21T09:17:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "42def2fb_de79b810",
+      "range": {
+        "startLine": 99,
+        "startChar": 39,
+        "endLine": 99,
+        "endChar": 41
+      },
+      "revId": "15fe6632c51df50003d70d4537d16241bb090d09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -439,6 +871,30 @@
     },
     {
       "key": {
+        "uuid": "6aa95819_4dde8cca",
+        "filename": "lib/ext/t_cose/src/t_cose_util.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-21T09:17:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3c40d41f_f03d9f02",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 25
+      },
+      "revId": "15fe6632c51df50003d70d4537d16241bb090d09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86f05fc6_f9937006",
         "filename": "lib/ext/t_cose/src/t_cose_util.h",
         "patchSetId": 3
@@ -459,6 +915,30 @@
       "revId": "15fe6632c51df50003d70d4537d16241bb090d09",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adba7b74_57e42bd3",
+        "filename": "lib/ext/t_cose/src/t_cose_util.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-21T09:17:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "86f05fc6_f9937006",
+      "range": {
+        "startLine": 78,
+        "startChar": 37,
+        "endLine": 78,
+        "endChar": 38
+      },
+      "revId": "15fe6632c51df50003d70d4537d16241bb090d09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -485,6 +965,30 @@
     },
     {
       "key": {
+        "uuid": "67aa78c6_0890e6a4",
+        "filename": "lib/ext/t_cose/src/t_cose_util.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-21T09:17:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "91719d53_ee847352",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 3
+      },
+      "revId": "15fe6632c51df50003d70d4537d16241bb090d09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6a95fdf_74b8ce5e",
         "filename": "lib/ext/t_cose/src/t_cose_util.h",
         "patchSetId": 3
@@ -496,6 +1000,30 @@
       "writtenOn": "2020-05-21T07:50:40Z",
       "side": 1,
       "message": "Might To-Be-Maced better",
+      "range": {
+        "startLine": 88,
+        "startChar": 58,
+        "endLine": 88,
+        "endChar": 67
+      },
+      "revId": "15fe6632c51df50003d70d4537d16241bb090d09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f726584b_e466a1c8",
+        "filename": "lib/ext/t_cose/src/t_cose_util.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-21T09:17:08Z",
+      "side": 1,
+      "message": "Hmmm. Not sure. Better to keep align with RFC8152.",
+      "parentUuid": "a6a95fdf_74b8ce5e",
       "range": {
         "startLine": 88,
         "startChar": 58,
