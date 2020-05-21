@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88349685_76404988",
+        "filename": "lib/ext/t_cose/src/t_cose_crypto.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-05-21T12:38:59Z",
+      "side": 1,
+      "message": "hmac",
+      "range": {
+        "startLine": 718,
+        "startChar": 29,
+        "endLine": 718,
+        "endChar": 33
+      },
+      "revId": "26682f4e87fa35efbdea9556762ddedfabf10dac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9ba0d1a_0e88640a",
+        "filename": "lib/ext/t_cose/src/t_cose_mac0_sign.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-05-21T12:38:59Z",
+      "side": 1,
+      "message": "however some of the comes from t_cose_sign1_sign.c please fix them.\n\nturn to single line.",
+      "range": {
+        "startLine": 171,
+        "startChar": 5,
+        "endLine": 171,
+        "endChar": 7
+      },
+      "revId": "26682f4e87fa35efbdea9556762ddedfabf10dac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e975a4a_8ad3a6a0",
+        "filename": "lib/ext/t_cose/src/t_cose_mac0_sign.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-05-21T12:38:59Z",
+      "side": 1,
+      "message": "hmac",
+      "range": {
+        "startLine": 195,
+        "startChar": 25,
+        "endLine": 195,
+        "endChar": 29
+      },
+      "revId": "26682f4e87fa35efbdea9556762ddedfabf10dac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d208d78c_f813fcc6",
+        "filename": "lib/ext/t_cose/src/t_cose_mac0_verify.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-05-21T12:38:59Z",
+      "side": 1,
+      "message": "turn to single line",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 7
+      },
+      "revId": "26682f4e87fa35efbdea9556762ddedfabf10dac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
