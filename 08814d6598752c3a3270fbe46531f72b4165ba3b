@@ -34,6 +34,47 @@
       "revId": "08814d6598752c3a3270fbe46531f72b4165ba3b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63643d0f_e736a0c7",
+        "filename": "interface/include/tfm_veneers.h.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-05-21T10:56:22Z",
+      "side": 1,
+      "message": "Hmm, it does seem fragile and we are loosing the symbol validation of the function names done by the compiler as part of this change. By removing the Linkage to the symbol, there is no guarentee that the IDs on the client side are valid on the secure side.",
+      "parentUuid": "10734701_d9e5793b",
+      "revId": "08814d6598752c3a3270fbe46531f72b4165ba3b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab34c811_50982d97",
+        "filename": "interface/src/tfm_initial_attestation_func_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-05-21T10:56:22Z",
+      "side": 1,
+      "message": "This should take both in_ven and out_vec as arguments rather than being implicit in the macro definition.",
+      "range": {
+        "startLine": 51,
+        "startChar": 11,
+        "endLine": 51,
+        "endChar": 23
+      },
+      "revId": "08814d6598752c3a3270fbe46531f72b4165ba3b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
