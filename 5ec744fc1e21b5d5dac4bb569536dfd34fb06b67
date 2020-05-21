@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5922ed9b_95c81ff2",
+        "filename": "lib/ext/t_cose/crypto_adapters/t_cose_psa_crypto.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-21T09:28:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f22542dd_8ea183e9",
+      "range": {
+        "startLine": 541,
+        "startChar": 58,
+        "endLine": 541,
+        "endChar": 70
+      },
+      "revId": "5ec744fc1e21b5d5dac4bb569536dfd34fb06b67",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2af3e24_9204ff80",
         "filename": "lib/ext/t_cose/crypto_adapters/t_cose_psa_crypto.c",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "cc4d19a5_5c17f9d6",
+        "filename": "lib/ext/t_cose/crypto_adapters/t_cose_psa_crypto.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-21T09:28:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d2af3e24_9204ff80",
+      "range": {
+        "startLine": 573,
+        "startChar": 4,
+        "endLine": 573,
+        "endChar": 52
+      },
+      "revId": "5ec744fc1e21b5d5dac4bb569536dfd34fb06b67",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f70376e_80fb7c99",
         "filename": "lib/ext/t_cose/inc/t_cose_mac0_verify.h",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2020-05-21T08:37:17Z",
       "side": 1,
       "message": "This does not seems true.",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 14
+      },
+      "revId": "5ec744fc1e21b5d5dac4bb569536dfd34fb06b67",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6fae1e7_639743f8",
+        "filename": "lib/ext/t_cose/inc/t_cose_mac0_verify.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-21T09:28:09Z",
+      "side": 1,
+      "message": "Yep. Forget to remove it.",
+      "parentUuid": "3f70376e_80fb7c99",
       "range": {
         "startLine": 76,
         "startChar": 0,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "6ef9865a_dbeff25b",
+        "filename": "lib/ext/t_cose/src/t_cose_mac0_verify.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-21T09:28:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ab0f1133_580d994a",
+      "range": {
+        "startLine": 66,
+        "startChar": 27,
+        "endLine": 66,
+        "endChar": 34
+      },
+      "revId": "5ec744fc1e21b5d5dac4bb569536dfd34fb06b67",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40dcef2e_f22d453c",
         "filename": "lib/ext/t_cose/src/t_cose_mac0_verify.c",
         "patchSetId": 3
@@ -105,6 +201,30 @@
       "writtenOn": "2020-05-21T08:37:17Z",
       "side": 1,
       "message": "indefinite",
+      "range": {
+        "startLine": 131,
+        "startChar": 37,
+        "endLine": 131,
+        "endChar": 47
+      },
+      "revId": "5ec744fc1e21b5d5dac4bb569536dfd34fb06b67",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6590979_bb51fc9a",
+        "filename": "lib/ext/t_cose/src/t_cose_mac0_verify.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-21T09:28:09Z",
+      "side": 1,
+      "message": "I must point it out that those typos and */ were copied from original Sign1 files. :(",
+      "parentUuid": "40dcef2e_f22d453c",
       "range": {
         "startLine": 131,
         "startChar": 37,
@@ -137,6 +257,30 @@
       "revId": "5ec744fc1e21b5d5dac4bb569536dfd34fb06b67",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e21a4c24_35268d16",
+        "filename": "lib/ext/t_cose/src/t_cose_mac0_verify.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-21T09:28:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "25deec48_89946be5",
+      "range": {
+        "startLine": 132,
+        "startChar": 44,
+        "endLine": 132,
+        "endChar": 46
+      },
+      "revId": "5ec744fc1e21b5d5dac4bb569536dfd34fb06b67",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
