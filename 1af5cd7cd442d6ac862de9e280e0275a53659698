@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "db91dc58_de6d8729",
+        "filename": "test/suites/attestation/CMakeLists.inc",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-22T05:47:26Z",
+      "side": 1,
+      "message": "It is intended to only enable IAK access and verify IAT in test cases only in debug mode.",
+      "parentUuid": "132c162c_4fecc5cd",
+      "range": {
+        "startLine": 56,
+        "startChar": 82,
+        "endLine": 56,
+        "endChar": 129
+      },
+      "revId": "1af5cd7cd442d6ac862de9e280e0275a53659698",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "00993be1_e6204a69",
         "filename": "test/suites/attestation/attest_symmetric_iat_decode.c",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2020-05-21T11:42:45Z",
       "side": 1,
       "message": "Good idea to make this distinction that S can access to IAK but NS not and therefore HMAC tag is not verified. I\u0027m a bit concerned that it\u0027s ok that test code can access to tfm_plat_get_symmetric_iak(). Migth the same hard-coded key in test suite can be an alternate solution. But in that case a real platform implementation, which contains an indeed unique key cannot pass on test suite.\n\nBut somehow the best would be to verify the HMAC tag on NS side as well. At least if the hard-code key is used to sign the token.",
+      "range": {
+        "startLine": 37,
+        "startChar": 15,
+        "endLine": 37,
+        "endChar": 41
+      },
+      "revId": "1af5cd7cd442d6ac862de9e280e0275a53659698",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3360fecd_c2bd4f22",
+        "filename": "test/suites/attestation/attest_symmetric_iat_decode.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-22T05:47:26Z",
+      "side": 1,
+      "message": "It can work to verify with hard-coded template IAK only in debug. But it may require additional and more explicit warning that this test case may expose symmetric IAK.",
+      "parentUuid": "00993be1_e6204a69",
       "range": {
         "startLine": 37,
         "startChar": 15,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "64a4ebd4_ae560191",
+        "filename": "test/suites/attestation/attest_symmetric_iat_decode.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-22T05:47:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fd303163_54fb052b",
+      "range": {
+        "startLine": 62,
+        "startChar": 15,
+        "endLine": 62,
+        "endChar": 37
+      },
+      "revId": "1af5cd7cd442d6ac862de9e280e0275a53659698",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "524a70f6_77d3152b",
         "filename": "test/suites/attestation/attest_symmetric_iat_decode.c",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "1af5cd7cd442d6ac862de9e280e0275a53659698",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4eee74ad_069bf2f9",
+        "filename": "test/suites/attestation/attest_symmetric_iat_decode.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-22T05:47:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "524a70f6_77d3152b",
+      "range": {
+        "startLine": 88,
+        "startChar": 36,
+        "endLine": 90,
+        "endChar": 1
+      },
+      "revId": "1af5cd7cd442d6ac862de9e280e0275a53659698",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
