@@ -1304,11 +1304,26 @@ SECTIONS
      */
     .gnu.sgstubs : ALIGN(32)
     {
-        *(.gnu.sgstubs*)
         . = ALIGN(32);
-    } > VENEERS AT> VENEERS
-    Load$$LR$$LR_VENEER$$Base = ADDR(.gnu.sgstubs);
-    Load$$LR$$LR_VENEER$$Limit = ADDR(.gnu.sgstubs) + SIZEOF(.gnu.sgstubs);
+        Load$$LR$$LR_VENEER$$Base = ABSOLUTE(.);
+        *(.gnu.sgstubs*)
+    } > VENEERS
+
+    /*
+     * This is needed because the linker seems to place the veneers *after* the
+     * .gnu.sgstubs output section, so any end alignment applied inside it are
+     * placed before the veneers instead of after. Also, the end alignment seems
+     * to be ignored if not done in an output section, so this cannot be placed
+     * by itself after the .gnu.sgstubs section.
+     */
+    .sg_end_dummy : ALIGN(32)
+    {
+        . = ALIGN(32);
+        Load$$LR$$LR_VENEER$$Limit = ABSOLUTE(.);
+    } > VENEERS
+
+    ASSERT ((Load$$LR$$LR_VENEER$$Limit - Load$$LR$$LR_VENEER$$Base)
+            <= CMSE_VENEER_REGION_SIZE, "Veneer region overflowed")
 #endif
 
     Load$$LR$$LR_NS_PARTITION$$Base = NS_PARTITION_START;
