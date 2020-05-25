@@ -7,8 +7,8 @@
 
 {{utilities.donotedit_warning}}
 
-#ifndef __TFM_SPM_DB_INC__
-#define __TFM_SPM_DB_INC__
+#ifndef __TFM_SPM_DB_LIB_INC__
+#define __TFM_SPM_DB_LIB_INC__
 
 #include "spm_api.h"
 #include "psa_manifest/sid.h"
@@ -39,9 +39,6 @@
 /**************************************************************************/
 /** Declarations of partition init functions */
 /**************************************************************************/
-#ifdef TFM_PSA_API
-extern void tfm_nspm_thread_entry(void);
-#endif
 
 {% for manifest in manifests %}
     {% if manifest.attr.conditional %}
@@ -53,35 +50,7 @@ extern void {{manifest.manifest.entry_point}}(void);
     {% endif %}
 
 {% endfor %}
-/**************************************************************************/
-/** Memory region declarations */
-/**************************************************************************/
-#ifdef TFM_PSA_API
-REGION_DECLARE(Image$$, ARM_LIB_STACK, $$ZI$$Base);
-REGION_DECLARE(Image$$, ARM_LIB_STACK, $$ZI$$Limit);
 
-{% for manifest in manifests %}
-    {% if manifest.attr.conditional %}
-#ifdef {{manifest.attr.conditional}}
-    {% endif %}
-REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LINKER, $$Base);
-REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LINKER, $$Limit);
-REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LINKER, $$RO$$Base);
-REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LINKER, $$RO$$Limit);
-REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LINKER, _DATA$$RW$$Base);
-REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LINKER, _DATA$$RW$$Limit);
-REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LINKER, _DATA$$ZI$$Base);
-REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LINKER, _DATA$$ZI$$Limit);
-REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LINKER, _STACK$$ZI$$Base);
-REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LINKER, _STACK$$ZI$$Limit);
-    {% if manifest.attr.conditional %}
-#endif /* {{manifest.attr.conditional}} */
-    {% endif %}
-
-{% endfor %}
-#endif /* defined(TFM_PSA_API) */
-
-#ifndef TFM_PSA_API
 /**************************************************************************/
 /** Context stacks for IRQ handling */
 /**************************************************************************/
@@ -130,7 +99,6 @@ uint32_t *ctx_stack_list[] =
     {% endif %}
 {% endfor %}
 };
-#endif /* !defined(TFM_PSA_API) */
 
 /**************************************************************************/
 /** Dependencies array for Secure Partition */
@@ -163,42 +131,20 @@ static int32_t dependencies_{{manifest.manifest.name}}[] =
 const struct spm_partition_static_data_t static_data_list[] =
 {
     {
-#ifdef TFM_PSA_API
-        .psa_framework_version = 0x0100,
-#endif /* defined(TFM_PSA_API) */
         .partition_id         = TFM_SP_NON_SECURE_ID,
-#ifdef TFM_PSA_API
-#if TFM_MULTI_CORE_TOPOLOGY
-        .partition_flags      = SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_IPC,
-#else
-        .partition_flags      = SPM_PART_FLAG_APP_ROT | SPM_PART_FLAG_IPC,
-#endif
-        .partition_priority   = TFM_PRIORITY_LOW,
-        .partition_init       = tfm_nspm_thread_entry,
-#else
         .partition_flags      = 0,
-#endif
     },
 
-#ifndef TFM_PSA_API
     {
         .partition_id         = TFM_SP_CORE_ID,
         .partition_flags      = SPM_PART_FLAG_APP_ROT | SPM_PART_FLAG_PSA_ROT,
     },
-#endif
 
 {% for manifest in manifests %}
     {% if manifest.attr.conditional %}
 #ifdef {{manifest.attr.conditional}}
     {% endif %}
     {{'{'}}
-#ifdef TFM_PSA_API
-    {% if manifest.manifest.psa_framework_version == 1.0 %}
-        .psa_framework_version = 0x0100,
-    {% else %}
-        .psa_framework_version = 0,
-    {% endif %}
-#endif /* defined(TFM_PSA_API) */
         .partition_id         = {{manifest.manifest.name}},
     {% if manifest.attr.tfm_partition_ipc %}
         .partition_flags      = SPM_PART_FLAG_IPC
@@ -260,10 +206,7 @@ const struct tfm_spm_partition_platform_data_t *
 const struct tfm_spm_partition_platform_data_t **platform_data_list_list[] =
 {
     NULL,
-
-#ifndef TFM_PSA_API
     NULL,
-#endif
 
 {% for manifest in manifests %}
     {% if manifest.attr.conditional %}
@@ -282,49 +225,12 @@ const struct tfm_spm_partition_platform_data_t **platform_data_list_list[] =
 };
 
 /**************************************************************************/
-/** The memory data of the partition list */
-/**************************************************************************/
-#ifdef TFM_PSA_API
-const struct tfm_spm_partition_memory_data_t memory_data_list[] =
-{
-    {
-        .stack_bottom         = PART_REGION_ADDR(ARM_LIB_STACK, $$ZI$$Base),
-        .stack_top            = PART_REGION_ADDR(ARM_LIB_STACK, $$ZI$$Limit),
-        .rw_start             = PART_REGION_ADDR(ARM_LIB_STACK, $$ZI$$Base),
-    },
-{% for manifest in manifests %}
-    {% if manifest.attr.conditional %}
-#ifdef {{manifest.attr.conditional}}
-    {% endif %}
-    {{'{'}}
-        .code_start           = PART_REGION_ADDR({{manifest.manifest.name}}_LINKER, $$Base),
-        .code_limit           = PART_REGION_ADDR({{manifest.manifest.name}}_LINKER, $$Limit),
-        .ro_start             = PART_REGION_ADDR({{manifest.manifest.name}}_LINKER, $$RO$$Base),
-        .ro_limit             = PART_REGION_ADDR({{manifest.manifest.name}}_LINKER, $$RO$$Limit),
-        .rw_start             = PART_REGION_ADDR({{manifest.manifest.name}}_LINKER, _DATA$$RW$$Base),
-        .rw_limit             = PART_REGION_ADDR({{manifest.manifest.name}}_LINKER, _DATA$$RW$$Limit),
-        .zi_start             = PART_REGION_ADDR({{manifest.manifest.name}}_LINKER, _DATA$$ZI$$Base),
-        .zi_limit             = PART_REGION_ADDR({{manifest.manifest.name}}_LINKER, _DATA$$ZI$$Limit),
-        .stack_bottom         = PART_REGION_ADDR({{manifest.manifest.name}}_LINKER, _STACK$$ZI$$Base),
-        .stack_top            = PART_REGION_ADDR({{manifest.manifest.name}}_LINKER, _STACK$$ZI$$Limit),
-    {{'},'}}
-    {% if manifest.attr.conditional %}
-#endif /* {{manifest.attr.conditional}} */
-    {% endif %}
-
-{% endfor %}
-};
-#endif /* defined(TFM_PSA_API) */
-
-/**************************************************************************/
 /** The partition list for the DB */
 /**************************************************************************/
 static struct spm_partition_desc_t partition_list [] =
 {
     {{'{{0}}'}}, /* placeholder for Non-secure internal partition */
-#ifndef TFM_PSA_API
     {{'{{0}}'}},   /* placeholder for TF-M Core internal partition */
-#endif
 
 {% for manifest in manifests %}
     /* -----------------------------------------------------------------------*/
@@ -349,10 +255,8 @@ static struct spm_partition_desc_t partition_list [] =
 struct spm_partition_db_t g_spm_partition_db = {
     .is_init = 0,
     .partition_count = sizeof(partition_list) / sizeof(partition_list[0]),
-#ifndef TFM_PSA_API
     .running_partition_idx = 0,
-#endif
     .partitions = partition_list,
 };
 
-#endif /* __TFM_SPM_DB_INC__ */
+#endif /* __TFM_SPM_DB_LIB_INC__ */
