@@ -158,6 +158,8 @@ config_setting_shared_compiler_flags(${PROJECT_NAME})
 config_setting_shared_linker_flags(${PROJECT_NAME})
 
 if (CODE_SHARING)
+	embedded_set_target_link_defines(TARGET ${PROJECT_NAME} DEFINES "CODE_SHARING")
+	embedded_set_target_compile_defines(TARGET ${PROJECT_NAME} LANGUAGE C DEFINES "CODE_SHARING" APPEND)
 	compiler_create_shared_code(TARGET ${PROJECT_NAME} SHARED_SYMBOL_TEMPLATE ${TFM_ROOT_DIR}/bl2/src/shared_symbol_template.txt)
 
    find_program(GIT_COMMAND git)

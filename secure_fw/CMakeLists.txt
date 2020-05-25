@@ -165,6 +165,10 @@ if(BOOT_DATA_AVAILABLE)
 	embedded_set_target_compile_defines(TARGET ${PROJECT_OBJ_LIB} LANGUAGE C DEFINES BOOT_DATA_AVAILABLE APPEND)
 endif()
 
+if(CODE_SHARING)
+	embedded_set_target_compile_defines(TARGET ${PROJECT_OBJ_LIB} LANGUAGE C DEFINES "CODE_SHARING" APPEND)
+endif()
+
 if (NOT DEFINED CORE_TEST)
 	message(FATAL_ERROR "Incomplete build configuration: CORE_TEST is undefined.")
 elseif(CORE_TEST)
@@ -329,6 +333,7 @@ function(set_up_secure_fw_build)
 	endif()
 
 if (CODE_SHARING)
+	embedded_set_target_link_defines(TARGET ${EXE_NAME} DEFINES "CODE_SHARING")
 	if (DEFINED SHARED_CODE_PATH)
 		#Shared code comes outside of TF-M build, its location defined by SHARED_CODE_PATH
 		compiler_link_shared_code(TARGET           ${EXE_NAME}
