@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "445e2141_a27a6073",
+        "filename": "secure_fw/services/crypto/CMakeLists.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-25T02:27:05Z",
+      "side": 1,
+      "message": "Does it use this user-defined macro to include the tfm_profile_s_mbedcrypto_config.h?\nIf so I think we can add some comment in here or doc to say this. If not or has added it in somewhere, please ignore it.",
+      "range": {
+        "startLine": 31,
+        "startChar": 17,
+        "endLine": 31,
+        "endChar": 36
+      },
+      "revId": "f51bd996db48dacfc0457c2261dab3359c4b7e67",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
