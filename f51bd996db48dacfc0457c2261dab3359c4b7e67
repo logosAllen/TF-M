@@ -22,6 +22,30 @@
       "revId": "f51bd996db48dacfc0457c2261dab3359c4b7e67",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8843cc3c_4404b851",
+        "filename": "secure_fw/services/crypto/CMakeLists.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-25T02:33:02Z",
+      "side": 1,
+      "message": "It is specified in https://git.trustedfirmware.org/trusted-firmware-m.git/tree/docs/design_documents/tfm_crypto_design.rst#n182",
+      "parentUuid": "445e2141_a27a6073",
+      "range": {
+        "startLine": 31,
+        "startChar": 17,
+        "endLine": 31,
+        "endChar": 36
+      },
+      "revId": "f51bd996db48dacfc0457c2261dab3359c4b7e67",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
