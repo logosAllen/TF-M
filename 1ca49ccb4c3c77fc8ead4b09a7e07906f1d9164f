@@ -128,6 +128,30 @@
       "revId": "1ca49ccb4c3c77fc8ead4b09a7e07906f1d9164f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b630bec_f38e15be",
+        "filename": "secure_fw/core/arch/tfm_arch.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-26T08:01:31Z",
+      "side": 1,
+      "message": "I\u0027d argue that this piece of data is brought in by this patch and makes the implementation more complex. We shall not make it more complex and then simplify it.",
+      "parentUuid": "3c3951f8_d32a915e",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "1ca49ccb4c3c77fc8ead4b09a7e07906f1d9164f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
