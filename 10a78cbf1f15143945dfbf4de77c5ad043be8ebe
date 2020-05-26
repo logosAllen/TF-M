@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6f00cba1_730df4d8",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 829,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-26T03:27:21Z",
+      "side": 1,
+      "message": "Yep. Padding mode doesn\u0027t matter in this test case.",
+      "parentUuid": "88176a2b_8a34282e",
+      "range": {
+        "startLine": 829,
+        "startChar": 26,
+        "endLine": 829,
+        "endChar": 45
+      },
+      "revId": "10a78cbf1f15143945dfbf4de77c5ad043be8ebe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bb85ee1f_329df6b2",
         "filename": "test/suites/crypto/crypto_tests_common.c",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2020-05-26T02:41:49Z",
       "side": 1,
       "message": "This alg is different from the original one.\nAnd the PKSC7 is not in the list at all.\nCould you explain on these?",
+      "range": {
+        "startLine": 978,
+        "startChar": 26,
+        "endLine": 978,
+        "endChar": 45
+      },
+      "revId": "10a78cbf1f15143945dfbf4de77c5ad043be8ebe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "574c0d35_e8097ce9",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-26T03:27:21Z",
+      "side": 1,
+      "message": "The padding mode is not checked in this test case. Moreover, padding mode is only critical during actual encryption/decryption operation. It is irrelevant in persistent key storage.",
+      "parentUuid": "bb85ee1f_329df6b2",
       "range": {
         "startLine": 978,
         "startChar": 26,
