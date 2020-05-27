@@ -40,6 +40,11 @@ LR_CODE NS_CODE_START {
         * (.ramfunc)
     }
 
+#if defined(PSA_API_TEST_NS)
+    PSA_API_TEST_NVMEM PSA_API_TEST_NVMEM_START EMPTY PSA_API_TEST_NVMEM_SIZE {
+    }
+#endif
+
 #if defined (NS_DATA_SHARED_START)
     /* Shared memory data */
     TFM_SHARED_MEM NS_DATA_SHARED_START EMPTY NS_DATA_SHARED_SIZE {
@@ -57,4 +62,3 @@ LR_CODE NS_CODE_START {
      */
     ScatterAssert(ImageLimit(SRAM_WATERMARK) <= NS_DATA_START + NS_DATA_SIZE)
 }
-
