@@ -2,6 +2,86 @@
   "comments": [
     {
       "key": {
+        "uuid": "e328bd23_aa5d1c41",
+        "filename": "tools/irq_test/README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-05-27T14:28:19Z",
+      "side": 1,
+      "message": "The testcase contains steps[] doesn\u0027t seem to be filename whereas this seems to need the test case file. Would prefer a different name for this option if that is the case.",
+      "range": {
+        "startLine": 130,
+        "startChar": 59,
+        "endLine": 130,
+        "endChar": 103
+      },
+      "revId": "501d0e86d2af8458b58a5ba715fcfd65f92fbf8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa5de9d1_2baa3cd1",
+        "filename": "tools/irq_test/README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-05-27T14:28:19Z",
+      "side": 1,
+      "message": "Would recommend to add a priority field for the interrupts. this would allow interrupt priority tests to added later.",
+      "revId": "501d0e86d2af8458b58a5ba715fcfd65f92fbf8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71f50d6a_5da63814",
+        "filename": "tools/irq_test/README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-05-27T14:28:19Z",
+      "side": 1,
+      "message": "use the same irq as listed above as it is better for readability.",
+      "range": {
+        "startLine": 242,
+        "startChar": 29,
+        "endLine": 242,
+        "endChar": 42
+      },
+      "revId": "501d0e86d2af8458b58a5ba715fcfd65f92fbf8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5adce544_f4798fee",
+        "filename": "tools/irq_test/README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-05-27T14:28:19Z",
+      "side": 1,
+      "message": "The readme seems to be implicitly expecting the TF-M to be built is a certan way using the default tests. This build config can be mentioned somewhere.",
+      "revId": "501d0e86d2af8458b58a5ba715fcfd65f92fbf8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e39a5df3_07c19bb7",
         "filename": "tools/irq_test/tools/generate_breakpoints.py",
         "patchSetId": 1
