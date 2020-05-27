@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e39a5df3_07c19bb7",
+        "filename": "tools/irq_test/tools/generate_breakpoints.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-05-27T13:59:44Z",
+      "side": 1,
+      "message": "This fails for non utf-8 encoded files in the tree. Need a try exception loop to retry with a different format.",
+      "revId": "501d0e86d2af8458b58a5ba715fcfd65f92fbf8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
