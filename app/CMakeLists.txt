@@ -345,6 +345,10 @@ function(set_up_app_build)
 		embedded_set_target_link_defines(TARGET ${EXE_NAME} DEFINES "BL2" "MCUBOOT_IMAGE_NUMBER=${MCUBOOT_IMAGE_NUMBER}")
 	endif()
 
+	if (PSA_API_TEST_NS)
+		embedded_set_target_link_defines(TARGET ${EXE_NAME} DEFINES "PSA_API_TEST_NS")
+	endif()
+
 	#We depend on the non secure tests. See if the library target is available.
 	if(TARGET tfm_non_secure_tests)
 		#If yes, then use the library.
