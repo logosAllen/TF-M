@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "ea04ba0d_b6e7e33b",
+        "filename": "secure_fw/spm/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-27T03:17:37Z",
+      "side": 1,
+      "message": "- If we can why we don\u0027t hide the higher address together to avoid the \u0027looks\u0027?\n\n- This patch is the first step for incoming enhancements, has a concern about performance so we just + loop_index as the first step. The upcoming one would be:\n\n(address \u0026 masks[loop_index]) + loop_index\n\nWhich is similar to the formula you provided.\n\nAnd leave configurable definitions for users to provide a different conversion mechanism is also possible.",
+      "parentUuid": "7f8c5904_f5ec231e",
+      "range": {
+        "startLine": 83,
+        "startChar": 18,
+        "endLine": 84,
+        "endChar": 54
+      },
+      "revId": "b1ca1fbf833d8851a236b37d586f7aaf1228b75f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f1ed6ac2_da190fc5",
         "filename": "secure_fw/spm/spm_ipc.c",
         "patchSetId": 1
