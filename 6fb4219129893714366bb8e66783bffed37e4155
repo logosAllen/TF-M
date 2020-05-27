@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5254fd6_51659302",
+        "filename": "secure_fw/services/crypto/crypto_key.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-05-27T12:55:52Z",
+      "side": 1,
+      "message": "this should be\n\"Copy key attributes to the client core key attributes\"",
+      "range": {
+        "startLine": 77,
+        "startChar": 7,
+        "endLine": 77,
+        "endChar": 67
+      },
+      "revId": "6fb4219129893714366bb8e66783bffed37e4155",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
