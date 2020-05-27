@@ -25,6 +25,10 @@ define region NS_CODE_region =   mem:[from NS_CODE_START size NS_CODE_SIZE];
 
 define region NS_RAM_region  =   mem:[from NS_DATA_START size NS_DATA_SIZE];
 
+#if defined(PSA_API_TEST_NS)
+define region PSA_NVMEM_region = mem:[from NS_DATA_PSA_NVMEM_START size NS_DATA_PSA_NVMEM_SIZE];
+#endif
+
 #if defined (NS_DATA_SHARED_START)
     /* Shared memory data */
 define region TFM_SHARED_MEM =   mem:[from NS_DATA_SHARED_START size NS_DATA_SHARED_SIZE];
