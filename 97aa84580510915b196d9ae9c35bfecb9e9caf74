@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77121f48_27f2be04",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-27T07:04:11Z",
+      "side": 1,
+      "message": "focuses",
+      "range": {
+        "startLine": 25,
+        "startChar": 47,
+        "endLine": 25,
+        "endChar": 53
+      },
+      "revId": "97aa84580510915b196d9ae9c35bfecb9e9caf74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "033181df_ea8d8f6b",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-27T07:04:11Z",
+      "side": 1,
+      "message": "What about giving a brief introduction about what parts will be talked, like this:\nThe source structure mainly focuses on these parts: Root directly, platform, secure_fw, test.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 42
+      },
+      "revId": "97aa84580510915b196d9ae9c35bfecb9e9caf74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddaffdde_f9c069ab",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-27T07:04:11Z",
+      "side": 1,
+      "message": "Note? what about add \u0027(Note)\u0027 after it?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 4
+      },
+      "revId": "97aa84580510915b196d9ae9c35bfecb9e9caf74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbe59221_38034bb5",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-27T07:04:11Z",
+      "side": 1,
+      "message": "Does it need a \".. table::\" to say this is a table?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 13
+      },
+      "revId": "97aa84580510915b196d9ae9c35bfecb9e9caf74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18204be9_ecfe0564",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-27T07:04:11Z",
+      "side": 1,
+      "message": "Move the description below the table?",
+      "range": {
+        "startLine": 61,
+        "startChar": 44,
+        "endLine": 69,
+        "endChar": 32
+      },
+      "revId": "97aa84580510915b196d9ae9c35bfecb9e9caf74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4074abf8_ed62ac72",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-27T07:04:11Z",
+      "side": 1,
+      "message": "I think we can remove this line and add some comments in the above line should be enough.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 59
+      },
+      "revId": "97aa84580510915b196d9ae9c35bfecb9e9caf74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c312077e_0830c7f9",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-27T07:04:11Z",
+      "side": 1,
+      "message": "what about func for it is used in the current code.",
+      "range": {
+        "startLine": 106,
+        "startChar": 6,
+        "endLine": 106,
+        "endChar": 9
+      },
+      "revId": "97aa84580510915b196d9ae9c35bfecb9e9caf74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dec34e59_4c588345",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-27T07:04:11Z",
+      "side": 1,
+      "message": "Only a sprt in the lib folder?",
+      "range": {
+        "startLine": 151,
+        "startChar": 4,
+        "endLine": 151,
+        "endChar": 8
+      },
+      "revId": "97aa84580510915b196d9ae9c35bfecb9e9caf74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "465580e9_7f700867",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-27T07:04:11Z",
+      "side": 1,
+      "message": "I think it is better to use psa_call().",
+      "range": {
+        "startLine": 181,
+        "startChar": 32,
+        "endLine": 181,
+        "endChar": 40
+      },
+      "revId": "97aa84580510915b196d9ae9c35bfecb9e9caf74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "746b3f15_a5d660e9",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-27T07:04:11Z",
+      "side": 1,
+      "message": "for?",
+      "range": {
+        "startLine": 183,
+        "startChar": 33,
+        "endLine": 183,
+        "endChar": 36
+      },
+      "revId": "97aa84580510915b196d9ae9c35bfecb9e9caf74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b0f5e82_228887c9",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-27T07:04:11Z",
+      "side": 1,
+      "message": "between.",
+      "range": {
+        "startLine": 185,
+        "startChar": 4,
+        "endLine": 185,
+        "endChar": 11
+      },
+      "revId": "97aa84580510915b196d9ae9c35bfecb9e9caf74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
