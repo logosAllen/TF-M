@@ -46,6 +46,30 @@
       "revId": "87ab1fe679e15c0042529a5a12fbae2bb064d7b8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79f0b7ed_37a6debf",
+        "filename": "secure_fw/interface/dev/include/tfm/compiler_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-27T03:04:01Z",
+      "side": 1,
+      "message": "Updated with a \u0027recommended\u0027 in the new patchset,",
+      "parentUuid": "9be34337_6de277e7",
+      "range": {
+        "startLine": 14,
+        "startChar": 7,
+        "endLine": 14,
+        "endChar": 77
+      },
+      "revId": "87ab1fe679e15c0042529a5a12fbae2bb064d7b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
