@@ -22,6 +22,30 @@
       "revId": "87ab1fe679e15c0042529a5a12fbae2bb064d7b8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9be34337_6de277e7",
+        "filename": "secure_fw/interface/dev/include/tfm/compiler_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-27T03:02:39Z",
+      "side": 1,
+      "message": "Hi Chris,\nThose SPM HAL implementation files are put under the platform folder, so the platform source has the chance to include this file but we do not recommend that.\nThe reason is the platform sources (CMSIS as an example) defines rich defs for platform usage, while the platform uses CMSIS style definitions everywhere, this option is mainly for the style alignment in the platform sources.\n\nIn the next patchset, I will remove this line since this point is nontrivial actually.",
+      "parentUuid": "ef7a8759_8a9135d9",
+      "range": {
+        "startLine": 14,
+        "startChar": 7,
+        "endLine": 14,
+        "endChar": 77
+      },
+      "revId": "87ab1fe679e15c0042529a5a12fbae2bb064d7b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
