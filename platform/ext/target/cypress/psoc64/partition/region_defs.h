@@ -69,6 +69,7 @@
  *
  * 0x0803_0000 - 0x080E_7FFF Non-secure (736KB)
  *    0x0803_0000 - 0x080E_6FFF Non-secure OS/App (732KB)
+ *      0x080E_6C00 - 0x080E_6FFF PSA NVMEM (PSA_NVMEM_SIZE, 1KB) (if PSA_API_TEST_NS)
  *    0x080E_7000 - 0x080E_7FFF Shared memory (NS_DATA_SHARED_SIZE, 4KB)
  * 0x080E_8000 - 0x080F_FFFF System reserved memory (96KB)
  * 0x0810_0000 End of RAM
@@ -158,6 +159,12 @@
 #define NS_DATA_SHARED_START (NS_DATA_START + NS_DATA_SIZE - \
                               NS_DATA_SHARED_SIZE)
 #define NS_DATA_SHARED_LIMIT (NS_DATA_SHARED_START + NS_DATA_SHARED_SIZE - 1)
+
+/* PSA NVMEM: before Shared memory */
+#ifdef PSA_API_TEST_NS
+#define NS_DATA_PSA_NVMEM_SIZE  0x400
+#define NS_DATA_PSA_NVMEM_START (NS_DATA_SHARED_START - NS_DATA_PSA_NVMEM_SIZE)
+#endif /* PSA_API_TEST_NS */
 
 /* Shared variables addresses */
 /* ipcWaitMessageStc, cy_flash.c */

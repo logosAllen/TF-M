@@ -302,6 +302,14 @@ SECTIONS
     Image$$ER_TFM_DATA$$Base = ADDR(.data);
     Image$$ER_TFM_DATA$$Limit = ADDR(.data) + SIZEOF(.data) + SIZEOF(.bss);
 
+#if defined(PSA_API_TEST_NS)
+    .PSA_NVMEM NS_DATA_PSA_NVMEM_START (NOLOAD) :
+    {
+        __psa_nvmem_start = .;
+        . += NS_DATA_PSA_NVMEM_SIZE;
+    } > ram
+#endif
+
 #if defined (NS_DATA_SHARED_START)
     .TFM_SHARED NS_DATA_SHARED_START (NOLOAD) :
     {
