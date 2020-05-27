@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "4ed3b2b6_9c1e2e97",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-27T02:39:19Z",
+      "side": 1,
+      "message": "I have a very limited vocabulary but this word may not precisely describe the patch.\nWhat about \"distributed\"?",
+      "parentUuid": "535de551_a23e2f54",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "1ca49ccb4c3c77fc8ead4b09a7e07906f1d9164f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6511b0ec_7c40a97f",
         "filename": "secure_fw/core/arch/include/tfm_arch.h",
         "patchSetId": 5
@@ -191,6 +215,30 @@
       "side": 1,
       "message": "After HAL took place all these things are gone (no region.h is allowed in spm sources). This is a staging patch so please do not ask for perfect every corner.",
       "parentUuid": "c78e3c0f_70cc7824",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "1ca49ccb4c3c77fc8ead4b09a7e07906f1d9164f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10286048_c797c930",
+        "filename": "secure_fw/core/arch/tfm_arch.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-27T02:39:19Z",
+      "side": 1,
+      "message": "IMO, it is irrelevant to HAL. This one can be called anywhere now inside TF-M. It may require a dedicated patch to fix this piece of definitions at first.\nIf it is an obvious issue, please fix it at first instead of making it worse and waiting for a future patch.",
+      "parentUuid": "be2d5dbd_c341b2ac",
       "range": {
         "startLine": 10,
         "startChar": 0,
