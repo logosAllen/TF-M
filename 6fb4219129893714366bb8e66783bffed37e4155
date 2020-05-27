@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "5e96f777_d62d22b1",
+        "filename": "interface/include/psa/crypto_client_key_attr.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-05-27T15:07:17Z",
+      "side": 1,
+      "message": "Might be better to give it a more general name like crypto_client_struct.h in case we need to add more in the future",
+      "revId": "6fb4219129893714366bb8e66783bffed37e4155",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f5254fd6_51659302",
         "filename": "secure_fw/services/crypto/crypto_key.c",
         "patchSetId": 1
@@ -18,6 +35,29 @@
         "startChar": 7,
         "endLine": 77,
         "endChar": 67
+      },
+      "revId": "6fb4219129893714366bb8e66783bffed37e4155",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cd01808_bf94921a",
+        "filename": "secure_fw/services/crypto/tfm_crypto_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-05-27T15:07:17Z",
+      "side": 1,
+      "message": "I think this typedef may as well go in the above header as it does not conflict with another typename in the crypto headers, and saves remembering to add it each time the header is included. Either that, or just use the struct typename directly in the service without the typedef.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 71
       },
       "revId": "6fb4219129893714366bb8e66783bffed37e4155",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
