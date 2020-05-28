@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "26bd5fb4_9e8b52d1",
+        "filename": "docs/glossary.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-28T07:41:26Z",
+      "side": 1,
+      "message": "I have some confusion here. We re-define some items which are not the same as PSA FF defined, and more focus on the TF-M scope.\nI am not sure we should copy the whole define about it from PSA FF directly. ok, maybe I can highlight some words from it.",
+      "parentUuid": "6dec4975_fa9cf2b2",
+      "range": {
+        "startLine": 21,
+        "startChar": 7,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "445c996f518fd4fc3e7a3dbbaaebbb51ad7a3e77",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a992f13e_8b62b686",
         "filename": "docs/glossary.rst",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "445c996f518fd4fc3e7a3dbbaaebbb51ad7a3e77",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "603ff0b5_b46b8281",
+        "filename": "docs/glossary.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-28T07:41:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a992f13e_8b62b686",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 1
+      },
+      "revId": "445c996f518fd4fc3e7a3dbbaaebbb51ad7a3e77",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "611f00e5_60bef881",
+        "filename": "docs/glossary.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-28T07:41:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bad02e9a_73cc7c3b",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "445c996f518fd4fc3e7a3dbbaaebbb51ad7a3e77",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6169bab8_b4b39d7b",
         "filename": "docs/glossary.rst",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "445c996f518fd4fc3e7a3dbbaaebbb51ad7a3e77",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0665df1e_89007fba",
+        "filename": "docs/glossary.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-28T07:41:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6169bab8_b4b39d7b",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "445c996f518fd4fc3e7a3dbbaaebbb51ad7a3e77",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
