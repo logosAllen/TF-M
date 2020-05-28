@@ -22,6 +22,30 @@
       "revId": "ba520c1ff694ffd97df92b04a2ae78b197d8868a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4afa2758_d00f046f",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-28T09:59:53Z",
+      "side": 1,
+      "message": "Because we require two AES modes here. If we fail to find out one in [1 : N - 1], the last one can be skipped at all.",
+      "parentUuid": "635b6c15_054c3365",
+      "range": {
+        "startLine": 908,
+        "startChar": 20,
+        "endLine": 908,
+        "endChar": 40
+      },
+      "revId": "ba520c1ff694ffd97df92b04a2ae78b197d8868a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
