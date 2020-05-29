@@ -70,6 +70,30 @@
       "revId": "ba520c1ff694ffd97df92b04a2ae78b197d8868a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77722418_8f99a734",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-29T02:16:36Z",
+      "side": 1,
+      "message": "That is either unnecessary. Profile Small is only one config and all the other configs include 2 AES mode and therefore it is likely to successfully find out two AES mode for test. The additional check of i can be saved.",
+      "parentUuid": "0a69d68f_68c07dfb",
+      "range": {
+        "startLine": 908,
+        "startChar": 20,
+        "endLine": 908,
+        "endChar": 40
+      },
+      "revId": "ba520c1ff694ffd97df92b04a2ae78b197d8868a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
