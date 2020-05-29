@@ -24,7 +24,7 @@
  *
  */
 __attribute__((noreturn))
-void test_app(void *argument)
+void tfm_integ_test_entry(void *argument)
 {
     UNUSED_VARIABLE(argument);
 

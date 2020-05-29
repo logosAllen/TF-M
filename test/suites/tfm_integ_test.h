@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -32,7 +32,7 @@ __asm("  .global __ARM_use_no_argv\n");
  *        integration tests
  *
  */
-void test_app(void *argument);
+void tfm_integ_test_entry(void *argument);
 #endif /* TEST_FRAMEWORK_NS */
 
 /**
