@@ -202,7 +202,8 @@ elseif(BUILD_TARGET_CFG)
   if (TFM_PARTITION_PLATFORM)
     list(APPEND ALL_SRC_C_S "${PLATFORM_DIR}/target/cypress/psoc64/services/src/tfm_platform_system.c")
   endif()
-  list(APPEND ALL_SRC_C_S "${PLATFORM_DIR}/common/tfm_platform.c")
+  list(APPEND ALL_SRC_C_S "${PLATFORM_DIR}/common/tfm_platform.c"
+                          "${PLATFORM_DIR}/common/hal/tfm_hal_platform.c")
   embedded_include_directories(PATH "${PLATFORM_DIR}/common" ABSOLUTE)
 endif()
 
