@@ -7,7 +7,7 @@
 
 #include "tfm_api.h"
 #include "cmsis_os2.h"
-#include "tfm_integ_test.h"
+#include "test/suites/tfm_integ_test.h"
 #include "tfm_ns_svc.h"
 #include "tfm_ns_interface.h"
 #ifdef TEST_FRAMEWORK_NS
@@ -164,7 +164,7 @@ int main(void)
     tfm_ns_interface_init();
 
 #if defined(TEST_FRAMEWORK_NS)
-    thread_func = test_app;
+    thread_func = tfm_integ_test_entry;
 #elif defined(PSA_API_TEST_NS)
     thread_func = psa_api_test;
 #endif

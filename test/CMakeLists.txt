@@ -181,6 +181,7 @@ if (TFM_BUILD_IN_SPE)
 else ()
 	#Build the non-secure library
 	set(CMAKE_STATIC_LIBRARY_PREFIX_C "lib")
+	list(APPEND ALL_SRC_C_NS "${CMAKE_CURRENT_SOURCE_DIR}/suites/tfm_integ_test.c")
 	add_library(tfm_non_secure_tests STATIC ${ALL_SRC_C} ${ALL_SRC_C_NS})
 
 	embedded_target_include_directories(TARGET tfm_non_secure_tests PATH ${CMSIS_DIR}/RTOS2/Include ABSOLUTE APPEND)

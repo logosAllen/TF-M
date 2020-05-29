@@ -7,7 +7,6 @@
 
 #include "core_ns_tests.h"
 #include "tfm_api.h"
-#include "app/tfm_integ_test.h"
 #include "cmsis_os2.h"
 #include "tfm_nspm_api.h"
 #include "tfm_veneers.h"
