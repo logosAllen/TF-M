@@ -1,6 +1,7 @@
 ##################
 Trusted Firmware-M
 ##################
+
 The Trusted Firmware-M software implementation contained in this project is
 designed to be a reference implementation of the
 `Platform Security Architecture`_ (PSA) for `ARMv7-M and Armv8-M`_.
