@@ -22,28 +22,54 @@ following commands:
             ../
     $ make install
 
+Flashing with pyocd
+-------------------
+
+By default, the LPCXpresso55S69 ships with DAPLink firmware installed, which
+can be used with the latest version of pyocd_.
+
+.. _pyocd: https://github.com/mbedmicro/pyOCD
+
+Pyocd can be installed on your system via the following command:
+
+.. code:: bash
+
+    $ pip install -U pyocd
+
+You can then flash the TF-M firmware images as follows:
+
+NOTE: There may be a noticeable delay when connecting to the DAPLink firmware
+with pyocd, but the following command can be used to connect and flash the
+firmware images:
+
+.. code:: bash
+
+    $ pyocd commander -t lpc55s69
+    Waiting for a debug probe to be connected...
+    Connected to LPC55S69JBD100 [Running]: XXXXXXXX
+    >>> erase
+    >>> load tfm_ns.hex
+    [====================] 100%
+    >>> load tfm_s.hex
+    [====================] 100%
+    >>> reset
+    Resetting target
+
 Flashing and debugging with Segger J-Link
 -----------------------------------------
 
-The LPCXpresso55S69 ships, by default, with DAPLink firmware, which may
-not work reliably on Rev A2 hardware outside of the MCUXpresso or other
-IDEs.
-
-It is highly recommended to update the LPC-Link 2 debugger on the
-development board with the firmware provided by Segger, which makes the
-device behave as if there is an on-board J-Link debugger.
+The LPCXpresso55S69 ships, by default, with DAPLink firmware, which can be used
+with the MCUXpresso or other IDEs, or with pyOCD, described above. If you are
+more familiar with Segger's J-Link, however, the debug MCU on the
+LPCXpresso55S69 can also be updated to work with a version of the J-Link
+firmware.
 
 Update the LPC-Link 2 to Segger J-Link
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 -  Install a recent version of the `J-Link Software and Documentation
    Pack <https://www.segger.com/downloads/jlink#J-LinkSoftwareAndDocumentationPack>`__.
-   Version **6.56d** was used with this guide.
-
-    **Warning**: The **6.60x** J-Link software package seems to have
-    problems connecting to the J-Link device, and hangs with
-    ``Connecting to J-Link via   USB...``. **6.56d** is recommended
-    until this issue is resolved.
+   Version **6.56d** was used with this guide. Never versions may be available.
 
 -  Update the on-board LPC-Link 2 to use the latest J-Link firmware,
    following the instructions from Segger: `Getting Started with
@@ -149,11 +175,18 @@ Debugging with GDB
     :ref:`docs/user_guides/tfm_build_instruction:Configuring the build`
 
 
-Start the GDB server, pointing to the secure application image:
+With the J-Link, start the GDB server, pointing to the secure application
+image as follows:
 
 .. code:: bash
 
     JLinkGDBServer -device lpc55s69 -if swd -speed 2000
+
+If you are using pyOCD, run:
+
+.. code:: bash
+
+    >>> gdbserver start
 
 Connecting to the GDB server in ``tui`` mode
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -173,6 +206,13 @@ With ``JLinkGDBServer`` (default port 2331):
 
     (gdb) target remote:2331
     Remote debugging using :2331
+
+With ``pyocd`` (default port 3333):
+
+.. code:: bash
+
+    (gdb) target remote:3333
+    Remote debugging using :3333
 
 Reset and stop at ``main``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
