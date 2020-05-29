@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82f9ca50_f2336909",
+        "filename": "secure_fw/core/ipc/include/tfm_message_queue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-29T07:36:25Z",
+      "side": 1,
+      "message": "Please keep aligned with lines above.\nThe same as those lines below.",
+      "range": {
+        "startLine": 19,
+        "startChar": 36,
+        "endLine": 19,
+        "endChar": 38
+      },
+      "revId": "7da4a1f13f785f3ce0e211e499e9aaf280688104",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f53646b9_3096dd88",
+        "filename": "secure_fw/spm/spm_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-29T07:36:25Z",
+      "side": 1,
+      "message": "Please improve this piece of description.\npsa_handle_t is defined as int32_t and negative values indicate error. By contrast, it can be very possible to assign a tfm_conn_handle_t instance whose MSB of address is set.\nTherefore, I\u0027d suggest to simply state that \"Otherwise service handle is created successfully\"",
+      "range": {
+        "startLine": 494,
+        "startChar": 1,
+        "endLine": 494,
+        "endChar": 50
+      },
+      "revId": "7da4a1f13f785f3ce0e211e499e9aaf280688104",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43685fa4_cb0b062c",
+        "filename": "secure_fw/spm/spm_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-29T07:36:25Z",
+      "side": 1,
+      "message": "const",
+      "revId": "7da4a1f13f785f3ce0e211e499e9aaf280688104",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a79a1973_b9d128df",
+        "filename": "secure_fw/spm/spm_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-29T07:36:25Z",
+      "side": 1,
+      "message": "I\u0027d prefer \"if (handle)\".",
+      "range": {
+        "startLine": 438,
+        "startChar": 8,
+        "endLine": 438,
+        "endChar": 22
+      },
+      "revId": "7da4a1f13f785f3ce0e211e499e9aaf280688104",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7771f908_22eddda7",
+        "filename": "secure_fw/spm/spm_psa_client_call.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-05-29T07:36:25Z",
+      "side": 1,
+      "message": "!connect_handle",
+      "range": {
+        "startLine": 81,
+        "startChar": 8,
+        "endLine": 81,
+        "endChar": 30
+      },
+      "revId": "7da4a1f13f785f3ce0e211e499e9aaf280688104",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
