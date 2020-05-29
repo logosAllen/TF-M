@@ -45,6 +45,92 @@
       "revId": "613c4a88bd1dfe172ff7cc1a61245fefe44e0e2f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc739f23_3701cfee",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-29T02:26:28Z",
+      "side": 1,
+      "message": "TFM_HAL_MEMINFO_TYPE_VENEER",
+      "range": {
+        "startLine": 587,
+        "startChar": 0,
+        "endLine": 587,
+        "endChar": 28
+      },
+      "revId": "613c4a88bd1dfe172ff7cc1a61245fefe44e0e2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d63671cc_ac52f269",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-29T02:26:28Z",
+      "side": 1,
+      "message": "This memory type exists on TrustZone based secure firmware implementation, other implementation type does not have such memory info.",
+      "revId": "613c4a88bd1dfe172ff7cc1a61245fefe44e0e2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8599a0b0_a56f85fa",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-29T02:26:28Z",
+      "side": 1,
+      "message": "TFM_HAL_MEMINFO_TYPE_PARTITION_RUNTIME_META",
+      "range": {
+        "startLine": 595,
+        "startChar": 0,
+        "endLine": 595,
+        "endChar": 36
+      },
+      "revId": "613c4a88bd1dfe172ff7cc1a61245fefe44e0e2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9146459_aea5187e",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-29T02:26:28Z",
+      "side": 1,
+      "message": "tfm_hal_get_meminfo",
+      "range": {
+        "startLine": 798,
+        "startChar": 19,
+        "endLine": 798,
+        "endChar": 47
+      },
+      "revId": "613c4a88bd1dfe172ff7cc1a61245fefe44e0e2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
