@@ -1593,6 +1593,30 @@
     },
     {
       "key": {
+        "uuid": "5d028aaf_7a2c5834",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-29T09:45:52Z",
+      "side": 1,
+      "message": "We need it to let the platform to configure non-secure code run environment, I think it is better to do that in platform init.",
+      "parentUuid": "9ee1c7b8_f3db9a27",
+      "range": {
+        "startLine": 1004,
+        "startChar": 0,
+        "endLine": 1004,
+        "endChar": 32
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3a23f667_dda7d06f",
         "filename": "docs/design_documents/tfm_abstraction_layer.rst",
         "patchSetId": 1
@@ -1604,6 +1628,30 @@
       "writtenOn": "2020-05-27T01:44:19Z",
       "side": 1,
       "message": "Unnecessary?",
+      "range": {
+        "startLine": 1013,
+        "startChar": 0,
+        "endLine": 1013,
+        "endChar": 34
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b75ecda_09d4fd5b",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-29T09:45:52Z",
+      "side": 1,
+      "message": "It is no SP interrupt, it is the basic interrupt resource setting, such as set nonsecure interrupt source.",
+      "parentUuid": "3a23f667_dda7d06f",
       "range": {
         "startLine": 1013,
         "startChar": 0,
@@ -1639,6 +1687,30 @@
     },
     {
       "key": {
+        "uuid": "146ad38f_9571ef16",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-29T09:45:52Z",
+      "side": 1,
+      "message": "For we need to reset the system for psa_panic(), so we need the platform to initialize the reset configure.",
+      "parentUuid": "5e2fd79e_2204150c",
+      "range": {
+        "startLine": 1022,
+        "startChar": 0,
+        "endLine": 1022,
+        "endChar": 30
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4bd63a00_3bf5a832",
         "filename": "docs/design_documents/tfm_abstraction_layer.rst",
         "patchSetId": 1
@@ -1650,6 +1722,30 @@
       "writtenOn": "2020-05-27T01:44:19Z",
       "side": 1,
       "message": "system control",
+      "range": {
+        "startLine": 1031,
+        "startChar": 0,
+        "endLine": 1031,
+        "endChar": 30
+      },
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "662813f8_149bbd82",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-29T09:45:52Z",
+      "side": 1,
+      "message": "No clock configure required in the current TF-M, I will remove it.",
+      "parentUuid": "4bd63a00_3bf5a832",
       "range": {
         "startLine": 1031,
         "startChar": 0,
@@ -1720,6 +1816,24 @@
       "writtenOn": "2020-05-27T01:44:19Z",
       "side": 1,
       "message": "Missed measurements:\n- Arch: set limitation, set priority, config handlers.",
+      "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12e353ed_e04c26a4",
+        "filename": "docs/design_documents/tfm_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1050,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-29T09:45:52Z",
+      "side": 1,
+      "message": "Let me add such info.",
+      "parentUuid": "be7dc34a_c0afcb6a",
       "revId": "106603a2c2eaea7aea3ffedf7739a15a84d5ab93",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true

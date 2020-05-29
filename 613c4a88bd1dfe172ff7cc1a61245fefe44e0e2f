@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "538d8702_17f2d9b4",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-29T09:45:52Z",
+      "side": 1,
+      "message": "Thanks, it is better.",
+      "parentUuid": "98dddcff_fe69d405",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 62
+      },
+      "revId": "613c4a88bd1dfe172ff7cc1a61245fefe44e0e2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "11e45ae2_a2ea9c08",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "613c4a88bd1dfe172ff7cc1a61245fefe44e0e2f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a50ab25_d22debb2",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-29T09:45:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "11e45ae2_a2ea9c08",
+      "range": {
+        "startLine": 100,
+        "startChar": 30,
+        "endLine": 100,
+        "endChar": 34
+      },
+      "revId": "613c4a88bd1dfe172ff7cc1a61245fefe44e0e2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "165f3e3e_bf6d9735",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-29T09:45:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fc739f23_3701cfee",
+      "range": {
+        "startLine": 587,
+        "startChar": 0,
+        "endLine": 587,
+        "endChar": 28
+      },
+      "revId": "613c4a88bd1dfe172ff7cc1a61245fefe44e0e2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d63671cc_ac52f269",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 3
@@ -85,6 +157,24 @@
       "revId": "613c4a88bd1dfe172ff7cc1a61245fefe44e0e2f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "205673b7_b195b91e",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-29T09:45:52Z",
+      "side": 1,
+      "message": "It is based on current usage, and it is only called when using TrustZone, so it should be ok.",
+      "parentUuid": "d63671cc_ac52f269",
+      "revId": "613c4a88bd1dfe172ff7cc1a61245fefe44e0e2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "fd6eb7fd_a5350791",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-29T09:45:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8599a0b0_a56f85fa",
+      "range": {
+        "startLine": 595,
+        "startChar": 0,
+        "endLine": 595,
+        "endChar": 36
+      },
+      "revId": "613c4a88bd1dfe172ff7cc1a61245fefe44e0e2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9146459_aea5187e",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 3
@@ -131,6 +245,30 @@
       "revId": "613c4a88bd1dfe172ff7cc1a61245fefe44e0e2f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f2d780e_0f83146a",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-05-29T09:45:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e9146459_aea5187e",
+      "range": {
+        "startLine": 798,
+        "startChar": 19,
+        "endLine": 798,
+        "endChar": 47
+      },
+      "revId": "613c4a88bd1dfe172ff7cc1a61245fefe44e0e2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
