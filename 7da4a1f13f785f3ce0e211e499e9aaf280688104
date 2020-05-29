@@ -88,6 +88,30 @@
     },
     {
       "key": {
+        "uuid": "d101859c_d6d9ea20",
+        "filename": "secure_fw/spm/spm_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-05-29T07:50:33Z",
+      "side": 1,
+      "message": "That\u0027s for bool. Use NULL for the pointer.",
+      "parentUuid": "a79a1973_b9d128df",
+      "range": {
+        "startLine": 438,
+        "startChar": 8,
+        "endLine": 438,
+        "endChar": 22
+      },
+      "revId": "7da4a1f13f785f3ce0e211e499e9aaf280688104",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7771f908_22eddda7",
         "filename": "secure_fw/spm/spm_psa_client_call.c",
         "patchSetId": 3
