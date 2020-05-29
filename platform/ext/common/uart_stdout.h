@@ -20,16 +20,6 @@
 #include <stdint.h>
 
 /**
- * \brief UART channels that
- *        can be used from TFM
- */
-enum uart_channel {
-    UART0_CHANNEL = 0,
-    UART1_CHANNEL,
-    UART_INVALID
-};
-
-/**
  * \brief Initializes the STDIO.
  *
  */
