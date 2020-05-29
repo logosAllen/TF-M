@@ -73,7 +73,6 @@ embedded_include_directories(PATH ${TFM_ROOT_DIR}/app ABSOLUTE)
 set(NS_APP_SRC "${CMSIS_DIR}/RTOS2/RTX/Config/RTX_Config.c"
 	"${CMSIS_DIR}/RTOS2/RTX/Source/rtx_lib.c"
 	"${APP_DIR}/main_ns.c"
-	"${APP_DIR}/tfm_integ_test.c"
 	"${APP_DIR}/os_wrapper_cmsis_rtos_v2.c"
 	"${TFM_ROOT_DIR}/interface/src/log/tfm_log_raw.c"
 	)
