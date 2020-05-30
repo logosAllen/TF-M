@@ -6,7 +6,7 @@
  */
 
 #include <inttypes.h>
-#include "core/tfm_core_svc.h"
+#include "tfm/tfm_core_svc.h"
 #include "psa/client.h"
 #include "tfm_api.h"
 
