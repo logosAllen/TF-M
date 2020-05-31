@@ -6,7 +6,7 @@
  */
 
 #include "tfm_arch.h"
-#include "tfm_core_utils.h"
+#include "runtime/libc_forward.h"
 
 #ifdef TFM_PSA_API
 static void tfm_arch_init_state_ctx(struct tfm_state_context_t *p_stat_ctx,
@@ -41,11 +41,11 @@ void tfm_arch_init_context(struct tfm_arch_ctx_t *p_actx,
     p_stat_ctx--;
 
     /* State context is considerate at thread start.*/
-    tfm_core_util_memset(p_stat_ctx, 0, sizeof(*p_stat_ctx));
+    spm_memset(p_stat_ctx, 0, sizeof(*p_stat_ctx));
     tfm_arch_init_state_ctx(p_stat_ctx, param, pfn);
 
     /* Initialize architecture context */
-    tfm_core_util_memset(p_actx, 0, sizeof(*p_actx));
+    spm_memset(p_actx, 0, sizeof(*p_actx));
     tfm_arch_init_actx(p_actx, (uint32_t)p_stat_ctx, (uint32_t)stk_btm);
 }
 

@@ -32,6 +32,7 @@ set(SFW_IPC_SPM_DIR ${CMAKE_CURRENT_LIST_DIR})
 set(SFW_SPM_DIR "${SFW_IPC_SPM_DIR}/..")
 set(SFW_SPM_ARCH_DIR "${SFW_SPM_DIR}/arch")
 set(SFW_SPM_INIT_DIR "${SFW_SPM_DIR}/init")
+set(SFW_SHARED_DIR "${SFW_SPM_DIR}/../shared")
 
 set (SFW_IPC_SPM_SRC
 		"${SFW_SPM_INIT_DIR}/tfm_boot_data.c"
@@ -41,12 +42,13 @@ set (SFW_IPC_SPM_SRC
 		"${SFW_IPC_SPM_DIR}/tfm_core_svcalls_ipc.c"
 		"${SFW_IPC_SPM_DIR}/tfm_message_queue.c"
 		"${SFW_IPC_SPM_DIR}/../runtime/utilities.c"
-		"${SFW_IPC_SPM_DIR}/../runtime/tfm_core_utils.c"
 		"${SFW_IPC_SPM_DIR}/../runtime/spm_api.c"
 		"${SFW_IPC_SPM_DIR}/../runtime/tfm_spm_services.c"
 		"${SFW_IPC_SPM_DIR}/tfm_pools.c"
 		"${SFW_IPC_SPM_DIR}/tfm_thread.c"
 		"${SFW_IPC_SPM_DIR}/tfm_wait.c"
+		"${SFW_SHARED_DIR}/runtime/libc_memset.c"
+		"${SFW_SHARED_DIR}/runtime/libc_memcpy.c"
 	)
 
 if (DEFINED TFM_MULTI_CORE_TOPOLOGY AND TFM_MULTI_CORE_TOPOLOGY)
@@ -71,6 +73,8 @@ embedded_include_directories(PATH ${SFW_IPC_SPM_DIR} ABSOLUTE)
 embedded_include_directories(PATH ${SFW_IPC_SPM_DIR}/include ABSOLUTE)
 embedded_include_directories(PATH ${TFM_ROOT_DIR}/interface/include ABSOLUTE)
 embedded_include_directories(PATH ${TFM_ROOT_DIR}/secure_fw/include ABSOLUTE)
+embedded_include_directories(PATH ${TFM_ROOT_DIR}/secure_fw/shared/runtime ABSOLUTE)
+embedded_include_directories(PATH ${TFM_ROOT_DIR}/secure_fw/spm ABSOLUTE)
 embedded_include_directories(PATH ${TFM_ROOT_DIR}/secure_fw/spm/include ABSOLUTE)
 embedded_include_directories(PATH ${TFM_ROOT_DIR}/secure_fw/spm/arch/include ABSOLUTE)
 embedded_include_directories(PATH ${TFM_ROOT_DIR}/bl2/include ABSOLUTE)

@@ -7,6 +7,7 @@
 #include <inttypes.h>
 #include <stdbool.h>
 #include <stdlib.h>
+#include "runtime/libc_forward.h"
 #include "tfm_thread.h"
 #include "tfm_wait.h"
 #include "psa/client.h"
@@ -17,7 +18,6 @@
 #include "tfm_list.h"
 #include "tfm_pools.h"
 #include "tfm_memory_utils.h"
-#include "tfm_core_utils.h"
 
 int32_t tfm_pool_init(struct tfm_pool_instance_t *pool, size_t poolsz,
                       size_t chunksz, size_t num)
@@ -36,7 +36,7 @@ int32_t tfm_pool_init(struct tfm_pool_instance_t *pool, size_t poolsz,
     }
 
     /* Buffer should be BSS cleared but clear it again */
-    tfm_core_util_memset(pool, 0, poolsz);
+    spm_memset(pool, 0, poolsz);
 
     /* Chain pool chunks */
     tfm_list_init(&pool->chunks_list);

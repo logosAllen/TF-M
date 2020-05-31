@@ -17,17 +17,19 @@
 #   ALL_SRC_ASM_S: assembly source files to be compiled will be added to this list. This shall be added to your add_executable or add_library command.
 #   Include directories will be modified by using the include_directories() commands as needed.
 
-#Get the current directory where this file is located.
-set(LIBSPRT_DIR ${CMAKE_CURRENT_LIST_DIR})
-
 if(NOT DEFINED TFM_ROOT_DIR)
     message(FATAL_ERROR "Please set TFM_ROOT_DIR before including this file.")
 endif()
 
+#Get the current directory where this file is located.
+set(LIBSPRT_DIR ${CMAKE_CURRENT_LIST_DIR})
+set(SHARED_SRC_DIR "${LIBSPRT_DIR}/../../../shared")
+
 set (LIBSPRT_C_SRC
-    "${LIBSPRT_DIR}/tfm_libsprt_c_memcpy.c"
-    "${LIBSPRT_DIR}/tfm_libsprt_c_memmove.c"
-    "${LIBSPRT_DIR}/tfm_libsprt_c_memcmp.c"
+    "${SHARED_SRC_DIR}/runtime/libc_memset.c"
+    "${SHARED_SRC_DIR}/runtime/libc_memcmp.c"
+    "${SHARED_SRC_DIR}/runtime/libc_memcpy.c"
+    "${SHARED_SRC_DIR}/runtime/libc_memmove.c"
     "${TFM_ROOT_DIR}/interface/src/log/tfm_log_raw.c")
 
 if (TFM_PSA_API)
@@ -43,4 +45,7 @@ list(APPEND ALL_SRC_C_S ${LIBSPRT_C_SRC})
 unset(LIBSPRT_C_SRC)
 
 #Setting include directories
+embedded_include_directories(PATH ${LIBSPRT_DIR} ABSOLUTE)
+embedded_include_directories(PATH ${SHARED_SRC_DIR} ABSOLUTE)
 embedded_include_directories(PATH ${TFM_ROOT_DIR}/interface/include ABSOLUTE)
+embedded_include_directories(PATH ${TFM_ROOT_DIR}/secure_fw/include ABSOLUTE)
