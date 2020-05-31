@@ -32,6 +32,7 @@ set(SFW_FUNC_SPM_DIR ${CMAKE_CURRENT_LIST_DIR})
 set(SFW_SPM_DIR "${SFW_FUNC_SPM_DIR}/..")
 set(SFW_SPM_ARCH_DIR "${SFW_SPM_DIR}/arch")
 set(SFW_SPM_INIT_DIR "${SFW_SPM_DIR}/init")
+set(SFW_SHARED_DIR "${SFW_SPM_DIR}/../shared")
 
 set (SFW_FUNC_SPM_SRC
 		"${SFW_SPM_INIT_DIR}/tfm_boot_data.c"
@@ -44,9 +45,11 @@ set (SFW_FUNC_SPM_SRC
 		"${SFW_FUNC_SPM_DIR}/tfm_nspm_func.c"
 		"${SFW_FUNC_SPM_DIR}/../runtime/utilities.c"
 		"${SFW_FUNC_SPM_DIR}/../runtime/tfm_core_mem_check.c"
-		"${SFW_FUNC_SPM_DIR}/../runtime/tfm_core_utils.c"
 		"${SFW_FUNC_SPM_DIR}/tfm_veneers.c"
 		"${SFW_FUNC_SPM_DIR}/arch.c"
+		"${SFW_SHARED_DIR}/runtime/libc_memset.c"
+		"${SFW_SHARED_DIR}/runtime/libc_memcpy.c"
+
 	)
 
 #Append all our source files to global lists.
@@ -57,6 +60,8 @@ unset(SFW_FUNC_SPM_SRC)
 embedded_include_directories(PATH ${SFW_FUNC_SPM_DIR} ABSOLUTE)
 embedded_include_directories(PATH ${TFM_ROOT_DIR}/interface/include ABSOLUTE)
 embedded_include_directories(PATH ${TFM_ROOT_DIR}/secure_fw/include ABSOLUTE)
+embedded_include_directories(PATH ${TFM_ROOT_DIR}/secure_fw/shared/runtime ABSOLUTE)
+embedded_include_directories(PATH ${TFM_ROOT_DIR}/secure_fw/spm ABSOLUTE)
 embedded_include_directories(PATH ${TFM_ROOT_DIR}/secure_fw/spm/include ABSOLUTE)
 embedded_include_directories(PATH ${TFM_ROOT_DIR}/secure_fw/spm/arch/include ABSOLUTE)
 embedded_include_directories(PATH ${TFM_ROOT_DIR}/bl2/include ABSOLUTE)

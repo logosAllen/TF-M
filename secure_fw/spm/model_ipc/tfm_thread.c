@@ -5,13 +5,13 @@
  *
  */
 #include <inttypes.h>
+#include "runtime/libc_forward.h"
 #include "tfm_arch.h"
 #include "tfm_thread.h"
 #include "utilities.h"
 #include "tfm_memory_utils.h"
 #include "tfm/tfm_core_svc.h"
 #include "spm_api.h"
-#include "tfm_core_utils.h"
 
 /* Force ZERO in case ZI(bss) clear is missing */
 static struct tfm_core_thread_t *p_thrd_head = NULL;
@@ -162,8 +162,8 @@ void tfm_core_thrd_switch_context(struct tfm_arch_ctx_t *p_actx,
      * First, update latest context into the current thread context.
      * Then, update background context with next thread's context.
      */
-    tfm_core_util_memcpy(&prev->arch_ctx, p_actx, sizeof(*p_actx));
-    tfm_core_util_memcpy(p_actx, &next->arch_ctx, sizeof(next->arch_ctx));
+    spm_memcpy(&prev->arch_ctx, p_actx, sizeof(*p_actx));
+    spm_memcpy(p_actx, &next->arch_ctx, sizeof(next->arch_ctx));
 
     /* Update current thread indicator */
     CURR_THRD = next;

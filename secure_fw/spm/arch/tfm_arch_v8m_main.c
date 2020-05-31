@@ -10,9 +10,9 @@
 #include "region_defs.h"
 #include "tfm_arch.h"
 #include "tfm_memory_utils.h"
-#include "tfm_core_utils.h"
 #include "tfm_secure_api.h"
 #include "spm_api.h"
+#include "runtime/libc_forward.h"
 #include "tfm/tfm_core_svc.h"
 
 #if !defined(__ARM_ARCH_8M_MAIN__) && !defined(__ARM_ARCH_8_1M_MAIN__)
@@ -118,9 +118,9 @@ void SecureFault_Handler(void)
          sp <=  (S_DATA_LIMIT - sizeof(tfm_fault_context)) + 1) ||
         (sp >= NS_DATA_START &&
          sp <= (NS_DATA_LIMIT - sizeof(tfm_fault_context)) + 1)) {
-        tfm_core_util_memcpy(&tfm_fault_context,
-                             (const void *)sp,
-                             sizeof(tfm_fault_context));
+        spm_memcpy(&tfm_fault_context,
+                   (const void *)sp,
+                   sizeof(tfm_fault_context));
     }
 
     ERROR_MSG("Oops... Secure fault!!! You're not going anywhere!");

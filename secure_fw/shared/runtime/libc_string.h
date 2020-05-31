@@ -1,12 +1,12 @@
 /*
- * Copyright (c) 2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
  */
 
-#ifndef __TFM_LIBSPRT_C_H__
-#define __TFM_LIBSPRT_C_H__
+#ifndef __TFM_LIBC_STRING_H__
+#define __TFM_LIBC_STRING_H__
 
 #include <stddef.h>
 
@@ -21,7 +21,7 @@
  * \note                    Memory overlap has been taken into consideration
  *                          and processed properly in the function.
  */
-void *tfm_sprt_c_memmove(void *dest, const void *src, size_t n);
+void *tfm_libc_memmove(void *dest, const void *src, size_t n);
 
 /**
  * \brief   This function copies 'n' bytes from 'src' to 'dest'.
@@ -31,9 +31,9 @@ void *tfm_sprt_c_memmove(void *dest, const void *src, size_t n);
  * \param[in]   n           Number of bytes to be copied
  *
  * \retval      dest        Destination address
- * \note                    It has the same effect as tfm_sprt_c_memmove().
+ * \note                    No overlap consideration.
  */
-void *tfm_sprt_c_memcpy(void *dest, const void *src, size_t n);
+void *tfm_libc_memcpy(void *dest, const void *src, size_t n);
 
 /**
  * \brief   Compare the first 'n' bytes of the memory areas 's1' and 's2'.
@@ -49,6 +49,18 @@ void *tfm_sprt_c_memcpy(void *dest, const void *src, size_t n);
  * \retval = 0              The first n bytes of s1 equal to the first n
  *                          bytes of s2
  */
-int tfm_sprt_c_memcmp(const void *s1, const void *s2, size_t n);
+int tfm_libc_memcmp(const void *s1, const void *s2, size_t n);
 
-#endif /* __TFM_LIBSPRT_C_H__ */
+/**
+ * \brief   Set 'n' bytes value 'c' into memory 's'.
+ *
+ * \param[in]   s           The address of the memory area.
+ * \param[in]   c           The content to be set. Only lower 8 bits are used.
+ * \param[in]   n           The size(Byte) to set.
+ *
+ * \retval      dest        Destination address
+ *
+ */
+void *tfm_libc_memset(void *s, int c, size_t n);
+
+#endif /* __TFM_LIBC_STRING_H__ */
