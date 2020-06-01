@@ -1,0 +1,239 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c5f55d6_4353ee03",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-01T03:25:33Z",
+      "side": 1,
+      "message": "ease",
+      "range": {
+        "startLine": 15,
+        "startChar": 64,
+        "endLine": 15,
+        "endChar": 68
+      },
+      "revId": "bc88eb463511eafa18d326d79af94627470f0e9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b52fb228_68e495f9",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-01T03:25:33Z",
+      "side": 1,
+      "message": "\u0027No.\u0027 can be removed from the table. The [1]/[2] is clear enough.",
+      "range": {
+        "startLine": 36,
+        "startChar": 61,
+        "endLine": 38,
+        "endChar": 12
+      },
+      "revId": "bc88eb463511eafa18d326d79af94627470f0e9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f4cc615_40f10b0b",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-01T03:25:33Z",
+      "side": 1,
+      "message": "Where is the NS part?",
+      "revId": "bc88eb463511eafa18d326d79af94627470f0e9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcb194ba_68e59c82",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-01T03:25:33Z",
+      "side": 1,
+      "message": "where is the \u0027include\u0027 folder?",
+      "revId": "bc88eb463511eafa18d326d79af94627470f0e9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "314a6752_d6d14c08",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-01T03:25:33Z",
+      "side": 1,
+      "message": "Since only top-level folders under SPM are listed here, it would be misleading to put hal there. It can be highlighted in Purpose field.",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 62
+      },
+      "revId": "bc88eb463511eafa18d326d79af94627470f0e9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08f3f649_ffc04e64",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-01T03:25:33Z",
+      "side": 1,
+      "message": "\"schedule\" would be more specific",
+      "range": {
+        "startLine": 114,
+        "startChar": 38,
+        "endLine": 114,
+        "endChar": 45
+      },
+      "revId": "bc88eb463511eafa18d326d79af94627470f0e9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a19e9a82_0ef5b84d",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-01T03:25:33Z",
+      "side": 1,
+      "message": "It may need refine. Which header files are private and which are public? `include` is public and those under specific module folders are private. Right?",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 14
+      },
+      "revId": "bc88eb463511eafa18d326d79af94627470f0e9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95695693_ef39126c",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-01T03:25:33Z",
+      "side": 1,
+      "message": "Any other library besides sprt will be added later? If not, can we put sprt directly under partitions?",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 3
+      },
+      "revId": "bc88eb463511eafa18d326d79af94627470f0e9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae9ad50a_03f77935",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-01T03:25:33Z",
+      "side": 1,
+      "message": "export are more from the perspective of build related functionality, instead of TF-M functionality and logic.\n\u0027interface\u0027 would be more clear from point of view of TF-M.",
+      "range": {
+        "startLine": 155,
+        "startChar": 14,
+        "endLine": 155,
+        "endChar": 20
+      },
+      "revId": "bc88eb463511eafa18d326d79af94627470f0e9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5da47c24_c45e3cf2",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-01T03:25:33Z",
+      "side": 1,
+      "message": "It sounds a little unclear here.\nA potential issue is, developers may put anything called by 2 or more modules here, without further sub-directories under psa and tfm. Besides, mixing shared stuff inside TF-M S part and interfaces between NS and S, may become a trouble later.",
+      "revId": "bc88eb463511eafa18d326d79af94627470f0e9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9747170d_09a39a85",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-01T03:25:33Z",
+      "side": 1,
+      "message": "NSPE part is also required when TF-M is built without test.\nIt would be more reasonable to move NS part out of test and put them in the same level.",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 67
+      },
+      "revId": "bc88eb463511eafa18d326d79af94627470f0e9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
