@@ -147,7 +147,7 @@ int main(void)
         tfm_core_panic();
     }
     /* Print the TF-M version */
-    LOG_MSG("\033[1;34mBooting TFM v%d.%d %s\033[0m\r\n",
+    LOG_MSG("\033[1;34mBooting TF-M v%d.%d %s\033[0m\r\n",
             VERSION_MAJOR, VERSION_MINOR, VERSION_STRING);
 
     if (tfm_spm_db_init() != SPM_ERR_OK) {
