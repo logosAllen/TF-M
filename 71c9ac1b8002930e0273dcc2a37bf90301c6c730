@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bde4137b_6a4611bb",
+        "filename": "docs/glossary.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-06-01T15:19:46Z",
+      "side": 1,
+      "message": "This can be removed if links are referenced like I am describing bellow",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 77
+      },
+      "revId": "71c9ac1b8002930e0273dcc2a37bf90301c6c730",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb1043f0_98e535e3",
+        "filename": "docs/glossary.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-06-01T15:19:46Z",
+      "side": 1,
+      "message": "Apologies if I didn\u0027t make it clear before. We could have link the the specification as well as the explanation.\n\ndocutils allows you to chain reference links so we could use the \"PSA tem\" and make it a clickable element.\n\n`PSA term`_\n\nAnd in the bottom of the page where the references links lie you can do something like that\n\n.. _PSA Firmware_Framework for M: https://pages.arm.com/psa-resources-ff.html\n.. _PSA term: `PSA Firmware_Framework for M`_\n\nNot a blocker but better for user experience",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 16
+      },
+      "revId": "71c9ac1b8002930e0273dcc2a37bf90301c6c730",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1afeaeea_23a1bf68",
+        "filename": "docs/glossary.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-06-01T15:19:46Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 16
+      },
+      "revId": "71c9ac1b8002930e0273dcc2a37bf90301c6c730",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dac5680_0485790b",
+        "filename": "docs/glossary.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-06-01T15:19:46Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 16
+      },
+      "revId": "71c9ac1b8002930e0273dcc2a37bf90301c6c730",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "563ef087_10cca65e",
+        "filename": "docs/glossary.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-06-01T15:19:46Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 16
+      },
+      "revId": "71c9ac1b8002930e0273dcc2a37bf90301c6c730",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
