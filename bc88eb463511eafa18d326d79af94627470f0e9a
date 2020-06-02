@@ -65,6 +65,24 @@
     },
     {
       "key": {
+        "uuid": "64759ee3_8ddae4f8",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-06-02T03:38:25Z",
+      "side": 1,
+      "message": "non-secure part belongs to arch.trustzone or non-secure partition. We dont create a directory to say: non-secure xxx",
+      "parentUuid": "4f4cc615_40f10b0b",
+      "revId": "bc88eb463511eafa18d326d79af94627470f0e9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dcb194ba_68e59c82",
         "filename": "docs/design_documents/source_structure.rst",
         "patchSetId": 5
@@ -76,6 +94,24 @@
       "writtenOn": "2020-06-01T03:25:33Z",
       "side": 1,
       "message": "where is the \u0027include\u0027 folder?",
+      "revId": "bc88eb463511eafa18d326d79af94627470f0e9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f58308e_ce08684e",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-06-02T03:38:25Z",
+      "side": 1,
+      "message": "Not decided yet. From current estimation I can\u0027t find out a reason for include, so add them later on.",
+      "parentUuid": "dcb194ba_68e59c82",
       "revId": "bc88eb463511eafa18d326d79af94627470f0e9a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -105,6 +141,30 @@
     },
     {
       "key": {
+        "uuid": "e8476515_6dda84eb",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-06-02T03:38:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "314a6752_d6d14c08",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 62
+      },
+      "revId": "bc88eb463511eafa18d326d79af94627470f0e9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08f3f649_ffc04e64",
         "filename": "docs/design_documents/source_structure.rst",
         "patchSetId": 5
@@ -116,6 +176,30 @@
       "writtenOn": "2020-06-01T03:25:33Z",
       "side": 1,
       "message": "\"schedule\" would be more specific",
+      "range": {
+        "startLine": 114,
+        "startChar": 38,
+        "endLine": 114,
+        "endChar": 45
+      },
+      "revId": "bc88eb463511eafa18d326d79af94627470f0e9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ec0deb6_f70fc081",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-06-02T03:38:25Z",
+      "side": 1,
+      "message": "After SFN is involved, the context management is not always for scheduling.  For example, thread mode call.",
+      "parentUuid": "08f3f649_ffc04e64",
       "range": {
         "startLine": 114,
         "startChar": 38,
@@ -151,6 +235,30 @@
     },
     {
       "key": {
+        "uuid": "62f1bcc6_7aa9bdb1",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-06-02T03:38:25Z",
+      "side": 1,
+      "message": "I think two points here:\n- include as public headers.\n- do not put non-public headers in \u0027include\u0027.",
+      "parentUuid": "a19e9a82_0ef5b84d",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 14
+      },
+      "revId": "bc88eb463511eafa18d326d79af94627470f0e9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "95695693_ef39126c",
         "filename": "docs/design_documents/source_structure.rst",
         "patchSetId": 5
@@ -162,6 +270,30 @@
       "writtenOn": "2020-06-01T03:25:33Z",
       "side": 1,
       "message": "Any other library besides sprt will be added later? If not, can we put sprt directly under partitions?",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 3
+      },
+      "revId": "bc88eb463511eafa18d326d79af94627470f0e9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a101cf3_a6b65cfc",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-06-02T03:38:25Z",
+      "side": 1,
+      "message": "Then reader would think sprt is a partition. Or libsprt?",
+      "parentUuid": "95695693_ef39126c",
       "range": {
         "startLine": 153,
         "startChar": 0,
@@ -197,6 +329,30 @@
     },
     {
       "key": {
+        "uuid": "ad8690c9_1c5f003f",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-06-02T03:38:25Z",
+      "side": 1,
+      "message": "Hmmm, sounds reasonbable, and I think if should leave the naming to the service developer?",
+      "parentUuid": "ae9ad50a_03f77935",
+      "range": {
+        "startLine": 155,
+        "startChar": 14,
+        "endLine": 155,
+        "endChar": 20
+      },
+      "revId": "bc88eb463511eafa18d326d79af94627470f0e9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5da47c24_c45e3cf2",
         "filename": "docs/design_documents/source_structure.rst",
         "patchSetId": 5
@@ -214,6 +370,24 @@
     },
     {
       "key": {
+        "uuid": "ffbe2346_038d498c",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-06-02T03:38:25Z",
+      "side": 1,
+      "message": "Well, so let\u0027s hide the S/NS, and just say \u0027shared sources\u0027",
+      "parentUuid": "5da47c24_c45e3cf2",
+      "revId": "bc88eb463511eafa18d326d79af94627470f0e9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9747170d_09a39a85",
         "filename": "docs/design_documents/source_structure.rst",
         "patchSetId": 5
@@ -225,6 +399,30 @@
       "writtenOn": "2020-06-01T03:25:33Z",
       "side": 1,
       "message": "NSPE part is also required when TF-M is built without test.\nIt would be more reasonable to move NS part out of test and put them in the same level.",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 67
+      },
+      "revId": "bc88eb463511eafa18d326d79af94627470f0e9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbdb070c_740e7201",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-06-02T03:38:25Z",
+      "side": 1,
+      "message": "Actually test part should be covered by test ux, I am not sure about this part so it is not decided. Let me ignore this part at first.",
+      "parentUuid": "9747170d_09a39a85",
       "range": {
         "startLine": 197,
         "startChar": 0,
