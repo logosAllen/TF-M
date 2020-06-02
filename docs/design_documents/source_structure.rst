@@ -12,7 +12,7 @@ Trusted Firmware-M Source Structure
 ************
 Introduction
 ************
-TF-M is designed to provide a user-friendly source structure to easy
+TF-M is designed to provide a user-friendly source structure to ease
 integration and service development. This document introduces the source
 structure and its design intention of TF-M.
 
@@ -33,28 +33,29 @@ subsection introduces one detailed folder.
 
 Root Direcotry
 ==============
-This table describes the structure under the root directory. The item with a
-`No` in the `Detailed` field is briefly introduced but not detailed into
-subsections.
+This table describes the structure under the root directory.
 
 ============= ==================================== ====================
 Folder name   Purpose                              Detailed
 ============= ==================================== ====================
-bl2           The 2nd stage bootloader.            No. [1]
-cmake         Cmake files.                         No. [2]
-configs       Configuration system files.          No. [2]
-docs          The documentations.                  No. [2]
-lib           The 3rd party library.               No. [1]
+bl2           The 2nd stage bootloader.            [1]
+cmake         Cmake files.                         [2]
+configs       Configuration system files.          [2]
+docs          The documentations.                  [2]
+lib           The 3rd party library.               [1]
 **platform**  Platform intermedia files.           See `'platform'`_.
 **secure_fw** The secure firmware.                 See `'secure_fw'`_.
-**test**      Tests.                               See `'test'`_.
-tools         Tools in scripts for building.       No. [2]
+test          Tests.                               [3]
+tools         Tools in scripts for building.       [2]
 ============= ==================================== ====================
 
 .. note::
   1. 3rd party project structure is not introduced.
   2. Non-source content maybe not listed here, or introduction is skipped even
      they are listed.
+  3. 'test' folder are covered by the test design document. The document also
+     covers the non-secure folder usage, so the non-secure related structure
+     is not described in this document.
 
 'platform'
 ==========
@@ -87,7 +88,7 @@ interfaces for application, service development and HAL integration:
 Folder name    Purpose                                     Detailed
 ============== =========================================== ====================
 **spm**        Generic SPM sources.                        See `'spm'`_
-**include**    Interfaces for PSA FF and TF-M generic.     See `'include'`_
+**interface**  Interfaces for PSA FF and TF-M generic.     See `'interface'`_
 **partitions** Default services and supportings.           See `'partitions'`_
 **shared**     Sources not only for secure firmware usage. See `'shared'`_
 ============== =========================================== ====================
@@ -101,10 +102,9 @@ services.
 Folder name                         Purpose
 =================================== ===========================================
 arch/\*                             Architecture sources. [1]
-include/\*                          SPM public headers.
-include/hal\*                       SPM public headers for HAL.
+inc/\*                              SPM public headers.
 init/*                              SPM initializing entry. [2]
-model_ipc/\*                        PSA-FF-M SPM implementation. [3]
+model_psaff/\*                      PSA-FF-M SPM implementation. [3]
 model_func/\*                       The library model SPM implementation. [4]
 runtime/\*                          SPM runtime utilities. [5]
 services/\*                         PRoT Services not in partitions. [6]
@@ -115,32 +115,33 @@ services/\*                         PRoT Services not in partitions. [6]
   2. SPM startup code.
   3. A PSA-FF-M-complied SPM implementation.
   4. A customized library model SPM implementation.
-  5. The SPM runtime utilities such as memory managing and scheduling.
+  5. The SPM runtime utilities such as memory/string operations.
   6. The services can be implemented as Secure Partitions or partition-less PSA
      RoT Services. Here puts the partition-less services.
 
-  The private headers for each component in this folder are
-  development-defined. Do not mix private headers with public headers into the
-  same folder.
+  The headers referenced by other modules are public headers and put under the
+  'inc' folder of the current module. Do not put headers not referenced by
+  other modules in this 'inc' folder.
 
-'include'
----------
+'interface'
+-----------
 This folder holds headers for client, services and platform integration usage.
 
-=========================== =============================================
+=========================== ===================================================
 Folder name                 Purpose
-=========================== =============================================
-psa/\*.h                    PSA FF headers.
-tfm/\*.h                    TF-M specific feature headers.
-=========================== =============================================
+=========================== ===================================================
+inc/trustzone_ns/\*.h       TrustZone based non-secure interface.
+inc/psa/\*.h                PSA FF Client API.
+src/psa/client.c            PSA Client implementation source.
+=========================== ===================================================
 
 .. note::
   TFM applies an explicit including policy. Each module's headers are put into
-  a specific folder which follows the pattern '\*/include', this folder needs
-  to be added into the project's searching path if this project needs to
-  include headers in this folder. The 'include' in a path indicates the end of
-  including-path. If there are subfolders under folder 'include', apply a
-  relative hierarchy including.
+  a specific folder which follows the pattern '\*/inc', this folder needs to be
+  added into the project's searching path if this project needs to include
+  headers in this folder. The 'inc' in a path indicates the end of
+  including-path. If there are subfolders under folder 'inc', apply a
+  hierarchy including.
 
 'partitions'
 ------------
@@ -152,11 +153,9 @@ Folder name                       Purpose
 ================================= =============================================
 lib/sprt/\*                       The SPRTL sources and intermedia files. [1]
 <partition_x>/\*                  Files for 'partition_x'.
-<partition_x>/export/include/\*.h RoT Service API headers of 'partition_x'. [2]
-<partition_x>/export/src/\*.c     RoT Service API sources of 'partition_x'. [2]
+<partition_x>/<interface>/\*      RoT Service API headers of 'partition_x'. [2]
 <partition_y>/\*                  Files for 'partition_y'.
-<partition_y>/export/include/\*.h RoT Service API headers of 'partition_y'. [2]
-<partition_y>/export/src/\*.c     RoT Service API sources of 'partition_y'. [2]
+<partition_y>/<interface>/\*      RoT Service API headers of 'partition_y'. [2]
 ================================= =============================================
 
 .. note::
@@ -164,44 +163,26 @@ lib/sprt/\*                       The SPRTL sources and intermedia files. [1]
      other folders, such as necessary RoT Service API implementation from
      'partitions' folder.
   2. Here takes 'partition_x' and 'partition_y' as an example, and showcases
-     a detailed structure of them.
+     a detailed structure of them. The `<interface>` contains the RoT Service
+     API for client calls.  The folder name of this client-orient folder is
+     decided by the service developer.
 
 'shared'
 --------
-Here place the sources which are needed by SPE components and shared between
-multiple components (includes NSPE components).
+Here place the sources shared between multiple components.
 
 ========================= =============================================
 Folder name               Purpose
 ========================= =============================================
-shared/psa/\*.c           Shared PSA FF sources.
-shared/tfm/\*.c           Shared TF-M feature sources.
+shared/psa/\*.c           Shared PSA FF sources. [1]
+shared/runtime/\*.c       Shared runtime sources. [2]
+shared/tfm/\*.c           Shared TF-M feature sources. [3]
 ========================= =============================================
 
 .. note::
-  Examples for the shared sources:
-    The parameter packing for ``psa_call()`` is same between NSPE clients and
-    the secure clients, the only difference is the final call. In a TrustZone
-    implementation it is an 'SG' for NSPE while for secure clients it can be a
-    'SVC'. So this ``psa_call`` implementation under 'psa/' can be shared
-    between NSPE clients and the secure clients. So does the TF-M customized
-    feature sources under the 'tfm/' direcotry.
-
-'test'
-======
-The NSPE examples are for test-purpose-specific.
-
-============================== ===========================================
-Folder name                    Purpose
-============================== ===========================================
-test/nspe/rtx/\*               RTX - the example NSPE instance. [1]
-test/*                         Other test related sources. [2]
-============================== ===========================================
-
-.. note::
-  1. This is the example NSPE instance.
-  2. Other sources are managed by the 'test' design. The test purpose secure
-     services are also put under this foler (NOT the `'partitions'`_ folder).
+  1. PSA Client API, such as ``psa_call``.
+  2. C Runtime API, such as ``memset/memcpy``.
+  3. TF-M specific implementation features.
 
 --------------
 
