@@ -259,6 +259,30 @@
     },
     {
       "key": {
+        "uuid": "619e29ac_92af6d13",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-02T04:06:50Z",
+      "side": 1,
+      "message": "Sorry but I\u0027m still unable to known the scope of \"non-public\" headers and \"public\" headers. What about putting an example here?",
+      "parentUuid": "62f1bcc6_7aa9bdb1",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 14
+      },
+      "revId": "bc88eb463511eafa18d326d79af94627470f0e9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "95695693_ef39126c",
         "filename": "docs/design_documents/source_structure.rst",
         "patchSetId": 5
@@ -388,6 +412,24 @@
     },
     {
       "key": {
+        "uuid": "af97e62e_4978ae0b",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-02T04:06:50Z",
+      "side": 1,
+      "message": "I mean it may require more strict and detailed structure (maybe later). Otherwise, any common files will be dropped here for convenience. It at lease requires a special folder for NS/S interface.",
+      "parentUuid": "ffbe2346_038d498c",
+      "revId": "bc88eb463511eafa18d326d79af94627470f0e9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9747170d_09a39a85",
         "filename": "docs/design_documents/source_structure.rst",
         "patchSetId": 5
@@ -423,6 +465,30 @@
       "side": 1,
       "message": "Actually test part should be covered by test ux, I am not sure about this part so it is not decided. Let me ignore this part at first.",
       "parentUuid": "9747170d_09a39a85",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 67
+      },
+      "revId": "bc88eb463511eafa18d326d79af94627470f0e9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5be2e386_caa8fdef",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-02T04:06:50Z",
+      "side": 1,
+      "message": "I\u0027m more focusing on NS part, not the test.\n1. Without tests, build still requires NS part.\n2. If test module is moved to another repo, how can TF-M be built when RTS is also moved?\n\nThus, it looks like we still need to assign a dedicated folder to NS but decoupled from tests.",
+      "parentUuid": "dbdb070c_740e7201",
       "range": {
         "startLine": 197,
         "startChar": 0,
