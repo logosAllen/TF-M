@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "29f7abdb_70c94415",
+        "filename": "tools/irq_test/README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-06-02T11:19:42Z",
+      "side": 1,
+      "message": "Yes, The naming was quite ambigous. Changed to testcase.",
+      "parentUuid": "e328bd23_aa5d1c41",
+      "range": {
+        "startLine": 130,
+        "startChar": 59,
+        "endLine": 130,
+        "endChar": 103
+      },
+      "revId": "501d0e86d2af8458b58a5ba715fcfd65f92fbf8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa5de9d1_2baa3cd1",
         "filename": "tools/irq_test/README.rst",
         "patchSetId": 1
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "5fc54df8_5b4b0564",
+        "filename": "tools/irq_test/README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-06-02T11:19:42Z",
+      "side": 1,
+      "message": "That is a good idea. The tool could set up the required priorities by writing to NVIC registers. However this is a nontrivial featurem requiring some testing as well, so I would rather not add it in this commit. Although it definitely worth a line in the possible improvements list.",
+      "parentUuid": "aa5de9d1_2baa3cd1",
+      "revId": "501d0e86d2af8458b58a5ba715fcfd65f92fbf8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "71f50d6a_5da63814",
         "filename": "tools/irq_test/README.rst",
         "patchSetId": 1
@@ -53,6 +95,30 @@
       "writtenOn": "2020-05-27T14:28:19Z",
       "side": 1,
       "message": "use the same irq as listed above as it is better for readability.",
+      "range": {
+        "startLine": 242,
+        "startChar": 29,
+        "endLine": 242,
+        "endChar": 42
+      },
+      "revId": "501d0e86d2af8458b58a5ba715fcfd65f92fbf8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba384561_a71d068a",
+        "filename": "tools/irq_test/README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-06-02T11:19:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71f50d6a_5da63814",
       "range": {
         "startLine": 242,
         "startChar": 29,
@@ -105,6 +171,48 @@
     },
     {
       "key": {
+        "uuid": "8aa08fac_dbb8090e",
+        "filename": "tools/irq_test/README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-06-02T11:19:42Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "84b76a42_d9fd062f",
+      "range": {
+        "startLine": 284,
+        "startChar": 39,
+        "endLine": 284,
+        "endChar": 54
+      },
+      "revId": "501d0e86d2af8458b58a5ba715fcfd65f92fbf8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fb9e001_2f7b6dfe",
+        "filename": "tools/irq_test/README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-06-02T11:19:42Z",
+      "side": 1,
+      "message": "Good idea, Done",
+      "parentUuid": "5adce544_f4798fee",
+      "revId": "501d0e86d2af8458b58a5ba715fcfd65f92fbf8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "926c2480_1b8ff3a7",
         "filename": "tools/irq_test/README.rst",
         "patchSetId": 1
@@ -116,6 +224,24 @@
       "writtenOn": "2020-05-28T08:44:31Z",
       "side": 1,
       "message": "This command assumes the pwd of the working directory is the irq_test folder , or the scripts are copied to current pwd of debugger\n\nThis needs to be mentioned",
+      "revId": "501d0e86d2af8458b58a5ba715fcfd65f92fbf8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71e0b537_9322c903",
+        "filename": "tools/irq_test/README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-06-02T11:19:42Z",
+      "side": 1,
+      "message": "It is mentioned in the \u0027Important\u0027 box later, although the path is not correct. Fixed.",
+      "parentUuid": "926c2480_1b8ff3a7",
       "revId": "501d0e86d2af8458b58a5ba715fcfd65f92fbf8e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -145,6 +271,30 @@
     },
     {
       "key": {
+        "uuid": "314e97c6_274d6322",
+        "filename": "tools/irq_test/README.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-06-02T11:19:42Z",
+      "side": 1,
+      "message": "I tried using \u0027file\u0027, and \u0027symbol-file\u0027 commands to load symbols, but these seems to be dropping the previously loaded symbols. \n\nadd-symbol-file seems to be the one that keeps previously loaded symbol info.\n\nAlthough I found documentation, that states that specifying address for \u0027add-symbol-file\u0027 is optional ( https://sourceware.org/gdb/onlinedocs/gdb/Files.html ), I seem to receive an error message on using it that way:\n\n    (gdb) add-symbol-file tfm_ns.axf\n    The address where tfm_ns.axf has been loaded is missing\n    (gdb) add-symbol-file tfm_ns.axf  0x00040000\n    add symbol table from file \"tfm_ns.axf\" at\n            .text_addr \u003d 0x40000\n    (y or n) [answered Y; input not from terminal]\n    Reading symbols from tfm_ns.axf...done.\n    (gdb)\n\nAdded some clarification note",
+      "parentUuid": "f7a9645a_5ff559f0",
+      "range": {
+        "startLine": 316,
+        "startChar": 54,
+        "endLine": 316,
+        "endChar": 64
+      },
+      "revId": "501d0e86d2af8458b58a5ba715fcfd65f92fbf8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e39a5df3_07c19bb7",
         "filename": "tools/irq_test/tools/generate_breakpoints.py",
         "patchSetId": 1
@@ -156,6 +306,24 @@
       "writtenOn": "2020-05-27T13:59:44Z",
       "side": 1,
       "message": "This fails for non utf-8 encoded files in the tree. Need a try exception loop to retry with a different format.",
+      "revId": "501d0e86d2af8458b58a5ba715fcfd65f92fbf8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23a01988_02e71119",
+        "filename": "tools/irq_test/tools/generate_breakpoints.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-06-02T11:19:42Z",
+      "side": 1,
+      "message": "UTF-8 encoding is not supported (as far as I know) in C sources anyway, so there is no real point trying to encode it that way. I made \u0027latin-1\u0027 to be the default, without any fallback.",
+      "parentUuid": "e39a5df3_07c19bb7",
       "revId": "501d0e86d2af8458b58a5ba715fcfd65f92fbf8e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
