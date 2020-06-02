@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f064e9f_7d439a22",
+        "filename": "lib/ext/t_cose/src/t_cose_crypto.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-06-02T12:36:36Z",
+      "side": 1,
+      "message": "please align with hmac_ctx\n\nseveral occurrence.",
+      "range": {
+        "startLine": 547,
+        "startChar": 14,
+        "endLine": 547,
+        "endChar": 26
+      },
+      "revId": "d1133b5096ffad866b926d0ad6559bd705fa584e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
