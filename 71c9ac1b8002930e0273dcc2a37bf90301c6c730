@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a3640b8b_b8b2c393",
+        "filename": "docs/glossary.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-06-02T02:02:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bde4137b_6a4611bb",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 77
+      },
+      "revId": "71c9ac1b8002930e0273dcc2a37bf90301c6c730",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb1043f0_98e535e3",
         "filename": "docs/glossary.rst",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2020-06-01T15:19:46Z",
       "side": 1,
       "message": "Apologies if I didn\u0027t make it clear before. We could have link the the specification as well as the explanation.\n\ndocutils allows you to chain reference links so we could use the \"PSA tem\" and make it a clickable element.\n\n`PSA term`_\n\nAnd in the bottom of the page where the references links lie you can do something like that\n\n.. _PSA Firmware_Framework for M: https://pages.arm.com/psa-resources-ff.html\n.. _PSA term: `PSA Firmware_Framework for M`_\n\nNot a blocker but better for user experience",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 16
+      },
+      "revId": "71c9ac1b8002930e0273dcc2a37bf90301c6c730",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a72bfa1_7cd7824a",
+        "filename": "docs/glossary.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-06-02T02:02:28Z",
+      "side": 1,
+      "message": "Yes, I think about it too. But I thought that we maybe do not need to give a link for every PSA terms.\nBut I agree that add such a link will be more helpful. Ok, let me update this.",
+      "parentUuid": "cb1043f0_98e535e3",
       "range": {
         "startLine": 15,
         "startChar": 8,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "fde852c4_20e5c014",
+        "filename": "docs/glossary.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-06-02T02:02:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1afeaeea_23a1bf68",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 16
+      },
+      "revId": "71c9ac1b8002930e0273dcc2a37bf90301c6c730",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7dac5680_0485790b",
         "filename": "docs/glossary.rst",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "bff5d4a5_40d8bb93",
+        "filename": "docs/glossary.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-06-02T02:02:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7dac5680_0485790b",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 16
+      },
+      "revId": "71c9ac1b8002930e0273dcc2a37bf90301c6c730",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "563ef087_10cca65e",
         "filename": "docs/glossary.rst",
         "patchSetId": 3
@@ -114,6 +210,30 @@
       "revId": "71c9ac1b8002930e0273dcc2a37bf90301c6c730",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53e3e6bb_6c64c77a",
+        "filename": "docs/glossary.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-06-02T02:02:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "563ef087_10cca65e",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 16
+      },
+      "revId": "71c9ac1b8002930e0273dcc2a37bf90301c6c730",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
