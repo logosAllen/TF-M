@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "840b6092_4c9567bf",
+        "filename": "secure_fw/partitions/internal_trusted_storage/CMakeLists.inc",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-02T03:40:03Z",
+      "side": 1,
+      "message": "IMO, it can be more elegant by either putting them in a single line or add indentation before the 2nd line.",
+      "range": {
+        "startLine": 108,
+        "startChar": 33,
+        "endLine": 108,
+        "endChar": 34
+      },
+      "revId": "ce665944d339725c353a82527e290d7d1dcb1192",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "806a101a_af86cd59",
+        "filename": "secure_fw/partitions/lib/sprt/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-02T03:40:03Z",
+      "side": 1,
+      "message": "The relative path becomes too long. Please use CMAKE_SOURCE_DIR instead.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 74
+      },
+      "revId": "ce665944d339725c353a82527e290d7d1dcb1192",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
