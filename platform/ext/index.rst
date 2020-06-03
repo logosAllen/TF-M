@@ -30,6 +30,13 @@ Platforms
 
     target/cypress/**
 
+.. toctree::
+    :maxdepth: 4
+    :caption: ST
+    :glob:
+
+    target/stm/**
+
 --------------
 
 *Copyright (c) 2020, Arm Limited. All rights reserved.*
