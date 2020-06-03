@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5a7fd20_ed730de9",
+        "filename": "bl2/ext/mcuboot/scripts/requirements.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-06-03T11:54:39Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused regarding the purpose of this file. The pyyaml package is not required by the\nimage signing scripts, however it\u0027s used by others in TF-M. I think it should list either\nthose packages only that are required by the imgtool or all the packages listed in the \u0027tfm_sw_requirements.rst\u0027\nfile.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 6
+      },
+      "revId": "9fc58c5e6973073869a56d4b7d4bd066ef35bdc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
