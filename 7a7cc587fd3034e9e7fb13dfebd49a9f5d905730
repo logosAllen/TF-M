@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2215912b_12326b19",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-06-03T09:20:40Z",
+      "side": 1,
+      "message": "Good, mention them with ***** can be an idea.",
+      "parentUuid": "be22fd70_186ada1e",
+      "revId": "7a7cc587fd3034e9e7fb13dfebd49a9f5d905730",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28cd525a_bf213a4e",
         "filename": "docs/design_documents/source_structure.rst",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "c6c17b9c_7879aab3",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-06-03T09:20:40Z",
+      "side": 1,
+      "message": "Agree to remove it.",
+      "parentUuid": "28cd525a_bf213a4e",
+      "range": {
+        "startLine": 117,
+        "startChar": 5,
+        "endLine": 117,
+        "endChar": 31
+      },
+      "revId": "7a7cc587fd3034e9e7fb13dfebd49a9f5d905730",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b0689672_d92dc332",
         "filename": "docs/design_documents/source_structure.rst",
         "patchSetId": 2
@@ -53,6 +95,30 @@
       "writtenOn": "2020-06-03T07:50:54Z",
       "side": 1,
       "message": "Should dual-cpu non-secure interface also put here?",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 13
+      },
+      "revId": "7a7cc587fd3034e9e7fb13dfebd49a9f5d905730",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecf85cc2_8dee3397",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-06-03T09:20:40Z",
+      "side": 1,
+      "message": "non-secure interfaces is actually the RPC implemented interface, which is psa client api. If there are extra APIs I can mention it here.",
+      "parentUuid": "b0689672_d92dc332",
       "range": {
         "startLine": 133,
         "startChar": 4,
