@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be22fd70_186ada1e",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-03T07:50:54Z",
+      "side": 1,
+      "message": "From my very own point of view, this table is a little tricky.\nIf the 3rd party, non-secure and test are out of scope of this document, why list and discuss them here? Especially, actually all the folders are not changed except app folder is removed, while it is not covered by this document.\n\nThus shall we just highlight that this document only covers platform and secure_fw folder which are coupled with TF-M core functionalities. As a result, we don\u0027t need to discuss about other folder.",
+      "revId": "7a7cc587fd3034e9e7fb13dfebd49a9f5d905730",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28cd525a_bf213a4e",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-03T07:50:54Z",
+      "side": 1,
+      "message": "Library model can be better. If it is not clear enough, a note can be added that Library model is not defined in PSA specification.\n\"customized\" is confusing. It implies that Library model can be configured by platforms.",
+      "range": {
+        "startLine": 117,
+        "startChar": 5,
+        "endLine": 117,
+        "endChar": 31
+      },
+      "revId": "7a7cc587fd3034e9e7fb13dfebd49a9f5d905730",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0689672_d92dc332",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-03T07:50:54Z",
+      "side": 1,
+      "message": "Should dual-cpu non-secure interface also put here?",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 13
+      },
+      "revId": "7a7cc587fd3034e9e7fb13dfebd49a9f5d905730",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
