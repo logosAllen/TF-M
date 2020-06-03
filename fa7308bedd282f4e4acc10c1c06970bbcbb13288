@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f756aa15_5c48b6b6",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash_info_internal.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-06-03T01:52:35Z",
+      "side": 1,
+      "message": "please align with the previous file",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 45
+      },
+      "revId": "fa7308bedd282f4e4acc10c1c06970bbcbb13288",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f6db1d0_2900a6b0",
+        "filename": "test/suites/attestation/secure/attestation_s_interface_testsuite.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-06-03T01:52:35Z",
+      "side": 1,
+      "message": "align with previous changes.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 65
+      },
+      "revId": "fa7308bedd282f4e4acc10c1c06970bbcbb13288",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
