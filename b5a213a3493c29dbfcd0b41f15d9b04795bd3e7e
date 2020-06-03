@@ -94,6 +94,98 @@
     },
     {
       "key": {
+        "uuid": "1d8c6ff0_bd12a979",
+        "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-06-03T16:59:34Z",
+      "side": 1,
+      "message": "It\u0027s not clear to me from this description whether this macro is intended to be shared between all partitions or per-partition. It would definitely be nice to be able to enable logging for just the one partition of interest...",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 59
+      },
+      "revId": "b5a213a3493c29dbfcd0b41f15d9b04795bd3e7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d1346f9_16ef0524",
+        "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-06-03T16:59:34Z",
+      "side": 1,
+      "message": "Why not make the name more descriptive? STR and STR_FLUSH, perhaps?\n\nAlso, talking about flushing makes me wonder whether RAW includes a flush or not... perhaps the concept of flushing should be orthogonal to the actual log type?",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 4
+      },
+      "revId": "b5a213a3493c29dbfcd0b41f15d9b04795bd3e7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46c04fc7_54a4807c",
+        "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-06-03T16:59:34Z",
+      "side": 1,
+      "message": "Worth mentioning whether this will be called exactly once, or once per partition.",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 53
+      },
+      "revId": "b5a213a3493c29dbfcd0b41f15d9b04795bd3e7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "353bc154_7b9f2af9",
+        "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-06-03T16:59:34Z",
+      "side": 1,
+      "message": "pointer",
+      "range": {
+        "startLine": 224,
+        "startChar": 32,
+        "endLine": 224,
+        "endChar": 37
+      },
+      "revId": "b5a213a3493c29dbfcd0b41f15d9b04795bd3e7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b0f570b1_a7a13b2b",
         "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
         "patchSetId": 1
@@ -110,6 +202,29 @@
         "startChar": 7,
         "endLine": 225,
         "endChar": 12
+      },
+      "revId": "b5a213a3493c29dbfcd0b41f15d9b04795bd3e7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f952d561_b535c8eb",
+        "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-06-03T16:59:34Z",
+      "side": 1,
+      "message": "So we\u0027re going to end up with multiple copies of this one file scattered through the platform folder? Surely there\u0027s a way to avoid code duplication...",
+      "range": {
+        "startLine": 239,
+        "startChar": 37,
+        "endLine": 240,
+        "endChar": 50
       },
       "revId": "b5a213a3493c29dbfcd0b41f15d9b04795bd3e7e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
