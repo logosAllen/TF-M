@@ -1,13 +1,13 @@
 /*
- * Copyright (c) 2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
  */
 
 #include "its_ns_tests.h"
-#include "test/framework/test_framework_helpers.h"
-#include "../its_tests_common.h"
+#include "test_framework_helpers.h"
+#include "its_tests_common.h"
 
 static struct test_t psa_its_ns_tests[] = {
     {&tfm_its_test_common_001, "TFM_ITS_TEST_1001",

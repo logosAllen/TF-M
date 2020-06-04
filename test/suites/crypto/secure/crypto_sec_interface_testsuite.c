@@ -5,10 +5,10 @@
  *
  */
 
-#include "test/framework/test_framework_helpers.h"
-#include "test/test_services/tfm_secure_client_2/tfm_secure_client_2_api.h"
+#include "test_framework_helpers.h"
+#include "tfm_secure_client_2_api.h"
 #include "tfm_api.h"
-#include "../crypto_tests_common.h"
+#include "crypto_tests_common.h"
 
 /* List of tests */
 static void tfm_crypto_test_5001(struct test_result_t *ret);

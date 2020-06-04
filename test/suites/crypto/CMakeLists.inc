@@ -74,6 +74,8 @@ elseif (ENABLE_CRYPTO_SERVICE_TESTS)
   #Setting include directories
   embedded_include_directories(PATH ${TFM_ROOT_DIR} ABSOLUTE)
   embedded_include_directories(PATH ${TFM_ROOT_DIR}/interface/include ABSOLUTE)
-  embedded_include_directories(PATH ${TFM_ROOT_DIR}/secure_fw/core/include ABSOLUTE)
+  embedded_include_directories(PATH ${TFM_ROOT_DIR}/test/framework ABSOLUTE)
+  embedded_include_directories(PATH ${TFM_ROOT_DIR}/test/suites/crypto ABSOLUTE)
+  embedded_include_directories(PATH ${TFM_ROOT_DIR}/test/test_services/tfm_secure_client_2 ABSOLUTE)
 
 endif()

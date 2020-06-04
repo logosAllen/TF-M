@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2017-2019, Arm Limited. All rights reserved.
+# Copyright (c) 2017-2020, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -49,5 +49,8 @@ endif()
 
 #Setting include directories
 embedded_include_directories(PATH ${TFM_ROOT_DIR} ABSOLUTE)
-embedded_include_directories(PATH ${TFM_ROOT_DIR}/test/interface/include ABSOLUTE)
 embedded_include_directories(PATH ${TFM_ROOT_DIR}/interface/include ABSOLUTE)
+embedded_include_directories(PATH ${TFM_ROOT_DIR}/app ABSOLUTE)
+embedded_include_directories(PATH ${TFM_ROOT_DIR}/test/framework ABSOLUTE)
+embedded_include_directories(PATH ${TFM_ROOT_DIR}/test/suites/core ABSOLUTE)
+embedded_include_directories(PATH ${TFM_ROOT_DIR}/test/test_services/tfm_core_test ABSOLUTE)

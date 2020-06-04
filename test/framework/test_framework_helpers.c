@@ -7,8 +7,6 @@
 
 #include "test_framework_helpers.h"
 
-#include <stdio.h>
-
 const char *asset_perms_to_str(uint8_t permissions)
 {
     switch (permissions) {
