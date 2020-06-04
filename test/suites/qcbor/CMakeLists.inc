@@ -33,4 +33,6 @@ elseif(ENABLE_QCBOR_TESTS)
 		"${QCBOR_TEST_SUIT_DIR}/non_secure/qcbor_ns_testsuite.c"
 		$<TARGET_OBJECTS:tfm_qcbor_test>   #See in lib/ext/qcbor/CMakeList.txt
 	)
+	embedded_include_directories(PATH ${TFM_ROOT_DIR}/test/framework ABSOLUTE)
+	embedded_include_directories(PATH ${TFM_ROOT_DIR}/lib/ext ABSOLUTE)
 endif()
