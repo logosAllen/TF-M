@@ -68,6 +68,8 @@ elseif(ENABLE_ATTESTATION_SERVICE_TESTS)
 	embedded_include_directories(PATH ${TFM_ROOT_DIR}/lib/ext/qcbor/inc ABSOLUTE)
 	embedded_include_directories(PATH ${TFM_ROOT_DIR}/lib/ext/qcbor/util ABSOLUTE)
 	embedded_include_directories(PATH ${TFM_ROOT_DIR}/lib/ext/t_cose/inc ABSOLUTE)
+	embedded_include_directories(PATH ${TFM_ROOT_DIR}/test/framework ABSOLUTE)
+	embedded_include_directories(PATH ${TFM_ROOT_DIR}/test/suites/attestation ABSOLUTE)
 
 	#Append all our source files to global lists.
 	list(APPEND ALL_SRC_C_S  ${ATTEST_TEST_SRC_S})
