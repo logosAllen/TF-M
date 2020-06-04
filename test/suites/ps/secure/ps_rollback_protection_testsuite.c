@@ -9,7 +9,7 @@
 
 #include <stdio.h>
 
-#include "secure_fw/partitions/protected_storage/nv_counters/ps_nv_counters.h"
+#include "nv_counters/ps_nv_counters.h"
 #include "nv_counters/test_ps_nv_counters.h"
 #include "psa/protected_storage.h"
 #include "tfm_memory_utils.h"
