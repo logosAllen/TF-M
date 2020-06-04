@@ -94,6 +94,52 @@
     },
     {
       "key": {
+        "uuid": "86a5e917_081defab",
+        "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-06-04T10:06:41Z",
+      "side": 1,
+      "message": "redirecting",
+      "range": {
+        "startLine": 125,
+        "startChar": 12,
+        "endLine": 125,
+        "endChar": 23
+      },
+      "revId": "b5a213a3493c29dbfcd0b41f15d9b04795bd3e7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a15e0cd_fc838b91",
+        "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-06-04T10:06:41Z",
+      "side": 1,
+      "message": "Users",
+      "range": {
+        "startLine": 129,
+        "startChar": 21,
+        "endLine": 129,
+        "endChar": 25
+      },
+      "revId": "b5a213a3493c29dbfcd0b41f15d9b04795bd3e7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1d8c6ff0_bd12a979",
         "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
         "patchSetId": 1
@@ -128,6 +174,30 @@
       "writtenOn": "2020-06-03T16:59:34Z",
       "side": 1,
       "message": "Why not make the name more descriptive? STR and STR_FLUSH, perhaps?\n\nAlso, talking about flushing makes me wonder whether RAW includes a flush or not... perhaps the concept of flushing should be orthogonal to the actual log type?",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 4
+      },
+      "revId": "b5a213a3493c29dbfcd0b41f15d9b04795bd3e7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9e7ad4d_fd1762c2",
+        "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-06-04T10:06:41Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "7d1346f9_16ef0524",
       "range": {
         "startLine": 161,
         "startChar": 0,
