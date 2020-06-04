@@ -494,6 +494,14 @@ Status code to indicate that the memory check failed.
 
   #define TFM_HAL_ERROR_MEM_CHECK ((tfm_hal_status_t)-7)
 
+TFM_HAL_ERROR_STORAGE_FAILURE
+-----------------------------
+Status code to indicate a storage failed.
+
+.. code-block:: c
+
+  #define TFM_HAL_ERROR_STORAGE_FAILURE ((tfm_hal_status_t)-8)
+
 Types
 =====
 tfm_hal_status_t
@@ -1662,6 +1670,278 @@ This function is used to clear a pending IRQ related to a Secure Partition.
 **Note**
 
 None.
+
+***********************************
+API Definition for Secure Partition
+***********************************
+The Secure Partition(SP) :term:`HAL` mainly focuses two parts:
+
+- Peripheral API. The peripherals needed to be accessed by the :term:`TF-M`
+  default :term:`SP`.
+- :term:`SP` abstraction support. The :term:`SP` defined data need to be
+  supported by the platform.
+
+The :term:`SP` abstraction support will be introduced in the peripheral API
+definition.
+
+Flash API
+=========
+
+There are two kinds of flash:
+
+- Internal flash. Accessed by the PSA internal Trusted Storage(ITS) module.
+- External flash. Accessed by the PSA Protected storage(PS) module.
+
+.. note::
+  It is not required that all the flashes are used as ITS or PS. So the flash
+  API will cover two parts: common flash interfaces and ITS and PS extension.
+
+Macros
+------
+ITS extension
+^^^^^^^^^^^^^
+TFM_HAL_ITS_FLASH
+~~~~~~~~~~~~~~~~~
+This value specifies the internal flash variable used by ITS.
+
+TFM_HAL_ITS_FLASH_AREA_ADDR
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Defines the flash address where the internal trusted storage area starts.
+
+TFM_HAL_ITS_FLASH_AREA_SIZE
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Defines the size of the dedicated flash area for internal trusted storage in
+bytes.
+
+TFM_HAL_ITS_SECTORS_PER_BLOCK
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Defines the number of contiguous flash sectors to form a logical block in the
+filesystem.
+
+TFM_HAL_ITS_MAX_ASSET_SIZE
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+Defines the maximum asset size to be stored in the ITS area. This size is used
+to define the temporary buffers used by ITS to read/write the asset content
+from/to flash. The memory used by the temporary buffers is allocated statically
+as ITS does not use dynamic memory allocation.
+
+TFM_HAL_ITS_NUM_ASSETS
+~~~~~~~~~~~~~~~~~~~~~~
+Defines the maximum number of assets to be stored in the ITS area. This number
+is used to dimension statically the filesystem metadata tables in RAM (fast
+access) and flash (persistent storage). The memory used by the filesystem
+metadata tables is allocated statically as ITS does not use dynamic memory
+allocation.
+
+PS extension
+^^^^^^^^^^^^
+TFM_HAL_PS_FLASH
+~~~~~~~~~~~~~~~~
+This value specifies the external flash variable used by PS.
+
+TFM_HAL_PS_FLASH_AREA_ADDR
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+Defines the flash address where the secure storage area starts.
+
+TFM_HAL_PS_FLSH_AREA_SIZE
+~~~~~~~~~~~~~~~~~~~~~~~~~
+Defines the size of the dedicated flash area for external trusted storage in
+bytes.
+
+TFM_HAL_PS_MAX_ASSET_SIZE
+~~~~~~~~~~~~~~~~~~~~~~~~~
+Defines the maximum asset size to be stored in the PS area. This size is used to
+define the temporary buffers used by PS to read/write the asset content from/to
+flash. The memory used by the temporary buffers is allocated statically as PS
+does not use dynamic memory allocation.
+
+TFM_HAL_PS_SECTORS_PER_BLOCK
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Defines the number of contiguous flash sectors to form a logical block in the
+filesystem.
+
+TFM_HAL_PS_NUM_ASSETS
+~~~~~~~~~~~~~~~~~~~~~
+Defines the maximum number of assets to be stored in the PS area. This number is
+used to dimension statically the filesystem metadata tables in RAM (fast access)
+and flash (persistent storage). The memory used by the filesystem metadata
+tables is allocated statically as PS does not use dynamic memory allocation.
+
+Types
+-----
+tfm_hal_flash_t
+^^^^^^^^^^^^^^^
+This structure is a common part.
+
+.. code-block:: c
+
+  struct tfm_hal_flash_t {
+      tfm_hal_status_t (*init)(void);
+      tfm_hal_status_t (*read)(uint32_t addr, void *buffer, size_t size);
+      tfm_hal_status_t (*write)(uint32_t addr, void *buffer, size_t size);
+      tfm_hal_status_t (*erase_sector)(uint32_t addr);
+      uint32_t sector_size;
+      uint32_t sector_count;
+      uint32_t program_unit;
+      uint8_t erase_val;
+  };
+
+Each of the attribute is described in the detail below:
+
+- ``init()``: See `init()`_.
+- ``read()``: See `read()`_.
+- ``write()``: See `write()`_.
+- ``erase_sector()``: `erase_sector()`_.
+- ``sector_size``: Size of the flash device's physical erase unit.
+- ``sector_count``: Number of sectors.
+- ``program_unit``: Minimum size of a program operation.
+- ``erase_val``: Value of a byte after erase (usually 0xFF).
+
+Functions
+---------
+init()
+^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t (*init)(void);
+
+**Description**
+
+Initializes the Flash Interface.
+
+**Parameter**
+
+- void - None
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_STORAGE_FAILURE`` - Fail.
+
+**Usage**
+
+This function is used to initialize the flash device.
+
+**Condition Required**
+
+- Privileged execution.
+
+**Note**
+
+None.
+
+read()
+^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t (*read)(uint32_t addr, void *buffer, size_t size);
+
+**Description**
+
+Reads data from the position specified by the address.
+
+**Parameter**
+
+- ``addr`` - Data address.
+- ``buffer`` - Buffer pointer to store the data read.
+- ``size`` - Number of bytes to read.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_STORAGE_FAILURE`` - Fail.
+
+**Usage**
+
+This function is used to read data from flash according to the position
+specified by the address.
+
+**Condition Required**
+
+- Privileged execution for internal flash.
+- Unprivileged execution for external flash.
+
+**Note**
+
+This function assumes all input values are valid. That is, the range, based on
+address and size, is a valid range in flash.
+
+write()
+^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t (*write)(uint32_t addr, void *buffer, size_t size);
+
+**Description**
+
+Writes data to the position specified by the address.
+
+**Parameter**
+
+- ``addr`` - Data address.
+- ``buffer`` - Buffer pointer to the write data.
+- ``size`` - Number of bytes to write.
+
+**Return values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_STORAGE_FAILURE`` - Fail.
+
+**Usage**
+
+This function is used to write data to the flash according to the position
+specified by the address.
+
+**Condition Required**
+
+- Privileged execution for internal flash.
+- Unprivileged execution for external flash.
+
+**Note**
+
+This function assumes all input values are valid. That is, the range, based on
+address and size, is a valid range in flash.
+
+erase_sector()
+^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t (*erase_sector)(uint32_t addr);
+
+**Description**
+
+Erases flash sector.
+
+**Parameter**
+
+- ``addr`` - Sector address.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_STORAGE_FAILURE`` - Fail.
+
+**Usage**
+
+This function is used to erase a flash sector according to the position
+specified by the address.
+
+**Condition Required**
+
+- Privileged execution for internal flash.
+- Unprivileged execution for external flash.
+
+**Note**
+
+This function assumes the input value is valid.
 
 --------------
 
