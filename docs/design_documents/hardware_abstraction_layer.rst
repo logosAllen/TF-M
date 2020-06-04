@@ -1781,6 +1781,173 @@ Erase a flash sector according to the position specified by the address.
 
 This function assumes the input value is valid.
 
+Non-Volatile (NV) Counters
+==========================
+As :term:`TBSA-M` says: "A compliant TBSA-M system must implement a core set of
+Trusted non-volatile counters, which are required for version control of
+firmware and Trusted data held in external storage."
+
+The interface must be implemented in a fail-safe way that is resistant to
+asynchronous power failures or it can use hardware counters that have this
+capability if supported by the platform. When a counter incrementation was
+interrupted it must be able to continue the incrementation process or cover the
+previous consistent status of the counters. If the counters have reached a
+stable status (every counter incrementation operation has finished), from that
+point their value cannot decrease due to any kind of power failure.
+
+Macros
+------
+Counter ID
+^^^^^^^^^^
+TFM_HAL_NV_COUNTER_ID_0
+~~~~~~~~~~~~~~~~~~~~~~~
+This value indicates this is the first NV counter ID.
+
+.. code-block:: c
+
+  #define TFM_HAL_NV_COUNTER_ID_0   (0)
+
+TFM_HAL_NV_COUNTER_ID_1
+~~~~~~~~~~~~~~~~~~~~~~~
+This value indicates this is the second NV counter ID.
+
+.. code-block:: c
+
+  #define TFM_HAL_NV_COUNTER_ID_1   (1)
+
+TFM_HAL_NV_COUNTER_ID_2
+~~~~~~~~~~~~~~~~~~~~~~~
+This value indicates this is the third NV counter ID.
+
+.. code-block:: c
+
+  #define TFM_HAL_NV_COUNTER_ID_2   (2)
+
+TFM_HAL_NV_COUNTER_ID_MAX
+~~~~~~~~~~~~~~~~~~~~~~~~~
+This value indicates this is the max value of NV counter ID.
+
+.. code-block:: c
+
+  #define TFM_HAL_NV_COUNTER_ID_MAX (3)
+
+Functions
+---------
+tfm_hal_init_nv_counter()
+^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t tfm_hal_init_nv_counter(void)
+
+**Description**
+
+Initializes all non-volatile (NV) counters.
+
+**Parameter**
+
+- ``void`` - None.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_GENERIC`` - Fail.
+
+**Note**
+
+None.
+
+tfm_hal_read_nv_counter()
+^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t tfm_hal_read_nv_counter(uint32_t counter_id,
+                                           uint32_t size,
+                                           uint8_t *val)
+
+**Description**
+
+Reads the given non-volatile (NV) counter.
+
+**Parameter**
+
+- ``counter_id`` - NV counter ID.
+- ``size`` - Size of the buffer to store NV counter value in bytes.
+- ``val`` - Pointer to store the current NV counter value.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_GENERIC`` - Fail.
+
+**Note**
+
+None.
+
+tfm_hal_increment_nv_counter()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t tfm_hal_increment_nv_counter(uint32_t counter_id)
+
+**Description**
+
+Increments the given non-volatile (NV) counter.
+
+**Parameter**
+
+- ``counter_id`` - NV counter ID.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_MAX_VALUE`` - Indicates the value cannot be incremented, it
+  reaches its maximum value.
+
+**Note**
+
+ None.
+
+tfm_hal_set_nv_counter()
+^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+tfm_hal_status_t tfm_hal_set_nv_counter(uint32_t counter_id, uint32_t value)
+
+**Description**
+
+Sets the given non-volatile (NV) counter to the specified value.
+
+**Parameter**
+
+- ``counter_id`` - NV counter ID.
+- ``value`` - New value of the NV counter. The maximum value that can be set
+  depends on the constraints of the underlying implementation, but it always
+  must be greater than or equal to the current NV counter value.
+
+**Return values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - The new value is less than the current
+  counter value.
+- ``TFM_HAL_ERROR_MAX_VALUE`` - The new value is greater than the maximum value
+  of the NV counter.
+- ``TFM_HAL_ERROR_NOT_SUPPORTED`` - The function is not implemented for the
+  given platform or the new value is not re-presentable on the underlying
+  counter implementation.
+- ``TFM_HAL_ERROR_GENERIC`` - An unspecified error occurred (none of the
+  other standard error codes are applicable).
+
+**Note**
+
+When a version counter reaches its maximum value, it must not roll over, and no
+further changes must be possible.
+
 --------------
 
 *Copyright (c) 2020, Arm Limited. All rights reserved.*
