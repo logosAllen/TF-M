@@ -58,7 +58,9 @@ elseif (ENABLE_PROTECTED_STORAGE_SERVICE_TESTS)
 
 	#Setting include directories
 	embedded_include_directories(PATH ${TFM_ROOT_DIR} ABSOLUTE)
-	embedded_include_directories(PATH ${TFM_ROOT_DIR}/test/interface/include ABSOLUTE)
 	embedded_include_directories(PATH ${TFM_ROOT_DIR}/interface/include ABSOLUTE)
-	embedded_include_directories(PATH ${TFM_ROOT_DIR}/secure_fw/core/include ABSOLUTE)
+	embedded_include_directories(PATH ${TFM_ROOT_DIR}/test/framework ABSOLUTE)
+	embedded_include_directories(PATH ${TFM_ROOT_DIR}/secure_fw/partitions/protected_storage ABSOLUTE)
+	embedded_include_directories(PATH ${TFM_ROOT_DIR}/platform/include ABSOLUTE)
+	embedded_include_directories(PATH ${TFM_ROOT_DIR}/test/test_services/tfm_ps_test_service ABSOLUTE)
 endif()

@@ -8,9 +8,9 @@
 #include "attestation_ns_tests.h"
 #include "psa/initial_attestation.h"
 #include "attestation.h"
-#include "../attestation_tests_common.h"
-#include "../attest_token_test_values.h"
-#include "../attest_token_test.h"
+#include "attestation_tests_common.h"
+#include "attest_token_test_values.h"
+#include "attest_token_test.h"
 
 static uint8_t token_buffer[TEST_TOKEN_SIZE];
 static const uint8_t challenge_buffer[TEST_CHALLENGE_OBJ_SIZE] = {

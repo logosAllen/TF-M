@@ -33,4 +33,6 @@ elseif(ENABLE_T_COSE_TESTS)
 		"${T_COSE_TEST_SUIT_DIR}/non_secure/t_cose_ns_testsuite.c"
 		$<TARGET_OBJECTS:tfm_t_cose_test>   #See in lib/ext/t_cose/CMakeList.txt
 	)
+	embedded_include_directories(PATH ${TFM_ROOT_DIR}/test/framework ABSOLUTE)
+	embedded_include_directories(PATH ${TFM_ROOT_DIR}/lib/ext ABSOLUTE)
 endif()
