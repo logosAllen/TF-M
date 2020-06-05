@@ -20,8 +20,6 @@
 
 #include "region_defs.h"
 
-define memory mem with size = 4G;
-
 define block ER_TFM_CODE          with fixed order, alignment = 8 {readonly section .intvec, readonly};
 
 define block TFM_UNPRIV_CODE with alignment = 32 {
@@ -126,10 +124,12 @@ define overlay STACK_DATA {block TFM_SHARED_DATA};
 define overlay STACK_DATA {block ARM_LIB_STACK_MSP};
 
 define block ARM_LIB_STACK with alignment = 32, size = S_PSP_STACK_SIZE { };
+keep {block TFM_SHARED_DATA, block ARM_LIB_STACK_MSP};
 #endif
 
 #if !defined(TFM_PSA_API)
 define block TFM_SECURE_STACK   with size = 0x2000, alignment = 128 {};
+keep {block TFM_SECURE_STACK};
 #endif /* !defined(TFM_PSA_API) */
 
 define block TFM_UNPRIV_DATA with alignment = 32 {
@@ -201,12 +201,14 @@ define overlay STACK_DATA {block ARM_LIB_STACK_MSP};
 
     /* PSP is privileged in multi-core topology */
 define block ARM_LIB_STACK with alignment = 32, size = S_PSP_STACK_SIZE { };
+keep {block TFM_SHARED_DATA, block ARM_LIB_STACK_MSP};
 #endif
 
 define block HEAP         with alignment = 8, size = S_HEAP_SIZE { };
 define block ARM_LIB_HEAP with alignment = 8, size = S_HEAP_SIZE { };
 define overlay HEAP_OVL {block HEAP};
 define overlay HEAP_OVL {block ARM_LIB_HEAP};
+keep {block HEAP, block ARM_LIB_HEAP};
 
 define block ER_TFM_DATA          with alignment = 8 {readwrite};
 
