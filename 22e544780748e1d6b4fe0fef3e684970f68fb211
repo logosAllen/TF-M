@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ce37773_acdd9056",
+        "filename": "platform/ext/fvp_sse300_mps2.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-06-05T12:17:43Z",
+      "side": 1,
+      "message": "Please add similar condition for IARARM",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 34
+      },
+      "revId": "22e544780748e1d6b4fe0fef3e684970f68fb211",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53275150_196dd62c",
+        "filename": "platform/ext/target/mps2/fvp_sse300/device/source/startup_fvp_sse300_mps2_ns.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-06-05T12:17:43Z",
+      "side": 1,
+      "message": "R0 should be added to the clobbers list.\n\n(Anyway, huge plus for the C language startup files!!)",
+      "range": {
+        "startLine": 236,
+        "startChar": 8,
+        "endLine": 236,
+        "endChar": 16
+      },
+      "revId": "22e544780748e1d6b4fe0fef3e684970f68fb211",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0724fe75_27fe5131",
+        "filename": "platform/ext/target/mps2/fvp_sse300/device/source/startup_fvp_sse300_mps2_s.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-06-05T12:17:43Z",
+      "side": 1,
+      "message": "Please add R0 to the clobbers list",
+      "range": {
+        "startLine": 236,
+        "startChar": 8,
+        "endLine": 236,
+        "endChar": 16
+      },
+      "revId": "22e544780748e1d6b4fe0fef3e684970f68fb211",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
