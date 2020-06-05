@@ -158,6 +158,24 @@
     },
     {
       "key": {
+        "uuid": "31661572_0ddd15e2",
+        "filename": "platform/ext/target/stm/stm32l5xx/boards/scripts/TFM_UPDATE.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-05T09:47:56Z",
+      "side": 1,
+      "message": "I add the following header \n#******************************************************************************\n#  * @attention\n#  *\n#  * \u003ch2\u003e\u003ccenter\u003e\u0026copy; Copyright (c) 2019 STMicroelectronics.\n#  * All rights reserved.\u003c/center\u003e\u003c/h2\u003e\n#  *\n#  * This software component is licensed by ST under BSD 3-Clause license,\n#  * the \"License\"; You may not use this file except in compliance with the\n#  * License. You may obtain a copy of the License at:\n#  *                        opensource.org/licenses/BSD-3-Clause\n#  *\n#  ******************************************************************************",
+      "parentUuid": "071cea61_3905b02f",
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bea1e75e_fdc59e1f",
         "filename": "platform/ext/target/stm/stm32l5xx/boards/scripts/imgtool.py",
         "patchSetId": 2
@@ -245,6 +263,24 @@
     },
     {
       "key": {
+        "uuid": "4be5facb_a76d5d5a",
+        "filename": "platform/ext/target/stm/stm32l5xx/boards/scripts/postbuild.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-05T09:47:56Z",
+      "side": 1,
+      "message": "ok, I add the following header\n******************************************************************************\n  * @attention\n  *\n  * \u003ch2\u003e\u003ccenter\u003e\u0026copy; Copyright (c) 2019 STMicroelectronics.\n  * All rights reserved.\u003c/center\u003e\u003c/h2\u003e\n  *\n  * This software component is licensed by ST under BSD 3-Clause license,\n  * the \"License\"; You may not use this file except in compliance with the\n  * License. You may obtain a copy of the License at:\n  *                        opensource.org/licenses/BSD-3-Clause\n  *\n  ******************************************************************************\n  */",
+      "parentUuid": "96356543_8a31417a",
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d5f31c21_b5b8d094",
         "filename": "platform/ext/target/stm/stm32l5xx/boards/scripts/regression.sh",
         "patchSetId": 2
@@ -256,6 +292,24 @@
       "writtenOn": "2020-04-01T19:41:45Z",
       "side": 1,
       "message": "Please add copyright notice",
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6710e88e_ef96ee9a",
+        "filename": "platform/ext/target/stm/stm32l5xx/boards/scripts/regression.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-05T09:47:56Z",
+      "side": 1,
+      "message": "******************************************************************************\n  * @attention\n  *\n  * \u003ch2\u003e\u003ccenter\u003e\u0026copy; Copyright (c) 2019 STMicroelectronics.\n  * All rights reserved.\u003c/center\u003e\u003c/h2\u003e\n  *\n  * This software component is licensed by ST under BSD 3-Clause license,\n  * the \"License\"; You may not use this file except in compliance with the\n  * License. You may obtain a copy of the License at:\n  *                        opensource.org/licenses/BSD-3-Clause\n  *\n  ******************************************************************************\n  */",
+      "parentUuid": "d5f31c21_b5b8d094",
       "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -472,6 +526,30 @@
     },
     {
       "key": {
+        "uuid": "8105192a_a13cf38e",
+        "filename": "platform/ext/target/stm/stm32l5xx/nucleo_l552ze_q.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-05T09:47:56Z",
+      "side": 1,
+      "message": "yes later",
+      "parentUuid": "948996e8_0d48ea10",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 33
+      },
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d7490bb_ca182dfb",
         "filename": "platform/ext/target/stm/stm32l5xx/nucleo_l552ze_q.cmake",
         "patchSetId": 2
@@ -495,6 +573,30 @@
     },
     {
       "key": {
+        "uuid": "7f857a6a_e30a9d3f",
+        "filename": "platform/ext/target/stm/stm32l5xx/nucleo_l552ze_q.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-05T09:47:56Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "7d7490bb_ca182dfb",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 1
+      },
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "44c30649_5412fe21",
         "filename": "platform/ext/target/stm/stm32l5xx/nucleo_l552ze_q.cmake",
         "patchSetId": 2
@@ -506,6 +608,30 @@
       "writtenOn": "2020-04-02T16:02:39Z",
       "side": 1,
       "message": "same check is present in line 117. migth merge them?",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 43
+      },
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3d57523_44b49eab",
+        "filename": "platform/ext/target/stm/stm32l5xx/nucleo_l552ze_q.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-05T09:47:56Z",
+      "side": 1,
+      "message": "ok, lines are removed",
+      "parentUuid": "44c30649_5412fe21",
       "range": {
         "startLine": 98,
         "startChar": 1,
@@ -613,6 +739,30 @@
     },
     {
       "key": {
+        "uuid": "d4c05bd0_fa781c3a",
+        "filename": "platform/ext/target/stm/stm32l5xx/nucleo_l552ze_q.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-05T09:47:56Z",
+      "side": 1,
+      "message": "I keep using the template",
+      "parentUuid": "37f10db2_ec9af802",
+      "range": {
+        "startLine": 129,
+        "startChar": 42,
+        "endLine": 129,
+        "endChar": 72
+      },
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9076577b_59dd948a",
         "filename": "platform/ext/target/stm/stm32l5xx/nucleo_l552ze_q.cmake",
         "patchSetId": 2
@@ -624,6 +774,30 @@
       "writtenOn": "2020-04-02T16:02:39Z",
       "side": 1,
       "message": "overriden",
+      "range": {
+        "startLine": 137,
+        "startChar": 92,
+        "endLine": 137,
+        "endChar": 100
+      },
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "825ab09a_953ed114",
+        "filename": "platform/ext/target/stm/stm32l5xx/nucleo_l552ze_q.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-05T09:47:56Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "9076577b_59dd948a",
       "range": {
         "startLine": 137,
         "startChar": 92,
@@ -659,6 +833,30 @@
     },
     {
       "key": {
+        "uuid": "529b598c_baa8f71e",
+        "filename": "platform/ext/target/stm/stm32l5xx/nucleo_l552ze_q.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-05T09:47:56Z",
+      "side": 1,
+      "message": "Ok",
+      "parentUuid": "ca072567_ee5f62cf",
+      "range": {
+        "startLine": 147,
+        "startChar": 18,
+        "endLine": 147,
+        "endChar": 30
+      },
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "752b5734_c2c46939",
         "filename": "platform/ext/target/stm/stm32l5xx/readme.rst",
         "patchSetId": 2
@@ -670,6 +868,24 @@
       "writtenOn": "2020-04-01T19:41:45Z",
       "side": 1,
       "message": "Please add Copyright notice",
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7481bafe_bef711c2",
+        "filename": "platform/ext/target/stm/stm32l5xx/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-05T09:47:56Z",
+      "side": 1,
+      "message": "following copyright is added\n#******************************************************************************\n#  * @attention\n#  *\n#  * \u003ch2\u003e\u003ccenter\u003e\u0026copy; Copyright (c) 2019 STMicroelectronics.\n#  * All rights reserved.\u003c/center\u003e\u003c/h2\u003e\n#  *\n#  * This software component is licensed by ST under BSD 3-Clause license,\n#  * the \"License\"; You may not use this file except in compliance with the\n#  * License. You may obtain a copy of the License at:\n#  *                        opensource.org/licenses/BSD-3-Clause\n#  *\n#  ******************************************************************************",
+      "parentUuid": "752b5734_c2c46939",
       "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -699,6 +915,30 @@
     },
     {
       "key": {
+        "uuid": "e359e51d_9720ce73",
+        "filename": "platform/ext/target/stm/stm32l5xx/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-05T09:47:56Z",
+      "side": 1,
+      "message": "do you think , it\u0027s better to remove the folder description",
+      "parentUuid": "40d4743a_c5d17807",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 49
+      },
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "80e692b8_6e2fd715",
         "filename": "platform/ext/target/stm/stm32l5xx/readme.rst",
         "patchSetId": 2
@@ -716,6 +956,24 @@
     },
     {
       "key": {
+        "uuid": "a1ebc0f8_a150c326",
+        "filename": "platform/ext/target/stm/stm32l5xx/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-05T09:47:56Z",
+      "side": 1,
+      "message": "I create a section providing link to documentation",
+      "parentUuid": "80e692b8_6e2fd715",
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5270e147_4c826cde",
         "filename": "platform/ext/target/stm/stm32l5xx/readme.rst",
         "patchSetId": 2
@@ -727,6 +985,30 @@
       "writtenOn": "2020-04-02T16:02:39Z",
       "side": 1,
       "message": "might better to also include in docs/user_guides/tfm_sw_requirement.rst",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 97
+      },
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b78bf39_76429619",
+        "filename": "platform/ext/target/stm/stm32l5xx/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-05T09:47:56Z",
+      "side": 1,
+      "message": "I add  a section called \"tools for setting boards\" in tfm_sw_requirement.rst",
+      "parentUuid": "5270e147_4c826cde",
       "range": {
         "startLine": 50,
         "startChar": 0,
@@ -762,6 +1044,30 @@
     },
     {
       "key": {
+        "uuid": "84aa94e0_1d3e7da7",
+        "filename": "platform/ext/target/stm/stm32l5xx/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-05T09:47:56Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "3c456da4_d6df38d8",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 13
+      },
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "abcaa7e4_4c1e3bcc",
         "filename": "platform/ext/target/stm/stm32l5xx/secure/target_cfg.c",
         "patchSetId": 2
@@ -779,6 +1085,24 @@
     },
     {
       "key": {
+        "uuid": "857b910c_a8a153b9",
+        "filename": "platform/ext/target/stm/stm32l5xx/secure/target_cfg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-05T09:47:56Z",
+      "side": 1,
+      "message": "ok, for the renaming to gtzc_init_cfg and pinmux_init_cfg.",
+      "parentUuid": "abcaa7e4_4c1e3bcc",
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d4370033_9d0b8fc3",
         "filename": "platform/ext/target/stm/stm32l5xx/secure/tfm_platform_system.c",
         "patchSetId": 2
@@ -790,6 +1114,30 @@
       "writtenOn": "2020-04-01T19:41:45Z",
       "side": 1,
       "message": "Mixed spaces and tabs",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 1
+      },
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70ba5a8c_259d4695",
+        "filename": "platform/ext/target/stm/stm32l5xx/secure/tfm_platform_system.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-05T09:47:56Z",
+      "side": 1,
+      "message": "ok, I fix",
+      "parentUuid": "d4370033_9d0b8fc3",
       "range": {
         "startLine": 23,
         "startChar": 0,
@@ -859,6 +1207,30 @@
       "writtenOn": "2020-04-02T16:02:39Z",
       "side": 1,
       "message": "might remove if not needed anymore",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 64
+      },
+      "revId": "772f08ddec3f3d5d1f9d8756f550a79e6bdb1702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b676c879_c795bf98",
+        "filename": "platform/ext/target/stm/stm32l5xx/stm32l5xx.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-05T09:47:56Z",
+      "side": 1,
+      "message": "ok, I remove these lines",
+      "parentUuid": "a87deeda_9821adb7",
       "range": {
         "startLine": 148,
         "startChar": 0,
