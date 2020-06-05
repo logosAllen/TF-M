@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "4e9c1d7f_5a2799be",
+        "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-06-05T08:01:40Z",
+      "side": 1,
+      "message": "As a general comment, I think it would be a good idea to rebase this commit on top of the HAL design document commit, so that if this review is checked out for offline reviewing, then it will contain the HAL design as well.",
+      "revId": "b5a213a3493c29dbfcd0b41f15d9b04795bd3e7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4257c654_d33af1a0",
         "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
         "patchSetId": 1
@@ -71,6 +88,52 @@
     },
     {
       "key": {
+        "uuid": "4943527e_5de6e0eb",
+        "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-06-05T08:01:40Z",
+      "side": 1,
+      "message": "Does this mean that the e.g. SPM_LOG_DBGMSG is simply a wrapper of a SPM_LOG_DBG(CLOG_MSG, strlen(msg), msg) ?",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 67
+      },
+      "revId": "b5a213a3493c29dbfcd0b41f15d9b04795bd3e7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ead0e36f_80d0379b",
+        "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-06-05T08:01:40Z",
+      "side": 1,
+      "message": "\u0027two most significant\u0027 would be a better wording I think.",
+      "range": {
+        "startLine": 100,
+        "startChar": 10,
+        "endLine": 100,
+        "endChar": 19
+      },
+      "revId": "b5a213a3493c29dbfcd0b41f15d9b04795bd3e7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "14c0d68b_41a35eb6",
         "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
         "patchSetId": 1
@@ -87,6 +150,29 @@
         "startChar": 2,
         "endLine": 115,
         "endChar": 22
+      },
+      "revId": "b5a213a3493c29dbfcd0b41f15d9b04795bd3e7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02ab140c_400e5c6a",
+        "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-06-05T08:01:40Z",
+      "side": 1,
+      "message": "is info really a type? it sounds like severity. Should this be TFM_LOG_TYPE_STR?",
+      "range": {
+        "startLine": 116,
+        "startChar": 51,
+        "endLine": 116,
+        "endChar": 68
       },
       "revId": "b5a213a3493c29dbfcd0b41f15d9b04795bd3e7e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
@@ -133,6 +219,29 @@
         "startChar": 21,
         "endLine": 129,
         "endChar": 25
+      },
+      "revId": "b5a213a3493c29dbfcd0b41f15d9b04795bd3e7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99144da2_ffbe5a7a",
+        "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-06-05T08:01:40Z",
+      "side": 1,
+      "message": "I see no function in the HAL design that deals with format string. Does this mean, that the format string resolution is handled by TF-M code? I think it might worth mentioning this somewhere in the document",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 31
       },
       "revId": "b5a213a3493c29dbfcd0b41f15d9b04795bd3e7e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
@@ -210,6 +319,29 @@
     },
     {
       "key": {
+        "uuid": "f0d6f255_df8b1602",
+        "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-06-05T08:01:40Z",
+      "side": 1,
+      "message": "This seems to be the same range as for the SPM logging. However the value 0xfc790002 has different meaning in the two contexts. I think it might worth to define separate ranges for the two.\n\nEDIT: I just saw that these (or similar) macros are defined in the HAL design, but with a different name. I think the best would be if this document would only contained a reference to the HAL API document (the rebase mentioned above would make it easier). Or at least the naming should be unified.",
+      "range": {
+        "startLine": 167,
+        "startChar": 10,
+        "endLine": 167,
+        "endChar": 23
+      },
+      "revId": "b5a213a3493c29dbfcd0b41f15d9b04795bd3e7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46c04fc7_54a4807c",
         "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
         "patchSetId": 1
@@ -226,6 +358,29 @@
         "startChar": 0,
         "endLine": 177,
         "endChar": 53
+      },
+      "revId": "b5a213a3493c29dbfcd0b41f15d9b04795bd3e7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61085597_f7d10e77",
+        "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-06-05T08:01:40Z",
+      "side": 1,
+      "message": "\u0027size_t\u0027 is more usual for this type of parameter",
+      "range": {
+        "startLine": 212,
+        "startChar": 61,
+        "endLine": 212,
+        "endChar": 70
       },
       "revId": "b5a213a3493c29dbfcd0b41f15d9b04795bd3e7e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
@@ -295,6 +450,29 @@
         "startChar": 37,
         "endLine": 240,
         "endChar": 50
+      },
+      "revId": "b5a213a3493c29dbfcd0b41f15d9b04795bd3e7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08be2cff_5f55cf62",
+        "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-06-05T08:01:40Z",
+      "side": 1,
+      "message": "It seems that there is no such function in the HAL design. If this design adds extensions to the HAL API, the I think it should be highlighted in a separate section such as \u0027changes to HAL API\u0027 or something similar.",
+      "range": {
+        "startLine": 264,
+        "startChar": 10,
+        "endLine": 264,
+        "endChar": 35
       },
       "revId": "b5a213a3493c29dbfcd0b41f15d9b04795bd3e7e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
