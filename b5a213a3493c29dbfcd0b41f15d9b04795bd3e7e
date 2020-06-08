@@ -625,6 +625,29 @@
     },
     {
       "key": {
+        "uuid": "c1ab319b_71c7f226",
+        "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-06-08T11:36:51Z",
+      "side": 1,
+      "message": "The HAL design document defines the following macros:\n    #define TFM_LOG_TYPE_RAW  0xfc790001\n    #define TFM_LOG_TYPE_FMT1 0xfc790002\n    #define TFM_LOG_TYPE_FMT2 0xfc790003\n\nWhile this document has the very similar:\n    #define LOG_TYPE_RAW   0xfc790001\n    #define LOG_TYPE_FMT1  0xfc790002\n    #define LOG_TYPE_FMT2  0xfc790003\n\nThe name should be unified (or be very different, if not the same), or this document should only contain a referene.",
+      "range": {
+        "startLine": 166,
+        "startChar": 10,
+        "endLine": 166,
+        "endChar": 22
+      },
+      "revId": "b5a213a3493c29dbfcd0b41f15d9b04795bd3e7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f0d6f255_df8b1602",
         "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
         "patchSetId": 1
@@ -669,6 +692,30 @@
       "revId": "b5a213a3493c29dbfcd0b41f15d9b04795bd3e7e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "491a88fd_09087e83",
+        "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-06-08T11:36:51Z",
+      "side": 1,
+      "message": "Ahh, I was thinking of the least significant 2 bytes, but just realised that they are already different as the other defines start from 0xe001. Sorry, my mistake.",
+      "parentUuid": "20ac97c6_149ee53e",
+      "range": {
+        "startLine": 167,
+        "startChar": 10,
+        "endLine": 167,
+        "endChar": 23
+      },
+      "revId": "b5a213a3493c29dbfcd0b41f15d9b04795bd3e7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
