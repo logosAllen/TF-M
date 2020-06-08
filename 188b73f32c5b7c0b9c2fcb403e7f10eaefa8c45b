@@ -277,6 +277,30 @@
     },
     {
       "key": {
+        "uuid": "1e3cdb32_424e25ad",
+        "filename": "docs/user_guides/tfm_secure_boot.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-08T15:51:40Z",
+      "side": 1,
+      "message": "no tested at all",
+      "parentUuid": "f34029da_52be3d00",
+      "range": {
+        "startLine": 248,
+        "startChar": 22,
+        "endLine": 248,
+        "endChar": 100
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cc70f335_eee845a6",
         "filename": "docs/user_guides/tfm_secure_boot.rst",
         "patchSetId": 4
@@ -300,6 +324,30 @@
     },
     {
       "key": {
+        "uuid": "6f18ed7b_c27d3304",
+        "filename": "docs/user_guides/tfm_secure_boot.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-08T15:51:40Z",
+      "side": 1,
+      "message": "merged issue",
+      "parentUuid": "cc70f335_eee845a6",
+      "range": {
+        "startLine": 290,
+        "startChar": 64,
+        "endLine": 290,
+        "endChar": 65
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "92f794c1_25e7ecad",
         "filename": "docs/user_guides/tfm_secure_boot.rst",
         "patchSetId": 4
@@ -311,6 +359,30 @@
       "writtenOn": "2020-06-08T14:23:06Z",
       "side": 1,
       "message": "I think merge issue:\n...and Musca-S1 boards\n----------------------",
+      "range": {
+        "startLine": 701,
+        "startChar": 39,
+        "endLine": 701,
+        "endChar": 44
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff821655_b18e1c16",
+        "filename": "docs/user_guides/tfm_secure_boot.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-08T15:51:40Z",
+      "side": 1,
+      "message": "merge issue",
+      "parentUuid": "92f794c1_25e7ecad",
       "range": {
         "startLine": 701,
         "startChar": 39,
@@ -541,6 +613,30 @@
       "writtenOn": "2020-06-08T14:23:06Z",
       "side": 1,
       "message": "gtzc? might misleading that name reflects to arm IP",
+      "range": {
+        "startLine": 47,
+        "startChar": 12,
+        "endLine": 47,
+        "endChar": 15
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d11b67ed_7d542e93",
+        "filename": "platform/ext/target/stm/stm32l5xx/bl2/tfm_low_level_security.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-08T15:51:40Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "0454d306_d7722994",
       "range": {
         "startLine": 47,
         "startChar": 12,
