@@ -1,11 +1,4 @@
 /*
- * Copyright (c) 2019-2020, Arm Limited. All rights reserved.
- *
- * SPDX-License-Identifier: BSD-3-Clause
- *
- */
-
-/*
  * Test purpose:
  *     to show a more-interesting removal case
  *
@@ -28,18 +21,8 @@ static struct test_result_t ret;
 /* This is not yet right for how to run a test;  need to register tests, etc. */
 
 void test_thread (struct test_result_t *ret) {
-    psa_status_t crypto_status;  // result from Crypto calls
+    psa_status_t crypto_status;  /* result from Crypto calls */
     psa_ps_status_t sst_status;
-
-    crypto_status = psa_crypto_init();
-    if (crypto_status != PSA_SUCCESS) {
-        TEST_FAIL("Could not initialize Crypto.");
-        return;
-    }
-
-    TEST_LOG("Test to show a more-interesting removal case");
-
-
     /* Variables (etc.) to initialize and check PSA assets: */
     static uint8_t president_set_data[] = "read my lips";
     int president_set_length = 12;
@@ -51,6 +34,16 @@ void test_thread (struct test_result_t *ret) {
     int walker_set_length = 12;
     static uint8_t bush_set_data[] = "read my lips";
     int bush_set_length = 12;
+
+    crypto_status = psa_crypto_init();
+    if (crypto_status != PSA_SUCCESS) {
+        TEST_FAIL("Could not initialize Crypto.");
+        return;
+    }
+
+    TEST_LOG("Test to show a more-interesting removal case");
+
+
 
 
     /* PSA calls to test: */

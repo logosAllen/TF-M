@@ -115,7 +115,7 @@ char *gibberish::word (bool initial_cap, char *string_ptr, char *stop)
 
     for (syllable_count = 0, parser = string_ptr;
             syllable_count < 4
-         && (rand() % 4) >= syllable_count
+         && (rand() % 5) >= syllable_count
          && parser < stop;
          syllable_count++) {
         parser = syllable (parser, stop);

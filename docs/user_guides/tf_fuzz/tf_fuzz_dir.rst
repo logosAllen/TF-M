@@ -45,30 +45,43 @@ execution, and of most-to-least importance):
 
 .. code-block:: bash
 
-    template_line                        ./template/template_line.hpp
-        sst_template_line                ./template/template_line.hpp
-            read_sst_template_line       ./template/sst_template_line.hpp
-            remove_sst_template_line     ./template/sst_template_line.hpp
-            set_sst_template_line        ./template/sst_template_line.hpp
-        policy_template_line             ./template/template_line.hpp
-            read_policy_template_line    ./template/crypto_template_line.hpp
-            set_policy_template_line     ./template/crypto_template_line.hpp
-        key_template_line                ./template/template_line.hpp
-            read_key_template_line       ./template/crypto_template_line.hpp
-            remove_key_template_line     ./template/crypto_template_line.hpp
-            set_key_template_line        ./template/crypto_template_line.hpp
-        security_template_line           ./template/template_line.hpp
-            security_hash_template_line  ./template/secure_template_line.hpp
+    template_line                         ./template/template_line.hpp
+        sst_template_line                 ./template/template_line.hpp
+            read_sst_template_line        ./template/sst_template_line.hpp
+            remove_sst_template_line      ./template/sst_template_line.hpp
+            set_sst_template_line         ./template/sst_template_line.hpp
+        policy_template_line              ./template/template_line.hpp
+            read_policy_template_line     ./template/crypto_template_line.hpp
+            set_policy_template_line      ./template/crypto_template_line.hpp
+        key_template_line                 ./template/template_line.hpp
+            read_key_template_line        ./template/crypto_template_line.hpp
+            remove_key_template_line      ./template/crypto_template_line.hpp
+            set_key_template_line         ./template/crypto_template_line.hpp
+        security_template_line            ./template/template_line.hpp
+            security_hash_template_line   ./template/secure_template_line.hpp
 
-    psa_call                             ./calls/psa_call.hpp
-        crypto_call                      ./calls/psa_call.hpp
-            policy_call                  ./calls/crypto_call.hpp
-                policy_get_call          ./calls/crypto_call.hpp
-                policy_set_call          ./calls/crypto_call.hpp
-            key_call                     ./calls/crypto_call.hpp
-                get_key_info_call        ./calls/crypto_call.hpp
-                set_key_call             ./calls/crypto_call.hpp
-                destroy_key_call         ./calls/crypto_call.hpp
+    psa_call                              ./calls/psa_call.hpp
+        crypto_call                       ./calls/psa_call.hpp
+            policy_call                   ./calls/crypto_call.hpp
+                init_policy_call          ./calls/crypto_call.hpp
+                reset_policy_call         ./calls/crypto_call.hpp
+                add_policy_usage_call     ./calls/crypto_call.hpp
+                set_policy_lifetime_call  ./calls/crypto_call.hpp
+                set_policy_type_call      ./calls/crypto_call.hpp
+                set_policy_algorithm_call ./calls/crypto_call.hpp
+                set_policy_usage_call     ./calls/crypto_call.hpp
+                get_policy_lifetime_call  ./calls/crypto_call.hpp
+                get_policy_type_call      ./calls/crypto_call.hpp
+                get_policy_algorithm_call ./calls/crypto_call.hpp
+                get_policy_usage_call     ./calls/crypto_call.hpp
+                get_policy_size_call      ./calls/crypto_call.hpp
+                get_policy_call           ./calls/crypto_call.hpp
+            key_call                      ./calls/crypto_call.hpp
+                generate_key_call         ./calls/crypto_call.hpp
+                create_key_call           ./calls/crypto_call.hpp
+                copy_key_call             ./calls/crypto_call.hpp
+                read_key_data_call        ./calls/crypto_call.hpp
+                remove_key_call           ./calls/crypto_call.hpp
         sst_call                         ./calls/psa_call.hpp
             sst_remove_call              ./calls/sst_call.hpp
             sst_get_call                 ./calls/sst_call.hpp

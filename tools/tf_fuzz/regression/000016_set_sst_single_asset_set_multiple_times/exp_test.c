@@ -1,11 +1,4 @@
 /*
- * Copyright (c) 2019-2020, Arm Limited. All rights reserved.
- *
- * SPDX-License-Identifier: BSD-3-Clause
- *
- */
-
-/*
  * Test purpose:
  *     to assign a sequence of values to a single asset
  *
@@ -26,23 +19,8 @@
 /* This is not yet right for how to run a test;  need to register tests, etc. */
 
 void test_thread (struct test_result_t *ret) {
-    psa_status_t crypto_status;  // result from Crypto calls
+    psa_status_t crypto_status;  /* result from Crypto calls */
     psa_status_t sst_status;
-
-    /* To prevent unused variable warning, as the variable might not be used
-     * in this testcase
-     */
-    (void)sst_status;
-
-    crypto_status = psa_crypto_init();
-    if (crypto_status != PSA_SUCCESS) {
-        TEST_FAIL("Could not initialize Crypto.");
-        return;
-    }
-
-    TEST_LOG("Test to assign a sequence of values to a single asset");
-
-
     /* Variables (etc.) to initialize and check PSA assets: */
     static uint8_t indecisive_set_data[] = "First value";
     static uint32_t indecisive_set_length = 11;
@@ -54,10 +32,21 @@ void test_thread (struct test_result_t *ret) {
     static uint32_t indecisive_set_length_3 = 12;
     static uint8_t indecisive_set_data_4\[\] = "@@002@10@@[a-z\ ]*[\.\?\!]";
     static uint32_t indecisive_set_length_4 = \d+;
+    (void)sst_status;
+        /* "void" to prevent unused-variable warning, since the variable may not
+         * be used in this particular test case.
+         */
+
+    crypto_status = psa_crypto_init();
+    if (crypto_status != PSA_SUCCESS) {
+        TEST_FAIL("Could not initialize Crypto.");
+        return;
+    }
+
+    TEST_LOG("Test to assign a sequence of values to a single asset");
 
 
     /* PSA calls to test: */
-
     /* Creating SST asset "indecisive," with data "First valu...". */
     sst_status = psa_ps_set\(@@@001@@@, indecisive_set_length, indecisive_set_data,
                             PSA_STORAGE_FLAG_[A-Z_]+\);
@@ -65,7 +54,6 @@ void test_thread (struct test_result_t *ret) {
         TEST_FAIL("psa_ps_set() expected PSA_SUCCESS.");
         return;
     }
-
     /* Resetting SST asset "indecisive," with data "Second val...". */
     sst_status = psa_ps_set\(@@@001@@@, indecisive_set_length_1, indecisive_set_data_1,
                             PSA_STORAGE_FLAG_[A-Z_]+\);
@@ -73,7 +61,6 @@ void test_thread (struct test_result_t *ret) {
         TEST_FAIL("psa_ps_set() expected PSA_SUCCESS.");
         return;
     }
-
     /\* Resetting SST asset "indecisive," with data "@@001@10@@...". \*/
     sst_status = psa_ps_set\(@@@001@@@, indecisive_set_length_2, indecisive_set_data_2,
                             PSA_STORAGE_FLAG_[A-Z_]+\);
@@ -81,7 +68,6 @@ void test_thread (struct test_result_t *ret) {
         TEST_FAIL("psa_ps_set() expected PSA_SUCCESS.");
         return;
     }
-
     /* Resetting SST asset "indecisive," with data "Fourth val...". */
     sst_status = psa_ps_set\(@@@001@@@, indecisive_set_length_3, indecisive_set_data_3,
                             PSA_STORAGE_FLAG_[A-Z_]+\);
@@ -89,7 +75,6 @@ void test_thread (struct test_result_t *ret) {
         TEST_FAIL("psa_ps_set() expected PSA_SUCCESS.");
         return;
     }
-
     /\* Resetting SST asset "indecisive," with data "@@002@10@@...". \*/
     sst_status = psa_ps_set\(@@@001@@@, indecisive_set_length_4, indecisive_set_data_4,
                             PSA_STORAGE_FLAG_[A-Z_]+\);
