@@ -79,6 +79,98 @@
       "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ec985f0_e3b638f0",
+        "filename": "platform/ext/target/stm/stm32l5xx/boards/target_cfg.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-06-08T14:15:22Z",
+      "side": 1,
+      "message": "Specifying path is not necessary",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f191a6ba_81171e9c",
+        "filename": "platform/ext/target/stm/stm32l5xx/secure/spm_hal.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-06-08T14:15:22Z",
+      "side": 1,
+      "message": "specifying path is not necessary",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "355c4656_9b181431",
+        "filename": "platform/ext/target/stm/stm32l5xx/secure/tfm_platform_system.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-06-08T14:15:22Z",
+      "side": 1,
+      "message": "specifying path is not necessary",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ad61306_307c4d24",
+        "filename": "platform/ext/target/stm/stm32l5xx/secure/tfm_platform_system.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-06-08T14:15:22Z",
+      "side": 1,
+      "message": "specifying path is not necessary",
+      "range": {
+        "startLine": 12,
+        "startChar": 10,
+        "endLine": 12,
+        "endChar": 26
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
