@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4e656230_f71c08d4",
+        "filename": "interface/include/psa/crypto_client_key_attr.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-06-08T10:57:51Z",
+      "side": 1,
+      "message": "I was thinking the same. Done.",
+      "parentUuid": "5e96f777_d62d22b1",
+      "revId": "6fb4219129893714366bb8e66783bffed37e4155",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f5254fd6_51659302",
         "filename": "secure_fw/services/crypto/crypto_key.c",
         "patchSetId": 1
@@ -62,6 +80,30 @@
       "revId": "6fb4219129893714366bb8e66783bffed37e4155",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c123b01_2dc6b2fd",
+        "filename": "secure_fw/services/crypto/tfm_crypto_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-06-08T10:57:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cd01808_bf94921a",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 71
+      },
+      "revId": "6fb4219129893714366bb8e66783bffed37e4155",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
