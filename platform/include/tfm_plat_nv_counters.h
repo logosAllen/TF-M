@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2020, Linaro Limited
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -70,9 +71,11 @@ enum tfm_plat_err_t tfm_plat_read_nv_counter(enum tfm_nv_counter_t counter_id,
  *
  * \param[in] counter_id  NV counter ID.
  *
- * \return  When the NV counter reaches its maximum value, the
- *          TFM_PLAT_ERR_MAX_VALUE error is returned to indicate the value
- *          cannot be incremented. Otherwise, it returns TFM_PLAT_ERR_SUCCESS.
+ * \retval TFM_PLAT_ERR_SUCCESS     The NV counter is incremented successfully
+ * \retval TFM_PLAT_ERR_MAX_VALUE   The NV counter cannot be incremented, it has
+ *                                  reached its maximum value
+ * \retval TFM_PLAT_ERR_SYSTEM_ERR  An unspecified error occurred (none of the
+ *                                  other standard error codes are applicable)
  */
 enum tfm_plat_err_t tfm_plat_increment_nv_counter(
                                               enum tfm_nv_counter_t counter_id);
