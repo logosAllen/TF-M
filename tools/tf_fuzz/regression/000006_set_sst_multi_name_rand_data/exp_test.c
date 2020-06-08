@@ -1,11 +1,4 @@
 /*
- * Copyright (c) 2019-2020, Arm Limited. All rights reserved.
- *
- * SPDX-License-Identifier: BSD-3-Clause
- *
- */
-
-/*
  * Test purpose:
  *     to show a nice party trick
  *
@@ -26,23 +19,8 @@
 /* This is not yet right for how to run a test;  need to register tests, etc. */
 
 void test_thread (struct test_result_t *ret) {
-    psa_status_t crypto_status;  // result from Crypto calls
+    psa_status_t crypto_status;  /* result from Crypto calls */
     psa_status_t sst_status;
-
-    /* To prevent unused variable warning, as the variable might not be used
-     * in this testcase
-     */
-    (void)sst_status;
-
-    crypto_status = psa_crypto_init();
-    if (crypto_status != PSA_SUCCESS) {
-        TEST_FAIL("Could not initialize Crypto.");
-        return;
-    }
-
-    TEST_LOG("Test to show a nice party trick");
-
-
     /* Variables (etc.) to initialize and check PSA assets: */
     static uint8_t john_set_data\[\] = "@@012@10@@[a-z\ ]*[\.\?\!]";
     static uint32_t john_set_length = \d+;
@@ -54,10 +32,21 @@ void test_thread (struct test_result_t *ret) {
     static uint32_t and_set_length = \d+;
     static uint8_t ringo_set_data\[\] = "@@016@10@@[a-z\ ]*[\.\?\!]";
     static uint32_t ringo_set_length = \d+;
+    (void)sst_status;
+        /* "void" to prevent unused-variable warning, since the variable may not
+         * be used in this particular test case.
+         */
+
+    crypto_status = psa_crypto_init();
+    if (crypto_status != PSA_SUCCESS) {
+        TEST_FAIL("Could not initialize Crypto.");
+        return;
+    }
+
+    TEST_LOG("Test to show a nice party trick");
 
 
     /* PSA calls to test: */
-
     /\* Creating SST asset "john," with data "@@012@10@@...". \*/
     sst_status = psa_ps_set\(@@@001@@@, john_set_length, john_set_data,
                             PSA_STORAGE_FLAG_[A-Z_]+\);
@@ -65,7 +54,6 @@ void test_thread (struct test_result_t *ret) {
         TEST_FAIL("psa_ps_set() expected PSA_SUCCESS.");
         return;
     }
-
     /\* Creating SST asset "paul," with data "@@013@10@@...". \*/
     sst_status = psa_ps_set\(@@@002@@@, paul_set_length, paul_set_data,
                             PSA_STORAGE_FLAG_[A-Z_]+\);
@@ -73,7 +61,6 @@ void test_thread (struct test_result_t *ret) {
         TEST_FAIL("psa_ps_set() expected PSA_SUCCESS.");
         return;
     }
-
     /\* Creating SST asset "george," with data "@@014@10@@...". \*/
     sst_status = psa_ps_set\(@@@003@@@, george_set_length, george_set_data,
                             PSA_STORAGE_FLAG_[A-Z_]+\);
@@ -81,7 +68,6 @@ void test_thread (struct test_result_t *ret) {
         TEST_FAIL("psa_ps_set() expected PSA_SUCCESS.");
         return;
     }
-
     /\* Creating SST asset "and," with data "@@015@10@@...". \*/
     sst_status = psa_ps_set\(@@@004@@@, and_set_length, and_set_data,
                             PSA_STORAGE_FLAG_[A-Z_]+\);
@@ -89,7 +75,6 @@ void test_thread (struct test_result_t *ret) {
         TEST_FAIL("psa_ps_set() expected PSA_SUCCESS.");
         return;
     }
-
     /\* Creating SST asset "ringo," with data "@@016@10@@...". \*/
     sst_status = psa_ps_set\(@@@005@@@, ringo_set_length, ringo_set_data,
                             PSA_STORAGE_FLAG_[A-Z_]+\);
