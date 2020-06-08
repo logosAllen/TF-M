@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2020, Linaro Limited
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -23,6 +24,7 @@
 #include "tfm_plat_nv_counters.h"
 
 #include <limits.h>
+#include <stdbool.h>
 #include "Driver_Flash.h"
 #include "flash_layout.h"
 
@@ -56,6 +58,11 @@
 #define NV_COUNTERS_INITIALIZED 0xC0DE0042U
 
 /**
+ * \brief Indicates whether the NV counter area has been initialized.
+ */
+static bool is_counter_area_initialized = false;
+
+/**
  * \brief Struct representing the NV counter data in flash.
  */
 struct nv_counters_t {
@@ -74,45 +81,50 @@ enum tfm_plat_err_t tfm_plat_init_nv_counter(void)
     uint32_t i;
     struct nv_counters_t nv_counters = {{0}};
 
-    err = FLASH_DEV_NAME.Initialize(NULL);
-    if (err != ARM_DRIVER_OK) {
-        return TFM_PLAT_ERR_SYSTEM_ERR;
-    }
+    if (is_counter_area_initialized != true) {
+        err = FLASH_DEV_NAME.Initialize(NULL);
+        if (err != ARM_DRIVER_OK) {
+            return TFM_PLAT_ERR_SYSTEM_ERR;
+        }
 
-    /* Read the NV counter area to be able to erase the sector and write later
-     * in the flash.
-     */
-    err = FLASH_DEV_NAME.ReadData(TFM_NV_COUNTERS_AREA_ADDR, &nv_counters,
-                                  TFM_NV_COUNTERS_AREA_SIZE);
-    if (err != ARM_DRIVER_OK) {
-        return TFM_PLAT_ERR_SYSTEM_ERR;
-    }
+        /* Read the NV counter area to be able to erase the sector and write
+         * later in the flash.
+         */
+        err = FLASH_DEV_NAME.ReadData(TFM_NV_COUNTERS_AREA_ADDR, &nv_counters,
+                                      TFM_NV_COUNTERS_AREA_SIZE);
+        if (err != ARM_DRIVER_OK) {
+            return TFM_PLAT_ERR_SYSTEM_ERR;
+        }
 
-    if (nv_counters.init_value == NV_COUNTERS_INITIALIZED) {
-        return TFM_PLAT_ERR_SUCCESS;
-    }
+        if (nv_counters.init_value != NV_COUNTERS_INITIALIZED) {
+            /* Add watermark, at the end of the NV counters area, to indicate
+             * that NV counters have been initialized.
+             */
+            nv_counters.init_value = NV_COUNTERS_INITIALIZED;
 
-    /* Add watermark, at the end of the NV counters area, to indicate that NV
-     * counters have been initialized.
-     */
-    nv_counters.init_value = NV_COUNTERS_INITIALIZED;
+            /* Initialize all counters to 0 */
+            for (i = 0; i < NUM_NV_COUNTERS; i++) {
+                nv_counters.counters[i] = 0;
+            }
 
-    /* Initialize all counters to 0 */
-    for (i = 0; i < NUM_NV_COUNTERS; i++) {
-        nv_counters.counters[i] = 0;
-    }
+            /* Erase sector before write in it */
+            err = FLASH_DEV_NAME.EraseSector(TFM_NV_COUNTERS_SECTOR_ADDR);
+            if (err != ARM_DRIVER_OK) {
+                return TFM_PLAT_ERR_SYSTEM_ERR;
+            }
 
-    /* Erase sector before write in it */
-    err = FLASH_DEV_NAME.EraseSector(TFM_NV_COUNTERS_SECTOR_ADDR);
-    if (err != ARM_DRIVER_OK) {
-        return TFM_PLAT_ERR_SYSTEM_ERR;
-    }
+            /* Write in flash the in-memory NV counter content after
+             * modification.
+             */
+            err = FLASH_DEV_NAME.ProgramData(TFM_NV_COUNTERS_AREA_ADDR,
+                                             &nv_counters,
+                                             TFM_NV_COUNTERS_AREA_SIZE);
+            if (err != ARM_DRIVER_OK) {
+                return TFM_PLAT_ERR_SYSTEM_ERR;
+            }
+        }
 
-    /* Write in flash the in-memory NV counter content after modification */
-    err = FLASH_DEV_NAME.ProgramData(TFM_NV_COUNTERS_AREA_ADDR, &nv_counters,
-                                     TFM_NV_COUNTERS_AREA_SIZE);
-    if (err != ARM_DRIVER_OK) {
-        return TFM_PLAT_ERR_SYSTEM_ERR;
+        is_counter_area_initialized = true;
     }
 
     return TFM_PLAT_ERR_SUCCESS;
@@ -123,6 +135,10 @@ enum tfm_plat_err_t tfm_plat_read_nv_counter(enum tfm_nv_counter_t counter_id,
 {
     int32_t  err;
     uint32_t flash_addr;
+
+    if (is_counter_area_initialized != true) {
+        return TFM_PLAT_ERR_SYSTEM_ERR;
+    }
 
     if (size != NV_COUNTER_SIZE) {
         return TFM_PLAT_ERR_SYSTEM_ERR;
@@ -143,6 +159,10 @@ enum tfm_plat_err_t tfm_plat_set_nv_counter(enum tfm_nv_counter_t counter_id,
 {
     int32_t err;
     struct nv_counters_t nv_counters = {{0}};
+
+    if (is_counter_area_initialized != true) {
+        return TFM_PLAT_ERR_SYSTEM_ERR;
+    }
 
     /* Read the NV counter area to be able to erase the sector and write later
      * in the flash.
@@ -184,6 +204,10 @@ enum tfm_plat_err_t tfm_plat_increment_nv_counter(
 {
     uint32_t security_cnt;
     enum tfm_plat_err_t err;
+
+    if (is_counter_area_initialized != true) {
+        return TFM_PLAT_ERR_SYSTEM_ERR;
+    }
 
     err = tfm_plat_read_nv_counter(counter_id,
                                    sizeof(security_cnt),
