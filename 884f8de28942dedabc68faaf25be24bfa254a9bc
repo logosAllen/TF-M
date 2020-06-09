@@ -117,6 +117,29 @@
     },
     {
       "key": {
+        "uuid": "6bcfd803_6ddb1715",
+        "filename": "platform/ext/target/mps2/fvp_sse300/partition/region_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-06-09T12:38:07Z",
+      "side": 1,
+      "message": "It is enough to use 2KB trailer as in Musca-B1 platform",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 54
+      },
+      "revId": "884f8de28942dedabc68faaf25be24bfa254a9bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "02519d42_c9aaf58a",
         "filename": "platform/ext/target/mps2/fvp_sse300/partition/region_defs.h",
         "patchSetId": 2
