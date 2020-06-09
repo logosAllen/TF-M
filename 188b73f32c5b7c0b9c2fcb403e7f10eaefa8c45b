@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "5f142105_c1c17f9e",
+        "filename": "bl2/ext/mcuboot/scripts/imgtool.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-09T13:28:18Z",
+      "side": 1,
+      "message": "understood",
+      "parentUuid": "b164c2c3_200c447e",
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "edb4b926_732d8150",
         "filename": "bl2/ext/mcuboot/scripts/imgtool.py",
         "patchSetId": 4
@@ -53,6 +71,30 @@
       "writtenOn": "2020-06-08T14:23:06Z",
       "side": 1,
       "message": "trailing whitespace",
+      "range": {
+        "startLine": 151,
+        "startChar": 24,
+        "endLine": 151,
+        "endChar": 25
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c46fcb3_c3f32b3b",
+        "filename": "bl2/ext/mcuboot/scripts/imgtool.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-09T13:28:18Z",
+      "side": 1,
+      "message": "i fix it",
+      "parentUuid": "edb4b926_732d8150",
       "range": {
         "startLine": 151,
         "startChar": 24,
@@ -88,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "7d7c0b73_b92a854d",
+        "filename": "bl2/ext/mcuboot/scripts/imgtool.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-09T13:28:18Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "5bd20553_b6b8fe77",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 4
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0c60cf9f_387b86f0",
         "filename": "bl2/ext/mcuboot/scripts/macro_parser.py",
         "patchSetId": 4
@@ -99,6 +165,30 @@
       "writtenOn": "2020-06-08T14:23:06Z",
       "side": 1,
       "message": "Do the brackets cause a misbehaviour during parsing or expression evaluation?",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 37
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d27b6669_af4ee45a",
+        "filename": "bl2/ext/mcuboot/scripts/macro_parser.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-09T13:28:18Z",
+      "side": 1,
+      "message": "Yes , it causes issue when I used it with the new command. removing brackets is solving. deeper analysis is required to solve the issue.\nTo avoid regression with other command, I update with  a default parameter used only by st specific command.",
+      "parentUuid": "0c60cf9f_387b86f0",
       "range": {
         "startLine": 62,
         "startChar": 0,
@@ -134,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "a1bebcb9_65d123a2",
+        "filename": "docs/user_guides/tfm_build_instruction.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-09T13:28:18Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "00b365d7_b8c6e433",
+      "range": {
+        "startLine": 266,
+        "startChar": 51,
+        "endLine": 266,
+        "endChar": 52
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0ccfd6bf_d90c2183",
         "filename": "docs/user_guides/tfm_integration_guide.rst",
         "patchSetId": 4
@@ -145,6 +259,24 @@
       "writtenOn": "2020-06-08T14:23:06Z",
       "side": 1,
       "message": "The supported HW platform info is duplicated here and in the top-level readme.rst.\n\nI suggest to please only add the info to the readme.rst (other external platforms are listed there):\n\nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/docs/readme.rst#n91",
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc47d930_2075cc67",
+        "filename": "docs/user_guides/tfm_integration_guide.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-09T13:28:18Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "0ccfd6bf_d90c2183",
       "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -197,6 +329,30 @@
     },
     {
       "key": {
+        "uuid": "c5e35732_d5eb036c",
+        "filename": "docs/user_guides/tfm_integration_guide.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-09T13:28:18Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "5508cb4d_e754e47e",
+      "range": {
+        "startLine": 30,
+        "startChar": 11,
+        "endLine": 30,
+        "endChar": 12
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f81000a_7341a699",
         "filename": "docs/user_guides/tfm_integration_guide.rst",
         "patchSetId": 4
@@ -214,6 +370,24 @@
     },
     {
       "key": {
+        "uuid": "f63cd171_7ec6c006",
+        "filename": "docs/user_guides/tfm_integration_guide.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-09T13:28:18Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "2f81000a_7341a699",
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4c76c5a0_84fa4257",
         "filename": "docs/user_guides/tfm_secure_boot.rst",
         "patchSetId": 4
@@ -225,6 +399,24 @@
       "writtenOn": "2020-06-08T12:43:24Z",
       "side": 1,
       "message": "Are the changes to the mcuboot version and the Musca boards added accidentally?",
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6af8f680_cd64c56a",
+        "filename": "docs/user_guides/tfm_secure_boot.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-09T13:28:18Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "4c76c5a0_84fa4257",
       "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -418,6 +610,30 @@
     },
     {
       "key": {
+        "uuid": "2e93d2f7_4699f6d7",
+        "filename": "docs/user_guides/tfm_sw_requirement.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-09T13:28:18Z",
+      "side": 1,
+      "message": "setting : programming internal flash and configuring some security protections, I change the sections name -\u003eTools for configuring and programming boards",
+      "parentUuid": "824dadf4_9185130c",
+      "range": {
+        "startLine": 141,
+        "startChar": 10,
+        "endLine": 141,
+        "endChar": 17
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "543c2c7f_067bcdb4",
         "filename": "docs/user_guides/tfm_sw_requirement.rst",
         "patchSetId": 4
@@ -429,6 +645,30 @@
       "writtenOn": "2020-06-08T14:23:06Z",
       "side": 1,
       "message": "you can create hyperlink:\n\n`STM32_Programmer_CLI  \u003chttps://www.st.com/en/development-tools/stm32cubeprog.html\u003e`_",
+      "range": {
+        "startLine": 144,
+        "startChar": 68,
+        "endLine": 144,
+        "endChar": 126
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8c1faf7_a00d0be8",
+        "filename": "docs/user_guides/tfm_sw_requirement.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-09T13:28:18Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "543c2c7f_067bcdb4",
       "range": {
         "startLine": 144,
         "startChar": 68,
@@ -464,6 +704,30 @@
     },
     {
       "key": {
+        "uuid": "659ae6a5_93dbdde3",
+        "filename": "platform/ext/target/stm/stm32l5xx/Device/Source/gcc/stm32l5xx_bl2.ld",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-09T13:28:18Z",
+      "side": 1,
+      "message": "yes, it was the intention, but for now it is not done. I remove this specific placement rules.\nI shall provide in a later patch this specific placement , which contains customization elements that are placed in an area separated from the code. To bring all the functions relative to this placement, I need modification in some generic files.",
+      "parentUuid": "b3b61fe7_1c019701",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 12
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1e76d3db_9f619916",
         "filename": "platform/ext/target/stm/stm32l5xx/Device/Source/gcc/stm32l5xx_bl2.ld",
         "patchSetId": 4
@@ -475,6 +739,30 @@
       "writtenOn": "2020-06-08T14:23:06Z",
       "side": 1,
       "message": "mixed space and tab.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 1
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3549590c_f61bf2d5",
+        "filename": "platform/ext/target/stm/stm32l5xx/Device/Source/gcc/stm32l5xx_bl2.ld",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-09T13:28:18Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "1e76d3db_9f619916",
       "range": {
         "startLine": 44,
         "startChar": 0,
@@ -510,6 +798,30 @@
     },
     {
       "key": {
+        "uuid": "2a804d3d_93c68c21",
+        "filename": "platform/ext/target/stm/stm32l5xx/Device/Source/gcc/stm32l5xx_bl2.ld",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-09T13:28:18Z",
+      "side": 1,
+      "message": "to be removed",
+      "parentUuid": "32a3f107_d58b6279",
+      "range": {
+        "startLine": 181,
+        "startChar": 4,
+        "endLine": 188,
+        "endChar": 11
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a292ed11_1b90711e",
         "filename": "platform/ext/target/stm/stm32l5xx/Device/Source/gcc/stm32l5xx_ns.ld",
         "patchSetId": 4
@@ -521,6 +833,30 @@
       "writtenOn": "2020-06-08T14:23:06Z",
       "side": 1,
       "message": "mixed spaces and tabs",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 1
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fef51ea2_b93a0ee8",
+        "filename": "platform/ext/target/stm/stm32l5xx/Device/Source/gcc/stm32l5xx_ns.ld",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-09T13:28:18Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "a292ed11_1b90711e",
       "range": {
         "startLine": 89,
         "startChar": 0,
@@ -556,6 +892,30 @@
     },
     {
       "key": {
+        "uuid": "449b0124_f998ba16",
+        "filename": "platform/ext/target/stm/stm32l5xx/bl2/boot_hal.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-09T13:28:18Z",
+      "side": 1,
+      "message": "We don\u0027t have the max 80 char in our stm32cube rules, so I will not fix it",
+      "parentUuid": "1af9bd04_188ac650",
+      "range": {
+        "startLine": 5,
+        "startChar": 69,
+        "endLine": 5,
+        "endChar": 83
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d34c24f_10cc54fb",
         "filename": "platform/ext/target/stm/stm32l5xx/bl2/boot_hal.c",
         "patchSetId": 4
@@ -567,6 +927,30 @@
       "writtenOn": "2020-06-08T14:23:06Z",
       "side": 1,
       "message": "Is it ensured that all used RAM is cleared but shared_data_area is not?",
+      "range": {
+        "startLine": 49,
+        "startChar": 27,
+        "endLine": 49,
+        "endChar": 42
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23d6fa1b_667ff3c9",
+        "filename": "platform/ext/target/stm/stm32l5xx/bl2/boot_hal.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-09T13:28:18Z",
+      "side": 1,
+      "message": "BL2_DATA_SIZE does not include shared data area",
+      "parentUuid": "3d34c24f_10cc54fb",
       "range": {
         "startLine": 49,
         "startChar": 27,
@@ -672,6 +1056,30 @@
     },
     {
       "key": {
+        "uuid": "bd09a5d6_ecbd6a6c",
+        "filename": "platform/ext/target/stm/stm32l5xx/bl2/tfm_low_level_security.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-09T13:28:18Z",
+      "side": 1,
+      "message": "mpu configuration for executing secure/non secure application. I add a comment at fucntion definition",
+      "parentUuid": "2eee7cbf_f80b2812",
+      "range": {
+        "startLine": 113,
+        "startChar": 6,
+        "endLine": 113,
+        "endChar": 11
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "01b40260_d55e38bb",
         "filename": "platform/ext/target/stm/stm32l5xx/bl2/tfm_low_level_security.c",
         "patchSetId": 4
@@ -695,6 +1103,30 @@
     },
     {
       "key": {
+        "uuid": "811fa5ea_aa6005d9",
+        "filename": "platform/ext/target/stm/stm32l5xx/bl2/tfm_low_level_security.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-09T13:28:18Z",
+      "side": 1,
+      "message": "I remove the lines",
+      "parentUuid": "01b40260_d55e38bb",
+      "range": {
+        "startLine": 784,
+        "startChar": 0,
+        "endLine": 786,
+        "endChar": 6
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d754a124_255197bb",
         "filename": "platform/ext/target/stm/stm32l5xx/bl2/tfm_low_level_security.c",
         "patchSetId": 4
@@ -706,6 +1138,30 @@
       "writtenOn": "2020-06-08T14:23:06Z",
       "side": 1,
       "message": "deadcode",
+      "range": {
+        "startLine": 794,
+        "startChar": 0,
+        "endLine": 796,
+        "endChar": 6
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d334c81_eb91a508",
+        "filename": "platform/ext/target/stm/stm32l5xx/bl2/tfm_low_level_security.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-09T13:28:18Z",
+      "side": 1,
+      "message": "I remove the line",
+      "parentUuid": "d754a124_255197bb",
       "range": {
         "startLine": 794,
         "startChar": 0,
@@ -752,6 +1208,24 @@
     },
     {
       "key": {
+        "uuid": "7cfaa901_e17db2b7",
+        "filename": "platform/ext/target/stm/stm32l5xx/boards/nucleo_l552ze_q/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-09T13:28:18Z",
+      "side": 1,
+      "message": "ok ,",
+      "parentUuid": "20c58634_f3226ed8",
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "44d2d080_339d30e0",
         "filename": "platform/ext/target/stm/stm32l5xx/boards/nucleo_l552ze_q/flash_layout.h",
         "patchSetId": 4
@@ -763,6 +1237,30 @@
       "writtenOn": "2020-06-08T14:23:06Z",
       "side": 1,
       "message": "necessary ?",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 5
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "008d5305_382381f6",
+        "filename": "platform/ext/target/stm/stm32l5xx/boards/nucleo_l552ze_q/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-09T13:28:18Z",
+      "side": 1,
+      "message": "no , I fix it",
+      "parentUuid": "44d2d080_339d30e0",
       "range": {
         "startLine": 122,
         "startChar": 0,
@@ -844,6 +1342,30 @@
     },
     {
       "key": {
+        "uuid": "bef7c60e_a6373dbe",
+        "filename": "platform/ext/target/stm/stm32l5xx/boards/nucleo_l552ze_q/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-09T13:28:18Z",
+      "side": 1,
+      "message": "fix me is removed",
+      "parentUuid": "558c5205_aceca948",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 28
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3329beca_1fed9b22",
         "filename": "platform/ext/target/stm/stm32l5xx/boards/nucleo_l552ze_q/region_defs.h",
         "patchSetId": 4
@@ -855,6 +1377,30 @@
       "writtenOn": "2020-06-08T14:23:06Z",
       "side": 1,
       "message": "will be fixed later?",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 10
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f7e1b05_3943ef1c",
+        "filename": "platform/ext/target/stm/stm32l5xx/boards/nucleo_l552ze_q/region_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-09T13:28:18Z",
+      "side": 1,
+      "message": "I remove FIX ME, as it is not planned to do it , the insertion of stm32l5xx.h  does not create a file useable after compiler preprocessing , additional processing is required to make it usable for link or by imgtool. I remove the FIX ME",
+      "parentUuid": "3329beca_1fed9b22",
       "range": {
         "startLine": 40,
         "startChar": 4,
@@ -913,6 +1459,30 @@
     },
     {
       "key": {
+        "uuid": "47bbc1a4_224eb05f",
+        "filename": "platform/ext/target/stm/stm32l5xx/boards/nucleo_l552ze_q/region_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-09T13:28:18Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "c1564ffc_086a624b",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 3
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b2ef2360_a0bc940c",
         "filename": "platform/ext/target/stm/stm32l5xx/boards/nucleo_l552ze_q/region_defs.h",
         "patchSetId": 4
@@ -936,6 +1506,30 @@
     },
     {
       "key": {
+        "uuid": "f03d77c8_3814a543",
+        "filename": "platform/ext/target/stm/stm32l5xx/boards/nucleo_l552ze_q/region_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-09T13:28:18Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "b2ef2360_a0bc940c",
+      "range": {
+        "startLine": 120,
+        "startChar": 52,
+        "endLine": 120,
+        "endChar": 55
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc7183c1_2d919feb",
         "filename": "platform/ext/target/stm/stm32l5xx/boards/platform_irq.h",
         "patchSetId": 4
@@ -947,6 +1541,30 @@
       "writtenOn": "2020-06-08T14:23:06Z",
       "side": 1,
       "message": "will be fixed later?",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 10
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cab93aa_15281b25",
+        "filename": "platform/ext/target/stm/stm32l5xx/boards/platform_irq.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-09T13:28:18Z",
+      "side": 1,
+      "message": "fix later with the handling of some interruption inside the secure",
+      "parentUuid": "dc7183c1_2d919feb",
       "range": {
         "startLine": 19,
         "startChar": 4,
@@ -1016,6 +1634,30 @@
     },
     {
       "key": {
+        "uuid": "d22dbe01_6337fede",
+        "filename": "platform/ext/target/stm/stm32l5xx/boards/target_cfg.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-09T13:28:18Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "5ec985f0_e3b638f0",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f191a6ba_81171e9c",
         "filename": "platform/ext/target/stm/stm32l5xx/secure/spm_hal.c",
         "patchSetId": 4
@@ -1027,6 +1669,30 @@
       "writtenOn": "2020-06-08T14:15:22Z",
       "side": 1,
       "message": "specifying path is not necessary",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13e66835_0c80541f",
+        "filename": "platform/ext/target/stm/stm32l5xx/secure/spm_hal.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-09T13:28:18Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "f191a6ba_81171e9c",
       "range": {
         "startLine": 9,
         "startChar": 10,
@@ -1062,6 +1728,30 @@
     },
     {
       "key": {
+        "uuid": "4cf31487_07287ec8",
+        "filename": "platform/ext/target/stm/stm32l5xx/secure/tfm_platform_system.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-09T13:28:18Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "355c4656_9b181431",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 26
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ad61306_307c4d24",
         "filename": "platform/ext/target/stm/stm32l5xx/secure/tfm_platform_system.c",
         "patchSetId": 4
@@ -1073,6 +1763,30 @@
       "writtenOn": "2020-06-08T14:15:22Z",
       "side": 1,
       "message": "specifying path is not necessary",
+      "range": {
+        "startLine": 12,
+        "startChar": 10,
+        "endLine": 12,
+        "endChar": 26
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5461b614_114ffb5f",
+        "filename": "platform/ext/target/stm/stm32l5xx/secure/tfm_platform_system.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-09T13:28:18Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "2ad61306_307c4d24",
       "range": {
         "startLine": 12,
         "startChar": 10,
