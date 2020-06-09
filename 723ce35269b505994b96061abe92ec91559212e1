@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bc2d34b_61e26461",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-06-09T05:09:56Z",
+      "side": 1,
+      "message": "Would be worth clarifying that only minor numbers will be incremented for compatible changes and major number updated for breaking changes.\n\nTF-M should always try to enfore compile time errors for breaking changes as a principle.",
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "948aa97c_0166ffca",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-06-09T05:09:56Z",
+      "side": 1,
+      "message": "do we need to invent custom error codes? Would be better to re-use standard error codes as per POSIX ?\n\n0 can be treated as no error or success case.",
+      "range": {
+        "startLine": 430,
+        "startChar": 0,
+        "endLine": 430,
+        "endChar": 15
+      },
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "016cd90d_a1e5312a",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-06-09T05:09:56Z",
+      "side": 1,
+      "message": "no need to add extra types, A simple int type is sufficient.",
+      "range": {
+        "startLine": 436,
+        "startChar": 28,
+        "endLine": 436,
+        "endChar": 44
+      },
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a5f1f0f_2a49382b",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-06-09T05:09:56Z",
+      "side": 1,
+      "message": "This seems to be some robust ness feature but it is not clear how this will be used. Need sequence on how SPM will use this. \n\nIs this because SPM doesn\u0027t trust platforms to implement HAL properly ?",
+      "range": {
+        "startLine": 517,
+        "startChar": 0,
+        "endLine": 517,
+        "endChar": 25
+      },
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7637501_c6cd2bd0",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-06-09T05:09:56Z",
+      "side": 1,
+      "message": "Where is this going to be used ?",
+      "range": {
+        "startLine": 608,
+        "startChar": 10,
+        "endLine": 608,
+        "endChar": 38
+      },
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "265c9045_5ca419cf",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-06-09T05:09:56Z",
+      "side": 1,
+      "message": "should be done by ARCH code.",
+      "range": {
+        "startLine": 696,
+        "startChar": 4,
+        "endLine": 697,
+        "endChar": 15
+      },
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "816cf50f_caa20d97",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-06-09T05:09:56Z",
+      "side": 1,
+      "message": "enabling of fault handler to be done by ARCH code. A HAL API needed for platform specific fault handler.",
+      "range": {
+        "startLine": 698,
+        "startChar": 4,
+        "endLine": 698,
+        "endChar": 77
+      },
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdea7e09_2067e506",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-06-09T05:09:56Z",
+      "side": 1,
+      "message": "to be done by Arch code.",
+      "range": {
+        "startLine": 699,
+        "startChar": 3,
+        "endLine": 700,
+        "endChar": 69
+      },
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c81d7e6f_f31e7743",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-06-09T05:09:56Z",
+      "side": 1,
+      "message": "can be done by Arch code if the platform can export a priority for PendSV via macro.",
+      "range": {
+        "startLine": 701,
+        "startChar": 3,
+        "endLine": 705,
+        "endChar": 21
+      },
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c973fd82_958fcc4f",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-06-09T05:09:56Z",
+      "side": 1,
+      "message": "to be done by Arch code.",
+      "range": {
+        "startLine": 706,
+        "startChar": 0,
+        "endLine": 711,
+        "endChar": 0
+      },
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05e3b1b7_3e835130",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-06-09T05:09:56Z",
+      "side": 1,
+      "message": "How would TF_M know about NS world vector table and stacks ?",
+      "range": {
+        "startLine": 742,
+        "startChar": 34,
+        "endLine": 744,
+        "endChar": 32
+      },
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21f15332_90ecc2eb",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-06-09T05:09:56Z",
+      "side": 1,
+      "message": "The secure interrupts are described on the manifests for the SP. MPU and SAU are meant to provide isolation and these gernerate faults. Not clear what is meant here?",
+      "range": {
+        "startLine": 746,
+        "startChar": 3,
+        "endLine": 746,
+        "endChar": 32
+      },
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
