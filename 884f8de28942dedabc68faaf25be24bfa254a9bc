@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f33fcd18_6ee4b13f",
+        "filename": "platform/ext/fvp_sse300_mps2.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-06-09T09:46:14Z",
+      "side": 1,
+      "message": "I think these lines could be deleted.",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 8
+      },
+      "revId": "884f8de28942dedabc68faaf25be24bfa254a9bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd678f3a_98d85fb8",
+        "filename": "platform/ext/target/mps2/fvp_sse300/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-06-09T09:46:14Z",
+      "side": 1,
+      "message": "Would not it be cleaner to use KB everywhere? For me it would be easier to check or calculate image sizes.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 3
+      },
+      "revId": "884f8de28942dedabc68faaf25be24bfa254a9bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14b7325c_6e5dc141",
+        "filename": "platform/ext/target/mps2/fvp_sse300/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-06-09T09:46:14Z",
+      "side": 1,
+      "message": "Here we could use ITCM_SIZE, anyhow, we have only 256 KB for BL2",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 57
+      },
+      "revId": "884f8de28942dedabc68faaf25be24bfa254a9bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2aebd17_690224c1",
+        "filename": "platform/ext/target/mps2/fvp_sse300/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-06-09T09:46:14Z",
+      "side": 1,
+      "message": "Here SSRAM2_SIZE could be used",
+      "range": {
+        "startLine": 140,
+        "startChar": 34,
+        "endLine": 140,
+        "endChar": 44
+      },
+      "revId": "884f8de28942dedabc68faaf25be24bfa254a9bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00012f1b_2a75696b",
+        "filename": "platform/ext/target/mps2/fvp_sse300/partition/region_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-06-09T09:46:14Z",
+      "side": 1,
+      "message": "This should be 0x5_0000 as image size is 0x6_0000",
+      "range": {
+        "startLine": 68,
+        "startChar": 3,
+        "endLine": 68,
+        "endChar": 11
+      },
+      "revId": "884f8de28942dedabc68faaf25be24bfa254a9bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02519d42_c9aaf58a",
+        "filename": "platform/ext/target/mps2/fvp_sse300/partition/region_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-06-09T09:46:14Z",
+      "side": 1,
+      "message": "Here we could use ITCM macros",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 35
+      },
+      "revId": "884f8de28942dedabc68faaf25be24bfa254a9bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
