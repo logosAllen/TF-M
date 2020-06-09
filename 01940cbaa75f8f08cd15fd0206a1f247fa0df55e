@@ -46,6 +46,30 @@
       "revId": "01940cbaa75f8f08cd15fd0206a1f247fa0df55e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb1d9f1a_c4d7295e",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-06-09T13:28:21Z",
+      "side": 1,
+      "message": "well, it is possible to merge that change earlier. for simplicity please add here then we not need to create another patch or update unrelated change.",
+      "parentUuid": "d7f4c998_afaf4ea6",
+      "range": {
+        "startLine": 587,
+        "startChar": 5,
+        "endLine": 587,
+        "endChar": 105
+      },
+      "revId": "01940cbaa75f8f08cd15fd0206a1f247fa0df55e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
