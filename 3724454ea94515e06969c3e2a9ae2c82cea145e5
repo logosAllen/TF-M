@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fb266b3_20510dd2",
+        "filename": "test/suites/attestation/CMakeLists.inc",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-06-09T11:44:32Z",
+      "side": 1,
+      "message": "pls follow the pattern above:\n\nset_property(SOURCE ${ATTEST_TEST_SRC_S} APPEND PROPERTY COMPILE_DEFINITIONS SYMMETRIC_INITIAL_ATTEST_MAC_TAG_VERIFY)",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 37
+      },
+      "revId": "3724454ea94515e06969c3e2a9ae2c82cea145e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
