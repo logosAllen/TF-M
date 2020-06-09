@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dee2244c_b03ec36e",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-09T09:57:13Z",
+      "side": 1,
+      "message": "These may be too large in Profile Small. I intended to put them as static arrays and therefore the build can immediately fail if a platform is unable to contain Profile Small binary. It may break stack runtime if putting those into Profile Small small stack.",
+      "parentUuid": "0b522998_dc9bc183",
+      "range": {
+        "startLine": 1052,
+        "startChar": 0,
+        "endLine": 1054,
+        "endChar": 54
+      },
+      "revId": "c7b45d905362a832becded7e5b5d0373f44ff6a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6dd86ce6_7fa168be",
         "filename": "test/suites/crypto/crypto_tests_common.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2020-06-08T19:40:38Z",
       "side": 1,
       "message": "This doesn\u0027t match the size of the key_deriv_secret array. Also, I don\u0027t see why it is a hash size? Won\u0027t any arbitrary size work?",
+      "range": {
+        "startLine": 1085,
+        "startChar": 28,
+        "endLine": 1085,
+        "endChar": 58
+      },
+      "revId": "c7b45d905362a832becded7e5b5d0373f44ff6a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ef2ce7b_bf5a68cd",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-09T09:57:13Z",
+      "side": 1,
+      "message": "It was my instinct to create a hash-length secret as the background operations is HMAC-SHA256. But the more strict test case should create the key for PSK_TO_MS and PRF as TLS 1.2 spec defines and therefore the key length may vary in different algorithm. Besides, there is no corresponding definitions of secret length in PSA Crypto.\nMoreover, it can be unnecessary to make the test cases so delicate since we are testing the PSA interface instead of the underlying Crypto library. Thus I\u0027m actually thinking about using a short key instead, to decrease the memory footprint.",
+      "parentUuid": "6dd86ce6_7fa168be",
       "range": {
         "startLine": 1085,
         "startChar": 28,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ff7d87b8_dd3c4ca2",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-09T09:57:13Z",
+      "side": 1,
+      "message": "Similar to secret length, TLS 1.2 defines the length of seed in various steps but there is no such definition in PSA Crypto. I‘m thinking about using a short seed instead of sticking to the length defined by TLS.",
+      "parentUuid": "f6cae123_033e8e71",
+      "range": {
+        "startLine": 1102,
+        "startChar": 48,
+        "endLine": 1102,
+        "endChar": 78
+      },
+      "revId": "c7b45d905362a832becded7e5b5d0373f44ff6a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd2154ee_a4ff5fb3",
         "filename": "test/suites/crypto/crypto_tests_common.c",
         "patchSetId": 2
@@ -82,6 +154,30 @@
       "writtenOn": "2020-06-08T19:40:38Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 1128,
+        "startChar": 48,
+        "endLine": 1128,
+        "endChar": 78
+      },
+      "revId": "c7b45d905362a832becded7e5b5d0373f44ff6a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17569e56_00445dae",
+        "filename": "test/suites/crypto/crypto_tests_common.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-09T09:57:13Z",
+      "side": 1,
+      "message": "There is no requirement of the salt length. I was just too lazy to change to a different implementation. Will use a short salt instead as replied above.",
+      "parentUuid": "bd2154ee_a4ff5fb3",
       "range": {
         "startLine": 1128,
         "startChar": 48,
@@ -114,6 +210,30 @@
       "revId": "c7b45d905362a832becded7e5b5d0373f44ff6a7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "211d69d4_1604ddf8",
+        "filename": "test/suites/crypto/crypto_tests_common.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-09T09:57:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c3c122dc_21acdb42",
+      "range": {
+        "startLine": 186,
+        "startChar": 10,
+        "endLine": 186,
+        "endChar": 12
+      },
+      "revId": "c7b45d905362a832becded7e5b5d0373f44ff6a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
