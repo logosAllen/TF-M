@@ -22,6 +22,30 @@
       "revId": "01940cbaa75f8f08cd15fd0206a1f247fa0df55e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7f4c998_afaf4ea6",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-09T13:19:22Z",
+      "side": 1,
+      "message": "Is it too early to add this line, since support to symmetric attestation in iat_verifier is not merged yet？\nShall we add this line with iat_verifier, instead of this patch set?",
+      "parentUuid": "c2a3dde8_1619d9d5",
+      "range": {
+        "startLine": 587,
+        "startChar": 5,
+        "endLine": 587,
+        "endChar": 105
+      },
+      "revId": "01940cbaa75f8f08cd15fd0206a1f247fa0df55e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
