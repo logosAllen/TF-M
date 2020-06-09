@@ -129,7 +129,7 @@ Initialization Sequence
   platform -> platform: init_interrupt()
   platform --> SPM: return
 
-  loop for all Memory information Type
+  loop for all Memory information Types
   SPM -> platform: tfm_hal_get_meminfo()
   return return
   end loop
@@ -501,6 +501,14 @@ Status code to indicate a storage failed.
 .. code-block:: c
 
   #define TFM_HAL_ERROR_STORAGE_FAILURE ((tfm_hal_status_t)-8)
+
+TFM_HAL_ERROR_BUFFER_TOO_SMALL
+------------------------------
+Status code to indicate an output buffer parameter is too small.
+
+.. code-block:: c
+
+  #define TFM_HAL_ERROR_BUFFER_TOO_SMALL ((tfm_hal_status_t)-9)
 
 Types
 =====
@@ -2142,6 +2150,123 @@ Privileged execution.
 
 When a version counter reaches its maximum value, it must not roll over, and no
 further changes must be possible.
+
+Cryptographic Keys
+==================
+Cryptographic keys are the fundamental to the security of a system, and they
+provide the authenticity and confidentiality of the assets that the system uses.
+
+.. note::
+  There is a interface ``tfm_plat_get_rotpk_hash()`` only used in BL2, so that
+  it is not covered in this document.
+
+Functions
+---------
+tfm_hal_get_huk_derived_key()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t tfm_hal_get_huk_derived_key(const uint8_t *label,
+                                               size_t label_size,
+                                               const uint8_t *context,
+                                               size_t context_size,
+                                               uint8_t *key_buf,
+                                               size_t key_size);
+
+**Description**
+
+Gets key material derived from the hardware unique key.
+
+**Parameter**
+
+- ``label`` - Label for key derivation function (KDF).
+- ``label_size``  - Size of the label.
+- ``context`` - Context for KDF.
+- ``context_size`` - Size of the context.
+- ``key_buf`` - Buffer to output the derived key material. It must be at least
+  of ``key_size``.
+- ``key_size`` - Requested size of the derived key material and minimum size
+  of the key buffer in bytes.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - Invalid input parameter.
+- ``TFM_HAL_ERROR_BUFFER_TOO_SMALL`` - Input buffer is too small.
+- ``TFM_HAL_ERROR_GENERIC_ERROR`` - An unspecified error occurred (none of the
+  other standard error codes are applicable).
+
+**Usage**
+
+This function is used to get the key material derived from the hardware unique
+key.
+
+**Condition Required**
+
+Privileged execution.
+
+**Note**
+
+None.
+
+tfm_hal_get_initial_attest_key()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t tfm_hal_get_initial_attest_key(uint8_t *key_buf,
+                                                  size_t key_buf_size,
+                                                  size_t *key_size,
+                                                  psa_ecc_curve_t *curve_type);
+
+**Description**
+
+Get the initial attestation key.
+
+**Parameter**
+
+- ``key_buf`` - Buffer to store the initial attestation key.
+- ``key_buf_size`` - Size of the buffer.
+- ``key_size`` - Actual size of the output key in bytes.
+- ``curve_type`` - The type of the ECC curve, which the key belongs to according
+  to the ``psa_ecc_curve_t``. For the definition of ``psa_ecc_curve_t``, please
+  refer to `PSA Cryptography API`_.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - Invalid input parameter.
+- ``TFM_HAL_ERROR_BUFFER_TOO_SMALL`` - Input buffer is too small.
+- ``TFM_HAL_ERROR_GENERIC_ERROR`` - An unspecified error occurred (none of the
+  other standard error codes are applicable).
+
+**Usage**
+
+This function is used to get the initial attestation key.
+
+**Condition Required**
+
+Privileged execution.
+
+**Note**
+
+- The device MUST contain an initial attestation key, which is used to sign the
+  token. Initial attestation service supports elliptic curve signing algorithms.
+- Device maker just needs provide the private key on the device. Public key can
+  be recomputed based on private key.
+- Keys must be provided in raw format, just binary data without any encoding
+  (DER, COSE).
+
+*********
+Reference
+*********
+
+| `PSA Cryptography API`_
+
+.. _PSA Cryptography API: https://developer.arm.com/-/media/Files/pdf/PlatformSecurityArchitecture/Implement/IHI0086-PSA_Cryptography_API-1.0.0.pdf?revision=d1f1c364-ec79-4fd0-aac4-65923a0b9a0e&la=en&hash=9419687186081634B15A839434367DE293F4AF09
 
 --------------
 
