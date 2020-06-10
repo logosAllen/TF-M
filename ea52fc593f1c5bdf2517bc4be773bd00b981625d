@@ -22,6 +22,30 @@
       "revId": "ea52fc593f1c5bdf2517bc4be773bd00b981625d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84919bc5_432b5c2c",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-06-10T06:54:30Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "71aa8c2d_9bf43444",
+      "range": {
+        "startLine": 53,
+        "startChar": 17,
+        "endLine": 53,
+        "endChar": 18
+      },
+      "revId": "ea52fc593f1c5bdf2517bc4be773bd00b981625d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
