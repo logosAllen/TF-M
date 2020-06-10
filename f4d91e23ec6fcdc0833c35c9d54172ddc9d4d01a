@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d27a25d_ab289f25",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-10T02:34:30Z",
+      "side": 1,
+      "message": "I\u0027d like to suggest to rephrase the description a little bit. Instead of emphasizing the vulnerabilities of symmetric attestation, we may focus more on the limitation and complexity of key management and infrastructure of symmetric attestation, compared with asymmetric attestation.",
+      "range": {
+        "startLine": 545,
+        "startChar": 56,
+        "endLine": 546,
+        "endChar": 31
+      },
+      "revId": "f4d91e23ec6fcdc0833c35c9d54172ddc9d4d01a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19c46779_ce12ed21",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-10T02:34:30Z",
+      "side": 1,
+      "message": "database might be too specific. A server can be more general.\nDatabase sounds like only a pure storage service without any management functionality.",
+      "range": {
+        "startLine": 551,
+        "startChar": 20,
+        "endLine": 551,
+        "endChar": 28
+      },
+      "revId": "f4d91e23ec6fcdc0833c35c9d54172ddc9d4d01a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
