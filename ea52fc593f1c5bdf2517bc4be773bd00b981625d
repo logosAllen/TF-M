@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71aa8c2d_9bf43444",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-10T06:43:53Z",
+      "side": 1,
+      "message": "I can be wrong but the space should be removed. Otherwise it may fail in cppcheck.",
+      "range": {
+        "startLine": 53,
+        "startChar": 17,
+        "endLine": 53,
+        "endChar": 18
+      },
+      "revId": "ea52fc593f1c5bdf2517bc4be773bd00b981625d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
