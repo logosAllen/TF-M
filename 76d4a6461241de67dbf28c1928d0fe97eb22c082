@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c29d09ce_ccd4e579",
+        "filename": "docs/user_guides/services/tfm_attestation_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-10T02:00:46Z",
+      "side": 1,
+      "message": "Shall we be more specific that COSE_Sign1 is original but COSE_Mac0 is TF-M specific implementation?",
+      "range": {
+        "startLine": 167,
+        "startChar": 22,
+        "endLine": 168,
+        "endChar": 16
+      },
+      "revId": "76d4a6461241de67dbf28c1928d0fe97eb22c082",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
