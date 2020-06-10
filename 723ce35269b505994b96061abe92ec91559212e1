@@ -269,6 +269,52 @@
       "revId": "723ce35269b505994b96061abe92ec91559212e1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2eafc7ec_7144cc9d",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 1354,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-06-10T03:17:49Z",
+      "side": 1,
+      "message": "Ref the LOG document for types. Remove all type defines here.",
+      "range": {
+        "startLine": 1354,
+        "startChar": 0,
+        "endLine": 1354,
+        "endChar": 8
+      },
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc254be8_2114102d",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 1390,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-06-10T03:17:49Z",
+      "side": 1,
+      "message": "This function got a type, too",
+      "range": {
+        "startLine": 1390,
+        "startChar": 10,
+        "endLine": 1390,
+        "endChar": 36
+      },
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
