@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d67e9a45_f53d959a",
+        "filename": "platform/ext/fvp_sse300_mps2.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000311
+      },
+      "writtenOn": "2020-06-10T16:56:06Z",
+      "side": 1,
+      "message": "please edit this error message to reflect invalid compiler",
+      "range": {
+        "startLine": 32,
+        "startChar": 25,
+        "endLine": 32,
+        "endChar": 79
+      },
+      "revId": "b98327b7863f8b8b4b82d24db528d6f249937dca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "431c25c7_9ac66a75",
+        "filename": "platform/ext/target/mps2/fvp_sse300/cmsis_drivers/config/RTE_Device.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000311
+      },
+      "writtenOn": "2020-06-10T16:56:06Z",
+      "side": 1,
+      "message": "if disabled, can these be removed from this file or keep it to maintain compatibility with cmsis?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 42
+      },
+      "revId": "b98327b7863f8b8b4b82d24db528d6f249937dca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab2e5291_8e855529",
+        "filename": "platform/ext/target/mps2/fvp_sse300/cmsis_drivers/config/cmsis_driver_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000311
+      },
+      "writtenOn": "2020-06-10T16:56:06Z",
+      "side": 1,
+      "message": "2020?",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "b98327b7863f8b8b4b82d24db528d6f249937dca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2dbfc79_03f2d523",
+        "filename": "platform/ext/target/mps2/fvp_sse300/native_drivers/mpc_sie_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000311
+      },
+      "writtenOn": "2020-06-10T16:56:06Z",
+      "side": 1,
+      "message": "2020?",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "b98327b7863f8b8b4b82d24db528d6f249937dca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ef1aa27_72711baa",
+        "filename": "platform/ext/target/mps2/fvp_sse300/native_drivers/systimer_armv8-m_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000311
+      },
+      "writtenOn": "2020-06-10T16:56:06Z",
+      "side": 1,
+      "message": "2020?",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "b98327b7863f8b8b4b82d24db528d6f249937dca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90f6f69f_2467c00d",
+        "filename": "platform/ext/target/mps2/fvp_sse300/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000311
+      },
+      "writtenOn": "2020-06-10T16:56:06Z",
+      "side": 1,
+      "message": "Could you please think of other solution instead of relative path make it absolute",
+      "range": {
+        "startLine": 20,
+        "startChar": 9,
+        "endLine": 20,
+        "endChar": 52
+      },
+      "revId": "b98327b7863f8b8b4b82d24db528d6f249937dca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c248eafa_0e59b934",
+        "filename": "platform/ext/target/mps2/fvp_sse300/partition/region_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000311
+      },
+      "writtenOn": "2020-06-10T16:56:06Z",
+      "side": 1,
+      "message": "this might break if the path is changed, could you please add this search path in platform specific cmake file?",
+      "range": {
+        "startLine": 21,
+        "startChar": 9,
+        "endLine": 21,
+        "endChar": 52
+      },
+      "revId": "b98327b7863f8b8b4b82d24db528d6f249937dca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcfd8b71_b3b9df05",
+        "filename": "test/suites/sst/CMakeLists.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000311
+      },
+      "writtenOn": "2020-06-10T16:56:06Z",
+      "side": 1,
+      "message": "just checking - why is SST replaced with ITS? is sst renamed to its?\ndirectory name is mentioned as sst",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 48,
+        "endChar": 19
+      },
+      "revId": "b98327b7863f8b8b4b82d24db528d6f249937dca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
