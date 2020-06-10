@@ -272,6 +272,80 @@
     },
     {
       "key": {
+        "uuid": "d7a5edbb_d24cceb3",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-06-10T12:19:27Z",
+      "side": 1,
+      "message": "Is there a case that these flags are going to be used independant of the TF-M build flags? This is good for a generic runtime platform layer, but it increases the footprint of the TF-M image. \nIf we assume that these measurement flags could be tied to TF-M build flags, isn\u0027t it a matter for the platform to detect via build flags rather than these flags ?",
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1406a6ad_f6da1a33",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-06-10T12:19:27Z",
+      "side": 1,
+      "message": "one issue with such a free type API is that it is impossible to detect non implemented functions during build. The other issue is that these types are a difficult to support for compatibility if some types have to be removed or deprecated in future.\n\nSee the IOCTL numbers as described in linux calls to see the issues.\n\nWe need a strong argument to go this way.",
+      "range": {
+        "startLine": 830,
+        "startChar": 19,
+        "endLine": 830,
+        "endChar": 38
+      },
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9726edac_279d03ab",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-06-10T12:19:27Z",
+      "side": 1,
+      "message": "Isn\u0027t this information present as part of manifests? So if this is part of manifests, then wouldn\u0027t SPM be able to directly consume rather than via HAL?",
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6024154_8c56f165",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-06-10T12:19:27Z",
+      "side": 1,
+      "message": "Other than MMIO regions, there are regions within the Paritions which require different ACCESS rules like partition stack needs to be read write, Code should be RO- X, RO data should be RO. Will SPM use the the same APIs for configuring the same ?\n\nAh, I see there is a another API for Parition creation. So do we need to sets of HAL API to do the similar thing at the MPU level ?\n\nIMO, if the MPU HAL is defined properly, the SPM should be able to create the regions for the paritions. Similarly for the switch partition case.",
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2eafc7ec_7144cc9d",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 4
@@ -295,6 +369,29 @@
     },
     {
       "key": {
+        "uuid": "0ccef766_8445b4fe",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 1356,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-06-10T12:19:27Z",
+      "side": 1,
+      "message": "This API would require runtime parsing of the type and always need to be have the code to handle 3 types thus affecting memory footprint. Need to understand the need for the 3 types and if needed, there can be 3 different APIs for it as it will allow compile time binary optimization.",
+      "range": {
+        "startLine": 1356,
+        "startChar": 26,
+        "endLine": 1356,
+        "endChar": 48
+      },
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cc254be8_2114102d",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 4
@@ -311,6 +408,99 @@
         "startChar": 10,
         "endLine": 1390,
         "endChar": 36
+      },
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1b7f07d_dd09ea76",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 1390,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-06-10T12:19:27Z",
+      "side": 1,
+      "message": "Is this function going to sit beneath a printf-like utility or is it a replacement for printf()",
+      "parentUuid": "cc254be8_2114102d",
+      "range": {
+        "startLine": 1390,
+        "startChar": 10,
+        "endLine": 1390,
+        "endChar": 36
+      },
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ae119f8_c9c8491b",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 1460,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-06-10T12:19:27Z",
+      "side": 1,
+      "message": "Since we dont intend to support any other intr controller, I think this can say this API is used to control NVIC configuration.",
+      "range": {
+        "startLine": 1460,
+        "startChar": 19,
+        "endLine": 1460,
+        "endChar": 33
+      },
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69825caa_a11591a7",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 1472,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-06-10T12:19:27Z",
+      "side": 1,
+      "message": "The interrupt handler will be registered by the parition rather than the platform. So I am not sure this should be part of HAL ?",
+      "range": {
+        "startLine": 1471,
+        "startChar": 0,
+        "endLine": 1472,
+        "endChar": 55
+      },
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8087e3fb_3c96f3c0",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 1484,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-06-10T12:19:27Z",
+      "side": 1,
+      "message": "Too much data being passed into HAL for NVIC config\n\nIt only needs the following\n\n  struct tfm_hal_irq_data_t {\n      int32_t line;\n      psa_signal_t signal;\n      uint32_t priority;\n      bool secure_state;\n  };\n\nThe SPM then installs a generic top level SPM handler for the interrupt at the vector and then can resolve the tfm_hal_partition_t *sp and tfm_hal_interrupt_isr_t isr I think.\n\nthe HAL doesn\u0027t need to know more information than it needs to.",
+      "range": {
+        "startLine": 1481,
+        "startChar": 0,
+        "endLine": 1484,
+        "endChar": 4
       },
       "revId": "723ce35269b505994b96061abe92ec91559212e1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
