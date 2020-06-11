@@ -63,6 +63,7 @@ function(get_iccarm_version)
 					)
 	#Cut off version number. Just the numbers ignore anything after.
 	STRING(REGEX REPLACE "IAR.* Compiler V(([0-9]+\.)+[0-9]+).*" "\\1" _VER "${_OUTPUT}")
+	STRING(STRIP ${_VER} _VER)
 
 	if (NOT _VER)
 		message (FATAL_ERROR "get_iccarm_version(): Failed to extract version number from iccarm output.")
