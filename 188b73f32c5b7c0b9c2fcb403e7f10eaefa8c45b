@@ -870,6 +870,30 @@
     },
     {
       "key": {
+        "uuid": "d6056f69_ab858003",
+        "filename": "platform/ext/target/stm/stm32l5xx/Device/Source/gcc/stm32l5xx_bl2.ld",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-11T15:05:57Z",
+      "side": 1,
+      "message": "I fix",
+      "parentUuid": "83cf6fc0_51a9057b",
+      "range": {
+        "startLine": 181,
+        "startChar": 4,
+        "endLine": 188,
+        "endChar": 11
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a292ed11_1b90711e",
         "filename": "platform/ext/target/stm/stm32l5xx/Device/Source/gcc/stm32l5xx_ns.ld",
         "patchSetId": 4
@@ -2066,6 +2090,30 @@
       "side": 1,
       "message": "Why induced to NS build?",
       "parentUuid": "a089a3f2_b7300d3b",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 102
+      },
+      "revId": "188b73f32c5b7c0b9c2fcb403e7f10eaefa8c45b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92d67864_3ba91f6a",
+        "filename": "platform/ext/target/stm/stm32l5xx/stm32l5xx.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-06-11T15:05:57Z",
+      "side": 1,
+      "message": "ok , I fix",
+      "parentUuid": "c9c793d5_68c0c40f",
       "range": {
         "startLine": 75,
         "startChar": 0,
