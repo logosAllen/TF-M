@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a37e4a1_cd7086b9",
+        "filename": "platform/ext/common/hal/tfm_hal_platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-06-11T16:58:04Z",
+      "side": 1,
+      "message": "In the default case, we probably shouldn\u0027t just return TFM_HAL_SUCCESS without setting *base and *len. Given that you use TFM_ASSERT to check base and len, TFM_ASSERT(0) might be appropriate here.",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 11
+      },
+      "revId": "9ac72c11e87a9427365462121c2733dcb60a502f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cda91b26_ff4e1ff5",
+        "filename": "secure_fw/include/hal/tfm_hal_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-06-11T16:58:04Z",
+      "side": 1,
+      "message": "Why is this not an enum?\nIf it\u0027s to ensure that the size is exactly 32-bits, wouldn\u0027t it be cleaner to just use a macro to check that the size isn\u0027t wrong? Something like:\n\nenum tfm_hal_status_t {\n...\nTFM_HAL_ERROR_LAST \u003d INT32_MAX\n};\n#if (sizeof(tfm_hal_status_t) !\u003d sizeof(int32_t))\n#error ....\n#endif\n\n(untested)",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 54
+      },
+      "revId": "9ac72c11e87a9427365462121c2733dcb60a502f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a47c1b8_76a0433c",
+        "filename": "secure_fw/include/hal/tfm_hal_platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-06-11T16:58:04Z",
+      "side": 1,
+      "message": "To me, it\u0027s not very clear what the first and third actually *mean*.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 59
+      },
+      "revId": "9ac72c11e87a9427365462121c2733dcb60a502f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f24011ed_6339444b",
+        "filename": "secure_fw/include/hal/tfm_hal_platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-06-11T16:58:04Z",
+      "side": 1,
+      "message": "type is effectively an enum, so why not make it an actual enum?\nIf you leave it this way, you should document the valid values.",
+      "range": {
+        "startLine": 30,
+        "startChar": 37,
+        "endLine": 30,
+        "endChar": 50
+      },
+      "revId": "9ac72c11e87a9427365462121c2733dcb60a502f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
