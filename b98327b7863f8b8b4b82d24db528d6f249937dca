@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e0d43b6a_c8bb5795",
+        "filename": "platform/ext/fvp_sse300_mps2.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2020-06-11T10:48:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d67e9a45_f53d959a",
+      "range": {
+        "startLine": 32,
+        "startChar": 25,
+        "endLine": 32,
+        "endChar": 79
+      },
+      "revId": "b98327b7863f8b8b4b82d24db528d6f249937dca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "431c25c7_9ac66a75",
         "filename": "platform/ext/target/mps2/fvp_sse300/cmsis_drivers/config/RTE_Device.h",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "b98327b7863f8b8b4b82d24db528d6f249937dca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6b9f27f_753cd5e8",
+        "filename": "platform/ext/target/mps2/fvp_sse300/cmsis_drivers/config/RTE_Device.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2020-06-11T10:48:09Z",
+      "side": 1,
+      "message": "RTE_USART1 is used for secure uart. Deleted RTE_USART2.",
+      "parentUuid": "431c25c7_9ac66a75",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 42
+      },
+      "revId": "b98327b7863f8b8b4b82d24db528d6f249937dca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "af9c0bc8_b0be403e",
+        "filename": "platform/ext/target/mps2/fvp_sse300/cmsis_drivers/config/cmsis_driver_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2020-06-11T10:48:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab2e5291_8e855529",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "b98327b7863f8b8b4b82d24db528d6f249937dca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2dbfc79_03f2d523",
         "filename": "platform/ext/target/mps2/fvp_sse300/native_drivers/mpc_sie_drv.c",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "b98327b7863f8b8b4b82d24db528d6f249937dca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72d5eee5_1d5fa25e",
+        "filename": "platform/ext/target/mps2/fvp_sse300/native_drivers/mpc_sie_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2020-06-11T10:48:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2dbfc79_03f2d523",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "b98327b7863f8b8b4b82d24db528d6f249937dca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "150fd309_8bc960f0",
+        "filename": "platform/ext/target/mps2/fvp_sse300/native_drivers/systimer_armv8-m_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2020-06-11T10:48:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ef1aa27_72711baa",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "b98327b7863f8b8b4b82d24db528d6f249937dca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90f6f69f_2467c00d",
         "filename": "platform/ext/target/mps2/fvp_sse300/partition/flash_layout.h",
         "patchSetId": 3
@@ -137,6 +257,30 @@
       "revId": "b98327b7863f8b8b4b82d24db528d6f249937dca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cef9b974_9c636e23",
+        "filename": "platform/ext/target/mps2/fvp_sse300/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2020-06-11T10:48:09Z",
+      "side": 1,
+      "message": "This file is included into the scatter files, and only compiles with relative path given to the include.\nI moved platform_base_address.h to partition directory for now so it can be included without relative path. We will revisit this later during platform refactoring.",
+      "parentUuid": "90f6f69f_2467c00d",
+      "range": {
+        "startLine": 20,
+        "startChar": 9,
+        "endLine": 20,
+        "endChar": 52
+      },
+      "revId": "b98327b7863f8b8b4b82d24db528d6f249937dca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "ad03b47e_da7e0476",
+        "filename": "platform/ext/target/mps2/fvp_sse300/partition/region_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2020-06-11T10:48:09Z",
+      "side": 1,
+      "message": "This file is included into the scatter files, and only compiles with relative path given to the include.\nI moved platform_base_address.h to partition directory for now so it can be included without relative path. We will revisit this later during platform refactoring.",
+      "parentUuid": "c248eafa_0e59b934",
+      "range": {
+        "startLine": 21,
+        "startChar": 9,
+        "endLine": 21,
+        "endChar": 52
+      },
+      "revId": "b98327b7863f8b8b4b82d24db528d6f249937dca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dcfd8b71_b3b9df05",
         "filename": "test/suites/sst/CMakeLists.inc",
         "patchSetId": 3
@@ -174,6 +342,30 @@
       "writtenOn": "2020-06-10T16:56:06Z",
       "side": 1,
       "message": "just checking - why is SST replaced with ITS? is sst renamed to its?\ndirectory name is mentioned as sst",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 48,
+        "endChar": 19
+      },
+      "revId": "b98327b7863f8b8b4b82d24db528d6f249937dca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6e1d113_193c7a21",
+        "filename": "test/suites/sst/CMakeLists.inc",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2020-06-11T10:48:09Z",
+      "side": 1,
+      "message": "typo, fixed it",
+      "parentUuid": "dcfd8b71_b3b9df05",
       "range": {
         "startLine": 48,
         "startChar": 9,
