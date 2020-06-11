@@ -46,6 +46,30 @@
       "revId": "3724454ea94515e06969c3e2a9ae2c82cea145e5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f18b3dae_9562e886",
+        "filename": "test/suites/attestation/CMakeLists.inc",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-11T02:54:37Z",
+      "side": 1,
+      "message": "Build will fail if set_property(SOURCE ...) here since that flag will impact both secure and non-secure parts in the same source file. (It was strange that I didn\u0027t notice any build failure in manual test).\n\nSince it is only related to non-secure/secure now, I change the code to directly depend on DOMAIN_NS, instead of another option. It may simplify the build and test logic.",
+      "parentUuid": "7b8c292d_552c3bee",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 37
+      },
+      "revId": "3724454ea94515e06969c3e2a9ae2c82cea145e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
