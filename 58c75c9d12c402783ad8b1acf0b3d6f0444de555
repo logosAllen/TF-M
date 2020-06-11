@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78629981_42e4d90c",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-11T07:28:26Z",
+      "side": 1,
+      "message": "\"It is recommended to refer to this document for ongoing code structure changes ...\"\nA recommendation instead of a requirement may be more proper:\n1. this document is still kept update as pointed out below. It may even change its own proposal. It is more practical to ask ongoing changes to follow.\n2. the ongoing change may be incompatible to this document due to various actual implementation issues. We can fix any incompatible implementation after this document is formally released.",
+      "range": {
+        "startLine": 21,
+        "startChar": 65,
+        "endLine": 23,
+        "endChar": 38
+      },
+      "revId": "58c75c9d12c402783ad8b1acf0b3d6f0444de555",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88ce9ad7_6f513dfe",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-11T07:28:26Z",
+      "side": 1,
+      "message": "A quite long name.\nBTW, if PSA FF-M proposes a new model, will this new model be put in this folder together with IPC, or in another separated folder?",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 12
+      },
+      "revId": "58c75c9d12c402783ad8b1acf0b3d6f0444de555",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
