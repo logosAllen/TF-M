@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9e1c3155_205f0253",
+        "filename": "secure_fw/partitions/initial_attestation/attestation_key.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-06-12T12:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddfc0eaf_651d97b4",
+      "revId": "4dc4a1fb8579ae5f60f82aa6a5f8138c3c82e045",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "21e06fbf_56d83a26",
         "filename": "secure_fw/partitions/initial_attestation/attestation_key.c",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "d7bae090_04369de1",
+        "filename": "secure_fw/partitions/initial_attestation/attestation_key.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-06-12T12:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21e06fbf_56d83a26",
+      "revId": "4dc4a1fb8579ae5f60f82aa6a5f8138c3c82e045",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aec557e2_975a7c30",
         "filename": "secure_fw/partitions/initial_attestation/attestation_key.c",
         "patchSetId": 1
@@ -47,6 +83,30 @@
       "writtenOn": "2020-06-11T14:37:06Z",
       "side": 1,
       "message": "if (id_buf \u003d\u003d NULL) {\nShouldn\u0027t this be the 1st check before functions calls and variables set (line #222)?",
+      "range": {
+        "startLine": 226,
+        "startChar": 9,
+        "endLine": 226,
+        "endChar": 10
+      },
+      "revId": "4dc4a1fb8579ae5f60f82aa6a5f8138c3c82e045",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd2fe9b2_8086d99c",
+        "filename": "secure_fw/partitions/initial_attestation/attestation_key.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-06-12T12:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aec557e2_975a7c30",
       "range": {
         "startLine": 226,
         "startChar": 9,
@@ -88,6 +148,24 @@
       "side": 1,
       "message": "currently tfm_memcpy is juts a wrapper around memcpy. Other places ignores return value:\n(void)tfm_memcpy(..)\nwe can do the same here.",
       "parentUuid": "25cdb28f_2543e33e",
+      "revId": "4dc4a1fb8579ae5f60f82aa6a5f8138c3c82e045",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4049e42f_0b4732b0",
+        "filename": "secure_fw/partitions/initial_attestation/attestation_key.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-06-12T12:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba50a9fa_30b25269",
       "revId": "4dc4a1fb8579ae5f60f82aa6a5f8138c3c82e045",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
