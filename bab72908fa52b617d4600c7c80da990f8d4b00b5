@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d580e502_84a19a00",
+        "filename": ".gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-06-12T03:20:11Z",
+      "side": 1,
+      "message": "We should probably \u0027append\u0027 this to the above build*/\nbuild*/ -\u003e *build*/, \u0027cmake_build\u0027 matches this pattern.\nBut \u0027*build*/\u0027 is too aggresive to me in case we do have some folders whose names contain \u0027build\u0027.\nSo I suggest \u0027*build/\u0027\n@Tamas, any concerns.(git blame shows this line is \"yours\")",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 11
+      },
+      "revId": "bab72908fa52b617d4600c7c80da990f8d4b00b5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
