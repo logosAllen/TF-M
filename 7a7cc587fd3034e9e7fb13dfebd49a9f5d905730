@@ -152,6 +152,30 @@
       "revId": "7a7cc587fd3034e9e7fb13dfebd49a9f5d905730",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95dd4901_80864b23",
+        "filename": "docs/design_documents/source_structure.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-06-12T00:44:56Z",
+      "side": 1,
+      "message": "First I will move this veneer into the TZ interface partition in the following patchset, so there would be no trustzone_ns here soon.\n\nFor mailbox, two options: abstract it, or move it into SP.\n\n- Abstract makes us a MACRO kernel design.\n- More things to be done in PendSV.\n- Complicates the design (Part of kernel are involved into thread scheduling while it is not a thread).\n- Portability, hard for the existing RPC protocols.\n- And pros, maybe overhead? We need to measure.\n\nDo it in SP:\n- Good portability, even for other protocols.\n- Cons: need customization API for connect/call, since the existing PSA API is block-able.\n\n\nI would prefer option 2, and make these \u0027PSA proxy\u0027 partition as the \u0027init\u0027 partition.",
+      "parentUuid": "3580140d_3bd63640",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 13
+      },
+      "revId": "7a7cc587fd3034e9e7fb13dfebd49a9f5d905730",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
