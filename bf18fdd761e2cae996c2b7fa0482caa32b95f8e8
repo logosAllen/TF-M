@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "51b795fa_04a7ddc1",
+        "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-06-12T11:43:58Z",
+      "side": 1,
+      "message": "how is \u0027type\u0027 used here?",
+      "range": {
+        "startLine": 121,
+        "startChar": 33,
+        "endLine": 121,
+        "endChar": 80
+      },
+      "revId": "bf18fdd761e2cae996c2b7fa0482caa32b95f8e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b765ac10_fa03c352",
         "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
         "patchSetId": 2
@@ -42,6 +65,29 @@
         "startChar": 0,
         "endLine": 159,
         "endChar": 4
+      },
+      "revId": "bf18fdd761e2cae996c2b7fa0482caa32b95f8e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae35a685_78808196",
+        "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-06-12T11:43:58Z",
+      "side": 1,
+      "message": "p_membuf is an \u0027array\u0027 type, not an explicit pointer type, not sure if the \u0027p_membuf++\u0027 operation applies to \u0027array\u0027?",
+      "range": {
+        "startLine": 198,
+        "startChar": 7,
+        "endLine": 198,
+        "endChar": 15
       },
       "revId": "bf18fdd761e2cae996c2b7fa0482caa32b95f8e8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
