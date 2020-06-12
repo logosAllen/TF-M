@@ -186,6 +186,30 @@
     },
     {
       "key": {
+        "uuid": "86ca7596_dc6f352d",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-06-12T17:43:23Z",
+      "side": 1,
+      "message": "Looking at the code in https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/4545/1/platform/ext/common/hal/tfm_hal_platform.c, this is being used to retrieve the base and size of the entire TFM_UNPRIV_CODE region. To me, that\u0027s more than just the \"entries\". Perhaps TFM_HAL_MEMINFO_TYPE_S_UNPRIV_CODE?",
+      "parentUuid": "2fd9888e_261e7c5e",
+      "range": {
+        "startLine": 602,
+        "startChar": 21,
+        "endLine": 602,
+        "endChar": 27
+      },
+      "revId": "0f0076a00d679549b36b4323f090b8b60bacbf9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "80a697f2_ca3ec479",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 5
@@ -197,6 +221,30 @@
       "writtenOn": "2020-06-11T07:41:19Z",
       "side": 1,
       "message": "change it to 3 and put this type at the last one since the name is the longest.",
+      "range": {
+        "startLine": 619,
+        "startChar": 55,
+        "endLine": 619,
+        "endChar": 56
+      },
+      "revId": "0f0076a00d679549b36b4323f090b8b60bacbf9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1ca4d9e_02842cde",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-06-12T17:43:23Z",
+      "side": 1,
+      "message": "Looking at the code in https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/4545/1/platform/ext/common/hal/tfm_hal_platform.c, this is being used to retrieve the base and size of the entire TFM_UNPRIV_DATA region. To me, that\u0027s more than just the \"runtime meta\". Perhaps TFM_HAL_MEMINFO_TYPE_S_UNPRIV_CODE?",
+      "parentUuid": "80a697f2_ca3ec479",
       "range": {
         "startLine": 619,
         "startChar": 55,
