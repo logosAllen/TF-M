@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "28966ab1_434df5b6",
+        "filename": "secure_fw/partitions/initial_attestation/attest_symmetric_key.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-12T02:05:46Z",
+      "side": 1,
+      "message": "There is another buffer in attestation_core.c to add the additional type byte. But as you suggested, we can use this buffer as the only one for storing instance ID and extend it to hold the type byte.",
+      "parentUuid": "ce9555e6_f85764f6",
+      "range": {
+        "startLine": 27,
+        "startChar": 31,
+        "endLine": 27,
+        "endChar": 66
+      },
+      "revId": "6c65c461b2624cf3dcb6d566dade6fa884d1ac9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b5471c3f_30090776",
         "filename": "secure_fw/partitions/initial_attestation/attestation_core.c",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "6c65c461b2624cf3dcb6d566dade6fa884d1ac9d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "315c6e35_f47d694c",
+        "filename": "secure_fw/partitions/initial_attestation/attestation_core.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-12T02:05:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b5471c3f_30090776",
+      "range": {
+        "startLine": 390,
+        "startChar": 3,
+        "endLine": 390,
+        "endChar": 41
+      },
+      "revId": "6c65c461b2624cf3dcb6d566dade6fa884d1ac9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "91e1e1e8_980c73a9",
+        "filename": "secure_fw/partitions/initial_attestation/attestation_core.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-12T02:05:46Z",
+      "side": 1,
+      "message": "Yep it can be. Just a concern: do we have to bound to 3rd party tool definition inside attestation internal invocation?",
+      "parentUuid": "f0afdcc4_f4b010c8",
+      "range": {
+        "startLine": 395,
+        "startChar": 11,
+        "endLine": 395,
+        "endChar": 32
+      },
+      "revId": "6c65c461b2624cf3dcb6d566dade6fa884d1ac9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c03f6c3_ef41e3ad",
         "filename": "secure_fw/partitions/initial_attestation/attestation_core.c",
         "patchSetId": 8
@@ -82,6 +154,30 @@
       "writtenOn": "2020-06-11T14:54:09Z",
       "side": 1,
       "message": "possible to move this functionality to attest_get_instance_id()",
+      "range": {
+        "startLine": 400,
+        "startChar": 0,
+        "endLine": 401,
+        "endChar": 21
+      },
+      "revId": "6c65c461b2624cf3dcb6d566dade6fa884d1ac9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66246855_2e20bbaa",
+        "filename": "secure_fw/partitions/initial_attestation/attestation_core.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-12T02:05:46Z",
+      "side": 1,
+      "message": "Makes sense.",
+      "parentUuid": "1c03f6c3_ef41e3ad",
       "range": {
         "startLine": 400,
         "startChar": 0,
