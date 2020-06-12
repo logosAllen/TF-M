@@ -14,6 +14,7 @@
 #include "tfm_nspm.h"
 #include "tfm_spm_hal.h"
 #include "tfm_version.h"
+#include "tfm_spm_log.h"
 
 /*
  * Avoids the semihosting issue
@@ -74,7 +75,7 @@ static int32_t tfm_core_init(void)
     /* Configures architecture-specific coprocessors */
     tfm_arch_configure_coprocessors();
 
-    LOG_MSG("\033[1;34m[Sec Thread] Secure image initializing!\033[0m\r\n");
+    SPMLOG_INFMSG("\033[1;34m[Sec Thread] Secure image initializing!\033[0m\r\n");
 
 #ifdef TFM_CORE_DEBUG
     LOG_MSG("TF-M isolation level is: %d\r\n", TFM_LVL);

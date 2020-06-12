@@ -11,6 +11,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "tfm_hal_spm_logdev.h"
+#include "tfm_hal_defs.h"
 
 /* The SPM log levels */
 #define TFM_SPM_LOG_LEVEL_DEBUG    2  /* All log APIs output */

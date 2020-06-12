@@ -68,6 +68,10 @@ embedded_include_directories(PATH "${PLATFORM_DIR}/target/mps2/an521/retarget" A
 embedded_include_directories(PATH "${PLATFORM_DIR}/target/mps2/an521/native_drivers" ABSOLUTE)
 embedded_include_directories(PATH "${PLATFORM_DIR}/target/mps2/an521/partition" ABSOLUTE)
 embedded_include_directories(PATH "${PLATFORM_DIR}/../include" ABSOLUTE)
+embedded_include_directories(PATH "${PLATFORM_DIR}/../../secure_fw/spm/include" ABSOLUTE)
+
+set(TFM_SPM_LOG_MEMORY off)
+add_definitions(-DTFM_SPM_LOG_LEVEL=1)
 
 #Gather all source files we need.
 if (NOT DEFINED BUILD_CMSIS_CORE)
@@ -94,6 +98,16 @@ elseif(BUILD_UART_STDOUT)
   embedded_include_directories(PATH "${PLATFORM_DIR}/common" ABSOLUTE)
   set(BUILD_NATIVE_DRIVERS true)
   set(BUILD_CMSIS_DRIVERS true)
+endif()
+
+if (NOT DEFINED TFM_SPM_LOG_MEMORY)
+  message(FATAL_ERROR "Configuration variable TFM_SPM_LOG_MEMORY is undefined!")
+elseif(TFM_SPM_LOG_MEMORY)
+  list(APPEND ALL_SRC_C "${PLATFORM_DIR}/common/tfm_hal_spm_logdev_memory.c")
+  list(APPEND ALL_SRC_C "${PLATFORM_DIR}/common/tfm_hal_spm_msgval.c")
+else()
+  list(APPEND ALL_SRC_C "${PLATFORM_DIR}/common/tfm_hal_spm_logdev_peripheral.c")
+  list(APPEND ALL_SRC_C "${PLATFORM_DIR}/common/tfm_hal_spm_msgval.c")
 endif()
 
 if (NOT DEFINED BUILD_NATIVE_DRIVERS)
