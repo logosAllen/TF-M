@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "0088b5ee_690dc93d",
+        "filename": "secure_fw/include/hal/tfm_hal_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-06-12T01:16:44Z",
+      "side": 1,
+      "message": "the sizeof is a compiler behavior instead of a pre-processor. This condition would be always:\n#if ( 0 !\u003d 0 ) here since the pre-processing do not know what the size is so it is zero.\n\nUsing enum as errorcode would cause some trouble when we need to save or forward the error code into an variable to caller, the size of enum type needs to be confirmed which is similar to the checking you listed. There would be a chance that a ns client uses different enum size with the secure service systems, for a dual-core case this probably be the tricky.\n\nAlso it makes the function looks a bit long like:\n\nenum tfm_hal_status_t func_name(void *args);",
+      "parentUuid": "cda91b26_ff4e1ff5",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 54
+      },
+      "revId": "9ac72c11e87a9427365462121c2733dcb60a502f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0a47c1b8_76a0433c",
         "filename": "secure_fw/include/hal/tfm_hal_platform.h",
         "patchSetId": 1
