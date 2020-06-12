@@ -10,19 +10,15 @@
 import re
 import os
 import sys
-import macro_parser
 import click
-
-mcuboot_parent = os.path.dirname(os.path.dirname
-							  (os.path.dirname(os.path.dirname
-							  (os.path.dirname(os.path.dirname
-							  (os.path.abspath(__file__)))))))
-
-scripts_path = os.path.join(mcuboot_parent, 'mcuboot/scripts')
-sys.path.insert(0, scripts_path)
-
 import imgtool
 from imgtool import main, image, version, boot_record, keys
+
+#import TF-M's macro parser
+macro_parser_path = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, macro_parser_path)
+
+import macro_parser
 
 sign_bin_size_re = re.compile(r"^\s*RE_SIGN_BIN_SIZE\s*=\s*(.*)")
 
