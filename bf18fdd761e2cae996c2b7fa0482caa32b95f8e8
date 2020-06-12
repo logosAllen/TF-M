@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "78b9febe_7cceac64",
+        "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-06-12T13:53:58Z",
+      "side": 1,
+      "message": "I\u0027m OK with the names suggested by Chris, i.e. TFM_PLOG_TYPE_STR and TFM_PLOG_TYPE_STR_FLUSH.",
+      "parentUuid": "f8f2fee5_a2437b44",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 4
+      },
+      "revId": "bf18fdd761e2cae996c2b7fa0482caa32b95f8e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae35a685_78808196",
         "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
         "patchSetId": 2
