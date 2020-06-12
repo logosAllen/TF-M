@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "43ce07fc_81b03962",
+        "filename": "secure_fw/partitions/lib/sprt/sprt_partition_metadata_indicator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-06-12T03:24:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2150f0c3_34a4616f",
+      "range": {
+        "startLine": 10,
+        "startChar": 37,
+        "endLine": 10,
+        "endChar": 46
+      },
+      "revId": "a66e5324cb87322dbc69fe0e30eb8f5f022817d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d756427_c30f785e",
         "filename": "secure_fw/partitions/lib/sprt/sprt_partition_metadata_indicator.h",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-06-11T17:14:12Z",
       "side": 1,
       "message": "this is confusing - when you use this, is there a call involved or not? You\u0027re making it look like a function call...\n\nDo you really need this macro at all?",
+      "range": {
+        "startLine": 13,
+        "startChar": 36,
+        "endLine": 13,
+        "endChar": 38
+      },
+      "revId": "a66e5324cb87322dbc69fe0e30eb8f5f022817d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "907fbcc3_4f69b021",
+        "filename": "secure_fw/partitions/lib/sprt/sprt_partition_metadata_indicator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-06-12T03:24:59Z",
+      "side": 1,
+      "message": "This macro is used for future portability. Yes, currently we can just define as a variable instead of a function.",
+      "parentUuid": "4d756427_c30f785e",
       "range": {
         "startLine": 13,
         "startChar": 36,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9445445d_7dccc4d1",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-06-12T03:24:59Z",
+      "side": 1,
+      "message": "This is for the portability of PARTITION_METADATA_INDICATOR. There would some other way to get the partition meta, for example, the library model may return another shared global address, or some other platform may use registers or stack pointer to tell the partition meta.",
+      "parentUuid": "5d0eca0a_58dfceee",
+      "range": {
+        "startLine": 9,
+        "startChar": 9,
+        "endLine": 9,
+        "endChar": 46
+      },
+      "revId": "a66e5324cb87322dbc69fe0e30eb8f5f022817d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "70ff1e1c_73c86518",
         "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt.c",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2020-06-11T17:14:12Z",
       "side": 1,
       "message": "Surely you don\u0027t need a typecast here. Worst case, this should be *meta \u003d {(sp_entry_point)PARTITION_METADATA_INDICATOR();};\n\nbut I don\u0027t see why that function, which is only called here, doesn\u0027t just return the type you want it to return...",
+      "range": {
+        "startLine": 16,
+        "startChar": 21,
+        "endLine": 16,
+        "endChar": 46
+      },
+      "revId": "a66e5324cb87322dbc69fe0e30eb8f5f022817d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0782760_7dfe1676",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-06-12T03:24:59Z",
+      "side": 1,
+      "message": "In future, we still need to do some other initialization in sprt_main, not only the thread_entry. other information is stored in struct sprt_runtime_t.",
+      "parentUuid": "70ff1e1c_73c86518",
       "range": {
         "startLine": 16,
         "startChar": 21,
