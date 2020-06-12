@@ -1074,6 +1074,30 @@
     },
     {
       "key": {
+        "uuid": "50dc1a84_b163cb50",
+        "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-06-12T17:25:11Z",
+      "side": 1,
+      "message": "Can this file live under platform/ext/common, and then platforms that want this behaviour can build it from there while ones that need a different implementation can put their own file in the platform-specific directory? What\u0027s written here implies that there\u0027s no implementation under \"common\".\n\nI\u0027d prefer something like:\n\nFor the memory-based implementation, a file ``tfm_hal_spm_logdev_memory.c`` will be created under platform/ext/common to provide a default implementation. Platform maintainers can choose to use that implementation or to provide their own.",
+      "parentUuid": "66cbfe98_88786fed",
+      "range": {
+        "startLine": 239,
+        "startChar": 37,
+        "endLine": 240,
+        "endChar": 50
+      },
+      "revId": "b5a213a3493c29dbfcd0b41f15d9b04795bd3e7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08be2cff_5f55cf62",
         "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
         "patchSetId": 1
