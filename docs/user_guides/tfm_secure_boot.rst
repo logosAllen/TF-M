@@ -417,6 +417,11 @@ Compile time switches:
 
     Any other value is ignored, and results in encryption support being
     disabled.
+- MCUBOOT_ENCRYPT_BINARY:
+    - **ON:** Encrypts the resulting image, using the ``enc-rsa2048-pub.pem``
+    key found in the MCUBoot repository.
+
+    Any other value is ignored, and results in the image not being encrypted.
 
 Image versioning
 ================
