@@ -7,17 +7,10 @@
 
 #include <stdint.h>
 
-#include "cmsis.h"
-#include "cmsis_compiler.h"
-
 #include "cy_ipc_drv.h"
 #include "spe_ipc_config.h"
 #include "platform_multicore.h"
-
-__STATIC_INLINE void tfm_trigger_pendsv(void)
-{
-    SCB->ICSR = SCB_ICSR_PENDSVSET_Msk;
-}
+#include "tfm_spe_mailbox.h"
 
 void mailbox_clear_intr(void)
 {
@@ -42,6 +35,6 @@ void NvicMux7_IRQHandler(void)
 
     platform_mailbox_fetch_msg_data(&magic);
     if (magic == PSA_CLIENT_CALL_REQ_MAGIC) {
-        tfm_trigger_pendsv();
+        tfm_mailbox_msg_irq_handler();
     }
 }
