@@ -5,17 +5,22 @@
  *
  */
 
+#include <stdbool.h>
+
 #include "cmsis_compiler.h"
 
 #include "psa/error.h"
 #include "tfm_core_utils.h"
 #include "utilities.h"
+#include "tfm_arch.h"
 #include "tfm_spe_mailbox.h"
 #include "tfm_rpc.h"
 
 #define NS_CALLER_FLAG          (true)
 
 static struct secure_mailbox_queue_t spe_mailbox_queue;
+
+static bool is_msg_received = false;
 
 static int32_t tfm_mailbox_dispatch(uint32_t call_type,
                                     const struct psa_client_params_t *params,
@@ -185,28 +190,47 @@ int32_t tfm_mailbox_handle_msg(void)
     uint8_t idx;
     int32_t result;
     psa_status_t psa_ret = PSA_ERROR_GENERIC_ERROR;
-    mailbox_queue_status_t mask_bits, pend_slots, reply_slots = 0;
+    mailbox_queue_status_t mask_bits, pend_slots, pend_bits, reply_slots = 0;
     struct ns_mailbox_queue_t *ns_queue = spe_mailbox_queue.ns_queue;
     struct mailbox_msg_t *msg_ptr;
 
     TFM_CORE_ASSERT(ns_queue != NULL);
 
-    tfm_mailbox_hal_enter_critical();
+    /*
+     * It is assumed that interrupt is always enabled for inter-core
+     * communication and therefore it is unnecessary to save interrupt enable
+     * status.
+     */
+    __disable_irq();
+    /*
+     * tfm_mailbox_handle_msg() is registered as RPC request handler, which will
+     * be called in each PendSV interrupt handling. Checking a local flag with
+     * secure IRQ disabled only can save time cost on both non-secure and secure
+     * cores, compared to entering platform specific inter-core critical
+     * section.
+     */
+    if (!is_msg_received) {
+        __enable_irq();
+        return MAILBOX_NO_PEND_EVENT;
+    }
+    is_msg_received = false;
+    __enable_irq();
 
-    /* Check if NSPE mailbox did assert a PSA client call request */
-    if (!ns_queue->pend_slots) {
+    tfm_mailbox_hal_enter_critical();
+    /* Get pending NSPE mailbox messages */
+    pend_slots = get_nspe_queue_pend_status(ns_queue);
+    if (!pend_slots) {
         tfm_mailbox_hal_exit_critical();
         return MAILBOX_NO_PEND_EVENT;
     }
-
-    pend_slots = get_nspe_queue_pend_status(ns_queue);
-
     tfm_mailbox_hal_exit_critical();
+
+    pend_bits = pend_slots;
 
     for (idx = 0; idx < NUM_MAILBOX_QUEUE_SLOT; idx++) {
         mask_bits = (1 << idx);
         /* Check if current NSPE mailbox queue slot is pending for handling */
-        if (!(pend_slots & mask_bits)) {
+        if (!(pend_bits & mask_bits)) {
             continue;
         }
 
@@ -272,6 +296,11 @@ int32_t tfm_mailbox_handle_msg(void)
          * Skip checking psa_call() since it neither returns immediately nor
          * has return value.
          */
+
+        pend_bits &= ~mask_bits;
+        if (!pend_bits) {
+            break;
+        }
     }
 
     tfm_mailbox_hal_enter_critical();
@@ -403,4 +432,14 @@ int32_t tfm_mailbox_init(void)
     }
 
     return MAILBOX_SUCCESS;
+}
+
+void tfm_mailbox_msg_irq_handler(void)
+{
+    is_msg_received = true;
+
+    /* DSB to make sure PendSV handler is triggered after the flag is set */
+    __DSB();
+
+    tfm_arch_trigger_pendsv();
 }
