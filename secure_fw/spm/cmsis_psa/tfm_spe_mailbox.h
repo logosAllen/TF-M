@@ -64,6 +64,14 @@ int32_t tfm_mailbox_reply_msg(mailbox_msg_handle_t handle, int32_t reply);
 int32_t tfm_mailbox_init(void);
 
 /**
+ * \brief IRQ handler to handle mailbox message
+ *
+ * Platform inter-core communication interrupt handler can call this function
+ * to deal with mailbox message sent from non-secure side.
+ */
+void tfm_mailbox_msg_irq_handler(void);
+
+/**
  * \brief Platform specific initialization of SPE mailbox.
  *
  * \param[in] s_queue           The base address of SPE mailbox queue.
