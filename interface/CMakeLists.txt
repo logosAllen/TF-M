@@ -29,6 +29,13 @@ target_include_directories(psa_interface
         ${CMAKE_CURRENT_SOURCE_DIR}/include/os_wrapper
 )
 
+if (TFM_MULTI_CORE_TOPOLOGY)
+    target_include_directories(psa_interface
+        INTERFACE
+            ${CMAKE_CURRENT_SOURCE_DIR}/include/multi_core
+    )
+endif()
+
 # PSA interface files are generated from a template
 add_dependencies(psa_interface
     tfm_generated_files
@@ -81,10 +88,10 @@ if (${TFM_PSA_API})
 
     if (TFM_MULTI_CORE_TOPOLOGY)
         target_sources(psa_api_ns PRIVATE
-            src/tfm_ns_mailbox.c
-            src/tfm_multi_core_ns_api.c
-            src/tfm_multi_core_psa_ns_api.c
-            src/tfm_ns_mailbox_rtos_api.c
+            src/multi_core/tfm_ns_mailbox.c
+            src/multi_core/tfm_multi_core_ns_api.c
+            src/multi_core/tfm_multi_core_psa_ns_api.c
+            src/multi_core/tfm_ns_mailbox_rtos_api.c
         )
     else()
         target_sources(psa_api_ns PRIVATE
