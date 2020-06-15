@@ -22,6 +22,30 @@
       "revId": "63e54c1318e934a1423191b9828faad1213c4718",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6ff9a53_bc29dff1",
+        "filename": "secure_fw/partitions/initial_attestation/attestation_key.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-06-15T12:23:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d712779_31c2d92e",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 22
+      },
+      "revId": "63e54c1318e934a1423191b9828faad1213c4718",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
