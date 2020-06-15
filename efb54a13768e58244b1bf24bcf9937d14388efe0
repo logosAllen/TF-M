@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f658e86_2359b35e",
+        "filename": "cmake/Common/CompilerIarArm850.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-06-15T12:13:03Z",
+      "side": 1,
+      "message": "This should be Cortex-M55. If IAR does not have support for it I would add a comment, mentioning that the backward compatibility is utilized here, and the toolüchain will compile for armv8-M.Main architecture.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 94
+      },
+      "revId": "efb54a13768e58244b1bf24bcf9937d14388efe0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
