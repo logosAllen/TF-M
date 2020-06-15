@@ -133,8 +133,8 @@ should protect concurrent operations from the other core.
 Support of multiple ongoing NS PSA client calls (informative)
 =============================================================
 
-Current TF-M implementation (git tag TF-Mv1.0-RC3) only supports single
-outstanding PSA client call from NSPE.
+Current TF-M implementation (newer than git tag TF-Mv1.0-RC3) only supports
+single outstanding PSA client call from NSPE.
 
 If the support of multiple ongoing NS PSA client calls in TF-M is required
 in dual-core systems, an optional queue can be maintained in TF-M core to store
