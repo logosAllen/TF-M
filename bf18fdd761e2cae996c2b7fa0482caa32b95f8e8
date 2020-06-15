@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b230c9a1_64e9695f",
+        "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-06-15T03:26:29Z",
+      "side": 1,
+      "message": "I think it would be easier to understand with the coming code.",
+      "parentUuid": "51b795fa_04a7ddc1",
+      "range": {
+        "startLine": 121,
+        "startChar": 33,
+        "endLine": 121,
+        "endChar": 80
+      },
+      "revId": "bf18fdd761e2cae996c2b7fa0482caa32b95f8e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b765ac10_fa03c352",
         "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
         "patchSetId": 2
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "ca7d2423_06c38a09",
+        "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-06-15T03:26:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "78b9febe_7cceac64",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 4
+      },
+      "revId": "bf18fdd761e2cae996c2b7fa0482caa32b95f8e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ce873f8_1463c0a7",
         "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
         "patchSetId": 2
@@ -119,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "a96296a8_8337e67c",
+        "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-06-15T03:26:29Z",
+      "side": 1,
+      "message": "I was going to update the Doc when the code was ready, but using pseudo-code is a good suggestion.",
+      "parentUuid": "3ce873f8_1463c0a7",
+      "range": {
+        "startLine": 196,
+        "startChar": 2,
+        "endLine": 196,
+        "endChar": 64
+      },
+      "revId": "bf18fdd761e2cae996c2b7fa0482caa32b95f8e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae35a685_78808196",
         "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
         "patchSetId": 2
@@ -130,6 +202,30 @@
       "writtenOn": "2020-06-12T11:43:58Z",
       "side": 1,
       "message": "p_membuf is an \u0027array\u0027 type, not an explicit pointer type, not sure if the \u0027p_membuf++\u0027 operation applies to \u0027array\u0027?",
+      "range": {
+        "startLine": 198,
+        "startChar": 7,
+        "endLine": 198,
+        "endChar": 15
+      },
+      "revId": "bf18fdd761e2cae996c2b7fa0482caa32b95f8e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04621645_57dbb50c",
+        "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-06-15T03:26:29Z",
+      "side": 1,
+      "message": "p_membuf is actually a pointer type in final code. After using pseudo-code will avoid this inconsistency.",
+      "parentUuid": "ae35a685_78808196",
       "range": {
         "startLine": 198,
         "startChar": 7,
