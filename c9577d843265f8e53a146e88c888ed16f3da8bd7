@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85f1fe92_9dd0fff9",
+        "filename": "bl2/ext/mcuboot/MCUBootConfig.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-06-15T09:00:12Z",
+      "side": 1,
+      "message": "\"The \u0027UPSTREAM\u0027 MCUBoot repository....\" ?",
+      "range": {
+        "startLine": 35,
+        "startChar": 36,
+        "endLine": 35,
+        "endChar": 49
+      },
+      "revId": "c9577d843265f8e53a146e88c888ed16f3da8bd7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b58dda06_83a65220",
+        "filename": "docs/user_guides/tfm_secure_boot.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-06-15T09:00:12Z",
+      "side": 1,
+      "message": "May I ask you to delete \u0027TF-M\u0027? I wrote it previously, but now I think it is\nless ambiguous: \"into the base folder (into..\"",
+      "range": {
+        "startLine": 275,
+        "startChar": 48,
+        "endLine": 275,
+        "endChar": 52
+      },
+      "revId": "c9577d843265f8e53a146e88c888ed16f3da8bd7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01d389de_f15d2a66",
+        "filename": "docs/user_guides/tfm_secure_boot.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-06-15T09:00:12Z",
+      "side": 1,
+      "message": "fork",
+      "range": {
+        "startLine": 286,
+        "startChar": 34,
+        "endLine": 286,
+        "endChar": 41
+      },
+      "revId": "c9577d843265f8e53a146e88c888ed16f3da8bd7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
