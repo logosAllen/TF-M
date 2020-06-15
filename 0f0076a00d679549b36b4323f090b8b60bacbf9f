@@ -694,6 +694,29 @@
     },
     {
       "key": {
+        "uuid": "77e8ca9c_0b756a1a",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-06-15T05:20:53Z",
+      "side": 1,
+      "message": "As discussed, I think this is a internal data structure, so let\u0027s just rename it as:\n\npartition_runtime_t;\n\nAnd this should be out of the HAL scope.",
+      "range": {
+        "startLine": 928,
+        "startChar": 9,
+        "endLine": 928,
+        "endChar": 29
+      },
+      "revId": "0f0076a00d679549b36b4323f090b8b60bacbf9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "50ea5c67_12b6045c",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 5
@@ -733,6 +756,29 @@
         "startChar": 38,
         "endLine": 935,
         "endChar": 42
+      },
+      "revId": "0f0076a00d679549b36b4323f090b8b60bacbf9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa2168f4_f56fd226",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-06-15T05:20:53Z",
+      "side": 1,
+      "message": "This is the same. Rename it as spm_partition_static_t.",
+      "range": {
+        "startLine": 944,
+        "startChar": 11,
+        "endLine": 944,
+        "endChar": 37
       },
       "revId": "0f0076a00d679549b36b4323f090b8b60bacbf9f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
@@ -802,6 +848,29 @@
         "startChar": 27,
         "endLine": 1035,
         "endChar": 43
+      },
+      "revId": "0f0076a00d679549b36b4323f090b8b60bacbf9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1f0e06a_1a1941e9",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-06-15T05:20:53Z",
+      "side": 1,
+      "message": "Return the spm_partition_t is enough.",
+      "range": {
+        "startLine": 1057,
+        "startChar": 9,
+        "endLine": 1057,
+        "endChar": 29
       },
       "revId": "0f0076a00d679549b36b4323f090b8b60bacbf9f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
