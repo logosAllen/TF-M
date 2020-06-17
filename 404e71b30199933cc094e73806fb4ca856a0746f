@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "1314022d_c11b2b0c",
+        "filename": "platform/ext/target/cypress/psoc64/smpu_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-06-17T17:30:19Z",
+      "side": 1,
+      "message": "Please add a typecast (cy_en_prot_size_t) for IAR per commit faf74f575a7edf7410ade35ceb79cd7a63b3dc02",
+      "range": {
+        "startLine": 253,
+        "startChar": 18,
+        "endLine": 253,
+        "endChar": 34
+      },
+      "revId": "404e71b30199933cc094e73806fb4ca856a0746f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "33290dc9_dad74786",
         "filename": "platform/ext/target/cypress/psoc64/smpu_config.h",
         "patchSetId": 4
