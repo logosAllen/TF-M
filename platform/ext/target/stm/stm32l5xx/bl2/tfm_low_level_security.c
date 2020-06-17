@@ -709,6 +709,7 @@ static void mpu_appli_cfg(void)
   */
 static void lock_bl2_shared_area(void)
 {
+#ifdef  TFM_SHARED_AREA_WRITE_PROTECT
   MPCBB_ConfigTypeDef MPCBB_desc;
   /* assumption shared area in SRAM2 in the last 8 Kbytes super block */
   /*  This area in SRAM 2 is updated BL2 and can be lock to avoid any changes */
@@ -729,6 +730,7 @@ static void lock_bl2_shared_area(void)
     }
   }
   else Error_Handler();
+#endif
 }
 
 /* Place code in a specific section */
