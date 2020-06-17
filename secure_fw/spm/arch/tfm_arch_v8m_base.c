@@ -9,7 +9,11 @@
 #include "tfm_hal_device_header.h"
 #include "tfm_arch.h"
 #include "tfm_secure_api.h"
-#include "spm_api.h"
+#ifdef TFM_PSA_API
+#include "spm_ipc.h"
+#else
+#include "spm_func.h"
+#endif
 #include "tfm/tfm_core_svc.h"
 
 #if !defined(__ARM_ARCH_8M_BASE__)
