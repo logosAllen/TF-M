@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a8f04df_b1c09532",
+        "filename": "docs/processes/contributing.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-06-17T10:47:12Z",
+      "side": 1,
+      "message": "I may be good to ask used to use the hooks, in order to avoid possible gerrit-id clashes. \n\nIt could be possible to mention that even if you do not clone the repository with the hooks, you could add them later on using\n\nscp -p -P 29418 YOURUSERNAME@review.trustedfirmware.org:hooks/commit-msg .git/hooks/",
+      "range": {
+        "startLine": 52,
+        "startChar": 24,
+        "endLine": 53,
+        "endChar": 47
+      },
+      "revId": "e35806cd6e473350d78b422a7365b80a3fe97625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4087726_9ae06e69",
+        "filename": "docs/processes/contributing.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-06-17T10:47:12Z",
+      "side": 1,
+      "message": "I think this block can be removed. The old mirror will no longer accept patches ( set as RO )\n\nIf that was intended to show the ssh or http versions to push a patch, the path needs to be updated to the new TF-M/trusted-firmware-m.git space",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 98
+      },
+      "revId": "e35806cd6e473350d78b422a7365b80a3fe97625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
