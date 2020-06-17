@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "20cc7453_e4f3a8cb",
+        "filename": "test/suites/audit/CMakeLists.inc",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-06-17T09:24:26Z",
+      "side": 1,
+      "message": "Yeah it is duplicated. Or set include directory in the upper level CMakeLists.txt.",
+      "parentUuid": "d83936eb_ba92f6fa",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 74
+      },
+      "revId": "2cc02c737b2d1bad7f45310ff64beda6ea592376",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abad6a62_325fed24",
         "filename": "test/suites/core/non_secure/core_ns_interactive_testsuite.c",
         "patchSetId": 8
