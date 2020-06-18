@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44d4e872_b0c5f44d",
+        "filename": "docs/getting_started/tfm_build_instruction.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2020-06-18T22:07:43Z",
+      "side": 1,
+      "message": "Doubt in a value of documentation building process diverge. It multiplies the set of combinations to maintain and dependency check. \nCould be ok as an intermediate step moving to new build system, but again it will be CMake based.",
+      "range": {
+        "startLine": 192,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 0
+      },
+      "revId": "c7b6032be6462092cce1146293c2f6850ee70d0c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
