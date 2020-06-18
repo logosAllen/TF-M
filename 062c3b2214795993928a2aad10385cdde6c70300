@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3dccff4_e4ab2390",
+        "filename": "secure_fw/spm/model_func/spm_func.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-18T03:25:26Z",
+      "side": 1,
+      "message": "Why not putting it into the include list? Any special reasion?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "062c3b2214795993928a2aad10385cdde6c70300",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
