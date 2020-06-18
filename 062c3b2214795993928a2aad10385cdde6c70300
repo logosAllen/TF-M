@@ -116,6 +116,30 @@
       "revId": "062c3b2214795993928a2aad10385cdde6c70300",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a03375db_2c07d31b",
+        "filename": "secure_fw/spm/model_ipc/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-06-18T09:13:12Z",
+      "side": 1,
+      "message": "Database g_spm_partition_db is defined in the inc file \"tfm_spm_db_ipc.inc\".\ncheck the file \"tfm_spm_db_ipc.inc\" for detail:\n```\nstruct spm_partition_db_t g_spm_partition_db \u003d {\n    .is_init \u003d 0,\n    .partition_count \u003d sizeof(partition_list) / sizeof(partition_list[0]),\n    .partitions \u003d partition_list,\n};\n```\n\u003e My question was: this file is including the database while spm_api.c is extern-ing g_spm_partition_db.\n\u003e Why is there the differences?\nThe difference is: g_spm_partition_db is defined in this file, it can be accessed directly here; but spm_api.c needs extern-ing \u0027g_spm_partition_db\u0027 to access it.\n\u003e Can we keep the extern here unchanged?\nwhat we include from \"tfm_spm_db_ipc.inc\" is definition not declaration. we do not need an \u0027extern\u0027 here, but need an \u0027extern\u0027 in other files.",
+      "parentUuid": "f428400e_cc584b1d",
+      "range": {
+        "startLine": 39,
+        "startChar": 10,
+        "endLine": 39,
+        "endChar": 28
+      },
+      "revId": "062c3b2214795993928a2aad10385cdde6c70300",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
