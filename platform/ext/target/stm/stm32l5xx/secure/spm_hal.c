@@ -251,7 +251,7 @@ enum tfm_plat_err_t tfm_spm_hal_setup_isolation_hw(void)
         }
     }
 #endif
-   return SPM_ERR_OK;
+   return TFM_PLAT_ERR_SUCCESS;
 }
 
 uint32_t tfm_spm_hal_get_ns_VTOR(void)

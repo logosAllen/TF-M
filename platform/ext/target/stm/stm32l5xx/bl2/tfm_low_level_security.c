@@ -523,7 +523,7 @@ static void mpu_init_cfg(void)
   region_cfg.region_limit = FLASH_BASE_S + FLASH_AREA_0_OFFSET + FLASH_AREA_0_SIZE;
   region_cfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
   region_cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_ONLY;
-  region_cfg.attr_sh = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
+  region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
   region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;
   if (mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg) != MPU_ARMV8M_OK)
   {
@@ -534,7 +534,7 @@ static void mpu_init_cfg(void)
   region_cfg.region_limit = FLASH_BASE_S + FLASH_AREA_3_OFFSET + FLASH_AREA_3_SIZE;
   region_cfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
   region_cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_ONLY;
-  region_cfg.attr_sh = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
+  region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
   region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;
   if (mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg) != MPU_ARMV8M_OK)
   {
@@ -545,7 +545,7 @@ static void mpu_init_cfg(void)
   region_cfg.region_limit = FLASH_BASE_S + FLASH_AREA_BL2_OFFSET - 1;
   region_cfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
   region_cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_ONLY;
-  region_cfg.attr_sh = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
+  region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
   region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;
   if (mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg) != MPU_ARMV8M_OK)
   {
@@ -556,7 +556,7 @@ static void mpu_init_cfg(void)
   region_cfg.region_limit = FLASH_BASE_S + FLASH_AREA_0_OFFSET - 1;
   region_cfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
   region_cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_ONLY;
-  region_cfg.attr_sh = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
+  region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
   region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;
   if (mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg) != MPU_ARMV8M_OK)
   {
@@ -568,7 +568,7 @@ static void mpu_init_cfg(void)
   region_cfg.region_limit = SRAM1_BASE_S + TOTAL_RAM_SIZE;
   region_cfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
   region_cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_ONLY;
-  region_cfg.attr_sh = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
+  region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
   region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;
   if (mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg) != MPU_ARMV8M_OK)
   {
@@ -580,7 +580,7 @@ static void mpu_init_cfg(void)
   region_cfg.region_limit = PERIPH_BASE_S + 0xFFFFFFF;
   region_cfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_DEVICE_IDX;
   region_cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_ONLY;
-  region_cfg.attr_sh = MPU_ARMV8M_MAIR_ATTR_DEVICE_IDX;
+  region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
   region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;
   if (mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg) != MPU_ARMV8M_OK)
   {
@@ -596,8 +596,8 @@ static void mpu_init_cfg(void)
   region_cfg.region_base = FLASH_BASE_NS + FLASH_AREA_1_OFFSET;
   region_cfg.region_limit = FLASH_BASE_NS + FLASH_AREA_1_OFFSET + FLASH_AREA_1_SIZE;
   region_cfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
-  region_cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_ONLY;
-  region_cfg.attr_sh = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
+  region_cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_UNPRIV;
+  region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
   region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;
   if (mpu_armv8m_region_enable(&dev_mpu_ns, &region_cfg) != MPU_ARMV8M_OK)
   {
@@ -607,8 +607,8 @@ static void mpu_init_cfg(void)
   region_cfg.region_base = FLASH_BASE_NS + FLASH_AREA_2_OFFSET;
   region_cfg.region_limit = FLASH_BASE_NS + FLASH_AREA_3_OFFSET + FLASH_AREA_3_SIZE;
   region_cfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
-  region_cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_ONLY;
-  region_cfg.attr_sh = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
+  region_cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_UNPRIV;
+  region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
   region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;
   if (mpu_armv8m_region_enable(&dev_mpu_ns, &region_cfg) != MPU_ARMV8M_OK)
   {
@@ -623,8 +623,8 @@ static void mpu_init_cfg(void)
 #endif /*   TFM_ERROR_HANDLER_NON_SECURE */
   region_cfg.region_limit = SRAM1_BASE_NS + TOTAL_RAM_SIZE;
   region_cfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
-  region_cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_ONLY;
-  region_cfg.attr_sh = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
+  region_cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_UNPRIV;
+  region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
   region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;
   if (mpu_armv8m_region_enable(&dev_mpu_ns, &region_cfg) != MPU_ARMV8M_OK)
   {
@@ -635,8 +635,8 @@ static void mpu_init_cfg(void)
   region_cfg.region_base = PERIPH_BASE_NS;
   region_cfg.region_limit = PERIPH_BASE_NS + 0xFFFFFFF;
   region_cfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_DEVICE_IDX;
-  region_cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_ONLY;
-  region_cfg.attr_sh = MPU_ARMV8M_MAIR_ATTR_DEVICE_IDX;
+  region_cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_UNPRIV;
+  region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
   region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;
   if (mpu_armv8m_region_enable(&dev_mpu_ns, &region_cfg) != MPU_ARMV8M_OK)
   {
@@ -665,8 +665,9 @@ __attribute__((section(".BL2_NoHdp_Code")))
 static void mpu_appli_cfg(void)
 {
 #ifdef TFM_BOOT_MPU_PROTECTION
-  struct mpu_armv8m_dev_t dev_mpu_s = { MPU_BASE };
-  struct mpu_armv8m_dev_t dev_mpu_ns = { MPU_BASE_NS};
+  /* static variables are used to ensure rodata placement in the specific section */
+  static struct mpu_armv8m_dev_t dev_mpu_s = { MPU_BASE };
+  static struct mpu_armv8m_dev_t dev_mpu_ns = { MPU_BASE_NS};
   struct mpu_armv8m_region_cfg_t region_cfg;
   /* region 0 is now enable for execution */
   region_cfg.region_nr = 0;
@@ -674,7 +675,7 @@ static void mpu_appli_cfg(void)
   region_cfg.region_limit = FLASH_BASE_S + FLASH_AREA_0_OFFSET + FLASH_AREA_0_SIZE;
   region_cfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
   region_cfg.attr_access = MPU_ARMV8M_AP_RO_PRIV_ONLY;
-  region_cfg.attr_sh = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
+  region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
   region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_OK;
   if (mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg) != MPU_ARMV8M_OK)
   {
@@ -685,8 +686,8 @@ static void mpu_appli_cfg(void)
   region_cfg.region_base = FLASH_BASE_NS + FLASH_AREA_1_OFFSET;
   region_cfg.region_limit = FLASH_BASE_NS + FLASH_AREA_1_OFFSET + FLASH_AREA_1_SIZE;
   region_cfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
-  region_cfg.attr_access = MPU_ARMV8M_AP_RO_PRIV_ONLY;
-  region_cfg.attr_sh = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
+  region_cfg.attr_access = MPU_ARMV8M_AP_RO_PRIV_UNPRIV;
+  region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
   region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_OK;
   if (mpu_armv8m_region_enable(&dev_mpu_ns, &region_cfg) != MPU_ARMV8M_OK)
   {
