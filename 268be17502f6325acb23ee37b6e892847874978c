@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e7bd421_7ece7907",
+        "filename": "platform/ext/target/stm/stm32l5xx/bl2/boot_hal.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-06-18T15:17:39Z",
+      "side": 1,
+      "message": "just a question:\n this area means \"No hide protection\" ?",
+      "range": {
+        "startLine": 62,
+        "startChar": 29,
+        "endLine": 62,
+        "endChar": 34
+      },
+      "revId": "268be17502f6325acb23ee37b6e892847874978c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
