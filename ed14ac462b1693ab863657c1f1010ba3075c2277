@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4ea03892_905a00b4",
+        "filename": "lib/ext/t_cose/src/t_cose_crypto.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-18T08:01:05Z",
+      "side": 1,
+      "message": "Agree with you that we can do further optimization here.\nFrom the perspective of TF-M and mbed-crypto, it can be more \"conventional\" to explicitly separate HMAC (MAC) and Hash. Thus I\u0027d like to keep these HMAC APIs in TF-M which look more familiar to TF-M developers.\nBut we shall definitely discuss on it later.",
+      "parentUuid": "ae1cc6f9_3147b637",
+      "revId": "ed14ac462b1693ab863657c1f1010ba3075c2277",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f8a8dd5c_0947f1f8",
         "filename": "lib/ext/t_cose/src/t_cose_crypto.h",
         "patchSetId": 9
@@ -30,6 +48,24 @@
       "writtenOn": "2020-06-18T04:00:44Z",
       "side": 1,
       "message": "The interface I created for hashing has _update() return void. The error state is tracked inside. I think the style I used uses less object code because you don\u0027t have to check the return code from _update every time. I know there are only two calls to _update() here, but in very latest t_cose that uses less memory, there are 6 calls to _update(), so you have six checks vs one and thus less object code.\n\nAlso, it is possible that some hmac and hash implementations will never return an error on _update(). There\u0027s almost nothing that can go wrong if it is running in-process.",
+      "revId": "ed14ac462b1693ab863657c1f1010ba3075c2277",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f46a505_7147fb00",
+        "filename": "lib/ext/t_cose/src/t_cose_crypto.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-18T08:01:05Z",
+      "side": 1,
+      "message": "Actually the return status variable can be shared with other _setup() and _finish() thus I guess it won\u0027t be a big extra cost.\nSince both PSA Crypto and OpenSSL return error code in hmac_update(), I\u0027d like to keep the return code. Besides, it can be necessary to check the return code in each Crypto step from the perspective of a trusted firmware. :)",
+      "parentUuid": "f8a8dd5c_0947f1f8",
       "revId": "ed14ac462b1693ab863657c1f1010ba3075c2277",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "5cf80be6_f9a291a2",
+        "filename": "lib/ext/t_cose/src/t_cose_mac0_sign.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-18T08:01:05Z",
+      "side": 1,
+      "message": "Yep. I will move it to t_cose_crypto.h",
+      "parentUuid": "bec3780b_266b2ff5",
+      "revId": "ed14ac462b1693ab863657c1f1010ba3075c2277",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "60111bfe_f91f55e8",
         "filename": "lib/ext/t_cose/src/t_cose_mac0_sign.c",
         "patchSetId": 9
@@ -64,6 +118,24 @@
       "writtenOn": "2020-06-18T04:00:44Z",
       "side": 1,
       "message": "Whether or not a CBOR tag is added is dictated by the surrounding protocol. There may be contexts where the tag is prohibited, even when used with CWT/EAT. The the option to include or not needs to be honored here.\n\nFor example someone could make up a MIME type application/ace-mac0 and say that this is always a CWT with Mac0 and that the CWT and MAC0 tags must not be used.",
+      "revId": "ed14ac462b1693ab863657c1f1010ba3075c2277",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6ec9279_20c28219",
+        "filename": "lib/ext/t_cose/src/t_cose_mac0_sign.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-18T08:01:05Z",
+      "side": 1,
+      "message": "I didn\u0027t expect that you would miss this in review. :)\nTo be honest, I was unaware of the use case in which the tag is not included. I remove it to simplify the code since the applications in TF-M Profile Small (the usage scenario the symmetric attestation is proposed for) can be very simple and may not care about whether the tag should be added.\n\nBut if it is a critical feature even in such a use case, I can add it back.",
+      "parentUuid": "60111bfe_f91f55e8",
       "revId": "ed14ac462b1693ab863657c1f1010ba3075c2277",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -104,6 +176,24 @@
     },
     {
       "key": {
+        "uuid": "d581f84c_937d8d95",
+        "filename": "lib/ext/t_cose/src/t_cose_util.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-18T08:01:05Z",
+      "side": 1,
+      "message": "OK. I will reverse the names, for both MAC0 and Sign1. (Although they will sound a little different from other TF-M option naming :) )",
+      "parentUuid": "596b260a_c44feef4",
+      "revId": "ed14ac462b1693ab863657c1f1010ba3075c2277",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eea5ad45_426f9edf",
         "filename": "lib/ext/t_cose/src/t_cose_util.h",
         "patchSetId": 9
@@ -118,6 +208,24 @@
       "revId": "ed14ac462b1693ab863657c1f1010ba3075c2277",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89e054b2_3329beb0",
+        "filename": "lib/ext/t_cose/src/t_cose_util.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-18T08:01:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eea5ad45_426f9edf",
+      "revId": "ed14ac462b1693ab863657c1f1010ba3075c2277",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
