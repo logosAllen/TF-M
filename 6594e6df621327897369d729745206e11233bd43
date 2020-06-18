@@ -22,6 +22,30 @@
       "revId": "6594e6df621327897369d729745206e11233bd43",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba2e2538_926aa3a0",
+        "filename": "platform/ext/target/cypress/psoc64/spm_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-06-18T03:32:47Z",
+      "side": 0,
+      "message": "There was a \u0027spm_db.h\u0027 before, and then since I moved spm_db.h to \u0027tfm\u0027 so I add the tfm prefix. Now Mingyang found it is useless then remove it. The reason of \u0027was\u0027, maybe some over including.",
+      "parentUuid": "e044680c_31c667a6",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 23
+      },
+      "revId": "6594e6df621327897369d729745206e11233bd43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
