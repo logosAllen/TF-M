@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71bae127_1d2ae68d",
+        "filename": "secure_fw/partitions/initial_attestation/attest_token.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2020-06-19T19:42:38Z",
+      "side": 1,
+      "message": "See below.",
+      "revId": "e401f53203afbafe9e5636dd86f68e110b0cac22",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ea48f72_c7fcd6de",
+        "filename": "secure_fw/partitions/initial_attestation/attest_token.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2020-06-19T19:42:38Z",
+      "side": 1,
+      "message": "It would probably be better to have a general validation error that covers both MAC0 and SIGN1 formats, particularly at the attestation level, so caller doesn\u0027t have to know which format is in use or check for two errors.",
+      "revId": "e401f53203afbafe9e5636dd86f68e110b0cac22",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06e70fca_76579929",
+        "filename": "test/suites/attestation/attest_token_decode.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2020-06-19T19:42:38Z",
+      "side": 1,
+      "message": "Add ARM copyright",
+      "revId": "e401f53203afbafe9e5636dd86f68e110b0cac22",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc533625_da3c96ed",
+        "filename": "test/suites/attestation/attest_token_decode.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 1000045
+      },
+      "writtenOn": "2020-06-19T19:42:38Z",
+      "side": 1,
+      "message": "Error codes should not vary based on compilation options, particularly because both symmetric and asymmetric attestation might be enabled. Both enabled would be the default for code I release.",
+      "revId": "e401f53203afbafe9e5636dd86f68e110b0cac22",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
