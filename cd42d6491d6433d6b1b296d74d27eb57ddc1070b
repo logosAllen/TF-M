@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "995312af_07cc3d74",
+        "filename": "docs/contributing/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-19T02:28:01Z",
+      "side": 1,
+      "message": "Will it be more flexible to also count in other factors for release time? For example, a critical large change is implemented?\nIt is very reasonable to release a mature project periodically, such as TF-A. I think TF-M is still growing rapidly so a fixed period time may not perfectly fit TF-M development pase.\n\nCould you please describe a little here why we release every 4 months?",
+      "range": {
+        "startLine": 7,
+        "startChar": 48,
+        "endLine": 7,
+        "endChar": 62
+      },
+      "revId": "cd42d6491d6433d6b1b296d74d27eb57ddc1070b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d19c03ea_28fbe5d5",
         "filename": "docs/contributing/release_process.rst",
         "patchSetId": 1
