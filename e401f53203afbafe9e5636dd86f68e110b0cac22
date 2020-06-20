@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "b5831c28_c0243857",
+        "filename": "secure_fw/partitions/initial_attestation/attest_token.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-20T03:01:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6ea48f72_c7fcd6de",
+      "revId": "e401f53203afbafe9e5636dd86f68e110b0cac22",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06e70fca_76579929",
         "filename": "test/suites/attestation/attest_token_decode.h",
         "patchSetId": 15
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "89e1d300_a48d0a18",
+        "filename": "test/suites/attestation/attest_token_decode.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-20T03:01:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "06e70fca_76579929",
+      "revId": "e401f53203afbafe9e5636dd86f68e110b0cac22",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc533625_da3c96ed",
         "filename": "test/suites/attestation/attest_token_decode.h",
         "patchSetId": 15
@@ -67,6 +103,24 @@
       "revId": "e401f53203afbafe9e5636dd86f68e110b0cac22",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c474dee_bcce10e6",
+        "filename": "test/suites/attestation/attest_token_decode.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-20T03:01:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fc533625_da3c96ed",
+      "revId": "e401f53203afbafe9e5636dd86f68e110b0cac22",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
