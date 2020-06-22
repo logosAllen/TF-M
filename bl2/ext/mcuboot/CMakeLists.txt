@@ -187,6 +187,12 @@ endif()
 #Generate binary file from axf
 compiler_generate_binary_output(${PROJECT_NAME})
 
+#Generate intel hex file from axf
+compiler_generate_hex_output(${PROJECT_NAME})
+
+#Generate elf file from axf
+compiler_generate_elf_output(${PROJECT_NAME})
+
 message("- MCUBOOT_REPO: '${MCUBOOT_REPO}'.")
 message("- MCUBOOT_IMAGE_NUMBER: '${MCUBOOT_IMAGE_NUMBER}'.")
 message("- MCUBOOT_UPGRADE_STRATEGY: '${MCUBOOT_UPGRADE_STRATEGY}'.")
@@ -217,10 +223,6 @@ elseif (${MCUBOOT_UPGRADE_STRATEGY} STREQUAL "RAM_LOADING")
 	set(MCUBOOT_RAM_LOADING On)
 endif()
 
-if (ATTEST_BOOT_INTERFACE STREQUAL "INDIVIDUAL_CLAIMS")
-	set(MCUBOOT_INDIVIDUAL_CLAIMS On)
-endif()
-
 configure_file("${CMAKE_CURRENT_LIST_DIR}/include/mcuboot_config/mcuboot_config.h.in"
 			   "${CMAKE_CURRENT_BINARY_DIR}/mcuboot_config/mcuboot_config.h"
 			   @ONLY)
@@ -233,11 +235,6 @@ endif()
 
 validate_cache_value(MCUBOOT_UPGRADE_STRATEGY)
 
-if (ATTEST_BOOT_INTERFACE STREQUAL "INDIVIDUAL_CLAIMS")
-	message(WARNING "ATTEST_BOOT_INTERFACE was set to ${ATTEST_BOOT_INTERFACE}. This configuration is "
-			"deprecated and this feature will probably be removed from MCUBoot in the future.")
-endif()
-
 #Set install location. Keep original value to avoid overriding command line settings.
 if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
 	set(CMAKE_INSTALL_PREFIX "${CMAKE_BINARY_DIR}/install" CACHE PATH "Default install location for MCUBoot." FORCE)
@@ -246,10 +243,14 @@ endif()
 #Collect executables to common location: build/install/outputs/
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}.axf
 			  ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}.bin
+			  ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}.hex
+			  ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}.elf
 		DESTINATION outputs/${TARGET_PLATFORM}/)
 
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}.axf
 			  ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}.bin
+			  ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}.hex
+			  ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}.elf
 		DESTINATION outputs/fvp/)
 
 #Finally let cmake system apply changes after the whole project is defined.
