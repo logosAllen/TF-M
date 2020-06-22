@@ -1978,7 +1978,7 @@ tfm_hal_get_huk_derived_key()
                                                const uint8_t *context,
                                                size_t context_size,
                                                uint8_t *key_buf,
-                                               size_t key_size);
+                                               size_t key_size)
 
 **Description**
 
@@ -2016,7 +2016,7 @@ tfm_hal_get_initial_attest_key()
   tfm_hal_status_t tfm_hal_get_initial_attest_key(uint8_t *key_buf,
                                                   size_t key_buf_size,
                                                   size_t *key_size,
-                                                  psa_ecc_curve_t *curve_type);
+                                                  psa_ecc_curve_t *curve_type)
 
 **Description**
 
@@ -2025,7 +2025,7 @@ Get the initial attestation key.
 **Parameter**
 
 - ``key_buf`` - Buffer to store the initial attestation key.
-- ``key_buf_size`` - Size of the buffer.
+- ``key_buf_size`` - Size of the buffer in bytes.
 - ``key_size`` - Actual size of the output key in bytes.
 - ``curve_type`` - The type of the ECC curve, which the key belongs to according
   to the ``psa_ecc_curve_t``. For the definition of ``psa_ecc_curve_t``, please
@@ -2047,6 +2047,82 @@ Get the initial attestation key.
   be recomputed based on private key.
 - Keys must be provided in raw format, just binary data without any encoding
   (DER, COSE).
+
+Attestation
+===========
+Functions
+---------
+tfm_hal_get_verification_service()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t tfm_hal_get_verification_service(char *buf,
+                                                    size_t buf_size,
+                                                    size_t *size)
+
+**Description**
+
+Retrieves the verification service indicator for initial attestation.
+
+This function is used by relying party to locate a validation service for the
+token. It can be a text string that can be used to locate the service or can be
+a URL specifying the address of the service.
+
+**Parameter**
+
+- ``buf``- Buffer to store the verification service string.
+- ``buf_szie`` - Size of the buffer in bytes.
+- ``size`` - Length of the string, without the termination zero byte.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - Invalid input parameter.
+- ``TFM_HAL_ERROR_BUFFER_TOO_SMALL`` - Input buffer is too small.
+- ``TFM_HAL_ERROR_GENERIC`` - An unspecified error occurred (none of the other
+  standard error codes are applicable).
+
+**Note**
+
+None.
+
+tfm_hal_get_profile_definition()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t tfm_hal_get_profile_definition(char *buf,
+                                                  size_t buf_size,
+                                                  size_t *size)
+
+**Description**
+
+Retrieves the name of the profile definition document for initial attestation.
+
+There is a document describes the 'profile' of the initial attestation token,
+being a full description of the claims, their usage, verification, and token
+signing. This function is used to retrieve the name of this document.
+
+**Parameter**
+
+- ``buf``- Buffer to store the verification service string.
+- ``buf_szie`` - Size of the buffer in bytes.
+- ``size`` - Length of the string, without the termination zero byte.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - Invalid input parameter.
+- ``TFM_HAL_ERROR_BUFFER_TOO_SMALL`` - Input buffer is too small.
+- ``TFM_HAL_ERROR_GENERIC`` - An unspecified error occurred (none of the
+  other standard error codes are applicable).
+
+**Note**
+
+None.
 
 *********
 Reference
