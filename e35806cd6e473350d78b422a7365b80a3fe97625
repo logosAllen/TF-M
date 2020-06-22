@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f954af29_0c1a5070",
+        "filename": "docs/processes/contributing.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2020-06-22T07:05:08Z",
+      "side": 1,
+      "message": "The details about the hooks are in the link. Should I duplicate them here?",
+      "parentUuid": "6a8f04df_b1c09532",
+      "range": {
+        "startLine": 52,
+        "startChar": 24,
+        "endLine": 53,
+        "endChar": 47
+      },
+      "revId": "e35806cd6e473350d78b422a7365b80a3fe97625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f4087726_9ae06e69",
         "filename": "docs/processes/contributing.rst",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-06-17T10:47:12Z",
       "side": 1,
       "message": "I think this block can be removed. The old mirror will no longer accept patches ( set as RO )\n\nIf that was intended to show the ssh or http versions to push a patch, the path needs to be updated to the new TF-M/trusted-firmware-m.git space",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 98
+      },
+      "revId": "e35806cd6e473350d78b422a7365b80a3fe97625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68f1c32c_434a54a5",
+        "filename": "docs/processes/contributing.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2020-06-22T07:05:08Z",
+      "side": 1,
+      "message": "The PR updating this has been merged, the intention was to show both, tell me if I should remove it instead.",
+      "parentUuid": "f4087726_9ae06e69",
       "range": {
         "startLine": 57,
         "startChar": 4,
