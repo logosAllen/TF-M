@@ -48,11 +48,20 @@ void tfm_secure_api_error_handler(void)
     tfm_core_panic();
 }
 
-#ifndef TFM_PSA_API
+
+#ifdef TFM_PSA_API
 int32_t tfm_core_partition_request(uint32_t id, bool is_ns, void *fn,
-            int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4)
+            int32_t* args)
 {
-    int32_t args[4] = {arg1, arg2, arg3, arg4};
+    ERROR_MSG("Invalid TF-M configuration detected");
+    tfm_secure_api_error_handler();
+    /* This point never reached */
+    return (int32_t)TFM_ERROR_GENERIC;
+}
+#else /* TFM_PSA_API */
+int32_t tfm_core_partition_request(uint32_t id, bool is_ns, void *fn,
+            int32_t* args)
+{
     struct tfm_sfn_req_s desc, *desc_ptr = &desc;
 
     desc.sp_id = id;
@@ -75,4 +84,4 @@ int32_t tfm_core_partition_request(uint32_t id, bool is_ns, void *fn,
     }
     return TFM_ERROR_GENERIC;
 }
-#endif
+#endif  /* TFM_PSA_API */

@@ -31,10 +31,10 @@
  * being renamed and cloned
  */
 #define __tfm_secure_gateway_attributes__ \
-        __attribute__((cmse_nonsecure_entry, noclone, section("SFN")))
+        __attribute__((cmse_nonsecure_entry, naked, noclone, section("SFN")))
 #else
 #define __tfm_secure_gateway_attributes__ \
-        __attribute__((cmse_nonsecure_entry, section("SFN")))
+        __attribute__((cmse_nonsecure_entry, naked, section("SFN")))
 #endif /* __GNUC__ && !__ARMCC_VERSION */
 
 /*!
@@ -115,54 +115,7 @@ enum tfm_status_e check_address_range(const void *p, size_t s,
 void tfm_enable_irq(psa_signal_t irq_signal);
 void tfm_disable_irq(psa_signal_t irq_signal);
 
-#ifdef TFM_PSA_API
-/* The following macros are only valid if secure services can be called
- * using veneer functions. This is not the case if IPC messaging is enabled
- */
-#define TFM_CORE_IOVEC_SFN_REQUEST(id, fn, a, b, c, d)               \
-        do {                                                         \
-            ERROR_MSG("Invalid TF-M configuration detected");        \
-            tfm_secure_api_error_handler();                          \
-            /* This point never reached */                           \
-            return (int32_t)TFM_ERROR_GENERIC;                       \
-        } while (0)
-#else
-#define TFM_CORE_IOVEC_SFN_REQUEST(id, is_ns, fn, a, b, c, d)        \
-        return tfm_core_partition_request(id, is_ns, fn,             \
-                (int32_t)a, (int32_t)b, (int32_t)c, (int32_t)d)
-
 int32_t tfm_core_partition_request(uint32_t id, bool is_ns, void *fn,
-            int32_t arg1, int32_t arg2, int32_t arg3, int32_t arg4);
-
-__attribute__ ((always_inline)) __STATIC_INLINE
-bool tfm_core_is_ns_client(void)
-{
-    /*
-     * This preprocessor condition checks if a version of GCC smaller than
-     * 7.3.1 is being used to compile the code.
-     * These versions are affected by a bug on the cmse_nonsecure_caller
-     * intrinsic which returns incorrect results.
-     * Please check Bug 85203 on GCC Bugzilla for more information.
-     */
-#if defined(__GNUC__) && !defined(__ARMCC_VERSION) && \
-    (__GNUC__ < 7 || \
-     (__GNUC__ == 7 && (__GNUC_MINOR__ < 3 || \
-                       (__GNUC_MINOR__ == 3 && __GNUC_PATCHLEVEL__ < 1))))
-    /*
-     * Use the fact that, if called from Non-Secure, the LSB of the return
-     * address is set to 0.
-     */
-    return !(
-          (uintptr_t)__builtin_extract_return_addr(__builtin_return_address(0U))
-          & 0x1);
-#else
-    /*
-     * Convert the result of cmse_nonsecure_caller from an int to a bool
-     * to prevent using an int in the tfm_sfn_req_s structure.
-     */
-    return (cmse_nonsecure_caller() != 0) ? true : false;
-#endif /* Check for GCC compiler version smaller than 7.3.1 */
-}
-#endif
+            int32_t* args);
 
 #endif /* __TFM_SECURE_API_H__ */

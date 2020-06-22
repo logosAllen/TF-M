@@ -85,8 +85,26 @@ int32_t tfm_nspm_get_current_client_id(void)
 __tfm_nspm_secure_gateway_attributes__
 uint32_t TZ_InitContextSystem_S(void)
 {
+#if defined(CONFIG_TFM_ENABLE_CTX_MGMT) && defined(TFM_NS_CLIENT_IDENTIFICATION)
+    __ASM volatile("push    {r1, lr}              \n"
+                   "bl      init_context_system_s \n"
+                   "pop     {r1, r2}              \n"
+                   "movs    r3, r0                \n"
+                   "mov     r12, r0               \n"
+                   "msr     APSR_nzcvq, r0        \n"
+                   "bxns    r2                    \n");
+#else /* defined(CONFIG_TFM_ENABLE_CTX_MGMT) &&
+         defined(TFM_NS_CLIENT_IDENTIFICATION) */
+    __ASM volatile("mov     r0, #1                \n"
+                   "bxns    lr                    \n");
+#endif /* defined(CONFIG_TFM_ENABLE_CTX_MGMT) &&
+          defined(TFM_NS_CLIENT_IDENTIFICATION) */
+}
+
 #ifdef CONFIG_TFM_ENABLE_CTX_MGMT
 #ifdef TFM_NS_CLIENT_IDENTIFICATION
+uint32_t init_context_system_s(void)
+{
     int32_t i;
 
     if (__get_active_exc_num() == EXC_NUM_THREAD_MODE) {
@@ -102,12 +120,12 @@ uint32_t TZ_InitContextSystem_S(void)
 
     /* Terminate list */
     NsClientIdList[i - 1].next_free_index = INVALID_NS_CLIENT_IDX;
-#endif /* TFM_NS_CLIENT_IDENTIFICATION */
-#endif /* CONFIG_TFM_ENABLE_CTX_MGMT */
 
     /* Success */
     return 1U;
 }
+#endif /* TFM_NS_CLIENT_IDENTIFICATION */
+#endif /* CONFIG_TFM_ENABLE_CTX_MGMT */
 
 /// Allocate context memory for calling secure software modules in TrustZone
 /// \param[in]  module   identifies software modules called from non-secure mode
@@ -115,13 +133,31 @@ uint32_t TZ_InitContextSystem_S(void)
 /// \return value 0    no memory available or internal error
 /* This veneer is TF-M internal, not a secure service */
 __tfm_nspm_secure_gateway_attributes__
-TZ_MemoryId_t TZ_AllocModuleContext_S (TZ_ModuleId_t module)
+TZ_MemoryId_t TZ_AllocModuleContext_S(TZ_ModuleId_t module)
+{
+#if defined(CONFIG_TFM_ENABLE_CTX_MGMT) && defined(TFM_NS_CLIENT_IDENTIFICATION)
+    __ASM volatile("push    {r1, lr}               \n"
+                   "bl      alloc_module_context_s \n"
+                   "pop     {r1, r2}               \n"
+                   "movs    r3, r0                 \n"
+                   "mov     r12, r0                \n"
+                   "msr     APSR_nzcvq, r0         \n"
+                   "bxns    r2                     \n");
+#else /* defined(CONFIG_TFM_ENABLE_CTX_MGMT) &&
+         defined(TFM_NS_CLIENT_IDENTIFICATION) */
+    __ASM volatile("mov     r0, #1                 \n"
+                   "bxns    lr                     \n");
+#endif /* defined(CONFIG_TFM_ENABLE_CTX_MGMT) &&
+          defined(TFM_NS_CLIENT_IDENTIFICATION) */
+}
+
+#ifdef CONFIG_TFM_ENABLE_CTX_MGMT
+#ifdef TFM_NS_CLIENT_IDENTIFICATION
+TZ_MemoryId_t alloc_module_context_s(TZ_ModuleId_t module)
 {
     TZ_MemoryId_t tz_id = 1;
     (void) module; /* Currently unused */
 
-#ifdef CONFIG_TFM_ENABLE_CTX_MGMT
-#ifdef TFM_NS_CLIENT_IDENTIFICATION
     if (__get_active_exc_num() == EXC_NUM_THREAD_MODE) {
         /* This veneer should only be called by NS RTOS in handler mode */
         return 0U;
@@ -136,11 +172,11 @@ TZ_MemoryId_t TZ_AllocModuleContext_S (TZ_ModuleId_t module)
     tz_id = (TZ_MemoryId_t)free_index + 1;
     NsClientIdList[free_index].ns_client_id = get_next_ns_client_id();
     free_index = NsClientIdList[free_index].next_free_index;
-#endif /* TFM_NS_CLIENT_IDENTIFICATION */
-#endif /* CONFIG_TFM_ENABLE_CTX_MGMT */
 
     return tz_id;
 }
+#endif /* TFM_NS_CLIENT_IDENTIFICATION */
+#endif /* CONFIG_TFM_ENABLE_CTX_MGMT */
 
 /// Free context memory that was previously allocated with \ref TZ_AllocModuleContext_S
 /// \param[in]  id  TrustZone memory slot identifier
@@ -149,8 +185,26 @@ TZ_MemoryId_t TZ_AllocModuleContext_S (TZ_ModuleId_t module)
 __tfm_nspm_secure_gateway_attributes__
 uint32_t TZ_FreeModuleContext_S (TZ_MemoryId_t id)
 {
+#if defined(CONFIG_TFM_ENABLE_CTX_MGMT) && defined(TFM_NS_CLIENT_IDENTIFICATION)
+    __ASM volatile("push    {r1, lr}              \n"
+                   "bl      free_module_context_s \n"
+                   "pop     {r1,r2}               \n"
+                   "movs    r3, r0                \n"
+                   "mov     r12, r0               \n"
+                   "msr     APSR_nzcvq, r0        \n"
+                   "bxns    r2                    \n");
+#else /* defined(CONFIG_TFM_ENABLE_CTX_MGMT) &&
+         defined(TFM_NS_CLIENT_IDENTIFICATION) */
+    __ASM volatile("mov     r0, #1                \n"
+                   "bxns    lr                    \n");
+#endif /* defined(CONFIG_TFM_ENABLE_CTX_MGMT) &&
+          defined(TFM_NS_CLIENT_IDENTIFICATION) */
+}
+
 #ifdef CONFIG_TFM_ENABLE_CTX_MGMT
 #ifdef TFM_NS_CLIENT_IDENTIFICATION
+uint32_t free_module_context_s (TZ_MemoryId_t id)
+{
     uint32_t index;
 
     if (__get_active_exc_num() == EXC_NUM_THREAD_MODE) {
@@ -177,15 +231,11 @@ uint32_t TZ_FreeModuleContext_S (TZ_MemoryId_t id)
     NsClientIdList[index].next_free_index = free_index;
 
     free_index = index;
-#else /* TFM_NS_CLIENT_IDENTIFICATION */
-    (void)id;
-#endif /* TFM_NS_CLIENT_IDENTIFICATION */
-#else /* CONFIG_TFM_ENABLE_CTX_MGMT */
-    (void)id;
-#endif /* CONFIG_TFM_ENABLE_CTX_MGMT */
 
     return 1U;    // Success
 }
+#endif /* TFM_NS_CLIENT_IDENTIFICATION */
+#endif /* CONFIG_TFM_ENABLE_CTX_MGMT */
 
 /// Load secure context (called on RTOS thread context switch)
 /// \param[in]  id  TrustZone memory slot identifier
@@ -194,8 +244,26 @@ uint32_t TZ_FreeModuleContext_S (TZ_MemoryId_t id)
 __tfm_nspm_secure_gateway_attributes__
 uint32_t TZ_LoadContext_S (TZ_MemoryId_t id)
 {
+#if defined(CONFIG_TFM_ENABLE_CTX_MGMT) && defined(TFM_NS_CLIENT_IDENTIFICATION)
+    __ASM volatile("push    {r1, lr}       \n"
+                   "bl      load_context_s \n"
+                   "pop     {r1, r2}       \n"
+                   "movs    r3, r0         \n"
+                   "mov     r12, r0        \n"
+                   "msr     APSR_nzcvq, r0 \n"
+                   "bxns    r2             \n");
+#else /* defined(CONFIG_TFM_ENABLE_CTX_MGMT) &&
+         defined(TFM_NS_CLIENT_IDENTIFICATION) */
+    __ASM volatile("mov     r0, #1         \n"
+                   "bxns    lr             \n");
+#endif /* defined(CONFIG_TFM_ENABLE_CTX_MGMT) &&
+          defined(TFM_NS_CLIENT_IDENTIFICATION) */
+}
+
 #ifdef CONFIG_TFM_ENABLE_CTX_MGMT
 #ifdef TFM_NS_CLIENT_IDENTIFICATION
+uint32_t load_context_s (TZ_MemoryId_t id)
+{
     uint32_t index;
 
     if (__get_active_exc_num() == EXC_NUM_THREAD_MODE) {
@@ -216,15 +284,11 @@ uint32_t TZ_LoadContext_S (TZ_MemoryId_t id)
     }
 
     active_ns_client_idx = index;
-#else /* TFM_NS_CLIENT_IDENTIFICATION */
-    (void)id;
-#endif /* TFM_NS_CLIENT_IDENTIFICATION */
-#else /* CONFIG_TFM_ENABLE_CTX_MGMT */
-    (void)id;
-#endif /* CONFIG_TFM_ENABLE_CTX_MGMT */
 
     return 1U;    // Success
 }
+#endif /* TFM_NS_CLIENT_IDENTIFICATION */
+#endif /* CONFIG_TFM_ENABLE_CTX_MGMT */
 
 /// Store secure context (called on RTOS thread context switch)
 /// \param[in]  id  TrustZone memory slot identifier
@@ -233,8 +297,26 @@ uint32_t TZ_LoadContext_S (TZ_MemoryId_t id)
 __tfm_nspm_secure_gateway_attributes__
 uint32_t TZ_StoreContext_S (TZ_MemoryId_t id)
 {
+#if defined(CONFIG_TFM_ENABLE_CTX_MGMT) && defined(TFM_NS_CLIENT_IDENTIFICATION)
+    __ASM volatile("push    {r1, lr}        \n"
+                   "bl      store_context_s \n"
+                   "pop     {r1, r2}        \n"
+                   "movs    r3, r0          \n"
+                   "mov     r12, r0         \n"
+                   "msr     APSR_nzcvq, r0  \n"
+                   "bxns    r2              \n");
+#else /* defined(CONFIG_TFM_ENABLE_CTX_MGMT) &&
+         defined(TFM_NS_CLIENT_IDENTIFICATION) */
+    __ASM volatile("mov     r0, #1          \n"
+                   "bxns    lr              \n");
+#endif /* defined(CONFIG_TFM_ENABLE_CTX_MGMT) &&
+          defined(TFM_NS_CLIENT_IDENTIFICATION) */
+}
+
 #ifdef CONFIG_TFM_ENABLE_CTX_MGMT
 #ifdef TFM_NS_CLIENT_IDENTIFICATION
+uint32_t store_context_s (TZ_MemoryId_t id)
+{
     uint32_t index;
 
     if (__get_active_exc_num() == EXC_NUM_THREAD_MODE) {
@@ -260,19 +342,26 @@ uint32_t TZ_StoreContext_S (TZ_MemoryId_t id)
     }
 
     active_ns_client_idx = DEFAULT_NS_CLIENT_IDX;
-#else /* TFM_NS_CLIENT_IDENTIFICATION */
-    (void)id;
-#endif /* TFM_NS_CLIENT_IDENTIFICATION */
-#else /* CONFIG_TFM_ENABLE_CTX_MGMT */
-    (void)id;
-#endif /* CONFIG_TFM_ENABLE_CTX_MGMT */
 
     return 1U;    // Success
 }
+#endif /* TFM_NS_CLIENT_IDENTIFICATION */
+#endif /* CONFIG_TFM_ENABLE_CTX_MGMT */
 
 #ifdef TFM_NS_CLIENT_IDENTIFICATION
 __tfm_nspm_secure_gateway_attributes__
 enum tfm_status_e tfm_register_client_id (int32_t ns_client_id)
+{
+    __ASM volatile("push    {r1, lr}                        \n"
+                   "bl      tfm_register_client_id_internal \n"
+                   "pop     {r1, r2}                        \n"
+                   "movs    r3, r0                          \n"
+                   "mov     r12, r0                         \n"
+                   "msr     APSR_nzcvq, r0                  \n"
+                   "bxns    r2                              \n");
+}
+
+enum tfm_status_e tfm_register_client_id_internal (int32_t ns_client_id)
 {
     int current_client_id;
 

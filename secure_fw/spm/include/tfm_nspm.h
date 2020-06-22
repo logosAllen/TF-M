@@ -31,10 +31,10 @@
  * being renamed and cloned
  */
 #define __tfm_nspm_secure_gateway_attributes__ \
-        __attribute__((cmse_nonsecure_entry, noclone))
+        __attribute__((cmse_nonsecure_entry, naked, noclone))
 #else
 #define __tfm_nspm_secure_gateway_attributes__ \
-        __attribute__((cmse_nonsecure_entry))
+        __attribute__((cmse_nonsecure_entry, naked))
 #endif /* !__ARMCC_VERSION */
 #endif /* __GNUC__ && !TFM_MULTI_CORE_TOPOLOGY */
 

@@ -10,6 +10,12 @@
 #include "tfm_secure_api.h"
 #include "spm_partition_defs.h"
 
+#if defined(__ICCARM__)
+#define SYNTAX_UNIFIED
+#else /* defined(__ICCARM__) */
+#define SYNTAX_UNIFIED ".syntax unified \n"
+#endif /* defined(__ICCARM__) */
+
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
 /******** TFM_SP_PS ********/
 psa_status_t tfm_ps_set_req(psa_invec *, size_t, psa_outvec *, size_t);
@@ -168,20 +174,77 @@ psa_status_t tfm_secure_client_2_call(psa_invec *, size_t, psa_outvec *, size_t)
 #endif /* TFM_MULTI_CORE_TEST */
 
 
-#define TFM_VENEER_FUNCTION(partition_name, sfn_name) \
-    __tfm_secure_gateway_attributes__ \
-    psa_status_t tfm_##sfn_name##_veneer(psa_invec *in_vec, \
-                                         size_t in_len, \
-                                         psa_outvec *out_vec, \
-                                         size_t out_len) \
-    { \
-        bool is_ns = tfm_core_is_ns_client(); \
-      \
-        TFM_CORE_IOVEC_SFN_REQUEST(partition_name, \
-                                   is_ns, \
-                                   (void *) sfn_name, \
-                                   in_vec, in_len, out_vec, out_len); \
+#if defined(__ARM_ARCH_8_1M_MAIN__) || defined(__ARM_ARCH_8M_MAIN__)
+
+#define TFM_VENEER_FUNCTION(partition_name, sfn_name)                        \
+    __tfm_secure_gateway_attributes__                                        \
+    psa_status_t tfm_##sfn_name##_veneer(psa_invec *in_vec,                  \
+                                         size_t in_len,                      \
+                                         psa_outvec *out_vec,                \
+                                         size_t out_len)                     \
+    {                                                                        \
+    __ASM volatile(                                                          \
+        /* Store the parameters on the stack the buffer */                   \
+        /* The address will be passed to tfm_core_partition_request */       \
+        "push    {r0, r1, r2, r3, r4, lr}   \n"                              \
+        /* 1st parameter: partition ID */                                    \
+        "mov     r0, %0                     \n"                              \
+        /* 2nd parameter: is_ns */                                           \
+        "movs    r1, #1                     \n"                              \
+        "mov     r2, lr                     \n"                              \
+        "bics    r1, r1, r2                 \n"                              \
+        /* 3rd parameter: Secure function name */                            \
+        "ldr     r2, =" #sfn_name "         \n"                              \
+        /* 3rd parameter: address to the iovecs */                           \
+        "mov     r3, sp                     \n"                              \
+        "bl      tfm_core_partition_request \n"                              \
+        /* popping registers in bad order, but it is not a problem*/         \
+        "pop     {r1, r2, r3}               \n"                              \
+        "pop     {r1, r2, r3}               \n"                              \
+        /* r0 contains return value, r1, r2, r3 are 'cleared' by the pop. */ \
+        /* LR is popped to R3. */                                            \
+        /* Clearing r12 */                                                   \
+        "mov     r12, r0                    \n"                              \
+        /* Flags r12 */                                                      \
+        "MSR     APSR_nzcvq, r0             \n"                              \
+        "bxns    r3                         \n"                              \
+        /* return */                                                         \
+        : : "i" (partition_name));                                           \
     }
+#else /* defined(__ARM_ARCH_8_1M_MAIN__) || defined(__ARM_ARCH_8M_MAIN__) */
+
+#define TFM_VENEER_FUNCTION(partition_name, sfn_name)         \
+    __tfm_secure_gateway_attributes__                         \
+    psa_status_t tfm_##sfn_name##_veneer(psa_invec *in_vec,   \
+                                         size_t in_len,       \
+                                         psa_outvec *out_vec, \
+                                         size_t out_len)      \
+    {                                                         \
+    __ASM volatile(                                           \
+        SYNTAX_UNIFIED                                        \
+        /* For comments see the mainline version above */     \
+        "push {r0, r1, r2, r3, r4, lr}                \n"     \
+        "movw r0, %0                                  \n"     \
+        "movs     r1, #1                              \n"     \
+        "mov     r2, lr                               \n"     \
+        "bics   r1, r2                                \n"     \
+        "ldr r2, sfn_name" #partition_name #sfn_name "\n"     \
+        "mov r3, sp                                   \n"     \
+        "bl tfm_core_partition_request                \n"     \
+        "pop {r1, r2, r3}                             \n"     \
+        "pop {r1, r2, r3}                             \n"     \
+        "mov r12, r0                                  \n"     \
+        "MSR     APSR_nzcvq, r0                       \n"     \
+        "bxns r3                                      \n"     \
+        /* Align to 4 bytes boundary */                       \
+        ".align 2                                     \n"     \
+        "sfn_name" #partition_name #sfn_name ":       \n"     \
+        /* sfn address */                                     \
+        ".word " #sfn_name                           "\n"     \
+        : : "i" (partition_name));                            \
+    }
+
+#endif /* defined(__ARM_ARCH_8_1M_MAIN__) || defined(__ARM_ARCH_8M_MAIN__) */
 
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
 /******** TFM_SP_PS ********/

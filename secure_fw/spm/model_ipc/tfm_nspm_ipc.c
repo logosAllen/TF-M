@@ -32,7 +32,8 @@ int32_t tfm_nspm_get_current_client_id(void)
 __tfm_nspm_secure_gateway_attributes__
 uint32_t TZ_InitContextSystem_S(void)
 {
-    return 1U;
+    __ASM volatile("movs    r0, #1         \n"
+                   "bxns    lr             \n");
 }
 
 /// Allocate context memory for calling secure software modules in TrustZone
@@ -44,8 +45,8 @@ __tfm_nspm_secure_gateway_attributes__
 TZ_MemoryId_t TZ_AllocModuleContext_S (TZ_ModuleId_t module)
 {
     /* add attribute 'noinline' to avoid a build error. */
-    (void)module;
-    return 1U;
+    __ASM volatile("movs    r0, #1         \n"
+                   "bxns    lr             \n");
 }
 
 /// Free context memory that was previously allocated with \ref TZ_AllocModuleContext_S
@@ -55,8 +56,8 @@ TZ_MemoryId_t TZ_AllocModuleContext_S (TZ_ModuleId_t module)
 __tfm_nspm_secure_gateway_attributes__
 uint32_t TZ_FreeModuleContext_S (TZ_MemoryId_t id)
 {
-    (void)id;
-    return 1U;
+    __ASM volatile("movs    r0, #1         \n"
+                   "bxns    lr             \n");
 }
 
 /// Load secure context (called on RTOS thread context switch)
@@ -66,8 +67,8 @@ uint32_t TZ_FreeModuleContext_S (TZ_MemoryId_t id)
 __tfm_nspm_secure_gateway_attributes__
 uint32_t TZ_LoadContext_S (TZ_MemoryId_t id)
 {
-    (void)id;
-    return 1U;
+    __ASM volatile("movs    r0, #1         \n"
+                   "bxns    lr             \n");
 }
 
 /// Store secure context (called on RTOS thread context switch)
@@ -77,8 +78,8 @@ uint32_t TZ_LoadContext_S (TZ_MemoryId_t id)
 __tfm_nspm_secure_gateway_attributes__
 uint32_t TZ_StoreContext_S (TZ_MemoryId_t id)
 {
-    (void)id;
-    return 1U;
+    __ASM volatile("movs    r0, #1         \n"
+                   "bxns    lr             \n");
 }
 
 /*
