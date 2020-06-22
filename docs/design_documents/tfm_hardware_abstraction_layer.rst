@@ -2260,6 +2260,143 @@ Privileged execution.
 - Keys must be provided in raw format, just binary data without any encoding
   (DER, COSE).
 
+Attestation
+===========
+Functions
+---------
+tfm_hal_get_verification_service()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t tfm_hal_get_verification_service(char *buf,
+                                                    size_t buf_size,
+                                                    size_t *size)
+
+**Description**
+
+Retrieves the verification service indicator for initial attestation.
+
+**Parameter**
+
+- ``buf``- Buffer to store the verification service string.
+- ``buf_szie`` - Size of the buffer in bytes.
+- ``size`` - Length of the string, without the termination zero byte.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - Invalid input parameter.
+- ``TFM_HAL_ERROR_BUFFER_TOO_SMALL`` - Input buffer is too small.
+- ``TFM_HAL_ERROR_GENERIC_ERROR`` - An unspecified error occurred (none of the
+  other standard error codes are applicable).
+
+**Usage**
+
+This function is used by relying party to locate a validation service for the
+token. It can be a text string that can be used to locate the service or can be
+a URL specifying the address of the service.
+
+**Condition Required**
+
+Privileged execution.
+
+**Note**
+
+None.
+
+tfm_hal_get_profile_definition()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t tfm_hal_get_profile_definition(char *buf,
+                                                  size_t buf_size,
+                                                  size_t *size)
+
+**Description**
+
+Retrieves the name of the profile definition document for initial attestation.
+
+**Parameter**
+
+- ``buf``- Buffer to store the verification service string.
+- ``buf_szie`` - Size of the buffer in bytes.
+- ``size`` - Length of the string, without the termination zero byte.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - Invalid input parameter.
+- ``TFM_HAL_ERROR_BUFFER_TOO_SMALL`` - Input buffer is too small.
+- ``TFM_HAL_ERROR_GENERIC_ERROR`` - An unspecified error occurred (none of the
+  other standard error codes are applicable).
+
+**Usage**
+
+There is a document describes the 'profile' of the initial attestation token,
+being a full description of the claims, their usage, verification, and token
+signing. This function is used to retrieve the name of this document.
+
+**Condition Required**
+
+Privileged execution.
+
+**Note**
+
+None.
+
+Lifecycle
+=========
+This lifecycle HAL API is only used by the `psa_rot_lifecycle_state()` defined
+in the :term:`PSA-FF-M`, but not the whole device lifecycle management defined
+in the :term:`TBSA-M`.
+
+Macros
+------
+For the detail macro defines, please refer to :term:`PSA-FF-M`.
+
+Functions
+---------
+
+tfm_hal_get_lifecycle_state()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  uint32_t tfm_hal_get_lifecycle_state(void)
+
+**Description**
+
+Retrieves the current security lifecycle state of device.
+
+**Parameter**
+
+- ``void`` - None.
+
+**Return Values**
+
+- The current security lifecycle state. The PSA state and implementation state
+  are encoded as follows:
+
+  - bits[15:8] — PSA lifecycle state.
+  - bits[7:0] — Implementation state.
+
+**Usage**
+
+This function is used to determine the current lifecycle state of the device.
+
+**Condition Required**
+
+Privileged execution.
+
+**Note**
+
+None.
+
 *********
 Reference
 *********
