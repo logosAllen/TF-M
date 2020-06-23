@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aafdbe7f_f7bf4f50",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-06-23T18:36:59Z",
+      "side": 1,
+      "message": "Pleas add space after \"erased\": \u0027...erased \u0027\nOtherwise there will be no space between \"erased\" and the next word (\"flash\").\n(add everywhere else, where necessary)",
+      "range": {
+        "startLine": 28,
+        "startChar": 69,
+        "endLine": 28,
+        "endChar": 75
+      },
+      "revId": "b7807991b81526448f0be62aeef2524be8822148",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4b05841_fbfe0c06",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-06-23T18:36:59Z",
+      "side": 1,
+      "message": "Please add space.",
+      "range": {
+        "startLine": 33,
+        "startChar": 76,
+        "endLine": 33,
+        "endChar": 77
+      },
+      "revId": "b7807991b81526448f0be62aeef2524be8822148",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceb43a43_dcffd613",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-06-23T18:36:59Z",
+      "side": 1,
+      "message": "Please add space.",
+      "range": {
+        "startLine": 46,
+        "startChar": 75,
+        "endLine": 46,
+        "endChar": 76
+      },
+      "revId": "b7807991b81526448f0be62aeef2524be8822148",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd826e44_41887bfe",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-06-23T18:36:59Z",
+      "side": 1,
+      "message": "Please add space.",
+      "range": {
+        "startLine": 55,
+        "startChar": 76,
+        "endLine": 55,
+        "endChar": 77
+      },
+      "revId": "b7807991b81526448f0be62aeef2524be8822148",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
