@@ -2,6 +2,121 @@
   "comments": [
     {
       "key": {
+        "uuid": "40ed5396_fefd12bf",
+        "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-06-23T09:35:51Z",
+      "side": 1,
+      "message": "The LOG_MSG should only be used for Secure Partition, and same for tfm_log_printf().",
+      "range": {
+        "startLine": 27,
+        "startChar": 38,
+        "endLine": 27,
+        "endChar": 45
+      },
+      "revId": "bf18fdd761e2cae996c2b7fa0482caa32b95f8e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b287a590_5458de9f",
+        "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-06-23T09:35:51Z",
+      "side": 1,
+      "message": "Remove it, duplicate.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 78
+      },
+      "revId": "bf18fdd761e2cae996c2b7fa0482caa32b95f8e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c947f355_41276ead",
+        "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-06-23T09:35:51Z",
+      "side": 1,
+      "message": "Please make the structure more clearer.\n\nI think you can struct is as this:\n- Level Control\n- Log Format\n- API Definition\n- HAL API",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 18
+      },
+      "revId": "bf18fdd761e2cae996c2b7fa0482caa32b95f8e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c0d0e5a_9d71da7f",
+        "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-06-23T09:35:51Z",
+      "side": 1,
+      "message": "Create a dedicated chapter for level control, I think you can name it as \"Level Control\".",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 10
+      },
+      "revId": "bf18fdd761e2cae996c2b7fa0482caa32b95f8e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8055f7d9_4e95a30a",
+        "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-06-23T09:35:51Z",
+      "side": 1,
+      "message": "Also, create a dedicated chapter for it and you can name as \"Log Type\"",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 36
+      },
+      "revId": "bf18fdd761e2cae996c2b7fa0482caa32b95f8e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "51b795fa_04a7ddc1",
         "filename": "docs/design_documents/tfm_logging_system_recommendation.rst",
         "patchSetId": 2
