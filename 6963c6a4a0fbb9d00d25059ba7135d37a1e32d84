@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dafd1775_70093ca4",
+        "filename": "platform/include/tfm_its_hal.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-23T06:55:40Z",
+      "side": 1,
+      "message": "uintptr_t?",
+      "range": {
+        "startLine": 24,
+        "startChar": 29,
+        "endLine": 24,
+        "endChar": 38
+      },
+      "revId": "6963c6a4a0fbb9d00d25059ba7135d37a1e32d84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4432ba0_ee8e4b75",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-23T06:55:40Z",
+      "side": 1,
+      "message": "Can it be more flexible if returning error code to let upper layer ITS logic to decide the error handling?\nFor example, even if an error occurs when completing this flash area, ITS may drop this area and continue with other areas.",
+      "range": {
+        "startLine": 71,
+        "startChar": 15,
+        "endLine": 72,
+        "endChar": 56
+      },
+      "revId": "6963c6a4a0fbb9d00d25059ba7135d37a1e32d84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17ff6e4d_02cbeda0",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash_info_external.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-23T06:55:40Z",
+      "side": 1,
+      "message": "Alignment.\nOr just move it to line 131?",
+      "range": {
+        "startLine": 132,
+        "startChar": 27,
+        "endLine": 132,
+        "endChar": 28
+      },
+      "revId": "6963c6a4a0fbb9d00d25059ba7135d37a1e32d84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56c5007c_f7977c08",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash_info_external.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-23T06:55:40Z",
+      "side": 1,
+      "message": "Similar suggestion: can we return the error code and let PS init process to decide the error handling?",
+      "range": {
+        "startLine": 137,
+        "startChar": 4,
+        "endLine": 137,
+        "endChar": 60
+      },
+      "revId": "6963c6a4a0fbb9d00d25059ba7135d37a1e32d84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e5f5948_a65673b3",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash_info_external.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-23T06:55:40Z",
+      "side": 1,
+      "message": "Can we divide this info structure into two parts: a const part and a dynamic part?\nThe dynamic part collects the runtime flash configuration.",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 6
+      },
+      "revId": "6963c6a4a0fbb9d00d25059ba7135d37a1e32d84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9f942de_cfa7febd",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash_info_internal.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-23T06:55:40Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 60
+      },
+      "revId": "6963c6a4a0fbb9d00d25059ba7135d37a1e32d84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06dd86b7_34d8178f",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-06-23T06:55:40Z",
+      "side": 1,
+      "message": "Shall we put a memory check interface here? The plain requirements in tfm_its_hal_flash_block() comment may not be strong enough.",
+      "revId": "6963c6a4a0fbb9d00d25059ba7135d37a1e32d84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
