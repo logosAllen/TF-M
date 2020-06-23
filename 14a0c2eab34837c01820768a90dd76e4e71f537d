@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "139497a8_1137e998",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-06-23T14:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b9cf67f_7b68e7b2",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "14a0c2eab34837c01820768a90dd76e4e71f537d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f616e764_02636ace",
         "filename": "bl2/ext/mcuboot/scripts/wrapper.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-06-23T10:18:30Z",
       "side": 1,
       "message": "This is not true, please fix it (also incorrect in the original imgtool description...).\nIt pads the header with the \u0027erased value\u0027, not necessarily with zeros (the default is 0xFF - when it is not specified with the --erased-val option).",
+      "range": {
+        "startLine": 58,
+        "startChar": 20,
+        "endLine": 59,
+        "endChar": 25
+      },
+      "revId": "14a0c2eab34837c01820768a90dd76e4e71f537d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e833c2aa_b153c769",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-06-23T14:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f616e764_02636ace",
       "range": {
         "startLine": 58,
         "startChar": 20,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b6794496_2dd64c9c",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-06-23T14:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "825f6984_7bf74623",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 40
+      },
+      "revId": "14a0c2eab34837c01820768a90dd76e4e71f537d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "db5f6ab2_0b5dc107",
         "filename": "bl2/ext/mcuboot/scripts/wrapper.py",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2020-06-23T10:22:45Z",
       "side": 1,
       "message": "Remove.",
+      "range": {
+        "startLine": 82,
+        "startChar": 30,
+        "endLine": 82,
+        "endChar": 37
+      },
+      "revId": "14a0c2eab34837c01820768a90dd76e4e71f537d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55b1201d_812bcc30",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-06-23T14:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db5f6ab2_0b5dc107",
       "range": {
         "startLine": 82,
         "startChar": 30,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "dd0f31da_6b201561",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-06-23T14:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12d0ea83_0848a8eb",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 13
+      },
+      "revId": "14a0c2eab34837c01820768a90dd76e4e71f537d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd9b245e_c3a742c5",
         "filename": "bl2/ext/mcuboot/scripts/wrapper.py",
         "patchSetId": 1
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "1216efb8_066e2a38",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-06-23T14:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd9b245e_c3a742c5",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 59
+      },
+      "revId": "14a0c2eab34837c01820768a90dd76e4e71f537d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "96e5e783_32ae74a4",
         "filename": "bl2/ext/mcuboot/scripts/wrapper.py",
         "patchSetId": 1
@@ -151,6 +295,30 @@
       "writtenOn": "2020-06-23T10:22:45Z",
       "side": 1,
       "message": "Please remove.",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 26
+      },
+      "revId": "14a0c2eab34837c01820768a90dd76e4e71f537d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c92cfd82_c0695402",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-06-23T14:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96e5e783_32ae74a4",
       "range": {
         "startLine": 116,
         "startChar": 0,
