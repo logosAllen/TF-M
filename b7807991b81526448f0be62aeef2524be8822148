@@ -71,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "f6629a43_b1927161",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-06-23T18:56:44Z",
+      "side": 1,
+      "message": "Please update. (--pad-size is not an option of this script, it is coming from the flash layout file)",
+      "range": {
+        "startLine": 51,
+        "startChar": 20,
+        "endLine": 51,
+        "endChar": 71
+      },
+      "revId": "b7807991b81526448f0be62aeef2524be8822148",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dd826e44_41887bfe",
         "filename": "bl2/ext/mcuboot/scripts/wrapper.py",
         "patchSetId": 2
