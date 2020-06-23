@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "e9f01ca8_e60e1865",
+        "filename": "docs/contributing/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-06-23T21:43:38Z",
+      "side": 1,
+      "message": "3 months is a short timescale for a release for TF-M given the amount of time invested to make a release and 6 months could be a big gap. Hence 4 months was chosen as the compromise timescale.",
+      "parentUuid": "995312af_07cc3d74",
+      "range": {
+        "startLine": 7,
+        "startChar": 48,
+        "endLine": 7,
+        "endChar": 62
+      },
+      "revId": "cd42d6491d6433d6b1b296d74d27eb57ddc1070b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d19c03ea_28fbe5d5",
         "filename": "docs/contributing/release_process.rst",
         "patchSetId": 1
@@ -94,6 +118,54 @@
     },
     {
       "key": {
+        "uuid": "50111e22_cedc6d32",
+        "filename": "docs/contributing/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-06-23T21:43:38Z",
+      "side": 1,
+      "message": "It does says \"upto 3 weeks\". So this implies that the release can be made earlier if possible,",
+      "parentUuid": "d19c03ea_28fbe5d5",
+      "range": {
+        "startLine": 9,
+        "startChar": 23,
+        "endLine": 9,
+        "endChar": 36
+      },
+      "revId": "cd42d6491d6433d6b1b296d74d27eb57ddc1070b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "437e8145_c15bf903",
+        "filename": "docs/contributing/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-06-23T21:43:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96cc6d32_37b20872",
+      "range": {
+        "startLine": 9,
+        "startChar": 80,
+        "endLine": 9,
+        "endChar": 82
+      },
+      "revId": "cd42d6491d6433d6b1b296d74d27eb57ddc1070b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0e481e9_41bc1abf",
         "filename": "docs/contributing/release_process.rst",
         "patchSetId": 1
@@ -105,6 +177,30 @@
       "writtenOn": "2020-06-19T02:11:50Z",
       "side": 1,
       "message": "It is reasonable to have multiple RCs during test. Will RCs also be tagged?",
+      "range": {
+        "startLine": 14,
+        "startChar": 58,
+        "endLine": 14,
+        "endChar": 59
+      },
+      "revId": "cd42d6491d6433d6b1b296d74d27eb57ddc1070b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f254a56f_196a84ba",
+        "filename": "docs/contributing/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-06-23T21:43:38Z",
+      "side": 1,
+      "message": "Yes, we expect to tag RCs",
+      "parentUuid": "b0e481e9_41bc1abf",
       "range": {
         "startLine": 14,
         "startChar": 58,
@@ -134,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "dfe7ab5a_80d034dd",
+        "filename": "docs/contributing/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-06-23T21:43:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7ea2f6e_35314976",
+      "revId": "cd42d6491d6433d6b1b296d74d27eb57ddc1070b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a4c976f_e66f5be4",
         "filename": "docs/contributing/release_process.rst",
         "patchSetId": 1
@@ -145,6 +259,30 @@
       "writtenOn": "2020-06-19T02:34:54Z",
       "side": 1,
       "message": "Hi Soby,\nJust curious about the copyright.\nI see in other files, the copyright is \"Copyright (c) 2020, Arm Limited. All rights reserved.\" So do we change the copyright declaration? or this one is also acceptable?",
+      "range": {
+        "startLine": 27,
+        "startChar": 33,
+        "endLine": 27,
+        "endChar": 49
+      },
+      "revId": "cd42d6491d6433d6b1b296d74d27eb57ddc1070b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46c7de06_4e0c41c6",
+        "filename": "docs/contributing/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-06-23T21:43:38Z",
+      "side": 1,
+      "message": "Changed it.",
+      "parentUuid": "1a4c976f_e66f5be4",
       "range": {
         "startLine": 27,
         "startChar": 33,
