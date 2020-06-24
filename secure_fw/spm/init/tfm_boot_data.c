@@ -132,6 +132,17 @@ void tfm_core_validate_boot_data(void)
 #endif /* BOOT_DATA_AVAILABLE */
 }
 
+__attribute__((naked))
+int32_t tfm_core_get_boot_data(uint8_t major_type,
+                               struct tfm_boot_data *boot_status,
+                               uint32_t len)
+{
+    __ASM volatile(
+        "SVC    %0\n"
+        "BX     lr\n"
+        : : "I" (TFM_SVC_GET_BOOT_DATA));
+}
+
 void tfm_core_get_boot_data_handler(uint32_t args[])
 {
     uint8_t  tlv_major = (uint8_t)args[0];
