@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b7ea615_3ebc793b",
+        "filename": "cmake/Common/FilterSharedSymbols.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-06-24T15:12:26Z",
+      "side": 1,
+      "message": "I think you need to make a string of _SYMBOL_TEMPLATE for this SUBSTRING operation to do what I assume is intended.",
+      "revId": "e50d7b0f42b28974887d2979f3c850263b13e847",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
