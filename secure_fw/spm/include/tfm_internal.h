@@ -9,6 +9,7 @@
 #define __TFM_INTERNAL_H__
 
 #include "tfm_arch.h"
+#include "tfm_boot_status.h"
 
 #ifndef TFM_PSA_API
 /*
@@ -33,6 +34,10 @@ void jump_to_ns_code(void);
  */
 void tfm_core_handler_mode(void);
 #endif /* !defined(TFM_PSA_API) */
+
+int32_t tfm_core_get_boot_data(uint8_t major_type,
+                               struct tfm_boot_data *boot_data,
+                               uint32_t len);
 
 /**
  * \brief Retrieve secure partition related data from shared memory area, which
