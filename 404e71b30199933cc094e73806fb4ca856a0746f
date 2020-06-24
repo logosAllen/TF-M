@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "974c5665_368fde56",
+        "filename": "platform/ext/target/cypress/psoc64/smpu_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2020-06-24T19:02:54Z",
+      "side": 1,
+      "message": "You\u0027re commenting on the older version of the file, please take a look at the latest 😊",
+      "parentUuid": "276145b2_29ef64fb",
+      "range": {
+        "startLine": 243,
+        "startChar": 67,
+        "endLine": 243,
+        "endChar": 82
+      },
+      "revId": "404e71b30199933cc094e73806fb4ca856a0746f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1314022d_c11b2b0c",
         "filename": "platform/ext/target/cypress/psoc64/smpu_config.h",
         "patchSetId": 4
@@ -250,6 +274,30 @@
       "side": 1,
       "message": "I wonder if we should also check between S_RAM_CODE_SIZE and SMPU9_REGIONSIZE.\n1. Some space may be wasted. Assumed I increase S_RAM_CODE_SIZE to 8KB without updating SMPU9_REGIONSIZE, all the checks will still pass but 6KB will be wasted.\n2.  Assumed it is required to increase S_RAM_CODE_SIZE to 8KB. But I forget to update SMPU9_REGIONSIZE. All the checks will pass but some code will be located in SMPU8 and become writable.",
       "parentUuid": "ff843eb3_7690c7fb",
+      "range": {
+        "startLine": 277,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 6
+      },
+      "revId": "404e71b30199933cc094e73806fb4ca856a0746f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf3a0c95_27bef0f4",
+        "filename": "platform/ext/target/cypress/psoc64/smpu_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2020-06-24T19:02:54Z",
+      "side": 1,
+      "message": "This check already exists, see the lines 268 to 270 (271-273 in the newer version of the file)",
+      "parentUuid": "5f3fb488_b42d15b2",
       "range": {
         "startLine": 277,
         "startChar": 0,
