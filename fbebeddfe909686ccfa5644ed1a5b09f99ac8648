@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42b1ddfe_d2fe3fb6",
+        "filename": "bl2/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-06-24T08:56:03Z",
+      "side": 1,
+      "message": "Is this correct? The proper path seems to be ${TFM_ROOT_DIR}/bl2/src/boot_record.c.\n\nIf so, why not move this line in the common list above instead?",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 46
+      },
+      "revId": "fbebeddfe909686ccfa5644ed1a5b09f99ac8648",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
