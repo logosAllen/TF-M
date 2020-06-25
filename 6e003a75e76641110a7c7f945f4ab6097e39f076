@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80789147_f5a80fee",
+        "filename": "cmake/Compiler/GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-06-25T08:40:25Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this turn arm-none-eabi-gcc.exe into arm-none-eabi, which is what we want, but then line 23 would just create `arm-none-eabi-gcc` which would be missing the extension. I\u0027m not sure if it would work on windows without the extension, but I think saving the extension would be a better idea since it\u0027s more general.",
+      "range": {
+        "startLine": 20,
+        "startChar": 23,
+        "endLine": 20,
+        "endChar": 29
+      },
+      "revId": "6e003a75e76641110a7c7f945f4ab6097e39f076",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
