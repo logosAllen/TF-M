@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2017-2018, Arm Limited. All rights reserved.
+# Copyright (c) 2017-2020, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -17,6 +17,8 @@
 #                the compiler version.
 #  GNUARM_PREFIX (optional)- execute prefix for toolchain, allow for vendor
 #                toolchains, default to arm-none-eabi
+#  GNUARM_SUFFIX (optional)- execute suffix for toolchain, allow for vendor
+#                toolchains, default to ""/".exe" depending on host OS
 #
 #outputs:
 #  GNUARM_PATH   - will be set to the root directory of the compiler. Only set
@@ -33,7 +35,16 @@ Include(Common/Utils)
 if(NOT DEFINED GNUARM_PREFIX)
 	set(GNUARM_PREFIX "arm-none-eabi")
 endif()
-set(_GCC_BINARY_NAME "${GNUARM_PREFIX}-gcc")
+
+if(NOT DEFINED GNUARM_SUFFIX)
+	if (WIN32)
+		set(GNUARM_SUFFIX ".exe")
+	else()
+		set(GNUARM_SUFFIX "")
+	endif()
+endif()
+
+set(_GCC_BINARY_NAME "${GNUARM_PREFIX}-gcc${GNUARM_SUFFIX}")
 
 #Get the version of armgcc.
 #
