@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2017-2019, Arm Limited. All rights reserved.
+# Copyright (c) 2017-2020, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -15,14 +15,19 @@ get_filename_component(_CMAKE_CXX_TOOLCHAIN_LOCATION "${CMAKE_CXX_COMPILER}" PAT
 
 set(CMAKE_EXECUTABLE_SUFFIX ".axf")
 
-if(NOT DEFINED GNUARM_PREFIX)
+if(NOT DEFINED GNUARM_PREFIX OR NOT DEFINED GNUARM_SUFFIX)
 	get_filename_component(__c_bin ${CMAKE_C_COMPILER} NAME)
-	string(REPLACE "-gcc" "" GNUARM_PREFIX ${__c_bin})
+	if(NOT DEFINED GNUARM_PREFIX)
+		string(REGEX REPLACE "-gcc.*" "" GNUARM_PREFIX ${__c_bin})
+	endif()
+	if(NOT DEFINED GNUARM_SUFFIX)
+		string(REGEX REPLACE ".*-gcc" "" GNUARM_SUFFIX ${__c_bin})
+	endif()
 endif()
 
-find_program(CMAKE_GNUARM_LINKER  ${GNUARM_PREFIX}-gcc     HINTS "${_CMAKE_C_TOOLCHAIN_LOCATION}" "${_CMAKE_CXX_TOOLCHAIN_LOCATION}" )
-find_program(CMAKE_GNUARM_AR      ${GNUARM_PREFIX}-ar      HINTS "${_CMAKE_C_TOOLCHAIN_LOCATION}" "${_CMAKE_CXX_TOOLCHAIN_LOCATION}" )
-find_program(CMAKE_GNUARM_OBJCOPY ${GNUARM_PREFIX}-objcopy HINTS "${_CMAKE_C_TOOLCHAIN_LOCATION}" "${_CMAKE_CXX_TOOLCHAIN_LOCATION}" )
+find_program(CMAKE_GNUARM_LINKER  ${GNUARM_PREFIX}-gcc${GNUARM_SUFFIX}     HINTS "${_CMAKE_C_TOOLCHAIN_LOCATION}" "${_CMAKE_CXX_TOOLCHAIN_LOCATION}" )
+find_program(CMAKE_GNUARM_AR      ${GNUARM_PREFIX}-ar${GNUARM_SUFFIX}      HINTS "${_CMAKE_C_TOOLCHAIN_LOCATION}" "${_CMAKE_CXX_TOOLCHAIN_LOCATION}" )
+find_program(CMAKE_GNUARM_OBJCOPY ${GNUARM_PREFIX}-objcopy${GNUARM_SUFFIX} HINTS "${_CMAKE_C_TOOLCHAIN_LOCATION}" "${_CMAKE_CXX_TOOLCHAIN_LOCATION}" )
 
 set(CMAKE_LINKER "${CMAKE_GNUARM_LINKER}" CACHE FILEPATH "The GNUARM linker" FORCE)
 mark_as_advanced(CMAKE_GNUARM_LINKER)
