@@ -363,6 +363,30 @@
     },
     {
       "key": {
+        "uuid": "8001910e_5ed11049",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-06-28T09:13:52Z",
+      "side": 1,
+      "message": "So it is why we need platform to do that for it know the detail of the NS information.",
+      "parentUuid": "05e3b1b7_3e835130",
+      "range": {
+        "startLine": 742,
+        "startChar": 34,
+        "endLine": 744,
+        "endChar": 32
+      },
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "21f15332_90ecc2eb",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 4
@@ -374,6 +398,30 @@
       "writtenOn": "2020-06-09T05:09:56Z",
       "side": 1,
       "message": "The secure interrupts are described on the manifests for the SP. MPU and SAU are meant to provide isolation and these gernerate faults. Not clear what is meant here?",
+      "range": {
+        "startLine": 746,
+        "startChar": 3,
+        "endLine": 746,
+        "endChar": 32
+      },
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d325469_03f60c5a",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-06-28T09:13:52Z",
+      "side": 1,
+      "message": "Here, the interrupt is not the secure interrupt related to a Secure Partition. The SP\u0027s interrupt will be initialized with the SP initial. As description, the platform can configures for the NS interrupts in this step.",
+      "parentUuid": "21f15332_90ecc2eb",
       "range": {
         "startLine": 746,
         "startChar": 3,
@@ -403,6 +451,24 @@
     },
     {
       "key": {
+        "uuid": "23501c95_597d4adb",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-06-28T09:13:52Z",
+      "side": 1,
+      "message": "Yea, I think it is useful to use as build flag. We can think more about it.\nBut I think it is more flexible as current. For example, we can update core and platform as two different libraries which build at different time with different build flags, so the dynamic check can be used then.",
+      "parentUuid": "d7a5edbb_d24cceb3",
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1406a6ad_f6da1a33",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 4
@@ -414,6 +480,30 @@
       "writtenOn": "2020-06-10T12:19:27Z",
       "side": 1,
       "message": "one issue with such a free type API is that it is impossible to detect non implemented functions during build. The other issue is that these types are a difficult to support for compatibility if some types have to be removed or deprecated in future.\n\nSee the IOCTL numbers as described in linux calls to see the issues.\n\nWe need a strong argument to go this way.",
+      "range": {
+        "startLine": 830,
+        "startChar": 19,
+        "endLine": 830,
+        "endChar": 38
+      },
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f28f6b7_3afb2253",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-06-28T09:13:52Z",
+      "side": 1,
+      "message": "Thanks to point out it.\nThe reason to do this is that we want to use only one function to do the same thing (get memory information for some data regions). And we want to keep the function not too much.\nFor compatibility, I think we can keep the value of the \"type\" unchanged if we want to keep compatible with the old version. Just add new value or remove one from them.\nFor build detect, it is indeed a problem.\n\nDo you think if it is make sense to do like this?",
+      "parentUuid": "1406a6ad_f6da1a33",
       "range": {
         "startLine": 830,
         "startChar": 19,
@@ -443,6 +533,24 @@
     },
     {
       "key": {
+        "uuid": "b4bce350_ca734451",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-06-28T09:13:52Z",
+      "side": 1,
+      "message": "Yes, you are right, some data in this structure are come form manifest. The main point here is let the platform to provide all necessary memory for this structure so that the SPM does not need to provide such memory. We can use tools to convert the manifest data to the platform directly. Maybe the structure name is not correct, it should remove \"hal\" prefix from it.",
+      "parentUuid": "9726edac_279d03ab",
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4965cad1_6fee9a90",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 4
@@ -454,6 +562,30 @@
       "writtenOn": "2020-06-10T13:06:36Z",
       "side": 1,
       "message": "what\u0027s the return value if loading fails?",
+      "range": {
+        "startLine": 1075,
+        "startChar": 2,
+        "endLine": 1076,
+        "endChar": 69
+      },
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b76da8f4_9eccc5a9",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-06-28T09:13:52Z",
+      "side": 1,
+      "message": "Good question, I will update this function to return a status to indicate if it is success or fail.",
+      "parentUuid": "4965cad1_6fee9a90",
       "range": {
         "startLine": 1075,
         "startChar": 2,
@@ -483,6 +615,24 @@
     },
     {
       "key": {
+        "uuid": "92d01515_aa823d08",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-06-28T09:13:52Z",
+      "side": 1,
+      "message": "The isolation API should cover all the data region of a secure partition. The MPU should be covered by these isolation APIs, because of not every platform use the MPU to do isolation. So we create high level isolation API and let platform to implement the detail.\nThe SPM should also follow the memory rules, in current design, the SPM memory configuration is done in the platform init.",
+      "parentUuid": "f6024154_8c56f165",
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2eafc7ec_7144cc9d",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 4
@@ -503,6 +653,30 @@
       "revId": "723ce35269b505994b96061abe92ec91559212e1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7be69840_c73c2047",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 1354,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-06-28T09:13:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2eafc7ec_7144cc9d",
+      "range": {
+        "startLine": 1354,
+        "startChar": 0,
+        "endLine": 1354,
+        "endChar": 8
+      },
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -576,6 +750,30 @@
     },
     {
       "key": {
+        "uuid": "51c28155_299195fa",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 1390,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-06-28T09:13:52Z",
+      "side": 1,
+      "message": "Actually, it is reference to the LOG design. I think it should to replace to the printf() as current design. There is still some discussion in the LOG desgin, so it may be need to udpate.",
+      "parentUuid": "b1b7f07d_dd09ea76",
+      "range": {
+        "startLine": 1390,
+        "startChar": 10,
+        "endLine": 1390,
+        "endChar": 36
+      },
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ae119f8_c9c8491b",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 4
@@ -587,6 +785,30 @@
       "writtenOn": "2020-06-10T12:19:27Z",
       "side": 1,
       "message": "Since we dont intend to support any other intr controller, I think this can say this API is used to control NVIC configuration.",
+      "range": {
+        "startLine": 1460,
+        "startChar": 19,
+        "endLine": 1460,
+        "endChar": 33
+      },
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42dd5094_b4d008ab",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 1460,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-06-28T09:13:52Z",
+      "side": 1,
+      "message": "Yes, you are right.",
+      "parentUuid": "3ae119f8_c9c8491b",
       "range": {
         "startLine": 1460,
         "startChar": 19,
@@ -622,6 +844,30 @@
     },
     {
       "key": {
+        "uuid": "46753bc1_c33cbb60",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 1472,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-06-28T09:13:52Z",
+      "side": 1,
+      "message": "This function is called by the interrupt handler function. I am thinking to let the platform to decide what need to do in the ISR() function, because of they may need more things need to do.",
+      "parentUuid": "69825caa_a11591a7",
+      "range": {
+        "startLine": 1471,
+        "startChar": 0,
+        "endLine": 1472,
+        "endChar": 55
+      },
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8087e3fb_3c96f3c0",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 4
@@ -633,6 +879,30 @@
       "writtenOn": "2020-06-10T12:19:27Z",
       "side": 1,
       "message": "Too much data being passed into HAL for NVIC config\n\nIt only needs the following\n\n  struct tfm_hal_irq_data_t {\n      int32_t line;\n      psa_signal_t signal;\n      uint32_t priority;\n      bool secure_state;\n  };\n\nThe SPM then installs a generic top level SPM handler for the interrupt at the vector and then can resolve the tfm_hal_partition_t *sp and tfm_hal_interrupt_isr_t isr I think.\n\nthe HAL doesn\u0027t need to know more information than it needs to.",
+      "range": {
+        "startLine": 1481,
+        "startChar": 0,
+        "endLine": 1484,
+        "endChar": 4
+      },
+      "revId": "723ce35269b505994b96061abe92ec91559212e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0c34a14_87442f16",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 1484,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-06-28T09:13:52Z",
+      "side": 1,
+      "message": "The reason to put SP and ISR in this structure is:\n- SP, in ISR, we can use this SP directly and not need to find the SP by using partition_id. But maybe this can remove from this structure and we can get related SP info by using tools.\n- ISR(), as above say. We want the platform to decide what need to do. But it should be moved to tfm_irq_handler structure.\n\nSo, maybe your suggestion data should be enough, let me re-check it.",
+      "parentUuid": "8087e3fb_3c96f3c0",
       "range": {
         "startLine": 1481,
         "startChar": 0,
