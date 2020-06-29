@@ -285,6 +285,30 @@
     },
     {
       "key": {
+        "uuid": "a2fbcbc9_14519857",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-06-29T17:42:41Z",
+      "side": 1,
+      "message": "You can always specify the value for every enumeral to guarantee that they can\u0027t change (and to use a bit-based system).",
+      "parentUuid": "022d7f55_686aa5f8",
+      "range": {
+        "startLine": 517,
+        "startChar": 0,
+        "endLine": 517,
+        "endChar": 25
+      },
+      "revId": "0f0076a00d679549b36b4323f090b8b60bacbf9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "562c9543_fead86cb",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 5
@@ -687,6 +711,30 @@
     },
     {
       "key": {
+        "uuid": "d6d1f11f_1e2aa846",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-06-29T17:42:41Z",
+      "side": 1,
+      "message": "It\u0027s very difficult to understand exactly what is being proposed here :-(",
+      "parentUuid": "48ac3d85_831aa48d",
+      "range": {
+        "startLine": 602,
+        "startChar": 21,
+        "endLine": 602,
+        "endChar": 27
+      },
+      "revId": "0f0076a00d679549b36b4323f090b8b60bacbf9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "80a697f2_ca3ec479",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 5
@@ -1077,6 +1125,30 @@
       "side": 1,
       "message": "Actually, you are right:)\nIt is more like suggested operations for the platform. SPM will re-check the return values to prevent the platform does not do the necessary operation, so we call it measurement.\nBut, please note, not all measurements must be did in this function, only \"required\" are needed. And TF-M only check the \"required\" measurement.",
       "parentUuid": "5209be96_0bbca43e",
+      "range": {
+        "startLine": 681,
+        "startChar": 4,
+        "endLine": 681,
+        "endChar": 16
+      },
+      "revId": "0f0076a00d679549b36b4323f090b8b60bacbf9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b63054e6_7c6c3eab",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-06-29T17:42:41Z",
+      "side": 1,
+      "message": "\"operation\" may be a better word to use than \"measurement\", I think",
+      "parentUuid": "f4f99309_955992a3",
       "range": {
         "startLine": 681,
         "startChar": 4,
