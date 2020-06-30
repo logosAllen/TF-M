@@ -51,14 +51,21 @@ extern "C" {
  * \note This structure is programmed to flash, so it must be aligned to the
  *       maximum required flash program unit.
  */
-struct __attribute__((__aligned__(ITS_FLASH_MAX_ALIGNMENT)))
-its_metadata_block_header_t {
-    uint32_t scratch_dblock;    /*!< Physical block ID of the data
-                                 *   section's scratch block
-                                 */
-    uint8_t fs_version;         /*!< ITS system version */
+#define T \
+    uint32_t scratch_dblock;    /*!< Physical block ID of the data \
+                                 *   section's scratch block \
+                                 */ \
+    uint8_t fs_version;         /*!< ITS system version */ \
     uint8_t active_swap_count;  /*!< Physical block ID of the data */
+
+struct its_metadata_block_header_t {
+  T
+#if ((ITS_FLASH_MAX_ALIGNMENT) > 4)
+  uint8_t roundup[sizeof(struct __attribute__((__aligned__(ITS_FLASH_MAX_ALIGNMENT))) { T } ) -
+                  sizeof(struct { T })];
+#endif
 };
+#undef T
 
 /*!
  * \struct its_block_meta_t
@@ -68,16 +75,23 @@ its_metadata_block_header_t {
  * \note This structure is programmed to flash, so it must be aligned to the
  *       maximum required flash program unit.
  */
-struct __attribute__((__aligned__(ITS_FLASH_MAX_ALIGNMENT)))
-its_block_meta_t {
-    uint32_t phy_id;    /*!< Physical ID of this logical block */
-    size_t data_start;  /*!< Offset from the beginning of the block to the
-                         *   location where the data starts
+#define T \
+    uint32_t phy_id;    /*!< Physical ID of this logical block */ \
+    size_t data_start;  /*!< Offset from the beginning of the block to the \
+                         *   location where the data starts \
+                         */ \
+    size_t free_size;   /*!< Number of bytes free at end of block (set during \
+                         *   block compaction for gap reuse) \
                          */
-    size_t free_size;   /*!< Number of bytes free at end of block (set during
-                         *   block compaction for gap reuse)
-                         */
+
+struct its_block_meta_t {
+  T
+#if ((ITS_FLASH_MAX_ALIGNMENT) > 4)
+  uint8_t roundup[sizeof(struct __attribute__((__aligned__(ITS_FLASH_MAX_ALIGNMENT))) { T } ) -
+                  sizeof(struct { T })];
+#endif
 };
+#undef T
 
 /*!
  * \struct its_file_meta_t
@@ -87,19 +101,26 @@ its_block_meta_t {
  * \note This structure is programmed to flash, so it must be aligned to the
  *       maximum required flash program unit.
  */
-struct __attribute__((__aligned__(ITS_FLASH_MAX_ALIGNMENT)))
-its_file_meta_t {
-    uint32_t lblock;               /*!< Logical datablock where file is
-                                    *   stored
-                                    */
-    size_t data_idx;               /*!< Offset in the logical data block */
-    size_t cur_size;               /*!< Size in storage system for this #
-                                    *   fragment
-                                    */
-    size_t max_size;               /*!< Maximum size of this file */
-    uint32_t flags;                /*!< Flags set when the file was created */
+#define T \
+    uint32_t lblock;               /*!< Logical datablock where file is \
+                                    *   stored \
+                                    */ \
+    size_t data_idx;               /*!< Offset in the logical data block */ \
+    size_t cur_size;               /*!< Size in storage system for this # \
+                                    *   fragment \
+                                    */ \
+    size_t max_size;               /*!< Maximum size of this file */ \
+    uint32_t flags;                /*!< Flags set when the file was created */ \
     uint8_t id[ITS_FILE_ID_SIZE];  /*!< ID of this file */
+
+struct its_file_meta_t {
+  T
+#if ((ITS_FLASH_MAX_ALIGNMENT) > 4)
+  uint8_t roundup[sizeof(struct __attribute__((__aligned__(ITS_FLASH_MAX_ALIGNMENT))) { T } ) -
+                  sizeof(struct { T })];
+#endif
 };
+#undef T
 
 /**
  * \struct its_flash_fs_ctx_t
