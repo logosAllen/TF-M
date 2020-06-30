@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8de879e1_219dce8f",
+        "filename": "platform/ext/target/stm/stm32l5xx/stm32l5xx.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-06-30T10:57:38Z",
+      "side": 0,
+      "message": "Why removed? tfm_plat_get_rotpk_hash() should be called if MCUBOOT_HW_KEY\u003dON.",
+      "range": {
+        "startLine": 82,
+        "startChar": 63,
+        "endLine": 82,
+        "endChar": 78
+      },
+      "revId": "7903dfcc2bc27207fecf0fb945e9b51517c19502",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
