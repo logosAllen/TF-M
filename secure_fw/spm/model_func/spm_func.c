@@ -1030,7 +1030,7 @@ void tfm_spm_psa_eoi(uint32_t *svc_args)
  * returned.
  */
 static void tfm_spm_partition_err_handler(
-    const struct spm_partition_desc_t *partition,
+    const struct partition_t *partition,
     int32_t err_code)
 {
     (void)err_code;
@@ -1041,7 +1041,7 @@ static void tfm_spm_partition_err_handler(
 
 enum spm_err_t tfm_spm_partition_init(void)
 {
-    struct spm_partition_desc_t *part;
+    struct partition_t *part;
     struct tfm_sfn_req_s desc;
     int32_t args[4] = {0};
     int32_t fail_cnt = 0;
@@ -1235,8 +1235,8 @@ uint32_t tfm_spm_partition_get_running_partition_idx(void)
 
 void tfm_spm_partition_cleanup_context(uint32_t partition_idx)
 {
-    struct spm_partition_desc_t *partition =
-            &(g_spm_partition_db.partitions[partition_idx]);
+    struct partition_t *partition =
+                                &(g_spm_partition_db.partitions[partition_idx]);
     int32_t i;
 
     partition->runtime_data.caller_partition_idx = SPM_INVALID_PARTITION_IDX;

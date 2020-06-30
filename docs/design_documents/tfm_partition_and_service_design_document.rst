@@ -39,9 +39,12 @@ partition information:
 
 .. code-block:: c
 
-    struct spm_partition_desc_t {
+    struct partition_t {
         struct spm_partition_runtime_data_t runtime_data;
-        const struct spm_partition_static_data_t *static_data;
+        const struct partition_static_t *static_data;
+        void *p_platform;
+        void *p_interrupts;
+        void *p_metadata;
         const struct tfm_spm_partition_platform_data_t *platform_data;
     #if TFM_PSA_API
         const struct tfm_spm_partition_memory_data_t *memory_data;
@@ -63,7 +66,7 @@ These data types with different names also have different accessing attribute
 requirements and can be put in memory with different attributes. The listed four
 types of data can be defined with a different qualifier to indicate the
 accessing attribute and finally, these data are linked into a global structure
-type 'spm_partition_desc_t' for usage. Define the global partition_list array to
+type 'partition_t' for usage. Define the global partition_list array to
 store all the partitions information and all members are set to zero so that
 partition_list will be stored in bss segment. For static information, like
 static member, platform member, and some memory data, assign this information
@@ -83,9 +86,9 @@ managed by the following steps:
 Partition Database Generating
 =============================
 Partition Database is represented as a global array that contains objects of
-type spm_partition_desc_t. The include file named tfm_spm_db.inc contains this
-array which is auto-generated from tfm_spm_db.inc.template by a tool script
-named as 'tfm_parse_manifest_list.py'. This tool parses partition manifests and
+type partition_t. The include file named tfm_spm_db.inc contains this array
+which is auto-generated from tfm_spm_db.inc.template by a tool script named
+as 'tfm_parse_manifest_list.py'. This tool parses partition manifests and
 converts members in manifest into the array member.
 
 Partition Database Initialization
@@ -117,7 +120,7 @@ defined structure for service information:
 
     struct tfm_spm_service_t {
         const struct tfm_spm_service_db_t *service_db;
-        struct spm_partition_desc_t *partition;
+        struct partition_t *partition;
         struct tfm_list_node_t handle_list;
         struct tfm_msg_queue_t msg_queue;
         struct tfm_list_node_t list;
@@ -150,4 +153,4 @@ The service information is managed by the following steps:
 
 --------------
 
-*Copyright (c) 2019, Arm Limited. All rights reserved.*
+*Copyright (c) 2020, Arm Limited. All rights reserved.*

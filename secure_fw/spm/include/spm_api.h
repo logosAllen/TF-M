@@ -157,7 +157,7 @@ struct tfm_spm_service_db_t {
 /* RoT Service data */
 struct tfm_spm_service_t {
     const struct tfm_spm_service_db_t *service_db;/* Service database pointer */
-    struct spm_partition_desc_t *partition;  /*
+    struct partition_t *partition;           /*
                                               * Point to secure partition
                                               * data
                                               */
@@ -523,9 +523,9 @@ int32_t tfm_spm_validate_conn_handle(
  *
  * \retval NULL             Failed
  * \retval "Not NULL"       Return the parttion context pointer
- *                          \ref spm_partition_desc_t structures
+ *                          \ref partition_t structures
  */
-struct spm_partition_desc_t *tfm_spm_get_running_partition(void);
+struct partition_t *tfm_spm_get_running_partition(void);
 
 /**
  * \brief                   Get the service context by service ID.
@@ -950,7 +950,7 @@ void tfm_spm_disable_irq(uint32_t *args);
  *
  * \retval void                 Success.
  */
-void tfm_spm_validate_caller(struct spm_partition_desc_t *p_cur_sp,
+void tfm_spm_validate_caller(struct partition_t *p_cur_sp,
                              uint32_t *p_ctx, uint32_t exc_return,
                              bool ns_caller);
 
