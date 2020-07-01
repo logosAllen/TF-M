@@ -1072,6 +1072,68 @@ execution or unprivileged execution.
 
 None.
 
+Log API
+=======
+The :term:`TF-M` log :term:`HAL` API is used by the :term:`TF-M` log system. The
+log device could be uart, memory, usb, etc.
+
+Functions
+---------
+tfm_hal_output_partition_log()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  int32_t tfm_hal_output_partition_log(const unsigned char *str, uint32_t len)
+
+**Description**
+
+Outputs the partition log.
+
+**Parameter**
+
+- ``str`` - The pointer to the output string.
+- ``len`` - String length in bytes.
+
+**Return Values**
+
+- ``number`` - How many characters are output through this function.
+- ``TFM_HAL_ERROR_NOT_INIT`` - The log device is not initialed.
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - This ``str`` is ``NULL`` or the ``len`` is
+  zero.
+
+**Note**
+
+None.
+
+tfm_hal_output_spm_log()
+^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  int32_t tfm_hal_output_spm_log(void *pval, size_t size)
+
+**Description**
+
+Outputs the :term:`SPM` log.
+
+**Parameter**
+
+- ``pval`` - The pointer to the output buffer.
+- ``size`` - Buffer size in bytes.
+
+**Return Values**
+
+- ``number`` - How many characters are output through this function.
+- ``TFM_HAL_ERROR_NOT_INIT`` - The log device is not initialed.
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - ``pval`` == ``NULL`` or ``len`` == 0.
+
+**Note**
+
+None.
+
 --------------
 
 *Copyright (c) 2020, Arm Limited. All rights reserved.*
