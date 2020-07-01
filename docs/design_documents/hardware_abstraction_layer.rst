@@ -265,6 +265,70 @@ The platform can uninitialize some resources before reset.
 
 This API should not return.
 
+Log API
+=======
+The log API is used by the :term:`TF-M` :doc:`log system <tfm_log_system_design_document>`.
+The log device could be uart, memory, usb, etc.
+
+APIs
+----
+tfm_hal_output_partition_log()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  int32_t tfm_hal_output_partition_log(const unsigned char *str, uint32_t len)
+
+**Description**
+
+This API is called by Secure Partition to output logs.
+
+**Parameter**
+
+- ``str`` - The pointer to the output string.
+- ``len`` - String length in bytes.
+
+**Return Values**
+
+- Positive values - How many bytes are outputed through this function.
+- ``TFM_HAL_ERROR_NOT_INIT`` - The log device is not initialed.
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - Invalid inputs when ``str`` is ``NULL`` or
+  ``len`` is zero.
+
+**Note**
+
+None.
+
+tfm_hal_output_spm_log()
+^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  int32_t tfm_hal_output_spm_log(const unsigned char *str, uint32_t len)
+
+**Description**
+
+This API is called by :term:`SPM` to output logs.
+
+**Parameter**
+
+- ``str`` - The pointer to the output string.
+- ``len`` - String length in bytes.
+
+**Return Values**
+
+- Positive numbers - How many bytes are output through this function.
+- ``TFM_HAL_ERROR_NOT_INIT`` - The log device is not initialed.
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - Invalid inputs when ``pval`` == ``NULL``
+  or ``len`` == 0.
+
+**Note**
+
+Please check :doc:`TF-M log system <tfm_log_system_design_document>` for more
+information.
+
 --------------
 
 *Copyright (c) 2020, Arm Limited. All rights reserved.*
