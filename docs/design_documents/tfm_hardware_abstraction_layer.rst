@@ -306,6 +306,238 @@ Status code to indicate that the memory check failed.
 
   #define TFM_HAL_ERROR_MEM_CHECK ((tfm_hal_status_t)-7)
 
+*****************
+Sequence Diagrams
+*****************
+The following diagrams are to help to make the border between the platform and
+:term:`SPM` stand out, and make it more easy to understand the :term:`HAL` API.
+
+Initialization Sequence
+=======================
+
+.. uml::
+
+  @startuml
+
+  title Initialization Sequence
+
+  participant pendSV
+  participant SPM
+  participant platform
+
+  SPM -> platform: tfm_hal_init_platform()
+  platform -> platform: init_isolation()
+  platform -> platform: init_debug()
+  platform -> platform: init_log()
+  platform -> platform: config_ns_code()
+  platform -> platform: init_interrupt()
+  platform --> SPM: return
+
+  loop for all Memory information Type
+  SPM -> platform: tfm_hal_get_meminfo()
+  return return
+  end loop
+
+  loop For all partitions
+    SPM -> platform: tfm_hal_load_partition()
+    return return
+    SPM -> platform: tfm_hal_create_isolation_region()
+    return return
+    rnote over SPM
+    Run time context initialization
+    endrnote
+    loop For all services in partition
+      SPM -> platform: tfm_hal_load_service()
+      return return
+      rnote over SPM
+      Initialize service related source
+      Insert service to partition list
+      endrnote
+    end ' services
+    loop For all interrupts in partition
+      SPM -> platform: tfm_hal_config_irq()
+      rnote over platform
+      IRQ target state and priority setting
+      endrnote
+      return return
+      SPM -> platform: tfm_hal_enable_irq()
+      return return
+    end ' interrupts
+  end ' partitions
+  SPM -> pendSV: start scheduler
+
+  ... TF-M is in operational state ...
+
+  @enduml
+
+Partition Scheduling and operation
+==================================
+
+.. uml::
+
+  @startuml
+
+  title Partition scheduling and operation
+
+  skinparam ParticipantPadding 30
+
+  participant "Secure Partition" as SP
+  participant SPM
+  participant platform
+
+  ... TF-M is in operational state ...
+
+  rnote over SPM
+  Select partition to be scheduled next.
+  The selected partition is **not** the currently
+  active partition
+  end rnote
+
+  rnote over SPM
+  Check access right of caller partition to the
+  parameters in the iovecs
+  end rnote
+
+  loop For all in_vecs
+      SPM -> platform: tfm_hal_access_to_region()\nmode=TFM_HAL_ACCESS_MODE_READ
+      return return
+  end
+
+  loop For all out_vecs
+      SPM -> platform: tfm_hal_access_to_region()\nmode=TFM_HAL_ACCESS_MODE_READWRITE
+      return return
+  end
+
+  SPM -> platform: tfm_hal_switch_isolation_regions()
+  rnote over platform
+  Deactivate the current *isolation region*
+  and activate *the new one*
+  end rnote
+  return return
+
+  SPM --> SP: schedule
+
+  opt on print operations
+      SP -> platform: tfm_hal_output_partition_log()
+      return return
+  end opt
+
+  SP -> SPM: psa_*()
+
+  ... TF-M is in operational state ...
+
+  @enduml
+
+Partition Interrupt handling
+----------------------------
+
+.. uml::
+
+  @startuml
+
+  title Interrupt handling
+
+  participant "Secure Partition" as SP
+  participant SPM
+  participant platform
+
+  ... TF-M is in operational state ...
+
+  [-> SPM: interrupt
+
+  SPM -> SPM: __disable_irq()
+
+  SPM -> platform: tfm_hal_disable_irq()
+  rnote over platform
+  Disable the single interrupt that is being handled
+  end rnote
+  return return
+
+  SPM -> SPM: __enable_irq()
+
+  SPM --> SP: schedule
+
+  rnote over SP
+  handle interrupt signal
+  end rnote
+
+  SP -> SPM: psa_eoi()
+
+  SPM -> platform: tfm_hal_clear_pending_irq()
+  rnote over platform
+  Clear pending IRQs of the single interrupt
+  has been handled
+  end rnote
+  return return
+
+  SPM -> platform: tfm_hal_enable_irq()
+  rnote over platform
+  Enable the single interrupt that has been handled
+  end rnote
+  return return
+
+  SPM -->[: return
+
+  ... TF-M is in operational state ...
+
+  @enduml
+
+Partition closing
+-----------------
+
+.. uml::
+
+  @startuml
+
+  title Partition closing
+
+  ... TF-M is in operational state ...
+
+  participant SPM
+  participant platform
+
+  rnote over SPM
+  Close partition (make it unavailable for Secure and
+  Non-Secure callers)
+  end rnote
+
+  SPM -> platform: tfm_hal_destroy_isolation_region()
+  return return
+
+  ... TF-M is in operational state with one less partition ...
+
+  @enduml
+
+System reset
+------------
+
+.. uml::
+
+  @startuml
+
+  title System reset
+
+  participant SPM
+  participant platform
+
+  ... TF-M is in operational state ...
+
+  rnote over SPM
+  SPM decides to reset the hardware
+  end rnote
+
+  SPM -> platform: tfm_hal_reset_platform()
+
+  rnote over platform
+  This function executes system reset.
+
+  **This function never returns**
+  end rnote
+
+  ... Restart ...
+
+  @enduml
+
 ****************************
 API Definition for TF-M SPM
 ****************************
