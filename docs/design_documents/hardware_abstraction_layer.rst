@@ -550,6 +550,281 @@ information:
 Platform must provide the necessary data according to the
 `Memory Information Type`_.
 
+Loader API
+==========
+The Loader API loads the Secure Partition and secure services and provides
+the necessary data to :term:`SPM`.
+
+  - The platform needs to provide the entire partition information to
+    :term:`SPM`, including the platform data space used by platform and runtime
+    data space used by :term:`SPM`.
+  - All platform data is provided by the platform, including memory information,
+    device resources, interrupts, etc.
+  - The runtime data is only used and managed by the :term:`SPM`.
+  - The platform can decide how to place and configure data memory. But the
+    runtime data must be writable.
+
+.. note::
+  Some data structures used in the loader API are defined and declared by the
+  :term:`SPM`.
+
+Types
+-----
+Partition Information
+^^^^^^^^^^^^^^^^^^^^^
+This structure describes the necessary information about the Secure Partition.
+
+.. code-block:: c
+
+  struct partition_t {
+      const struct partition_static_t *p_static;
+      void                            *p_platform;
+      struct tfm_hal_interrupt_t      *p_interrupts;
+      void                            *p_metadata;
+      struct thread_t                 sp_thread;
+      struct event_t                  event;
+      struct list_node_t              msg_list;
+      uint32_t                        signals_assigned;
+      uint32_t                        signals_waited;
+      uint32_t                        signals_asserted;
+  };
+
+Each attribute is described in detail below:
+
+- **p_static**
+
+  The static data are constant data for the partition. The structure
+  ``partition_static_t`` is defined below:
+
+  .. code-block:: c
+
+    struct partition_static_t {
+        uint32_t        psa_ff_ver;
+        uint32_t        pid;
+        uint32_t        flags;
+        uint32_t        priority;
+        sp_entry_point  entry;
+        uintptr_t       stack_base_addr;
+        size_t          stack_size;
+        uintptr_t       heap_base_addr;
+        size_t          heap_size;
+        uint32_t        ndeps;
+        uint32_t        deps[];
+    };
+
+  The description for each attribute is:
+
+    - **psa_ff_ver**: The version value of the :term:`PSA-FF-M` exported from
+      the manifest file.
+    - **pid**: The Partition ID created by tools.
+    - **flags**: The flags of the partition:
+
+      - 0x01 - APPLICATION-ROT
+      - 0x02 - PSA-ROT
+      - 0x04 - IPC module
+
+    - **priority**: The priority value of the partition thread according to
+      the "priority" of the manifest file:
+
+      - 0xFF - Low
+      - 0x7F - Normal
+      - 0x00 - High
+
+    - **entry**: The entry point of the partition exported from the manifest
+      file. The signature of sp_entry_point is:
+
+      .. code-block:: c
+
+        void sp_entry_point(void);
+
+    - **stack_base_addr**: The stack base of the partition.
+    - **stack_size**: The stack size of the partition.
+    - **heap_base_addr**: The heap base of the partition.
+    - **heap_size**: The heap size of the partition.
+    - **ndeps**: The actually dependencies number of the partition.
+    - **deps**: Dependencies array exported from the manifest file.
+
+  .. note::
+
+    There is a :term:`TF-M` tool to help to create and fill this static data
+    structure from the manifest file.
+
+- **p_platform**
+
+  It provides the platform-specific information of a Secure Partition. It is
+  just a ``void`` pointer in the :term:`HAL` header file and the actual
+  definition is decided by the platform. It may have a different definition for
+  each platform.
+
+  The platform information must include these two parts:
+
+    - All the properties of memory regions for the :term:`HAL` API functions
+      that are prototyped in this document and are responsible for configuring
+      the isolation of the Secure Partition. Such as code region, data region,
+      zero-initialized region, stack region, and heap region(if exists).
+    - All the properties of MMIO regions of the partition that are prototyped in
+      this document and are responsible for configuring the isolation of the
+      peripherals.
+
+- **p_interrupts**
+
+  The interrupt information of the partition. Please refer to `Interrupt
+  Information`_ for more detail.
+
+- **p_metadata**
+
+  It provides the information of the partition metadata. For more information
+  about metadata please refer to :doc:`Secure Partition Runtime Library
+  </docs/design_documents/tfm_secure_partition_runtime_library>`.
+
+The below attributes are just used by :term:`SPM` to manage the Secure
+Partition.
+
+- **sp_thread**
+
+  The Secure Partition thread object, please refer TF-M source code for the
+  detail definition of ``struct thread_t``.
+
+- **event**
+
+  The event object, please refer TF-M source code for the detail definition of
+  ``struct event_t``.
+
+- **msg_queue**
+
+  The message queue, please refer TF-M source code for the detail definition of
+  ``struct msg_queue_t``.
+
+- **signals_assigned**: The assigned signals exported from the manifest.
+- **signals_waited**: The waited signals passed by ``psa_wait()``.
+- **signals_asserted**: The asserted signals have been triggered.
+
+Service Information
+^^^^^^^^^^^^^^^^^^^
+This structure describes the necessary information about the secure service.
+
+.. code-block:: c
+
+  struct service_t {
+      const struct service_static_t *p_static;
+      struct partition_t            *p_owner;
+      struct service_t              *p_next;
+  };
+
+Each attribute is described in detail below:
+
+- **p_static**
+
+  The static data are constant data for the service. The structure
+  ``service_static_t`` is defined below:
+
+  .. code-block:: c
+
+    struct service_static_t {
+        uint32_t signal;
+        uint32_t sid;
+        uint32_t non_secure_client;
+        uint32_t version;
+        uint32_t version_policy;
+    };
+
+  The description for each attribute is:
+
+    - **signal**: Service signal.
+    - **sid**: Service identifier.
+    - **non_secure_client**: Whether callable by non-secure client.
+
+      - 1: Non secure client can access.
+      - 0: Non secure client cannot access.
+
+    - **version**: Service version.
+    - **version_policy**: Service version policy.
+
+- **p_owner**: Which Secure Partition it belongs to.
+- **p_next**: Pointer to the next service object.
+
+Functions
+---------
+tfm_hal_load_partition()
+^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t tfm_hal_load_partition(uint32_t *load_data,
+                                          struct partition_t **p_partition)
+
+**Description**
+
+Loads a Secure Partition and returns the partition description pointer.
+
+**Parameter**
+
+- ``load_data`` - in/out. Load data pointer. It is used by platform to save the
+  necessary to find the related partition.
+
+  - In the first call, the ``load_data`` pointer will not be ``NULL``, and the
+    value of ``*load_data`` will be zero to indicate that no partition has been
+    loaded. The platform needs to assign a new value to it for the following
+    calling.
+  - For others, it inputs the former output value.
+
+- ``p_partition`` - in/out. Its possible values are:
+
+  - ``NULL`` - Load finish, end of the load list.
+  - Not ``NULL`` - Success, the pointer to the loaded partition information.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - Invalid input parameter.
+- ``TFM_HAL_ERROR_GENERIC`` - Fail.
+
+**Note**
+
+The platform should provide all the memory resources related to the
+``partition_t`` structure.
+
+tfm_hal_load_service()
+^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t tfm_hal_load_service(uint32_t *load_data,
+                                        struct service_t **p_service)
+
+**Description**
+
+Loads a secure service and returns the service description pointer.
+
+**Parameter**
+
+- ``load_data`` - in/out. Load data pointer. It is used by platform to save the
+  necessary to find the related service.
+
+  - In the first call, the ``load_data`` pointer will not be ``NULL``, and the
+    value of ``*load_data`` will be zero to indicate that no partition has been
+    loaded. The platform needs to assign a new value to it for the following
+    calling.
+  - For others, it inputs the former output value.
+
+- ``p_service`` - in/out. Its possible values are:
+
+  - ``NULL`` - Load finish, end of the load list.
+  - Not ``NULL`` - Success, the pointer to the loaded service information.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - Invalid input parameter.
+- ``TFM_HAL_ERROR_GENERIC`` - Fail.
+
+**Note**
+
+The platform should provide all the memory resources related to the
+``service_t`` structure.
+
 --------------
 
 *Copyright (c) 2020, Arm Limited. All rights reserved.*
