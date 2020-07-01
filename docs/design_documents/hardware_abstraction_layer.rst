@@ -287,6 +287,276 @@ Status code to indicate that the memory check failed.
 
   #define TFM_HAL_ERROR_MEM_CHECK ((tfm_hal_status_t)-7)
 
+****************************
+API Definition for TF-M SPM
+****************************
+Platform API
+============
+The platform API is a higher-level abstraction layer of the platform, other than
+a dedicated API set for a special hardware device.
+
+Macros
+------
+Platform Measurement Flag
+^^^^^^^^^^^^^^^^^^^^^^^^^
+The measurement flag provides hints of what a platform has done.
+
+It provides a way to check the alignment between :term:`TF-M` and platform. For
+example, in the TrustZone(TZ) system, :term:`SPM` would assign TrustZone related
+settings, and if the platform does not implement that there would be problems.
+This is also a potential expansion for implementing the measured boot.
+
+The platform needs to set the related flag after each operation and return the
+operated flags to :term:`TF-M`.
+
+TFM_HAL_MEASUREMENT_ISOLATION
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Properties: Required.
+This value indicates an isolation measurement.
+
+.. code-block:: c
+
+  #define TFM_HAL_MEASUREMENT_ISOLATION 0x0001U
+
+TFM_HAL_MEASUREMENT_INTERRUPT
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Properties: Required if interrupt function is enable.
+This value indicates an interrupt measurement.
+
+.. code-block:: c
+
+  #define TFM_HAL_MEASUREMENT_INTERRUPT 0x0002U
+
+TFM_HAL_MEASUREMENT_RESET
+~~~~~~~~~~~~~~~~~~~~~~~~~
+Properties: Required.
+This value indicates a system reset measurement.
+
+.. code-block:: c
+
+  #define TFM_HAL_MEASUREMENT_RESET 0x0004U
+
+TFM_HAL_MEASUREMENT_SPM_LOG
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Properties: Required if :term:`SPM` log function is enable.
+This value indicates a :term:`SPM` log measurement.
+
+.. code-block:: c
+
+  #define TFM_HAL_MEASUREMENT_SPM_LOG 0x0008U
+
+TFM_HAL_MEASUREMENT_PARTITION_LOG
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Properties: Required if the partition log function is enable.
+This value indicates a partition log measurement.
+
+.. code-block:: c
+
+  #define TFM_HAL_MEASUREMENT_PARTITION_LOG 0x0010U
+
+TFM_HAL_MEASUREMENT_DEBUG
+~~~~~~~~~~~~~~~~~~~~~~~~~
+Properties: Required if debug function is enable.
+This value indicates a debug measurement.
+
+.. code-block:: c
+
+  #define TFM_HAL_MEASUREMENT_DEBUG 0x0020U
+
+TFM_HAL_MEASUREMENT_NS_CODE
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Properties: Required.
+This value indicates a non-secure code measurement.
+
+.. code-block:: c
+
+  #define TFM_HAL_MEASUREMENT_NS_CODE 0x00040U
+
+Types
+-----
+Memory Information Type
+^^^^^^^^^^^^^^^^^^^^^^^
+This enum is used by `tfm_hal_get_meminfo()`_ to indicate which memory type it
+want to retrieve. The definition is this:
+
+.. code-block:: c
+
+  enum tfm_hal_meminfo_t {
+    TFM_HAL_MEMINFO_NS_ENTRY_AREA = 1,
+    TFM_HAL_MEMINFO_NS_LAUNCH_ADDR,
+    TFM_HAL_MEMINFO_PARTITION_META_POINTER
+  };
+
+Each attribute is described in detail below:
+
+- ``TFM_HAL_MEMINFO_NS_ENTRY_AREA``: This value is a Memory Information Type
+  that indicate a non_secure entry area.
+- ``TFM_HAL_MEMINFO_PARTITION_META_POINTER``: This value is a Memory Information
+  Type that indicates a partition metadata pointer. For more information about
+  metadata please refer to :doc:`Secure Partition Runtime Library
+  </docs/design_documents/tfm_secure_partition_runtime_library>`.
+- ``TFM_HAL_MEMINFO_NS_LAUNCH_ADDR``: This value is a Memory Information Type
+  that indicates the launch address of the non-secure image.
+
+Functions
+---------
+tfm_hal_init_platform()
+^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t tfm_hal_init_platform(void)
+
+**Description**
+
+This function is used to do the platform specific initialization, overriding
+arch initial setting is possible.
+
+- `TFM_HAL_MEASUREMENT_ISOLATION`_: The isolation initialization is done here
+  if it is not done yet and shrink the accessible region into the :term:`TF-M`
+  :term:`SPM` region only if possible.
+
+  The isolation initialization initials the hardware used for isolation and sets
+  the default configuration for them. The below items should be done for the
+  isolation:
+
+  - Separate the secure world from the non-secure world, include all memory and
+    peripherals.
+  - Configure the secure memory access rules according to the below memory
+    access table:
+
+    .. table:: Memory access table
+        :widths: auto
+
+        ================== ============== ================== =================
+        **Type**            **Readable**  **Writable**       **Executable**
+        ================== ============== ================== =================
+        Code                Yes                              Yes
+        Constant data       Yes
+        Private data        Yes           Yes
+        ================== ============== ================== =================
+
+  - The platform can decide if to do some default configuration to the memory
+    and peripherals. And these default configurations could be re-configured
+    when the partition initialing by `tfm_hal_create_isolation_region()`_.
+  - In isolation level 2, separate the :term:`Application RoT` from
+    :term:`PSA RoT`.
+
+- `TFM_HAL_MEASUREMENT_NS_CODE`_: Before starting the non-secure world, secure
+  needs to do some necessary configuration for the non-secure code, such as set
+  the vector table, NS MSP, etc.
+
+- `TFM_HAL_MEASUREMENT_INTERRUPT`_: The interrupt initialization configures all
+  external interrupts to target the NS state, apart for the ones that are
+  associated with peripherals providing isolation (either secure/non-secure or
+  :term:`Application RoT`/:term:`PSA RoT`).
+
+- `TFM_HAL_MEASUREMENT_RESET`_: Configures the system reset request properties.
+
+- `TFM_HAL_MEASUREMENT_SPM_LOG`_: Configures the log device used by the
+  :term:`TF-M` :term:`SPM`.
+
+- `TFM_HAL_MEASUREMENT_PARTITION_LOG`_: Configures the log device used by the
+  Secure Partition.
+
+- `TFM_HAL_MEASUREMENT_DEBUG`_: For debug initialization, please refer to
+  :doc:`Debug authentication settings section </platform/readme>`.
+
+The platform resource(memory and peripheral devices) belong to the Secure
+Partition could be not included here.
+
+This function is called during system early startup after architecture
+initialization finish.
+
+:term:`TF-M` inputs the necessary measurement types through the
+``measurements``, and the platform need unclear the related bit after each
+operation and return the final status to :term:`TF-M`. Clear all bits without
+finishing the initialization breaks the principle of this function. :term:`TF-M`
+checks final measurement status to confirm the alignment with the platform.
+Please refer to `Platform Measurement Flag`_ to see what type is required.
+
+**Parameter**
+
+- ``void`` - None.
+
+**Return Values**
+
+- ``>= 0`` - Success, measurement status.
+- ``TFM_HAL_ERROR_GENERIC_ERROR`` - Fail.
+
+**Note**
+
+- For the security of the system, there is no un-initialize function for the
+  isolation.
+- Vendor can double-check the security related hardware setting again here to
+  ensure they are set correctly. For platforms have a earlier protection
+  initialization, there would be chance the protection setup being skipped by
+  hardware attacks like glitching.
+
+tfm_hal_reset_platform()
+^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  void tfm_hal_reset_platform(void)
+
+**Description**
+
+Resets the system.
+
+The platform can uninitialize some resources before reset.
+
+**Parameter**
+
+- ``void`` - None
+
+**Return Values**
+
+- ``void`` - None
+
+**Note**
+
+This function should not return.
+
+tfm_hal_get_meminfo()
+^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t tfm_hal_get_meminfo(enum tfm_hal_meminfo_t type,
+                                       uintptr_t *base,
+                                       size_t *len)
+
+**Description**
+
+This function is used by :term:`SPM` to retrieve below necessary platform
+information:
+
+- The base address and length of the veneer region.
+- The base address and length of the Secure Partition metadata.
+- The NS entry point. It is only required when TrustZone support.
+
+**Parameter**
+
+- ``type`` - Which target want to retrieve. Refer to `Memory Information Type`_
+  for more detail.
+- ``base`` - Output. The base address of the target.
+- ``len`` - Output. The length of the target.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - Invalid input parameter.
+- ``TFM_HAL_ERROR_GENERIC_ERROR`` - Fail.
+
+**Note**
+
+Platform must provide the necessary data according to the
+`Memory Information Type`_.
+
 --------------
 
 *Copyright (c) 2020, Arm Limited. All rights reserved.*
