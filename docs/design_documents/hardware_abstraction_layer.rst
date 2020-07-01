@@ -1134,6 +1134,171 @@ Outputs the :term:`SPM` log.
 
 None.
 
+Interrupt API
+=============
+The interrupt API is only a system-level interrupt operation to control the NVIC
+configuration. The device interrupt is managed by its device module. The
+architecture interrupt is managed by the architecture module.
+
+Types
+-----
+IRQ Function Pointer
+^^^^^^^^^^^^^^^^^^^^
+This attribute indicates the pointer of the IRQ hander function.
+
+.. code-block:: c
+
+  void (*tfm_hal_interrupt_isr_t)(struct partition_t *partition,
+                                  psa_signal_t signal);
+
+Interrupt information
+^^^^^^^^^^^^^^^^^^^^^
+The interrupt information of the partition. The definition of its structure is
+this:
+
+.. code-block:: c
+
+  struct tfm_hal_interrupt_t {
+      size_t count;
+      struct partition_t *p_partition;
+      tfm_hal_interrupt_isr_t isr;
+      struct tfm_hal_irq_data_t irqs[];
+  };
+
+The description for each attribute is:
+
+  - **count**: The number of IRQ's assigned to this partition (effectively the
+    length of the 'irqs' array).
+  - **p_partition**: The owner Secure Partition pointer.
+  - **isr**: The ISR function pointer.
+  - **irqs**: The array of the IRQ information, refer to `IRQ information`_.
+
+IRQ information
+^^^^^^^^^^^^^^^
+The information of the IRQ. The definition of its structure is this:
+
+.. code-block:: c
+
+  struct tfm_hal_irq_data_t {
+      int32_t line;
+      psa_signal_t signal;
+      uint32_t priority;
+      bool secure_state;
+  };
+
+The description for each attribute is:
+
+  - **line**: The IRQ line number.
+  - **signal**: The signal value created by tools.
+  - **priority**: The priority of the IRQ.
+  - **secure_state**:
+
+    - 'true' for secure.
+    - 'false' for non-secure.
+
+Functions
+---------
+tfm_hal_config_irq()
+^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t tfm_hal_config_irq(struct tfm_hal_interrupt_t *intr)
+
+**Description**
+
+Configures an interrupt, such as the priority, target state.
+
+The precision of the priority value might be adjusted to match the available
+priority bits in the underlying target platform.
+
+**Parameter**
+
+- ``intr`` - Interrupt information pointer.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_GENERIC`` - Fail.
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - Invalid input parameter.
+
+**Note**
+
+The function will overwrite the default target state.
+
+tfm_hal_enable_irq()
+^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  void tfm_hal_enable_irq(int32_t irq_line)
+
+**Description**
+
+Enables an IRQ.
+
+**Parameter**
+
+- ``irq_line`` - The IRQ line to be enabled.
+
+**Return Values**
+
+- ``void`` - None.
+
+**Note**
+
+None.
+
+tfm_hal_disable_irq()
+^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  void tfm_hal_disable_irq(int32_t irq_line)
+
+**Description**
+
+Disables an IRQ.
+
+**Parameter**
+
+- ``irq_line`` - The IRQ line to be disabled.
+
+**Return Values**
+
+- ``void`` - None.
+
+**Note**
+
+None
+
+tfm_hal_clear_pending_irq()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  void tfm_hal_clear_pending_irq(int32_t irq_line)
+
+**Description**
+
+Clears a pending IRQ.
+
+**Parameter**
+
+- ``irq_line`` - The IRQ to clear pending for.
+
+**Return Values**
+
+- ``void`` - None.
+
+**Note**
+
+None.
+
 --------------
 
 *Copyright (c) 2020, Arm Limited. All rights reserved.*
