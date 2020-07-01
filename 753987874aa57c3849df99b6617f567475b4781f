@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b4d247ec_d87baff0",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-01T08:42:20Z",
+      "side": 1,
+      "message": "Thanks, I will update it.",
+      "parentUuid": "67a10b38_a41239d1",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 65
+      },
+      "revId": "753987874aa57c3849df99b6617f567475b4781f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aecbcddc_c51101b2",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2020-07-01T06:57:16Z",
       "side": 1,
       "message": "A little vague. Assumed that HAL already simplifies the platform port, what is the meaning of \"easier portability\" of SP HAL? And does \"supplement\" mean the organization of the patch set or this design?",
+      "range": {
+        "startLine": 96,
+        "startChar": 52,
+        "endLine": 98,
+        "endChar": 59
+      },
+      "revId": "753987874aa57c3849df99b6617f567475b4781f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb7e6f3a_1798bb75",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-01T08:42:20Z",
+      "side": 1,
+      "message": "It needs to be updated. The SP HAL has been updated to this design with other patches. Here, the minimal HAL means the SPM part HAL, TF-M can works by it with the customized peripheral interfaces.",
+      "parentUuid": "aecbcddc_c51101b2",
       "range": {
         "startLine": 96,
         "startChar": 52,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "7dd45b5b_d44acbaf",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-01T08:42:20Z",
+      "side": 1,
+      "message": "Yes, you are right, the pendSV is not related to this HAL design, Just introduce the normal initial process. I think it should be ok to leave it here, but I think the `tfm_core_thrd_start_scheduler()` should be replaced by some sentence.",
+      "parentUuid": "592b9a6c_dcf5d3f4",
+      "range": {
+        "startLine": 120,
+        "startChar": 14,
+        "endLine": 120,
+        "endChar": 20
+      },
+      "revId": "753987874aa57c3849df99b6617f567475b4781f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae3cf617_3481910e",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 6
@@ -82,6 +154,30 @@
       "writtenOn": "2020-07-01T06:57:16Z",
       "side": 1,
       "message": "Is this \"return\" necessary for single step HAL call?",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 15
+      },
+      "revId": "753987874aa57c3849df99b6617f567475b4781f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9119a57_da7b815e",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-01T08:42:20Z",
+      "side": 1,
+      "message": "Let me to check it if it can works after remove one.",
+      "parentUuid": "ae3cf617_3481910e",
       "range": {
         "startLine": 134,
         "startChar": 2,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "5e80e375_a621ec0d",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-01T08:42:20Z",
+      "side": 1,
+      "message": "It is just hint to tell the initial process finish, so use \"operational state\" to compare the \"initial\", any better suggestion here?",
+      "parentUuid": "0d313c4f_822c388d",
+      "range": {
+        "startLine": 165,
+        "startChar": 17,
+        "endLine": 165,
+        "endChar": 34
+      },
+      "revId": "753987874aa57c3849df99b6617f567475b4781f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8837f925_190a81d7",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 6
@@ -128,6 +248,30 @@
       "writtenOn": "2020-07-01T06:57:16Z",
       "side": 1,
       "message": "Is it unnecessary to describe details of scheduling irrelevant to HAL?",
+      "range": {
+        "startLine": 187,
+        "startChar": 2,
+        "endLine": 189,
+        "endChar": 18
+      },
+      "revId": "753987874aa57c3849df99b6617f567475b4781f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9da41633_1e9bef5c",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-01T08:42:20Z",
+      "side": 1,
+      "message": "Actually no. Just give a simple description here and let reader more clear about the context of the API.",
+      "parentUuid": "8837f925_190a81d7",
       "range": {
         "startLine": 187,
         "startChar": 2,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "669b90dc_c7fdc8f9",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-01T08:42:20Z",
+      "side": 1,
+      "message": "Good suggestion.",
+      "parentUuid": "ec42f53c_d855f8d2",
+      "range": {
+        "startLine": 209,
+        "startChar": 2,
+        "endLine": 210,
+        "endChar": 26
+      },
+      "revId": "753987874aa57c3849df99b6617f567475b4781f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "534f1392_ce7ca443",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 6
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "c57fe0d6_367bc150",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-01T08:42:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "534f1392_ce7ca443",
+      "range": {
+        "startLine": 256,
+        "startChar": 2,
+        "endLine": 256,
+        "endChar": 33
+      },
+      "revId": "753987874aa57c3849df99b6617f567475b4781f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b9669db_96b870cb",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 6
@@ -197,6 +389,30 @@
       "writtenOn": "2020-07-01T06:57:16Z",
       "side": 1,
       "message": "A corner case may occur here.\nThe same IRQ may occur after psa_eoi() is called and it should be triggered and handled after the interrupt is re-enabled. If the pending one is cleared here, we may lose this IRQ and cause trouble.\n\nIf the interrupt source does be cleaned, the interrupt signal will be deasserted naturally. If the interrupt signal is still active after psa_eoi(), it can be the case described above. Thus clear_pending_irq() may not be necessary.",
+      "range": {
+        "startLine": 262,
+        "startChar": 2,
+        "endLine": 262,
+        "endChar": 21
+      },
+      "revId": "753987874aa57c3849df99b6617f567475b4781f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5c7bdc5_3497d249",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-01T08:42:20Z",
+      "side": 1,
+      "message": "In the interrupt process, the SP only know there is interrupt happen. The device driver in SP should process all the interrupt include the firrt interrupt(trigger the interrupt) and the later interrupt(happen when process the interrupt). So at this point, all the interrupt should be finish and we should clear the pending. But if the a interrupt comes between the interrupt process finish and clear pending, it will be lost.\nBut if we do not clear it after finish, the IRQ() will be trigger again. And we will got a empty event.\nBut your suggestion is good, let us investigate more about it.",
+      "parentUuid": "9b9669db_96b870cb",
       "range": {
         "startLine": 262,
         "startChar": 2,
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "87c61043_a5ab1e75",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-01T08:42:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "23aca525_66053ce7",
+      "range": {
+        "startLine": 263,
+        "startChar": 2,
+        "endLine": 263,
+        "endChar": 15
+      },
+      "revId": "753987874aa57c3849df99b6617f567475b4781f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3c628ee_2596cdfc",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 6
@@ -243,6 +483,30 @@
       "writtenOn": "2020-07-01T06:57:16Z",
       "side": 1,
       "message": "Nitpicking: IMO \"Close\" and \"Destroy\" are different. As said here, \"close\" disables the service while \"destroy\" also cleans up the resource besides \"closing\" the service.\nI wonder whether \"close\" or \"destroy\" fit more here.",
+      "range": {
+        "startLine": 294,
+        "startChar": 2,
+        "endLine": 294,
+        "endChar": 7
+      },
+      "revId": "753987874aa57c3849df99b6617f567475b4781f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a881c87_b2b0c0fe",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-01T08:42:20Z",
+      "side": 1,
+      "message": "Actually, there is no such a implementation now. I think we can leave it as this for the main point is just to introduce the \u0027tfm_hal_destroy_isolation_region()\u0027.",
+      "parentUuid": "f3c628ee_2596cdfc",
       "range": {
         "startLine": 294,
         "startChar": 2,
@@ -278,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "6bd31fc3_45511957",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-01T08:42:20Z",
+      "side": 1,
+      "message": "PSA FF says that \"Some platforms include functionality that can only be accessed by frmware at the highest privilege level. For example, platform power control or control registers that are shared by secure and non-secure frmware. These Platform services must be implemented as part of the SPM,\". So here use SPM should be OK.",
+      "parentUuid": "20f4fbf1_c8911c2f",
+      "range": {
+        "startLine": 320,
+        "startChar": 2,
+        "endLine": 320,
+        "endChar": 35
+      },
+      "revId": "753987874aa57c3849df99b6617f567475b4781f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03747b0f_cdd61c2b",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 6
@@ -289,6 +577,30 @@
       "writtenOn": "2020-07-01T06:57:16Z",
       "side": 1,
       "message": "This section should be put above after overview and block diagram.\nThe sequences above, however, should be moved after this design principle.",
+      "range": {
+        "startLine": 336,
+        "startChar": 0,
+        "endLine": 336,
+        "endChar": 16
+      },
+      "revId": "753987874aa57c3849df99b6617f567475b4781f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee30a1ca_51013897",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-01T08:42:20Z",
+      "side": 1,
+      "message": "right, I also find that, will update it.",
+      "parentUuid": "03747b0f_cdd61c2b",
       "range": {
         "startLine": 336,
         "startChar": 0,
@@ -324,6 +636,30 @@
     },
     {
       "key": {
+        "uuid": "7f66dcf6_b7944343",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-01T08:42:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "88399a1d_aab791ae",
+      "range": {
+        "startLine": 338,
+        "startChar": 13,
+        "endLine": 338,
+        "endChar": 34
+      },
+      "revId": "753987874aa57c3849df99b6617f567475b4781f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0d26ba7_5e17fe35",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 6
@@ -347,6 +683,30 @@
     },
     {
       "key": {
+        "uuid": "08069bb1_ce93047f",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-01T08:42:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b0d26ba7_5e17fe35",
+      "range": {
+        "startLine": 358,
+        "startChar": 44,
+        "endLine": 358,
+        "endChar": 47
+      },
+      "revId": "753987874aa57c3849df99b6617f567475b4781f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9825fb6f_dfd698c8",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 6
@@ -358,6 +718,30 @@
       "writtenOn": "2020-07-01T06:57:16Z",
       "side": 1,
       "message": "Can be combined with \"Description\"",
+      "range": {
+        "startLine": 361,
+        "startChar": 2,
+        "endLine": 361,
+        "endChar": 46
+      },
+      "revId": "753987874aa57c3849df99b6617f567475b4781f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c87cbb56_5004bcfa",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-01T08:42:20Z",
+      "side": 1,
+      "message": "At first, I want to describe how to use the API in the TF-M, but actually I find most of time, it just say what it to do. So I agree with you merge it to description.",
+      "parentUuid": "9825fb6f_dfd698c8",
       "range": {
         "startLine": 361,
         "startChar": 2,
@@ -393,6 +777,30 @@
     },
     {
       "key": {
+        "uuid": "991bfb05_77c8787c",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-01T08:42:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d99ee84f_f0dc084b",
+      "range": {
+        "startLine": 364,
+        "startChar": 12,
+        "endLine": 364,
+        "endChar": 25
+      },
+      "revId": "753987874aa57c3849df99b6617f567475b4781f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97cefb56_60837c96",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 6
@@ -416,6 +824,30 @@
     },
     {
       "key": {
+        "uuid": "19134ba4_49c7044c",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-01T08:42:20Z",
+      "side": 1,
+      "message": "Yes, you right. The HAL is mainly to cover the different of platforms. But we also need to think about the compatibility of the different of HAL version between the TF-M and platform. So the version should be help the platform port to tell the platform what hal version the tf-m is using.\nBut I will change this chapter and use build check to replace the runtime check.",
+      "parentUuid": "97cefb56_60837c96",
+      "range": {
+        "startLine": 407,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 79
+      },
+      "revId": "753987874aa57c3849df99b6617f567475b4781f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f4bea10b_fe937798",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 6
@@ -427,6 +859,30 @@
       "writtenOn": "2020-07-01T06:57:16Z",
       "side": 1,
       "message": "tfm_hal_status_t should be defined prior to macros.",
+      "range": {
+        "startLine": 436,
+        "startChar": 28,
+        "endLine": 436,
+        "endChar": 44
+      },
+      "revId": "753987874aa57c3849df99b6617f567475b4781f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8c739f6_6893beb1",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-01T08:42:20Z",
+      "side": 1,
+      "message": "let me move its define above here.",
+      "parentUuid": "f4bea10b_fe937798",
       "range": {
         "startLine": 436,
         "startChar": 28,
@@ -476,6 +932,48 @@
       "revId": "753987874aa57c3849df99b6617f567475b4781f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "016c9945_b6486bed",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-01T08:42:20Z",
+      "side": 1,
+      "message": "Yes, make sense. I need to refine this part to make it more simple.",
+      "parentUuid": "493dadbb_e140fa0e",
+      "revId": "753987874aa57c3849df99b6617f567475b4781f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9207acad_0f68770e",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-01T08:42:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c63244b6_8fdd98c8",
+      "range": {
+        "startLine": 526,
+        "startChar": 22,
+        "endLine": 526,
+        "endChar": 29
+      },
+      "revId": "753987874aa57c3849df99b6617f567475b4781f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
