@@ -96,6 +96,7 @@ Trusted Firmware-M Documentation
     :hidden:
     :caption: Quick Links
 
+    Security Incident Process <https://developer.trustedfirmware.org/w/collaboration/security_incident_process>
     docs/reference/changelog
     docs/reference/glossary
     docs/contributing/lic
