@@ -425,6 +425,30 @@
     },
     {
       "key": {
+        "uuid": "55ffcb10_6738dc79",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-02T02:26:16Z",
+      "side": 1,
+      "message": "IMO, it is reasonable to allow the IRQ to assert again, if it occurs just after IRQ handing completes. The IRQ handler can be re-triggered to handle this new IRQ.",
+      "parentUuid": "a5c7bdc5_3497d249",
+      "range": {
+        "startLine": 262,
+        "startChar": 2,
+        "endLine": 262,
+        "endChar": 21
+      },
+      "revId": "753987874aa57c3849df99b6617f567475b4781f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "23aca525_66053ce7",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 6
@@ -554,6 +578,30 @@
       "side": 1,
       "message": "PSA FF says that \"Some platforms include functionality that can only be accessed by frmware at the highest privilege level. For example, platform power control or control registers that are shared by secure and non-secure frmware. These Platform services must be implemented as part of the SPM,\". So here use SPM should be OK.",
       "parentUuid": "20f4fbf1_c8911c2f",
+      "range": {
+        "startLine": 320,
+        "startChar": 2,
+        "endLine": 320,
+        "endChar": 35
+      },
+      "revId": "753987874aa57c3849df99b6617f567475b4781f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ea49037_a2f05f6a",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-02T02:26:16Z",
+      "side": 1,
+      "message": "Please correct me if I misunderstood the spec. \"Decision\" and \"Execution\" are two different operations. It is natural to let SPM \"execute\" the reset as the power control registers require the highest privilege level. However, I\u0027m not sure whether SPM is the one who launches the reset.\n\nThe more precise description may be that SPM executes the HW reset as requested by services.",
+      "parentUuid": "6bd31fc3_45511957",
       "range": {
         "startLine": 320,
         "startChar": 2,
@@ -836,6 +884,30 @@
       "side": 1,
       "message": "Yes, you right. The HAL is mainly to cover the different of platforms. But we also need to think about the compatibility of the different of HAL version between the TF-M and platform. So the version should be help the platform port to tell the platform what hal version the tf-m is using.\nBut I will change this chapter and use build check to replace the runtime check.",
       "parentUuid": "97cefb56_60837c96",
+      "range": {
+        "startLine": 407,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 79
+      },
+      "revId": "753987874aa57c3849df99b6617f567475b4781f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd2d14a3_8bf942bd",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-02T02:26:16Z",
+      "side": 1,
+      "message": "IMO, if it requires a HAL version to check the compatibility between HAL doc and platform implementation, it probably implies that the current and previous HAL design is not mature enough. It can be a confusing signal to platform port.\n\nBesides, a more specific question: when and how to update the version number?\nIf a single SP HAL API is changed, do we need to update the total version number?\nIf the updated SP HAL API is not used in every platform and therefore some platforms don\u0027t update their HAL implementation, will the build fail due to the version check?",
+      "parentUuid": "19134ba4_49c7044c",
       "range": {
         "startLine": 407,
         "startChar": 0,
