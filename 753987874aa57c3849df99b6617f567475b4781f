@@ -449,6 +449,30 @@
     },
     {
       "key": {
+        "uuid": "cea03d19_64156179",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-02T02:59:31Z",
+      "side": 1,
+      "message": "Yes, agree with you. But we need a deep design about it. I suggest put it in the interrupt design, and we can come back to change it then.",
+      "parentUuid": "55ffcb10_6738dc79",
+      "range": {
+        "startLine": 262,
+        "startChar": 2,
+        "endLine": 262,
+        "endChar": 21
+      },
+      "revId": "753987874aa57c3849df99b6617f567475b4781f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "23aca525_66053ce7",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 6
@@ -602,6 +626,30 @@
       "side": 1,
       "message": "Please correct me if I misunderstood the spec. \"Decision\" and \"Execution\" are two different operations. It is natural to let SPM \"execute\" the reset as the power control registers require the highest privilege level. However, I\u0027m not sure whether SPM is the one who launches the reset.\n\nThe more precise description may be that SPM executes the HW reset as requested by services.",
       "parentUuid": "6bd31fc3_45511957",
+      "range": {
+        "startLine": 320,
+        "startChar": 2,
+        "endLine": 320,
+        "endChar": 35
+      },
+      "revId": "753987874aa57c3849df99b6617f567475b4781f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcc2ee46_b8da81c2",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-02T02:59:31Z",
+      "side": 1,
+      "message": "Aha, got your though. Actually, one part, SPM will do some check and catch the PROGRAMMER ERROR, and then it can decide to reset the platform. But in another part, the application can decide if need to reset the platform, and let SPM or service to execute the reset process.\nBut I think we can just say that: SPM executes the HW reset.",
+      "parentUuid": "5ea49037_a2f05f6a",
       "range": {
         "startLine": 320,
         "startChar": 2,
@@ -920,6 +968,30 @@
     },
     {
       "key": {
+        "uuid": "360c6b14_e54d23bf",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-02T02:59:31Z",
+      "side": 1,
+      "message": "Good question. I had refine this section and will update it soon.\nBut the policy is the major version is only updated with incompatible API change.\nOf course it will be better if the HAL design is stable and we do not need to change it anymore. But we cannot confirm it now. So hope to use the version to help to check the incompatible.\nThere is one discussion is going about if we need to create different for SPM and SP. I think your point is good. But I am not sure if it is a HAL problem if some SP HAL not be used by all platform.\nLet\u0027s keep to discuss more about it when I update it. And maybe it will be in another new patch.",
+      "parentUuid": "bd2d14a3_8bf942bd",
+      "range": {
+        "startLine": 407,
+        "startChar": 0,
+        "endLine": 423,
+        "endChar": 79
+      },
+      "revId": "753987874aa57c3849df99b6617f567475b4781f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f4bea10b_fe937798",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 6
@@ -1060,6 +1132,30 @@
       "writtenOn": "2020-07-01T13:26:39Z",
       "side": 1,
       "message": "put msg_queue struct here?",
+      "range": {
+        "startLine": 898,
+        "startChar": 2,
+        "endLine": 898,
+        "endChar": 4
+      },
+      "revId": "753987874aa57c3849df99b6617f567475b4781f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c844c2d2_334d9669",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-02T02:59:31Z",
+      "side": 1,
+      "message": "As discuss, I will update it to add the message queue here.",
+      "parentUuid": "9d1e0506_95cc97df",
       "range": {
         "startLine": 898,
         "startChar": 2,
