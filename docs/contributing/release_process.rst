@@ -25,6 +25,22 @@ issues found, additional release candidates may be created to fix the issues.
 Although this document specifies the release cadence, this does not preclude
 an adhoc release for specific project requirements.
 
+Platform Deprecations
+---------------------
+
+A platfrom may need to be removed from upstream code due to various partner
+and project requirements. The list below calls out platform which are
+deprecated and marked for removal from TF-M.
+
++--------------------------------+-------------+---------+---------------------------------------------------------+
+| Platform                       | Deprecation | Removed | Comments                                                |
+|                                | Date        | after   |                                                         |
+|                                |             | Release |                                                         |
++================================+=============+=========+=========================================================+
+| FPGA image loaded on MPS2      |             |         |                                                         |
+| board (AN539)                  | July '20    | TFMv1.2 | Deprecated due to lack of community interest            |
++--------------------------------+-------------+---------+---------------------------------------------------------+
+
 --------------
 
 *Copyright (c) 2020, Arm Limited. All rights reserved.*

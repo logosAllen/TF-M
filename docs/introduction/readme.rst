@@ -129,6 +129,9 @@ Platforms supported
         - `Cypress PSoc64.
           <https://www.cypress.com/documentation/product-brochures/cypress-psoc-64-secure-microcontrollers>`_
 
+The :doc:`Release Cadence and Process </docs/contributing/release_process>` marks out
+deprecated platforms and its planned removal from upstream.
+
 ####################
 Feedback and support
 ####################
