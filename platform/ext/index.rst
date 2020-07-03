@@ -37,6 +37,10 @@ Platforms
 
     target/stm/**
 
+
+The :doc:`Platform Deprecation and Removal </docs/contributing/platform_deprecation.rst>`
+lists the deprecated platforms and planned to be removed from upstream.
+
 --------------
 
 *Copyright (c) 2020, Arm Limited. All rights reserved.*

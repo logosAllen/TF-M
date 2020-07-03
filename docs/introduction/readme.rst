@@ -153,6 +153,9 @@ Platforms supported
         - `PSoc64.
           <https://www.cypress.com/documentation/product-brochures/cypress-psoc-64-secure-microcontrollers>`_
 
+The :doc:`Platform Deprecation and Removal </docs/contributing/platform_deprecation.rst>` lists the
+deprecated platforms and planned to be removed from upstream.
+
 ####################
 Feedback and support
 ####################
