@@ -1,16 +1,45 @@
 ##################
 Trusted Firmware M
 ##################
-Trusted Firmware M provides a reference implementation of secure world software
-for Arm M-profile architecture.
 
-.. Note::
-    The software implementation contained in this project is designed to be a
-    reference implementation of the Platform Security Architecture (PSA).
+Trusted Firmware-M (TF-M) implements the Secure Processing Environment (SPE)
+for Armv8-M, Armv8.1-M architectures (e.g. the `Cortex-M33`_, `Cortex-M23`_,
+`Cortex-M55`_ processors) or dual-core Cortex-M on pre- Armv8-M architectures.
+It is the Platform Security Architecture (PSA) reference implementation
+aligning with `PSA Certified`_ guidelines, enabling chips,
+Real Time Operating Systems and devices to become PSA Certified.
+
+TF-M uses `Arm TrustZone technology`_ to isolate the Non-secure Proces
+sing Environment (NSPE) and the Secure Processing Environment (SPE) on
+Armv8-M and Armv8.1-M architectures while on pre-Armv8-M architecture,
+TF-M executes NSPE and SPE on two separate cores.
+
+**Trusted Firmware-M consists of:**
+
+- Secure Boot to authenticate integrity of NSPE and SPE images
+- TF-M Core responsible for controlling the isolation, communication and
+  execution within SPE and with NSPE
+- Crypto, Internal Trusted Storage (ITS), Protected Storage (PS) and
+  Attestation secure services
+
+.. figure:: readme_tfm_v8.png
+   :scale: 65 %
+   :align: center
+
+   Armv8-M based Cortex-M processor with TF-M
+
+Applications and Libraries in the Non-secure Processing Environment can
+utilize these secure services with a standardized set of PSA Functional APIs.
+Applications running on Cortex-M devices can leverage TF-M services to ensure
+secure connection with edge gateways and IoT cloud services. It also protects
+the critical security assets such as sensitive data, keys and certificates on
+the platform. TF-M is supported on several Cortex-M based
+:doc:`Microcontrollers </platform/ext/index>` and Real Time Operating
+Systems (RTOS).
 
 Terms ``TFM`` and ``TF-M`` are commonly used in documents and code and both
-refer to ``Trusted Firmware M.`` :doc:`Glossary </docs/reference/glossary>` has the list
-of terms and abbreviations.
+refer to ``Trusted Firmware M.`` :doc:`Glossary </docs/reference/glossary>`
+has the list of terms and abbreviations.
 
 #######
 License
@@ -151,6 +180,12 @@ Version history
 +-------------+--------------+--------------------+---------------+
 | v1.0        | 2020-03-27   | 1.0 release        | v20.03_API1.0 |
 +-------------+--------------+--------------------+---------------+
+
+.. _Cortex-M33: https://developer.arm.com/ip-products/processors/cortex-m/cortex-m33
+.. _Cortex-M23: https://developer.arm.com/ip-products/processors/cortex-m/cortex-m23
+.. _Cortex-M55: https://developer.arm.com/ip-products/processors/cortex-m/cortex-m55
+.. _PSA Certified: https://www.psacertified.org/about/developing-psa-certified/
+.. _Arm TrustZone technology: https://developer.arm.com/ip-products/security-ip/trustzone/trustzone-for-cortex-m
 
 --------------
 
