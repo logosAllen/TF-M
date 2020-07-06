@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cecd8c5_68a2cad4",
+        "filename": "platform/ext/target/musca_s1/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-07-06T11:59:37Z",
+      "side": 1,
+      "message": "This file is musca-s1 specific. Please do the same update in:\n \nplatform/ext/target/musca_b1/partition/flash_layout.h",
+      "revId": "3b72270b5efed8510cdd919a3c4d73d3a9b2c9ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
