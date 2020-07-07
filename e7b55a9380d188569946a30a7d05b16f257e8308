@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b05d0547_014eb220",
+        "filename": "platform/ext/common/iar/tfm_common_s.icf",
+        "patchSetId": 21
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-07T03:32:14Z",
+      "side": 1,
+      "message": "Can it be possible that some RAM code requires privileged permission?",
+      "range": {
+        "startLine": 25,
+        "startChar": 17,
+        "endLine": 25,
+        "endChar": 23
+      },
+      "revId": "e7b55a9380d188569946a30a7d05b16f257e8308",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fce60bb9_146df2c4",
+        "filename": "platform/ext/target/cypress/psoc64/Device/Source/iar/psoc6_ns.icf",
+        "patchSetId": 21
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-07T03:32:14Z",
+      "side": 1,
+      "message": "tabs",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 1
+      },
+      "revId": "e7b55a9380d188569946a30a7d05b16f257e8308",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
