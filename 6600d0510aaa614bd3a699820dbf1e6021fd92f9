@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17f10511_9f8a75c0",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-07-07T05:32:48Z",
+      "side": 1,
+      "message": "Can we remove the everywhere TFM prefix, here the title, and also the file name? I think hardware_abstraction_lay is good enough.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 5
+      },
+      "revId": "6600d0510aaa614bd3a699820dbf1e6021fd92f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a91ea68a_e441d8d6",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-07-07T05:32:48Z",
+      "side": 1,
+      "message": "History would be better. You are not a specification.\n\nAnd if you got changelogs at end of this document you dont need to mention  history so earlier.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 19
+      },
+      "revId": "6600d0510aaa614bd3a699820dbf1e6021fd92f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c61e8b1f_97c0a8c9",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-07-07T05:32:48Z",
+      "side": 1,
+      "message": "Version does not make sense for a design document.",
+      "range": {
+        "startLine": 19,
+        "startChar": 15,
+        "endLine": 19,
+        "endChar": 30
+      },
+      "revId": "6600d0510aaa614bd3a699820dbf1e6021fd92f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05c4d9bd_fbf57004",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-07-07T05:32:48Z",
+      "side": 1,
+      "message": "I think this section can be combined with the above item, and make only one paragraph here, because they are expressing the same meanings.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 11
+      },
+      "revId": "6600d0510aaa614bd3a699820dbf1e6021fd92f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34f76fdf_2bfec316",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-07-07T05:32:48Z",
+      "side": 1,
+      "message": "Remove this line.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 73
+      },
+      "revId": "6600d0510aaa614bd3a699820dbf1e6021fd92f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "baf30499_750dcf5c",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-07-07T05:32:48Z",
+      "side": 1,
+      "message": "reference.",
+      "range": {
+        "startLine": 65,
+        "startChar": 16,
+        "endLine": 65,
+        "endChar": 26
+      },
+      "revId": "6600d0510aaa614bd3a699820dbf1e6021fd92f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9146909_78b35a25",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-07-07T05:32:48Z",
+      "side": 1,
+      "message": "hal_structure",
+      "range": {
+        "startLine": 73,
+        "startChar": 18,
+        "endLine": 73,
+        "endChar": 35
+      },
+      "revId": "6600d0510aaa614bd3a699820dbf1e6021fd92f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8ac53b5_49b14f66",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-07-07T05:32:48Z",
+      "side": 1,
+      "message": "tfm_hal_status.h?",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 12
+      },
+      "revId": "6600d0510aaa614bd3a699820dbf1e6021fd92f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a69eec80_0e903d6b",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-07-07T05:32:48Z",
+      "side": 1,
+      "message": "Each increment contains breaking changes and resets minor to ZERO.",
+      "range": {
+        "startLine": 191,
+        "startChar": 21,
+        "endLine": 191,
+        "endChar": 45
+      },
+      "revId": "6600d0510aaa614bd3a699820dbf1e6021fd92f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7c759e2_139dfaaf",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-07-07T05:32:48Z",
+      "side": 1,
+      "message": "Each increments contains backward compatible features.",
+      "range": {
+        "startLine": 192,
+        "startChar": 21,
+        "endLine": 192,
+        "endChar": 52
+      },
+      "revId": "6600d0510aaa614bd3a699820dbf1e6021fd92f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fb9fc6b_5fb1c377",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-07-07T05:32:48Z",
+      "side": 1,
+      "message": "Provide a macro here such as:\n\nTFM_HAL_VERSION_CHECK(major,minor)",
+      "range": {
+        "startLine": 215,
+        "startChar": 8,
+        "endLine": 215,
+        "endChar": 16
+      },
+      "revId": "6600d0510aaa614bd3a699820dbf1e6021fd92f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
