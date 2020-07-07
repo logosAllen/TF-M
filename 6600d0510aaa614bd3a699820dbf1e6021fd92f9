@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "63ef6f9f_88be11c1",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-07T07:10:53Z",
+      "side": 1,
+      "message": "Of course could. Let me update it.",
+      "parentUuid": "17f10511_9f8a75c0",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 5
+      },
+      "revId": "6600d0510aaa614bd3a699820dbf1e6021fd92f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a91ea68a_e441d8d6",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-07-07T05:32:48Z",
       "side": 1,
       "message": "History would be better. You are not a specification.\n\nAnd if you got changelogs at end of this document you dont need to mention  history so earlier.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 19
+      },
+      "revId": "6600d0510aaa614bd3a699820dbf1e6021fd92f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dad361f6_306cc427",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-07T07:10:53Z",
+      "side": 1,
+      "message": "This chapter is just want to give a release summary and suggest the version here. And it is different the detail change history in the end.\nBut we can merge them together.",
+      "parentUuid": "a91ea68a_e441d8d6",
       "range": {
         "startLine": 12,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "331c9e5c_7e166f14",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-07T07:10:53Z",
+      "side": 1,
+      "message": "This is API version, not Doc version. Let met refine this chapter and only keep the API version here.",
+      "parentUuid": "c61e8b1f_97c0a8c9",
+      "range": {
+        "startLine": 19,
+        "startChar": 15,
+        "endLine": 19,
+        "endChar": 30
+      },
+      "revId": "6600d0510aaa614bd3a699820dbf1e6021fd92f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "05c4d9bd_fbf57004",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "6600d0510aaa614bd3a699820dbf1e6021fd92f9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95589f4d_eb718995",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-07T07:10:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "05c4d9bd_fbf57004",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 11
+      },
+      "revId": "6600d0510aaa614bd3a699820dbf1e6021fd92f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "bccd46f9_b00d3649",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-07T07:10:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "34f76fdf_2bfec316",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 73
+      },
+      "revId": "6600d0510aaa614bd3a699820dbf1e6021fd92f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "baf30499_750dcf5c",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 1
@@ -137,6 +257,30 @@
       "revId": "6600d0510aaa614bd3a699820dbf1e6021fd92f9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbb645e0_b4d94688",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-07T07:10:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "baf30499_750dcf5c",
+      "range": {
+        "startLine": 65,
+        "startChar": 16,
+        "endLine": 65,
+        "endChar": 26
+      },
+      "revId": "6600d0510aaa614bd3a699820dbf1e6021fd92f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "593a4cb5_0665a8ba",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-07T07:10:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a9146909_78b35a25",
+      "range": {
+        "startLine": 73,
+        "startChar": 18,
+        "endLine": 73,
+        "endChar": 35
+      },
+      "revId": "6600d0510aaa614bd3a699820dbf1e6021fd92f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8ac53b5_49b14f66",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 1
@@ -174,6 +342,30 @@
       "writtenOn": "2020-07-07T05:32:48Z",
       "side": 1,
       "message": "tfm_hal_status.h?",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 12
+      },
+      "revId": "6600d0510aaa614bd3a699820dbf1e6021fd92f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19e94b4c_e8cbe15b",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-07T07:10:53Z",
+      "side": 1,
+      "message": "This header file can be used to put all common macro and types, so I think the \"defs\" is better than \"status\".",
+      "parentUuid": "c8ac53b5_49b14f66",
       "range": {
         "startLine": 156,
         "startChar": 0,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "c6def2b1_ddd4c7d3",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-07T07:10:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a69eec80_0e903d6b",
+      "range": {
+        "startLine": 191,
+        "startChar": 21,
+        "endLine": 191,
+        "endChar": 45
+      },
+      "revId": "6600d0510aaa614bd3a699820dbf1e6021fd92f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7c759e2_139dfaaf",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 1
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "a2964cd4_35628e0a",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-07T07:10:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b7c759e2_139dfaaf",
+      "range": {
+        "startLine": 192,
+        "startChar": 21,
+        "endLine": 192,
+        "endChar": 52
+      },
+      "revId": "6600d0510aaa614bd3a699820dbf1e6021fd92f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5fb9fc6b_5fb1c377",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 1
@@ -243,6 +483,30 @@
       "writtenOn": "2020-07-07T05:32:48Z",
       "side": 1,
       "message": "Provide a macro here such as:\n\nTFM_HAL_VERSION_CHECK(major,minor)",
+      "range": {
+        "startLine": 215,
+        "startChar": 8,
+        "endLine": 215,
+        "endChar": 16
+      },
+      "revId": "6600d0510aaa614bd3a699820dbf1e6021fd92f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e37da034_e1b0be54",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-07T07:10:53Z",
+      "side": 1,
+      "message": "I think we just need to mention the version number, about do not need to mention about how to use it in TF-M.",
+      "parentUuid": "5fb9fc6b_5fb1c377",
       "range": {
         "startLine": 215,
         "startChar": 8,
