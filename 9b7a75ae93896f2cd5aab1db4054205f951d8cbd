@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "7409ffdc_0e350878",
+        "filename": "docs/introduction/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-07-08T03:30:08Z",
+      "side": 1,
+      "message": "Will this patch suppose to be the last commit before tagging? Shall we use a tag here rather than a hash which won\u0027t be this one after this patch merged.",
+      "range": {
+        "startLine": 154,
+        "startChar": 52,
+        "endLine": 154,
+        "endChar": 92
+      },
+      "revId": "9b7a75ae93896f2cd5aab1db4054205f951d8cbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "78700780_00153c0e",
         "filename": "docs/reference/releases/1.1.rst",
         "patchSetId": 2
@@ -36,6 +59,30 @@
       "writtenOn": "2020-07-08T03:13:33Z",
       "side": 1,
       "message": "Is it 1.6.0?",
+      "range": {
+        "startLine": 8,
+        "startChar": 23,
+        "endLine": 8,
+        "endChar": 28
+      },
+      "revId": "9b7a75ae93896f2cd5aab1db4054205f951d8cbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a6a27f4_b1da0c45",
+        "filename": "docs/reference/releases/1.1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-07-08T03:30:08Z",
+      "side": 1,
+      "message": "https://git.trustedfirmware.org/ci/tf-m-job-configs.git/commit/?id\u003d810d736147fff36f49ad486a91b03ae7d70ce04c",
+      "parentUuid": "78700780_00153c0e",
       "range": {
         "startLine": 8,
         "startChar": 23,
@@ -64,6 +111,29 @@
         "startChar": 1,
         "endLine": 19,
         "endChar": 35
+      },
+      "revId": "9b7a75ae93896f2cd5aab1db4054205f951d8cbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d9571a8_2671e1b5",
+        "filename": "docs/reference/releases/1.1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-07-08T03:30:08Z",
+      "side": 1,
+      "message": "Add one related: Remove the CMSIS 5 as a dependency repo.",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 28
       },
       "revId": "9b7a75ae93896f2cd5aab1db4054205f951d8cbd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
