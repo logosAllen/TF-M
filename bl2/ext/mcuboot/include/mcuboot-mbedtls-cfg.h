@@ -33,8 +33,8 @@
  * - RSA signature verification
  */
 
-#ifndef MCUBOOT_MBEDTLS_CONFIG_RSA
-#define MCUBOOT_MBEDTLS_CONFIG_RSA
+#ifndef MCUBOOT_MBEDCRYPTO_CONFIG
+#define MCUBOOT_MBEDCRYPTO_CONFIG
 
 /* System support */
 #define MBEDTLS_PLATFORM_C
@@ -85,4 +85,4 @@
 
 #include "mbedtls/check_config.h"
 
-#endif /* MCUBOOT_MBEDTLS_CONFIG_RSA */
+#endif /* MCUBOOT_MBEDCRYPTO_CONFIG */
