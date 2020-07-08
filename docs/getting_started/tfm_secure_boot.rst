@@ -49,8 +49,10 @@ and private key is in ``root-rsa-3072.pem``.
 .. Warning::
     DO NOT use them in production code, they are exclusively for testing!
 
-Private key must be stored in a safe place outside of the repository.
-``Imgtool.py`` can be used to generate new key pairs.
+The private key must be stored in a safe place outside of the repository.
+``imgtool.py`` (found in the ``scripts`` directory in the MCUBoot repository,
+or installed through the pip package manager) can be used to generate new key
+pairs.
 
 The bootloader can handle the secure and non-secure images independently
 (multiple image boot) or together (single image boot). In case of multiple image
@@ -276,21 +278,14 @@ modes are supported by which platforms:
 *******
 MCUBoot
 *******
-By default, the original MCUBoot from
-`GitHub <https://github.com/JuulLabs-OSS/mcuboot>`__ is used as the bootloader
-in TF-M. The repository must be cloned into the base folder (into which TF-M
-was cloned previously).::
+The MCUBoot project from `GitHub <https://github.com/JuulLabs-OSS/mcuboot>`__
+is used as the bootloader in TF-M. The repository must be cloned into the base
+folder (into which TF-M was cloned previously).::
 
     cd <TF-M base folder>
     git clone https://github.com/JuulLabs-OSS/mcuboot.git -b v1.6.0
     cd <TF-M build folder>
-    cmake -G"Unix Makefiles" -DTARGET_PLATFORM=AN521 -DCOMPILER=ARMCLANG -DMCUBOOT_REPO=UPSTREAM ../
-
-However, please note that it doesn't support the ``No-swap`` and ``RAM loading``
-upgrade strategies, therefore the platforms that don't support other upgrade
-strategies (e.g. ``Overwrite``) cannot be used with the original MCUBoot at the
-moment. To use the TF-M project's fork, the ``MCUBOOT_REPO=TF-M`` option
-must be added to the command line at the CMake configuration step.
+    cmake -G"Unix Makefiles" -DTARGET_PLATFORM=AN521 -DCOMPILER=ARMCLANG ../
 
 *******************
 Multiple image boot
@@ -361,12 +356,6 @@ Compile time switches:
     - **False:** TF-M built without bootloader. Secure image linked to the
       beginning of the device memory and executed after reset. If it is false
       then using any of the further compile time switches is invalid.
-- MCUBOOT_REPO (default: "UPSTREAM"):
-    - **"TF-M":** Use TF-M's MCUBoot fork as bootloader which is located in the
-      bl2/ext/mcuboot folder.
-    - **"UPSTREAM":** Use the original (upstream) MCUBoot as bootloader. Before
-      selecting this option please read the `MCUBoot`_ section for more
-      information and the limitations of using this option.
 - MCUBOOT_UPGRADE_STRATEGY (default: "OVERWRITE_ONLY"):
     - **"OVERWRITE_ONLY":** Default firmware upgrade operation with overwrite.
     - **"SWAP":** Activate swapping firmware upgrade operation.
@@ -478,24 +467,25 @@ Signing the images manually
 ***************************
 Normally the build system handles the signing (computing hash over the image
 and security critical manifest data and then signing the hash) of the firmware
-images. However, the images also can be signed manually by using the ``imgtool``
-Python program which is located in the ``bl2/ext/mcuboot/scripts`` directory.
-Issue the ``python3 imgtool.py sign --help`` command in the directory for more
-information about the mandatory and optional arguments. The tool takes an image
-in binary or Intel Hex format and adds a header and trailer that MCUBoot is
-expecting. In case of single image boot after a successful build the
-``tfm_full.bin`` build artifact (contains the concatenated secure and non-secure
-images) must be passed to the script and in case of multiple image boot the
-``tfm_s.bin`` and ``tfm_ns.bin`` binaries can be passed to prepare the signed
-images.
+images. However, the images also can be signed manually by using the ``wrapper``
+Python script, which is a wrapper over the ``imgtool`` Python module found in
+the MCUBoot repository or the pip package manager. It can be found in the
+``bl2/ext/mcuboot/scripts`` directory. Issue the ``python3 wrapper.py --help``
+command in the directory for more information about the mandatory and optional
+arguments. The tool takes an image in binary or Intel Hex format and adds a
+header and trailer that MCUBoot is expecting. In case of single image boot after
+a successful build the ``tfm_full.bin`` build artifact (contains the
+concatenated secure and non-secure images) must be passed to the script and in
+case of multiple image boot the ``tfm_s.bin`` and ``tfm_ns.bin`` binaries can be
+passed to prepare the signed images.
 
 Signing the secure image manually in case of multiple image boot
 ================================================================
 
 ::
 
-    python3 bl2/ext/mcuboot/scripts/imgtool.py sign \
-        --layout <build_dir>/image_macros_preprocessed_s.c \
+    python3 bl2/ext/mcuboot/scripts/wrapper.py \
+        -l <build_dir>/image_macros_preprocessed_s.c \
         -k <tfm_dir>/bl2/ext/mcuboot/root-rsa-3072.pem \
         --public-key-format full \
         --align 1 \

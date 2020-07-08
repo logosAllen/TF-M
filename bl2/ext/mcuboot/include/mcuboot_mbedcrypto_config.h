@@ -1,7 +1,7 @@
 /*
  *  Minimal configuration for using TLS in the bootloader
  *
- *  Copyright (C) 2006-2019, Arm Limited. All rights reserved.
+ *  Copyright (C) 2006-2020, Arm Limited. All rights reserved.
  *  Copyright (C) 2016, Linaro Ltd
  *
  *  SPDX-License-Identifier: Apache-2.0
@@ -33,8 +33,8 @@
  * - RSA signature verification
  */
 
-#ifndef MCUBOOT_MBEDTLS_CONFIG_RSA
-#define MCUBOOT_MBEDTLS_CONFIG_RSA
+#ifndef MCUBOOT_MBEDCRYPTO_CONFIG
+#define MCUBOOT_MBEDCRYPTO_CONFIG
 
 /* System support */
 #define MBEDTLS_PLATFORM_C
@@ -85,4 +85,4 @@
 
 #include "mbedtls/check_config.h"
 
-#endif /* MCUBOOT_MBEDTLS_CONFIG_RSA */
+#endif /* MCUBOOT_MBEDCRYPTO_CONFIG */

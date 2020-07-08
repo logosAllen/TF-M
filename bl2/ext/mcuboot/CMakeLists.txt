@@ -29,14 +29,10 @@ elseif(NOT BL2)
     return()
 endif()
 
-#Set the appropriate MCUBoot path
-if (MCUBOOT_REPO STREQUAL "TF-M")
-	get_filename_component(MCUBOOT_DIR ${CMAKE_CURRENT_LIST_DIR} ABSOLUTE)
-else()
-	get_filename_component(MCUBOOT_DIR "${TFM_ROOT_DIR}/../mcuboot/boot" ABSOLUTE)
-	if (NOT EXISTS ${MCUBOOT_DIR})
-		message(FATAL_ERROR "Missing MCUBoot. Please clone the MCUBoot repo to directory \"${MCUBOOT_DIR}\".")
-	endif()
+#Set the MCUBoot path
+get_filename_component(MCUBOOT_DIR "${TFM_ROOT_DIR}/../mcuboot/boot" ABSOLUTE)
+if (NOT EXISTS ${MCUBOOT_DIR})
+	message(FATAL_ERROR "Missing MCUBoot. Please clone the MCUBoot repo to directory \"${MCUBOOT_DIR}\".")
 endif()
 
 if (NOT DEFINED MBEDCRYPTO_C_FLAGS_BL2)
@@ -93,23 +89,14 @@ list(APPEND ALL_SRC_C
 		"${MCUBOOT_DIR}/bootutil/src/image_validate.c"
 		"${MCUBOOT_DIR}/bootutil/src/image_rsa.c"
 		"${MCUBOOT_DIR}/bootutil/src/tlv.c"
+		"${MCUBOOT_DIR}/bootutil/src/boot_record.c"
+		"${MCUBOOT_DIR}/bootutil/src/swap_scratch.c"
+		"${MCUBOOT_DIR}/bootutil/src/swap_move.c"
+		"${MCUBOOT_DIR}/bootutil/src/swap_misc.c"
 	)
-
-if (MCUBOOT_REPO STREQUAL "TF-M")
-	list(APPEND ALL_SRC_C
-			"${TFM_ROOT_DIR}/bl2/src/boot_record.c"
-		)
-else()
-	list(APPEND ALL_SRC_C
-			"${MCUBOOT_DIR}/bootutil/src/boot_record.c"
-			"${MCUBOOT_DIR}/bootutil/src/swap_scratch.c"
-			"${MCUBOOT_DIR}/bootutil/src/swap_move.c"
-			"${MCUBOOT_DIR}/bootutil/src/swap_misc.c"
-	)
-endif()
 
 #Define location of Mbed Crypto source, build, and installation directory.
-set(MBEDTLS_CONFIG_FILE "config-rsa.h")
+set(MBEDTLS_CONFIG_FILE "mcuboot_mbedcrypto_config.h")
 set(MBEDTLS_CONFIG_PATH "${TFM_ROOT_DIR}/bl2/ext/mcuboot/include")
 get_filename_component(MBEDCRYPTO_SOURCE_DIR "${TFM_ROOT_DIR}/../mbed-crypto" ABSOLUTE)
 if(NOT EXISTS ${MBEDCRYPTO_SOURCE_DIR})
@@ -194,7 +181,6 @@ compiler_generate_hex_output(${PROJECT_NAME})
 #Generate elf file from axf
 compiler_generate_elf_output(${PROJECT_NAME})
 
-message("- MCUBOOT_REPO: '${MCUBOOT_REPO}'.")
 message("- MCUBOOT_IMAGE_NUMBER: '${MCUBOOT_IMAGE_NUMBER}'.")
 message("- MCUBOOT_UPGRADE_STRATEGY: '${MCUBOOT_UPGRADE_STRATEGY}'.")
 message("- MCUBOOT_SIGNATURE_TYPE: '${MCUBOOT_SIGNATURE_TYPE}'.")
@@ -204,17 +190,8 @@ message("- MCUBOOT_LOG_LEVEL: '${MCUBOOT_LOG_LEVEL}'.")
 get_property(_log_levels CACHE MCUBOOT_LOG_LEVEL PROPERTY STRINGS)
 list(FIND _log_levels ${MCUBOOT_LOG_LEVEL} LOG_LEVEL_ID)
 
-if (MCUBOOT_REPO STREQUAL "UPSTREAM")
-	set(MCUBOOT_HW_ROLLBACK_PROT On)
-	set(MCUBOOT_MEASURED_BOOT On)
-
-	#FixMe: This becomes unnecessary and can be deleted once the sign_key.c file
-	#in upstream MCUboot includes the mcuboot_config.h file and starts "reading"
-	#the configuration macros from there.
-	if (MCUBOOT_HW_KEY)
-		target_compile_definitions(${PROJECT_NAME} PRIVATE MCUBOOT_HW_KEY)
-	endif()
-endif()
+set(MCUBOOT_HW_ROLLBACK_PROT On)
+set(MCUBOOT_MEASURED_BOOT On)
 
 if(MCUBOOT_SIGNATURE_TYPE STREQUAL "RSA-3072")
 	set(MCUBOOT_SIGN_RSA On)
@@ -235,16 +212,14 @@ endif()
 #FixMe: This becomes unnecessary and can be deleted once the sign_key.c file
 #in upstream MCUboot includes the mcuboot_config.h file and starts "reading"
 #the configuration macros from there.
-if (MCUBOOT_REPO STREQUAL "UPSTREAM" AND MCUBOOT_HW_KEY)
+if (MCUBOOT_HW_KEY)
+	target_compile_definitions(${PROJECT_NAME} PRIVATE MCUBOOT_HW_KEY)
+
 	set(MCUBOOT_HW_KEY Off)
 	configure_file("${CMAKE_CURRENT_LIST_DIR}/include/mcuboot_config/mcuboot_config.h.in"
 				   "${CMAKE_CURRENT_BINARY_DIR}/mcuboot_config/mcuboot_config.h"
 				   @ONLY)
 	set(MCUBOOT_HW_KEY On)
-else()
-	configure_file("${CMAKE_CURRENT_LIST_DIR}/include/mcuboot_config/mcuboot_config.h.in"
-				   "${CMAKE_CURRENT_BINARY_DIR}/mcuboot_config/mcuboot_config.h"
-				   @ONLY)
 endif()
 
 target_compile_definitions(${PROJECT_NAME} PRIVATE MBEDTLS_CONFIG_FILE="${MBEDTLS_CONFIG_FILE}")
