@@ -308,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "588f9acd_65b64936",
+        "filename": "docs/reference/releases/1.1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-07-08T07:20:45Z",
+      "side": 1,
+      "message": "I think we don\u0027t need to add this if this is meant to be minor items.\nPeople unstandand there would always be minor improvements and fixes in software releases.",
+      "parentUuid": "2d7cc007_0ae7aa2d",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 28
+      },
+      "revId": "9b7a75ae93896f2cd5aab1db4054205f951d8cbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "48b9b1be_16852fb8",
         "filename": "docs/reference/releases/1.1.rst",
         "patchSetId": 2
@@ -452,6 +476,24 @@
       "side": 1,
       "message": "I actually was not sure. in the platform sections I only listed the newly supported platforms, but that is clearly stated in the chapter titles. Having a \"New known issues\" section sounded a bit strange to me. and under a chapter called \"Known issues\" I felt more correct to list everything we know of. \n\nMaybe we could have 2 chapters instead of this one, with the titles:\n\"Known issues in addition to 1.0\"\n\"Issues fixed since 1.0\"",
       "parentUuid": "710774f2_fc7702c1",
+      "revId": "9b7a75ae93896f2cd5aab1db4054205f951d8cbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4536660b_cba70a37",
+        "filename": "docs/reference/releases/1.1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-07-08T07:20:45Z",
+      "side": 1,
+      "message": "I had a very brief check on the tf-a change logs. They seem to list all the known issues.\nSo erh...should be OK to keep like this.\nBut we do need to list what are the known issues of the last release being fixed if any.",
+      "parentUuid": "d4460088_e1ae46ea",
       "revId": "9b7a75ae93896f2cd5aab1db4054205f951d8cbd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
