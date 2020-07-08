@@ -48,6 +48,53 @@
     },
     {
       "key": {
+        "uuid": "36e844ef_d69e807f",
+        "filename": "docs/introduction/readme.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-07-08T04:00:27Z",
+      "side": 1,
+      "message": "It is still possible that someone implement dual-core with v8m without TZ.\n\nSo gave some brief introduction would be better.",
+      "parentUuid": "4ed09544_bca0ffd0",
+      "range": {
+        "startLine": 14,
+        "startChar": 42,
+        "endLine": 15,
+        "endChar": 48
+      },
+      "revId": "0589d77b1a492696b7105ec77dffa5e7a41498a2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57adaf9f_76a9b10d",
+        "filename": "docs/introduction/readme.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-07-08T04:00:27Z",
+      "side": 1,
+      "message": "This is not for v8m, this is the all PSA FF compiled design.",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 29,
+        "endChar": 42
+      },
+      "revId": "0589d77b1a492696b7105ec77dffa5e7a41498a2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "05684373_881dc634",
         "filename": "docs/introduction/readme.rst",
         "patchSetId": 4
