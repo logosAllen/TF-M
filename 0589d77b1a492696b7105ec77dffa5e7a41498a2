@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7350890f_30f8f3b9",
+        "filename": "docs/introduction/readme.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-08T03:47:19Z",
+      "side": 1,
+      "message": "It is too specific here. There are use cases of A + M and Armv8-M on dual-cpu platform.\ndual-core platform can be more general.",
+      "range": {
+        "startLine": 7,
+        "startChar": 39,
+        "endLine": 7,
+        "endChar": 77
+      },
+      "revId": "0589d77b1a492696b7105ec77dffa5e7a41498a2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ed09544_bca0ffd0",
+        "filename": "docs/introduction/readme.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-08T03:47:19Z",
+      "side": 1,
+      "message": "It can be more precise.\n- pre-Armv8-M arch and dual-cpu platforms are not the identical terms. Please don\u0027t mix them here.\n- TF-M only runs on the secure core. NSPE is out of scope of TF-M on dual-cpu platform.\n\nI\u0027m not sure if we really need to cover so many details in a top-level readme here. Request @Ken Liu to review.",
+      "range": {
+        "startLine": 14,
+        "startChar": 42,
+        "endLine": 15,
+        "endChar": 48
+      },
+      "revId": "0589d77b1a492696b7105ec77dffa5e7a41498a2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05684373_881dc634",
+        "filename": "docs/introduction/readme.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-08T03:47:19Z",
+      "side": 1,
+      "message": "Why remove vendor name?",
+      "revId": "0589d77b1a492696b7105ec77dffa5e7a41498a2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbf967f5_534781bc",
+        "filename": "docs/introduction/readme.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-08T03:47:19Z",
+      "side": 1,
+      "message": "Why remove vendor name?",
+      "revId": "0589d77b1a492696b7105ec77dffa5e7a41498a2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
