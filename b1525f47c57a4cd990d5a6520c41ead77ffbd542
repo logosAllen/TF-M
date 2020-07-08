@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "f41afc6d_5bcb9b9d",
+        "filename": "docs/reference/releases/1.1.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-07-08T14:05:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bed5426_2491f11d",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 28
+      },
+      "revId": "b1525f47c57a4cd990d5a6520c41ead77ffbd542",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e298df50_8ede6f73",
         "filename": "docs/reference/releases/1.1.rst",
         "patchSetId": 3
@@ -142,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "84dfb545_7d40da7e",
+        "filename": "docs/reference/releases/1.1.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-07-08T14:05:48Z",
+      "side": 1,
+      "message": "Ignoring this",
+      "parentUuid": "bf9eaeab_600ab7e3",
+      "range": {
+        "startLine": 35,
+        "startChar": 16,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "b1525f47c57a4cd990d5a6520c41ead77ffbd542",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b447d70b_5a318ded",
         "filename": "docs/reference/releases/1.1.rst",
         "patchSetId": 3
@@ -153,6 +201,30 @@
       "writtenOn": "2020-07-08T13:12:46Z",
       "side": 1,
       "message": "\"The WRITE_ONCE assets created by PS regressions tests are updateable after reboot. The issue has been traced to the test and not a flaw with the PS Service implementation.\"",
+      "range": {
+        "startLine": 100,
+        "startChar": 42,
+        "endLine": 102,
+        "endChar": 75
+      },
+      "revId": "b1525f47c57a4cd990d5a6520c41ead77ffbd542",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b28f1eb_57a69dae",
+        "filename": "docs/reference/releases/1.1.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-07-08T14:05:48Z",
+      "side": 1,
+      "message": "This issue is removed already in a later patchset",
+      "parentUuid": "b447d70b_5a318ded",
       "range": {
         "startLine": 100,
         "startChar": 42,
@@ -283,6 +355,30 @@
     },
     {
       "key": {
+        "uuid": "302bdba7_5f1ba722",
+        "filename": "docs/reference/releases/1.1.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-07-08T14:05:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec30e8dc_94cba87f",
+      "range": {
+        "startLine": 103,
+        "startChar": 7,
+        "endLine": 103,
+        "endChar": 20
+      },
+      "revId": "b1525f47c57a4cd990d5a6520c41ead77ffbd542",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a7f5a1fb_7e67aa01",
         "filename": "docs/reference/releases/1.1.rst",
         "patchSetId": 3
@@ -294,6 +390,30 @@
       "writtenOn": "2020-07-08T13:12:46Z",
       "side": 1,
       "message": "remove this sentence since now we know more about the issue. Suggest : \"There is an issue with Musca-B1 QSPI flash that causes this failure. The fix is under investigation.\"",
+      "range": {
+        "startLine": 115,
+        "startChar": 54,
+        "endLine": 117,
+        "endChar": 55
+      },
+      "revId": "b1525f47c57a4cd990d5a6520c41ead77ffbd542",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ac4eae6_10685374",
+        "filename": "docs/reference/releases/1.1.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-07-08T14:05:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7f5a1fb_7e67aa01",
       "range": {
         "startLine": 115,
         "startChar": 54,
