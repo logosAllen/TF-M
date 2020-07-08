@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "9e28de7f_b83250c8",
+        "filename": "docs/design_documents/dual-cpu/communication_prototype_between_nspe_and_spe_in_dual_core_systems.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-08T03:19:22Z",
+      "side": 1,
+      "message": "It may provide a wrong impression that the version prior to TF-Mv1.0-RC3 can support multiple outstanding client calls.\nIt is a design document and therefore the timing and version is not so significant.\nAn alternative is to directly move this line.",
+      "range": {
+        "startLine": 136,
+        "startChar": 28,
+        "endLine": 136,
+        "endChar": 62
+      },
+      "revId": "9b7a75ae93896f2cd5aab1db4054205f951d8cbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "78700780_00153c0e",
         "filename": "docs/reference/releases/1.1.rst",
         "patchSetId": 2
@@ -18,6 +41,29 @@
         "startChar": 23,
         "endLine": 8,
         "endChar": 28
+      },
+      "revId": "9b7a75ae93896f2cd5aab1db4054205f951d8cbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "147c6af2_61386ab0",
+        "filename": "docs/reference/releases/1.1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-08T03:19:22Z",
+      "side": 1,
+      "message": "\"Add Profile Small\" can be more general.\nAdding build config is part of Profiles work.",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 35
       },
       "revId": "9b7a75ae93896f2cd5aab1db4054205f951d8cbd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
