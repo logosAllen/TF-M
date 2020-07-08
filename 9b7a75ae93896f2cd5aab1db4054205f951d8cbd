@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "75d5c127_2e801b47",
+        "filename": "docs/design_documents/dual-cpu/communication_prototype_between_nspe_and_spe_in_dual_core_systems.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-07-08T06:19:35Z",
+      "side": 1,
+      "message": "That\u0027s right. I removed the change",
+      "parentUuid": "9e28de7f_b83250c8",
+      "range": {
+        "startLine": 136,
+        "startChar": 28,
+        "endLine": 136,
+        "endChar": 62
+      },
+      "revId": "9b7a75ae93896f2cd5aab1db4054205f951d8cbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7409ffdc_0e350878",
         "filename": "docs/introduction/readme.rst",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2020-07-08T03:30:08Z",
       "side": 1,
       "message": "Will this patch suppose to be the last commit before tagging? Shall we use a tag here rather than a hash which won\u0027t be this one after this patch merged.",
+      "range": {
+        "startLine": 154,
+        "startChar": 52,
+        "endLine": 154,
+        "endChar": 92
+      },
+      "revId": "9b7a75ae93896f2cd5aab1db4054205f951d8cbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b80819c_e2a5ed8e",
+        "filename": "docs/introduction/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-07-08T06:19:35Z",
+      "side": 1,
+      "message": "As far as I know the PSA-arch test repo will not be tagged for this release. So we need to use commit hash here.",
+      "parentUuid": "7409ffdc_0e350878",
       "range": {
         "startLine": 154,
         "startChar": 52,
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "0bb9051e_92c2b255",
+        "filename": "docs/reference/releases/1.1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-07-08T06:19:35Z",
+      "side": 1,
+      "message": "That\u0027s right, I don\u0027t know how I missed that.",
+      "parentUuid": "1a6a27f4_b1da0c45",
+      "range": {
+        "startLine": 8,
+        "startChar": 23,
+        "endLine": 8,
+        "endChar": 28
+      },
+      "revId": "9b7a75ae93896f2cd5aab1db4054205f951d8cbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "147c6af2_61386ab0",
         "filename": "docs/reference/releases/1.1.rst",
         "patchSetId": 2
@@ -106,6 +178,30 @@
       "writtenOn": "2020-07-08T03:19:22Z",
       "side": 1,
       "message": "\"Add Profile Small\" can be more general.\nAdding build config is part of Profiles work.",
+      "range": {
+        "startLine": 19,
+        "startChar": 1,
+        "endLine": 19,
+        "endChar": 35
+      },
+      "revId": "9b7a75ae93896f2cd5aab1db4054205f951d8cbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c2549e6_e690b988",
+        "filename": "docs/reference/releases/1.1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-07-08T06:19:35Z",
+      "side": 1,
+      "message": "I rephrased the point, please check whether it is OK",
+      "parentUuid": "147c6af2_61386ab0",
       "range": {
         "startLine": 19,
         "startChar": 1,
@@ -141,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "e10a77d1_4b7b09be",
+        "filename": "docs/reference/releases/1.1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-07-08T06:19:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d9571a8_2671e1b5",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 28
+      },
+      "revId": "9b7a75ae93896f2cd5aab1db4054205f951d8cbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "73770d24_d023323c",
         "filename": "docs/reference/releases/1.1.rst",
         "patchSetId": 2
@@ -152,6 +272,30 @@
       "writtenOn": "2020-07-08T03:25:34Z",
       "side": 1,
       "message": "Can we list the major items",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 28
+      },
+      "revId": "9b7a75ae93896f2cd5aab1db4054205f951d8cbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d7cc007_0ae7aa2d",
+        "filename": "docs/reference/releases/1.1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-07-08T06:19:35Z",
+      "side": 1,
+      "message": "My idea was that the points above are the ones that I considered major. I rephrased the point to reflect this more. Do you have anything specific in mind that is missing from the list?",
+      "parentUuid": "73770d24_d023323c",
       "range": {
         "startLine": 38,
         "startChar": 2,
@@ -290,6 +434,24 @@
       "writtenOn": "2020-07-08T03:13:33Z",
       "side": 1,
       "message": "Actually I noticed most of the know issues are the same as 1.0.\nIs it necessary to copy and paste here?",
+      "revId": "9b7a75ae93896f2cd5aab1db4054205f951d8cbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4460088_e1ae46ea",
+        "filename": "docs/reference/releases/1.1.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-07-08T06:19:35Z",
+      "side": 1,
+      "message": "I actually was not sure. in the platform sections I only listed the newly supported platforms, but that is clearly stated in the chapter titles. Having a \"New known issues\" section sounded a bit strange to me. and under a chapter called \"Known issues\" I felt more correct to list everything we know of. \n\nMaybe we could have 2 chapters instead of this one, with the titles:\n\"Known issues in addition to 1.0\"\n\"Issues fixed since 1.0\"",
+      "parentUuid": "710774f2_fc7702c1",
       "revId": "9b7a75ae93896f2cd5aab1db4054205f951d8cbd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
