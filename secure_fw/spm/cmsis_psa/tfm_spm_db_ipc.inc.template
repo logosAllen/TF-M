@@ -243,7 +243,7 @@ const struct tfm_spm_partition_memory_data_t memory_data_list[] =
 /**************************************************************************/
 static struct partition_t partition_list [] =
 {
-    {{'{{0}}'}}, /* placeholder for Non-secure internal partition */
+    {{'{0}'}}, /* placeholder for Non-secure internal partition */
 
 {% for manifest in manifests %}
     /* -----------------------------------------------------------------------*/
@@ -254,7 +254,6 @@ static struct partition_t partition_list [] =
     {% endif %}
     {{'{'}}
     /* Runtime data */
-        .runtime_data             = {0},
         .static_data              = NULL,
         .platform_data_list       = NULL,
     {{'},'}}
