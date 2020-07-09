@@ -357,6 +357,7 @@ function(set_up_secure_fw_build)
 	set(INTERFACE_SRC_DIR "${INTERFACE_DIR}/src")
 	set(EXPORT_INC_DIR "export/tfm/include")
 	set(EXPORT_SRC_DIR "export/tfm/src")
+	set(EXPORT_EXT_DIR "export/ext")
 	#Headers
 	install(FILES       ${INTERFACE_INC_DIR}/psa/client.h
 						${INTERFACE_INC_DIR}/psa/error.h
@@ -373,6 +374,9 @@ function(set_up_secure_fw_build)
 						${INTERFACE_INC_DIR}/tfm_ns_interface.h
 						${INTERFACE_INC_DIR}/tfm_ns_svc.h
 			DESTINATION ${EXPORT_INC_DIR})
+
+	install(FILES       ${INTERFACE_INC_DIR}/ext/tz_context.h
+			DESTINATION ${EXPORT_EXT_DIR})
 
 	if (TFM_MULTI_CORE_TOPOLOGY)
 		install(FILES       ${INTERFACE_INC_DIR}/tfm_multi_core_api.h
