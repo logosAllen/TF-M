@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "264217d3_55e4a88f",
+        "filename": "secure_fw/spm/model_ipc/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-07-10T10:16:46Z",
+      "side": 1,
+      "message": "will do in a new patch",
+      "parentUuid": "9dbf3d43_b827116d",
+      "range": {
+        "startLine": 402,
+        "startChar": 45,
+        "endLine": 402,
+        "endChar": 55
+      },
+      "revId": "f27c812ca2d88d0b31461a85e591cd5951df5ecb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a161e91_7e5fb2c4",
         "filename": "secure_fw/spm/model_ipc/spm_ipc.c",
         "patchSetId": 2
@@ -60,6 +84,30 @@
       "writtenOn": "2020-07-10T06:22:14Z",
       "side": 1,
       "message": "ditto. The meaning of this variable has changed, change the name?",
+      "range": {
+        "startLine": 1290,
+        "startChar": 45,
+        "endLine": 1290,
+        "endChar": 55
+      },
+      "revId": "f27c812ca2d88d0b31461a85e591cd5951df5ecb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66924dba_aa24e727",
+        "filename": "secure_fw/spm/model_ipc/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1290,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-07-10T10:16:46Z",
+      "side": 1,
+      "message": "same",
+      "parentUuid": "5a161e91_7e5fb2c4",
       "range": {
         "startLine": 1290,
         "startChar": 45,
