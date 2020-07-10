@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9dbca609_479c09f8",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-10T09:31:00Z",
+      "side": 1,
+      "message": "you are right. let me add it.",
+      "parentUuid": "f61a0998_7030069b",
+      "revId": "510720dbaac4cd6d02a24de2454ee26c013dae1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2e758f5a_515abb4b",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 8
@@ -30,6 +48,30 @@
       "writtenOn": "2020-07-10T08:50:50Z",
       "side": 1,
       "message": "indicate a non-secure entry area.\n\n\"This value is a Memory Information Type that\" can be removed. The same as the other types.",
+      "range": {
+        "startLine": 392,
+        "startChar": 37,
+        "endLine": 393,
+        "endChar": 39
+      },
+      "revId": "510720dbaac4cd6d02a24de2454ee26c013dae1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4a93b79_07b22546",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-10T09:31:00Z",
+      "side": 1,
+      "message": "Yes, it is better and simple.",
+      "parentUuid": "2e758f5a_515abb4b",
       "range": {
         "startLine": 392,
         "startChar": 37,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "0b855e70_6ccccff7",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-10T09:31:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7caa4f3b_e98f7740",
+      "range": {
+        "startLine": 413,
+        "startChar": 14,
+        "endLine": 413,
+        "endChar": 27
+      },
+      "revId": "510720dbaac4cd6d02a24de2454ee26c013dae1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1644922_dd6bf8c6",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 8
@@ -76,6 +142,30 @@
       "writtenOn": "2020-07-10T08:50:50Z",
       "side": 1,
       "message": "It can be separated into another sentence. But I\u0027m not sure if it is really important to highlight this. Actually, whether platform (and why arch? why not platform?) default settings can be overwritten more depends on the configurations on platform itself.",
+      "range": {
+        "startLine": 413,
+        "startChar": 66,
+        "endLine": 414,
+        "endChar": 32
+      },
+      "revId": "510720dbaac4cd6d02a24de2454ee26c013dae1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de3abdc1_351cc32f",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-10T09:31:00Z",
+      "side": 1,
+      "message": "I will update the platform init function.\nHere, \"overriding\" is not for the default setting. It mean some init had been done before this function, like arch init or some platform common init, they can be re-configured in this function by platform.",
+      "parentUuid": "e1644922_dd6bf8c6",
       "range": {
         "startLine": 413,
         "startChar": 66,
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "c564864b_08fcd985",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-10T09:31:00Z",
+      "side": 1,
+      "message": "Yes, it looks better.",
+      "parentUuid": "1bcedfc2_5ae8ecd7",
+      "range": {
+        "startLine": 416,
+        "startChar": 3,
+        "endLine": 416,
+        "endChar": 32
+      },
+      "revId": "510720dbaac4cd6d02a24de2454ee26c013dae1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f1185e7e_2deae202",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 8
@@ -122,6 +236,30 @@
       "writtenOn": "2020-07-10T08:50:50Z",
       "side": 1,
       "message": "Can you be more specific about \"shrink\" opertion?",
+      "range": {
+        "startLine": 417,
+        "startChar": 28,
+        "endLine": 417,
+        "endChar": 35
+      },
+      "revId": "510720dbaac4cd6d02a24de2454ee26c013dae1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43b41d27_168c753e",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-10T09:31:00Z",
+      "side": 1,
+      "message": "It means the isolation init is mainly for the SPM initialization, we do not need to care about the SP regions or others which not related with the SPM.",
+      "parentUuid": "f1185e7e_2deae202",
       "range": {
         "startLine": 417,
         "startChar": 28,
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "6d00f8b0_f4f31284",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-10T09:31:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "67193409_2eac6a93",
+      "range": {
+        "startLine": 420,
+        "startChar": 31,
+        "endLine": 420,
+        "endChar": 40
+      },
+      "revId": "510720dbaac4cd6d02a24de2454ee26c013dae1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a5a7278_55788cee",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 8
@@ -168,6 +330,30 @@
       "writtenOn": "2020-07-10T08:50:50Z",
       "side": 1,
       "message": "Please either explicitly write `No` or fill `--`, other than putting a blank cell, which can be confusing.",
+      "range": {
+        "startLine": 435,
+        "startChar": 42,
+        "endLine": 435,
+        "endChar": 48
+      },
+      "revId": "510720dbaac4cd6d02a24de2454ee26c013dae1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5beeaf28_3ff8db12",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-10T09:31:00Z",
+      "side": 1,
+      "message": "Good suggestion.",
+      "parentUuid": "1a5a7278_55788cee",
       "range": {
         "startLine": 435,
         "startChar": 42,
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "0b96ed65_1fb0576a",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-10T09:31:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e3720f30_aa94e5f1",
+      "range": {
+        "startLine": 440,
+        "startChar": 31,
+        "endLine": 440,
+        "endChar": 66
+      },
+      "revId": "510720dbaac4cd6d02a24de2454ee26c013dae1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8526c785_87f1ffaa",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 8
@@ -226,6 +436,30 @@
     },
     {
       "key": {
+        "uuid": "02bbe109_8112741e",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-10T09:31:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8526c785_87f1ffaa",
+      "range": {
+        "startLine": 442,
+        "startChar": 23,
+        "endLine": 442,
+        "endChar": 34
+      },
+      "revId": "510720dbaac4cd6d02a24de2454ee26c013dae1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb301600_0bcefa59",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 8
@@ -237,6 +471,30 @@
       "writtenOn": "2020-07-10T08:50:50Z",
       "side": 1,
       "message": "vector table is automatically set in NS startup file.\nNS MSP is automatically configured by the stack base address value at the beginning of vector table.\nI\u0027m not sure why NS has to rely on S to configure those. The more precise example I guess is to specify the proper entry point of NS when jumping from S side.",
+      "range": {
+        "startLine": 447,
+        "startChar": 68,
+        "endLine": 448,
+        "endChar": 26
+      },
+      "revId": "510720dbaac4cd6d02a24de2454ee26c013dae1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "160eb4ae_8300b0fd",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-10T09:31:00Z",
+      "side": 1,
+      "message": "Good point, let me investigate about it. This process is just follow the current usage. I will refine it if necessary.",
+      "parentUuid": "fb301600_0bcefa59",
       "range": {
         "startLine": 447,
         "startChar": 68,
@@ -295,6 +553,54 @@
     },
     {
       "key": {
+        "uuid": "d41ae888_11a86471",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-10T09:31:00Z",
+      "side": 1,
+      "message": "let me to refine it.",
+      "parentUuid": "a16e2772_f73ef58c",
+      "range": {
+        "startLine": 451,
+        "startChar": 25,
+        "endLine": 451,
+        "endChar": 44
+      },
+      "revId": "510720dbaac4cd6d02a24de2454ee26c013dae1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc03a6c5_cda5edf2",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-10T09:31:00Z",
+      "side": 1,
+      "message": "let me change to \"except that\".",
+      "parentUuid": "28d350ee_d5e69630",
+      "range": {
+        "startLine": 451,
+        "startChar": 46,
+        "endLine": 451,
+        "endChar": 55
+      },
+      "revId": "510720dbaac4cd6d02a24de2454ee26c013dae1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ef17b8a_a6a7ef89",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 8
@@ -306,6 +612,30 @@
       "writtenOn": "2020-07-10T08:50:50Z",
       "side": 1,
       "message": "Can you be more specific about this term?",
+      "range": {
+        "startLine": 452,
+        "startChar": 18,
+        "endLine": 452,
+        "endChar": 49
+      },
+      "revId": "510720dbaac4cd6d02a24de2454ee26c013dae1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "183a984c_ce0ada28",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-10T09:31:00Z",
+      "side": 1,
+      "message": "ditto.",
+      "parentUuid": "8ef17b8a_a6a7ef89",
       "range": {
         "startLine": 452,
         "startChar": 18,
@@ -341,6 +671,30 @@
     },
     {
       "key": {
+        "uuid": "c2612d48_3f4fce26",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-10T09:31:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "87d13739_ea9d66ae",
+      "range": {
+        "startLine": 466,
+        "startChar": 53,
+        "endLine": 466,
+        "endChar": 60
+      },
+      "revId": "510720dbaac4cd6d02a24de2454ee26c013dae1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ad32dd1_a70939c6",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 8
@@ -352,6 +706,30 @@
       "writtenOn": "2020-07-10T08:50:50Z",
       "side": 1,
       "message": "Again. Why architecture? Shouldn\u0027t it be the scope of a platform?",
+      "range": {
+        "startLine": 469,
+        "startChar": 58,
+        "endLine": 469,
+        "endChar": 70
+      },
+      "revId": "510720dbaac4cd6d02a24de2454ee26c013dae1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3784e82f_7269cc43",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-10T09:31:00Z",
+      "side": 1,
+      "message": "Same as above, and I will refine this function to include the arch and platform common.",
+      "parentUuid": "9ad32dd1_a70939c6",
       "range": {
         "startLine": 469,
         "startChar": 58,
@@ -387,6 +765,30 @@
     },
     {
       "key": {
+        "uuid": "25425476_85c0d543",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-10T09:31:00Z",
+      "side": 1,
+      "message": "Forget it.",
+      "parentUuid": "7c9fe1fe_d273872a",
+      "range": {
+        "startLine": 473,
+        "startChar": 40,
+        "endLine": 473,
+        "endChar": 48
+      },
+      "revId": "510720dbaac4cd6d02a24de2454ee26c013dae1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f0c848f0_191da914",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 8
@@ -398,6 +800,30 @@
       "writtenOn": "2020-07-10T08:50:50Z",
       "side": 1,
       "message": "deinitialize",
+      "range": {
+        "startLine": 490,
+        "startChar": 46,
+        "endLine": 490,
+        "endChar": 58
+      },
+      "revId": "510720dbaac4cd6d02a24de2454ee26c013dae1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6878c3e5_77527dd4",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-10T09:31:00Z",
+      "side": 1,
+      "message": "I think it should be \"uninitialized\".",
+      "parentUuid": "f0c848f0_191da914",
       "range": {
         "startLine": 490,
         "startChar": 46,
@@ -433,6 +859,30 @@
     },
     {
       "key": {
+        "uuid": "5d1c2eaf_627a772a",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-10T09:31:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a11a4592_5ff09b4c",
+      "range": {
+        "startLine": 493,
+        "startChar": 52,
+        "endLine": 493,
+        "endChar": 53
+      },
+      "revId": "510720dbaac4cd6d02a24de2454ee26c013dae1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1cb4327_5f3a53ca",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 8
@@ -444,6 +894,30 @@
       "writtenOn": "2020-07-10T08:50:50Z",
       "side": 1,
       "message": "Sorry but I cannot see it is related to this function.",
+      "range": {
+        "startLine": 493,
+        "startChar": 33,
+        "endLine": 495,
+        "endChar": 33
+      },
+      "revId": "510720dbaac4cd6d02a24de2454ee26c013dae1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24a228d2_f1a9c6da",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-10T09:31:00Z",
+      "side": 1,
+      "message": "Actually no, it can be removed.",
+      "parentUuid": "f1cb4327_5f3a53ca",
       "range": {
         "startLine": 493,
         "startChar": 33,
@@ -479,6 +953,30 @@
     },
     {
       "key": {
+        "uuid": "18a82fc0_a2ed4091",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-10T09:31:00Z",
+      "side": 1,
+      "message": "Actually, it is not \"free\" resource. The platform needs to un-init some device before reset, it is compare to the init operation.",
+      "parentUuid": "5f08e543_bc3b066d",
+      "range": {
+        "startLine": 509,
+        "startChar": 17,
+        "endLine": 509,
+        "endChar": 30
+      },
+      "revId": "510720dbaac4cd6d02a24de2454ee26c013dae1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e3971315_64a68a52",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 8
@@ -490,6 +988,24 @@
       "writtenOn": "2020-07-10T08:50:50Z",
       "side": 1,
       "message": "I\u0027d suggest to add a prefix to describe the usage of meminfo. Those meminfos are only used in some specific cases, instead of general memory information of normal memory space.",
+      "revId": "510720dbaac4cd6d02a24de2454ee26c013dae1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dec2609_053694d7",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-10T09:31:00Z",
+      "side": 1,
+      "message": "Agree with you. But I think the input parameter \"type\" can indicate the detail type of this function. But I am not oppose to add such prefix.",
+      "parentUuid": "e3971315_64a68a52",
       "revId": "510720dbaac4cd6d02a24de2454ee26c013dae1f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
