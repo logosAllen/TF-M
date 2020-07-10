@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -11,22 +11,24 @@
 #include <stdbool.h>
 
 #include "tfm_api.h"
+#include "log/tfm_log.h"
 #include "cmsis_os2.h"
 #include "tfm_nspm_api.h"
 
 #include "tfm_integ_test.h"
-#include "test/framework/test_framework_integ_test.h"
+#ifdef TEST_FRAMEWORK_NS
+#include "test_framework_integ_test.h"
+#endif
 #ifdef TFM_PSA_API
 #include "psa_manifest/sid.h"
 #endif
 
 #ifdef TEST_FRAMEWORK_S
 #include \
-  "test/test_services/tfm_secure_client_service/tfm_secure_client_service_api.h"
+  "tfm_secure_client_service_api.h"
 #endif
 
-#ifdef CORE_TEST_INTERACTIVE
-#include "test/test_services/tfm_core_test/core_test_defs.h"
+#include "core_test_defs.h"
 #include "tfm_veneers.h"
 
 #define TRY_SFN(fn, ...) \
@@ -409,7 +411,6 @@ void execute_ns_interactive_tests(void)
         osThreadJoin(thread_id);
     }
 }
-#endif /* CORE_TEST_INTERACTIVE */
 
 #if defined(TEST_FRAMEWORK_NS) || defined(TEST_FRAMEWORK_S)
 /**
