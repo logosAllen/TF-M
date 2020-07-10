@@ -9,6 +9,7 @@
 #include "region.h"
 #include "spm_api.h"
 #include "spm_db.h"
+#include "tfm/tfm_core_svc.h"
 #include "tfm_api.h"
 #include "tfm_arch.h"
 #include "tfm_core_trustzone.h"
