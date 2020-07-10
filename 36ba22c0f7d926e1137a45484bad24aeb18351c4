@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2354eec4_4e05d1b7",
+        "filename": "secure_fw/spm/runtime/tfm_secure_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-07-10T06:40:53Z",
+      "side": 1,
+      "message": "\"tfm_utils.h\"",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 19
+      },
+      "revId": "36ba22c0f7d926e1137a45484bad24aeb18351c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dff15db7_67a2ce91",
+        "filename": "secure_fw/spm/runtime/tfm_secure_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-07-10T06:40:53Z",
+      "side": 1,
+      "message": "ERROR_MSG() is referred from \"tfm_utils.h\".\nsee the above comment",
+      "range": {
+        "startLine": 47,
+        "startChar": 3,
+        "endLine": 47,
+        "endChar": 13
+      },
+      "revId": "36ba22c0f7d926e1137a45484bad24aeb18351c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
