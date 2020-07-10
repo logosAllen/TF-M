@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89099658_76c58243",
+        "filename": "secure_fw/spm/arch/tfm_arch.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-07-10T08:35:38Z",
+      "side": 1,
+      "message": "Many c source files include this head file. Since you move the directory of the file, include path in CMakeLists.inc should also be changed.",
+      "revId": "79cebed3b54345c31b9fc3fbf4c9f11d4f5618b5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
