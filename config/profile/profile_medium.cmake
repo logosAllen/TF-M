@@ -1,0 +1,20 @@
+#-------------------------------------------------------------------------------
+# Copyright (c) 2020, Arm Limited. All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+#
+#-------------------------------------------------------------------------------
+
+set(TFM_PROFILE                         profile_medium CACHE STRING    "Profile to use" FORCE)
+set(TFM_PSA_API                         ON          CACHE BOOL      "Use PSA api (IPC mode) instead of secure library mode" FORCE)
+set(TFM_ISOLATION_LVL                   2           CACHE STRING    "Isolation level" FORCE)
+
+############################ Partitions ########################################
+
+set(ITS_BUF_SIZE                        32          CACHE STRING    "Size of the ITS internal data transfer buffer (defaults to ITS_MAX_ASSET_SIZE if not set)" FORCE)
+
+set(PS_CRYPTO_AEAD_ALG                  PSA_ALG_CCM CACHE STRING    "The AEAD algorithm to use for authenticated encryption in protected storage" FORCE)
+
+set(TFM_MBEDCRYPTO_CONFIG               profile_medium CACHE STRING "Config to use for mbedcrypto (inside secure_fw/partitions/crypto/mbedcrypto_config/" FORCE)
+
+set(TFM_PARTITION_AUDIT_LOG             OFF         CACHE BOOL      "Enable Audit Log partition" FORCE)
