@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31274d1d_fd9bbcd2",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-10T08:14:36Z",
+      "side": 1,
+      "message": "As requested below, the comparison is performed during build, it can be more flexible to defined the implementation version value. Is it necessary to require a specific file?",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 35
+      },
+      "revId": "550c70750827889a88ca459f862e913801b7ddf6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "426fdb3a_dfe31196",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-10T08:14:36Z",
+      "side": 1,
+      "message": "In current design, `TFM_HAL_VERSION` is defined as:",
+      "revId": "550c70750827889a88ca459f862e913801b7ddf6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d755a131_2c8b4a10",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-10T08:14:36Z",
+      "side": 1,
+      "message": "can happen",
+      "range": {
+        "startLine": 200,
+        "startChar": 61,
+        "endLine": 200,
+        "endChar": 72
+      },
+      "revId": "550c70750827889a88ca459f862e913801b7ddf6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50cfb379_ae27c591",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-10T08:14:36Z",
+      "side": 1,
+      "message": "during build.",
+      "range": {
+        "startLine": 200,
+        "startChar": 73,
+        "endLine": 201,
+        "endChar": 13
+      },
+      "revId": "550c70750827889a88ca459f862e913801b7ddf6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f1dfc86_127e083d",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-10T08:14:36Z",
+      "side": 1,
+      "message": "TFM_HAL_ERROR_GENERIC looks better IMO.",
+      "range": {
+        "startLine": 238,
+        "startChar": 10,
+        "endLine": 238,
+        "endChar": 38
+      },
+      "revId": "550c70750827889a88ca459f862e913801b7ddf6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61768782_32a3723d",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-10T08:14:36Z",
+      "side": 1,
+      "message": "TFM_HAL_ERROR_OVERFLOW?",
+      "range": {
+        "startLine": 280,
+        "startChar": 10,
+        "endLine": 280,
+        "endChar": 34
+      },
+      "revId": "550c70750827889a88ca459f862e913801b7ddf6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b73146a_f62318e9",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-10T08:14:36Z",
+      "side": 1,
+      "message": "TFM_HAL_ERROR_MEM_FAULT?",
+      "range": {
+        "startLine": 288,
+        "startChar": 10,
+        "endLine": 288,
+        "endChar": 34
+      },
+      "revId": "550c70750827889a88ca459f862e913801b7ddf6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
