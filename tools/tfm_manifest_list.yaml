@@ -23,7 +23,7 @@
       "pid": 256,
       "linker_pattern": {
         "library_list": [
-           "*tfm_storage*"
+           "*tfm_partition_ps.*"
          ],
          "object_list": [
            "*test_ps_nv_counters.*",
@@ -42,7 +42,7 @@
       "pid": 257,
       "linker_pattern": {
         "library_list": [
-           "*tfm_internal_trusted_storage*"
+           "*tfm_partition_its.*"
          ]
       }
     },
@@ -58,7 +58,7 @@
       "pid": 258,
       "linker_pattern": {
         "library_list": [
-           "*tfm_audit*"
+           "*tfm_partition_audit.*"
          ]
       }
     },
@@ -74,7 +74,7 @@
       "pid": 259,
       "linker_pattern": {
         "library_list": [
-           "*tfm_crypto*"
+           "*tfm_partition_crypto.*"
          ]
       }
     },
@@ -90,7 +90,7 @@
       "pid": 260,
       "linker_pattern": {
         "library_list": [
-           "*tfm_platform*"
+           "*tfm_partition_platform.*"
          ]
       }
     },
@@ -106,7 +106,7 @@
       "pid": 261,
       "linker_pattern": {
         "library_list": [
-           "*tfm_attest*"
+           "*tfm_partition_attestation.*"
          ]
       }
     },
