@@ -178,10 +178,6 @@ SECTIONS
 #ifdef TFM_PARTITION_AUDIT_LOG
         LONG (ADDR(.TFM_SP_AUDIT_LOG_LINKER_BSS))
         LONG (SIZEOF(.TFM_SP_AUDIT_LOG_LINKER_BSS))
-#if defined(TFM_PSA_API)
-        LONG (ADDR(.TFM_SP_AUDIT_LOG_LINKER_STACK))
-        LONG (SIZEOF(.TFM_SP_AUDIT_LOG_LINKER_STACK))
-#endif
 #endif /* TFM_PARTITION_AUDIT_LOG */
 #ifdef TFM_PARTITION_CRYPTO
         LONG (ADDR(.TFM_SP_CRYPTO_LINKER_BSS))
@@ -285,8 +281,8 @@ SECTIONS
         *(SFN)
         *libgcc*:*(.text*)
         *libgcc*:*(.rodata*)
-        *libtfmsprt*:*(.text*)
-        *libtfmsprt*:*(.rodata*)
+        *libtfm_sprt*:*(.text*)
+        *libtfm_sprt*:*(.rodata*)
         *psa_client.*(.text*)              /* NXP */
         *psa_client.*(.rodata*)
         *psa_service.*(.text*)             /* NXP */
@@ -306,8 +302,8 @@ SECTIONS
 #ifdef TFM_PARTITION_INTERNAL_TRUSTED_STORAGE
     .TFM_SP_ITS_LINKER : ALIGN(32)
     {
-        *tfm_internal_trusted_storage*:*(.text*)
-        *tfm_internal_trusted_storage*:*(.rodata*)
+        *tfm_partition_its.*:*(.text*)
+        *tfm_partition_its.*:*(.rodata*)
         *(TFM_SP_ITS_ATTR_FN)
         . = ALIGN(32);
     } > FLASH
@@ -320,8 +316,8 @@ SECTIONS
 #ifdef TFM_PARTITION_AUDIT_LOG
     .TFM_SP_AUDIT_LOG_LINKER : ALIGN(32)
     {
-        *tfm_audit*:*(.text*)
-        *tfm_audit*:*(.rodata*)
+        *tfm_partition_audit.*:*(.text*)
+        *tfm_partition_audit.*:*(.rodata*)
         *(TFM_SP_AUDIT_LOG_ATTR_FN)
         . = ALIGN(32);
     } > FLASH
@@ -334,8 +330,8 @@ SECTIONS
 #ifdef TFM_PARTITION_CRYPTO
     .TFM_SP_CRYPTO_LINKER : ALIGN(32)
     {
-        *tfm_crypto*:*(.text*)
-        *tfm_crypto*:*(.rodata*)
+        *tfm_partition_crypto.*:*(.text*)
+        *tfm_partition_crypto.*:*(.rodata*)
         *(TFM_SP_CRYPTO_ATTR_FN)
         . = ALIGN(32);
     } > FLASH
@@ -348,8 +344,8 @@ SECTIONS
 #ifdef TFM_PARTITION_PLATFORM
     .TFM_SP_PLATFORM_LINKER : ALIGN(32)
     {
-        *tfm_platform*:*(.text*)
-        *tfm_platform*:*(.rodata*)
+        *tfm_partition_platform.*:*(.text*)
+        *tfm_partition_platform.*:*(.rodata*)
         *(TFM_SP_PLATFORM_ATTR_FN)
         . = ALIGN(32);
     } > FLASH
@@ -362,8 +358,8 @@ SECTIONS
 #ifdef TFM_PARTITION_INITIAL_ATTESTATION
     .TFM_SP_INITIAL_ATTESTATION_LINKER : ALIGN(32)
     {
-        *tfm_attest*:*(.text*)
-        *tfm_attest*:*(.rodata*)
+        *tfm_partition_attestation.*:*(.text*)
+        *tfm_partition_attestation.*:*(.rodata*)
         *(TFM_SP_INITIAL_ATTESTATION_ATTR_FN)
         . = ALIGN(32);
     } > FLASH
@@ -454,8 +450,8 @@ SECTIONS
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
     .TFM_SP_PS_LINKER : ALIGN(32)
     {
-        *tfm_storage*:*(.text*)
-        *tfm_storage*:*(.rodata*)
+        *tfm_partition_ps.*:*(.text*)
+        *tfm_partition_ps.*:*(.rodata*)
         *test_ps_nv_counters.*(.text*)
         *test_ps_nv_counters.*(.rodata*)
         *(TFM_SP_PS_ATTR_FN)
@@ -671,7 +667,7 @@ SECTIONS
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
     .TFM_SP_PS_LINKER_DATA : ALIGN(32)
     {
-        *tfm_storage*:*(.data*)
+        *tfm_partition_ps.*:*(.data*)
         *test_ps_nv_counters.*(.data*)
         *(TFM_SP_PS_ATTR_RW)
         . = ALIGN(32);
@@ -682,8 +678,8 @@ SECTIONS
     .TFM_SP_PS_LINKER_BSS : ALIGN(32)
     {
         start_of_TFM_SP_PS_LINKER = .;
-        *tfm_storage*:*(.bss*)
-        *tfm_storage*:*(COMMON)
+        *tfm_partition_ps.*:*(.bss*)
+        *tfm_partition_ps.*:*(COMMON)
         *test_ps_nv_counters.*(.bss*)
         *test_ps_nv_counters.*(COMMON)
         *(TFM_SP_PS_ATTR_ZI)
@@ -930,7 +926,7 @@ SECTIONS
 #ifdef TFM_PARTITION_INTERNAL_TRUSTED_STORAGE
     .TFM_SP_ITS_LINKER_DATA : ALIGN(32)
     {
-        *tfm_internal_trusted_storage*:*(.data*)
+        *tfm_partition_its.*:*(.data*)
         *(TFM_SP_ITS_ATTR_RW)
         . = ALIGN(32);
     } > RAM AT> FLASH
@@ -940,8 +936,8 @@ SECTIONS
     .TFM_SP_ITS_LINKER_BSS : ALIGN(32)
     {
         start_of_TFM_SP_ITS_LINKER = .;
-        *tfm_internal_trusted_storage*:*(.bss*)
-        *tfm_internal_trusted_storage*:*(COMMON)
+        *tfm_partition_its.*:*(.bss*)
+        *tfm_partition_its.*:*(COMMON)
         *(TFM_SP_ITS_ATTR_ZI)
         . += (. - start_of_TFM_SP_ITS_LINKER) ? 0 : 4;
         . = ALIGN(32);
@@ -963,7 +959,7 @@ SECTIONS
 #ifdef TFM_PARTITION_AUDIT_LOG
     .TFM_SP_AUDIT_LOG_LINKER_DATA : ALIGN(32)
     {
-        *tfm_audit*:*(.data*)
+        *tfm_partition_audit.*:*(.data*)
         *(TFM_SP_AUDIT_LOG_ATTR_RW)
         . = ALIGN(32);
     } > RAM AT> FLASH
@@ -973,8 +969,8 @@ SECTIONS
     .TFM_SP_AUDIT_LOG_LINKER_BSS : ALIGN(32)
     {
         start_of_TFM_SP_AUDIT_LOG_LINKER = .;
-        *tfm_audit*:*(.bss*)
-        *tfm_audit*:*(COMMON)
+        *tfm_partition_audit.*:*(.bss*)
+        *tfm_partition_audit.*:*(COMMON)
         *(TFM_SP_AUDIT_LOG_ATTR_ZI)
         . += (. - start_of_TFM_SP_AUDIT_LOG_LINKER) ? 0 : 4;
         . = ALIGN(32);
@@ -988,7 +984,7 @@ SECTIONS
 #ifdef TFM_PARTITION_CRYPTO
     .TFM_SP_CRYPTO_LINKER_DATA : ALIGN(32)
     {
-        *tfm_crypto*:*(.data*)
+        *tfm_partition_crypto.*:*(.data*)
         *(TFM_SP_CRYPTO_ATTR_RW)
         . = ALIGN(32);
     } > RAM AT> FLASH
@@ -998,8 +994,8 @@ SECTIONS
     .TFM_SP_CRYPTO_LINKER_BSS : ALIGN(32)
     {
         start_of_TFM_SP_CRYPTO_LINKER = .;
-        *tfm_crypto*:*(.bss*)
-        *tfm_crypto*:*(COMMON)
+        *tfm_partition_crypto.*:*(.bss*)
+        *tfm_partition_crypto.*:*(COMMON)
         *(TFM_SP_CRYPTO_ATTR_ZI)
         . += (. - start_of_TFM_SP_CRYPTO_LINKER) ? 0 : 4;
         . = ALIGN(32);
@@ -1021,7 +1017,7 @@ SECTIONS
 #ifdef TFM_PARTITION_PLATFORM
     .TFM_SP_PLATFORM_LINKER_DATA : ALIGN(32)
     {
-        *tfm_platform*:*(.data*)
+        *tfm_partition_platform.*:*(.data*)
         *(TFM_SP_PLATFORM_ATTR_RW)
         . = ALIGN(32);
     } > RAM AT> FLASH
@@ -1031,8 +1027,8 @@ SECTIONS
     .TFM_SP_PLATFORM_LINKER_BSS : ALIGN(32)
     {
         start_of_TFM_SP_PLATFORM_LINKER = .;
-        *tfm_platform*:*(.bss*)
-        *tfm_platform*:*(COMMON)
+        *tfm_partition_platform.*:*(.bss*)
+        *tfm_partition_platform.*:*(COMMON)
         *(TFM_SP_PLATFORM_ATTR_ZI)
         . += (. - start_of_TFM_SP_PLATFORM_LINKER) ? 0 : 4;
         . = ALIGN(32);
@@ -1054,7 +1050,7 @@ SECTIONS
 #ifdef TFM_PARTITION_INITIAL_ATTESTATION
     .TFM_SP_INITIAL_ATTESTATION_LINKER_DATA : ALIGN(32)
     {
-        *tfm_attest*:*(.data*)
+        *tfm_partition_attestation.*:*(.data*)
         *(TFM_SP_INITIAL_ATTESTATION_ATTR_RW)
         . = ALIGN(32);
     } > RAM AT> FLASH
@@ -1064,8 +1060,8 @@ SECTIONS
     .TFM_SP_INITIAL_ATTESTATION_LINKER_BSS : ALIGN(32)
     {
         start_of_TFM_SP_INITIAL_ATTESTATION_LINKER = .;
-        *tfm_attest*:*(.bss*)
-        *tfm_attest*:*(COMMON)
+        *tfm_partition_attestation.*:*(.bss*)
+        *tfm_partition_attestation.*:*(COMMON)
         *(TFM_SP_INITIAL_ATTESTATION_ATTR_ZI)
         . += (. - start_of_TFM_SP_INITIAL_ATTESTATION_LINKER) ? 0 : 4;
         . = ALIGN(32);
