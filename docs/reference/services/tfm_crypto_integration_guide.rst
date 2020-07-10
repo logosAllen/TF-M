@@ -68,20 +68,18 @@ Crypto Backend configuration
 ****************************
 
 The Crypto service can use either a hardware crypto accelerator backend like
-CC-312 or a software crypto library which by default is MbedTLS. If using
-MbedTLS as backend, then the library configuration is supplied using the
-MBEDTLS_CONFIG_FILE header option. TF-M Crypto provides a default
-configuration header ``tfm_mbedcrypto_config.h`` and this can be overridden
-based on TF-M configuration or platform. Platforms can also use
-``MBEDTLS_USER_CONFIG_FILE`` to override specific options from default.
+CC-312 or a software crypto library which by default is MbedTLS.
+
+If using MbedTLS as backend, then the library configuration is supplied using
+the ``TFM_MBEDCRYPTO_CONFIG_PATH`` cmake option.
 
 .. Note::
 
     The default entropy source configured for MbedTLS is
     MBEDTLS_TEST_NULL_ENTROPY and this does not provide randomness
-    for production devices. It is must for production devices to select
+    for production devices. It is required for production devices to select
     either a hardware entropy source via MBEDTLS_ENTROPY_HARDWARE_ALT or
-    provision a unique seed for the device during production and use
+    provision a unique seed for the device during production and use the
     MBEDTLS_ENTROPY_NV_SEED option.
 
 **************************

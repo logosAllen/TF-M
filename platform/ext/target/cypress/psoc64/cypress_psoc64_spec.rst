@@ -47,51 +47,21 @@ Configuring the build
 =====================
 
 The build configuration for TF-M is provided to the build system using command
-line arguments:
+line arguments. Required arguments are noted below.
 
-.. list-table::
-   :widths: 20 80
-
-   * - -DPROJ_CONFIG=<file>
-     - Specifies the way the application is built.
-
-       | <file> is the absolute path to configurations file
-         named as ``Config<APP_NAME>.cmake``.
-       | e.g. On Linux:
-         ``-DPROJ_CONFIG=`readlink -f ../configs/ConfigRegressionIPC.cmake```
-       | Supported configurations files
-
-           - IPC model without regression test suites in Isolation Level 1
-             ``ConfigCoreIPC.cmake``
-           - IPC model with regression test suites in Isolation Level 1
-             ``ConfigRegressionIPC.cmake``
-           - IPC model with PSA API test suite in Isolation Level 1
-             ``ConfigPsaApiTestIPC.cmake``
-           - IPC model without regression test suites in Isolation Level 2
-             ``ConfigCoreIPCTfmLevel2.cmake``
-           - IPC model with regression test suites in Isolation Level 2
-             ``ConfigRegressionIPCTfmLevel2.cmake``
-           - IPC model with PSA API test suite in Isolation Level 2
-             ``ConfigPsaApiTestIPCTfmLevel2.cmake``
-
-   * - -DTARGET_PLATFORM=psoc64
+   * - -DTFM_PLATFORM=cypress/psoc64
      - Specifies target platform name ``psoc64``
 
-   * - -DCOMPILER=<compiler name>
+   * - -DCMAKE_TOOLCHAIN_FILE=<path to toolchain file>
      - Specifies the compiler toolchain
        The possible values are:
 
-         - ``ARMCLANG``
-         - ``GNUARM``
-         - ``IARARM``
+         - ``<TFM root dir>/toolchain_ARMCLANG.cmake``
+         - ``<TFM root dir>/toolchain_GNUARM.cmake``
+         - ``<TFM root dir>/toolchain_IARARM.cmake``
 
-   * - -DCMAKE_BUILD_TYPE=<build type>
-     - Configures debugging support.
-       The possible values are:
-
-         - ``Debug``
-         - ``Release``
-
+see :ref:`tfm_cmake_configuration` for
+more information.
 
 Build Instructions
 ==================
@@ -108,11 +78,8 @@ listed above.
 
     mkdir <build folder>
     pushd <build folder>
-    cmake -G"Unix Makefiles" -DPROJ_CONFIG=`readlink \
-          -f ../configs/ConfigCoreIPC.cmake` \
-          -DTARGET_PLATFORM=psoc64 \
-          -DCOMPILER=ARMCLANG \
-          -DCMAKE_BUILD_TYPE=Release \
+    cmake -DTFM_PLATFORM=cypress/psoc64 \
+          -DCMAKE_TOOLCHAIN_FILE=../toolchain_ARMCLANG.cmake \
           ../
     popd
     cmake --build <build folder> -- -j VERBOSE=1
@@ -129,11 +96,10 @@ listed above.
 
     mkdir <build folder>
     pushd <build folder>
-    cmake -G"Unix Makefiles" -DPROJ_CONFIG=`readlink \
-          -f ../configs/ConfigRegressionIPC.cmake` \
-          -DTARGET_PLATFORM=psoc64 \
-          -DCOMPILER=ARMCLANG \
-          -DCMAKE_BUILD_TYPE=Release ../
+    cmake -DTFM_PLATFORM=cypress/psoc64 \
+          -DCMAKE_TOOLCHAIN_FILE=../toolchain_ARMCLANG.cmake \
+          -DTEST_S=ON -DTEST_NS=ON \
+          ../
     popd
     cmake --build <build folder> -- -j VERBOSE=1
 
@@ -142,24 +108,6 @@ the attestation service in Isolation Level 1 on Linux.
 Both the compiler and the debugging type can be changed to other configurations
 listed above.
 
-.. list-table::
-   :widths: 20 80
-
-   * - -DPSA_API_TEST_BUILD_PATH=<path> (optional)
-     - Specifies the path to the PSA API build directory
-
-         - ``${TFM_ROOT_DIR}/../psa-arch-tests/api-tests/BUILD`` (default)
-
-   * - -D<PSA_API_TEST_xxx>=1 (choose exactly one)
-     - Specifies the service to support
-       The possible values are:
-
-         - ``PSA_API_TEST_INITIAL_ATTESTATION``
-         - ``PSA_API_TEST_CRYPTO``
-         - ``PSA_API_TEST_PROTECTED_STORAGE``
-         - ``PSA_API_TEST_INTERNAL_TRUSTED_STORAGE``
-         - ``PSA_API_TEST_STORAGE``
-
 .. code-block:: bash
 
     cd <TF-M base folder>
@@ -167,14 +115,10 @@ listed above.
 
     mkdir <build folder>
     pushd <build folder>
-    cmake ../ \
-        -G"Unix Makefiles" \
-        -DPROJ_CONFIG=`readlink -f ../configs/ConfigPsaApiTestIPC.cmake` \
-        -DPSA_API_TEST_BUILD_PATH=../psa-arch-tests/api-tests/BUILD_ATT.GNUARM
-        -DPSA_API_TEST_INITIAL_ATTESTATION=1 \
-        -DTARGET_PLATFORM=psoc64 \
-        -DCOMPILER=ARMCLANG \
-        -DCMAKE_BUILD_TYPE=Release
+    cmake -DTFM_PLATFORM=cypress/psoc64 \
+          -DCMAKE_TOOLCHAIN_FILE=../toolchain_ARMCLANG.cmake \
+          -DTEST_PSA_API=INITIAL_ATTESTATION \
+          ../
     popd
     cmake --build <build folder> -- -j VERBOSE=1
 
@@ -190,11 +134,9 @@ listed above.
 
     mkdir <build folder>
     pushd <build folder>
-    cmake -G"Unix Makefiles" \
-          -DPROJ_CONFIG=`readlink -f ../configs/ConfigCoreIPCTfmLevel2.cmake` \
-          -DTARGET_PLATFORM=psoc64 \
-          -DCOMPILER=ARMCLANG \
-          -DCMAKE_BUILD_TYPE=Release \
+    cmake -DTFM_PLATFORM=cypress/psoc64 \
+          -DCMAKE_TOOLCHAIN_FILE=../toolchain_ARMCLANG.cmake \
+          -DTFM_ISOLATION_LEVEL=2 \
           ../
     popd
     cmake --build <build folder> -- -j VERBOSE=1
@@ -211,12 +153,10 @@ listed above.
 
     mkdir <build folder>
     pushd <build folder>
-    cmake -G"Unix Makefiles" \
-          -DPROJ_CONFIG=`readlink \
-          -f ../configs/ConfigRegressionIPCTfmLevel2.cmake` \
-          -DTARGET_PLATFORM=psoc64 \
-          -DCOMPILER=ARMCLANG \
-          -DCMAKE_BUILD_TYPE=Release \
+    cmake -DTFM_PLATFORM=cypress/psoc64 \
+          -DCMAKE_TOOLCHAIN_FILE=../toolchain_ARMCLANG.cmake \
+          -DTFM_ISOLATION_LEVEL=2 \
+          -DTEST_S=ON -DTEST_NS=ON \
           ../
     popd
     cmake --build <build folder> -- -j VERBOSE=1
@@ -226,24 +166,6 @@ the protected storage service in Isolation Level 2 on Linux.
 Both the compiler and the debugging type can be changed to other configurations
 listed above.
 
-.. list-table::
-   :widths: 20 80
-
-   * - -DPSA_API_TEST_BUILD_PATH=<path> (optional)
-     - Specifies the path to the PSA API build directory
-
-         - ``${TFM_ROOT_DIR}/../psa-arch-tests/api-tests/BUILD`` (default)
-
-   * - -D<PSA_API_TEST_xxx>=1 (choose exactly one)
-     - Specifies the service to support
-       The possible values are:
-
-         - ``PSA_API_TEST_INITIAL_ATTESTATION``
-         - ``PSA_API_TEST_CRYPTO``
-         - ``PSA_API_TEST_PROTECTED_STORAGE``
-         - ``PSA_API_TEST_INTERNAL_TRUSTED_STORAGE``
-         - ``PSA_API_TEST_STORAGE``
-
 .. code-block:: bash
 
     cd <TF-M base folder>
@@ -251,44 +173,17 @@ listed above.
 
     mkdir <build folder>
     pushd <build folder>
-    cmake ../ \
-        -G"Unix Makefiles" \
-        -DPROJ_CONFIG=`readlink -f ../configs/ConfigPsaApiTestIPCTfmLevel2.cmake` \
-        -DPSA_API_TEST_BUILD_PATH=../psa-arch-tests/api-tests/BUILD_PS.GNUARM
-        -DPSA_API_TEST_PROTECTED_STORAGE=1 \
-        -DTARGET_PLATFORM=psoc64 \
-        -DCOMPILER=ARMCLANG \
-        -DCMAKE_BUILD_TYPE=Release
+    cmake -DTFM_PLATFORM=cypress/psoc64 \
+          -DCMAKE_TOOLCHAIN_FILE=../toolchain_ARMCLANG.cmake \
+          -DTFM_ISOLATION_LEVEL=2 \
+          -DTEST_PSA_API=PROTECTED_STORAGE \
+          ../
     popd
     cmake --build <build folder> -- -j VERBOSE=1
 
 **********************
 Signing the images
 **********************
-
-First, convert tfm_s.axf and tfm_ns.axf images to hex format. This also places
-resulting files one folder level up.
-
-GNUARM build:
-
-.. code-block:: bash
-
-    arm-none-eabi-objcopy -O ihex <build folder>/secure_fw/tfm_s.axf <build folder>/tfm_s.hex
-    arm-none-eabi-objcopy -O ihex <build folder>/app/tfm_ns.axf <build folder>/tfm_ns.hex
-
-ARMCLANG build:
-
-.. code-block:: bash
-
-    fromelf --i32 --output=<build folder>/tfm_s.hex <build folder>/secure_fw/tfm_s.axf
-    fromelf --i32 --output=<build folder>/tfm_ns.hex <build folder>/app/tfm_ns.axf
-
-IARARM build:
-
-.. code-block:: bash
-
-    ielftool --silent --ihex <build folder>/secure_fw/tfm_s.axf <build folder>/tfm_s.hex
-    ielftool --silent --ihex <build folder>/app/tfm_ns.axf <build folder>/tfm_ns.hex
 
 Copy secure keys used in the board provisioning process to
 platform/ext/target/cypress/psoc64/security/keys:
@@ -298,7 +193,6 @@ platform/ext/target/cypress/psoc64/security/keys:
 
 Note: provisioned board in SECURE claimed state is required, otherwise refer to
 Cypress documentation for details on the provisioning process.
-
 
 Depending on the used CySecureTools, signing process is different.
 
@@ -314,8 +208,8 @@ policy_multi_img_CM0p_CM4_debug_2M_legacy.json:
     ./platform/ext/target/cypress/psoc64/security/sign.py \
       -p platform/ext/target/cypress/psoc64/security/policy_multi_img_CM0p_CM4_debug_2M_legacy.json \
       -d cy8ckit-064b0s2-4343w \
-      -s <build folder>/tfm_s.hex \
-      -n <build folder>/tfm_ns.hex
+      -s <build folder>/bin/tfm_s.hex \
+      -n <build folder>/bin/tfm_ns.hex
 
 Note: each image can be signed individually, for example:
 
@@ -324,14 +218,14 @@ Note: each image can be signed individually, for example:
     ./platform/ext/target/cypress/psoc64/security/sign.py \
       -p platform/ext/target/cypress/psoc64/security/policy_multi_img_CM0p_CM4_debug_2M_legacy.json \
       -d cy8ckit-064b0s2-4343w \
-      -n <build folder>/tfm_ns.hex
+      -n <build folder>/bin/tfm_ns.hex
 
 .. code-block:: bash
 
     ./platform/ext/target/cypress/psoc64/security/sign.py \
       -p platform/ext/target/cypress/psoc64/security/policy_multi_img_CM0p_CM4_debug_2M_legacy.json \
       -d cy8ckit-064b0s2-4343w \
-      -s <build folder>/tfm_s.hex
+      -s <build folder>/bin/tfm_s.hex
 
 Running the sign.py script will result in creation of the following files:
 
@@ -355,7 +249,7 @@ SPE image:
     --policy platform/ext/target/cypress/psoc64/security/policy_multi_img_CM0p_CM4_debug_2M.json \
     --target cy8ckit-064b0s2-4343w \
     sign-image \
-    --hex <build folder>/tfm_s.hex \
+    --hex <build folder>/bin/tfm_s.hex \
     --image-type BOOT \
     --image-id 1
 
@@ -367,7 +261,7 @@ NSPE image:
     --policy platform/ext/target/cypress/psoc64/security/policy_multi_img_CM0p_CM4_debug_2M.json \
     --target cy8ckit-064b0s2-4343w \
     sign-image \
-    --hex <build folder>/tfm_ns.hex \
+    --hex <build folder>/bin/tfm_ns.hex \
     --image-type BOOT \
     --image-id 16
 
@@ -404,8 +298,8 @@ Copy tfm hex files one by one to the DAPLINK device:
 
 .. code-block:: bash
 
-    cp <build folder>/tfm_ns.hex <mount point>/DAPLINK/; sync
-    cp <build folder>/tfm_s.hex <mount point>/DAPLINK/; sync
+    cp <build folder>/bin/tfm_ns.hex <mount point>/DAPLINK/; sync
+    cp <build folder>/bin/tfm_s.hex <mount point>/DAPLINK/; sync
 
 OpenOCD v.2.x
 =============
@@ -528,9 +422,9 @@ run the following commands:
 
 .. code-block:: bash
 
-    pyocd flash  -t cy8c64xa_cm4_full_flash ${BUILD_DIR}/tfm_s.hex
+    pyocd flash  -t cy8c64xa_cm4_full_flash ${BUILD_DIR}/bin/tfm_s.hex
 
-    pyocd flash  -t cy8c64xa_cm4_full_flash ${BUILD_DIR}/tfm_ns.hex
+    pyocd flash  -t cy8c64xa_cm4_full_flash ${BUILD_DIR}/bin/tfm_ns.hex
 
 Optionally, erase PS partition:
 
