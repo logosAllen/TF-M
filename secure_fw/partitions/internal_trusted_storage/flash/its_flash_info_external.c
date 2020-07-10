@@ -120,5 +120,4 @@ const struct its_flash_info_t its_flash_info_external = {
 };
 
 /* Checks at compile time that the flash device configuration is valid */
-#include \
-"secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_check_info.h"
+#include "its_flash_fs_check_info.h"

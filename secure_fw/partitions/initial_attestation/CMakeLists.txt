@@ -1,51 +1,86 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2018-2020, Arm Limited. All rights reserved.
+# Copyright (c) 2020, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
 #-------------------------------------------------------------------------------
 
-cmake_minimum_required(VERSION 3.7)
+cmake_minimum_required(VERSION 3.11)
+cmake_policy(SET CMP0079 NEW)
 
-#Tell cmake where our modules can be found
-list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_LIST_DIR}/../../../cmake)
+add_library(tfm_partition_attestation STATIC)
 
-#Some project global settings
-set (INITIAL_ATTESTATION_DIR "${CMAKE_CURRENT_LIST_DIR}")
-get_filename_component(TFM_ROOT_DIR "${INITIAL_ATTESTATION_DIR}/../../.." ABSOLUTE)
+target_sources(tfm_partition_attestation PRIVATE
+    tfm_attestation.c
+    tfm_attestation_req_mngr.c
+    attestation_core.c
+    attestation_key.c
+    attest_token.c
+)
 
-#Include common stuff to control cmake.
-include("Common/BuildSys")
+target_include_directories(tfm_partition_attestation
+    PUBLIC
+        .
+)
 
-#Start an embedded project.
-embedded_project_start(CONFIG "${TFM_ROOT_DIR}/configs/ConfigDefault.cmake")
-project(tfm_attest LANGUAGES ASM C)
-embedded_project_fixup()
+target_link_libraries(tfm_partition_attestation 
+    PRIVATE 
+        tfm_secure_api
+        platform_s
+        tfm_qcbor
+        tfm_t_cose
+        secure_fw
+        psa_interface
+)
 
-#Get the definition of what files we need to build
-include(CMakeLists.inc)
+# if (ATTEST_INCLUDE_OPTIONAL_CLAIMS)
+#     target_compile_definitions(tfm_partition_attestation PRIVATE INCLUDE_OPTIONAL_CLAIMS)
+# endif()
 
-if (NOT DEFINED TFM_LVL)
-	message(FATAL_ERROR "Incomplete build configuration: TFM_LVL is undefined.")
-endif()
+# if (ATTEST_INCLUDE_TEST_CODE)
+#     target_compile_definitions(tfm_partition_attestation PRIVATE INCLUDE_TEST_CODE)
+# endif()
 
-if (NOT TARGET tfm_qcbor_encode)
-	add_subdirectory(${TFM_ROOT_DIR}/lib/ext/qcbor ${CMAKE_CURRENT_BINARY_DIR}/qcbor)
-endif()
+# if (ATTEST_INCLUDE_COSE_KEY_ID)
+#     target_compile_definitions(tfm_partition_attestation PRIVATE INCLUDE_COSE_KEY_ID)
+# endif()
 
-if (NOT TARGET tfm_t_cose_sign)
-	add_subdirectory(${TFM_ROOT_DIR}/lib/ext/t_cose ${CMAKE_CURRENT_BINARY_DIR}/t_cose)
-endif()
+# if (ATTEST_BOOT_INTERFACE STREQUAL "INDIVIDUAL_CLAIMS")
+#     target_compile_definitions(tfm_partition_attestation PRIVATE INDIVIDUAL_SW_COMPONENTS)
+# endif()
 
-#Specify what we build (for the initial attestation service, build as a static library)
-add_library(tfm_attest STATIC ${ALL_SRC_ASM} ${ALL_SRC_C} $<TARGET_OBJECTS:tfm_qcbor_encode> $<TARGET_OBJECTS:tfm_t_cose_sign>)
-embedded_set_target_compile_defines(TARGET tfm_attest LANGUAGE C DEFINES __thumb2__ TFM_LVL=${TFM_LVL})
+########################### Attest defs ########################################
 
-if (DEFINED CMSE_FLAGS)
-	embedded_set_target_compile_flags(TARGET tfm_attest LANGUAGE C APPEND FLAGS ${CMSE_FLAGS})
-endif()
+add_library(tfm_attestation_defs INTERFACE)
 
-#Set common compiler flags
-config_setting_shared_compiler_flags(tfm_attest)
+target_include_directories(tfm_attestation_defs
+    INTERFACE
+        .
+)
 
-embedded_project_end(tfm_attest)
+############################ Secure API ########################################
+
+target_sources(tfm_secure_api
+    PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/tfm_attestation_secure_api.c
+)
+
+# The veneers give warnings about not being properly declared so they get hidden
+# to not overshadow _real_ warnings.
+set_source_files_properties(tfm_attestation_secure_api.c
+    PROPERTIES
+        COMPILE_FLAGS -Wno-implicit-function-declaration
+)
+
+############################ Partition Defs ####################################
+
+target_link_libraries(tfm_partitions
+    INTERFACE
+        tfm_partition_attestation
+)
+
+
+target_compile_definitions(tfm_partition_defs
+    INTERFACE
+    TFM_PARTITION_INITIAL_ATTESTATION
+)

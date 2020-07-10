@@ -9,13 +9,13 @@
 #include "region.h"
 #include "spm_api.h"
 #include "spm_db.h"
+#include "tfm/tfm_core_svc.h"
 #include "tfm_api.h"
 #include "tfm_arch.h"
 #include "tfm_core_trustzone.h"
 #include "tfm_internal.h"
 #include "tfm_svcalls.h"
 #include "tfm_utils.h"
-#include "tfm/tfm_core_svc.h"
 
 /* The section names come from the scatter file */
 REGION_DECLARE(Image$$, TFM_UNPRIV_CODE, $$RO$$Base);
