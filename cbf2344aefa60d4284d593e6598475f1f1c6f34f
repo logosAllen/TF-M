@@ -22,6 +22,30 @@
       "revId": "cbf2344aefa60d4284d593e6598475f1f1c6f34f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1013a744_7c43fa0b",
+        "filename": "secure_fw/spm/init/tfm_boot_data.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-07-10T07:55:26Z",
+      "side": 1,
+      "message": "agreed",
+      "parentUuid": "425f34ae_fef68c41",
+      "range": {
+        "startLine": 136,
+        "startChar": 8,
+        "endLine": 136,
+        "endChar": 30
+      },
+      "revId": "cbf2344aefa60d4284d593e6598475f1f1c6f34f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
