@@ -52,6 +52,24 @@
       "revId": "a1259ef5fca773ca58e3571c6e3f4b892b607ce1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4246da8b_23eee8fb",
+        "filename": "app/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-07-10T09:16:46Z",
+      "side": 1,
+      "message": "Right, right, the libtfm_non_secure_tests needs linking of RTX  now.",
+      "parentUuid": "f13be34e_c624ea8d",
+      "revId": "a1259ef5fca773ca58e3571c6e3f4b892b607ce1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
