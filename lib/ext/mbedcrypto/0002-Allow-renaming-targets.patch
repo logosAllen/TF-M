@@ -1,0 +1,56 @@
+From 609fe05989d8315ef79952cc195f7013d08599cc Mon Sep 17 00:00:00 2001
+From: Raef Coles <raef.coles@arm.com>
+Date: Mon, 15 Jun 2020 11:49:24 +0100
+Subject: [PATCH 2/5] Allow renaming targets
+
+Signed-off-by: Raef Coles <raef.coles@arm.com>
+---
+ library/CMakeLists.txt | 26 ++++++++++++++------------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
+
+diff --git a/library/CMakeLists.txt b/library/CMakeLists.txt
+index 1d4d371fa..03163884a 100644
+--- a/library/CMakeLists.txt
++++ b/library/CMakeLists.txt
+@@ -136,9 +136,9 @@ if (NOT USE_STATIC_MBEDTLS_LIBRARY AND NOT USE_SHARED_MBEDTLS_LIBRARY)
+     message(FATAL_ERROR "Need to choose static or shared mbedtls build!")
+ endif(NOT USE_STATIC_MBEDTLS_LIBRARY AND NOT USE_SHARED_MBEDTLS_LIBRARY)
+ 
+-if(USE_STATIC_MBEDTLS_LIBRARY AND USE_SHARED_MBEDTLS_LIBRARY)
++if(NOT DEFINED mbedcrypto_static_target AND USE_STATIC_MBEDTLS_LIBRARY AND USE_SHARED_MBEDTLS_LIBRARY)
+     set(mbedcrypto_static_target "mbedcrypto_static")
+-elseif(USE_STATIC_MBEDTLS_LIBRARY)
++elseif(NOT DEFINED mbedcrypto_static_target AND USE_STATIC_MBEDTLS_LIBRARY)
+     set(mbedcrypto_static_target "mbedcrypto")
+ endif()
+ 
+@@ -168,14 +168,16 @@ if(USE_SHARED_MBEDTLS_LIBRARY)
+             PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE)
+ endif(USE_SHARED_MBEDTLS_LIBRARY)
+ 
+-if(USE_CRYPTO_SUBMODULE)
+-    add_custom_target(crypto_lib DEPENDS mbedcrypto)
+-    if(USE_STATIC_MBEDTLS_LIBRARY AND USE_SHARED_MBEDTLS_LIBRARY)
+-        add_dependencies(crypto_lib mbedcrypto_static)
+-    endif()
+-else()
+-    add_custom_target(lib DEPENDS mbedcrypto)
+-    if(USE_STATIC_MBEDTLS_LIBRARY AND USE_SHARED_MBEDTLS_LIBRARY)
+-        add_dependencies(lib mbedcrypto_static)
+-    endif()
++if(NOT DEFINED mbedcrypto_lib_target AND USE_CRYPTO_SUBMODULE)
++    set(mbedcrypto_lib_target crypto_lib)
++elseif(NOT DEFINED mbedcrypto_lib_target)
++    set(mbedcrypto_lib_target lib)
++endif()
++
++add_custom_target(${mbedcrypto_lib_target})
++if(USE_STATIC_MBEDTLS_LIBRARY)
++    add_dependencies(${mbedcrypto_lib_target} ${mbedcrypto_static_target})
++endif()
++if(USE_SHARED_MBEDTLS_LIBRARY)
++    add_dependencies(${mbedcrypto_lib_target} mbedcrypto)
+ endif()
+-- 
+2.20.1
+

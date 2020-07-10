@@ -1,0 +1,31 @@
+From 427d2e3520fde6d274755a9756dbf83418b590ff Mon Sep 17 00:00:00 2001
+From: Raef Coles <raef.coles@arm.com>
+Date: Wed, 5 Aug 2020 15:16:02 +0100
+Subject: [PATCH 5/5] Remove overriding of CMAKE_BUILD_TYPE
+
+Stops the build altering the CMAKE_BUILD_TYPE variable, so that the
+building project can set the variable.
+
+Signed-off-by: Raef Coles <raef.coles@arm.com>
+---
+ CMakeLists.txt | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index ea4c60b21..f8c6d5de5 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -80,10 +80,6 @@ option: \n\
+     endif()
+ endif()
+ 
+-set(CMAKE_BUILD_TYPE ${CMAKE_BUILD_TYPE}
+-    CACHE STRING "Choose the type of build: None Debug Release Coverage ASan ASanDbg MemSan MemSanDbg Check CheckFull"
+-    FORCE)
+-
+ # Create a symbolic link from ${base_name} in the binary directory
+ # to the corresponding path in the source directory.
+ function(link_to_source base_name)
+-- 
+2.20.1
+
