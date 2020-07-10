@@ -36,15 +36,15 @@ extern "C" {
 /*
  * Signature types
  */
-#cmakedefine MCUBOOT_SIGN_RSA
-#cmakedefine MCUBOOT_SIGN_RSA_LEN @MCUBOOT_SIGN_RSA_LEN@
+/* #cmakedefine MCUBOOT_SIGN_RSA */
+/* #cmakedefine MCUBOOT_SIGN_RSA_LEN @MCUBOOT_SIGN_RSA_LEN@ */
 
 /*
  * Upgrade mode
  */
-#cmakedefine MCUBOOT_OVERWRITE_ONLY
-#cmakedefine MCUBOOT_NO_SWAP
-#cmakedefine MCUBOOT_RAM_LOADING
+/* #cmakedefine MCUBOOT_OVERWRITE_ONLY */
+/* #cmakedefine MCUBOOT_NO_SWAP */
+/* #cmakedefine MCUBOOT_RAM_LOADING */
 
 #cmakedefine MCUBOOT_HW_KEY
 #cmakedefine MCUBOOT_HW_ROLLBACK_PROT
