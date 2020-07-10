@@ -1,0 +1,54 @@
+From 9111c3200f8b2010ca4fe93d1f5ebf4d51bf1282 Mon Sep 17 00:00:00 2001
+From: Raef Coles <raef.coles@arm.com>
+Date: Mon, 15 Jun 2020 11:50:06 +0100
+Subject: [PATCH 3/4] Add include/mbedtls to include property of targets
+
+Signed-off-by: Raef Coles <raef.coles@arm.com>
+---
+ CMakeLists.txt         | 3 +--
+ library/CMakeLists.txt | 2 ++
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index db3ed1b47..ea4c60b21 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -180,14 +180,13 @@ endif()
+ include_directories(include/)
+ include_directories(library/)
+ 
+-add_subdirectory(include)
+-
+ add_subdirectory(3rdparty)
+ include_directories(${thirdparty_inc})
+ list(APPEND libs ${thirdparty_lib})
+ add_definitions(${thirdparty_def})
+ 
+ add_subdirectory(library)
++add_subdirectory(include)
+ 
+ if(ENABLE_PROGRAMS)
+     add_subdirectory(programs)
+diff --git a/library/CMakeLists.txt b/library/CMakeLists.txt
+index 03163884a..40a3b5c2a 100644
+--- a/library/CMakeLists.txt
++++ b/library/CMakeLists.txt
+@@ -148,6 +148,7 @@ if(USE_STATIC_MBEDTLS_LIBRARY)
+     target_link_libraries(${mbedcrypto_static_target} ${libs})
+     target_include_directories(${mbedcrypto_static_target}
+         PUBLIC ${MBEDTLS_DIR}/include/
++        PUBLIC ${MBEDTLS_DIR}/include/mbedtls/
+         PUBLIC ${MBEDTLS_DIR}/crypto/include/)
+ 
+     install(TARGETS ${mbedcrypto_static_target}
+@@ -161,6 +162,7 @@ if(USE_SHARED_MBEDTLS_LIBRARY)
+     target_link_libraries(mbedcrypto ${libs})
+     target_include_directories(mbedcrypto
+         PUBLIC ${MBEDTLS_DIR}/include/
++        PUBLIC ${MBEDTLS_DIR}/include/mbedtls/
+         PUBLIC ${MBEDTLS_DIR}/crypto/include/)
+ 
+     install(TARGETS mbedcrypto
+-- 
+2.20.1
+

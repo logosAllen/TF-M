@@ -1,0 +1,47 @@
+From ae7be64b1aa37c0f6844fcac32ac5d47b1bb8b3c Mon Sep 17 00:00:00 2001
+From: Raef Coles <raef.coles@arm.com>
+Date: Mon, 15 Jun 2020 13:19:53 +0100
+Subject: [PATCH 4/4] Add variable to disable install targets
+
+Signed-off-by: Raef Coles <raef.coles@arm.com>
+---
+ library/CMakeLists.txt | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/library/CMakeLists.txt b/library/CMakeLists.txt
+index 40a3b5c2a..110436775 100644
+--- a/library/CMakeLists.txt
++++ b/library/CMakeLists.txt
+@@ -151,9 +151,11 @@ if(USE_STATIC_MBEDTLS_LIBRARY)
+         PUBLIC ${MBEDTLS_DIR}/include/mbedtls/
+         PUBLIC ${MBEDTLS_DIR}/crypto/include/)
+ 
+-    install(TARGETS ${mbedcrypto_static_target}
+-            DESTINATION ${LIB_INSTALL_DIR}
+-            PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE)
++    if(INSTALL_MBEDTLS)
++        install(TARGETS ${mbedcrypto_static_target}
++                DESTINATION ${LIB_INSTALL_DIR}
++                PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE)
++    endif()
+ endif(USE_STATIC_MBEDTLS_LIBRARY)
+ 
+ if(USE_SHARED_MBEDTLS_LIBRARY)
+@@ -165,9 +167,11 @@ if(USE_SHARED_MBEDTLS_LIBRARY)
+         PUBLIC ${MBEDTLS_DIR}/include/mbedtls/
+         PUBLIC ${MBEDTLS_DIR}/crypto/include/)
+ 
+-    install(TARGETS mbedcrypto
+-            DESTINATION ${LIB_INSTALL_DIR}
+-            PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE)
++    if(INSTALL_MBEDTLS)
++        install(TARGETS mbedcrypto
++                DESTINATION ${LIB_INSTALL_DIR}
++                PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE)
++    endif()
+ endif(USE_SHARED_MBEDTLS_LIBRARY)
+ 
+ if(NOT DEFINED mbedcrypto_lib_target AND USE_CRYPTO_SUBMODULE)
+-- 
+2.20.1
+

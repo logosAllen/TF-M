@@ -1,0 +1,40 @@
+From bc6651ebdce3b7492c499a551db20a09863f32e0 Mon Sep 17 00:00:00 2001
+From: Raef Coles <raef.coles@arm.com>
+Date: Mon, 15 Jun 2020 11:48:46 +0100
+Subject: [PATCH 1/4] Make building api docs optional
+
+Signed-off-by: Raef Coles <raef.coles@arm.com>
+---
+ CMakeLists.txt | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 6d5332d1a..db3ed1b47 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -9,6 +9,7 @@ endif()
+ set(MBEDTLS_DIR ${CMAKE_CURRENT_SOURCE_DIR})
+ 
+ option(ENABLE_PROGRAMS "Build mbed TLS programs." ON)
++option(ENABLE_DOCS "Build api documentation." ON)
+ 
+ option(UNSAFE_BUILD "Allow unsafe builds. These builds ARE NOT SECURE." OFF)
+ 
+@@ -192,9 +193,11 @@ if(ENABLE_PROGRAMS)
+     add_subdirectory(programs)
+ endif()
+ 
+-ADD_CUSTOM_TARGET(apidoc
+-    COMMAND doxygen mbedtls.doxyfile
+-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/doxygen)
++if(ENABLE_DOCS)
++    ADD_CUSTOM_TARGET(apidoc
++        COMMAND doxygen mbedtls.doxyfile
++        WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/doxygen)
++endif()
+ 
+ if(ENABLE_TESTING)
+     enable_testing()
+-- 
+2.20.1
+
