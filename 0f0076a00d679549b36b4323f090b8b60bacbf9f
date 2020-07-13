@@ -783,6 +783,30 @@
     },
     {
       "key": {
+        "uuid": "1e568058_54159700",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-07-13T22:08:15Z",
+      "side": 1,
+      "message": "Maybe you need to evolve the API incrementally, then. Introducing a new API and then *not following it* just seems wrong - it means that we end up with design documents that don\u0027t match the code.\n\nIs the intent that there will be more changes to https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/4545 to actually implement this API? Or are you actually intending that this document, which says one thing, and that code, which says something else. bit end up in the codebase at the same time?",
+      "parentUuid": "cf76d29b_dfb34ff9",
+      "range": {
+        "startLine": 602,
+        "startChar": 21,
+        "endLine": 602,
+        "endChar": 27
+      },
+      "revId": "0f0076a00d679549b36b4323f090b8b60bacbf9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "80a697f2_ca3ec479",
         "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
         "patchSetId": 5
@@ -1221,6 +1245,30 @@
       "side": 1,
       "message": "Yea, maybe. But the \"operation\" only reflect that the platform should to do these operations, lost that we also want the platform to return the latest status to TF-M and let TF-M to re-check it as measurement. So I suggest to keep as it.",
       "parentUuid": "b63054e6_7c6c3eab",
+      "range": {
+        "startLine": 681,
+        "startChar": 4,
+        "endLine": 681,
+        "endChar": 16
+      },
+      "revId": "0f0076a00d679549b36b4323f090b8b60bacbf9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ab287a8_4551ca0c",
+        "filename": "docs/design_documents/tfm_hardware_abstraction_layer.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-07-13T22:08:15Z",
+      "side": 1,
+      "message": "And in exactly the same way, \"measurement\" only says \"measure this\" not *do* it. \"operations\" can also mean \"which operations were performed\" (particularly as an \"out\" parameter), but you can\u0027t read measurements as \"which operations should be performed\".",
+      "parentUuid": "1f12c20d_76f2c353",
       "range": {
         "startLine": 681,
         "startChar": 4,
