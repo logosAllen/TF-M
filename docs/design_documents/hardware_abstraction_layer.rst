@@ -825,6 +825,253 @@ Loads a secure service and returns the service description pointer.
 The platform should provide all the memory resources related to the
 ``service_t`` structure.
 
+Isolation API
+=============
+The :term:`PSA-FF-M` defines three isolation levels and a memory access rule to
+provide security. The isolation API provides the functions to implement these
+requirements.
+
+The platforms perform the actual protection hardware operations, while
+:term:`SPM` provides the indicator and purpose for these operations - the
+Isolation API connects these two layers.
+
+Macros
+------
+TFM_HAL_ACCESS_MODE_READ
+^^^^^^^^^^^^^^^^^^^^^^^^
+This value is used by `tfm_hal_access_to_region()`_ to indicate a read access
+mode.
+
+.. code-block:: c
+
+  #define TFM_HAL_ACCESS_MODE_READ 1U
+
+TFM_HAL_ACCESS_MODE_READWRITE
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+This value is used by `tfm_hal_access_to_region()`_ to indicate a read-write
+access mode.
+
+.. code-block:: c
+
+  #define TFM_HAL_ACCESS_MODE_READWRITE 2U
+
+Functions
+---------
+tfm_hal_create_isolation_region()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t tfm_hal_create_isolation_region(struct partition_t *partition)
+
+**Description**
+
+Creates an isolation region and associates it with given partition-specific
+platform data:
+
+  - There is a "mmio_regions" in :term:`PSA-FF-M` which is a list of MMIO region
+    objects the Secure Partition accesses to. The MMIO can be either peripheral
+    or memory. In isolation levels 1, 2, and 3.The platform needs to configure
+    all related MMIO regions with corresponding permission attributes before the
+    Secure Partition accesses them.
+
+**Parameter**
+
+- ``partition`` - Partition information pointer, returns by
+  `tfm_hal_load_partition()`_.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_GENERIC`` - Fail.
+- ``TFM_HAL_ERROR_NOT_INIT`` - The isolation is not initialized.
+- ``TFM_HAL_ERROR_MAX_VALUE`` - The supported region has got the limitation.
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - Invalid input parameter.
+
+**Note**
+
+- This function will be called before the jump to the Secure Partition.
+- The "mmio_regions" could be a "number_region" or "named_region". For
+  "number_region" which consists of address and size, it needs a tool to parse
+  numbered elements and replace it to a pointer. For "named_region",
+  :term:`TF-M` needs to know the detailed information about region address and
+  size to catch the error that the MMIO regions overlap.
+- There are some permission attributes in :term:`PSA-FF-M`, a tool needed to
+  convert it to the real configuration value to the different platforms and put
+  them in the data structure.
+
+tfm_hal_destroy_isolation_region()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t
+    tfm_hal_destroy_isolation_region(struct partition_t *partition)
+
+**Description**
+
+Destroys an isolation region and disassociates it from given partition-specific
+platform data.
+
+**Parameter**
+
+- ``partition`` - Partition information pointer, return by
+  `tfm_hal_load_partition()`_.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_GENERIC`` - Fail.
+- ``TFM_HAL_ERROR_NOT_INIT`` - The isolation is not initialized.
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - Invalid input parameter.
+
+**Note**
+
+The platform should decide what detailed action needs to do. But the platform
+should think about more about not to leak any security data. For example, keep
+the attribute of peripheral in the secure state to prevent exposing it to the
+non-secure world.
+
+tfm_hal_switch_isolation_regions()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t
+    tfm_hal_switch_isolation_regions(struct partition_t *p_activate,
+                                     struct partition_t *p_deactivate)
+
+**Description**
+
+Switches the active isolation region by deactivating the region for
+``p_deactivate`` and activating the ``p_activate``.
+
+**Parameter**
+
+- ``p_activate`` - The activated partition information pointer.
+- ``p_deactivate`` - The deactivated partition information pointer.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_GENERIC`` - Fail.
+- ``TFM_HAL_ERROR_NOT_INIT`` - The isolation is not initialized.
+
+**Note**
+
+The parameters can be NULL to skip region-setting for absent partitions.
+
+tfm_hal_config_isolation_region()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t tfm_hal_config_isolation_region(const void *base,
+                                                   size_t size,
+                                                   uint32_t mode,
+                                                   bool privileged)
+
+**Description**
+
+Configures an isolation region to the dedicated access mode.
+
+In isolation levels 2 and 3, the :term:`SPM` and Secure Partition are isolated
+from each other, and some regions are read-only to the :term:`SPM` or Secure
+Partition.
+
+The :term:`SPM` needs to access some isolation regions in some situations, for
+example, updating Secure Partition metadata. While :term:`SPM` maybe does not
+have writable permission to these isolation regions by default. For example, to
+provide the read-only function, the :term:`MPU` only can be configured as below:
+
+  - Read-only by privileged code only or
+  - Read-only by any privilege level
+
+We have to choose "Read-only by any privilege level" to protect the Secure
+Partition from write to it. Then the :term:`SPM` cannot write to this region by
+default. We have to configure this region as "Read/write by privileged code
+only" to let :term:`SPM` write it, and re-configure it to"Read-only by any
+privilege level" before the jump to the Secure Partition.
+
+This function is used to solve this problem to configure the isolation region
+between the :term:`SPM` and Secure Partition.
+
+**Parameter**
+
+- ``base`` -  The start address of the range to check.
+- ``size`` -  The size of the range to check.
+- ``mode`` - Access mode:
+
+  - `TFM_HAL_ACCESS_MODE_READ`_ for read.
+  - `TFM_HAL_ACCESS_MODE_READWRITE`_ for write.
+
+- `privileged` - Privileged execution or unprivileged execution:
+
+  - ``true`` for privileged execution.
+  - ``false`` for unprivileged execution.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_GENERIC`` - Fail.
+- ``TFM_HAL_ERROR_NOT_INIT`` - The isolation is not initialized.
+
+**Note**
+
+None.
+
+tfm_hal_access_to_region()
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t tfm_hal_access_to_region(const void *base,
+                                            size_t size,
+                                            uint32_t mode,
+                                            bool ns_caller,
+                                            bool privileged)
+
+**Description**
+
+Checks whether the current partition has access to a memory range.
+
+:term:`SPM` needs to check if the caller of the PSA API is permitted to access
+a memory range. The caller could come from secure or non-secure with privileged
+execution or unprivileged execution.
+
+**Parameter**
+
+- ``base`` -  The start address of the range to check.
+- ``size`` -  The size of the range to check.
+- ``mode`` - Access mode:
+
+  - `TFM_HAL_ACCESS_MODE_READ`_ for read.
+  - `TFM_HAL_ACCESS_MODE_READWRITE`_ for write.
+
+- ``ns_caller`` - Whether the current partition is non-secure:
+
+  - ``true`` for non-secure.
+  - ``false`` for secure.
+
+- `privileged` - Privileged execution or unprivileged execution:
+
+  - ``true`` for privileged execution.
+  - ``false`` for unprivileged execution.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_MEM_FAULT`` - Fail.
+
+**Note**
+
+None.
+
 --------------
 
 *Copyright (c) 2020, Arm Limited. All rights reserved.*
