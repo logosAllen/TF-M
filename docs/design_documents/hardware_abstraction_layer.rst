@@ -180,6 +180,219 @@ TFM_HAL_ERROR_MEM_FAULT
 -----------------------
 Status code to indicate that the memory check failed.
 
+***************************
+API Definition for TF-M SPM
+***************************
+This section describes the APIs defined for :term:`TF-M` :term:`SPM`.
+
+Isolation API
+=============
+The :term:`PSA-FF-M` defines three isolation levels and a memory access rule to
+provide diverse levels of securitiy. The isolation API provides the functions to
+implement these requirements.
+
+Memory Access Attributes
+------------------------
+The memory access attributes described in this section are used by
+`tfm_hal_memory_has_access()`_ and `tfm_hal_update_memory_access()`_ as input
+parameters. The data type is `uint32_t`.
+
+The attributes are encoded as bit fields, you can logic OR them to have a
+combination of the atrributes, for example
+``TFM_HAL_MEM_ATTR_UNPRIVILEGED | TFM_HAL_MEM_ATTR_READABLE`` is unprivileged
+readable.
+
+TFM_HAL_MEM_ATTR_EXECUTABLE
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The memory is executable.
+
+.. code-block:: c
+
+  #define TFM_HAL_MEM_ATTR_EXECUTABLE (1UL << 0)
+
+TFM_HAL_MEM_ATTR_READABLE
+^^^^^^^^^^^^^^^^^^^^^^^^^
+The memory is readable.
+
+.. code-block:: c
+
+  #define TFM_HAL_MEM_ATTR_READABLE (1UL << 1)
+
+TFM_HAL_MEM_ATTR_WRITABLE
+^^^^^^^^^^^^^^^^^^^^^^^^^
+The memory is writable.
+
+.. code-block:: c
+
+  #define TFM_HAL_MEM_ATTR_WRITABLE (1UL << 2)
+
+TFM_HAL_MEM_ATTR_UNPRIVILEGED
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The memory is unprivileged mode accessible.
+
+.. code-block:: c
+
+  #define TFM_HAL_MEM_ATTR_UNPRIVILEGED (1UL << 3)
+
+TFM_HAL_MEM_ATTR_DEVICE
+^^^^^^^^^^^^^^^^^^^^^^^
+The memory is a MMIO device.
+
+.. code-block:: c
+
+  #define TFM_HAL_MEM_ATTR_DEVICE (1UL << 4)
+
+TFM_HAL_MEM_ATTR_NS
+^^^^^^^^^^^^^^^^^^^
+The memory is accessible from :term:`NSPE`
+
+.. code-block:: c
+
+  #define TFM_HAL_MEM_ATTR_NS (1UL << 5)
+
+Types
+-----
+
+tfm_hal_mpu_region_t
+^^^^^^^^^^^^^^^^^^^^
+A container of isolation information for :term:`MPU` implementations.
+
+.. code-block:: c
+
+  struct tfm_hal_mpu_region_t {
+      uintptr_t start;
+      uintptr_t end;
+      uint32_t attr;
+      uint32_t region_num;
+  };
+
+- ``start`` - start address of the :term:`MPU` region
+- ``end`` - end address of the :term:`MPU` region
+- ``attr`` - `Memory Access Attributes`_ of the :term:`MPU` region
+- ``region_num`` - the :term:`MPU` region number of this region
+
+**Note**
+
+This structure is for platforms that implement isolations using :term:`MPU` only.
+A more generic structure will replace it in the later versions of HAL.
+
+APIs
+----
+tfm_hal_set_up_static_boundaries()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
+
+**Description**
+
+This API sets up the static isolation boundaries which are constant throughout
+the running time of the system.
+The boundaries include the SPE boundary between the :term:`SPE` and the
+:term:`NSPE` and the required boundaries within the :term:`SPE` according to
+different isolation levels.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - the isolation boundaries have been set up.
+- ``TFM_HAL_ERROR_GENERIC`` - the isolation boundaries setup failed.
+
+tfm_hal_mpu_enable_regions()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  enum tfm_hal_status_t tfm_hal_mpu_enable_regions(
+                                     const struct tfm_hal_mpu_region_t *regions,
+                                     uint32_t cnt)
+
+**Description**
+
+This API enables ``cnt`` of :term:`MPU` ``regions``.
+
+**Parameter**
+
+- ``regions`` - The list of the :term:`MPU` regions to enable.
+- ``cnt`` - The count of the ``regions`` list.
+
+**Return Value**
+
+- ``TFM_HAL_SUCCESS`` - The :term:`MPU` regions has been enabled.
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - Invalid inputs.
+- ``TFM_HAL_ERROR_MAX_VALUE`` - The number of region to update exceed the
+  supported number.
+- ``TFM_HAL_ERROR_GENERIC`` - Any other errors occurred.
+
+**Note**
+
+This API is for platforms that implement isolations using :term:`MPU` only.
+A more generic API will replace it in the later versions of HAL.
+
+tfm_hal_mpu_disable_regions()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  enum tfm_hal_status_t tfm_hal_mpu_disable_regions(uint32_t *region_list,
+                                                    uint32_t cnt)
+
+**Description**
+
+This API disables ``cnt`` of :term:`MPU` regions with the give region number
+list - ``region_list``.
+
+**Parameter**
+
+- ``region_list`` - The list of regions numbers to disable.
+
+**Return Value**
+
+- ``TFM_HAL_SUCCESS`` - The :term:`MPU` regions has been enabled.
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - Invalid inputs.
+- ``TFM_HAL_ERROR_MAX_VALUE`` - The number of regions to update exceed the
+  supported number.
+- ``TFM_HAL_ERROR_GENERIC`` - Any other errors occurred.
+
+**Note**
+
+This API is for platforms that implement isolations using :term:`MPU` only.
+A more generic API will replace it in the later versions of HAL.
+
+tfm_hal_memory_has_access()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t tfm_hal_memory_has_access(const uintptr_t base,
+                                             size_t size,
+                                             uint32_t attr)
+
+**Description**
+
+This API checks if the memory region defined by ``base`` and ``size`` has the
+given access atrributes - ``attr``.
+The Attributes can include :term:`NSPE` access, privileged mode, and read-write
+permissions.
+
+**Parameter**
+
+- ``base`` - The base address of the region.
+- ``size`` - The size of the region.
+- ``attr`` - The `Memory Access Attributes`_.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - The memory region has the access permissions.
+- ``TFM_HAL_ERROR_MEM_FAULT`` - The memory region does not have the access
+  permissions.
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - Invalid inputs.
+- ``TFM_HAL_ERROR_GENERIC`` - An error occurred.
+
 --------------
 
 *Copyright (c) 2020, Arm Limited. All rights reserved.*
