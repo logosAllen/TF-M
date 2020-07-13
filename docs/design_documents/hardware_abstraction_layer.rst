@@ -265,6 +265,237 @@ The platform can uninitialize some resources before reset.
 
 This API should not return.
 
+Isolation API
+=============
+The :term:`PSA-FF-M` defines three isolation levels and a memory access rule to
+provide security. The isolation API provides the functions to implement these
+requirements.
+
+The platforms perform the actual protection hardware operations, while
+:term:`SPM` provides the indicator and purpose for these operations - the
+Isolation API connects these two layers.
+
+Macros
+------
+TFM_HAL_ACCESS_MODE_READ
+^^^^^^^^^^^^^^^^^^^^^^^^
+This value is used by `tfm_hal_has_access_to_region()`_ to indicate a read
+access mode.
+
+.. code-block:: c
+
+  #define TFM_HAL_ACCESS_MODE_READ 1U
+
+TFM_HAL_ACCESS_MODE_READWRITE
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+This value is used by `tfm_hal_has_access_to_region()`_ to indicate a read-write
+access mode.
+
+.. code-block:: c
+
+  #define TFM_HAL_ACCESS_MODE_READWRITE 2U
+
+APIs
+----
+tfm_hal_config_ns_region()
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t tfm_hal_config_ns_region(void)
+
+**Description**
+
+This API sets up the Non-secure access region from the TF-M perspective.
+This means the configurations should only include what memories and what
+peripherals the NSPE can access.
+Configurations such as what memories should be read-only and what peripherals
+should be privileged access only is not the scope of this API.
+They should be set up by the NSPE.
+
+Take Arm SSE-200 as an exmaple, the typical implementations of this API should
+be configurations of SAU, IDAU, PPC and MPC.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - NSPE access region set up succeeded.
+- ``TFM_HAL_ERROR_GENERIC`` - NSPE access region set up failed.
+
+**Note**
+
+This API should be called only once before the first time execution jumps to
+NSPE.
+
+tfm_hal_setup_static_isolation()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t tfm_hal_setup_static_isolation(void)
+
+**Description**
+
+This API sets up static isolation configurations in SPE.
+These configurations should be only setup once and are consistent all the time.
+
+**Return Value**
+
+- ``TFM_HAL_SUCCESS`` - The static isolation set up succeeded.
+- ``TFM_HAL_ERROR_GENERIC`` - NSPE access region set up failed.
+
+**Note**
+
+This API should be called only once during SPE initialization.
+The :term:`PSA-FF-M` defines 6 memory access rules, TF-M only implements the
+first three mandatory ones.
+Therefore the minimal static isolations setup should include:
+
+- setting all code to privileged and unprivileged read-only and executable
+- setting all RO data to privileged and unprivilged read-only and execution
+  never
+- setting all SPM RW data to privileged read-write and execution never
+
+For Isolation Level 2:
+
+- setting all PRoT partitions RW data to privileged read-write and execution
+  never
+- setting all ARoT partitions RW data to privileged and unprivileged read-write
+  and execution never
+
+tfm_hal_switch_isolation_regions()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t
+    tfm_hal_switch_isolation_regions(void *p_activate, void *p_deactivate)
+
+**Description**
+
+This API switches the active isolation region by deactivating the region for
+``p_deactivate`` and activating the ``p_activate`` during Secure Partition
+scheduling.
+
+**Parameter**
+
+- ``p_activate`` - The pointer to the isolation structure to be activated.
+- ``p_deactivate`` - The pointer to the isolation structure to be deactivated.
+
+The definition of the isolation structure is platform specific based on the
+hardware implementations.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_GENERIC`` - Generic error.
+- ``TFM_HAL_ERROR_NOT_INIT`` - The isolation is not initialized.
+
+**Note**
+
+For Isolation Level 1, this API is not needed because there is only one domain
+in the SPE. Therefore this API should be defined as a empty Macro.
+
+For Isolation Level 2, this API only sets up access permissions of peripherals.
+This API should limit permissions to the peripherals that the partition to be
+activated needs to access.
+
+For Isolation Level 3, this API sets up permissions of private RW data of the
+partition to be activated in additional to peripherals.
+
+tfm_hal_config_isolation_region()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t tfm_hal_config_isolation_region(const void *base,
+                                                   size_t size,
+                                                   uint32_t mode,
+                                                   bool privileged)
+
+**Description**
+
+This API configurates an isolation region with the given attributes.
+The region is usually not associated with any paritions, for example the Secure
+Partition metadata region.
+
+**Parameter**
+
+- ``base`` -  The start address of the isolation region.
+- ``size`` -  The size of the isolation region.
+- ``mode`` - Access mode:
+
+  - `TFM_HAL_ACCESS_MODE_READ`_
+  - `TFM_HAL_ACCESS_MODE_READWRITE`_
+
+- `privileged` - Privileged execution or unprivileged execution:
+
+  - ``true`` for privileged execution.
+  - ``false`` for unprivileged execution.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_GENERIC`` - Generic error.
+- ``TFM_HAL_ERROR_NOT_INIT`` - The isolation is not initialized.
+
+**Note**
+
+None.
+
+tfm_hal_has_access_to_region()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t tfm_hal_has_access_to_region(const void *base,
+                                                size_t size,
+                                                uint32_t mode,
+                                                bool is_non_secure,
+                                                bool privileged)
+
+**Description**
+
+This API checks that, with the current isolation configurations whether the
+region specified by ``base`` and ``size`` can be accessed with ``mode`` by
+certain accesser with attrubtes ``is_non_secure`` and ``privileged`` mode.
+
+:term:`SPM` needs to check if the caller of the PSA API is permitted to access
+a memory range. The caller could come from secure or non-secure with privileged
+execution or unprivileged execution.
+
+**Parameter**
+
+- ``base`` -  The start address of the region.
+- ``size`` -  The size of the range.
+- ``mode`` - Access mode:
+
+  - `TFM_HAL_ACCESS_MODE_READ`_.
+  - `TFM_HAL_ACCESS_MODE_READWRITE`_.
+
+- ``is_non_secure`` - The security state:
+
+  - ``true`` for non-secure.
+  - ``false`` for secure.
+
+- `privileged` - Privileged execution or unprivileged execution:
+
+  - ``true`` for privileged execution.
+  - ``false`` for unprivileged execution.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - Success.
+- ``TFM_HAL_ERROR_ACCESS_DENIED`` - Access denied.
+
+**Note**
+
+None.
+
 Log API
 =======
 The log API is used by the :term:`TF-M` :doc:`log system <tfm_log_system_design_document>`.
