@@ -180,6 +180,296 @@ TFM_HAL_ERROR_MEM_FAULT
 -----------------------
 Status code to indicate that the memory check failed.
 
+***************************
+API Definition for TF-M SPM
+***************************
+This section describes the APIs defined for :term:`TF-M` :term:`SPM`.
+
+Isolation API
+=============
+The :term:`PSA-FF-M` defines three isolation levels and a memory access rule to
+provide security. The isolation API provides the functions to implement these
+requirements.
+
+The platforms perform the actual protection hardware operations, while
+:term:`SPM` provides the indicator and purpose for these operations - the
+Isolation API connects these two layers.
+
+Memory Access Attrubites
+------------------------
+The memory access attributes described in this section are used by
+`tfm_hal_memory_access_attr()`_ and `tfm_hal_enable_memory_access()`_ as input
+parameters.
+
+The attributes are used as bit fields, you can logic OR them to have a
+combination of the atrributes, for example
+``TFM_HAL_ACCESS_PRIVILEGED | TFM_HAL_ACCESS_READABLE`` is privileged read only.
+
+- bit 0: Executable
+  - 0 - the memory is not executable
+  - 1 - the memory is executable
+- bit 1: Readable
+  - 0 - The memory is not readable
+  - 1 - The memory is readable
+- bit 1: Writable
+  - 0 - The memory is not writable
+  - 1 - The memory is writable
+- bit 3: Unprivileged mode
+  - 0 - The memory is not accessable to unprivileged mode
+  - 1 - The memory is accessable to unprivileged mode
+- bit 4: Privileged mode
+  - 0 - The memory is not accessable to privileged mode
+  - 1 - The memory is accessable to privileged mode
+- bit 5: Memory mapped I/O device
+  - 0 - The memory is normal memory
+  - 1 - The memory is memory mapped I/O device
+- bit 6 - 32: Reserved
+
+TFM_HAL_ACCESS_EXECUTABLE
+^^^^^^^^^^^^^^^^^^^^^^^^^
+The memory is executable.
+
+.. code-block:: c
+
+  #define TFM_HAL_ACCESS_EXECUTABLE 0x1
+
+TFM_HAL_ACCESS_READABLE
+^^^^^^^^^^^^^^^^^^^^^^^
+The memory is readable.
+
+.. code-block:: c
+
+  #define TFM_HAL_ACCESS_READABLE 0x2
+
+TFM_HAL_ACCESS_WRITABLE
+^^^^^^^^^^^^^^^^^^^^^^^
+The memory is writable.
+
+.. code-block:: c
+
+  #define TFM_HAL_ACCESS_WRITABLE 0x4
+
+TFM_HAL_ACCESS_UNPRIVILEGED
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The memory is unprivileged mode accessable.
+
+.. code-block:: c
+
+  #define TFM_HAL_ACCESS_UNPRIVILEGED 0x8
+
+TFM_HAL_ACCESS_PRIVILEGED
+^^^^^^^^^^^^^^^^^^^^^^^^^
+The memory is privileged mode accessable.
+
+.. code-block:: c
+
+  #define TFM_HAL_ACCESS_PRIVILEGED 0x10
+
+TFM_HAL_ACCESS_DEVICE
+^^^^^^^^^^^^^^^^^^^^^
+The memory is a MMIO device.
+
+.. code-block:: c
+
+  #define TFM_HAL_ACCESS_DEVICE 0x20
+
+APIs
+----
+tfm_hal_set_spe_boundary()
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t tfm_hal_set_spe_boundary()
+
+**Description**
+
+This API sets up the isolation boundary between the SPE and the NSPE.
+The setup should only include the high level isolations on what memories and
+what peripherals the NSPE can access.
+Configurations such as what NS memories should be read-only and what NS
+peripherals should be privileged access only is not the scope of this API.
+They should be set up by the NSPE.
+Correspindly, the detailed access permissions in SPE should be set up by SPM.
+
+Take Arm SSE-200 as an exmaple, the typical implementations of this API should
+be configurations of SAU, IDAU, PPC and MPC.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - the isolation boundary is set up.
+- ``TFM_HAL_ERROR_GENERIC`` - the isolation boundary setup failed.
+
+**Note**
+
+This API should be called only once before the first time execution jumps to
+the NSPE.
+
+tfm_hal_isolation_init(void)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t tfm_hal_isolation_init(void)
+
+**Description**
+
+This API initializes the isolation hardwares of SPE.
+It should also clean all the isolations regions if any.
+It is called by SPM before set up any isolations.
+
+tfm_hal_enable_memory_access()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t tfm_hal_enable_memory_access(uint32 base,
+                                                uint32 limit,
+                                                uint32_t attr,
+                                                uint32_t idx)
+
+**Description**
+
+This API enables the memory access permissions with the given attributes.
+It is called by the SPM to set up isolation boundaries inside the SPE such as
+PSA RoT isolation boundary and Partition isolation boundary.
+
+**Parameter**
+
+- ``base`` -  The base address of the memory region.
+- ``limit`` -  The limit address of the memory region.
+- ``attr`` - `Memory Access Attrubites`_
+- ``idx`` - The index of the memory region. Starts from 0.
+
+**Return Value**
+
+- ``TFM_HAL_SUCCESS`` - The memory access has set up.
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - Invalid input such as limit < base
+- ``TFM_HAL_ERROR_MAX_VALUE`` - The ``idx`` exceeds the supported number of
+  memories regions
+- ``TFM_HAL_ERROR_GENERIC`` - Any other errors occurred.
+
+tfm_hal_disable_memory_access()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t tfm_hal_disable_memory_access(uint32_t idx)
+
+**Description**
+
+This API disables the memory access permissions with the given index.
+It is called by the SPM during scheduling Secure Partitions to disable the
+access permissions of the partition to be scheduled out.
+
+**Parameter**
+
+- ``idx`` - The index of the memory region. Starts from 0.
+
+**Return Value**
+
+- ``TFM_HAL_SUCCESS`` - The memory access has been disabled.
+- ``TFM_HAL_ERROR_MAX_VALUE`` - The ``idx`` exceeds the supported number of
+  memories regions
+- ``TFM_HAL_ERROR_GENERIC`` - Any other errors occurred.
+
+tfm_hal_memory_access_attr()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  tfm_hal_status_t tfm_hal_memory_access_attr(const void *base,
+                                              size_t size,
+                                              uint32_t *attr)
+
+**Description**
+
+This API checks the memory access permissions with the give ``base`` and
+``size``.
+The permission attrubites include privileged mode, executable or not and
+read-write permissions.
+
+**Parameter**
+
+- ``base`` - The base address of the region.
+- ``size`` - The size of the region.
+- ``attr`` - The pointer to receive the `Memory Access Attrubites`_.
+
+**Return Values**
+
+- ``TFM_HAL_SUCCESS`` - No errors.
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - Invalid inputs.
+- ``TFM_HAL_ERROR_GENERIC`` - An error occurred.
+
+Log API
+=======
+The log API is used by the :term:`TF-M` :doc:`log system <tfm_log_system_design_document>`.
+The log device could be uart, memory, usb, etc.
+
+APIs
+----
+tfm_hal_output_partition_log()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  int32_t tfm_hal_output_partition_log(const unsigned char *str, uint32_t len)
+
+**Description**
+
+This API is called by Secure Partition to output logs.
+
+**Parameter**
+
+- ``str`` - The string to output.
+- ``len`` - Length of the string in bytes.
+
+**Return Values**
+
+- Positive values - Number of bytes output.
+- ``TFM_HAL_ERROR_NOT_INIT`` - The log device has not been initialized.
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - Invalid inputs when ``str`` is ``NULL`` or
+  ``len`` is zero.
+
+**Note**
+
+None.
+
+tfm_hal_output_spm_log()
+^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  int32_t tfm_hal_output_spm_log(const unsigned char *str, uint32_t len)
+
+**Description**
+
+This API is called by :term:`SPM` to output logs.
+
+**Parameter**
+
+- ``str`` - The string to output.
+- ``len`` - Length of the string in bytes.
+
+**Return Values**
+
+- Positive numbers - Number of bytes output.
+- ``TFM_HAL_ERROR_NOT_INIT`` - The log device has not been initialized.
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - Invalid inputs when ``pval`` is ``NULL``
+  or ``len`` is 0.
+
+**Note**
+
+Please check :doc:`TF-M log system <tfm_log_system_design_document>` for more
+information.
+
 --------------
 
 *Copyright (c) 2020, Arm Limited. All rights reserved.*
