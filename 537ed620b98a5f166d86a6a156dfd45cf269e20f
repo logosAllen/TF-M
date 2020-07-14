@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44bc329f_ef1b6202",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-07-14T11:24:32Z",
+      "side": 1,
+      "message": "It may be safer to use different single use letters for the processor handling. _T1, _T2 etc... This could safeguard of a potential fault introduced when is re-basing and accidentally comments out a consecutive #undefine and #define section of this code",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 9
+      },
+      "revId": "537ed620b98a5f166d86a6a156dfd45cf269e20f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
