@@ -2124,6 +2124,46 @@ signing. This function is used to retrieve the name of this document.
 
 None.
 
+Lifecycle
+=========
+This lifecycle HAL API is only used by the `psa_rot_lifecycle_state()` defined
+in the :term:`PSA-FF-M`, but not the whole device lifecycle management
+introduced in the :term:`TBSA-M`.
+
+Macros
+------
+For the detail macro defines, please refer to :term:`PSA-FF-M`.
+
+Functions
+---------
+tfm_hal_get_lifecycle_state()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+**Prototype**
+
+.. code-block:: c
+
+  uint32_t tfm_hal_get_lifecycle_state(void)
+
+**Description**
+
+Retrieves the current security lifecycle state of device.
+
+**Parameter**
+
+- ``void`` - None.
+
+**Return Values**
+
+- The current security lifecycle state. The PSA state and implementation state
+  are encoded as follows:
+
+  - bits[15:8] — PSA lifecycle state.
+  - bits[7:0] — Implementation state.
+
+**Note**
+
+None.
+
 *********
 Reference
 *********
