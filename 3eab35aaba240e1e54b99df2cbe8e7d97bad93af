@@ -46,6 +46,30 @@
       "revId": "3eab35aaba240e1e54b99df2cbe8e7d97bad93af",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "677bbe15_186d95f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-14T02:54:20Z",
+      "side": 1,
+      "message": "I think we can add it in tfm_build_instrcution.rst or we need to add a specific doc for test.\nI prefer the 2nd method and we indeed need a doc to collect all the test information.",
+      "parentUuid": "f8fdba2a_bc6e8c86",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 38
+      },
+      "revId": "3eab35aaba240e1e54b99df2cbe8e7d97bad93af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
