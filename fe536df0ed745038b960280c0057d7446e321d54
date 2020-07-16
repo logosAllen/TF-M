@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1eb82a4_c011b014",
+        "filename": "secure_fw/spm/model_ipc/spm_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-16T03:47:07Z",
+      "side": 1,
+      "message": "The prefix is not needed for internal macro.",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 12
+      },
+      "revId": "fe536df0ed745038b960280c0057d7446e321d54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4077fc8e_22536410",
+        "filename": "secure_fw/spm/model_ipc/tfm_spm_db_ipc.inc.template",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-16T03:47:07Z",
+      "side": 1,
+      "message": "What about change to {{manifest.manifest.name}}_meta to align with others. Normally, we use PARTITION_NAME_postfix.",
+      "range": {
+        "startLine": 88,
+        "startChar": 22,
+        "endLine": 88,
+        "endChar": 53
+      },
+      "revId": "fe536df0ed745038b960280c0057d7446e321d54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
