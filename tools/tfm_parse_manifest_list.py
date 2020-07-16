@@ -155,6 +155,8 @@ def gen_files(context, gen_file_list, append):
         if OUT_DIR is not None:
             outfile_name = os.path.join(OUT_DIR, outfile_name)
 
+        print ("Generating " + outfile_name)
+
         outfile_path = os.path.dirname(outfile_name)
         if not os.path.exists(outfile_path):
             os.makedirs(outfile_path)
