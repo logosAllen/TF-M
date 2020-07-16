@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6ff29fe_376a899d",
+        "filename": "platform/ext/common/hal/tfm_hal_platform.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-16T02:21:44Z",
+      "side": 1,
+      "message": "Do not assert these input parameters, just check if they are variable, and return TFM_HAL_ERROR_INVALID_INPUT if they are NULL.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "revId": "5996d1a98252c400e74b57a23d6e127e2293bf1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "084bc62f_d7143df8",
+        "filename": "platform/ext/common/hal/tfm_hal_platform.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-16T02:21:44Z",
+      "side": 1,
+      "message": "The secure entries will be used to check the ns re-enter, so we should know the precise information of them. The TFM_UNPRIV_CODE is too big. it could be put in the TFM_UNPRIV_CODE region, but here, we need to know the base and length of secure entries.\nThis follow the current design, you may need a new patch to do enhance that.",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 25,
+        "endChar": 39
+      },
+      "revId": "5996d1a98252c400e74b57a23d6e127e2293bf1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3c26c3c_d1d3960b",
+        "filename": "platform/ext/common/hal/tfm_hal_platform.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-16T02:21:44Z",
+      "side": 1,
+      "message": "The partition metadata pointer should be put in a dedicated MPU region, the unpriv_data is too big for the SPM need to know the precise address and write value to it.",
+      "range": {
+        "startLine": 34,
+        "startChar": 9,
+        "endLine": 34,
+        "endChar": 52
+      },
+      "revId": "5996d1a98252c400e74b57a23d6e127e2293bf1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e3ca61d_d75a9138",
+        "filename": "platform/ext/common/hal/tfm_hal_platform.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-16T02:21:44Z",
+      "side": 1,
+      "message": "Please remove unused empty lines.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "5996d1a98252c400e74b57a23d6e127e2293bf1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b8494bb_3f342c32",
+        "filename": "secure_fw/include/hal/tfm_hal_defs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-16T02:21:44Z",
+      "side": 1,
+      "message": "With new code structure design, the HAL header files should be move to platform/include.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "5996d1a98252c400e74b57a23d6e127e2293bf1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1aa2d1d_8ee5e469",
+        "filename": "secure_fw/include/hal/tfm_hal_platform.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-16T02:21:44Z",
+      "side": 1,
+      "message": "These type had been updated to enum, please refer to the new design version to change them.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 59
+      },
+      "revId": "5996d1a98252c400e74b57a23d6e127e2293bf1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
