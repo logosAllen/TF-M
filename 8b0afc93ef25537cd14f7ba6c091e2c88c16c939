@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "721517ce_e132f341",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-07-16T18:29:46Z",
+      "side": 1,
+      "message": "It can also re-encrypt..",
+      "range": {
+        "startLine": 11,
+        "startChar": 18,
+        "endLine": 11,
+        "endChar": 31
+      },
+      "revId": "8b0afc93ef25537cd14f7ba6c091e2c88c16c939",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0c81996_58922aeb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-07-16T18:29:46Z",
+      "side": 1,
+      "message": "..kept and moved back to the secondary slot.",
+      "range": {
+        "startLine": 12,
+        "startChar": 3,
+        "endLine": 12,
+        "endChar": 7
+      },
+      "revId": "8b0afc93ef25537cd14f7ba6c091e2c88c16c939",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3c3d23e_69eeddb7",
+        "filename": "bl2/ext/mcuboot/MCUBootConfig.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-07-16T18:29:46Z",
+      "side": 1,
+      "message": "Create a new \u0027MCUBOOT_ENCRYPT_RSA \u0027 cache variable similarly to this.\nIt\u0027s default value should be (\u0027Off\u0027 instead of \u0027On\u0027).",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 128
+      },
+      "revId": "8b0afc93ef25537cd14f7ba6c091e2c88c16c939",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19a92bd4_bb6d070f",
+        "filename": "bl2/ext/mcuboot/MCUBootConfig.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-07-16T18:29:46Z",
+      "side": 1,
+      "message": "if(MCUBOOT_ENCRYPT_RSA)",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 39
+      },
+      "revId": "8b0afc93ef25537cd14f7ba6c091e2c88c16c939",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99758c46_8fef1e23",
+        "filename": "bl2/ext/mcuboot/MCUBootConfig.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-07-16T18:29:46Z",
+      "side": 1,
+      "message": "It can be removed.",
+      "range": {
+        "startLine": 61,
+        "startChar": 3,
+        "endLine": 61,
+        "endChar": 30
+      },
+      "revId": "8b0afc93ef25537cd14f7ba6c091e2c88c16c939",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d420cddb_f7c0f818",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-07-16T18:29:46Z",
+      "side": 1,
+      "message": "How about..? \n#ifdef MCUBOOT_ENCRYPT_RSA\n#define BL2_MBEDTLS_MEM_BUF_LEN 0x225C\n#else\n#define BL2_MBEDTLS_MEM_BUF_LEN 0x2000\n#endif\n\nor #ifdef MCUBOOT_ENC_IMAGES....",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 38
+      },
+      "revId": "8b0afc93ef25537cd14f7ba6c091e2c88c16c939",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3009865_f78f7ffd",
+        "filename": "bl2/ext/mcuboot/include/hal/hal_flash.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-07-16T18:29:46Z",
+      "side": 1,
+      "message": "Please remove this extra line.",
+      "revId": "8b0afc93ef25537cd14f7ba6c091e2c88c16c939",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14b2c4f2_f647257e",
+        "filename": "bl2/ext/mcuboot/keys.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-07-16T18:29:46Z",
+      "side": 1,
+      "message": "I think this include is not needed. Please remove it.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "8b0afc93ef25537cd14f7ba6c091e2c88c16c939",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f46f367_05081718",
+        "filename": "docs/getting_started/tfm_secure_boot.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-07-16T18:29:46Z",
+      "side": 1,
+      "message": "Please update the description. The \u0027MCUBOOT_ENCRYPT_RSA\u0027 CMake variable should be bool\nand as such it has 2 possible values.",
+      "range": {
+        "startLine": 419,
+        "startChar": 0,
+        "endLine": 422,
+        "endChar": 13
+      },
+      "revId": "8b0afc93ef25537cd14f7ba6c091e2c88c16c939",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
