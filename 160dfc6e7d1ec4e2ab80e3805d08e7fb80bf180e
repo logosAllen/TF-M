@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15ca1cc5_f1d2e76f",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-17T05:35:30Z",
+      "side": 1,
+      "message": "What about keep the original path and export it to ${INTERFACE_INC_DIR}/ext?\u0027? So that we can keep all the header file in the include folder.",
+      "range": {
+        "startLine": 378,
+        "startChar": 46,
+        "endLine": 378,
+        "endChar": 58
+      },
+      "revId": "160dfc6e7d1ec4e2ab80e3805d08e7fb80bf180e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
