@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "221e1d5f_0fb8c665",
+        "filename": "secure_fw/spm/model_ipc/spm_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-07-17T07:01:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d1eb82a4_c011b014",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 12
+      },
+      "revId": "fe536df0ed745038b960280c0057d7446e321d54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4077fc8e_22536410",
         "filename": "secure_fw/spm/model_ipc/tfm_spm_db_ipc.inc.template",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2020-07-16T03:47:07Z",
       "side": 1,
       "message": "What about change to {{manifest.manifest.name}}_meta to align with others. Normally, we use PARTITION_NAME_postfix.",
+      "range": {
+        "startLine": 88,
+        "startChar": 22,
+        "endLine": 88,
+        "endChar": 53
+      },
+      "revId": "fe536df0ed745038b960280c0057d7446e321d54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e1c65d1_9de227b2",
+        "filename": "secure_fw/spm/model_ipc/tfm_spm_db_ipc.inc.template",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-07-17T07:01:05Z",
+      "side": 1,
+      "message": "reference to dependencies_{{manifest.manifest.name}}[] and platform_data_list_{{manifest.manifest.name}}[]",
+      "parentUuid": "4077fc8e_22536410",
       "range": {
         "startLine": 88,
         "startChar": 22,
