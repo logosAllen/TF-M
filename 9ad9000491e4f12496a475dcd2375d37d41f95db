@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fdaf8bea_d5ea3d7f",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-17T06:58:32Z",
+      "side": 1,
+      "message": "Please use CMAKE_SOURCE_DIR instead.\nTEST_DIR is included from different level of CMake, which implies TFM_ROOT_DIR to be an absolute path. CMAKE_SOURCE_DIR can get rid of the dependency of TFM_ROOT_DIR path type.",
+      "range": {
+        "startLine": 24,
+        "startChar": 15,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "9ad9000491e4f12496a475dcd2375d37d41f95db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
