@@ -42,7 +42,7 @@ components, which are listed below:
    | SPE client API interface    | This module exports the client API of PSA Crypto to the other | ``./secure_fw/partitions/crypto/tfm_crypto_secure_api.c``            |
    |                             | services available in TF-M.                                   |                                                                      |
    +-----------------------------+---------------------------------------------------------------+----------------------------------------------------------------------+
-   | NSPE client API interface   | This module exports the client API of PSA Crypto to the NSPE  | ``./interface/src/tfm_crypto_api.c``                                 |
+   | NSPE client API interface   | This module exports the client API of PSA Crypto to the NSPE  | ``./secure_fw/partitions/lib/ns_api/tfm_crypto_api.c``                                 |
    |                             | (i.e. to the applications).                                   |                                                                      |
    +-----------------------------+---------------------------------------------------------------+----------------------------------------------------------------------+
    | Mbed Crypto                 | The Mbed Crypto library is used in the service as a           | Needed as dependency at the same level of the TF-M folder,           |

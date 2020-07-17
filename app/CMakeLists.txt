@@ -14,7 +14,6 @@ list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_LIST_DIR}/../cmake)
 
 set(APP_DIR ${CMAKE_CURRENT_LIST_DIR})
 get_filename_component(TFM_ROOT_DIR ${APP_DIR}/.. ABSOLUTE)
-set(INTERFACE_DIR ${TFM_ROOT_DIR}/interface)
 set(TEST_DIR ${TFM_ROOT_DIR}/test)
 set(PARTITION_DIR ${TFM_ROOT_DIR}/secure_fw/partitions)
 
@@ -80,14 +79,14 @@ set(NS_APP_SRC "${CMSIS_DIR}/RTOS2/RTX/Config/RTX_Config.c"
 	)
 
 if (NOT DEFINED TFM_MULTI_CORE_TOPOLOGY OR NOT TFM_MULTI_CORE_TOPOLOGY)
-	list(APPEND NS_APP_SRC "${INTERFACE_DIR}/src/tfm_ns_interface.c")
+	list(APPEND NS_APP_SRC "${PARTITION_DIR}/lib/ns_api/tfm_ns_interface.c")
 endif()
 
 if (TFM_PARTITION_AUDIT_LOG)
 	if (TFM_PSA_API)
 		message(FATAL_ERROR "Audit log has not been supported in IPC model yet.")
 	else()
-		list(APPEND NS_APP_SRC "${INTERFACE_DIR}/src/tfm_audit_func_api.c")
+		list(APPEND NS_APP_SRC "${PARTITION_DIR}/lib/ns_api/tfm_audit_func_api.c")
 	endif()
 endif()
 
@@ -95,7 +94,7 @@ if (TFM_PARTITION_PLATFORM)
 	if (TFM_PSA_API)
 		list(APPEND NS_APP_SRC "${PARTITION_DIR}/platform/tfm_platform_secure_api.c")
 	else()
-		list(APPEND NS_APP_SRC "${INTERFACE_DIR}/src/tfm_platform_func_api.c")
+		list(APPEND NS_APP_SRC "${PARTITION_DIR}/lib/ns_api/tfm_platform_func_api.c")
 	endif()
 endif()
 
@@ -103,7 +102,7 @@ if (TFM_PARTITION_PROTECTED_STORAGE)
 	if (TFM_PSA_API)
 		list(APPEND NS_APP_SRC "${PARTITION_DIR}/protected_storage/tfm_ps_secure_api.c")
 	else()
-		list(APPEND NS_APP_SRC "${INTERFACE_DIR}/src/tfm_ps_func_api.c")
+		list(APPEND NS_APP_SRC "${PARTITION_DIR}/lib/ns_api/tfm_ps_func_api.c")
 	endif()
 endif()
 
@@ -111,7 +110,7 @@ if (TFM_PARTITION_INTERNAL_TRUSTED_STORAGE)
 	if (TFM_PSA_API)
 		list(APPEND NS_APP_SRC "${PARTITION_DIR}/internal_trusted_storage/tfm_its_secure_api.c")
 	else()
-		list(APPEND NS_APP_SRC "${INTERFACE_DIR}/src/tfm_its_func_api.c")
+		list(APPEND NS_APP_SRC "${PARTITION_DIR}/lib/ns_api/tfm_its_func_api.c")
 	endif()
 endif()
 
@@ -119,7 +118,7 @@ if (TFM_PARTITION_CRYPTO)
 	if (TFM_PSA_API)
 		list(APPEND NS_APP_SRC "${PARTITION_DIR}/crypto/tfm_crypto_secure_api.c")
 	else()
-		list(APPEND NS_APP_SRC "${INTERFACE_DIR}/src/tfm_crypto_func_api.c")
+		list(APPEND NS_APP_SRC "${PARTITION_DIR}/lib/ns_api/tfm_crypto_func_api.c")
 	endif()
 endif()
 
@@ -127,7 +126,7 @@ if (TFM_PARTITION_INITIAL_ATTESTATION)
 	if (TFM_PSA_API)
 		list(APPEND NS_APP_SRC "${PARTITION_DIR}/initial_attestation/tfm_attestation_secure_api.c")
 	else()
-		list(APPEND NS_APP_SRC "${INTERFACE_DIR}/src/tfm_initial_attestation_func_api.c")
+		list(APPEND NS_APP_SRC "${PARTITION_DIR}/lib/ns_api/tfm_initial_attestation_func_api.c")
 	endif()
 endif()
 
@@ -135,8 +134,8 @@ if (NOT DEFINED TFM_NS_CLIENT_IDENTIFICATION)
 	message(FATAL_ERROR "Incomplete build configuration: TFM_NS_CLIENT_IDENTIFICATION is undefined.")
 elseif (TFM_NS_CLIENT_IDENTIFICATION)
 	list(APPEND NS_APP_SRC
-		"${INTERFACE_DIR}/src/tfm_nspm_svc_handler.c"
-		"${INTERFACE_DIR}/src/tfm_nspm_api.c"
+		"${PARTITION_DIR}/lib/ns_api/tfm_nspm_svc_handler.c"
+		"${PARTITION_DIR}/lib/ns_api/tfm_nspm_api.c"
 		)
 endif()
 
@@ -146,16 +145,16 @@ endif()
 
 if (TFM_PSA_API)
 	if (DEFINED TFM_MULTI_CORE_TOPOLOGY AND TFM_MULTI_CORE_TOPOLOGY)
-		list(APPEND NS_APP_SRC "${INTERFACE_DIR}/src/tfm_ns_mailbox.c"
-			"${INTERFACE_DIR}/src/tfm_multi_core_api.c"
-			"${INTERFACE_DIR}/src/tfm_multi_core_psa_ns_api.c"
+		list(APPEND NS_APP_SRC "${PARTITION_DIR}/lib/ns_api/tfm_ns_mailbox.c"
+			"${PARTITION_DIR}/lib/ns_api/tfm_multi_core_api.c"
+			"${PARTITION_DIR}/lib/ns_api/tfm_multi_core_psa_ns_api.c"
 			)
 
 		if (TFM_MULTI_CORE_TEST)
 			add_definitions(-DTFM_MULTI_CORE_TEST)
 		endif()
 	else()
-		list(APPEND NS_APP_SRC "${INTERFACE_DIR}/src/tfm_psa_ns_api.c")
+		list(APPEND NS_APP_SRC "${PARTITION_DIR}/lib/ns_api/tfm_psa_ns_api.c")
 	endif()
 endif()
 

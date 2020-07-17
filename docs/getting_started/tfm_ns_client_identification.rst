@@ -29,7 +29,7 @@ The SVC call handler of the above SVC maps the name of the current thread to a
 hardcoded client id, and sends it to the TF-M core via the earlier discussed
 API.
 
-The mapping is implemented in ``interface/src/tfm_nspm_svc_handler.c``.
+The mapping is implemented in ``secure_fw/partitions/lib/ns_api/tfm_nspm_svc_handler.c``.
 
 The system integrators **may** implement the non-secure ID mapping based on
 their application/threat model.

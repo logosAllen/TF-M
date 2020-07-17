@@ -56,9 +56,9 @@ Service source files
   termination or an abort
 - ``tfm_crypto_secure_api.c`` : This module implements the PSA Crypto API
   client interface exposed to the Secure Processing Environment
-- ``tfm_crypto_api.c`` :  This module is contained in ``interface/src`` and
-  implements the PSA Crypto API client interface exposed to the  Non-Secure
-  Processing Environment.
+- ``tfm_crypto_api.c`` :  This module is contained in
+  ``secure_fw/partitions/lib/ns_api/`` and implements the PSA Crypto API client
+  interface exposed to the  Non-Secure Processing Environment.
 - ``tfm_mbedcrypto_alt.c`` : This module contains alternative implementations of
   Mbed Crypto functions. Decryption code is skipped in AES CCM mode in Profile
   Small by default.

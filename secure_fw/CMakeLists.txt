@@ -355,7 +355,7 @@ function(set_up_secure_fw_build)
 
 	#Export files needed to interface external applications at: <build_dir>/install/export/tfm/
 	set(INTERFACE_INC_DIR "${SECURE_FW_DIR}/include")
-	set(INTERFACE_SRC_DIR "${INTERFACE_DIR}/src")
+	set(INTERFACE_SRC_DIR "${SECURE_FW_DIR}/partitions/lib/ns_api")
 	set(EXPORT_INC_DIR "export/tfm/include")
 	set(EXPORT_SRC_DIR "export/tfm/src")
 	#Headers
