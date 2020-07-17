@@ -105,7 +105,7 @@ if (CRYPTO_ENGINE_MBEDTLS)
 		" -I${MBEDTLS_USER_CONFIG_PATH}")
 	endif()
 	#Add TF-M include directory so Mbed Crypto can include PSA ITS headers
-	string(APPEND MBEDCRYPTO_C_FLAGS " -I${TFM_ROOT_DIR}/interface/include")
+	string(APPEND MBEDCRYPTO_C_FLAGS " -I${TFM_ROOT_DIR}/secure_fw/include")
 
 	#Build Mbed Crypto as external project.
 	#This ensures Mbed Crypto is built with exactly defined settings.

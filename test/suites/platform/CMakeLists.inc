@@ -41,7 +41,7 @@ elseif(ENABLE_PLATFORM_SERVICE_TESTS)
 
 	#Setting include directories
 	embedded_include_directories(PATH ${TFM_ROOT_DIR} ABSOLUTE)
-	embedded_include_directories(PATH ${TFM_ROOT_DIR}/interface/include ABSOLUTE)
+	embedded_include_directories(PATH ${TFM_ROOT_DIR}/secure_fw/include ABSOLUTE)
 	embedded_include_directories(PATH ${PLATFORM_TEST_DIR} ABSOLUTE)
 
 	#Append all our source files to global lists.

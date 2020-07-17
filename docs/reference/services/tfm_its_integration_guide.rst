@@ -85,7 +85,7 @@ TF-M Internal Trusted Storage service code is located in
     - Flash interfaces
 
 The PSA ITS interfaces for the TF-M ITS service are located in
-``interface/include/psa``.
+``secure_fw/include/psa``.
 
 PSA Internal Trusted Storage Interfaces
 =======================================
@@ -101,9 +101,9 @@ version 1.0:
     psa_status_t psa_its_remove(psa_storage_uid_t uid);
 
 These PSA ITS interfaces and TF-M ITS types are defined and documented in
-``interface/include/psa/storage_common.h``,
-``interface/include/psa/internal_trusted_storage.h``, and
-``interface/include/tfm_its_defs.h``
+``secure_fw/include/psa/storage_common.h``,
+``secure_fw/include/psa/internal_trusted_storage.h``, and
+``secure_fw/include/tfm/tfm_its_defs.h``
 
 Core Files
 ==========

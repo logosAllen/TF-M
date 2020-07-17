@@ -20,7 +20,7 @@ Debug, GPIO, etc.
 TF-M Platform interfaces
 ************************
 The TF-M interfaces for the Platform service are located in
-``interface/include/``.
+``secure_fw/include/``.
 The TF-M Platform service source files are located in
 ``secure_fw/partitions/platform``.
 
@@ -28,7 +28,7 @@ The TF-M Platform service source files are located in
 TF-M Platform service
 *********************
 The Platform service interfaces and types are defined and documented in
-``interface/include/tfm_platform_api.h``
+``secure_fw/include/tfm_platform_api.h``
 
 - ``platform_sp.h/c`` : These files define and implement functionalities related
   to the platform service

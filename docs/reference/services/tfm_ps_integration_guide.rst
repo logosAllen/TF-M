@@ -98,7 +98,7 @@ Protected storage service code is located in
     - Cryptographic interfaces
     - Non-volatile (NV) counters interfaces
 
-The PSA PS interfaces for PS service are located in ``interface/include/psa``
+The PSA PS interfaces for PS service are located in ``secure_fw/include/psa``
 
 PSA Protected Storage Interfaces
 ================================
@@ -116,9 +116,9 @@ The PS service exposes the following mandatory PSA PS interfaces, version 1.0:
 For the moment, it does not support the extended version of those APIs.
 
 These PSA PS interfaces and PS TF-M types are defined and documented in
-``interface/include/psa/protected_storage.h``,
-``interface/include/psa/storage_common.h`` and
-``interface/include/tfm_ps_defs.h``
+``secure_fw/include/psa/protected_storage.h``,
+``secure_fw/include/psa/storage_common.h`` and
+``secure_fw/include/tfm/tfm_ps_defs.h``
 
 Core Files
 ==========

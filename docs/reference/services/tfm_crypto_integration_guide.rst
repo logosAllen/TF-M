@@ -12,7 +12,7 @@ authenticated encryption with associated data (AEAD).
 **************
 Code structure
 **************
-The PSA interfaces for the Crypto service are located in ``interface/include``.
+The PSA interfaces for the Crypto service are located in ``secure_fw/include``.
 The only header to be included by applications that want to use functions from
 the PSA API is ``psa/crypto.h``.
 The TF-M Crypto service source files are located in

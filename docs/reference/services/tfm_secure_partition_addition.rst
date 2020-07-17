@@ -135,7 +135,7 @@ Secure Partition ID Distribution
 --------------------------------
 Every Secure Partition has an identifier (ID). TF-M will generate a header file
 that includes definitions of the Secure Partition IDs. The header file is
-``<TF-M base folder>/interface/include/psa_manifest/pid.h``. Each definition
+``<TF-M base folder>/secure_fw/include/psa_manifest/pid.h``. Each definition
 uses the ``name`` attribute in the manifest as its name and the value is
 allocated by SPM.
 

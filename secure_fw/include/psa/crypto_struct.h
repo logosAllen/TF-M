@@ -31,7 +31,7 @@ extern "C" {
  * Note that the below structures are different from the decalrations in
  * mbed-crypto. This is because TF-M maintains 'front-end' and 'back-end'
  * versions of this header. In the front-end version, exported to NS
- * clients in interface/include/psa, a crypto operation is defined as an
+ * clients in secure_fw/include/psa, a crypto operation is defined as an
  * opaque handle to a context in the Crypto service. The back-end
  * version, directly included from the mbed-crypto repo by the Crypto
  * service, contains the full definition of the operation structs.

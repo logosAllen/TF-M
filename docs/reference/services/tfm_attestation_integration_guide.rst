@@ -142,7 +142,7 @@ format. The token is encoded according to the
 Code structure
 **************
 The PSA interface for the Initial Attestation Service is located in
-``interface/include``. The only header to be included by applications that want
+``secure_fw/include``. The only header to be included by applications that want
 to use functions from the PSA API is ``psa/initial_attestation.h``.
 
 The TF-M Initial Attestation Service source files are located in

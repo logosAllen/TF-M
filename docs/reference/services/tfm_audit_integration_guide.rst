@@ -37,7 +37,7 @@ Current service limitations
 Code structure
 **************
 The PSA interfaces for the Audit logging service are located in
-``interface/include``.
+``secure_fw/include``.
 
 The TF-M Audit logging service source files are located in
 ``secure_fw/partitions/audit_logging``.

@@ -212,8 +212,8 @@ else ()
 
 	if(ENABLE_PROTECTED_STORAGE_SERVICE_TESTS)
 		#only PS tests are using semaphore and thread APIs
-		install(FILES ${TFM_ROOT_DIR}/interface/include/os_wrapper/semaphore.h
-				${TFM_ROOT_DIR}/interface/include/os_wrapper/thread.h
+		install(FILES ${TFM_ROOT_DIR}/secure_fw/include/os_wrapper/semaphore.h
+				${TFM_ROOT_DIR}/secure_fw/include/os_wrapper/thread.h
 			DESTINATION export/tfm/include/os_wrapper)
 	endif()
 

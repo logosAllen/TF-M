@@ -20,8 +20,8 @@ Individual signatures - current method
 A ``<service_name>_veneers.c`` file is created in the ``secure_fw/ns_callable``
 directory, that specifies the signature for each veneer function, and calls the
 secure function from the veneers. The respective
-``interface/include/<service_name>_veneers.h`` file with the veneer declarations
-have to be created and maintained manually.
+``secure_fw/include/<service_name>_veneers.h`` file with the veneer
+declarations have to be created and maintained manually.
 Note that at present TF-M framework limits the range of valid return values a
 secure service can provide, reserving a range for framework error codes.
 
@@ -95,7 +95,7 @@ The number of vectors that can be passed to a secure service is constrained:
     in_len + out_len <= PSA_MAX_IOVEC
 
 The veneer function declarations and implementations are generated in the
-``interface/include/tfm_veneers.h`` and ``secure_fw\ns_callable\tfm_veneers.c``
+``secure_fw/include/tfm_veneers.h`` and ``secure_fw\ns_callable\tfm_veneers.c``
 files respectively. The veneer functions are created with the name
 ``tfm_<secure_function_name>_veneer``
 
