@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f570fe76_e75ca8ef",
+        "filename": "lib/ext/cryptocell-312-runtime/host/Makefile.defs",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-07-17T14:36:57Z",
+      "side": 1,
+      "message": "As with the previous comment, we can probably remove the handling for the M3 since we don\u0027t have an M3 CC312 platform.",
+      "revId": "1fdbb59767e25eef13f92ca78b6d4c126188c477",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8dce047_88fc8079",
+        "filename": "lib/ext/cryptocell-312-runtime/host/Makefile.defs",
+        "patchSetId": 6
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-07-17T14:36:57Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 38
+      },
+      "revId": "1fdbb59767e25eef13f92ca78b6d4c126188c477",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8aeb32cf_c23da5ed",
+        "filename": "lib/ext/cryptocell-312-runtime/host/Makefile.defs",
+        "patchSetId": 6
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-07-17T14:36:57Z",
+      "side": 1,
+      "message": "Probably better not to remove whitespace",
+      "revId": "1fdbb59767e25eef13f92ca78b6d4c126188c477",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49df96fe_6807ce38",
+        "filename": "platform/ext/common/cc312/cc312.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-07-17T14:36:57Z",
+      "side": 1,
+      "message": "Do we have a define for CMSE? That would be better in case we end up with a V8-M CPU without the security extensions.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 1
+      },
+      "revId": "1fdbb59767e25eef13f92ca78b6d4c126188c477",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a069f8d_a7ca812a",
+        "filename": "platform/ext/common/cc312/cc312.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-07-17T14:36:57Z",
+      "side": 1,
+      "message": "uint8_t* - unsigned char * is not well defined.",
+      "range": {
+        "startLine": 44,
+        "startChar": 24,
+        "endLine": 44,
+        "endChar": 39
+      },
+      "revId": "1fdbb59767e25eef13f92ca78b6d4c126188c477",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b680e4d_00f7f385",
+        "filename": "platform/ext/common/cc312/cc312.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-07-17T14:36:57Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 45,
+        "startChar": 36,
+        "endLine": 45,
+        "endChar": 51
+      },
+      "revId": "1fdbb59767e25eef13f92ca78b6d4c126188c477",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "831de83d_509a6984",
+        "filename": "platform/ext/common/cc312/cc312.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-07-17T14:36:57Z",
+      "side": 1,
+      "message": "Are you sure it should be \u003c\u003d and not \u003c ? I\u0027m not familiar enough with the format of the memory limits to say which is correct.",
+      "range": {
+        "startLine": 45,
+        "startChar": 32,
+        "endLine": 45,
+        "endChar": 34
+      },
+      "revId": "1fdbb59767e25eef13f92ca78b6d4c126188c477",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b629714_6cd34fde",
+        "filename": "platform/ext/common/cc312/cc312_proj_cfg.mk.in",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-07-17T14:36:57Z",
+      "side": 1,
+      "message": "I don\u0027t believe that we currently have any M3/CC312 platforms. Could probably simplify by removing this",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 5
+      },
+      "revId": "1fdbb59767e25eef13f92ca78b6d4c126188c477",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
