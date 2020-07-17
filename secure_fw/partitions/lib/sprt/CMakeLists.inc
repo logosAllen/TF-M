@@ -29,13 +29,13 @@ set (LIBSPRT_C_SRC
     "${LIBSPRT_DIR}/tfm_libsprt_c_memmove.c"
     "${LIBSPRT_DIR}/tfm_libsprt_c_memcmp.c"
     "${LIBSPRT_DIR}/service_api.c"
-    "${TFM_ROOT_DIR}/interface/src/log/tfm_log_raw.c")
+    "${LIBSPRT_DIR}/log/tfm_log_raw.c")
 
 if (TFM_PSA_API)
     list(APPEND LIBSPRT_C_SRC
-        "${TFM_ROOT_DIR}/interface/src/psa/psa_client.c"
-        "${TFM_ROOT_DIR}/interface/src/psa/psa_service.c"
-        "${TFM_ROOT_DIR}/interface/src/psa/psa_lifecycle.c"
+        "${LIBSPRT_DIR}/psa/psa_client.c"
+        "${LIBSPRT_DIR}/psa/psa_service.c"
+        "${LIBSPRT_DIR}/psa/psa_lifecycle.c"
     )
 endif()
 
