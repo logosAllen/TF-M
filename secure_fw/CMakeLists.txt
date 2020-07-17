@@ -15,6 +15,7 @@ list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_LIST_DIR}/../cmake)
 set(SECURE_FW_DIR "${CMAKE_CURRENT_LIST_DIR}")
 set(TFM_ROOT_DIR  "${SECURE_FW_DIR}/..")
 set(INTERFACE_DIR "${TFM_ROOT_DIR}/interface")
+set(PARTITION_DIR ${TFM_ROOT_DIR}/secure_fw/partitions)
 
 #Include common stuff to control cmake.
 include("Common/BuildSys")
@@ -413,7 +414,7 @@ function(set_up_secure_fw_build)
 		install(FILES       ${INTERFACE_INC_DIR}/psa/protected_storage.h
 				DESTINATION ${EXPORT_INC_DIR}/psa)
 		if (TFM_PSA_API)
-			install(FILES       ${INTERFACE_SRC_DIR}/tfm_ps_ipc_api.c
+			install(FILES       ${PARTITION_DIR}/protected_storage/tfm_ps_secure_api.c
 					DESTINATION ${EXPORT_SRC_DIR})
 		else()
 			install(FILES       ${INTERFACE_SRC_DIR}/tfm_ps_func_api.c
@@ -426,7 +427,7 @@ function(set_up_secure_fw_build)
 							${INTERFACE_INC_DIR}/psa/storage_common.h
 				DESTINATION ${EXPORT_INC_DIR}/psa)
 		if (TFM_PSA_API)
-			install(FILES       ${INTERFACE_SRC_DIR}/tfm_its_ipc_api.c
+			install(FILES       ${PARTITION_DIR}/internal_trusted_storage/tfm_its_secure_api.c
 					DESTINATION ${EXPORT_SRC_DIR})
 		else()
 			install(FILES       ${INTERFACE_SRC_DIR}/tfm_its_func_api.c
@@ -447,7 +448,7 @@ function(set_up_secure_fw_build)
 		install(FILES       ${INTERFACE_INC_DIR}/tfm_crypto_defs.h
 				DESTINATION ${EXPORT_INC_DIR})
 		if (TFM_PSA_API)
-			install(FILES       ${INTERFACE_SRC_DIR}/tfm_crypto_ipc_api.c
+			install(FILES       ${PARTITION_DIR}/crypto/tfm_crypto_secure_api.c
 					DESTINATION ${EXPORT_SRC_DIR})
 		else()
 			install(FILES       ${INTERFACE_SRC_DIR}/tfm_crypto_func_api.c
@@ -459,7 +460,7 @@ function(set_up_secure_fw_build)
 		install(FILES       ${INTERFACE_INC_DIR}/psa/initial_attestation.h
 				DESTINATION ${EXPORT_INC_DIR}/psa)
 		if (TFM_PSA_API)
-			install(FILES       ${INTERFACE_SRC_DIR}/tfm_initial_attestation_ipc_api.c
+			install(FILES       ${PARTITION_DIR}/initial_attestation/tfm_attestation_secure_api.c
 					DESTINATION ${EXPORT_SRC_DIR})
 		else()
 			install(FILES       ${INTERFACE_SRC_DIR}/tfm_initial_attestation_func_api.c
@@ -479,7 +480,7 @@ function(set_up_secure_fw_build)
 		install(FILES       ${INTERFACE_INC_DIR}/tfm_platform_api.h
 				DESTINATION ${EXPORT_INC_DIR})
 		if(TFM_PSA_API)
-			install(FILES       ${INTERFACE_SRC_DIR}/tfm_platform_ipc_api.c
+			install(FILES       ${PARTITION_DIR}/platform/tfm_platform_secure_api.c
 					DESTINATION ${EXPORT_SRC_DIR})
 		else()
 			install(FILES       ${INTERFACE_SRC_DIR}/tfm_platform_func_api.c
