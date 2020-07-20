@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4dd0c9bf_9dcf3b32",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt_c_heap.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-07-20T06:12:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ee1a1fa9_82171874",
+      "range": {
+        "startLine": 19,
+        "startChar": 12,
+        "endLine": 19,
+        "endChar": 13
+      },
+      "revId": "9393b027356f46660aedbb0035873b07b1c4d175",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dfd5077d_d361ad0a",
         "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt_c_heap.h",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2020-07-16T07:14:16Z",
       "side": 1,
       "message": "no error return?",
+      "range": {
+        "startLine": 47,
+        "startChar": 12,
+        "endLine": 47,
+        "endChar": 24
+      },
+      "revId": "9393b027356f46660aedbb0035873b07b1c4d175",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44b4bef7_2e80ad8c",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt_c_heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-07-20T06:12:49Z",
+      "side": 1,
+      "message": "add error return",
+      "parentUuid": "dfd5077d_d361ad0a",
       "range": {
         "startLine": 47,
         "startChar": 12,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "15d62bfa_9051bcdb",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt_c_heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-07-20T06:12:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6644409f_340dd55d",
+      "range": {
+        "startLine": 49,
+        "startChar": 51,
+        "endLine": 49,
+        "endChar": 54
+      },
+      "revId": "9393b027356f46660aedbb0035873b07b1c4d175",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f42f0f4_a6e9fd60",
         "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt_c_heap.h",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "9393b027356f46660aedbb0035873b07b1c4d175",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "920f7fb9_61e68c7d",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt_c_heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-07-20T06:12:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4f42f0f4_a6e9fd60",
+      "range": {
+        "startLine": 55,
+        "startChar": 30,
+        "endLine": 55,
+        "endChar": 34
+      },
+      "revId": "9393b027356f46660aedbb0035873b07b1c4d175",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "99204820_25e0a355",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt_c_heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-07-20T06:12:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7b30c8ac_cad33d35",
+      "range": {
+        "startLine": 57,
+        "startChar": 12,
+        "endLine": 57,
+        "endChar": 52
+      },
+      "revId": "9393b027356f46660aedbb0035873b07b1c4d175",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24a8d7fc_75c5a2b3",
         "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt_c_heap.h",
         "patchSetId": 3
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "e0191126_5632954f",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt_c_heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-07-20T06:12:49Z",
+      "side": 1,
+      "message": "Yes, this patch just implement the low layer function of heap. The wrapper function will be implemented in another patch.",
+      "parentUuid": "24a8d7fc_75c5a2b3",
+      "range": {
+        "startLine": 59,
+        "startChar": 6,
+        "endLine": 59,
+        "endChar": 21
+      },
+      "revId": "9393b027356f46660aedbb0035873b07b1c4d175",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "af0853cd_511f7935",
         "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt_c_heap.h",
         "patchSetId": 3
@@ -151,6 +295,30 @@
       "writtenOn": "2020-07-16T07:14:16Z",
       "side": 1,
       "message": "Does it possible to input NULL?",
+      "range": {
+        "startLine": 67,
+        "startChar": 52,
+        "endLine": 67,
+        "endChar": 55
+      },
+      "revId": "9393b027356f46660aedbb0035873b07b1c4d175",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8f478ea_d528aec0",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt_c_heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-07-20T06:12:49Z",
+      "side": 1,
+      "message": "I think we can do NULL check in the wrapper layer function for \u0027free\u0027.",
+      "parentUuid": "af0853cd_511f7935",
       "range": {
         "startLine": 67,
         "startChar": 52,
