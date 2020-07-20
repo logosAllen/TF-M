@@ -22,6 +22,30 @@
       "revId": "104578da7b9dfd955891c37de06f83284a6d947a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8d9144c_8041788b",
+        "filename": "platform/ext/cmsis/cmsis_iccarm.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-07-20T11:21:10Z",
+      "side": 1,
+      "message": "Yeah, I hesitated whether I should remove the #ifndef or not, but it is less surprising if removed. Fixed.",
+      "parentUuid": "12341452_5e586041",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 16
+      },
+      "revId": "104578da7b9dfd955891c37de06f83284a6d947a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
