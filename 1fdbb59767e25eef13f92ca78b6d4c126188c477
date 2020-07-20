@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "621870be_ce7b3ea8",
+        "filename": "lib/ext/cryptocell-312-runtime/host/Makefile.defs",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-07-20T08:35:49Z",
+      "side": 1,
+      "message": "Yeah that\u0027s reasonable, good idea to leave it in.",
+      "parentUuid": "332480da_47971570",
+      "revId": "1fdbb59767e25eef13f92ca78b6d4c126188c477",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8dce047_88fc8079",
         "filename": "lib/ext/cryptocell-312-runtime/host/Makefile.defs",
         "patchSetId": 6
@@ -72,6 +90,30 @@
       "side": 1,
       "message": "I don\u0027t have enough back ground of setting cortex-m3, but this was the default ARM_CPU set if it\u0027s not cortex-m33. Hence I just want to keep what it was supported previously.",
       "parentUuid": "e8dce047_88fc8079",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 38
+      },
+      "revId": "1fdbb59767e25eef13f92ca78b6d4c126188c477",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eca5ef3c_dcfd97b7",
+        "filename": "lib/ext/cryptocell-312-runtime/host/Makefile.defs",
+        "patchSetId": 6
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-07-20T08:35:49Z",
+      "side": 1,
+      "message": "Yeah that\u0027s reasonable, good idea to leave it in.",
+      "parentUuid": "2b6eb321_ab95847f",
       "range": {
         "startLine": 204,
         "startChar": 0,
@@ -252,6 +294,30 @@
       "side": 1,
       "message": "I don\u0027t have enough back ground of setting cortex-m3, but this was the default ARM_CPU set in cryptocell-312-runtime/host/Makefile.defs if it\u0027s not cortex-m33. Hence I just want to keep what it was supported previously.",
       "parentUuid": "9b629714_6cd34fde",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 5
+      },
+      "revId": "1fdbb59767e25eef13f92ca78b6d4c126188c477",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4e317890_cd226969",
+        "filename": "platform/ext/common/cc312/cc312_proj_cfg.mk.in",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-07-20T08:35:49Z",
+      "side": 1,
+      "message": "Yeah that\u0027s reasonable, good idea to leave it in.",
+      "parentUuid": "f5dbcaeb_b7738a5b",
       "range": {
         "startLine": 34,
         "startChar": 0,
