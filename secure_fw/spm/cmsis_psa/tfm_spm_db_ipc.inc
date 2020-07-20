@@ -136,6 +136,7 @@ extern void tfm_secure_client_2_init(void);
 /** Memory region declarations */
 /**************************************************************************/
 REGION_DECLARE(Image$$, ARM_LIB_STACK, $$ZI$$Base);
+REGION_DECLARE(Image$$, ARM_LIB_STACK, $$ZI$$Length);
 REGION_DECLARE(Image$$, ARM_LIB_STACK, $$ZI$$Limit);
 
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
@@ -148,6 +149,7 @@ REGION_DECLARE(Image$$, TFM_SP_PS_LINKER, _DATA$$RW$$Limit);
 REGION_DECLARE(Image$$, TFM_SP_PS_LINKER, _DATA$$ZI$$Base);
 REGION_DECLARE(Image$$, TFM_SP_PS_LINKER, _DATA$$ZI$$Limit);
 REGION_DECLARE(Image$$, TFM_SP_PS_LINKER, _STACK$$ZI$$Base);
+REGION_DECLARE(Image$$, TFM_SP_PS_LINKER, _STACK$$ZI$$Length);
 REGION_DECLARE(Image$$, TFM_SP_PS_LINKER, _STACK$$ZI$$Limit);
 #endif /* TFM_PARTITION_PROTECTED_STORAGE */
 
@@ -161,6 +163,7 @@ REGION_DECLARE(Image$$, TFM_SP_ITS_LINKER, _DATA$$RW$$Limit);
 REGION_DECLARE(Image$$, TFM_SP_ITS_LINKER, _DATA$$ZI$$Base);
 REGION_DECLARE(Image$$, TFM_SP_ITS_LINKER, _DATA$$ZI$$Limit);
 REGION_DECLARE(Image$$, TFM_SP_ITS_LINKER, _STACK$$ZI$$Base);
+REGION_DECLARE(Image$$, TFM_SP_ITS_LINKER, _STACK$$ZI$$Length);
 REGION_DECLARE(Image$$, TFM_SP_ITS_LINKER, _STACK$$ZI$$Limit);
 #endif /* TFM_PARTITION_INTERNAL_TRUSTED_STORAGE */
 
@@ -174,6 +177,7 @@ REGION_DECLARE(Image$$, TFM_SP_AUDIT_LOG_LINKER, _DATA$$RW$$Limit);
 REGION_DECLARE(Image$$, TFM_SP_AUDIT_LOG_LINKER, _DATA$$ZI$$Base);
 REGION_DECLARE(Image$$, TFM_SP_AUDIT_LOG_LINKER, _DATA$$ZI$$Limit);
 REGION_DECLARE(Image$$, TFM_SP_AUDIT_LOG_LINKER, _STACK$$ZI$$Base);
+REGION_DECLARE(Image$$, TFM_SP_AUDIT_LOG_LINKER, _STACK$$ZI$$Length);
 REGION_DECLARE(Image$$, TFM_SP_AUDIT_LOG_LINKER, _STACK$$ZI$$Limit);
 #endif /* TFM_PARTITION_AUDIT_LOG */
 
@@ -187,6 +191,7 @@ REGION_DECLARE(Image$$, TFM_SP_CRYPTO_LINKER, _DATA$$RW$$Limit);
 REGION_DECLARE(Image$$, TFM_SP_CRYPTO_LINKER, _DATA$$ZI$$Base);
 REGION_DECLARE(Image$$, TFM_SP_CRYPTO_LINKER, _DATA$$ZI$$Limit);
 REGION_DECLARE(Image$$, TFM_SP_CRYPTO_LINKER, _STACK$$ZI$$Base);
+REGION_DECLARE(Image$$, TFM_SP_CRYPTO_LINKER, _STACK$$ZI$$Length);
 REGION_DECLARE(Image$$, TFM_SP_CRYPTO_LINKER, _STACK$$ZI$$Limit);
 #endif /* TFM_PARTITION_CRYPTO */
 
@@ -200,6 +205,7 @@ REGION_DECLARE(Image$$, TFM_SP_PLATFORM_LINKER, _DATA$$RW$$Limit);
 REGION_DECLARE(Image$$, TFM_SP_PLATFORM_LINKER, _DATA$$ZI$$Base);
 REGION_DECLARE(Image$$, TFM_SP_PLATFORM_LINKER, _DATA$$ZI$$Limit);
 REGION_DECLARE(Image$$, TFM_SP_PLATFORM_LINKER, _STACK$$ZI$$Base);
+REGION_DECLARE(Image$$, TFM_SP_PLATFORM_LINKER, _STACK$$ZI$$Length);
 REGION_DECLARE(Image$$, TFM_SP_PLATFORM_LINKER, _STACK$$ZI$$Limit);
 #endif /* TFM_PARTITION_PLATFORM */
 
@@ -213,6 +219,7 @@ REGION_DECLARE(Image$$, TFM_SP_INITIAL_ATTESTATION_LINKER, _DATA$$RW$$Limit);
 REGION_DECLARE(Image$$, TFM_SP_INITIAL_ATTESTATION_LINKER, _DATA$$ZI$$Base);
 REGION_DECLARE(Image$$, TFM_SP_INITIAL_ATTESTATION_LINKER, _DATA$$ZI$$Limit);
 REGION_DECLARE(Image$$, TFM_SP_INITIAL_ATTESTATION_LINKER, _STACK$$ZI$$Base);
+REGION_DECLARE(Image$$, TFM_SP_INITIAL_ATTESTATION_LINKER, _STACK$$ZI$$Length);
 REGION_DECLARE(Image$$, TFM_SP_INITIAL_ATTESTATION_LINKER, _STACK$$ZI$$Limit);
 #endif /* TFM_PARTITION_INITIAL_ATTESTATION */
 
@@ -226,6 +233,7 @@ REGION_DECLARE(Image$$, TFM_SP_CORE_TEST_LINKER, _DATA$$RW$$Limit);
 REGION_DECLARE(Image$$, TFM_SP_CORE_TEST_LINKER, _DATA$$ZI$$Base);
 REGION_DECLARE(Image$$, TFM_SP_CORE_TEST_LINKER, _DATA$$ZI$$Limit);
 REGION_DECLARE(Image$$, TFM_SP_CORE_TEST_LINKER, _STACK$$ZI$$Base);
+REGION_DECLARE(Image$$, TFM_SP_CORE_TEST_LINKER, _STACK$$ZI$$Length);
 REGION_DECLARE(Image$$, TFM_SP_CORE_TEST_LINKER, _STACK$$ZI$$Limit);
 #endif /* TFM_PARTITION_TEST_CORE */
 
@@ -239,6 +247,7 @@ REGION_DECLARE(Image$$, TFM_SP_CORE_TEST_2_LINKER, _DATA$$RW$$Limit);
 REGION_DECLARE(Image$$, TFM_SP_CORE_TEST_2_LINKER, _DATA$$ZI$$Base);
 REGION_DECLARE(Image$$, TFM_SP_CORE_TEST_2_LINKER, _DATA$$ZI$$Limit);
 REGION_DECLARE(Image$$, TFM_SP_CORE_TEST_2_LINKER, _STACK$$ZI$$Base);
+REGION_DECLARE(Image$$, TFM_SP_CORE_TEST_2_LINKER, _STACK$$ZI$$Length);
 REGION_DECLARE(Image$$, TFM_SP_CORE_TEST_2_LINKER, _STACK$$ZI$$Limit);
 #endif /* TFM_PARTITION_TEST_CORE */
 
@@ -252,6 +261,7 @@ REGION_DECLARE(Image$$, TFM_SP_SECURE_TEST_PARTITION_LINKER, _DATA$$RW$$Limit);
 REGION_DECLARE(Image$$, TFM_SP_SECURE_TEST_PARTITION_LINKER, _DATA$$ZI$$Base);
 REGION_DECLARE(Image$$, TFM_SP_SECURE_TEST_PARTITION_LINKER, _DATA$$ZI$$Limit);
 REGION_DECLARE(Image$$, TFM_SP_SECURE_TEST_PARTITION_LINKER, _STACK$$ZI$$Base);
+REGION_DECLARE(Image$$, TFM_SP_SECURE_TEST_PARTITION_LINKER, _STACK$$ZI$$Length);
 REGION_DECLARE(Image$$, TFM_SP_SECURE_TEST_PARTITION_LINKER, _STACK$$ZI$$Limit);
 #endif /* TFM_PARTITION_TEST_SECURE_SERVICES */
 
@@ -265,6 +275,7 @@ REGION_DECLARE(Image$$, TFM_SP_IPC_SERVICE_TEST_LINKER, _DATA$$RW$$Limit);
 REGION_DECLARE(Image$$, TFM_SP_IPC_SERVICE_TEST_LINKER, _DATA$$ZI$$Base);
 REGION_DECLARE(Image$$, TFM_SP_IPC_SERVICE_TEST_LINKER, _DATA$$ZI$$Limit);
 REGION_DECLARE(Image$$, TFM_SP_IPC_SERVICE_TEST_LINKER, _STACK$$ZI$$Base);
+REGION_DECLARE(Image$$, TFM_SP_IPC_SERVICE_TEST_LINKER, _STACK$$ZI$$Length);
 REGION_DECLARE(Image$$, TFM_SP_IPC_SERVICE_TEST_LINKER, _STACK$$ZI$$Limit);
 #endif /* TFM_PARTITION_TEST_CORE_IPC */
 
@@ -278,6 +289,7 @@ REGION_DECLARE(Image$$, TFM_SP_IPC_CLIENT_TEST_LINKER, _DATA$$RW$$Limit);
 REGION_DECLARE(Image$$, TFM_SP_IPC_CLIENT_TEST_LINKER, _DATA$$ZI$$Base);
 REGION_DECLARE(Image$$, TFM_SP_IPC_CLIENT_TEST_LINKER, _DATA$$ZI$$Limit);
 REGION_DECLARE(Image$$, TFM_SP_IPC_CLIENT_TEST_LINKER, _STACK$$ZI$$Base);
+REGION_DECLARE(Image$$, TFM_SP_IPC_CLIENT_TEST_LINKER, _STACK$$ZI$$Length);
 REGION_DECLARE(Image$$, TFM_SP_IPC_CLIENT_TEST_LINKER, _STACK$$ZI$$Limit);
 #endif /* TFM_PARTITION_TEST_CORE_IPC */
 
@@ -291,6 +303,7 @@ REGION_DECLARE(Image$$, TFM_IRQ_TEST_1_LINKER, _DATA$$RW$$Limit);
 REGION_DECLARE(Image$$, TFM_IRQ_TEST_1_LINKER, _DATA$$ZI$$Base);
 REGION_DECLARE(Image$$, TFM_IRQ_TEST_1_LINKER, _DATA$$ZI$$Limit);
 REGION_DECLARE(Image$$, TFM_IRQ_TEST_1_LINKER, _STACK$$ZI$$Base);
+REGION_DECLARE(Image$$, TFM_IRQ_TEST_1_LINKER, _STACK$$ZI$$Length);
 REGION_DECLARE(Image$$, TFM_IRQ_TEST_1_LINKER, _STACK$$ZI$$Limit);
 #endif /* TFM_ENABLE_IRQ_TEST */
 
@@ -304,6 +317,7 @@ REGION_DECLARE(Image$$, TFM_SP_PS_TEST_LINKER, _DATA$$RW$$Limit);
 REGION_DECLARE(Image$$, TFM_SP_PS_TEST_LINKER, _DATA$$ZI$$Base);
 REGION_DECLARE(Image$$, TFM_SP_PS_TEST_LINKER, _DATA$$ZI$$Limit);
 REGION_DECLARE(Image$$, TFM_SP_PS_TEST_LINKER, _STACK$$ZI$$Base);
+REGION_DECLARE(Image$$, TFM_SP_PS_TEST_LINKER, _STACK$$ZI$$Length);
 REGION_DECLARE(Image$$, TFM_SP_PS_TEST_LINKER, _STACK$$ZI$$Limit);
 #endif /* TFM_PARTITION_TEST_PS */
 
@@ -317,6 +331,7 @@ REGION_DECLARE(Image$$, TFM_SP_SECURE_CLIENT_2_LINKER, _DATA$$RW$$Limit);
 REGION_DECLARE(Image$$, TFM_SP_SECURE_CLIENT_2_LINKER, _DATA$$ZI$$Base);
 REGION_DECLARE(Image$$, TFM_SP_SECURE_CLIENT_2_LINKER, _DATA$$ZI$$Limit);
 REGION_DECLARE(Image$$, TFM_SP_SECURE_CLIENT_2_LINKER, _STACK$$ZI$$Base);
+REGION_DECLARE(Image$$, TFM_SP_SECURE_CLIENT_2_LINKER, _STACK$$ZI$$Length);
 REGION_DECLARE(Image$$, TFM_SP_SECURE_CLIENT_2_LINKER, _STACK$$ZI$$Limit);
 #endif /* TFM_PARTITION_TEST_SECURE_SERVICES */
 
@@ -417,210 +432,240 @@ static uint32_t dependencies_TFM_SP_SECURE_CLIENT_2[] =
 const struct partition_static_t static_data_list[] =
 {
     {
-        .psa_framework_version = 0x0100,
-        .partition_id         = TFM_SP_NON_SECURE_ID,
+        .psa_ff_ver           = 0x0100,
+        .pid                  = TFM_SP_NON_SECURE_ID,
 #if TFM_MULTI_CORE_TOPOLOGY
-        .partition_flags      = SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_IPC,
+        .flags                = SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_IPC,
 #else
-        .partition_flags      = SPM_PART_FLAG_APP_ROT | SPM_PART_FLAG_IPC,
+        .flags                = SPM_PART_FLAG_APP_ROT | SPM_PART_FLAG_IPC,
 #endif
-        .partition_priority   = TFM_PRIORITY_LOW,
-        .partition_init       = tfm_nspm_thread_entry,
+        .priority             = TFM_PRIORITY_LOW,
+        .entry                = tfm_nspm_thread_entry,
+        .stack_base_addr      = (uintptr_t)PART_REGION_ADDR(ARM_LIB_STACK, $$ZI$$Base),
+        .stack_size           = (size_t)PART_REGION_ADDR(ARM_LIB_STACK, $$ZI$$Length)
     },
 
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
     {
-        .psa_framework_version = 0x0100,
-        .partition_id         = TFM_SP_PS,
-        .partition_flags      = SPM_PART_FLAG_IPC
-                              | SPM_PART_FLAG_APP_ROT
+        .psa_ff_ver            = 0x0100,
+        .pid                   = TFM_SP_PS,
+        .flags                 = SPM_PART_FLAG_IPC
+                               | SPM_PART_FLAG_APP_ROT
                               ,
-        .partition_priority   = TFM_PRIORITY(NORMAL),
-        .partition_init       = tfm_ps_req_mngr_init,
-        .dependencies_num     = 6,
-        .p_dependencies       = dependencies_TFM_SP_PS,
+        .priority             = TFM_PRIORITY(NORMAL),
+        .entry                = tfm_ps_req_mngr_init,
+        .stack_base_addr      = (uintptr_t)PART_REGION_ADDR(TFM_SP_PS_LINKER, _STACK$$ZI$$Base),
+        .stack_size           = (size_t)PART_REGION_ADDR(TFM_SP_PS_LINKER, _STACK$$ZI$$Length),
+        .ndeps                = 6,
+        .deps                 = dependencies_TFM_SP_PS,
     },
 #endif /* TFM_PARTITION_PROTECTED_STORAGE */
 
 #ifdef TFM_PARTITION_INTERNAL_TRUSTED_STORAGE
     {
-        .psa_framework_version = 0x0100,
-        .partition_id         = TFM_SP_ITS,
-        .partition_flags      = SPM_PART_FLAG_IPC
-                              | SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_APP_ROT
+        .psa_ff_ver            = 0x0100,
+        .pid                   = TFM_SP_ITS,
+        .flags                 = SPM_PART_FLAG_IPC
+                               | SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_APP_ROT
                               ,
-        .partition_priority   = TFM_PRIORITY(NORMAL),
-        .partition_init       = tfm_its_req_mngr_init,
-        .dependencies_num     = 0,
-        .p_dependencies       = NULL,
+        .priority             = TFM_PRIORITY(NORMAL),
+        .entry                = tfm_its_req_mngr_init,
+        .stack_base_addr      = (uintptr_t)PART_REGION_ADDR(TFM_SP_ITS_LINKER, _STACK$$ZI$$Base),
+        .stack_size           = (size_t)PART_REGION_ADDR(TFM_SP_ITS_LINKER, _STACK$$ZI$$Length),
+        .ndeps                = 0,
+        .deps                 = NULL,
     },
 #endif /* TFM_PARTITION_INTERNAL_TRUSTED_STORAGE */
 
 #ifdef TFM_PARTITION_AUDIT_LOG
     {
-        .psa_framework_version = 0x0100,
-        .partition_id         = TFM_SP_AUDIT_LOG,
-        .partition_flags      = 0
-                              | SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_APP_ROT
+        .psa_ff_ver            = 0x0100,
+        .pid                   = TFM_SP_AUDIT_LOG,
+        .flags                 = 0
+                               | SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_APP_ROT
                               ,
-        .partition_priority   = TFM_PRIORITY(NORMAL),
-        .partition_init       = audit_core_init,
-        .dependencies_num     = 0,
-        .p_dependencies       = NULL,
+        .priority             = TFM_PRIORITY(NORMAL),
+        .entry                = audit_core_init,
+        .stack_base_addr      = (uintptr_t)PART_REGION_ADDR(TFM_SP_AUDIT_LOG_LINKER, _STACK$$ZI$$Base),
+        .stack_size           = (size_t)PART_REGION_ADDR(TFM_SP_AUDIT_LOG_LINKER, _STACK$$ZI$$Length),
+        .ndeps                = 0,
+        .deps                 = NULL,
     },
 #endif /* TFM_PARTITION_AUDIT_LOG */
 
 #ifdef TFM_PARTITION_CRYPTO
     {
-        .psa_framework_version = 0x0100,
-        .partition_id         = TFM_SP_CRYPTO,
-        .partition_flags      = SPM_PART_FLAG_IPC
-                              | SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_APP_ROT
+        .psa_ff_ver            = 0x0100,
+        .pid                   = TFM_SP_CRYPTO,
+        .flags                 = SPM_PART_FLAG_IPC
+                               | SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_APP_ROT
                               ,
-        .partition_priority   = TFM_PRIORITY(NORMAL),
-        .partition_init       = tfm_crypto_init,
-        .dependencies_num     = 4,
-        .p_dependencies       = dependencies_TFM_SP_CRYPTO,
+        .priority             = TFM_PRIORITY(NORMAL),
+        .entry                = tfm_crypto_init,
+        .stack_base_addr      = (uintptr_t)PART_REGION_ADDR(TFM_SP_CRYPTO_LINKER, _STACK$$ZI$$Base),
+        .stack_size           = (size_t)PART_REGION_ADDR(TFM_SP_CRYPTO_LINKER, _STACK$$ZI$$Length),
+        .ndeps                = 4,
+        .deps                 = dependencies_TFM_SP_CRYPTO,
     },
 #endif /* TFM_PARTITION_CRYPTO */
 
 #ifdef TFM_PARTITION_PLATFORM
     {
-        .psa_framework_version = 0x0100,
-        .partition_id         = TFM_SP_PLATFORM,
-        .partition_flags      = SPM_PART_FLAG_IPC
-                              | SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_APP_ROT
+        .psa_ff_ver            = 0x0100,
+        .pid                   = TFM_SP_PLATFORM,
+        .flags                 = SPM_PART_FLAG_IPC
+                               | SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_APP_ROT
                               ,
-        .partition_priority   = TFM_PRIORITY(NORMAL),
-        .partition_init       = platform_sp_init,
-        .dependencies_num     = 0,
-        .p_dependencies       = NULL,
+        .priority             = TFM_PRIORITY(NORMAL),
+        .entry                = platform_sp_init,
+        .stack_base_addr      = (uintptr_t)PART_REGION_ADDR(TFM_SP_PLATFORM_LINKER, _STACK$$ZI$$Base),
+        .stack_size           = (size_t)PART_REGION_ADDR(TFM_SP_PLATFORM_LINKER, _STACK$$ZI$$Length),
+        .ndeps                = 0,
+        .deps                 = NULL,
     },
 #endif /* TFM_PARTITION_PLATFORM */
 
 #ifdef TFM_PARTITION_INITIAL_ATTESTATION
     {
-        .psa_framework_version = 0x0100,
-        .partition_id         = TFM_SP_INITIAL_ATTESTATION,
-        .partition_flags      = SPM_PART_FLAG_IPC
-                              | SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_APP_ROT
+        .psa_ff_ver            = 0x0100,
+        .pid                   = TFM_SP_INITIAL_ATTESTATION,
+        .flags                 = SPM_PART_FLAG_IPC
+                               | SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_APP_ROT
                               ,
-        .partition_priority   = TFM_PRIORITY(NORMAL),
-        .partition_init       = attest_partition_init,
-        .dependencies_num     = 1,
-        .p_dependencies       = dependencies_TFM_SP_INITIAL_ATTESTATION,
+        .priority             = TFM_PRIORITY(NORMAL),
+        .entry                = attest_partition_init,
+        .stack_base_addr      = (uintptr_t)PART_REGION_ADDR(TFM_SP_INITIAL_ATTESTATION_LINKER, _STACK$$ZI$$Base),
+        .stack_size           = (size_t)PART_REGION_ADDR(TFM_SP_INITIAL_ATTESTATION_LINKER, _STACK$$ZI$$Length),
+        .ndeps                = 1,
+        .deps                 = dependencies_TFM_SP_INITIAL_ATTESTATION,
     },
 #endif /* TFM_PARTITION_INITIAL_ATTESTATION */
 
 #ifdef TFM_PARTITION_TEST_CORE
     {
-        .psa_framework_version = 0x0100,
-        .partition_id         = TFM_SP_CORE_TEST,
-        .partition_flags      = SPM_PART_FLAG_IPC
-                              | SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_APP_ROT
+        .psa_ff_ver            = 0x0100,
+        .pid                   = TFM_SP_CORE_TEST,
+        .flags                 = SPM_PART_FLAG_IPC
+                               | SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_APP_ROT
                               ,
-        .partition_priority   = TFM_PRIORITY(NORMAL),
-        .partition_init       = core_test_init,
-        .dependencies_num     = 3,
-        .p_dependencies       = dependencies_TFM_SP_CORE_TEST,
+        .priority             = TFM_PRIORITY(NORMAL),
+        .entry                = core_test_init,
+        .stack_base_addr      = (uintptr_t)PART_REGION_ADDR(TFM_SP_CORE_TEST_LINKER, _STACK$$ZI$$Base),
+        .stack_size           = (size_t)PART_REGION_ADDR(TFM_SP_CORE_TEST_LINKER, _STACK$$ZI$$Length),
+        .ndeps                = 3,
+        .deps                 = dependencies_TFM_SP_CORE_TEST,
     },
 #endif /* TFM_PARTITION_TEST_CORE */
 
 #ifdef TFM_PARTITION_TEST_CORE
     {
-        .psa_framework_version = 0x0100,
-        .partition_id         = TFM_SP_CORE_TEST_2,
-        .partition_flags      = SPM_PART_FLAG_IPC
-                              | SPM_PART_FLAG_APP_ROT
+        .psa_ff_ver            = 0x0100,
+        .pid                   = TFM_SP_CORE_TEST_2,
+        .flags                 = SPM_PART_FLAG_IPC
+                               | SPM_PART_FLAG_APP_ROT
                               ,
-        .partition_priority   = TFM_PRIORITY(NORMAL),
-        .partition_init       = core_test_2_init,
-        .dependencies_num     = 0,
-        .p_dependencies       = NULL,
+        .priority             = TFM_PRIORITY(NORMAL),
+        .entry                = core_test_2_init,
+        .stack_base_addr      = (uintptr_t)PART_REGION_ADDR(TFM_SP_CORE_TEST_2_LINKER, _STACK$$ZI$$Base),
+        .stack_size           = (size_t)PART_REGION_ADDR(TFM_SP_CORE_TEST_2_LINKER, _STACK$$ZI$$Length),
+        .ndeps                = 0,
+        .deps                 = NULL,
     },
 #endif /* TFM_PARTITION_TEST_CORE */
 
 #ifdef TFM_PARTITION_TEST_SECURE_SERVICES
     {
-        .psa_framework_version = 0x0100,
-        .partition_id         = TFM_SP_SECURE_TEST_PARTITION,
-        .partition_flags      = SPM_PART_FLAG_IPC
-                              | SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_APP_ROT
+        .psa_ff_ver            = 0x0100,
+        .pid                   = TFM_SP_SECURE_TEST_PARTITION,
+        .flags                 = SPM_PART_FLAG_IPC
+                               | SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_APP_ROT
                               ,
-        .partition_priority   = TFM_PRIORITY(NORMAL),
-        .partition_init       = tfm_secure_client_service_init,
-        .dependencies_num     = 17,
-        .p_dependencies       = dependencies_TFM_SP_SECURE_TEST_PARTITION,
+        .priority             = TFM_PRIORITY(NORMAL),
+        .entry                = tfm_secure_client_service_init,
+        .stack_base_addr      = (uintptr_t)PART_REGION_ADDR(TFM_SP_SECURE_TEST_PARTITION_LINKER, _STACK$$ZI$$Base),
+        .stack_size           = (size_t)PART_REGION_ADDR(TFM_SP_SECURE_TEST_PARTITION_LINKER, _STACK$$ZI$$Length),
+        .ndeps                = 17,
+        .deps                 = dependencies_TFM_SP_SECURE_TEST_PARTITION,
     },
 #endif /* TFM_PARTITION_TEST_SECURE_SERVICES */
 
 #ifdef TFM_PARTITION_TEST_CORE_IPC
     {
-        .psa_framework_version = 0x0100,
-        .partition_id         = TFM_SP_IPC_SERVICE_TEST,
-        .partition_flags      = SPM_PART_FLAG_IPC
-                              | SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_APP_ROT
+        .psa_ff_ver            = 0x0100,
+        .pid                   = TFM_SP_IPC_SERVICE_TEST,
+        .flags                 = SPM_PART_FLAG_IPC
+                               | SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_APP_ROT
                               ,
-        .partition_priority   = TFM_PRIORITY(HIGH),
-        .partition_init       = ipc_service_test_main,
-        .dependencies_num     = 0,
-        .p_dependencies       = NULL,
+        .priority             = TFM_PRIORITY(HIGH),
+        .entry                = ipc_service_test_main,
+        .stack_base_addr      = (uintptr_t)PART_REGION_ADDR(TFM_SP_IPC_SERVICE_TEST_LINKER, _STACK$$ZI$$Base),
+        .stack_size           = (size_t)PART_REGION_ADDR(TFM_SP_IPC_SERVICE_TEST_LINKER, _STACK$$ZI$$Length),
+        .ndeps                = 0,
+        .deps                 = NULL,
     },
 #endif /* TFM_PARTITION_TEST_CORE_IPC */
 
 #ifdef TFM_PARTITION_TEST_CORE_IPC
     {
-        .psa_framework_version = 0x0100,
-        .partition_id         = TFM_SP_IPC_CLIENT_TEST,
-        .partition_flags      = SPM_PART_FLAG_IPC
-                              | SPM_PART_FLAG_APP_ROT
+        .psa_ff_ver            = 0x0100,
+        .pid                   = TFM_SP_IPC_CLIENT_TEST,
+        .flags                 = SPM_PART_FLAG_IPC
+                               | SPM_PART_FLAG_APP_ROT
                               ,
-        .partition_priority   = TFM_PRIORITY(NORMAL),
-        .partition_init       = ipc_client_test_main,
-        .dependencies_num     = 4,
-        .p_dependencies       = dependencies_TFM_SP_IPC_CLIENT_TEST,
+        .priority             = TFM_PRIORITY(NORMAL),
+        .entry                = ipc_client_test_main,
+        .stack_base_addr      = (uintptr_t)PART_REGION_ADDR(TFM_SP_IPC_CLIENT_TEST_LINKER, _STACK$$ZI$$Base),
+        .stack_size           = (size_t)PART_REGION_ADDR(TFM_SP_IPC_CLIENT_TEST_LINKER, _STACK$$ZI$$Length),
+        .ndeps                = 4,
+        .deps                 = dependencies_TFM_SP_IPC_CLIENT_TEST,
     },
 #endif /* TFM_PARTITION_TEST_CORE_IPC */
 
 #ifdef TFM_ENABLE_IRQ_TEST
     {
-        .psa_framework_version = 0x0100,
-        .partition_id         = TFM_IRQ_TEST_1,
-        .partition_flags      = SPM_PART_FLAG_IPC
-                              | SPM_PART_FLAG_APP_ROT
+        .psa_ff_ver            = 0x0100,
+        .pid                   = TFM_IRQ_TEST_1,
+        .flags                 = SPM_PART_FLAG_IPC
+                               | SPM_PART_FLAG_APP_ROT
                               ,
-        .partition_priority   = TFM_PRIORITY(NORMAL),
-        .partition_init       = tfm_irq_test_1_init,
-        .dependencies_num     = 0,
-        .p_dependencies       = NULL,
+        .priority             = TFM_PRIORITY(NORMAL),
+        .entry                = tfm_irq_test_1_init,
+        .stack_base_addr      = (uintptr_t)PART_REGION_ADDR(TFM_IRQ_TEST_1_LINKER, _STACK$$ZI$$Base),
+        .stack_size           = (size_t)PART_REGION_ADDR(TFM_IRQ_TEST_1_LINKER, _STACK$$ZI$$Length),
+        .ndeps                = 0,
+        .deps                 = NULL,
     },
 #endif /* TFM_ENABLE_IRQ_TEST */
 
 #ifdef TFM_PARTITION_TEST_PS
     {
-        .psa_framework_version = 0x0100,
-        .partition_id         = TFM_SP_PS_TEST,
-        .partition_flags      = SPM_PART_FLAG_IPC
-                              | SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_APP_ROT
+        .psa_ff_ver            = 0x0100,
+        .pid                   = TFM_SP_PS_TEST,
+        .flags                 = SPM_PART_FLAG_IPC
+                               | SPM_PART_FLAG_PSA_ROT | SPM_PART_FLAG_APP_ROT
                               ,
-        .partition_priority   = TFM_PRIORITY(NORMAL),
-        .partition_init       = tfm_ps_test_init,
-        .dependencies_num     = 3,
-        .p_dependencies       = dependencies_TFM_SP_PS_TEST,
+        .priority             = TFM_PRIORITY(NORMAL),
+        .entry                = tfm_ps_test_init,
+        .stack_base_addr      = (uintptr_t)PART_REGION_ADDR(TFM_SP_PS_TEST_LINKER, _STACK$$ZI$$Base),
+        .stack_size           = (size_t)PART_REGION_ADDR(TFM_SP_PS_TEST_LINKER, _STACK$$ZI$$Length),
+        .ndeps                = 3,
+        .deps                 = dependencies_TFM_SP_PS_TEST,
     },
 #endif /* TFM_PARTITION_TEST_PS */
 
 #ifdef TFM_PARTITION_TEST_SECURE_SERVICES
     {
-        .psa_framework_version = 0x0100,
-        .partition_id         = TFM_SP_SECURE_CLIENT_2,
-        .partition_flags      = SPM_PART_FLAG_IPC
-                              | SPM_PART_FLAG_APP_ROT
+        .psa_ff_ver            = 0x0100,
+        .pid                   = TFM_SP_SECURE_CLIENT_2,
+        .flags                 = SPM_PART_FLAG_IPC
+                               | SPM_PART_FLAG_APP_ROT
                               ,
-        .partition_priority   = TFM_PRIORITY(NORMAL),
-        .partition_init       = tfm_secure_client_2_init,
-        .dependencies_num     = 2,
-        .p_dependencies       = dependencies_TFM_SP_SECURE_CLIENT_2,
+        .priority             = TFM_PRIORITY(NORMAL),
+        .entry                = tfm_secure_client_2_init,
+        .stack_base_addr      = (uintptr_t)PART_REGION_ADDR(TFM_SP_SECURE_CLIENT_2_LINKER, _STACK$$ZI$$Base),
+        .stack_size           = (size_t)PART_REGION_ADDR(TFM_SP_SECURE_CLIENT_2_LINKER, _STACK$$ZI$$Length),
+        .ndeps                = 2,
+        .deps                 = dependencies_TFM_SP_SECURE_CLIENT_2,
     },
 #endif /* TFM_PARTITION_TEST_SECURE_SERVICES */
 

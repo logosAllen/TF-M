@@ -83,17 +83,17 @@ struct tfm_msg_body_t {
  * phase.
  */
 struct partition_static_t {
-    uint32_t psa_framework_version;
-    uint32_t partition_id;
-    uint32_t partition_flags;
-    uint32_t partition_priority;
-    sp_entry_point partition_init;
-    uintptr_t stack_base;
+    uint32_t psa_ff_ver;
+    uint32_t pid;
+    uint32_t flags;
+    uint32_t priority;
+    sp_entry_point entry;
+    uintptr_t stack_base_addr;
     size_t stack_size;
-    uintptr_t heap_base;
+    uintptr_t heap_base_addr;
     size_t heap_size;
-    uint32_t dependencies_num;
-    uint32_t *p_dependencies;
+    uint32_t ndeps;
+    uint32_t *deps;
 };
 
 /**
@@ -101,7 +101,7 @@ struct partition_static_t {
  * divided to structures, to keep the related fields close to each other.
  */
 struct partition_t {
-    const struct partition_static_t *static_data;
+    const struct partition_static_t *p_static;
     void *p_platform;
     void *p_interrupts;
     void *p_metadata;
