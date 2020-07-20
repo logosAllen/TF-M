@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "722c8748_f72bbad4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-07-20T08:57:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "721517ce_e132f341",
+      "range": {
+        "startLine": 11,
+        "startChar": 18,
+        "endLine": 11,
+        "endChar": 31
+      },
+      "revId": "8b0afc93ef25537cd14f7ba6c091e2c88c16c939",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0c81996_58922aeb",
         "filename": "/COMMIT_MSG",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2020-07-16T18:29:46Z",
       "side": 1,
       "message": "..kept and moved back to the secondary slot.",
+      "range": {
+        "startLine": 12,
+        "startChar": 3,
+        "endLine": 12,
+        "endChar": 7
+      },
+      "revId": "8b0afc93ef25537cd14f7ba6c091e2c88c16c939",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1532b76d_0aba2f44",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-07-20T08:57:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0c81996_58922aeb",
       "range": {
         "startLine": 12,
         "startChar": 3,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9faab144_149039d7",
+        "filename": "bl2/ext/mcuboot/MCUBootConfig.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-07-20T08:57:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3c3d23e_69eeddb7",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 128
+      },
+      "revId": "8b0afc93ef25537cd14f7ba6c091e2c88c16c939",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "19a92bd4_bb6d070f",
         "filename": "bl2/ext/mcuboot/MCUBootConfig.cmake",
         "patchSetId": 6
@@ -82,6 +154,30 @@
       "writtenOn": "2020-07-16T18:29:46Z",
       "side": 1,
       "message": "if(MCUBOOT_ENCRYPT_RSA)",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 39
+      },
+      "revId": "8b0afc93ef25537cd14f7ba6c091e2c88c16c939",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d5d3928_9ae1aeb1",
+        "filename": "bl2/ext/mcuboot/MCUBootConfig.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-07-20T08:57:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19a92bd4_bb6d070f",
       "range": {
         "startLine": 59,
         "startChar": 2,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "f735b2e6_c1a7b759",
+        "filename": "bl2/ext/mcuboot/MCUBootConfig.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-07-20T08:57:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99758c46_8fef1e23",
+      "range": {
+        "startLine": 61,
+        "startChar": 3,
+        "endLine": 61,
+        "endChar": 30
+      },
+      "revId": "8b0afc93ef25537cd14f7ba6c091e2c88c16c939",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d420cddb_f7c0f818",
         "filename": "bl2/ext/mcuboot/bl2_main.c",
         "patchSetId": 6
@@ -128,6 +248,30 @@
       "writtenOn": "2020-07-16T18:29:46Z",
       "side": 1,
       "message": "How about..? \n#ifdef MCUBOOT_ENCRYPT_RSA\n#define BL2_MBEDTLS_MEM_BUF_LEN 0x225C\n#else\n#define BL2_MBEDTLS_MEM_BUF_LEN 0x2000\n#endif\n\nor #ifdef MCUBOOT_ENC_IMAGES....",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 38
+      },
+      "revId": "8b0afc93ef25537cd14f7ba6c091e2c88c16c939",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e0c99c3_5b55fe3d",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-07-20T08:57:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d420cddb_f7c0f818",
       "range": {
         "startLine": 53,
         "startChar": 0,
@@ -157,6 +301,24 @@
     },
     {
       "key": {
+        "uuid": "f32d2343_b6e9ae28",
+        "filename": "bl2/ext/mcuboot/include/hal/hal_flash.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-07-20T08:57:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3009865_f78f7ffd",
+      "revId": "8b0afc93ef25537cd14f7ba6c091e2c88c16c939",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "14b2c4f2_f647257e",
         "filename": "bl2/ext/mcuboot/keys.c",
         "patchSetId": 6
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "82bc6912_a8f8d6e3",
+        "filename": "bl2/ext/mcuboot/keys.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-07-20T08:57:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14b2c4f2_f647257e",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "8b0afc93ef25537cd14f7ba6c091e2c88c16c939",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f46f367_05081718",
         "filename": "docs/getting_started/tfm_secure_boot.rst",
         "patchSetId": 6
@@ -191,6 +377,30 @@
       "writtenOn": "2020-07-16T18:29:46Z",
       "side": 1,
       "message": "Please update the description. The \u0027MCUBOOT_ENCRYPT_RSA\u0027 CMake variable should be bool\nand as such it has 2 possible values.",
+      "range": {
+        "startLine": 419,
+        "startChar": 0,
+        "endLine": 422,
+        "endChar": 13
+      },
+      "revId": "8b0afc93ef25537cd14f7ba6c091e2c88c16c939",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4879294a_354b6e19",
+        "filename": "docs/getting_started/tfm_secure_boot.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-07-20T08:57:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f46f367_05081718",
       "range": {
         "startLine": 419,
         "startChar": 0,
