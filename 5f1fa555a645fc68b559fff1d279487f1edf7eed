@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7feaab62_47690635",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-07-20T08:57:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d8d3cb6_9e5d2129",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "5f1fa555a645fc68b559fff1d279487f1edf7eed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9670fc81_775eebfe",
         "filename": "/COMMIT_MSG",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2020-07-16T18:42:30Z",
       "side": 1,
       "message": "May I ask you to add a few more sentences to describe what is happening?",
+      "range": {
+        "startLine": 10,
+        "startChar": 23,
+        "endLine": 10,
+        "endChar": 24
+      },
+      "revId": "5f1fa555a645fc68b559fff1d279487f1edf7eed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "052f3636_6a30090d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-07-20T08:57:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9670fc81_775eebfe",
       "range": {
         "startLine": 10,
         "startChar": 23,
