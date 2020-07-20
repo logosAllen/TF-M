@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35affc3f_d4276404",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-07-20T11:58:45Z",
+      "side": 1,
+      "message": "...and platform specific operation...",
+      "range": {
+        "startLine": 14,
+        "startChar": 56,
+        "endLine": 14,
+        "endChar": 57
+      },
+      "revId": "c6bd755a4ec46ff65d976d7f190fd7e57b9a9d79",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8d12f66_f8312e44",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-07-20T11:58:45Z",
+      "side": 1,
+      "message": "\"This document mainly covers the platform-difference part,\nwhile not include the platform-common part.\"\n perhaps \n\n\"The HAL aims to cover the aspects where the platforms need to differentiate whereas as common architecturally defined aspects are done generically within the common SPE. In some cases, although the operations are defined architecturally, or may not be possible to generalize implementation due to lot of information only known to platform and it is more efficient to define a HAL API for this.",
+      "range": {
+        "startLine": 16,
+        "startChar": 23,
+        "endLine": 17,
+        "endChar": 43
+      },
+      "revId": "c6bd755a4ec46ff65d976d7f190fd7e57b9a9d79",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c9e6f6b_03ea68f6",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-07-20T11:58:45Z",
+      "side": 1,
+      "message": "Some more design goals:\n\nShould be easy to deprecate and provide compatibility. Any API incompatibility should be flagged via build error. Should be easy to deprecate API.​\n\nSecure FW relies on platform API to be implemented correctly and the SPE trusts platform API.​ The argument is that the generic code cannot test all the platform operations for correctness and it must intrinsically trust the platform code. There can be assertions provided to enable developers to detect common programming errors but essentially no further extensive checks will be provided.",
+      "revId": "c6bd755a4ec46ff65d976d7f190fd7e57b9a9d79",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0c07d3f_e91851b3",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-07-20T11:58:45Z",
+      "side": 1,
+      "message": "The incompatibility version check is a red herring. For example, an API change in function A, and the platform is not interested in that function A, the version number bump will affect that platform even though it is not affected.\n\nIf an addition of an API is conceived as incompatible change, then everytime an API is added, then the major number has to be bumped up which means we cannot provide compatibility to the new API by some means (either via a common implementation, or combination of previous HAL API). \n\nAlso there is the issue of a global version versus SP specific version. \n\nCompatibility is not a black and white thing. In some cases, although the new API is incomaptible, we can have a adaptation layer for compatibility with previous version.\n\nHence versioning to detect compatibility opens a can of worms related to compatibility as I see it (see the usecases below for more elaboration).\n\nAs I see it, the simple rule of build check as the sufficiency check for compatibility, this is enough for platforms. i.e If a platform compiles against a version of HAL API, it is compatible else incompatible. Backward compatibility can also be provided for previous version of API thus enabling staged deprecation of the previous version. \n\nSome usecase analysis on how to make build check as a sufficient checks\n\n1. Addition on new mandatory API\n\nIn this case, the build will not complete if the new API is not implemented by the platform.\n\n2. Addition of a new optional API\n\nIn this case, the API is optional because it is dependant on a particular build config of TF-M (say a new hardware feature support). In this case, unless the platform enables the new build config, it remains compatible. If the build config is needed for the platform, then it is incomaptible unless the new API is implemented.\n\nThis kind of behaviour is difficult to be described via version. \n\n3. change the behaviour of existing HAL API (same arguments)\n\nIn this case, a new version of the new HAL API wil be introduced with a different name (say tfm_hal_xxx -\u003e tf_hal_xx_v2). This will ensure build check sufficiecy for incompatibility can be maintained.\n\n4. Change the argument of an input data structure of HAL API by adding or removing feilds.\n\nThis is similar to case 3, in this case, to introduce the build check sufficiency, either introduce a new API with new name, or change the name of the data structure so that build can detect difference.\n\nI dont see a HAL API change that we cannot detect via build check hence I would suggest remove version for the moment.\n\nThoughts and comments welcome.",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 76
+      },
+      "revId": "c6bd755a4ec46ff65d976d7f190fd7e57b9a9d79",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
