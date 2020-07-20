@@ -1,0 +1,406 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b040bd7_2a5231cf",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-07-20T13:51:36Z",
+      "side": 1,
+      "message": "This is described the other way around. First we need to have the API which will use/return these macros. These are actually return flags from tfm_hal_platform_init(). Hence move these to return value description of the API.\n\nSuggest to this initilization flag as this shows the status of platform init.\n\n\"platform initialization flags\"",
+      "range": {
+        "startLine": 302,
+        "startChar": 9,
+        "endLine": 302,
+        "endChar": 21
+      },
+      "revId": "9570ac4614a9228c3faad509474aa64f3c841794",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dabe3579_72846a8f",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-07-20T13:51:36Z",
+      "side": 1,
+      "message": "Measured boot is a tangential concept. Not related to whatever is being done here. Suggest to remove the sentence.",
+      "range": {
+        "startLine": 310,
+        "startChar": 16,
+        "endLine": 311,
+        "endChar": 5
+      },
+      "revId": "9570ac4614a9228c3faad509474aa64f3c841794",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d78ac38_5ebeae28",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-07-20T13:51:36Z",
+      "side": 1,
+      "message": "This makes is only for tfm_hal_platform_init() hence moving these flags there will make it clear.",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 314,
+        "endChar": 41
+      },
+      "revId": "9570ac4614a9228c3faad509474aa64f3c841794",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22b10ad5_7561437d",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-07-20T13:51:36Z",
+      "side": 1,
+      "message": "\"This flag indicates that the isolation initialization is done by platform.\"\n\nSimilarly other flags below:",
+      "range": {
+        "startLine": 318,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 46
+      },
+      "revId": "9570ac4614a9228c3faad509474aa64f3c841794",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "274ae708_3752a2c3",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-07-20T13:51:36Z",
+      "side": 1,
+      "message": "\"This flag indicates that interrupt initialization is done by platform.\"\n\nSimilarly other flags below.",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 45
+      },
+      "revId": "9570ac4614a9228c3faad509474aa64f3c841794",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcd95974_941323a4",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-07-20T13:51:36Z",
+      "side": 1,
+      "message": "What is the difference between this and the NS_LAUNCH_ADDR ?",
+      "range": {
+        "startLine": 376,
+        "startChar": 4,
+        "endLine": 376,
+        "endChar": 34
+      },
+      "revId": "9570ac4614a9228c3faad509474aa64f3c841794",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "800b6c79_4c965340",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-07-20T13:51:36Z",
+      "side": 1,
+      "message": "initialization return flag is",
+      "range": {
+        "startLine": 409,
+        "startChar": 22,
+        "endLine": 409,
+        "endChar": 34
+      },
+      "revId": "9570ac4614a9228c3faad509474aa64f3c841794",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa1ad030_7f954559",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-07-20T13:51:36Z",
+      "side": 1,
+      "message": "what does this mean ? Is there any other place platform can do this ?",
+      "range": {
+        "startLine": 411,
+        "startChar": 46,
+        "endLine": 411,
+        "endChar": 67
+      },
+      "revId": "9570ac4614a9228c3faad509474aa64f3c841794",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c227d681_65c57dd6",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-07-20T13:51:36Z",
+      "side": 1,
+      "message": "Need to specify which code is mentioned here. Is it SPM code ? or PSA RoT code ? Similarly for other types below. Also need to mention the privilege to be assigned to the sections.",
+      "range": {
+        "startLine": 429,
+        "startChar": 10,
+        "endLine": 429,
+        "endChar": 30
+      },
+      "revId": "9570ac4614a9228c3faad509474aa64f3c841794",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "197e102c_a114ca17",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-07-20T13:51:36Z",
+      "side": 1,
+      "message": "is Stack covered under private data ?",
+      "range": {
+        "startLine": 431,
+        "startChar": 10,
+        "endLine": 431,
+        "endChar": 23
+      },
+      "revId": "9570ac4614a9228c3faad509474aa64f3c841794",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a0ccfde_e1816ba6",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-07-20T13:51:36Z",
+      "side": 1,
+      "message": "The platform could configure default configuration to memory and peripherals (need to specify what this default is, is it non secure or secure by default ?)\n\nThese default configurations can be re-configured when the partitions are initialized by      `tfm_hal_create_isolation_region()`_.",
+      "range": {
+        "startLine": 434,
+        "startChar": 8,
+        "endLine": 437,
+        "endChar": 44
+      },
+      "revId": "9570ac4614a9228c3faad509474aa64f3c841794",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f6f47b5_2a2ea948",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-07-20T13:51:36Z",
+      "side": 1,
+      "message": "This needs further elaboration of the above table.There is always the danger of more details, but since we are mentioning details, we need to be clear.\n\nAlso need to mention the attributes for the shared code between APP RoT and PSA RoT in the above table.",
+      "range": {
+        "startLine": 438,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 24
+      },
+      "revId": "9570ac4614a9228c3faad509474aa64f3c841794",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5e50ea8_c0ef3456",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-07-20T13:51:36Z",
+      "side": 1,
+      "message": "The corresponding initialization flag to be returned in is ....\n\nInitialize the interrupt configuration of the interrupt controller and secure peripherals.",
+      "range": {
+        "startLine": 442,
+        "startChar": 0,
+        "endLine": 445,
+        "endChar": 57
+      },
+      "revId": "9570ac4614a9228c3faad509474aa64f3c841794",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47c34167_95b03332",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-07-20T13:51:36Z",
+      "side": 1,
+      "message": "The above 2 will be controlled by a suitable TF-M build configuration. So these flags become optional depending on the TF-M build configuration. need to mention that as part of description.",
+      "revId": "9570ac4614a9228c3faad509474aa64f3c841794",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f8162d5_bb836b72",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-07-20T13:51:36Z",
+      "side": 1,
+      "message": "TF-M checks the initialization flags by asserting that suitable initialization have been done by the platform.\n\nThe reaspon for assertion is this is expected to be correct once a platform has done it right. S o the checks can be removed for release build of TF-M thus optimizing code size.",
+      "range": {
+        "startLine": 469,
+        "startChar": 41,
+        "endLine": 470,
+        "endChar": 62
+      },
+      "revId": "9570ac4614a9228c3faad509474aa64f3c841794",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3fb5b65_ff5632fe",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-07-20T13:51:36Z",
+      "side": 1,
+      "message": "\"See the initialization flags for the return values returned.\"\n\nThis can be put immediately after the API like :\n\ntfm_hal_init_platform()\n^^^^^^^^^^^^^^^^^^^^^^^\n**Prototype**\n\n.. code-block:: c\n\n  tfm_hal_status_t tfm_hal_init_platform(void)\n\n**Parameter**\n\n- ``void`` - None.\n\n**Return Values**\n ----\n\n**Description**\n-----\n\nThe flags can be moved to under the return values and described under it.",
+      "range": {
+        "startLine": 478,
+        "startChar": 22,
+        "endLine": 478,
+        "endChar": 41
+      },
+      "revId": "9570ac4614a9228c3faad509474aa64f3c841794",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "187fc421_f1fa4791",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-07-20T13:51:36Z",
+      "side": 1,
+      "message": "This function should be defined as __dead to remove the lr saving instruction by compiler , ie do a `b` instead of `bl` since we dont expect to return.",
+      "revId": "9570ac4614a9228c3faad509474aa64f3c841794",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "314be1fe_0f4613e4",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-07-20T13:51:36Z",
+      "side": 1,
+      "message": "This is where TF-M can improve on the memory footprint and efficiency. If the TFM HAL can mandate macros for these regions then we dont need runtme APIs for these. For eg, to define the NS veneer region define these Linker symbols :\n\nTFM_NS_VENEER_BASE and TFM_NS_VENEER_LIMIT.\n\n\nThis is actually less work for platforms since the linker script will define these symbols and platforms do not have any porting work for these HAL macros.\n\nFor NS entrypoint, I havent checked but there could be a case for it to be determined at runtime depending on runtime detection of NS memory. But we could start with static of currrent HAL api and then move to runtime later on if required.\n\nI think similar can be done for SP metadata region as well. See my comments in the relevant gerrit code changes.",
+      "range": {
+        "startLine": 533,
+        "startChar": 0,
+        "endLine": 533,
+        "endChar": 64
+      },
+      "revId": "9570ac4614a9228c3faad509474aa64f3c841794",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
