@@ -126,7 +126,7 @@ External dependencies
 
 In order to build TF-M the following external projects are required:
 
-    - `Mbed Crypto library <https://github.com/ARMmbed/mbed-crypto>`__ v3.0.1
+    - `Mbed-crypto(MbedTLS) library <https://github.com/ARMmbed/mbedtls>`__ v2.23.0
       is used as crypto library on the secure side
     - `MCUboot <https://github.com/JuulLabs-OSS/mcuboot>`__ v1.6.0 is used as
       the default bootloader in TF-M
@@ -140,7 +140,7 @@ with trustedfirmware-m
 .. code-block:: bash
 
     .
-    ├── mbed-crypto
+    ├── mbedtls
     ├── mcuboot
     ├── tf-m-tests
     └── trusted-firmware-m
