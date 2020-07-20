@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "956f1e81_2c6961e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-07-20T10:00:07Z",
+      "side": 1,
+      "message": "By having a runtime API replace a linker symbol, I think this is the wrong tradeoff to make for TF-M given that it is sensitive to code size and memory increases.\n\nThe toolchain specific symbols can be macros which are can be part of HAL. So if the platform is mandated to defined macro called TFM-PRIV-DATA-BASE and TFM_PRIV_DATA_LIMIT , then isn\u0027t the problem solved ?",
+      "range": {
+        "startLine": 10,
+        "startChar": 9,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "069dcafd743b96548d4313c3d02954cace7b7759",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
