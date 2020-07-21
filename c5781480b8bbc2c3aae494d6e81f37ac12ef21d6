@@ -16,6 +16,24 @@
       "revId": "c5781480b8bbc2c3aae494d6e81f37ac12ef21d6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dfb0df1_e8dc06ae",
+        "filename": "build_docs/conf.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-07-21T13:18:17Z",
+      "side": 0,
+      "message": "It needs to be anywhere but the docs directory. Alternatively this directory can be omitted and the user instructed to make a directory, copy the conf file and call sphynx-build, but it could be more complicated, and wouldn\u0027t work straight out of the box for services like readthedocs.",
+      "parentUuid": "ebb6d6d2_c6a256ce",
+      "revId": "c5781480b8bbc2c3aae494d6e81f37ac12ef21d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
