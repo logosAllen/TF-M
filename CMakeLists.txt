@@ -33,6 +33,7 @@ set(CMSIS_5_PATH "DOWNLOAD" CACHE PATH "Path to CMSIS_5 (or DOWNLOAD to get auto
 set(MCUBOOT_IMAGE_NUMBER "2" CACHE STRING "")
 set(DAUTH_CHIP_DEFAULT ON CACHE BOOL "")
 set(PS_ENCRYPTION ON CACHE BOOL "")
+set(DOCS OFF CACHE BOOL "Enable documentation build targets")
 
 list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
 
@@ -44,6 +45,10 @@ add_subdirectory(tools)
 add_subdirectory(platform)
 add_subdirectory(interface)
 add_subdirectory(secure_fw)
+
+if (DOCS)
+    add_subdirectory(docs)
+endif()
 
 if(NS)
     add_subdirectory(app)

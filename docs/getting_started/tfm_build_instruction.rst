@@ -210,8 +210,8 @@ Building the Reference Manual
     cd <TF-M base folder>
     mkdir cmake_doc
     cd cmake_doc
-    cmake ../ -G"Unix Makefiles" -DTARGET_PLATFORM=AN521 -DCOMPILER=GNUARM
-    cmake --build ./ -- install_doc
+    cmake -S .. -B . -G "Unix Makefiles" -DTFM_PLATFORM=mps2/an521 -DDOCS=On -DCMAKE_TOOLCHAIN_FILE=../toolchain_GNUARM.cmake
+    make tfm_ref_manual
 
 The documentation files will be available under the directory::
 
@@ -224,8 +224,8 @@ Building the User Guide
     cd <TF-M base folder>
     mkdir cmake_doc
     cd cmake_doc
-    cmake ../ -G"Unix Makefiles" -DTARGET_PLATFORM=AN521 -DCOMPILER=ARMCLANG
-    cmake --build ./ -- install_userguide
+    cmake -S .. -B . -G "Unix Makefiles" -DTFM_PLATFORM=mps2/an521 -DDOCS=On -DCMAKE_TOOLCHAIN_FILE=../toolchain_GNUARM.cmake
+    make tfm_userguide
 
 The documentation files will be available under the directory::
 
