@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "aeaa20c1_49b4d59b",
+        "filename": "tools/documentation/tfm_cmake_defaults.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-07-21T13:15:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6b946fb5_23723419",
+      "range": {
+        "startLine": 11,
+        "startChar": 21,
+        "endLine": 11,
+        "endChar": 27
+      },
+      "revId": "4a041ed41d7b9dd6adfe3fa96819e55610b50446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "409eb0ae_91bcf7e8",
         "filename": "tools/documentation/tfm_cmake_defaults.py",
         "patchSetId": 5
@@ -105,6 +129,30 @@
       "writtenOn": "2020-07-21T11:33:15Z",
       "side": 1,
       "message": "This seems to be a bit fragile if these files get moved/renamed.\n\nAs this script is known to be two levels up from the root, I think the root can be found from that. Then it only needs to be updated if this file gets moved, rather than some unrelated files.",
+      "range": {
+        "startLine": 34,
+        "startChar": 32,
+        "endLine": 36,
+        "endChar": 52
+      },
+      "revId": "4a041ed41d7b9dd6adfe3fa96819e55610b50446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a702d64_9f1fc167",
+        "filename": "tools/documentation/tfm_cmake_defaults.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-07-21T13:15:32Z",
+      "side": 1,
+      "message": "The dco and license are not to be removed from the root of the project which is why there were used as anchoring elements.\n\nThe method could be simplified to simply start from a directory and only go back in max_depth size, but using file anchors is still safer.",
+      "parentUuid": "409eb0ae_91bcf7e8",
       "range": {
         "startLine": 34,
         "startChar": 32,
