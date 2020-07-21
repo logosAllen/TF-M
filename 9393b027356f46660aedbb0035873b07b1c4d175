@@ -72,6 +72,29 @@
     },
     {
       "key": {
+        "uuid": "463133c6_ea7bd0f2",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt_c_heap.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-07-21T09:27:26Z",
+      "side": 1,
+      "message": "the provided size",
+      "range": {
+        "startLine": 46,
+        "startChar": 37,
+        "endLine": 46,
+        "endChar": 51
+      },
+      "revId": "9393b027356f46660aedbb0035873b07b1c4d175",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "28462303_35306409",
         "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt_c_heap.c",
         "patchSetId": 3
@@ -203,6 +226,75 @@
         "startChar": 0,
         "endLine": 166,
         "endChar": 24
+      },
+      "revId": "9393b027356f46660aedbb0035873b07b1c4d175",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3cea0ee_b425e53a",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt_c_heap.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-07-21T09:27:26Z",
+      "side": 1,
+      "message": "split",
+      "range": {
+        "startLine": 188,
+        "startChar": 45,
+        "endLine": 188,
+        "endChar": 52
+      },
+      "revId": "9393b027356f46660aedbb0035873b07b1c4d175",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dc97a21_bd4de936",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt_c_heap.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-07-21T09:27:26Z",
+      "side": 1,
+      "message": "split",
+      "range": {
+        "startLine": 200,
+        "startChar": 49,
+        "endLine": 200,
+        "endChar": 56
+      },
+      "revId": "9393b027356f46660aedbb0035873b07b1c4d175",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a63c675_64a4777a",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt_c_heap.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-07-21T09:27:26Z",
+      "side": 1,
+      "message": "Is this place necessary? As the function insert_chunk_by_size will update the right and the left neighbour.",
+      "range": {
+        "startLine": 203,
+        "startChar": 7,
+        "endLine": 205,
+        "endChar": 38
       },
       "revId": "9393b027356f46660aedbb0035873b07b1c4d175",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
