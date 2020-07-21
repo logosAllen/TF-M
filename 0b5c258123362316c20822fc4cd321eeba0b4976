@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "fdefec7e_56c0e15a",
+        "filename": "bl2/ext/mcuboot/MCUBoot.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-07-21T09:46:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5eb898a2_c1c26f16",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 8
+      },
+      "revId": "0b5c258123362316c20822fc4cd321eeba0b4976",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "62c02749_23561397",
         "filename": "bl2/ext/mcuboot/MCUBootConfig.cmake",
         "patchSetId": 7
@@ -83,6 +107,30 @@
       "writtenOn": "2020-07-20T14:43:10Z",
       "side": 1,
       "message": "\"Add encrypted image support to BL2.\"\nPlease also declare that the signed images (build artefact) will be encrypted.",
+      "range": {
+        "startLine": 42,
+        "startChar": 41,
+        "endLine": 42,
+        "endChar": 68
+      },
+      "revId": "0b5c258123362316c20822fc4cd321eeba0b4976",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "003e7f1b_455bedb0",
+        "filename": "bl2/ext/mcuboot/MCUBootConfig.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-07-21T09:46:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62c02749_23561397",
       "range": {
         "startLine": 42,
         "startChar": 41,
@@ -118,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "0a0164c7_1aa26fc0",
+        "filename": "bl2/ext/mcuboot/MCUBootConfig.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-07-21T09:46:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2493dc1_954b0cd3",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 8
+      },
+      "revId": "0b5c258123362316c20822fc4cd321eeba0b4976",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8944265c_19558997",
         "filename": "docs/getting_started/tfm_secure_boot.rst",
         "patchSetId": 7
@@ -129,6 +201,24 @@
       "writtenOn": "2020-07-20T14:43:10Z",
       "side": 1,
       "message": "Please add this (or similar) warning message to the document:\n    - **False:** Doesn\u0027t add encrypted image support and doesn\u0027t encrypt the\n      image.\n\n    .. Warning::\n        DO NOT use this key in production code, it is exclusively for testing!",
+      "revId": "0b5c258123362316c20822fc4cd321eeba0b4976",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64e18752_74f5fb9d",
+        "filename": "docs/getting_started/tfm_secure_boot.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1000333
+      },
+      "writtenOn": "2020-07-21T09:46:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8944265c_19558997",
       "revId": "0b5c258123362316c20822fc4cd321eeba0b4976",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
