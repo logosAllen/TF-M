@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a262f0d6_bfc4f923",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-07-21T14:49:11Z",
+      "side": 1,
+      "message": "should not be added to requirement and tfm_sw_requirements.txt",
+      "range": {
+        "startLine": 13,
+        "startChar": 7,
+        "endLine": 13,
+        "endChar": 12
+      },
+      "revId": "83e61d5f849b00a607c18aa613d76aa971871f73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
