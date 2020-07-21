@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e551c1a2_077c2e9c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-07-21T08:04:05Z",
+      "side": 1,
+      "message": "Sorry, it was just a reminder for me to check the commit message. :) Please ignore the \u0027?\u0027..",
+      "parentUuid": "0106cd26_dae8ef40",
+      "range": {
+        "startLine": 12,
+        "startChar": 31,
+        "endLine": 13,
+        "endChar": 53
+      },
+      "revId": "0b5c258123362316c20822fc4cd321eeba0b4976",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5eb898a2_c1c26f16",
         "filename": "bl2/ext/mcuboot/MCUBoot.cmake",
         "patchSetId": 7
