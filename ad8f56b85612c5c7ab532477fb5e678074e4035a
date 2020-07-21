@@ -71,6 +71,78 @@
     },
     {
       "key": {
+        "uuid": "7f2fe151_a4fb5ea1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-07-21T10:06:01Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "ad3ee118_b93ee729",
+      "range": {
+        "startLine": 7,
+        "startChar": 21,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "ad8f56b85612c5c7ab532477fb5e678074e4035a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a95837b_9bc3eb37",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-07-21T10:06:01Z",
+      "side": 1,
+      "message": "Ok",
+      "parentUuid": "0b57d0cc_ab438983",
+      "range": {
+        "startLine": 7,
+        "startChar": 40,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "ad8f56b85612c5c7ab532477fb5e678074e4035a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e20ac268_b87e6759",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-07-21T10:06:01Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "8e0d457e_cac3a7a6",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 1
+      },
+      "revId": "ad8f56b85612c5c7ab532477fb5e678074e4035a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eb4ca41b_46d0c001",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -82,6 +154,24 @@
       "writtenOn": "2020-07-14T11:25:58Z",
       "side": 1,
       "message": "Signed-off-by is missing",
+      "revId": "ad8f56b85612c5c7ab532477fb5e678074e4035a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adccd927_03ea0f46",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-07-21T10:06:01Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "eb4ca41b_46d0c001",
       "revId": "ad8f56b85612c5c7ab532477fb5e678074e4035a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -105,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "54f0c25a_06cfc835",
+        "filename": "platform/ext/target/stm/stm32l5xx/boards/scripts/imgtool.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-07-21T10:06:01Z",
+      "side": 1,
+      "message": "I rename it  stm_tool.py",
+      "parentUuid": "fa8658b4_dd151a1c",
+      "revId": "ad8f56b85612c5c7ab532477fb5e678074e4035a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6e7fb9e8_92b13eba",
         "filename": "platform/ext/target/stm/stm32l5xx/boards/scripts/macro_parser.py",
         "patchSetId": 1
@@ -116,6 +224,24 @@
       "writtenOn": "2020-07-14T11:23:16Z",
       "side": 1,
       "message": "this won\u0027t be deleted, so no need to copy.",
+      "revId": "ad8f56b85612c5c7ab532477fb5e678074e4035a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d35c41d6_b46843a5",
+        "filename": "platform/ext/target/stm/stm32l5xx/boards/scripts/macro_parser.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-07-21T10:06:01Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "6e7fb9e8_92b13eba",
       "revId": "ad8f56b85612c5c7ab532477fb5e678074e4035a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
