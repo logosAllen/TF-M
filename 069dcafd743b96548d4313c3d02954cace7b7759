@@ -22,6 +22,30 @@
       "revId": "069dcafd743b96548d4313c3d02954cace7b7759",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "668c85be_c66c4dd5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-22T09:35:50Z",
+      "side": 1,
+      "message": "Good point. Whether we need a macro to do that. I think there are some points we need to think about:\n- If we use macro, like REGION_NAME(Image$$, TFM_UNPRIV_CODE, $$RO$$Base). we need to add more definitions about the REGION_XXX. By using macro, we need the platform to define them, and we need to include the platform-specific header file. And we may need to define how to let the platform name this header file too.\n- There is an API to receive platform data, if we re-use it to get more data, how many code sizes will be increased, and can we accept it?\nIn my opinion, both of them should be ok. If no other request about we have to use macro here. I think we can keep it now.",
+      "parentUuid": "956f1e81_2c6961e6",
+      "range": {
+        "startLine": 10,
+        "startChar": 9,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "069dcafd743b96548d4313c3d02954cace7b7759",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
