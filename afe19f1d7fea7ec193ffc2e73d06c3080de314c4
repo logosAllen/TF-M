@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "05be8be8_f3716a2a",
+        "filename": "secure_fw/partitions/lib/sprt/runtime/libc_forward.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-07-22T10:05:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f79ad10a_56462705",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 23
+      },
+      "revId": "afe19f1d7fea7ec193ffc2e73d06c3080de314c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "143b986f_946674cd",
         "filename": "secure_fw/partitions/lib/sprt/runtime/libc_forward.h",
         "patchSetId": 2
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "11683091_d55f8187",
+        "filename": "secure_fw/shared/runtime/libc_private.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-07-22T10:05:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0ade4a6b_89ff1109",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "afe19f1d7fea7ec193ffc2e73d06c3080de314c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a893a5d7_1efabe32",
         "filename": "secure_fw/shared/runtime/libc_string.h",
         "patchSetId": 2
@@ -91,6 +139,30 @@
       "revId": "afe19f1d7fea7ec193ffc2e73d06c3080de314c4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32abeb68_052ccc75",
+        "filename": "secure_fw/shared/runtime/libc_string.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-07-22T10:05:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a893a5d7_1efabe32",
+      "range": {
+        "startLine": 8,
+        "startChar": 10,
+        "endLine": 8,
+        "endChar": 27
+      },
+      "revId": "afe19f1d7fea7ec193ffc2e73d06c3080de314c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "5c6ba453_deb2496b",
+        "filename": "secure_fw/spm/model_func/CMakeLists.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-07-22T10:05:59Z",
+      "side": 1,
+      "message": "will refine it",
+      "parentUuid": "ec8d3b7c_4a28c125",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 73
+      },
+      "revId": "afe19f1d7fea7ec193ffc2e73d06c3080de314c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3f062cea_9df84688",
         "filename": "secure_fw/spm/model_ipc/CMakeLists.inc",
         "patchSetId": 2
@@ -128,6 +224,30 @@
       "writtenOn": "2020-07-22T06:13:29Z",
       "side": 1,
       "message": "Is this path used?",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 73
+      },
+      "revId": "afe19f1d7fea7ec193ffc2e73d06c3080de314c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02723739_a980647e",
+        "filename": "secure_fw/spm/model_ipc/CMakeLists.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-07-22T10:05:59Z",
+      "side": 1,
+      "message": "yes，will include files in spm",
+      "parentUuid": "3f062cea_9df84688",
       "range": {
         "startLine": 77,
         "startChar": 0,
