@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0bdbd85b_34d9ee58",
+        "filename": "secure_fw/spm/include/spm_db.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-07-22T09:16:56Z",
+      "side": 1,
+      "message": "use \"p_metadata\" to align with HAL document.",
+      "range": {
+        "startLine": 44,
+        "startChar": 29,
+        "endLine": 44,
+        "endChar": 37
+      },
+      "revId": "6aacff560ddc40bc776888dfb6bbd946d48b5a43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08797fa9_b5f95967",
+        "filename": "secure_fw/spm/model_ipc/tfm_spm_db_ipc.inc.template",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-07-22T09:16:56Z",
+      "side": 1,
+      "message": "Do you also need heap address and heap size info here?\nSince last patch added heap info in the structure partition_meta_t.",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 54
+      },
+      "revId": "6aacff560ddc40bc776888dfb6bbd946d48b5a43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
