@@ -284,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "9cf8f9ee_b7b38118",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt_c_heap.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-22T10:41:09Z",
+      "side": 1,
+      "message": "Sorry, mistake before. I mean we need to check head and *head pointer before use it.",
+      "parentUuid": "0e66355e_bf216ef7",
+      "range": {
+        "startLine": 93,
+        "startChar": 8,
+        "endLine": 93,
+        "endChar": 15
+      },
+      "revId": "9393b027356f46660aedbb0035873b07b1c4d175",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "db2eb8cd_3d3edbf8",
         "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt_c_heap.c",
         "patchSetId": 3
@@ -378,6 +402,30 @@
     },
     {
       "key": {
+        "uuid": "4638e1c9_7e8e22c4",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt_c_heap.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-22T10:41:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "78213dad_cb4a8f62",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 28
+      },
+      "revId": "9393b027356f46660aedbb0035873b07b1c4d175",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74211f51_23364daf",
         "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt_c_heap.c",
         "patchSetId": 3
@@ -394,6 +442,29 @@
         "startChar": 0,
         "endLine": 166,
         "endChar": 24
+      },
+      "revId": "9393b027356f46660aedbb0035873b07b1c4d175",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6de65042_f0fff363",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt_c_heap.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-22T10:41:09Z",
+      "side": 1,
+      "message": "check heap before use it.",
+      "range": {
+        "startLine": 181,
+        "startChar": 34,
+        "endLine": 181,
+        "endChar": 38
       },
       "revId": "9393b027356f46660aedbb0035873b07b1c4d175",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
@@ -565,6 +636,29 @@
     },
     {
       "key": {
+        "uuid": "2e41aeac_0703df1b",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt_c_heap.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-22T10:41:09Z",
+      "side": 1,
+      "message": "Check input arguments, you can assert them directly if needed. Same for others.",
+      "range": {
+        "startLine": 223,
+        "startChar": 39,
+        "endLine": 223,
+        "endChar": 55
+      },
+      "revId": "9393b027356f46660aedbb0035873b07b1c4d175",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c8d35696_36feb055",
         "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt_c_heap.c",
         "patchSetId": 3
@@ -659,6 +753,29 @@
     },
     {
       "key": {
+        "uuid": "8124ea43_2db66aad",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt_c_heap.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-22T10:41:09Z",
+      "side": 1,
+      "message": "Does it possible the current p_right is the last one? If it is true, we need to check it before to get the right chunk.",
+      "range": {
+        "startLine": 252,
+        "startChar": 18,
+        "endLine": 252,
+        "endChar": 39
+      },
+      "revId": "9393b027356f46660aedbb0035873b07b1c4d175",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b3431e3a_0ec9e087",
         "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt_c_heap.c",
         "patchSetId": 3
@@ -694,6 +811,30 @@
       "side": 1,
       "message": "also need in merging left chunk",
       "parentUuid": "b3431e3a_0ec9e087",
+      "range": {
+        "startLine": 254,
+        "startChar": 4,
+        "endLine": 254,
+        "endChar": 28
+      },
+      "revId": "9393b027356f46660aedbb0035873b07b1c4d175",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc90ec80_981c7105",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt_c_heap.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-22T10:41:09Z",
+      "side": 1,
+      "message": "I mean this operation can not to be done if no merge happens. I am ok if we need to cover the above two mergers like this.",
+      "parentUuid": "fd137c40_ae8f11ad",
       "range": {
         "startLine": 254,
         "startChar": 4,
@@ -797,6 +938,30 @@
       "revId": "9393b027356f46660aedbb0035873b07b1c4d175",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "becdf3c1_2e299226",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt_c_heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-22T10:41:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "44b4bef7_2e80ad8c",
+      "range": {
+        "startLine": 47,
+        "startChar": 12,
+        "endLine": 47,
+        "endChar": 24
+      },
+      "revId": "9393b027356f46660aedbb0035873b07b1c4d175",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -988,6 +1153,30 @@
     },
     {
       "key": {
+        "uuid": "7478ede4_286f2bfe",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt_c_heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-22T10:41:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e0191126_5632954f",
+      "range": {
+        "startLine": 59,
+        "startChar": 6,
+        "endLine": 59,
+        "endChar": 21
+      },
+      "revId": "9393b027356f46660aedbb0035873b07b1c4d175",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "af0853cd_511f7935",
         "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt_c_heap.h",
         "patchSetId": 3
@@ -1023,6 +1212,30 @@
       "side": 1,
       "message": "I think we can do NULL check in the wrapper layer function for \u0027free\u0027.",
       "parentUuid": "af0853cd_511f7935",
+      "range": {
+        "startLine": 67,
+        "startChar": 52,
+        "endLine": 67,
+        "endChar": 55
+      },
+      "revId": "9393b027356f46660aedbb0035873b07b1c4d175",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bfc3ded_d0acfe6c",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt_c_heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-22T10:41:09Z",
+      "side": 1,
+      "message": "It is not for NULL check, I want to ask if it is ok if user to input a NULL ptr? If it can do that, we need to add comment in this api description.",
+      "parentUuid": "e8f478ea_d528aec0",
       "range": {
         "startLine": 67,
         "startChar": 52,
