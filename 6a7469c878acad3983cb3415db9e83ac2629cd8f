@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "324a4672_02195f21",
+        "filename": "docs/design_documents/tfm_profile_medium.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-22T09:14:33Z",
+      "side": 1,
+      "message": "The secure connection to Cloud service is the most significant feature in IoT industry and also what Profile Medium focuses on. To be honest, I cannot give another major usage scenario which doesn\u0027t require connection to Cloud. 😊",
+      "parentUuid": "a8e06322_c854cc13",
+      "range": {
+        "startLine": 13,
+        "startChar": 52,
+        "endLine": 14,
+        "endChar": 46
+      },
+      "revId": "6a7469c878acad3983cb3415db9e83ac2629cd8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4645b4b5_7b41ce51",
         "filename": "docs/design_documents/tfm_profile_medium.rst",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2020-07-22T08:56:44Z",
       "side": 1,
       "message": "I think it more like some like \"cover\" or \"include\" but not \"define\". The define more like we are introducing some new things.",
+      "range": {
+        "startLine": 25,
+        "startChar": 20,
+        "endLine": 25,
+        "endChar": 28
+      },
+      "revId": "6a7469c878acad3983cb3415db9e83ac2629cd8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "248f3922_1aee16fe",
+        "filename": "docs/design_documents/tfm_profile_medium.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-22T09:14:33Z",
+      "side": 1,
+      "message": "Profile Medium feature set does a new thing.",
+      "parentUuid": "4645b4b5_7b41ce51",
       "range": {
         "startLine": 25,
         "startChar": 20,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "abd2899c_4be4022c",
+        "filename": "docs/design_documents/tfm_profile_medium.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-22T09:14:33Z",
+      "side": 1,
+      "message": "Yes. Only a single isolation level is selected to avoid making Profile Medium complex.",
+      "parentUuid": "9e07cd9a_f92d0c82",
+      "range": {
+        "startLine": 30,
+        "startChar": 10,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "6a7469c878acad3983cb3415db9e83ac2629cd8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67e23462_ce708ad1",
         "filename": "docs/design_documents/tfm_profile_medium.rst",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2020-07-22T08:56:44Z",
       "side": 1,
       "message": "What about add these glossaries to the \"Glossary.rst\"? So that we can use the glossary link directly with \":term:\" in others files.",
+      "range": {
+        "startLine": 47,
+        "startChar": 17,
+        "endLine": 47,
+        "endChar": 20
+      },
+      "revId": "6a7469c878acad3983cb3415db9e83ac2629cd8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d723a13a_3fbf3076",
+        "filename": "docs/design_documents/tfm_profile_medium.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-22T09:14:33Z",
+      "side": 1,
+      "message": "I prefer to keep these term descriptions here since they are not as common as PSA terms.",
+      "parentUuid": "67e23462_ce708ad1",
       "range": {
         "startLine": 47,
         "startChar": 17,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "14e4d8c2_47ffd5f2",
+        "filename": "docs/design_documents/tfm_profile_medium.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-22T09:14:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "659472a9_65af5e85",
+      "range": {
+        "startLine": 68,
+        "startChar": 29,
+        "endLine": 68,
+        "endChar": 35
+      },
+      "revId": "6a7469c878acad3983cb3415db9e83ac2629cd8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f333662_22216dcb",
         "filename": "docs/design_documents/tfm_profile_medium.rst",
         "patchSetId": 4
@@ -137,6 +257,30 @@
       "revId": "6a7469c878acad3983cb3415db9e83ac2629cd8f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de8c2fc8_13b1827d",
+        "filename": "docs/design_documents/tfm_profile_medium.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-22T09:14:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4f333662_22216dcb",
+      "range": {
+        "startLine": 71,
+        "startChar": 18,
+        "endLine": 71,
+        "endChar": 21
+      },
+      "revId": "6a7469c878acad3983cb3415db9e83ac2629cd8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -186,6 +330,54 @@
     },
     {
       "key": {
+        "uuid": "7e7b5fd4_86695265",
+        "filename": "docs/design_documents/tfm_profile_medium.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-22T09:14:33Z",
+      "side": 1,
+      "message": "which \u003d\u003d that in most scenarios.",
+      "parentUuid": "77c78f71_03d0d59f",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 74,
+        "endChar": 15
+      },
+      "revId": "6a7469c878acad3983cb3415db9e83ac2629cd8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "647d1219_e43443dd",
+        "filename": "docs/design_documents/tfm_profile_medium.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-22T09:14:33Z",
+      "side": 1,
+      "message": "Yes. it is why we select level 2 isolation",
+      "parentUuid": "26348ad0_304617ca",
+      "range": {
+        "startLine": 74,
+        "startChar": 29,
+        "endLine": 74,
+        "endChar": 61
+      },
+      "revId": "6a7469c878acad3983cb3415db9e83ac2629cd8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a54ec96d_204b26cc",
         "filename": "docs/design_documents/tfm_profile_medium.rst",
         "patchSetId": 4
@@ -197,6 +389,30 @@
       "writtenOn": "2020-07-22T08:56:44Z",
       "side": 1,
       "message": "It is better to use \"isolation level 2\" to align with PSA-FF.",
+      "range": {
+        "startLine": 80,
+        "startChar": 23,
+        "endLine": 80,
+        "endChar": 40
+      },
+      "revId": "6a7469c878acad3983cb3415db9e83ac2629cd8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0c698c9_6d9c5118",
+        "filename": "docs/design_documents/tfm_profile_medium.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-22T09:14:33Z",
+      "side": 1,
+      "message": "They seem to be both correct. TF-M SM names them as Level x isolation.",
+      "parentUuid": "a54ec96d_204b26cc",
       "range": {
         "startLine": 80,
         "startChar": 23,
@@ -255,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "de983fb3_7a154fdc",
+        "filename": "docs/design_documents/tfm_profile_medium.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-22T09:14:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "43f00f33_9cafd3b8",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 3
+      },
+      "revId": "6a7469c878acad3983cb3415db9e83ac2629cd8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a2bc028_c1068952",
         "filename": "docs/design_documents/tfm_profile_medium.rst",
         "patchSetId": 4
@@ -278,6 +518,30 @@
     },
     {
       "key": {
+        "uuid": "edc0eac1_d09a480d",
+        "filename": "docs/design_documents/tfm_profile_medium.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-22T09:14:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0a2bc028_c1068952",
+      "range": {
+        "startLine": 108,
+        "startChar": 51,
+        "endLine": 108,
+        "endChar": 52
+      },
+      "revId": "6a7469c878acad3983cb3415db9e83ac2629cd8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ce0828d_67758c98",
         "filename": "docs/design_documents/tfm_profile_medium.rst",
         "patchSetId": 4
@@ -289,6 +553,30 @@
       "writtenOn": "2020-07-22T08:56:44Z",
       "side": 1,
       "message": "forwarding?",
+      "range": {
+        "startLine": 132,
+        "startChar": 28,
+        "endLine": 132,
+        "endChar": 36
+      },
+      "revId": "6a7469c878acad3983cb3415db9e83ac2629cd8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2455cd8_36cadb42",
+        "filename": "docs/design_documents/tfm_profile_medium.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-22T09:14:33Z",
+      "side": 1,
+      "message": "I think forward compatibility is better",
+      "parentUuid": "6ce0828d_67758c98",
       "range": {
         "startLine": 132,
         "startChar": 28,
@@ -324,6 +612,30 @@
     },
     {
       "key": {
+        "uuid": "f30a0407_3d70b21a",
+        "filename": "docs/design_documents/tfm_profile_medium.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-22T09:14:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3e3b693b_f3a14337",
+      "range": {
+        "startLine": 137,
+        "startChar": 45,
+        "endLine": 137,
+        "endChar": 68
+      },
+      "revId": "6a7469c878acad3983cb3415db9e83ac2629cd8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b23587f5_1afd422d",
         "filename": "docs/design_documents/tfm_profile_medium.rst",
         "patchSetId": 4
@@ -335,6 +647,30 @@
       "writtenOn": "2020-07-22T08:56:44Z",
       "side": 1,
       "message": "like?",
+      "range": {
+        "startLine": 145,
+        "startChar": 30,
+        "endLine": 145,
+        "endChar": 33
+      },
+      "revId": "6a7469c878acad3983cb3415db9e83ac2629cd8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a32ebc2_c61e9bef",
+        "filename": "docs/design_documents/tfm_profile_medium.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-22T09:14:33Z",
+      "side": 1,
+      "message": "The same .. as ...",
+      "parentUuid": "b23587f5_1afd422d",
       "range": {
         "startLine": 145,
         "startChar": 30,
@@ -370,6 +706,30 @@
     },
     {
       "key": {
+        "uuid": "c5012d57_fcd15063",
+        "filename": "docs/design_documents/tfm_profile_medium.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-22T09:14:33Z",
+      "side": 1,
+      "message": "device specific is OK here. \"device-specific\" is an adj prior to a noun.",
+      "parentUuid": "70346be9_e157ea59",
+      "range": {
+        "startLine": 155,
+        "startChar": 26,
+        "endLine": 155,
+        "endChar": 41
+      },
+      "revId": "6a7469c878acad3983cb3415db9e83ac2629cd8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "76d25fdd_124df670",
         "filename": "docs/design_documents/tfm_profile_medium.rst",
         "patchSetId": 4
@@ -393,6 +753,30 @@
     },
     {
       "key": {
+        "uuid": "f7f2fcab_d92ad672",
+        "filename": "docs/design_documents/tfm_profile_medium.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-22T09:14:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "76d25fdd_124df670",
+      "range": {
+        "startLine": 346,
+        "startChar": 15,
+        "endLine": 346,
+        "endChar": 28
+      },
+      "revId": "6a7469c878acad3983cb3415db9e83ac2629cd8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2def4196_5fae4f29",
         "filename": "docs/design_documents/tfm_profile_medium.rst",
         "patchSetId": 4
@@ -404,6 +788,30 @@
       "writtenOn": "2020-07-22T08:56:44Z",
       "side": 1,
       "message": "Lost configurations?",
+      "range": {
+        "startLine": 397,
+        "startChar": 25,
+        "endLine": 397,
+        "endChar": 34
+      },
+      "revId": "6a7469c878acad3983cb3415db9e83ac2629cd8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdcf0245_cefdd58f",
+        "filename": "docs/design_documents/tfm_profile_medium.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-22T09:14:33Z",
+      "side": 1,
+      "message": "\"configurations\" can be unnecessary. It mainly focus on the implementation in PS, instead of configurations value only.",
+      "parentUuid": "2def4196_5fae4f29",
       "range": {
         "startLine": 397,
         "startChar": 25,
@@ -439,6 +847,30 @@
     },
     {
       "key": {
+        "uuid": "acf1afa6_bf6ade22",
+        "filename": "docs/design_documents/tfm_profile_medium.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-22T09:14:33Z",
+      "side": 1,
+      "message": "It also covers how to bring up Medium on a platform",
+      "parentUuid": "13472dd4_3d5c99eb",
+      "range": {
+        "startLine": 426,
+        "startChar": 0,
+        "endLine": 426,
+        "endChar": 16
+      },
+      "revId": "6a7469c878acad3983cb3415db9e83ac2629cd8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e738459_ee6006d0",
         "filename": "docs/design_documents/tfm_profile_medium.rst",
         "patchSetId": 4
@@ -462,6 +894,30 @@
     },
     {
       "key": {
+        "uuid": "a500bb38_db2a5851",
+        "filename": "docs/design_documents/tfm_profile_medium.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-22T09:14:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5e738459_ee6006d0",
+      "range": {
+        "startLine": 466,
+        "startChar": 66,
+        "endLine": 466,
+        "endChar": 70
+      },
+      "revId": "6a7469c878acad3983cb3415db9e83ac2629cd8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b5c065d_1935ebe6",
         "filename": "docs/design_documents/tfm_profile_medium.rst",
         "patchSetId": 4
@@ -482,6 +938,30 @@
       "revId": "6a7469c878acad3983cb3415db9e83ac2629cd8f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c33bbc0_b11db9c5",
+        "filename": "docs/design_documents/tfm_profile_medium.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-22T09:14:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3b5c065d_1935ebe6",
+      "range": {
+        "startLine": 469,
+        "startChar": 31,
+        "endLine": 469,
+        "endChar": 48
+      },
+      "revId": "6a7469c878acad3983cb3415db9e83ac2629cd8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
