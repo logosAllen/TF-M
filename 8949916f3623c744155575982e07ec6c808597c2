@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eac8757b_e40c12b2",
+        "filename": "interface/src/tfm_audit_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000416
+      },
+      "writtenOn": "2020-07-22T12:56:12Z",
+      "side": 1,
+      "message": "These files have been added to allow compile time configuration of available service APIs. The configuration is done in tfm_config.h.",
+      "revId": "8949916f3623c744155575982e07ec6c808597c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad201c30_8261837b",
+        "filename": "interface/src/tfm_audit_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000416
+      },
+      "writtenOn": "2020-07-22T12:56:12Z",
+      "side": 1,
+      "message": "TFM_PARTITION_AUDIT_LOG is to be defined in the config file if the Audit Log Service API shall be included.",
+      "revId": "8949916f3623c744155575982e07ec6c808597c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d98141c_e48992c1",
+        "filename": "interface/src/tfm_audit_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000416
+      },
+      "writtenOn": "2020-07-22T12:56:12Z",
+      "side": 1,
+      "message": "RTE_TFM_API_SFN is automatically predefined when SFN (Secure Function mode) has been selected in the component selection.",
+      "revId": "8949916f3623c744155575982e07ec6c808597c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0508781d_c4cecec6",
+        "filename": "platform/ext/common/boot_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000416
+      },
+      "writtenOn": "2020-07-22T12:56:12Z",
+      "side": 1,
+      "message": "The correct way to include CMSIS is either by the including the device header file, or if device agnostic just the cmsis_compile.h.",
+      "revId": "8949916f3623c744155575982e07ec6c808597c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aca4e977_03b9846e",
+        "filename": "rte/config/bl2/bl2_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000416
+      },
+      "writtenOn": "2020-07-22T12:56:12Z",
+      "side": 1,
+      "message": "CMSIS-Pack style config header file for bootloader.",
+      "revId": "8949916f3623c744155575982e07ec6c808597c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c5e93cf_2ad040f9",
+        "filename": "rte/config/non_secure/tfm_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000416
+      },
+      "writtenOn": "2020-07-22T12:56:12Z",
+      "side": 1,
+      "message": "CMSIS-Pack style config header file for TF-M non-secure projects, i.e. service API selection.",
+      "revId": "8949916f3623c744155575982e07ec6c808597c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0a3e1fa_521efd3e",
+        "filename": "rte/config/secure/tfm_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000416
+      },
+      "writtenOn": "2020-07-22T12:56:12Z",
+      "side": 1,
+      "message": "CMSIS-Pack style config header file for TF-M secure project.",
+      "revId": "8949916f3623c744155575982e07ec6c808597c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa61f02c_ce58df43",
+        "filename": "rte/preinclude.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000416
+      },
+      "writtenOn": "2020-07-22T12:56:12Z",
+      "side": 1,
+      "message": "Header file automatically added to the Compiler command line as preinclude. This is used to globally include the CMSIS-Pack style config files without touching the code. If we can agree on a common (build system agnostic) way for configuring TF-M this might get obsolete.",
+      "revId": "8949916f3623c744155575982e07ec6c808597c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
