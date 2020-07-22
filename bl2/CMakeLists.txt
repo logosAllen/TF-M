@@ -80,5 +80,9 @@ endif()
 
 target_compile_definitions(mbedcrypto_bl2
     PUBLIC
-    MBEDTLS_CONFIG_FILE="$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/ext/mcuboot/include/config-rsa.h>"
+        MBEDTLS_CONFIG_FILE="$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/ext/mcuboot/include/config-rsa.h>"
+        # Due to an outstanding bug with mbedtls and arm compiler 6, this
+        # feature is disabled temporarily on cortex-m0 and m0-plus.
+        # https://github.com/ARMmbed/mbedtls/issues/1077
+        $<$<AND:$<C_COMPILER_ID:ARMClang>,$<STREQUAL:${CMAKE_SYSTEM_PROCESSOR},cortex-m0plus>>:MULADDC_CANNOT_USE_R7>
 )
