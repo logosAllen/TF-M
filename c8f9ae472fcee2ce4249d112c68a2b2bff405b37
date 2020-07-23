@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "829f5aa7_fe949add",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-07-23T11:55:31Z",
+      "side": 1,
+      "message": "Musca-S1",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "c8f9ae472fcee2ce4249d112c68a2b2bff405b37",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cea09ed7_75b03898",
+        "filename": "platform/ext/target/musca_s1/Native_Driver/musca_s1_scc_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-07-23T11:55:31Z",
+      "side": 1,
+      "message": "add a new line",
+      "revId": "c8f9ae472fcee2ce4249d112c68a2b2bff405b37",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3416b766_0057197e",
+        "filename": "platform/ext/target/musca_s1/services/include/tfm_ioctl_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-07-23T11:55:31Z",
+      "side": 1,
+      "message": "more than 80 char",
+      "range": {
+        "startLine": 89,
+        "startChar": 47,
+        "endLine": 93,
+        "endChar": 2
+      },
+      "revId": "c8f9ae472fcee2ce4249d112c68a2b2bff405b37",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
