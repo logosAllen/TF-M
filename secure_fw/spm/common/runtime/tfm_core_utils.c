@@ -7,45 +7,48 @@
 
 #include <stdint.h>
 #include "utilities.h"
-#include "tfm_core_utils.h"
 
-union tfm_core_addr_t {
-    uintptr_t uint_addr;
-    uint8_t *p_byte;
-    uint32_t *p_word;
+#define GET_MEM_ADDR_BIT0(x)        ((x) & 0x1)
+#define GET_MEM_ADDR_BIT1(x)        ((x) & 0x2)
+
+union tfm_mem_addr_t {
+    uintptr_t uint_addr;        /* Address          */
+    uint8_t *p_byte;            /* Byte copy        */
+    uint16_t *p_dbyte;          /* Double byte copy */
+    uint32_t *p_qbyte;          /* Quad byte copy   */
 };
 
-void *tfm_core_util_memcpy(void *dest, const void *src, size_t n)
+void *spm_memcpy(void *dest, const void *src, size_t n)
 {
-    union tfm_core_addr_t p_dest;
-    union tfm_core_addr_t p_src;
+    union tfm_mem_addr_t p_dest, p_src;
 
-    TFM_CORE_ASSERT(dest != src);
+    p_dest.uint_addr = (uintptr_t)dest;
+    p_src.uint_addr = (uintptr_t)src;
 
-    p_dest.p_byte = (uint8_t *)dest;
-    p_src.p_byte = (uint8_t *)src;
-
-    /*
-     * Check src and dest address value to see if word-copy is applicable.
-     * If applicable, use byte-copy for the first several unaligned bytes,
-     * and then, word-copy for aligned memory.
-     */
-    if (!((p_dest.uint_addr ^ p_src.uint_addr) & (sizeof(uint32_t) - 1))) {
-        while (n && (p_dest.uint_addr & (sizeof(uint32_t) - 1))) {
-            *p_dest.p_byte++ = *p_src.p_byte++;
-            n--;
-        }
-
-        while (n >= sizeof(uint32_t)) {
-            *p_dest.p_word++ = *p_src.p_word++;
-            n -= sizeof(uint32_t);
-        }
+    /* Byte copy for unaligned address. check the last bit of address. */
+    while (n && (GET_MEM_ADDR_BIT0(p_dest.uint_addr) ||
+           GET_MEM_ADDR_BIT0(p_src.uint_addr))) {
+        *p_dest.p_byte++ = *p_src.p_byte++;
+        n--;
     }
 
     /*
-     * Word-copy is not applicable, use byte-copy for the remaining
-     * unaligned memory.
+     * Double byte copy for aligned address.
+     * Check the 2nd last bit of address.
      */
+    while (n >= sizeof(uint16_t) && (GET_MEM_ADDR_BIT1(p_dest.uint_addr) ||
+           GET_MEM_ADDR_BIT1(p_src.uint_addr))) {
+        *(p_dest.p_dbyte)++ = *(p_src.p_dbyte)++;
+        n -= sizeof(uint16_t);
+    }
+
+    /* Quad byte copy for aligned address. */
+    while (n >= sizeof(uint32_t)) {
+        *(p_dest.p_qbyte)++ = *(p_src.p_qbyte)++;
+        n -= sizeof(uint32_t);
+    }
+
+    /* Byte copy for the remaining bytes. */
     while (n--) {
         *p_dest.p_byte++ = *p_src.p_byte++;
     }
@@ -53,9 +56,9 @@ void *tfm_core_util_memcpy(void *dest, const void *src, size_t n)
     return dest;
 }
 
-void *tfm_core_util_memset(void *s, int c, size_t n)
+void *spm_memset(void *s, int c, size_t n)
 {
-    union tfm_core_addr_t p_mem;
+    union tfm_mem_addr_t p_mem;
     uint32_t quad_pattern;
 
     p_mem.p_byte = (uint8_t *)s;
@@ -68,7 +71,7 @@ void *tfm_core_util_memset(void *s, int c, size_t n)
     }
 
     while (n >= sizeof(uint32_t)) {
-        *p_mem.p_word++ = quad_pattern;
+        *p_mem.p_qbyte++ = quad_pattern;
         n -= sizeof(uint32_t);
     }
 
