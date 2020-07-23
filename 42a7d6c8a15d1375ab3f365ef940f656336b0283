@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3fd437c2_70c97090",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-07-23T16:58:26Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "750b16d6_b7e3202b",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "42a7d6c8a15d1375ab3f365ef940f656336b0283",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3d00877_b7d34000",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2020-06-30T11:35:04Z",
       "side": 1,
       "message": "missing signed-off-by",
+      "revId": "42a7d6c8a15d1375ab3f365ef940f656336b0283",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b321afa6_4b8ce4e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-07-23T16:58:26Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "c3d00877_b7d34000",
       "revId": "42a7d6c8a15d1375ab3f365ef940f656336b0283",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -226,6 +268,30 @@
     },
     {
       "key": {
+        "uuid": "58d1b106_a04540db",
+        "filename": "platform/ext/target/stm/stm32l5xx/Device/Source/armclang/stm32l5xx_bl2.sct",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-07-23T16:58:26Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "356ca4c4_3761f38e",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 79
+      },
+      "revId": "42a7d6c8a15d1375ab3f365ef940f656336b0283",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "96b88dd1_8758aa6c",
         "filename": "platform/ext/target/stm/stm32l5xx/Device/Source/armclang/stm32l5xx_bl2.sct",
         "patchSetId": 2
@@ -237,6 +303,30 @@
       "writtenOn": "2020-06-30T11:35:04Z",
       "side": 1,
       "message": "tab",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 1
+      },
+      "revId": "42a7d6c8a15d1375ab3f365ef940f656336b0283",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5f3c199_0c123ebf",
+        "filename": "platform/ext/target/stm/stm32l5xx/Device/Source/armclang/stm32l5xx_bl2.sct",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-07-23T16:58:26Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "96b88dd1_8758aa6c",
       "range": {
         "startLine": 43,
         "startChar": 0,
@@ -272,6 +362,30 @@
     },
     {
       "key": {
+        "uuid": "c277b380_c53c2f4d",
+        "filename": "platform/ext/target/stm/stm32l5xx/Device/Source/armclang/stm32l5xx_ns.sct",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-07-23T16:58:26Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "1991b0fa_607933b9",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 2
+      },
+      "revId": "42a7d6c8a15d1375ab3f365ef940f656336b0283",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f66917e0_e6a781b7",
         "filename": "platform/ext/target/stm/stm32l5xx/Device/Source/iar/stm32l5xx_bl2.icf",
         "patchSetId": 2
@@ -289,6 +403,24 @@
     },
     {
       "key": {
+        "uuid": "0d1fb010_ac07ed98",
+        "filename": "platform/ext/target/stm/stm32l5xx/Device/Source/iar/stm32l5xx_bl2.icf",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-07-23T16:58:26Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "f66917e0_e6a781b7",
+      "revId": "42a7d6c8a15d1375ab3f365ef940f656336b0283",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "de4d9507_a5d2f8f7",
         "filename": "platform/ext/target/stm/stm32l5xx/boards/scripts/armclang/preprocess.sh",
         "patchSetId": 2
@@ -300,6 +432,30 @@
       "writtenOn": "2020-06-30T11:35:04Z",
       "side": 1,
       "message": "whitespace",
+      "range": {
+        "startLine": 17,
+        "startChar": 19,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "42a7d6c8a15d1375ab3f365ef940f656336b0283",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d573aa14_c51d67a6",
+        "filename": "platform/ext/target/stm/stm32l5xx/boards/scripts/armclang/preprocess.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-07-23T16:58:26Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "de4d9507_a5d2f8f7",
       "range": {
         "startLine": 17,
         "startChar": 19,
@@ -335,6 +491,30 @@
     },
     {
       "key": {
+        "uuid": "83e7dea3_02be1e0a",
+        "filename": "platform/ext/target/stm/stm32l5xx/boards/scripts/gcc/preprocess.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-07-23T16:58:26Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "326e62d3_c1ffe507",
+      "range": {
+        "startLine": 17,
+        "startChar": 19,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "42a7d6c8a15d1375ab3f365ef940f656336b0283",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b327ebd8_570cee04",
         "filename": "platform/ext/target/stm/stm32l5xx/boards/scripts/iar/preprocess.sh",
         "patchSetId": 2
@@ -346,6 +526,30 @@
       "writtenOn": "2020-06-30T11:35:04Z",
       "side": 1,
       "message": "whitespace",
+      "range": {
+        "startLine": 17,
+        "startChar": 19,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "42a7d6c8a15d1375ab3f365ef940f656336b0283",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0aa1c87_4ddda121",
+        "filename": "platform/ext/target/stm/stm32l5xx/boards/scripts/iar/preprocess.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-07-23T16:58:26Z",
+      "side": 1,
+      "message": "OK",
+      "parentUuid": "b327ebd8_570cee04",
       "range": {
         "startLine": 17,
         "startChar": 19,
@@ -381,6 +585,30 @@
     },
     {
       "key": {
+        "uuid": "477f7e17_c6434ba6",
+        "filename": "platform/ext/target/stm/stm32l5xx/boards/scripts/iar/preprocess.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-07-23T16:58:26Z",
+      "side": 1,
+      "message": "Not tested on linux machine, probably not . I fix that",
+      "parentUuid": "a4c936dc_48467c90",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 10
+      },
+      "revId": "42a7d6c8a15d1375ab3f365ef940f656336b0283",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4b5b6ad6_c3ee6000",
         "filename": "platform/ext/target/stm/stm32l5xx/nucleo_l552ze_q.cmake",
         "patchSetId": 2
@@ -398,6 +626,24 @@
     },
     {
       "key": {
+        "uuid": "94fe8463_935e52e2",
+        "filename": "platform/ext/target/stm/stm32l5xx/nucleo_l552ze_q.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-07-23T16:58:26Z",
+      "side": 1,
+      "message": "I indent with  2 spaces",
+      "parentUuid": "4b5b6ad6_c3ee6000",
+      "revId": "42a7d6c8a15d1375ab3f365ef940f656336b0283",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3467c318_b6791d79",
         "filename": "platform/ext/target/stm/stm32l5xx/nucleo_l552ze_q.cmake",
         "patchSetId": 2
@@ -409,6 +655,30 @@
       "writtenOn": "2020-06-30T11:35:04Z",
       "side": 1,
       "message": "it was .a previously",
+      "range": {
+        "startLine": 41,
+        "startChar": 71,
+        "endLine": 41,
+        "endChar": 74
+      },
+      "revId": "42a7d6c8a15d1375ab3f365ef940f656336b0283",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb3c96f5_d3a6ebd3",
+        "filename": "platform/ext/target/stm/stm32l5xx/nucleo_l552ze_q.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-07-23T16:58:26Z",
+      "side": 1,
+      "message": "correct",
+      "parentUuid": "3467c318_b6791d79",
       "range": {
         "startLine": 41,
         "startChar": 71,
@@ -444,6 +714,30 @@
     },
     {
       "key": {
+        "uuid": "fd2863eb_dfc98934",
+        "filename": "platform/ext/target/stm/stm32l5xx/nucleo_l552ze_q.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-07-23T16:58:26Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "d7876f00_1ca980e1",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 1
+      },
+      "revId": "42a7d6c8a15d1375ab3f365ef940f656336b0283",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4e38ae6b_e32b084f",
         "filename": "platform/ext/target/stm/stm32l5xx/stm32l562e_dk.cmake",
         "patchSetId": 2
@@ -461,6 +755,24 @@
     },
     {
       "key": {
+        "uuid": "c406210b_a6837009",
+        "filename": "platform/ext/target/stm/stm32l5xx/stm32l562e_dk.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-07-23T16:58:26Z",
+      "side": 1,
+      "message": "I indent with 2 space",
+      "parentUuid": "4e38ae6b_e32b084f",
+      "revId": "42a7d6c8a15d1375ab3f365ef940f656336b0283",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9d33705b_2e3d0557",
         "filename": "platform/ext/target/stm/stm32l5xx/stm32l562e_dk.cmake",
         "patchSetId": 2
@@ -472,6 +784,30 @@
       "writtenOn": "2020-06-30T11:35:04Z",
       "side": 1,
       "message": "if you switched the order of ARMCLANG and GNUARM section then it was more obvious what was changed.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 9
+      },
+      "revId": "42a7d6c8a15d1375ab3f365ef940f656336b0283",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0584d9c_90ea205f",
+        "filename": "platform/ext/target/stm/stm32l5xx/stm32l562e_dk.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-07-23T16:58:26Z",
+      "side": 1,
+      "message": "ok",
+      "parentUuid": "9d33705b_2e3d0557",
       "range": {
         "startLine": 35,
         "startChar": 0,
