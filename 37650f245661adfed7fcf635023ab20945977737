@@ -45,6 +45,30 @@
       "revId": "37650f245661adfed7fcf635023ab20945977737",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cf5255c_ec72287b",
+        "filename": "platform/ext/target/stm/stm32l5xx/bl2/boot_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-07-23T11:18:22Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "b6f0d036_e3d006c0",
+      "range": {
+        "startLine": 35,
+        "startChar": 14,
+        "endLine": 35,
+        "endChar": 22
+      },
+      "revId": "37650f245661adfed7fcf635023ab20945977737",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
