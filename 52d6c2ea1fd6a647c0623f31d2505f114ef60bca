@@ -117,6 +117,52 @@
       "revId": "52d6c2ea1fd6a647c0623f31d2505f114ef60bca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e213cbc8_893f0a89",
+        "filename": "secure_fw/spm/model_ipc/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-07-24T09:58:09Z",
+      "side": 1,
+      "message": "over 80 columns.",
+      "range": {
+        "startLine": 605,
+        "startChar": 0,
+        "endLine": 605,
+        "endChar": 81
+      },
+      "revId": "52d6c2ea1fd6a647c0623f31d2505f114ef60bca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecc6075a_cf2dec34",
+        "filename": "secure_fw/spm/model_ipc/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-07-24T09:58:09Z",
+      "side": 1,
+      "message": "Could remove changes in this part, if convenient.(To lessen conflict :) )\nAs service structure changes, similar changes are also applied in the patch of migrating to HAL service structure.",
+      "range": {
+        "startLine": 671,
+        "startChar": 4,
+        "endLine": 684,
+        "endChar": 44
+      },
+      "revId": "52d6c2ea1fd6a647c0623f31d2505f114ef60bca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
