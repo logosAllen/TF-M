@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b69b7807_e2f0cc62",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-07-24T12:31:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cc7b309f_bd4d23a5",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 12
+      },
+      "revId": "02a6f86a194d2e36e439d2313972ebe53b265bf6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cab3194_66c01a6b",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "860c5251_73963c52",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-07-24T12:31:58Z",
+      "side": 1,
+      "message": "Ack\nWill update by next push",
+      "parentUuid": "1cab3194_66c01a6b",
+      "revId": "02a6f86a194d2e36e439d2313972ebe53b265bf6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b79212f2_b33acc38",
         "filename": "CommonConfig.cmake",
         "patchSetId": 1
@@ -53,6 +95,24 @@
       "writtenOn": "2020-07-24T05:45:55Z",
       "side": 1,
       "message": "Suggest to add error messages for other compilers that do not support code coverage yet.",
+      "revId": "02a6f86a194d2e36e439d2313972ebe53b265bf6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f19738e_3db53c7f",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-07-24T12:31:58Z",
+      "side": 1,
+      "message": "Do we need to block other compilers when defined CODE_COVERAGE_EN? In my opinion, good to ignore   this setting than block by errors for other compilers. Maybe a info output is fine if you believe the information output is needed.\nHow do you think?",
+      "parentUuid": "b79212f2_b33acc38",
       "revId": "02a6f86a194d2e36e439d2313972ebe53b265bf6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
