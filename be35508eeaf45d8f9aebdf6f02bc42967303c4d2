@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a32c1c3_c62251ef",
+        "filename": "platform/ext/target/stm/stm32l5xx/Device/Source/iar/stm32l5xx_bl2.icf",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-07-24T09:33:11Z",
+      "side": 1,
+      "message": "I would recommend you have a look at the work in 4438 where I have cleaned up and simplified the IAR link scripts.",
+      "revId": "be35508eeaf45d8f9aebdf6f02bc42967303c4d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d873b24_4320f7a1",
+        "filename": "platform/ext/target/stm/stm32l5xx/Device/Source/iar/stm32l5xx_flash_ns.icf",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-07-24T09:33:11Z",
+      "side": 1,
+      "message": "I would recommend you have a look at the work in 4438 where I have cleaned up and simplified the IAR link scripts.",
+      "revId": "be35508eeaf45d8f9aebdf6f02bc42967303c4d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c9af5a4_301ff5c1",
+        "filename": "platform/ext/target/stm/stm32l5xx/Device/Source/startup_stm32l5xx_bl2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-07-24T09:33:11Z",
+      "side": 1,
+      "message": "If you include region.h and use the REGION macros defined there you can get rid of this ifdef.",
+      "revId": "be35508eeaf45d8f9aebdf6f02bc42967303c4d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db8ba11e_b4fae85a",
+        "filename": "platform/ext/target/stm/stm32l5xx/Device/Source/startup_stm32l5xx_ns.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-07-24T09:33:11Z",
+      "side": 1,
+      "message": "If you include region.h and use the REGION macros defined there you can get rid of this ifdef.",
+      "revId": "be35508eeaf45d8f9aebdf6f02bc42967303c4d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbfb8d98_bc321acb",
+        "filename": "platform/ext/target/stm/stm32l5xx/Device/Source/startup_stm32l5xx_s.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-07-24T09:33:11Z",
+      "side": 1,
+      "message": "If you include region.h and use the REGION macros defined there you can get rid of this ifdef.",
+      "revId": "be35508eeaf45d8f9aebdf6f02bc42967303c4d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
