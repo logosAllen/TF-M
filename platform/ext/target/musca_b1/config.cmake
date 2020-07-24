@@ -1,0 +1,9 @@
+#-------------------------------------------------------------------------------
+# Copyright (c) 2020, Arm Limited. All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+#
+#-------------------------------------------------------------------------------
+
+set(PLATFORM_DUMMY_BOOT_HAL             FALSE        CACHE BOOL      "Use dummy boot hal implementation. Should not be used in production." FORCE)
+set(PLATFORM_DUMMY_ATTEST_HAL           FALSE        CACHE BOOL      "Use dummy boot hal implementation. Should not be used in production." FORCE)
