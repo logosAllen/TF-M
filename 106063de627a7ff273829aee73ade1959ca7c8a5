@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73646692_9d1e6956",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-07-24T03:40:15Z",
+      "side": 1,
+      "message": "if using tfm_list_node_t, we can reuse existed list node APIs.",
+      "range": {
+        "startLine": 711,
+        "startChar": 6,
+        "endLine": 711,
+        "endChar": 43
+      },
+      "revId": "106063de627a7ff273829aee73ade1959ca7c8a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
