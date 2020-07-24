@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aea8dc18_76968db7",
+        "filename": "platform/ext/target/mps2/an519/iar/mps2_an519_bl2.icf",
+        "patchSetId": 29
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-07-24T15:53:30Z",
+      "side": 1,
+      "message": "I suggest with maximum size \u003d BL2_CODE_SIZE instead of with fixed order, this should apply to the other bl2 as well",
+      "revId": "4542a148466fc2764bc44bd1b30de2cfa8259303",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69293854_b5e2c389",
+        "filename": "platform/ext/target/musca_a/Device/Source/iar/musca_ns.icf",
+        "patchSetId": 29
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-07-24T15:53:30Z",
+      "side": 1,
+      "message": "i suggest with maximum size NS_CODE_SIZE",
+      "revId": "4542a148466fc2764bc44bd1b30de2cfa8259303",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91b85126_e33e784c",
+        "filename": "platform/ext/target/musca_a/Device/Source/iar/musca_ns.icf",
+        "patchSetId": 29
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-07-24T15:53:30Z",
+      "side": 1,
+      "message": "I suggest to add another blockfor DATA to check NS_DATA_SIZE, this should apply to the other ns file",
+      "revId": "4542a148466fc2764bc44bd1b30de2cfa8259303",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
