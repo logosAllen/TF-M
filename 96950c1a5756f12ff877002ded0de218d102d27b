@@ -131,6 +131,24 @@
     },
     {
       "key": {
+        "uuid": "a4f32633_b99b2da1",
+        "filename": "secure_fw/spm/model_ipc/spm_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-27T07:54:44Z",
+      "side": 1,
+      "message": "So why we have to keep the check of IPC flag? AFAIK, the Library model and IPC model are not mixed so far.",
+      "parentUuid": "b33d1d76_7f152698",
+      "revId": "96950c1a5756f12ff877002ded0de218d102d27b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6641784c_3a2e379f",
         "filename": "secure_fw/spm/model_ipc/spm_ipc.c",
         "patchSetId": 4
