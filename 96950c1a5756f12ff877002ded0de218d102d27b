@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "568dcb88_fb6571cd",
+        "filename": "secure_fw/spm/model_ipc/spm_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-27T07:02:15Z",
+      "side": 1,
+      "message": "Can you confirm that static_data is always valid? Otherwise, a NULL static_data may cause NULL pointer error.",
+      "range": {
+        "startLine": 549,
+        "startChar": 26,
+        "endLine": 549,
+        "endChar": 37
+      },
+      "revId": "96950c1a5756f12ff877002ded0de218d102d27b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cb601d3_dd9d4d2e",
+        "filename": "secure_fw/spm/model_ipc/spm_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-27T07:02:15Z",
+      "side": 1,
+      "message": "\u003d\u003d 0 can be saved by\nif (!(partition-\u003estatic_data-\u003epartition_flags \u0026 SPM_PART_FLAG_IPC))\n\nIt can help put that if () into a single line",
+      "range": {
+        "startLine": 605,
+        "startChar": 72,
+        "endLine": 605,
+        "endChar": 77
+      },
+      "revId": "96950c1a5756f12ff877002ded0de218d102d27b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37a767be_3b107cb2",
+        "filename": "secure_fw/spm/model_ipc/spm_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-27T07:02:15Z",
+      "side": 1,
+      "message": "Can we just use PSA_IPC_API to entirely skip the following lines in Library Model in build, if they are called in Library Model?",
+      "revId": "96950c1a5756f12ff877002ded0de218d102d27b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6641784c_3a2e379f",
+        "filename": "secure_fw/spm/model_ipc/spm_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-27T07:02:15Z",
+      "side": 1,
+      "message": "Similarly, can we confirm that memory_data is always available?",
+      "range": {
+        "startLine": 653,
+        "startChar": 49,
+        "endLine": 653,
+        "endChar": 60
+      },
+      "revId": "96950c1a5756f12ff877002ded0de218d102d27b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
