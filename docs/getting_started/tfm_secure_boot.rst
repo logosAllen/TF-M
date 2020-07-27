@@ -422,8 +422,17 @@ Compile time switches:
     - **False:** Doesn't add encrypted image support and doesn't encrypt the
       image.
 
+    Please do note that the decryption takes place during the upgrade process.
+    This means that in order to load an encrypted image to a board that doesn't
+    already have an image with encryption support, you have to build MCUBoot
+    with ``MCUBOOT_ENCRYPT_RSA`` enabled, and place an image to the secondary
+    image area, so that on loading it to the board, it gets "upgraded" to the
+    empty primary slot. For this operation, only the ``OVERWRITE_ONLY`` upgrade
+    strategy is supported.
+
     .. Warning::
-        DO NOT use this key in production code, it is exclusively for testing!
+        DO NOT use the ``enc-rsa2048-pub.pem`` key in production code, it is
+        exclusively for testing!
 
 Image versioning
 ================
