@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6614823_97b63717",
+        "filename": "platform/ext/target/mps2/an539/device/source/iar/an539_mps2_bl2.icf",
+        "patchSetId": 31
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-07-27T15:23:23Z",
+      "side": 1,
+      "message": "I suggest to remove maximum size, since BL2_DATA_SIZE is used for complete DATA block.",
+      "revId": "6abc877731e3d93ba6ef7e10df25014b92cb8dfe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
