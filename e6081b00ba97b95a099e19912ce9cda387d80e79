@@ -2,6 +2,69 @@
   "comments": [
     {
       "key": {
+        "uuid": "253779c0_a6929673",
+        "filename": "docs/design_documents/tfm_partition_and_service_design_document.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-07-28T08:58:31Z",
+      "side": 1,
+      "message": "You can add your name and contact",
+      "revId": "e6081b00ba97b95a099e19912ce9cda387d80e79",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65c5238c_3f1358c8",
+        "filename": "docs/design_documents/tfm_partition_and_service_design_document.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-07-28T08:58:31Z",
+      "side": 1,
+      "message": "I think the Status can be removed.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 17
+      },
+      "revId": "e6081b00ba97b95a099e19912ce9cda387d80e79",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12af254f_b95b9dcf",
+        "filename": "docs/design_documents/tfm_partition_and_service_design_document.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-07-28T08:58:31Z",
+      "side": 1,
+      "message": "Why is it not 2019-2020?",
+      "range": {
+        "startLine": 156,
+        "startChar": 15,
+        "endLine": 156,
+        "endChar": 19
+      },
+      "revId": "e6081b00ba97b95a099e19912ce9cda387d80e79",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "62b41885_b58301da",
         "filename": "secure_fw/spm/include/spm_db.h",
         "patchSetId": 1
