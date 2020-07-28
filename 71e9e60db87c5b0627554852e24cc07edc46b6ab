@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "4f5c0ee0_323e3e9c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-07-28T14:54:55Z",
+      "side": 1,
+      "message": "is to align the data structure with HAL data structure defined before HAL interface implementation.",
+      "range": {
+        "startLine": 10,
+        "startChar": 33,
+        "endLine": 11,
+        "endChar": 17
+      },
+      "revId": "71e9e60db87c5b0627554852e24cc07edc46b6ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0844c9a7_cd8e32cf",
         "filename": "secure_fw/spm/model_func/spm_func.c",
         "patchSetId": 1
@@ -197,6 +220,24 @@
       "writtenOn": "2020-07-28T10:02:50Z",
       "side": 1,
       "message": "Please re-order the functions to align with the order in the header file.",
+      "revId": "71e9e60db87c5b0627554852e24cc07edc46b6ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75014d83_3d9d12d5",
+        "filename": "secure_fw/spm/model_ipc/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1648,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-07-28T14:54:55Z",
+      "side": 1,
+      "message": "Is there such an req?\n\nMy expectation is align the data structure in a quick way, then do refine later. If a direct copy from original file to this file and then change some names would be easier.",
+      "parentUuid": "51fb4b48_fde5ae61",
       "revId": "71e9e60db87c5b0627554852e24cc07edc46b6ab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
