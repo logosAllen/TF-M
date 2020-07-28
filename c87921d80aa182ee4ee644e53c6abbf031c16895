@@ -48,6 +48,23 @@
     },
     {
       "key": {
+        "uuid": "697e558e_5ff94b48",
+        "filename": "secure_fw/spm/include/spm_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-07-28T10:07:31Z",
+      "side": 1,
+      "message": "Why is this file still here?\nIf we want to separate the header, then let\u0027s do it completely.",
+      "revId": "c87921d80aa182ee4ee644e53c6abbf031c16895",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f900216f_56bb8ec9",
         "filename": "secure_fw/spm/include/spm_api.h",
         "patchSetId": 1
