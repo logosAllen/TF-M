@@ -46,6 +46,30 @@
       "revId": "5c476315f5568ead687e25d34b17efb6c4dab988",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3bf6126_c2a8296f",
+        "filename": "test/suites/ps/non_secure/psa_ps_ns_interface_testsuite.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-07-28T08:13:38Z",
+      "side": 0,
+      "message": "The TF-M cmake build is not working without this include.",
+      "parentUuid": "ea04f0e7_d915fd7c",
+      "range": {
+        "startLine": 16,
+        "startChar": 10,
+        "endLine": 16,
+        "endChar": 22
+      },
+      "revId": "5c476315f5568ead687e25d34b17efb6c4dab988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
