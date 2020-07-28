@@ -22,6 +22,30 @@
       "revId": "5c476315f5568ead687e25d34b17efb6c4dab988",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea04f0e7_d915fd7c",
+        "filename": "test/suites/ps/non_secure/psa_ps_ns_interface_testsuite.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000416
+      },
+      "writtenOn": "2020-07-28T07:22:37Z",
+      "side": 0,
+      "message": "We moved the config for non-secure projects into its own config file to have secure and non-secure projects clearly separated and self-contained.",
+      "parentUuid": "2a952e3f_0edf0f90",
+      "range": {
+        "startLine": 16,
+        "startChar": 10,
+        "endLine": 16,
+        "endChar": 22
+      },
+      "revId": "5c476315f5568ead687e25d34b17efb6c4dab988",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
