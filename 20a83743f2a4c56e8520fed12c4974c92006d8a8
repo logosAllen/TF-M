@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "884c8d82_7dd5ec56",
+        "filename": "test/suites/its/its_tests_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-07-28T08:27:53Z",
+      "side": 1,
+      "message": "Where is the ITS_MAX_ASSET_SIZE defined for NS in the Keil project?",
+      "parentUuid": "7bd5cf6f_b3e8eb6b",
+      "range": {
+        "startLine": 17,
+        "startChar": 10,
+        "endLine": 17,
+        "endChar": 22
+      },
+      "revId": "20a83743f2a4c56e8520fed12c4974c92006d8a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "580ac874_2e95ece2",
         "filename": "test/test_services/tfm_core_test/tfm_ss_core_test.c",
         "patchSetId": 1
