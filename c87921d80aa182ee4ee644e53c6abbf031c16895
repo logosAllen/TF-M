@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03f974dc_9a916bdb",
+        "filename": "secure_fw/spm/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-07-28T09:39:02Z",
+      "side": 1,
+      "message": "seems we can delete this directly, build no error.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 6
+      },
+      "revId": "c87921d80aa182ee4ee644e53c6abbf031c16895",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b4b2f9b_c73e2d67",
+        "filename": "secure_fw/spm/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-07-28T09:39:02Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 6
+      },
+      "revId": "c87921d80aa182ee4ee644e53c6abbf031c16895",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f900216f_56bb8ec9",
+        "filename": "secure_fw/spm/include/spm_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-07-28T09:39:02Z",
+      "side": 1,
+      "message": "related with previous patch, it is already static function, so we can remove the declaration here and move the description to source file.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 50
+      },
+      "revId": "c87921d80aa182ee4ee644e53c6abbf031c16895",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
