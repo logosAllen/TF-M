@@ -22,6 +22,30 @@
       "revId": "c3a2ea26795b30f168e00ca55dce382d071ae4fa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c386f16_c3c06cf7",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000416
+      },
+      "writtenOn": "2020-07-28T07:14:45Z",
+      "side": 1,
+      "message": "Thanks for pointing this out. In CMSIS-Pack we do not use intermediate pre-built libraries.\nEach pre-built library would require a separate \"project\" which doesn\u0027t seem to be reasonable effort in such a situation. Hence we put the objects directly into this section to ease the use.",
+      "parentUuid": "3097bf26_b812be49",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 26
+      },
+      "revId": "c3a2ea26795b30f168e00ca55dce382d071ae4fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
