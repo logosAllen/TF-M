@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "580ac874_2e95ece2",
+        "filename": "test/test_services/tfm_core_test/tfm_ss_core_test.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-07-28T03:41:14Z",
+      "side": 1,
+      "message": "The file compiles without this include.\nWho else did the include?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 24
+      },
+      "revId": "20a83743f2a4c56e8520fed12c4974c92006d8a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
