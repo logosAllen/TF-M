@@ -70,6 +70,30 @@
       "revId": "c3a2ea26795b30f168e00ca55dce382d071ae4fa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc8313c5_b2393ed3",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000416
+      },
+      "writtenOn": "2020-07-28T09:20:06Z",
+      "side": 1,
+      "message": "Well, this has nothing to do with the packaging, actually. Its about the project structure. If you want to compile a subset of sources into a static library, you need a separate build step for it. In CMake you define a separate target, I guess. In IDEs (such as MDK or IAR) you\u0027d need to create a separate project (in a multi project workspace). This adds lots of overhead because users needs to keep all project settings (such as target device, compiler settings, etc) in sync, manually. We\u0027d like to keep it as simple as possible. Hence we went for a two-project approach (secure and non-secure), which is the minimum possible. As a consequence the secure project includes *all* source files individually (rather than importing a static library archive). Thus we need to place all resulting object files individually in the scatter file.\n\nWe could move this scatter file to the tf-m-tools/cmsis_pack instead of keeping it here if it is not required by others than the pack.",
+      "parentUuid": "1af2ba52_28611184",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 26
+      },
+      "revId": "c3a2ea26795b30f168e00ca55dce382d071ae4fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
