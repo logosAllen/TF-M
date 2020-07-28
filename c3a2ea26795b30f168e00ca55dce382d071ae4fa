@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3097bf26_b812be49",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-07-28T03:18:34Z",
+      "side": 1,
+      "message": "Hi Jonatan,\n\nCurrently, psa_service.o and psa_client.o are put in sprtl.a, see the code in secure_fw/partitions/lib/sprt/CMakeLists.inc:\nif (TFM_PSA_API)\n     list(APPEND LIBSPRT_C_SRC\n         \"${TFM_ROOT_DIR}/interface/src/psa/psa_client.c\"\n         \"${TFM_ROOT_DIR}/interface/src/psa/psa_service.c\"\n         \"${TFM_ROOT_DIR}/interface/src/psa/psa_lifecycle.c\"\n     )\nendif()\n \nAre there any special reason that need to move these two objects to TFM_UNPRIV_CODE section?",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 26
+      },
+      "revId": "c3a2ea26795b30f168e00ca55dce382d071ae4fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
