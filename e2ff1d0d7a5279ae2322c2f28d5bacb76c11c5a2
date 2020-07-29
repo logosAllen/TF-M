@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6008650f_32546dfb",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-29T03:38:37Z",
+      "side": 1,
+      "message": "asm compiler should be `armasm` I guess.\n\nWith legacy armsm style assemble code, it looks like the assemble compiler should be explicitly specified as `armasm`.\nGNU style assemble code can be compiled by directly calling gcc.\n\nPlease see\nhttps://www.keil.com/support/man/docs/armclang_intro/armclang_intro_chr1383143764305.htm",
+      "range": {
+        "startLine": 16,
+        "startChar": 23,
+        "endLine": 16,
+        "endChar": 31
+      },
+      "revId": "e2ff1d0d7a5279ae2322c2f28d5bacb76c11c5a2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47bf13c9_33fb4fbc",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-29T03:38:37Z",
+      "side": 1,
+      "message": "-masm\u003dauto can be more flexible.",
+      "range": {
+        "startLine": 29,
+        "startChar": 10,
+        "endLine": 29,
+        "endChar": 16
+      },
+      "revId": "e2ff1d0d7a5279ae2322c2f28d5bacb76c11c5a2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
