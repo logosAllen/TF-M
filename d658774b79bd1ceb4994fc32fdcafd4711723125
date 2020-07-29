@@ -142,6 +142,30 @@
       "revId": "d658774b79bd1ceb4994fc32fdcafd4711723125",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c281255f_352b53e0",
+        "filename": "secure_fw/partitions/protected_storage/crypto/ps_crypto_interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-07-29T11:45:33Z",
+      "side": 1,
+      "message": "It is a bit of a C-hack no doubt, but one that prevents someone from building an binary that doesn\u0027t work, and saves the runtime cost of checking.\n\nIt\u0027s only a typedef so no array is created, and type specifiers won\u0027t break it because it is not relying on the preprocessor.\n\nThis is the error that will be generated if the alg is invalid:\n\ntf-m/secure_fw/partitions/protected_storage/crypto/ps_crypto_interface.c:24:40: error: \u0027static_assert_alg_is_aead\u0027 declared as an array with a negative size\ntypedef char static_assert_alg_is_aead[(PSA_ALG_IS_AEAD(PS_CRYPTO_ALG)) ? 1 : -1];\n                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n1 error generated.\n\nYou can see how something similar is used on line 177 of ps_object_table.c",
+      "parentUuid": "f556a93a_d4266b19",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 39
+      },
+      "revId": "d658774b79bd1ceb4994fc32fdcafd4711723125",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
