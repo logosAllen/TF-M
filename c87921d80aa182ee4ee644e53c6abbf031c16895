@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8cdde76d_1dd06a63",
+        "filename": "secure_fw/spm/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-07-29T07:20:08Z",
+      "side": 1,
+      "message": "Right no build error if deleting this.\nCurrent C source file is common for two different models. Just do not want to involve IPC definitions in library model.",
+      "parentUuid": "03f974dc_9a916bdb",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 6
+      },
+      "revId": "c87921d80aa182ee4ee644e53c6abbf031c16895",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b4b2f9b_c73e2d67",
         "filename": "secure_fw/spm/arch/tfm_arch_v8m_main.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-07-28T09:39:02Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 6
+      },
+      "revId": "c87921d80aa182ee4ee644e53c6abbf031c16895",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cab52249_e04e7634",
+        "filename": "secure_fw/spm/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-07-29T07:20:08Z",
+      "side": 1,
+      "message": "see the previous reply.",
+      "parentUuid": "5b4b2f9b_c73e2d67",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "dd9be74b_00f89368",
+        "filename": "secure_fw/spm/include/spm_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-07-29T07:20:08Z",
+      "side": 1,
+      "message": "Could remove this file by copying common definitions to head files of each model.",
+      "parentUuid": "697e558e_5ff94b48",
+      "revId": "c87921d80aa182ee4ee644e53c6abbf031c16895",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f900216f_56bb8ec9",
         "filename": "secure_fw/spm/include/spm_api.h",
         "patchSetId": 1
@@ -76,6 +142,30 @@
       "writtenOn": "2020-07-28T09:39:02Z",
       "side": 1,
       "message": "related with previous patch, it is already static function, so we can remove the declaration here and move the description to source file.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 50
+      },
+      "revId": "c87921d80aa182ee4ee644e53c6abbf031c16895",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb52f0e0_8249b97a",
+        "filename": "secure_fw/spm/include/spm_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-07-29T07:20:08Z",
+      "side": 1,
+      "message": "okay",
+      "parentUuid": "f900216f_56bb8ec9",
       "range": {
         "startLine": 41,
         "startChar": 0,
