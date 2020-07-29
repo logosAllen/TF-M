@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "bd7eff04_7215141f",
+        "filename": "secure_fw/spm/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-29T08:23:36Z",
+      "side": 1,
+      "message": "If that I think we should include the spm_func.h and spm_ipc.h explicitly. This is only IPC header now.",
+      "parentUuid": "8cdde76d_1dd06a63",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 6
+      },
+      "revId": "c87921d80aa182ee4ee644e53c6abbf031c16895",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b4b2f9b_c73e2d67",
         "filename": "secure_fw/spm/arch/tfm_arch_v8m_main.c",
         "patchSetId": 1
@@ -125,6 +149,24 @@
       "side": 1,
       "message": "Could remove this file by copying common definitions to head files of each model.",
       "parentUuid": "697e558e_5ff94b48",
+      "revId": "c87921d80aa182ee4ee644e53c6abbf031c16895",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "140b9cde_91a45d00",
+        "filename": "secure_fw/spm/include/spm_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-29T08:23:36Z",
+      "side": 1,
+      "message": "Yes, do that.",
+      "parentUuid": "dd9be74b_00f89368",
       "revId": "c87921d80aa182ee4ee644e53c6abbf031c16895",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
