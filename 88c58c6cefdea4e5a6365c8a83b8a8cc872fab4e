@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04fe16cc_dd760bdc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-29T08:39:58Z",
+      "side": 1,
+      "message": "How to enable or disable it? Change the configure file or add build flags?\nWhat is the default value?",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 21
+      },
+      "revId": "88c58c6cefdea4e5a6365c8a83b8a8cc872fab4e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a51ad9a_e915173d",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2020-07-29T08:39:58Z",
+      "side": 1,
+      "message": "Does it need to set to \"Off\" in this case? If no, does it will trigger any problems?",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 20
+      },
+      "revId": "88c58c6cefdea4e5a6365c8a83b8a8cc872fab4e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
