@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "765a5ef1_73560ebd",
+        "filename": "platform/ext/lpc55s69.cmake",
+        "patchSetId": 35
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-07-29T14:10:09Z",
+      "side": 1,
+      "message": "I don\u0027t think it is a good idea to silently disable the bootloader build in the cmake. It might cause confusion, is someone is not aware tha the support is missing for this platform. \n\nThere is already a meaningful error message in this file if BL2 is set. \n\nSo I\u0027d recommend to remove these lines, if it is not a must for a working IARARM support.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 25
+      },
+      "revId": "13dbe5bc85cea694c86ecbf8613f650a32e6c163",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
