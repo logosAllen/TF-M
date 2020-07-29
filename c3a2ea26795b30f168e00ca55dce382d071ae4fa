@@ -94,6 +94,30 @@
       "revId": "c3a2ea26795b30f168e00ca55dce382d071ae4fa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5df01cb2_8dd27797",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-07-29T02:03:38Z",
+      "side": 1,
+      "message": "Ah...so in IDE whole TFM is one sub-project. FYI that this library would be part of partition SDK so that\u0027s the reason why it is packed as library - I need to check more details in IDE then.",
+      "parentUuid": "cc8313c5_b2393ed3",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 26
+      },
+      "revId": "c3a2ea26795b30f168e00ca55dce382d071ae4fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
