@@ -166,6 +166,30 @@
       "revId": "d658774b79bd1ceb4994fc32fdcafd4711723125",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0022decd_6799fd81",
+        "filename": "secure_fw/partitions/protected_storage/crypto/ps_crypto_interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-07-29T12:44:48Z",
+      "side": 1,
+      "message": "Thanks! I find out why build failed. It looks like the typedef of AEAD check cannot be put under another macro. It has to be directly put in the source code. Hmmm, not sure why.\n\nAnyway, it works. Thanks a lot. I will update the patch soon.",
+      "parentUuid": "c281255f_352b53e0",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 39
+      },
+      "revId": "d658774b79bd1ceb4994fc32fdcafd4711723125",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
