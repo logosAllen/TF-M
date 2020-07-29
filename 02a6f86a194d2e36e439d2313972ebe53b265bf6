@@ -134,6 +134,24 @@
       "revId": "02a6f86a194d2e36e439d2313972ebe53b265bf6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ad43040_3fd27b4c",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-07-29T08:25:43Z",
+      "side": 1,
+      "message": "Added a warning for other compilers.",
+      "parentUuid": "8f596047_03f2232c",
+      "revId": "02a6f86a194d2e36e439d2313972ebe53b265bf6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
