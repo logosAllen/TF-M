@@ -502,6 +502,24 @@
     },
     {
       "key": {
+        "uuid": "f24a4cf3_1aab252c",
+        "filename": "secure_fw/spm/model_ipc/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1648,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-07-30T02:03:42Z",
+      "side": 1,
+      "message": "Actually I\u0027m talking about putting these \"new\" functions to a proper place, not the whole file.\nYou can put all the new files upper, together.",
+      "parentUuid": "74b506aa_6adae80e",
+      "revId": "71e9e60db87c5b0627554852e24cc07edc46b6ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb366e6f_43381235",
         "filename": "secure_fw/spm/model_ipc/spm_ipc.c",
         "patchSetId": 1
