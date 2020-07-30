@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "339441b9_95acb122",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-07-30T06:51:12Z",
+      "side": 1,
+      "message": "This comment is invalid.",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 24
+      },
+      "revId": "eabc13ec5e1d6cdf87ff6ead8ace1493b94d4f61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "677938e8_d14713cd",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-07-30T06:51:12Z",
+      "side": 1,
+      "message": "Better to assigne a default value for CODE_COVERAGE_FLAGS if CODE_COVERAGE_EN is false.",
+      "revId": "eabc13ec5e1d6cdf87ff6ead8ace1493b94d4f61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
