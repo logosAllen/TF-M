@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2b467736_86d3e927",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-07-30T03:38:04Z",
+      "side": 1,
+      "message": "Should be disable by default, good to add a default set to false.\nBut, to check this defined or not by use it as a macro is also reasonable maybe, how do you think?",
+      "parentUuid": "04fe16cc_dd760bdc",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 21
+      },
+      "revId": "88c58c6cefdea4e5a6365c8a83b8a8cc872fab4e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a51ad9a_e915173d",
         "filename": "CommonConfig.cmake",
         "patchSetId": 3
@@ -60,6 +84,30 @@
       "side": 1,
       "message": "And why not move this to the first \"if\" to simplify.",
       "parentUuid": "7a51ad9a_e915173d",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 20
+      },
+      "revId": "88c58c6cefdea4e5a6365c8a83b8a8cc872fab4e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "419725b2_ac562b1d",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-07-30T03:38:04Z",
+      "side": 1,
+      "message": "The first \u0027if\u0027 will be compiler only may good to extend for more compilers when the coverage tool supports more compilers.",
+      "parentUuid": "8d9a7f17_0eb0f777",
       "range": {
         "startLine": 99,
         "startChar": 4,
