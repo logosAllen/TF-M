@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7fae6260_d1f3aadf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-07-30T02:19:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "38795d95_76347c9f",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "e493e94de058fdeedc80a8aa1403cc3c297d5758",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26bc4ff3_16faa156",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "e493e94de058fdeedc80a8aa1403cc3c297d5758",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfb43bcd_baf76510",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-07-30T02:19:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "26bc4ff3_16faa156",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 73
+      },
+      "revId": "e493e94de058fdeedc80a8aa1403cc3c297d5758",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5478a45e_001f49bb",
+        "filename": "platform/ext/common/tfm_hal_spm_logdev.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-07-30T02:19:51Z",
+      "side": 1,
+      "message": "Make sense.",
+      "parentUuid": "a2c40d80_eba8b3a8",
+      "range": {
+        "startLine": 8,
+        "startChar": 8,
+        "endLine": 8,
+        "endChar": 32
+      },
+      "revId": "e493e94de058fdeedc80a8aa1403cc3c297d5758",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ddacf0b_fae2603d",
         "filename": "platform/ext/common/tfm_hal_spm_logdev.h",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "e493e94de058fdeedc80a8aa1403cc3c297d5758",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c0bc925_ba3b5633",
+        "filename": "platform/ext/common/tfm_hal_spm_logdev.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-07-30T02:19:51Z",
+      "side": 1,
+      "message": "Good point, but hint is going to be removed.",
+      "parentUuid": "4ddacf0b_fae2603d",
+      "range": {
+        "startLine": 19,
+        "startChar": 20,
+        "endLine": 19,
+        "endChar": 22
+      },
+      "revId": "e493e94de058fdeedc80a8aa1403cc3c297d5758",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "e9c31075_0d48371e",
+        "filename": "platform/ext/common/tfm_hal_spm_logdev.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-07-30T02:19:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ac606f3d_300efeaa",
+      "range": {
+        "startLine": 33,
+        "startChar": 57,
+        "endLine": 33,
+        "endChar": 61
+      },
+      "revId": "e493e94de058fdeedc80a8aa1403cc3c297d5758",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d8ee1df_57f66c87",
         "filename": "secure_fw/spm/include/tfm_spm_log.h",
         "patchSetId": 2
@@ -137,6 +257,30 @@
       "revId": "e493e94de058fdeedc80a8aa1403cc3c297d5758",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7784a72b_35eacdf2",
+        "filename": "secure_fw/spm/include/tfm_spm_log.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-07-30T02:19:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6d8ee1df_57f66c87",
+      "range": {
+        "startLine": 22,
+        "startChar": 55,
+        "endLine": 22,
+        "endChar": 79
+      },
+      "revId": "e493e94de058fdeedc80a8aa1403cc3c297d5758",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
