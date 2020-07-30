@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "366dd745_37b7aa78",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-07-30T05:37:39Z",
+      "side": 1,
+      "message": "There is not need to check config switches, if the config is not defined, then CMAKE take it as OFF.",
+      "parentUuid": "2b467736_86d3e927",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 21
+      },
+      "revId": "88c58c6cefdea4e5a6365c8a83b8a8cc872fab4e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7a51ad9a_e915173d",
         "filename": "CommonConfig.cmake",
         "patchSetId": 3
