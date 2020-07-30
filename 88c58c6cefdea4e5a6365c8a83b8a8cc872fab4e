@@ -45,6 +45,30 @@
       "revId": "88c58c6cefdea4e5a6365c8a83b8a8cc872fab4e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d9a7f17_0eb0f777",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-07-30T02:11:39Z",
+      "side": 1,
+      "message": "And why not move this to the first \"if\" to simplify.",
+      "parentUuid": "7a51ad9a_e915173d",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 20
+      },
+      "revId": "88c58c6cefdea4e5a6365c8a83b8a8cc872fab4e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
