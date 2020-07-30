@@ -270,6 +270,30 @@
     },
     {
       "key": {
+        "uuid": "d95c3363_19d3b70a",
+        "filename": "test/suites/its/its_tests_common.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000416
+      },
+      "writtenOn": "2020-07-30T06:04:50Z",
+      "side": 1,
+      "message": "The config file used for the CMSIS-Pack is at https://review.trustedfirmware.org/c/TF-M/tf-m-tools/+/5085/1/cmsis_pack/rte/config/non_secure/tfm_test_config.h. We can move it if you want.\n\nIn CMSIS-Pack we have a clear separation between normal header files (non-changeable by the user) and config files (changeable by the user). The former ones are referenced directly from the distributed set of files, typically considered as read-only. Only the latter ones are copied into the user project and stored alongside.\n\nThe flash_layout.h file itself is not even part of the TF-M distribution but shipped as part of the TF-M Platform (shipped separately or as part of the device support pack). Hence it will simply not be available in a non-secure project. And it for sure won\u0027t be the same file that is used on the secure side.\n\nYou can see this as a typical challenge of componentizing your software",
+      "parentUuid": "2a63a23e_a546d652",
+      "range": {
+        "startLine": 17,
+        "startChar": 10,
+        "endLine": 17,
+        "endChar": 22
+      },
+      "revId": "20a83743f2a4c56e8520fed12c4974c92006d8a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "580ac874_2e95ece2",
         "filename": "test/test_services/tfm_core_test/tfm_ss_core_test.c",
         "patchSetId": 1
