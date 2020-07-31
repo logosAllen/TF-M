@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0c805463_91eed306",
+        "filename": "platform/include/tfm_its_hal.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-07-31T19:51:07Z",
+      "side": 1,
+      "message": "I\u0027d expect that profile small would want to reduce the block size as much as possible - I don\u0027t think there\u0027s any real advantage to having a block size that is significantly larger than the max asset size.\n\nThe default for ITS_BUF_SIZE is currently ITS_MAX_ASSET_SIZE. ITS will split requests into multiple flash calls if needed when the buf size is smaller. An ITS asset can never be larger than a single block (see the assert at line 90 of its_flash_fs_check_info.h). So there\u0027s already an implicit upper limit to the max asset size, which is the block size (in the case of PS, it\u0027s a bit less than that, because the PS header becomes part of the asset from the ITS perspective).\n\nWhen you think it through from that perspective, the question becomes \"why is there a max asset size at all?\", and I\u0027m not sure that I can see an answer to that one. It seems to only be used in a couple of places, to reject assets that are too big. Maybe those checks should be against the block size instead?",
+      "parentUuid": "eccabd32_582b039f",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 28
+      },
+      "revId": "323ac1a763a57caca5f0020ea0f3d3a5afe6018f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a47c087_2362332c",
         "filename": "platform/include/tfm_its_hal.h",
         "patchSetId": 11
@@ -36,6 +60,30 @@
       "writtenOn": "2020-07-29T11:00:42Z",
       "side": 1,
       "message": "The ITS_ALL_METADATA_SIZE depends on ITS_NUM_ASSETS. So the platform can only define a value lower than this which means that on such a platform the ITS_ALL_METADATA_SIZE is overprovisioned and not efficient.\n\nDo we need to make max_num_assets a runtime value ?",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "323ac1a763a57caca5f0020ea0f3d3a5afe6018f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12404c5d_9a1b56a0",
+        "filename": "platform/include/tfm_its_hal.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-07-31T19:51:07Z",
+      "side": 1,
+      "message": "The metadata scales based on the number of assets, and has to fit in a single block. Decreasing the maximum number of assets decreases the size of the metadata, potentially allowing more actual data to be stored in the case where the metadata shares a block with actual asset data. In the other case, we end up with a similar question - why not fix the maximum number of assets such that the metadata fills a single block?",
+      "parentUuid": "2a47c087_2362332c",
       "range": {
         "startLine": 18,
         "startChar": 13,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "bd54de36_7ad8a555",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-07-31T19:51:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ba763868_fc5c6618",
+      "revId": "323ac1a763a57caca5f0020ea0f3d3a5afe6018f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5b62136_8ef5dd83",
         "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash.h",
         "patchSetId": 11
@@ -76,6 +142,24 @@
       "writtenOn": "2020-07-29T11:00:42Z",
       "side": 1,
       "message": "Is there any advantage of invoking the HAL within a populate callback ?\n\nWe could just do the HAL api invocation within tfm_its_init(). Thus we don\u0027t need another callback for this I think.",
+      "revId": "323ac1a763a57caca5f0020ea0f3d3a5afe6018f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de4beaa4_d3e7b7d4",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-07-31T19:51:07Z",
+      "side": 1,
+      "message": "Yes, that makes sense. It\u0027s a little tricky, because it needs to be called after its_flash_get_info() but before its_flash_fs_prepare(), but it\u0027s probably cleaner.",
+      "parentUuid": "c5b62136_8ef5dd83",
       "revId": "323ac1a763a57caca5f0020ea0f3d3a5afe6018f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -102,6 +186,30 @@
       "revId": "323ac1a763a57caca5f0020ea0f3d3a5afe6018f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d9c706d_5756adb7",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash_info_external.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-07-31T19:51:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "49cc076e_41c50f2f",
+      "range": {
+        "startLine": 102,
+        "startChar": 20,
+        "endLine": 102,
+        "endChar": 42
+      },
+      "revId": "323ac1a763a57caca5f0020ea0f3d3a5afe6018f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
