@@ -140,6 +140,30 @@
       "revId": "069dcafd743b96548d4313c3d02954cace7b7759",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef42b0a1_d41b5aac",
+        "filename": "platform/ext/common/hal/tfm_hal_platform.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-07-31T02:34:41Z",
+      "side": 1,
+      "message": "https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/4546\n\nBTW should this file be platform specific?",
+      "parentUuid": "f6b2008a_e26db531",
+      "range": {
+        "startLine": 36,
+        "startChar": 49,
+        "endLine": 36,
+        "endChar": 64
+      },
+      "revId": "069dcafd743b96548d4313c3d02954cace7b7759",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
