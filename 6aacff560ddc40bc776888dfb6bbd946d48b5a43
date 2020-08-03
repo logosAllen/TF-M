@@ -25,6 +25,75 @@
     },
     {
       "key": {
+        "uuid": "6cf9fbda_c69d30e9",
+        "filename": "secure_fw/spm/model_ipc/spm_ipc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-03T08:26:42Z",
+      "side": 1,
+      "message": "Is this a pointer?\nWhat does it point to?\nI think what Christ meant in PS 1 is that: the cast is not needed.\nI think partition_meta_indicator_pos should be uintprt_t.\n\nAnd after all, I think you shouldn\u0027t introduce a new variable here.\nYou should use the \"p_partition_metadata\" in the previouse patch. The SPRT cann\u0027t visit this varible.",
+      "range": {
+        "startLine": 47,
+        "startChar": 18,
+        "endLine": 47,
+        "endChar": 46
+      },
+      "revId": "6aacff560ddc40bc776888dfb6bbd946d48b5a43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "384509db_735d6a05",
+        "filename": "secure_fw/spm/model_ipc/spm_ipc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-03T08:26:42Z",
+      "side": 1,
+      "message": "The check is not needed if the partition_meta_indicator_pos is a uintprt_t rather than uinptr_t *",
+      "range": {
+        "startLine": 49,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 36
+      },
+      "revId": "6aacff560ddc40bc776888dfb6bbd946d48b5a43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce4dcdcf_8c9638ad",
+        "filename": "secure_fw/spm/model_ipc/spm_ipc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-03T08:26:42Z",
+      "side": 1,
+      "message": "Is this cast necessary? And it look like wrong to me.\nThe partition_meta_indicator_pos is already a (uintptr_t *).\nBut if the partition_meta_indicator_pos is declared as uninptr, then this code is right, but still I believe the cast is not necessary.",
+      "range": {
+        "startLine": 741,
+        "startChar": 8,
+        "endLine": 741,
+        "endChar": 22
+      },
+      "revId": "6aacff560ddc40bc776888dfb6bbd946d48b5a43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08797fa9_b5f95967",
         "filename": "secure_fw/spm/model_ipc/tfm_spm_db_ipc.inc.template",
         "patchSetId": 6
