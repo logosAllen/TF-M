@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f065fdbd_6a4e90df",
+        "filename": "docs/contributing/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-08-03T09:13:57Z",
+      "side": 1,
+      "message": "Can it be more flexible here? Can the users of the platform, not only the owners, to reply to reject the deprecation?",
+      "revId": "b3e1b0a7c512ed713aca23231b924b579b3cf56e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f66bd50_d7c6d4ff",
+        "filename": "docs/contributing/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-08-03T09:13:57Z",
+      "side": 1,
+      "message": "Will it cost additional effort to update that platform and the patches as well?\nAssume I propose a PR when a platform is marked as `deprecated`, I have to update that platform support in my patches. But if that platform is removed before my patch is merged, I have to re-work my patch to remove the support.\n\nMy point is, if the point 5 below is not common case, shall we allow patches to stop updating the support to deprecated platforms? We can recommend developers to continue the support but it is not forced. Otherwise, it is not aligned with the \"project maintenance process\" doc.",
+      "range": {
+        "startLine": 50,
+        "startChar": 64,
+        "endLine": 51,
+        "endChar": 16
+      },
+      "revId": "b3e1b0a7c512ed713aca23231b924b579b3cf56e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bcb4716_e33a0f2b",
+        "filename": "docs/contributing/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-08-03T09:13:57Z",
+      "side": 1,
+      "message": "Any more details about the deadline for final removal since the platform is deprecated?",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 34
+      },
+      "revId": "b3e1b0a7c512ed713aca23231b924b579b3cf56e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
