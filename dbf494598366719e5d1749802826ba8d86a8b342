@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb4eb81c_f0e70895",
+        "filename": "platform/ext/Mps2AN521.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000416
+      },
+      "writtenOn": "2020-08-03T11:29:27Z",
+      "side": 1,
+      "message": "That\u0027s really interesting to see. How does a user adopt these files? Simply by overwriting the templates? Using CMSIS-Pack template files are copied from the distribution (i.e. the upstream repo) into the user project so that the user can modify the copy.",
+      "revId": "dbf494598366719e5d1749802826ba8d86a8b342",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
