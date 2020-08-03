@@ -128,12 +128,8 @@ void tfm_ns_mailbox_tx_stats_init(void)
         return;
     }
 
-    tfm_ns_mailbox_hal_enter_critical();
-
     mailbox_queue_ptr->nr_tx = 0;
     mailbox_queue_ptr->nr_used_slots = 0;
-
-    tfm_ns_mailbox_hal_exit_critical();
 }
 
 static void mailbox_tx_stats_update(struct ns_mailbox_queue_t *ns_queue)
@@ -145,10 +141,9 @@ static void mailbox_tx_stats_update(struct ns_mailbox_queue_t *ns_queue)
         return;
     }
 
-    tfm_ns_mailbox_hal_enter_critical();
-
     ns_queue->nr_tx++;
 
+    tfm_ns_mailbox_hal_enter_critical();
     /* Count the number of used slots when this tx arrives */
     empty_status = ns_queue->empty_slots;
     tfm_ns_mailbox_hal_exit_critical();
@@ -161,9 +156,7 @@ static void mailbox_tx_stats_update(struct ns_mailbox_queue_t *ns_queue)
         }
     }
 
-    tfm_ns_mailbox_hal_enter_critical();
     ns_queue->nr_used_slots += (NUM_MAILBOX_QUEUE_SLOT - nr_empty);
-    tfm_ns_mailbox_hal_exit_critical();
 }
 
 void tfm_ns_mailbox_stats_avg_slot(struct ns_mailbox_stats_res_t *stats_res)
@@ -174,10 +167,8 @@ void tfm_ns_mailbox_stats_avg_slot(struct ns_mailbox_stats_res_t *stats_res)
         return;
     }
 
-    tfm_ns_mailbox_hal_enter_critical();
     nr_used_slots = mailbox_queue_ptr->nr_used_slots;
     nr_tx = mailbox_queue_ptr->nr_tx;
-    tfm_ns_mailbox_hal_exit_critical();
 
     stats_res->avg_nr_slots = nr_used_slots / nr_tx;
     nr_used_slots %= nr_tx;
