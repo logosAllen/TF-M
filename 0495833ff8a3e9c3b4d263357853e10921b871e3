@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "725945d4_5079c9a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-03T09:54:40Z",
+      "side": 1,
+      "message": "\"SPM HAL\" to distinguish the ongoing HAL.",
+      "range": {
+        "startLine": 7,
+        "startChar": 33,
+        "endLine": 7,
+        "endChar": 37
+      },
+      "revId": "0495833ff8a3e9c3b4d263357853e10921b871e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e680630c_c5930a75",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-03T09:54:40Z",
+      "side": 1,
+      "message": "Suggest: HAL functions should return platform error codes instead of SPM error codes.\nThis patches corrects and changes xxxxxx.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 9
+      },
+      "revId": "0495833ff8a3e9c3b4d263357853e10921b871e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "474453a2_869dc02d",
+        "filename": "platform/ext/target/mps2/an519/spm_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-03T09:54:40Z",
+      "side": 1,
+      "message": "This part is tricky now.\nBecause tfm_spm_mpu_init returns tfm_plat_err_t now.\nIn theory, it should return the return of tfm_spm_mpu_init directly.\nOtherwise there could be a consistance issue.\nAnyway, I believe this implementations would be re-written for the new HAL APIs.\nI\u0027m OK to leave it as is.",
+      "range": {
+        "startLine": 176,
+        "startChar": 15,
+        "endLine": 176,
+        "endChar": 38
+      },
+      "revId": "0495833ff8a3e9c3b4d263357853e10921b871e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    }
+  ]
+}
