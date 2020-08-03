@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "739f824a_4c2a9cfc",
+        "filename": "platform/include/tfm_its_hal.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-03T13:45:29Z",
+      "side": 1,
+      "message": "Yes, I think the ITS_MAX_ASSET_SIZE can be removed if the incoming requests are checked against block_size instead.",
+      "parentUuid": "0c805463_91eed306",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 28
+      },
+      "revId": "323ac1a763a57caca5f0020ea0f3d3a5afe6018f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a47c087_2362332c",
         "filename": "platform/include/tfm_its_hal.h",
         "patchSetId": 11
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "The metadata scales based on the number of assets, and has to fit in a single block. Decreasing the maximum number of assets decreases the size of the metadata, potentially allowing more actual data to be stored in the case where the metadata shares a block with actual asset data. In the other case, we end up with a similar question - why not fix the maximum number of assets such that the metadata fills a single block?",
       "parentUuid": "2a47c087_2362332c",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "323ac1a763a57caca5f0020ea0f3d3a5afe6018f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddb96d9d_c671902c",
+        "filename": "platform/include/tfm_its_hal.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-03T13:45:29Z",
+      "side": 1,
+      "message": "Thats a point. I think it is a good default to use \"block_size\" as the base unit for sizing the number of assets to store. This means platform has less macros to worry about.",
+      "parentUuid": "12404c5d_9a1b56a0",
       "range": {
         "startLine": 18,
         "startChar": 13,
