@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e824fd1d_cbe26b3d",
+        "filename": "docs/contributing/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-03T13:24:00Z",
+      "side": 1,
+      "message": "Everyone can express their views which is the \"community can express their opinion\" point. But it is the owner of the platform who can veto any proposal since he/she is responsible for the platform.\n\nNow if there is a wide community of users for the platform and the owner has not vetoed the deprecation of the platform, then the project maintainer can reject the deprecation request.\n\nThe other case is, the owner can proposed the deprecation but the community of users would still like to continue the support. In this case, the maintainer can ask the owner to continue the support or in collaboration with the owner can still either elect another owner from the community in case the original owner is not willing to continue support. The maintainer can use their discretion in this case. \n\nI can include some wording changes to indicate community rejection of platform removal request as well.",
+      "parentUuid": "f065fdbd_6a4e90df",
+      "revId": "b3e1b0a7c512ed713aca23231b924b579b3cf56e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1f66bd50_d7c6d4ff",
         "filename": "docs/contributing/release_process.rst",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "687fdd1c_4af9064e",
+        "filename": "docs/contributing/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-03T13:24:00Z",
+      "side": 1,
+      "message": "\u003e Assume I propose a PR when a platform is marked as `deprecated`, I have to update that platform support in my patches. But if that platform is removed before my patch is merged, I have to re-work my patch to remove the support.\n\nIn this case, when the PR is rebased prior to merge, you will have a conflict because of removed platform files. Removal of conflict lines because of missing files is easy to fix.\n\n\u003e My point is, if the point 5 below is not common case, shall we allow patches to stop updating the support to deprecated platforms? We can recommend developers to continue the support but it is not forced. Otherwise, it is not aligned with the \"project maintenance process\" doc.\n\nYes, it is not forced because there could be a case that a platform is already broken upstream prior to deprecation hence the PR will not be able to support that platform. Hence I used the word \"strive\" rather than \"must\". It is recommended to continue support for already working/building deprecated platforms even after deprecation as we need to ideally keep it buiding/functional till it is removed.\n\nI think the point 5 needs to make reworked to make this clear. Let me do that.",
+      "parentUuid": "1f66bd50_d7c6d4ff",
+      "range": {
+        "startLine": 50,
+        "startChar": 64,
+        "endLine": 51,
+        "endChar": 16
+      },
+      "revId": "b3e1b0a7c512ed713aca23231b924b579b3cf56e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1bcb4716_e33a0f2b",
         "filename": "docs/contributing/release_process.rst",
         "patchSetId": 1
@@ -53,6 +95,30 @@
       "writtenOn": "2020-08-03T09:13:57Z",
       "side": 1,
       "message": "Any more details about the deadline for final removal since the platform is deprecated?",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 34
+      },
+      "revId": "b3e1b0a7c512ed713aca23231b924b579b3cf56e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "325b33a5_102306d3",
+        "filename": "docs/contributing/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-03T13:24:00Z",
+      "side": 1,
+      "message": "The removal should be soon after the release mentioned in the table below. It should be one of the first patch after the official release tag ideally.",
+      "parentUuid": "1bcb4716_e33a0f2b",
       "range": {
         "startLine": 59,
         "startChar": 3,
