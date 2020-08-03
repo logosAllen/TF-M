@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "938fb793_d64dc626",
+        "filename": "secure_fw/partitions/lib/sprt/sprt_partition_metadata_indicator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-03T07:05:49Z",
+      "side": 1,
+      "message": "I think it\u0027s possible.\nBut, what\u0027s the portability issue you memtioned?",
+      "parentUuid": "9049fd3d_ce2dee2d",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 37
+      },
+      "revId": "a66e5324cb87322dbc69fe0e30eb8f5f022817d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4d756427_c30f785e",
         "filename": "secure_fw/partitions/lib/sprt/sprt_partition_metadata_indicator.h",
         "patchSetId": 1
