@@ -3,14 +3,14 @@
   description = Helper dashboard for tracking progress of incoming reviews for TF-M
   foreach = project:TF-M/trusted-firmware-m is:open -is:draft -is:wip
 
-[section "TF-M: Pending code review >7 days"]
-  query = age:7d project:TF-M/trusted-firmware-m label:Code-Review=need
+[section "TF-M: Need code review  >7 days"]
+  query = label:Code-Review=need AND age:7d
 
-[section "TF-M: Waiting for rework >14 days"]
-  query = age:14d project:TF-M/trusted-firmware-m label:Code-Review=-1
+[section "TF-M: Waiting for rework from contributor >14 days"]
+  query = age:14d AND label:Code-Review<=-1
 
-[section "TF-M: Inactive for >14 days"]
-  query = age:14d project:TF-M/trusted-firmware-m
+[section "TF-M: Need further action from TF-M project >14 days"]
+  query = age:14d AND NOT label:Code-Review<=-1
 
 [section "Pending merge"]
-  query = is:submittable project:TF-M/trusted-firmware-m
+  query = is:submittable OR label:Code-Review=2
