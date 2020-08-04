@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8c629678_6f67a506",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2020-08-04T16:00:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "829f5aa7_fe949add",
+      "range": {
+        "startLine": 7,
+        "startChar": 17,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "c8f9ae472fcee2ce4249d112c68a2b2bff405b37",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7102bdd5_12b579d8",
         "filename": "platform/ext/target/musca_s1/Device/Source/device_definition.c",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-07-23T12:12:49Z",
       "side": 1,
       "message": "Is this necessary? Should not be the SCC only accessible by secure code?",
+      "range": {
+        "startLine": 490,
+        "startChar": 0,
+        "endLine": 494,
+        "endChar": 6
+      },
+      "revId": "c8f9ae472fcee2ce4249d112c68a2b2bff405b37",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f3d5b1f_29216f1f",
+        "filename": "platform/ext/target/musca_s1/Device/Source/device_definition.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2020-08-04T16:00:12Z",
+      "side": 1,
+      "message": "You are right. It is removed in the next patchset.",
+      "parentUuid": "7102bdd5_12b579d8",
       "range": {
         "startLine": 490,
         "startChar": 0,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "deef8ea5_2152da66",
+        "filename": "platform/ext/target/musca_s1/Native_Driver/musca_s1_scc_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2020-08-04T16:00:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cea09ed7_75b03898",
+      "revId": "c8f9ae472fcee2ce4249d112c68a2b2bff405b37",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3416b766_0057197e",
         "filename": "platform/ext/target/musca_s1/services/include/tfm_ioctl_api.h",
         "patchSetId": 1
@@ -85,6 +151,30 @@
       "revId": "c8f9ae472fcee2ce4249d112c68a2b2bff405b37",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c991b1d4_a3687768",
+        "filename": "platform/ext/target/musca_s1/services/include/tfm_ioctl_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2020-08-04T16:00:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3416b766_0057197e",
+      "range": {
+        "startLine": 89,
+        "startChar": 47,
+        "endLine": 93,
+        "endChar": 2
+      },
+      "revId": "c8f9ae472fcee2ce4249d112c68a2b2bff405b37",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
