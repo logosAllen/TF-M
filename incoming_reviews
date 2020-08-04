@@ -1,0 +1,16 @@
+[dashboard]
+  title = TF-M Incoming Reviews
+  description = Helper dashboard for tracking progress of incoming reviews for TF-M
+  foreach = project:TF-M/trusted-firmware-m is:open -is:draft -is:wip
+
+[section "TF-M: Pending code review >7 days"]
+  query = age:7d project:TF-M/trusted-firmware-m label:Code-Review=need
+
+[section "TF-M: Waiting for rework >14 days"]
+  query = age:14d project:TF-M/trusted-firmware-m label:Code-Review=-1
+
+[section "TF-M: Inactive for >14 days"]
+  query = age:14d project:TF-M/trusted-firmware-m
+
+[section "Pending merge"]
+  query = is:submittable project:TF-M/trusted-firmware-m
