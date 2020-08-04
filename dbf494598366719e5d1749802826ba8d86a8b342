@@ -16,6 +16,24 @@
       "revId": "dbf494598366719e5d1749802826ba8d86a8b342",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "228bab6a_2b4e51d7",
+        "filename": "platform/ext/Mps2AN521.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-08-04T05:25:36Z",
+      "side": 1,
+      "message": "These files are templates and not for actual products. AN521 includes those templates since it is unable to implement real provisioning as a development reference board.\n\nIt is required that partner platforms should provide their specific RoT asset access implementation, such as Cypress own implementation https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/platform/ext/psoc64.cmake#n257",
+      "parentUuid": "fb4eb81c_f0e70895",
+      "revId": "dbf494598366719e5d1749802826ba8d86a8b342",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
