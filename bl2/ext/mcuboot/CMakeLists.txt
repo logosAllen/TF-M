@@ -105,6 +105,8 @@ else()
 			"${MCUBOOT_DIR}/bootutil/src/swap_scratch.c"
 			"${MCUBOOT_DIR}/bootutil/src/swap_move.c"
 			"${MCUBOOT_DIR}/bootutil/src/swap_misc.c"
+			"${MCUBOOT_DIR}/bootutil/src/fault_injection_hardening.c"
+			"${MCUBOOT_DIR}/bootutil/src/fault_injection_hardening_delay_rng_mbedtls.c"
 	)
 endif()
 
@@ -214,6 +216,11 @@ if (MCUBOOT_REPO STREQUAL "UPSTREAM")
 	if (MCUBOOT_HW_KEY)
 		target_compile_definitions(${PROJECT_NAME} PRIVATE MCUBOOT_HW_KEY)
 	endif()
+
+	if(DEFINED MCUBOOT_FIH_LEVEL)
+		target_compile_definitions(${PROJECT_NAME} PRIVATE ${MCUBOOT_FIH_LEVEL})
+	endif()
+
 endif()
 
 if(MCUBOOT_SIGNATURE_TYPE STREQUAL "RSA-3072")

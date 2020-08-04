@@ -25,6 +25,8 @@
 #include "bootutil/bootutil_log.h"
 #include "bootutil/image.h"
 #include "bootutil/bootutil.h"
+#include "bootutil/fault_injection_hardening.h"
+#include "bootutil/fault_injection_hardening_delay_rng.h"
 #include "flash_map_backend/flash_map_backend.h"
 #include "boot_record.h"
 #include "security_cnt.h"
@@ -101,7 +103,10 @@ int main(void)
             (uint32_t)&REGION_NAME(Image$$, ARM_LIB_STACK, $$ZI$$Base);
 #endif
     struct boot_rsp rsp;
+#ifdef CRYPTO_HW_ACCELERATOR
     int rc;
+#endif /* CRYPTO_HW_ACCELERATOR */
+    fih_int fih_rc = FIH_FAILURE;
 
 #if defined(__ARM_ARCH_8M_MAIN__) || defined(__ARM_ARCH_8M_BASE__)
     __set_MSPLIM(msp_stack_bottom);
@@ -109,8 +114,7 @@ int main(void)
 
     /* Perform platform specific initialization */
     if (boot_platform_init() != 0) {
-        while (1)
-            ;
+        FIH_PANIC;
     }
 
 #if MCUBOOT_LOG_LEVEL > MCUBOOT_LOG_LEVEL_OFF
@@ -128,29 +132,28 @@ int main(void)
     rc = crypto_hw_accelerator_init();
     if (rc) {
         BOOT_LOG_ERR("Error while initializing cryptographic accelerator.");
-        while (1);
+        FIH_PANIC;
     }
+    fih_delay_init();
 #endif /* CRYPTO_HW_ACCELERATOR */
 
-    rc = boot_nv_security_counter_init();
-    if (rc != 0) {
+    FIH_CALL(boot_nv_security_counter_init, fih_rc);
+    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
         BOOT_LOG_ERR("Error while initializing the security counter");
-        while (1)
-            ;
+        FIH_PANIC;
     }
 
-    rc = boot_go(&rsp);
-    if (rc != 0) {
+    FIH_CALL(boot_go, fih_rc, &rsp);
+    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
         BOOT_LOG_ERR("Unable to find bootable image");
-        while (1)
-            ;
+        FIH_PANIC;
     }
 
 #ifdef CRYPTO_HW_ACCELERATOR
     rc = crypto_hw_accelerator_finish();
     if (rc) {
         BOOT_LOG_ERR("Error while uninitializing cryptographic accelerator.");
-        while (1);
+        FIH_PANIC;
     }
 #endif /* CRYPTO_HW_ACCELERATOR */
 
@@ -163,12 +166,12 @@ int main(void)
     rc = crypto_hw_accelerator_otp_provisioning();
     if (rc) {
         BOOT_LOG_ERR("OTP provisioning FAILED: 0x%X", rc);
-        while (1);
+        FIH_PANIC;
     } else {
         BOOT_LOG_INF("OTP provisioning succeeded. TF-M won't be loaded.");
 
         /* We don't need to boot - the only aim is provisioning. */
-        while (1);
+        FIH_PANIC;
     }
 #endif /* CRYPTO_HW_ACCELERATOR_OTP_PROVISIONING */
 
@@ -178,6 +181,5 @@ int main(void)
     do_boot(&rsp);
 
     BOOT_LOG_ERR("Never should get here");
-    while (1)
-        ;
+    FIH_PANIC;
 }
