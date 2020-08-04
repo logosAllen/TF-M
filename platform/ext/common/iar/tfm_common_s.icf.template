@@ -25,7 +25,6 @@ define memory mem with size = 4G;
 define block ER_TFM_CODE          with fixed order, alignment = 8 {readonly section .intvec, readonly};
 
 define block TFM_UNPRIV_CODE with alignment = 32 {
-       ro object tfm_spm_services.o,
        ro object platform_retarget_dev.o,
        ro object device_definition.o,
        section SFN,
