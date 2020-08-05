@@ -4,7 +4,7 @@
   foreach = project:TF-M/trusted-firmware-m is:open -is:draft -is:wip
 
 [section "TF-M: Need code review  >7 days"]
-  query = label:Code-Review=need AND age:7d
+  query = label:Code-Review=0 AND age:7d
 
 [section "TF-M: Waiting for rework from contributor >14 days"]
   query = age:14d AND label:Code-Review<=-1
@@ -13,4 +13,4 @@
   query = age:14d AND NOT label:Code-Review<=-1
 
 [section "Pending merge"]
-  query = is:submittable OR label:Code-Review=2
+  query = label:Code-Review=2 project:TF-M/trusted-firmware-m
