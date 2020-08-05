@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32c4727c_9d41bf00",
+        "filename": "secure_fw/spm/model_func/include/spm_func.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-05T08:27:15Z",
+      "side": 1,
+      "message": "Why are the includes changed, compared to the original spm_api.h",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 23
+      },
+      "revId": "399767ffda1e36d2a9596ef74e15b396d5c9a00d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c682c831_26161816",
+        "filename": "secure_fw/spm/model_func/include/spm_func.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-05T08:27:15Z",
+      "side": 1,
+      "message": "Move #define-s upper.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 34
+      },
+      "revId": "399767ffda1e36d2a9596ef74e15b396d5c9a00d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf30bcdf_9b9be2b0",
+        "filename": "secure_fw/spm/model_ipc/include/spm_ipc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-05T08:27:15Z",
+      "side": 1,
+      "message": "I believe this is not necessary.\nWhile removing it does cause build error.\nBut it\u0027s because \"tfm_list.h\" does not include \"cmsis_compiler.h\" for __STATIC_INLINE.\nPlease fix.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 21
+      },
+      "revId": "399767ffda1e36d2a9596ef74e15b396d5c9a00d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5871833c_f0a18968",
+        "filename": "secure_fw/spm/model_ipc/include/spm_ipc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-05T08:27:15Z",
+      "side": 1,
+      "message": "What\u0027s this header for, I can build without it.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 24
+      },
+      "revId": "399767ffda1e36d2a9596ef74e15b396d5c9a00d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a29e8e1_547b5159",
+        "filename": "secure_fw/spm/model_ipc/include/spm_ipc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-05T08:27:15Z",
+      "side": 1,
+      "message": "Please move these uppper, before enum spm_err_t.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 34
+      },
+      "revId": "399767ffda1e36d2a9596ef74e15b396d5c9a00d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98b66ce9_cdb75915",
+        "filename": "secure_fw/spm/model_ipc/include/spm_ipc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-05T08:27:15Z",
+      "side": 1,
+      "message": "Why is the position (position in the file) of this chagned?",
+      "range": {
+        "startLine": 87,
+        "startChar": 7,
+        "endLine": 87,
+        "endChar": 25
+      },
+      "revId": "399767ffda1e36d2a9596ef74e15b396d5c9a00d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11937e10_76d7daaf",
+        "filename": "secure_fw/spm/model_ipc/include/spm_ipc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-05T08:27:15Z",
+      "side": 1,
+      "message": "Why are the positions of these prototypes changed?",
+      "range": {
+        "startLine": 608,
+        "startChar": 15,
+        "endLine": 608,
+        "endChar": 30
+      },
+      "revId": "399767ffda1e36d2a9596ef74e15b396d5c9a00d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
