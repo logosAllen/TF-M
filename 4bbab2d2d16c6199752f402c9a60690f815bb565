@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "49ec92b6_4abfe22f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-05T10:07:06Z",
+      "side": 1,
+      "message": "Is it intended to be as a draft?",
+      "range": {
+        "startLine": 9,
+        "startChar": 12,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "4bbab2d2d16c6199752f402c9a60690f815bb565",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3612efba_71708282",
+        "filename": "docs/design_documents/tfm_log_system_design_document.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-05T10:07:06Z",
+      "side": 1,
+      "message": "Per our offline discussion offline, please remove the contents before line 29\nAnd start this section saying something like(please refine the wording yourself, these are just examples):\nThe current log system in TF-M is shared between SPM and Secure Partitions. With TF-M keeping involving, the requirements of log system has changed:\n - SPM and SP need different log levels .....\n - SPM only needs simple format such as ... while SP needs more...\n - Distinctions on log output between SPM and SP is required\n\nA new log system is required. It should separate the SPM and SP implementations to meet their different requirements.",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 29
+      },
+      "revId": "4bbab2d2d16c6199752f402c9a60690f815bb565",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "25ec3249_eecd6282",
         "filename": "docs/design_documents/tfm_log_system_design_document.rst",
         "patchSetId": 5
@@ -143,6 +189,29 @@
     },
     {
       "key": {
+        "uuid": "7d58c96b_32c358c9",
+        "filename": "docs/design_documents/tfm_log_system_design_document.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-05T10:07:06Z",
+      "side": 1,
+      "message": "Remove this one as is duplicated in the following requirements.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 52
+      },
+      "revId": "4bbab2d2d16c6199752f402c9a60690f815bb565",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e9751be2_97b3f7c0",
         "filename": "docs/design_documents/tfm_log_system_design_document.rst",
         "patchSetId": 5
@@ -187,6 +256,52 @@
       "revId": "4bbab2d2d16c6199752f402c9a60690f815bb565",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7dc4adc_ba062a5b",
+        "filename": "docs/design_documents/tfm_log_system_design_document.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-05T10:07:06Z",
+      "side": 1,
+      "message": "what configurations?\nDo you mean implementations?",
+      "range": {
+        "startLine": 48,
+        "startChar": 30,
+        "endLine": 48,
+        "endChar": 44
+      },
+      "revId": "4bbab2d2d16c6199752f402c9a60690f815bb565",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a200f693_16cd8552",
+        "filename": "docs/design_documents/tfm_log_system_design_document.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-05T10:07:06Z",
+      "side": 1,
+      "message": "Platforms provide",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 25
+      },
+      "revId": "4bbab2d2d16c6199752f402c9a60690f815bb565",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     },
     {
       "key": {
@@ -237,6 +352,53 @@
     },
     {
       "key": {
+        "uuid": "f6fa8023_9401a1ca",
+        "filename": "docs/design_documents/tfm_log_system_design_document.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-05T10:07:06Z",
+      "side": 1,
+      "message": "I\u0027d suggest move the explanations above. Basically(again, please re-word by yourself):\nThree log levels are defined:\n - TFM_SPM_LOG_LEVEL_SILENCE: xxx\n - xxx:xx\nDoes not have to used c code block.\nThen a macro TFM_SPM_LOG_LEVEL is defined as an indicator. It should be defined as one of the log levels.",
+      "parentUuid": "a2ed7409_a9b796b7",
+      "range": {
+        "startLine": 64,
+        "startChar": 59,
+        "endLine": 68,
+        "endChar": 10
+      },
+      "revId": "4bbab2d2d16c6199752f402c9a60690f815bb565",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce8a1f2c_b60fd2e6",
+        "filename": "docs/design_documents/tfm_log_system_design_document.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-05T10:07:06Z",
+      "side": 1,
+      "message": "This line could be omitted.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 20
+      },
+      "revId": "4bbab2d2d16c6199752f402c9a60690f815bb565",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e7bfb3e1_f169ebd5",
         "filename": "docs/design_documents/tfm_log_system_design_document.rst",
         "patchSetId": 5
@@ -284,6 +446,52 @@
     },
     {
       "key": {
+        "uuid": "17a839c8_b5f3afe5",
+        "filename": "docs/design_documents/tfm_log_system_design_document.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-05T10:07:06Z",
+      "side": 1,
+      "message": "What would be the output like?\n\"msg val\"?\nPlease explain more on \"val\".",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 29
+      },
+      "revId": "4bbab2d2d16c6199752f402c9a60690f815bb565",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f4c1cad_2e505952",
+        "filename": "docs/design_documents/tfm_log_system_design_document.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-05T10:07:06Z",
+      "side": 1,
+      "message": "Move the descriptions after the prototypes and add descriptions on the relationship with the log levels. For example, if log level is TFM_SPM_LOG_LEVEL_RELEASE then xxx would be printed xx wouldn\u0027t be.\nCould use a table.",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 42
+      },
+      "revId": "4bbab2d2d16c6199752f402c9a60690f815bb565",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "20339619_b4045e0b",
         "filename": "docs/design_documents/tfm_log_system_design_document.rst",
         "patchSetId": 5
@@ -328,6 +536,98 @@
       "revId": "4bbab2d2d16c6199752f402c9a60690f815bb565",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "afe0397a_f482f2a8",
+        "filename": "docs/design_documents/tfm_log_system_design_document.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-05T10:07:06Z",
+      "side": 1,
+      "message": "Is this the \"wrapper function\" memtioned above?",
+      "range": {
+        "startLine": 90,
+        "startChar": 2,
+        "endLine": 90,
+        "endChar": 18
+      },
+      "revId": "4bbab2d2d16c6199752f402c9a60690f815bb565",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f746da22_db140a1f",
+        "filename": "docs/design_documents/tfm_log_system_design_document.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-05T10:07:06Z",
+      "side": 1,
+      "message": "Code needs to be surrounded by ````",
+      "range": {
+        "startLine": 91,
+        "startChar": 8,
+        "endLine": 91,
+        "endChar": 30
+      },
+      "revId": "4bbab2d2d16c6199752f402c9a60690f815bb565",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f231cdd_bb18104b",
+        "filename": "docs/design_documents/tfm_log_system_design_document.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-05T10:07:06Z",
+      "side": 1,
+      "message": "Is this only for the SPMLOG_xxxMSGVAL?",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 16
+      },
+      "revId": "4bbab2d2d16c6199752f402c9a60690f815bb565",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7908a0df_b867ba60",
+        "filename": "docs/design_documents/tfm_log_system_design_document.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-05T10:07:06Z",
+      "side": 1,
+      "message": "Had a discussion with Edison before, the params should align with the sp log:\nconst unsigned char *str, uint32_t len",
+      "range": {
+        "startLine": 111,
+        "startChar": 33,
+        "endLine": 111,
+        "endChar": 51
+      },
+      "revId": "4bbab2d2d16c6199752f402c9a60690f815bb565",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     },
     {
       "key": {
