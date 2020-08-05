@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d6a30bf1_d98f0ce6",
+        "filename": "secure_fw/spm/model_func/include/spm_func.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-08-05T10:37:24Z",
+      "side": 1,
+      "message": "tfm_state_context_t is defined in \"tfm_arch.h\", psa_invec and psa_outvec are defined in \"client.h\", uint32_t need \u003cstdint.h\u003e",
+      "parentUuid": "32c4727c_9d41bf00",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 23
+      },
+      "revId": "399767ffda1e36d2a9596ef74e15b396d5c9a00d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c682c831_26161816",
         "filename": "secure_fw/spm/model_func/include/spm_func.h",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "73012970_52167402",
+        "filename": "secure_fw/spm/model_func/include/spm_func.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-08-05T10:37:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c682c831_26161816",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 34
+      },
+      "revId": "399767ffda1e36d2a9596ef74e15b396d5c9a00d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf30bcdf_9b9be2b0",
         "filename": "secure_fw/spm/model_ipc/include/spm_ipc.h",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2020-08-05T08:27:15Z",
       "side": 1,
       "message": "I believe this is not necessary.\nWhile removing it does cause build error.\nBut it\u0027s because \"tfm_list.h\" does not include \"cmsis_compiler.h\" for __STATIC_INLINE.\nPlease fix.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 21
+      },
+      "revId": "399767ffda1e36d2a9596ef74e15b396d5c9a00d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7783d08f_a2af88af",
+        "filename": "secure_fw/spm/model_ipc/include/spm_ipc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-08-05T10:37:24Z",
+      "side": 1,
+      "message": "struct tfm_state_context_t also needs \"tfm_arch.h\"\nwill add \"cmsis_compiler.h\" to \"tfm_list.h\"",
+      "parentUuid": "cf30bcdf_9b9be2b0",
       "range": {
         "startLine": 12,
         "startChar": 0,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "f099a79b_32a935ad",
+        "filename": "secure_fw/spm/model_ipc/include/spm_ipc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-08-05T10:37:24Z",
+      "side": 1,
+      "message": "psa_signal_t is defined in it.\nSince \"tfm_secure_api.h\" already includes the file \"psa/service.h\", thus no build error occurs.",
+      "parentUuid": "5871833c_f0a18968",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 24
+      },
+      "revId": "399767ffda1e36d2a9596ef74e15b396d5c9a00d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0a29e8e1_547b5159",
         "filename": "secure_fw/spm/model_ipc/include/spm_ipc.h",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "399767ffda1e36d2a9596ef74e15b396d5c9a00d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfc83cf1_593e74a6",
+        "filename": "secure_fw/spm/model_ipc/include/spm_ipc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-08-05T10:37:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0a29e8e1_547b5159",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 34
+      },
+      "revId": "399767ffda1e36d2a9596ef74e15b396d5c9a00d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "3c248293_c18f3315",
+        "filename": "secure_fw/spm/model_ipc/include/spm_ipc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-08-05T10:37:24Z",
+      "side": 1,
+      "message": "It needs struct definition \"struct tfm_spm_service_t\", which is just above it.",
+      "parentUuid": "98b66ce9_cdb75915",
+      "range": {
+        "startLine": 87,
+        "startChar": 7,
+        "endLine": 87,
+        "endChar": 25
+      },
+      "revId": "399767ffda1e36d2a9596ef74e15b396d5c9a00d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "11937e10_76d7daaf",
         "filename": "secure_fw/spm/model_ipc/include/spm_ipc.h",
         "patchSetId": 2
@@ -151,6 +295,30 @@
       "writtenOn": "2020-08-05T08:27:15Z",
       "side": 1,
       "message": "Why are the positions of these prototypes changed?",
+      "range": {
+        "startLine": 608,
+        "startChar": 15,
+        "endLine": 608,
+        "endChar": 30
+      },
+      "revId": "399767ffda1e36d2a9596ef74e15b396d5c9a00d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59a23bd6_2444a710",
+        "filename": "secure_fw/spm/model_ipc/include/spm_ipc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-08-05T10:37:24Z",
+      "side": 1,
+      "message": "Did not think much. just putting them to the end.",
+      "parentUuid": "11937e10_76d7daaf",
       "range": {
         "startLine": 608,
         "startChar": 15,
