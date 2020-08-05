@@ -253,6 +253,30 @@
     },
     {
       "key": {
+        "uuid": "01976422_2cb8b999",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_libsprt.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-05T07:15:05Z",
+      "side": 1,
+      "message": "Once for each partition or once for the whole boot up?",
+      "parentUuid": "de406ae0_e46a9c4a",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 14
+      },
+      "revId": "5e46578b20181aabc83984a8fbdf4ab948a63b13",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3431354f_77c40a5b",
         "filename": "secure_fw/spm/model_ipc/tfm_multi_core_mem_check.c",
         "patchSetId": 6
