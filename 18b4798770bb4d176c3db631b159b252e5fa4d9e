@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "492a824d_5db0740a",
+        "filename": "docs/getting_started/tfm_secure_boot.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-08-05T13:00:08Z",
+      "side": 1,
+      "message": "\".. upgrade process (while moving the images between the slots).\" ?",
+      "range": {
+        "startLine": 425,
+        "startChar": 62,
+        "endLine": 425,
+        "endChar": 77
+      },
+      "revId": "18b4798770bb4d176c3db631b159b252e5fa4d9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3694df0_e2fc744c",
+        "filename": "docs/getting_started/tfm_secure_boot.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-08-05T13:00:08Z",
+      "side": 1,
+      "message": "This is a bit ambiguous to me. Please make it clear that MCUBoot is the one that must include the encrypted image support and\nit must be built with\u0027MCUBOOT_ENCRYPTED_RSA\u0027 as you said.",
+      "range": {
+        "startLine": 426,
+        "startChar": 67,
+        "endLine": 427,
+        "endChar": 51
+      },
+      "revId": "18b4798770bb4d176c3db631b159b252e5fa4d9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c73afba0_d111f4b6",
+        "filename": "docs/getting_started/tfm_secure_boot.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-08-05T13:00:08Z",
+      "side": 1,
+      "message": "Please describe the process in case of \u0027SWAP\u0027 mode as well.",
+      "range": {
+        "startLine": 431,
+        "startChar": 24,
+        "endLine": 431,
+        "endChar": 25
+      },
+      "revId": "18b4798770bb4d176c3db631b159b252e5fa4d9e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
