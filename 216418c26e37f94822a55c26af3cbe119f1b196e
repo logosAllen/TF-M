@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65d95240_ef7d241c",
+        "filename": "secure_fw/spm/cmsis_psa/include/spm_ipc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-08-06T12:08:12Z",
+      "side": 1,
+      "message": "align",
+      "range": {
+        "startLine": 127,
+        "startChar": 35,
+        "endLine": 127,
+        "endChar": 38
+      },
+      "revId": "216418c26e37f94822a55c26af3cbe119f1b196e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b1a1293_26509c8e",
+        "filename": "secure_fw/spm/cmsis_psa/include/spm_ipc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-08-06T12:08:12Z",
+      "side": 1,
+      "message": "the parameter could be in two lines:\nvoid tfm_spm_validate_caller(struct partition_t *p_cur_sp, uint32_t *p_ctx, \n                             uint32_t exc_return, bool ns_caller)\nplease help to check",
+      "range": {
+        "startLine": 654,
+        "startChar": 29,
+        "endLine": 656,
+        "endChar": 44
+      },
+      "revId": "216418c26e37f94822a55c26af3cbe119f1b196e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceb32346_1b1d6481",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-08-06T12:08:12Z",
+      "side": 1,
+      "message": "check whether could be put in one line",
+      "range": {
+        "startLine": 408,
+        "startChar": 0,
+        "endLine": 409,
+        "endChar": 53
+      },
+      "revId": "216418c26e37f94822a55c26af3cbe119f1b196e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63e64826_cfa170c8",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-08-06T12:08:12Z",
+      "side": 1,
+      "message": "align or check whether could in one line.",
+      "range": {
+        "startLine": 428,
+        "startChar": 36,
+        "endLine": 428,
+        "endChar": 39
+      },
+      "revId": "216418c26e37f94822a55c26af3cbe119f1b196e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83d57827_9280905c",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1633,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-08-06T12:08:12Z",
+      "side": 1,
+      "message": "see comment before",
+      "range": {
+        "startLine": 1631,
+        "startChar": 29,
+        "endLine": 1633,
+        "endChar": 44
+      },
+      "revId": "216418c26e37f94822a55c26af3cbe119f1b196e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
