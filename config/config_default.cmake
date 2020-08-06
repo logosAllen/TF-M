@@ -87,6 +87,7 @@ set(TFM_PARTITION_AUDIT_LOG             ON          CACHE BOOL      "Enable Audi
 
 set(MBEDCRYPTO_PATH                     "DOWNLOAD"  CACHE PATH      "Path to mbed-crypto (or DOWNLOAD to fetch automatically")
 set(MBEDCRYPTO_VERSION                  "3.0.1"     CACHE STRING    "The version of mbed-crypto to use")
+set(MBEDCRYPTO_DEBUG_BUILD_TYPE         "relwithdebinfo" CACHE STRING "When CMAKE_BUILD_TYPE is DEBUG, mbedcrypto will instead be build with this build type. If builds overflow on DEBUG mode, set this to MINSIZEREL (you will lose mbedcrypto debug symbols)")
 
 set(CMSIS_5_PATH                        "DOWNLOAD"  CACHE PATH      "Path to CMSIS_5 (or DOWNLOAD to fetch automatically")
 
