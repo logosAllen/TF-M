@@ -23,24 +23,8 @@ tfm_platform_hal_pin_service(const psa_invec  *in_vec,  uint32_t num_invec,
      return TFM_PLAT_ERR_SYSTEM_ERR;
 }
 
-__WEAK enum tfm_plat_err_t tfm_spm_hal_post_init_platform(void)
-{
-     return TFM_PLAT_ERR_SUCCESS;
-}
 
-enum tfm_plat_err_t tfm_spm_hal_post_init(void)
-{
-    if (tfm_spm_hal_post_init_platform() != TFM_PLAT_ERR_SUCCESS) {
-        return TFM_PLAT_ERR_SYSTEM_ERR;
-    }
-
-    __enable_irq();
-    stdio_init();
-
-    return TFM_PLAT_ERR_SUCCESS;
-}
-
-__WEAK void tfm_spm_hal_system_reset(void)
+void tfm_spm_hal_system_reset(void)
 {
     NVIC_SystemReset();
 }
