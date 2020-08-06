@@ -105,7 +105,7 @@ set(mbedx509_target mbedx509_crypto_service)
 # is selected mbedcrypto will build under `relwithdebinfo` which preserved debug
 # symbols whild optimizing space.
 if(${CMAKE_BUILD_TYPE} STREQUAL DEBUG OR ${CMAKE_BUILD_TYPE} STREQUAL Debug OR ${CMAKE_BUILD_TYPE} STREQUAL debug)
-    set(CMAKE_BUILD_TYPE RELWITHDEBINFO)
+    set(CMAKE_BUILD_TYPE ${MBEDCRYPTO_DEBUG_BUILD_TYPE})
     add_subdirectory(${MBEDCRYPTO_PATH} ${CMAKE_CURRENT_BINARY_DIR}/mbedcrypto)
     set(CMAKE_BUILD_TYPE "Debug" CACHE STRING "Build type: [Debug, Release, RelWithDebInfo, MinSizeRel]" FORCE)
 else()
