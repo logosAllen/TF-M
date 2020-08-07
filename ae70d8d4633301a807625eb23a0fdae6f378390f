@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "688f1afa_7fa8300c",
+        "filename": "secure_fw/spm/cmsis_psa/include/spm_ipc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-07T06:33:28Z",
+      "side": 1,
+      "message": "Missing thread, event, msg_list.\nIntentionally? Why?",
+      "revId": "ae70d8d4633301a807625eb23a0fdae6f378390f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
