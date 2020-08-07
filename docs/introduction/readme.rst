@@ -156,6 +156,16 @@ Platforms supported
         - `PSoc64.
           <https://www.cypress.com/documentation/product-brochures/cypress-psoc-64-secure-microcontrollers>`_
 
+    - Cortex-M Secure Enclave system:
+
+        - :doc:`Musca-B1 Secure Enclave. </platform/ext/target/musca_b1_secure_enclave/readme>`
+
+.. Note::
+
+   In a Dual Core system the whole secure context is placed on a separate
+   subsystem, while a Secure Enclave only implements the PSA Root of Trust
+   security domain.
+
 The document :doc:`Platform Deprecation and Removal </docs/contributing/platform_deprecation>`
 lists the deprecated platforms planned to be removed from upstream.
 
