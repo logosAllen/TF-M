@@ -248,6 +248,8 @@ line arguments:
             ``-DTARGET_PLATFORM=MUSCA_A``
           - Musca-B1 test chip board (Cortex-M33 SSE-200 subsystem)
             ``-DTARGET_PLATFORM=MUSCA_B1``
+          - Musca-B1 test chip board's Secure Enclave (Cortex-M0+ subsystem)
+            ``-DTARGET_PLATFORM=MUSCA_B1_SECURE_ENCLAVE``
           - Musca-S1 test chip board (Cortex-M33 SSE-200 subsystem)
             ``-DTARGET_PLATFORM=MUSCA_S1``
           - Cortex-M33 SSE-200 subsystem for MPS3 (AN524)
