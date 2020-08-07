@@ -584,3 +584,17 @@ if (TARGET ${PROJECT_NAME}_1)
 endif()
 
 embedded_project_end(${PROJECT_OBJ_LIB})
+
+if (DEFINED SECURE_ONLY AND SECURE_ONLY)
+	#Include BL2 bootloader related functions
+	set(MCUBOOT_DIR "${TFM_ROOT_DIR}/bl2/ext/mcuboot")
+	include("${MCUBOOT_DIR}/MCUBoot.cmake")
+
+	if (BL2)
+		mcuboot_create_boot_payload(S_BIN    tfm_s
+									NS_BIN   dummy1
+									FULL_BIN dummy2
+									SIGN_BIN dummy3
+									POSTFIX  ${_MY_PARAMS_POSTFIX})
+	endif()
+endif()

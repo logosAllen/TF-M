@@ -11,9 +11,13 @@ list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
 include("Common/BuildSys")
 
 add_subdirectory(secure_fw)
-add_subdirectory(../tf-m-tests/app ${CMAKE_CURRENT_BINARY_DIR}/app)
+
 if (BL2)
-    add_subdirectory(bl2/ext/mcuboot)
+	add_subdirectory(bl2/ext/mcuboot)
+endif()
+
+if (NOT DEFINED SECURE_ONLY)
+	add_subdirectory(../tf-m-tests/app ${CMAKE_CURRENT_BINARY_DIR}/app)
 endif()
 
 #Define a top-level generic tfm project

@@ -161,13 +161,36 @@ if (MCUBOOT_IMAGE_NUMBER GREATER 1)
 							TARGET_PREFIX ${_MY_PARAMS_S_BIN}
 							DEFINES "MCUBOOT_IMAGE_NUMBER=${MCUBOOT_IMAGE_NUMBER}")
 
+if ( NOT (DEFINED SECURE_ONLY AND SECURE_ONLY) )
 	#Preprocess the _ns.c file that contains the non-secure image related macros
 	compiler_preprocess_file(SRC ${FILE_TO_PREPROCESS}_ns.c
 							DST ${PREPROCESSED_FILE}_ns.c
 							BEFORE_TARGET ${_MY_PARAMS_NS_BIN}
 							TARGET_PREFIX ${_MY_PARAMS_NS_BIN}
 							DEFINES "MCUBOOT_IMAGE_NUMBER=${MCUBOOT_IMAGE_NUMBER}")
+endif()
 
+if (DEFINED SECURE_ONLY AND SECURE_ONLY)
+	add_custom_command(TARGET ${_MY_PARAMS_S_BIN}
+							POST_BUILD
+
+							#Sign secure binary image with default public key in mcuboot folder
+							COMMAND ${PYTHON_EXECUTABLE} ${MCUBOOT_DIR}/scripts/wrapper/wrapper.py
+							ARGS -k ${KEY_FILE_S}
+								 ${ADD_ENCRYPTION}
+								 --public-key-format ${PUBLIC_KEY_FORMAT}
+								 --align 1
+								 ${OVERWRITE}
+								 -v ${IMAGE_VERSION_S}
+								 ${ADD_NS_IMAGE_MIN_VER}
+								 ${ADD_SECURITY_COUNTER_S}
+								 -l ${PREPROCESSED_FILE}_s.c
+								 --pad
+								 --pad-header
+								 -H 0x400
+								 $<TARGET_FILE_DIR:${_MY_PARAMS_S_BIN}>/${_MY_PARAMS_S_BIN}.bin
+								 ${CMAKE_BINARY_DIR}/${_MY_PARAMS_S_BIN}_signed.bin)
+else() # (DEFINED SECURE_ONLY AND SECURE_ONLY)
 	add_custom_command(TARGET ${_MY_PARAMS_NS_BIN}
 						POST_BUILD
 
@@ -211,6 +234,7 @@ if (MCUBOOT_IMAGE_NUMBER GREATER 1)
 							 -s ${CMAKE_BINARY_DIR}/${_MY_PARAMS_S_BIN}_signed.bin
 							 -n ${CMAKE_BINARY_DIR}/${_MY_PARAMS_NS_BIN}_signed.bin
 							 -o ${CMAKE_BINARY_DIR}/${_MY_PARAMS_SIGN_BIN}.bin)
+endif()
 
 else() # MCUBOOT_IMAGE_NUMBER = 1
 	if (SECURITY_COUNTER)
@@ -288,6 +312,7 @@ else() # MCUBOOT_IMAGE_NUMBER = 1
 
 endif()
 
+if ( NOT (DEFINED SECURE_ONLY AND SECURE_ONLY) )
 	#Collect executables to common location: build/install/outputs/
 	set(TFM_SIGN_NAME tfm_s_ns_signed)
 
@@ -303,15 +328,22 @@ endif()
 	install(FILES  ${CMAKE_BINARY_DIR}/${_MY_PARAMS_SIGN_BIN}.bin
 			RENAME ${TFM_SIGN_NAME}${_MY_PARAMS_POSTFIX}.bin
 			DESTINATION outputs/fvp/)
+endif()
 
 if (MCUBOOT_IMAGE_NUMBER GREATER 1)
+if ( NOT (DEFINED SECURE_ONLY AND SECURE_ONLY) )
 	install(FILES ${CMAKE_BINARY_DIR}/${_MY_PARAMS_S_BIN}_signed.bin
 			${CMAKE_BINARY_DIR}/${_MY_PARAMS_NS_BIN}_signed.bin
 			DESTINATION outputs/${TARGET_PLATFORM}/)
 	install(FILES ${CMAKE_BINARY_DIR}/${_MY_PARAMS_S_BIN}_signed.bin
 			${CMAKE_BINARY_DIR}/${_MY_PARAMS_NS_BIN}_signed.bin
 			DESTINATION outputs/fvp/)
-
+else()
+	install(FILES ${CMAKE_BINARY_DIR}/${_MY_PARAMS_S_BIN}_signed.bin
+			DESTINATION outputs/${TARGET_PLATFORM}/)
+	install(FILES ${CMAKE_BINARY_DIR}/${_MY_PARAMS_S_BIN}_signed.bin
+			DESTINATION outputs/fvp/)
+endif()
 else() # MCUBOOT_IMAGE_NUMBER = 1
 	set(TFM_FULL_NAME tfm_s_ns_concatenated)
 
