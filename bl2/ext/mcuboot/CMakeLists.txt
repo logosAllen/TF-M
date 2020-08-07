@@ -94,6 +94,7 @@ if(NS)
 endif()
 
 add_custom_target(tfm_s_signed_bin
+    ALL
     SOURCES tfm_s_signed.bin
 )
 add_custom_command(OUTPUT tfm_s_signed.bin
@@ -171,7 +172,6 @@ endif()
 
 if(NS)
     add_custom_target(tfm_s_ns_signed_bin
-        ALL
         SOURCES tfm_s_ns_signed.bin
     )
     if (MCUBOOT_IMAGE_NUMBER GREATER 1)
