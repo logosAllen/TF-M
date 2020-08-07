@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9000fb7_7a1daf98",
+        "filename": "docs/getting_started/tfm_build_instruction.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-08-07T09:56:02Z",
+      "side": 1,
+      "message": "compiler option with newbuild needs to be update as for doc generation . \n-DTFM_PLATFORM\u003dmps2/an521\n-DCMAKE_TOOLCHAIN_FILE\u003d../toolchain_ARMCLANG.cmake seems to work\n...",
+      "range": {
+        "startLine": 143,
+        "startChar": 150,
+        "endLine": 143,
+        "endChar": 159
+      },
+      "revId": "0200706e217e5efc024c917e1206cfb0d929bc13",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
