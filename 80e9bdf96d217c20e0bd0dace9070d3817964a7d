@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bc48089_85efaa83",
+        "filename": "bl2/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-07T20:02:56Z",
+      "side": 1,
+      "message": "The code looks like it only checks for M0+",
+      "range": {
+        "startLine": 85,
+        "startChar": 45,
+        "endLine": 85,
+        "endChar": 54
+      },
+      "revId": "80e9bdf96d217c20e0bd0dace9070d3817964a7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c2ed888_41d5568f",
+        "filename": "platform/ext/target/cypress/psoc64/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-07T20:02:56Z",
+      "side": 1,
+      "message": "I\u0027m intrigued by the asymmetry here. Above, there\u0027s no \"if secure\" or equivalent, you just add the sources for tfm_s, but here we only conditionally add sources for tfm_ns...",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 6
+      },
+      "revId": "80e9bdf96d217c20e0bd0dace9070d3817964a7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d97ec7d_f5421518",
+        "filename": "platform/ext/target/cypress/psoc64/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-07T20:02:56Z",
+      "side": 1,
+      "message": "I see that this list of \"cy*\" source files is shorter than the one above, whereas in the old cmake file, all were added to ALL_SRC_C. Curious about the rationale behind that change...",
+      "range": {
+        "startLine": 128,
+        "startChar": 12,
+        "endLine": 137,
+        "endChar": 64
+      },
+      "revId": "80e9bdf96d217c20e0bd0dace9070d3817964a7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c1f3265_718cab0b",
+        "filename": "platform/ext/target/cypress/psoc64/preload.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-07T20:02:56Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 10,
+        "startChar": 17,
+        "endLine": 10,
+        "endChar": 24
+      },
+      "revId": "80e9bdf96d217c20e0bd0dace9070d3817964a7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c346027_d5b2fced",
+        "filename": "platform/ext/target/cypress/psoc64/preload.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-07T20:02:56Z",
+      "side": 1,
+      "message": "Probably useful to add a comment here that this is the specific board that is targeted.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "80e9bdf96d217c20e0bd0dace9070d3817964a7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a290b85f_43e248d7",
+        "filename": "platform/ext/target/cypress/psoc64/preload_ns.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-07T20:02:56Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 10,
+        "startChar": 17,
+        "endLine": 10,
+        "endChar": 24
+      },
+      "revId": "80e9bdf96d217c20e0bd0dace9070d3817964a7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45845597_b8923523",
+        "filename": "platform/ext/target/cypress/psoc64/preload_ns.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-07T20:02:56Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "80e9bdf96d217c20e0bd0dace9070d3817964a7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
