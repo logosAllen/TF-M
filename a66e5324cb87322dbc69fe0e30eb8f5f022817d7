@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "21f5b0e1_0e2dab6b",
+        "filename": "secure_fw/partitions/lib/sprt/sprt_partition_metadata_indicator.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-08-10T02:40:30Z",
+      "side": 1,
+      "message": "Another thing is that, some function would generate data sections (happened in IAR before), these data sections would be treat as \u0027data\u0027 and we dont have a chance to put them into dedicated section, then cause some fault when runtime.",
+      "parentUuid": "872eacdd_08dda592",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 37
+      },
+      "revId": "a66e5324cb87322dbc69fe0e30eb8f5f022817d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4d756427_c30f785e",
         "filename": "secure_fw/partitions/lib/sprt/sprt_partition_metadata_indicator.h",
         "patchSetId": 1
