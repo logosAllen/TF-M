@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "141fd5c1_2b26ecb3",
+        "filename": "interface/src/tfm_ns_mailbox.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-10T16:29:03Z",
+      "side": 1,
+      "message": "Is it safe to remove the lock here? This is a read-modify-write. Isn\u0027t it possible for an interrupt to come in after the read, and trigger a reschedule in the NS OS, which could then cause another task to enter this code and update this variable before the write from this task happens?",
+      "range": {
+        "startLine": 144,
+        "startChar": 4,
+        "endLine": 144,
+        "endChar": 22
+      },
+      "revId": "ec5b62a190a1062b910e73c0fce09216cea9d034",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92f58318_e82485f1",
+        "filename": "interface/src/tfm_ns_mailbox.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-10T16:29:03Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 159,
+        "startChar": 4,
+        "endLine": 159,
+        "endChar": 67
+      },
+      "revId": "ec5b62a190a1062b910e73c0fce09216cea9d034",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
