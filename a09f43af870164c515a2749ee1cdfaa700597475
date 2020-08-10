@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9c772f54_34e2f1cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-08-10T07:19:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b83b78f7_7adfad13",
+      "range": {
+        "startLine": 7,
+        "startChar": 30,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "a09f43af870164c515a2749ee1cdfaa700597475",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ad7fc8f_ab565595",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-08-07T19:39:34Z",
       "side": 1,
       "message": "Would be nice to have some words here (and maybe even comments in the code) explaining why the locks are unnecessary.",
+      "range": {
+        "startLine": 9,
+        "startChar": 7,
+        "endLine": 9,
+        "endChar": 24
+      },
+      "revId": "a09f43af870164c515a2749ee1cdfaa700597475",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec931f54_e2f413a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-08-10T07:19:40Z",
+      "side": 1,
+      "message": "Thx. Will add some justifications.",
+      "parentUuid": "1ad7fc8f_ab565595",
       "range": {
         "startLine": 9,
         "startChar": 7,
