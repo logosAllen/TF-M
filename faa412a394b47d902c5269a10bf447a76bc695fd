@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4af90d2b_32bd7c8a",
+        "filename": "docs/getting_started/tfm_secure_boot.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-08-10T09:58:17Z",
+      "side": 1,
+      "message": "If there any reason not to use the \u0027.. Note::\u0027 markup? If not, than it should be used to align more with other parts of the documentation.",
+      "range": {
+        "startLine": 425,
+        "startChar": 4,
+        "endLine": 425,
+        "endChar": 23
+      },
+      "revId": "faa412a394b47d902c5269a10bf447a76bc695fd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "271fb9b0_efa7dbff",
+        "filename": "docs/getting_started/tfm_secure_boot.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-08-10T09:58:17Z",
+      "side": 1,
+      "message": "\u0027This can be done\u0027",
+      "range": {
+        "startLine": 429,
+        "startChar": 36,
+        "endLine": 429,
+        "endChar": 51
+      },
+      "revId": "faa412a394b47d902c5269a10bf447a76bc695fd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1301e06e_8344426b",
+        "filename": "docs/getting_started/tfm_secure_boot.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-08-10T09:58:17Z",
+      "side": 1,
+      "message": "This is a very convoluted statement. Would it worth rephrasing it?\n\nSomething like:\n\"This means that boards that doesn\u0027t already have an image on them with MCUBoot that has been compiled with ``MCUBOOT_ENCRYPT_RSA`` enabled need special treatment. In order to load an encrypted image to such boards, an upgrade needs to be executed.\"",
+      "range": {
+        "startLine": 426,
+        "startChar": 55,
+        "endLine": 429,
+        "endChar": 35
+      },
+      "revId": "faa412a394b47d902c5269a10bf447a76bc695fd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b816f12_4f1af57b",
+        "filename": "docs/getting_started/tfm_secure_boot.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-08-10T09:58:17Z",
+      "side": 1,
+      "message": "an image is needed",
+      "range": {
+        "startLine": 432,
+        "startChar": 25,
+        "endLine": 432,
+        "endChar": 42
+      },
+      "revId": "faa412a394b47d902c5269a10bf447a76bc695fd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
