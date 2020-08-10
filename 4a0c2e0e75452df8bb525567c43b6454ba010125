@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a87c86d_0c15ea94",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-08-10T03:44:30Z",
+      "side": 1,
+      "message": "\"MinSizeRel\" sounds a little aggressive. \"Release\" can be more balanced as a default build type I guess.",
+      "range": {
+        "startLine": 19,
+        "startChar": 22,
+        "endLine": 19,
+        "endChar": 32
+      },
+      "revId": "4a0c2e0e75452df8bb525567c43b6454ba010125",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02add25b_846ab664",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-08-10T03:44:30Z",
+      "side": 1,
+      "message": "TF-M Profile Medium was just merged.\nI guess Profile Medium should be added as well. ;)",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 15
+      },
+      "revId": "4a0c2e0e75452df8bb525567c43b6454ba010125",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2cd4059_af2b848e",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-08-10T03:44:30Z",
+      "side": 1,
+      "message": "Please remove the specific owner name.\nTODO: Add the descriptions",
+      "range": {
+        "startLine": 60,
+        "startChar": 74,
+        "endLine": 60,
+        "endChar": 83
+      },
+      "revId": "4a0c2e0e75452df8bb525567c43b6454ba010125",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d6accc5_82d46bee",
+        "filename": "config/profile/small.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-08-10T03:44:30Z",
+      "side": 1,
+      "message": "Please keep the file name as profile_small, instead of small only.\n\"small\" only is confusing.",
+      "range": {
+        "startLine": 8,
+        "startChar": 41,
+        "endLine": 8,
+        "endChar": 46
+      },
+      "revId": "4a0c2e0e75452df8bb525567c43b6454ba010125",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
