@@ -118,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "21656371_0ec05cce",
+        "filename": "platform/ext/target/cypress/psoc64/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-10T16:33:19Z",
+      "side": 1,
+      "message": "Ok. So most of the time, we expect a build to be \"secure only\", but we have the capability to also build a NS test client. Makes sense. Thanks!",
+      "parentUuid": "20fc1602_4768c240",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 6
+      },
+      "revId": "80e9bdf96d217c20e0bd0dace9070d3817964a7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d97ec7d_f5421518",
         "filename": "platform/ext/target/cypress/psoc64/CMakeLists.txt",
         "patchSetId": 1
@@ -153,6 +177,30 @@
       "side": 1,
       "message": "I guess we should list all the files, which are not for secure only, here. They may not be included in NS now but may be later.",
       "parentUuid": "3d97ec7d_f5421518",
+      "range": {
+        "startLine": 128,
+        "startChar": 12,
+        "endLine": 137,
+        "endChar": 64
+      },
+      "revId": "80e9bdf96d217c20e0bd0dace9070d3817964a7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c197dfe_ca4a2d9b",
+        "filename": "platform/ext/target/cypress/psoc64/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-10T16:33:19Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s probably easier to maintain if we do that.",
+      "parentUuid": "1e195f99_639ca862",
       "range": {
         "startLine": 128,
         "startChar": 12,
