@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e2fac38e_435cd9b2",
+        "filename": "platform/ext/common/hal/memory_symbols.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-08-10T08:45:32Z",
+      "side": 1,
+      "message": "I use hal_mem_pmetaind_start to align with the section \u0027PMETAIND\u0027. Now, since \u0027PMETAIND\u0027 will be removed, I think \u0027hal_mem_spmeta_start\u0027 will be better.",
+      "parentUuid": "e8419c24_922bab1f",
+      "range": {
+        "startLine": 14,
+        "startChar": 10,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "271ac1cdb9067b428a335796a88aebc5db4f444d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a4e94207_eabb6ec1",
         "filename": "secure_fw/spm/include/memory_symbols.h",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "271ac1cdb9067b428a335796a88aebc5db4f444d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c408628d_b712c457",
+        "filename": "secure_fw/spm/include/memory_symbols.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-08-10T08:45:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a4e94207_eabb6ec1",
+      "revId": "271ac1cdb9067b428a335796a88aebc5db4f444d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
