@@ -48,6 +48,52 @@
     },
     {
       "key": {
+        "uuid": "0ea82f2d_a083a64c",
+        "filename": "secure_fw/partitions/crypto/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-08-10T07:00:39Z",
+      "side": 1,
+      "message": "An error occurs here:\n\nCannot specify include directories for target \"mbedcrypto_crypto_service\"\n  which is not built by this project.",
+      "range": {
+        "startLine": 115,
+        "startChar": 27,
+        "endLine": 115,
+        "endChar": 52
+      },
+      "revId": "a6302dc9eb26af1a768dcc46ab737520fc755975",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93953f62_75c58d3b",
+        "filename": "secure_fw/partitions/crypto/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-08-10T07:00:39Z",
+      "side": 1,
+      "message": "Hmm, the condition is different from that in PSoC 64 patch but also needs to be refined I guess.\nI think Armv7-M can also enable this feature. Besides, Armv8.1-M support may come soon and then this has to be changed.",
+      "range": {
+        "startLine": 127,
+        "startChar": 79,
+        "endLine": 127,
+        "endChar": 91
+      },
+      "revId": "a6302dc9eb26af1a768dcc46ab737520fc755975",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "75171620_f846b3ce",
         "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash_nor.c",
         "patchSetId": 2
