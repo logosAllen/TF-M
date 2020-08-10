@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54a2c238_440087f1",
+        "filename": "app/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-08-10T03:50:54Z",
+      "side": 1,
+      "message": "over 80 chars",
+      "range": {
+        "startLine": 17,
+        "startChar": 79,
+        "endLine": 17,
+        "endChar": 83
+      },
+      "revId": "594fbdf88347a08dca38fb7158589a075191fd56",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf43bbd8_c8cd4d29",
+        "filename": "app/tfm_integ_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-08-10T03:50:54Z",
+      "side": 1,
+      "message": "Unnecessary to split to two lines anymore. :)",
+      "range": {
+        "startLine": 15,
+        "startChar": 9,
+        "endLine": 16,
+        "endChar": 35
+      },
+      "revId": "594fbdf88347a08dca38fb7158589a075191fd56",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
