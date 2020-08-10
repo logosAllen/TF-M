@@ -16,6 +16,24 @@
       "revId": "9e56968ac2e04f3cf20397ae42360689542bd5a5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb5d0573_370b7361",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000078
+      },
+      "writtenOn": "2020-08-10T06:52:26Z",
+      "side": 1,
+      "message": "It\u0027s to sync up with \u0027startup_psoc64_s.s\u0027\n\n* Use Default_Handler MACRO to simplify the first part\n* Remove the 2nd part as it\u0027s redundant",
+      "parentUuid": "353dedb3_78761292",
+      "revId": "9e56968ac2e04f3cf20397ae42360689542bd5a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
