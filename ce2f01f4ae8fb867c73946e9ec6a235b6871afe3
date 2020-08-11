@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "548eb29d_8a019689",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-08-11T09:08:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "336eda3d_9ff5dc2e",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "ce2f01f4ae8fb867c73946e9ec6a235b6871afe3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec91d793_a27ddfb4",
         "filename": "secure_fw/spm/cmsis_psa/include/spm_ipc.h",
         "patchSetId": 1
@@ -83,6 +107,30 @@
       "side": 1,
       "message": "??\nThere still two: msg and found_msg\nI think two msgs are necessary. We need to check if there are more than one msg.",
       "parentUuid": "416766dd_1f01ef34",
+      "range": {
+        "startLine": 275,
+        "startChar": 37,
+        "endLine": 275,
+        "endChar": 41
+      },
+      "revId": "ce2f01f4ae8fb867c73946e9ec6a235b6871afe3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec8b4d2d_24ba7a38",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-08-11T09:08:44Z",
+      "side": 1,
+      "message": "two variables are required. \n\"if (msg)\" is not needed. If no message is found, the signal should not be set, clearing it will not cause any effect.",
+      "parentUuid": "6e57b5e6_4c627d61",
       "range": {
         "startLine": 275,
         "startChar": 37,
