@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "1274ecbd_87c8223a",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-08-12T06:53:04Z",
+      "side": 1,
+      "message": "uint32_t *deps;",
+      "range": {
+        "startLine": 612,
+        "startChar": 8,
+        "endLine": 612,
+        "endChar": 31
+      },
+      "revId": "106063de627a7ff273829aee73ade1959ca7c8a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "73646692_9d1e6956",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 4
@@ -18,6 +41,29 @@
         "startChar": 6,
         "endLine": 711,
         "endChar": 43
+      },
+      "revId": "106063de627a7ff273829aee73ade1959ca7c8a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ee208f0_380d8c47",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-08-12T06:53:04Z",
+      "side": 1,
+      "message": "need partition_id to know the partition it belongs to.",
+      "range": {
+        "startLine": 724,
+        "startChar": 8,
+        "endLine": 724,
+        "endChar": 24
       },
       "revId": "106063de627a7ff273829aee73ade1959ca7c8a5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
