@@ -22,7 +22,7 @@ uint32_t tfm_spm_client_psa_framework_version(void)
 
 uint32_t tfm_spm_client_psa_version(uint32_t sid, bool ns_caller)
 {
-    struct tfm_spm_service_t *service;
+    struct service_t *service;
 
     /*
      * It should return PSA_VERSION_NONE if the RoT Service is not
@@ -41,13 +41,13 @@ uint32_t tfm_spm_client_psa_version(uint32_t sid, bool ns_caller)
         return PSA_VERSION_NONE;
     }
 
-    return service->service_db->version;
+    return service->p_static->version;
 }
 
 psa_status_t tfm_spm_client_psa_connect(uint32_t sid, uint32_t version,
                                         bool ns_caller)
 {
-    struct tfm_spm_service_t *service;
+    struct service_t *service;
     struct tfm_msg_body_t *msg;
     struct tfm_conn_handle_t *connect_handle;
     int32_t client_id;
@@ -118,7 +118,7 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle, int32_t type,
     psa_invec invecs[PSA_MAX_IOVEC];
     psa_outvec outvecs[PSA_MAX_IOVEC];
     struct tfm_conn_handle_t *conn_handle;
-    struct tfm_spm_service_t *service;
+    struct service_t *service;
     struct tfm_msg_body_t *msg;
     int i, j;
     int32_t client_id;
@@ -251,7 +251,7 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle, int32_t type,
 
 void tfm_spm_client_psa_close(psa_handle_t handle, bool ns_caller)
 {
-    struct tfm_spm_service_t *service;
+    struct service_t *service;
     struct tfm_msg_body_t *msg;
     struct tfm_conn_handle_t *conn_handle;
     int32_t client_id;

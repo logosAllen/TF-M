@@ -14,7 +14,7 @@
 #include "{{header}}"
 {% endfor %}
 
-const struct tfm_spm_service_db_t service_db[] =
+const struct service_static_t service_static_list[] =
 {
 {% for manifest in manifests %}
     {% if manifest.attr.tfm_partition_ipc %}
@@ -25,7 +25,6 @@ const struct tfm_spm_service_db_t service_db[] =
     /******** {{manifest.manifest.name}} ********/
             {% for service in manifest.manifest.services %}
     {{'{'}}
-        .name = "{{service.name}}",
         .partition_id = {{manifest.manifest.name}},
         .signal = {{service.name}}_SIGNAL,
         .sid = {{service.sid}},
@@ -58,7 +57,7 @@ const struct tfm_spm_service_db_t service_db[] =
 /**************************************************************************/
 /** The service list */
 /**************************************************************************/
-struct tfm_spm_service_t service[] =
+struct service_t service_list[] =
 {
 {% for manifest in manifests %}
     {% if manifest.attr.tfm_partition_ipc %}
@@ -68,12 +67,7 @@ struct tfm_spm_service_t service[] =
             {% endif %}
     /******** {{manifest.manifest.name}} ********/
             {% for service in manifest.manifest.services %}
-    {{'{'}}
-        .service_db = NULL,
-        .partition = NULL,
-        .handle_list = {0},
-        .list = {0},
-    {{'}'}},
+    {0},
             {% endfor %}
             {% if manifest.attr.conditional %}
 #endif /* {{manifest.attr.conditional}} */

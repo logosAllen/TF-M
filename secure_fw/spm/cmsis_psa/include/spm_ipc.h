@@ -58,7 +58,7 @@ enum spm_err_t {
 /* Message struct to collect parameter from client */
 struct tfm_msg_body_t {
     int32_t magic;
-    struct tfm_spm_service_t *service; /* RoT service pointer            */
+    struct service_t *service;         /* RoT service pointer            */
     struct tfm_event_t ack_evnt;       /* Event for ack reponse          */
     psa_msg_t msg;                     /* PSA message body               */
     psa_invec invec[PSA_MAX_IOVEC];    /* Put in/out vectors in msg body */
@@ -123,8 +123,7 @@ struct spm_partition_db_t {
 };
 
 /* Service database defined by manifest */
-struct tfm_spm_service_db_t {
-    char *name;                     /* Service name                          */
+struct service_static_t {
     uint32_t partition_id;          /* Partition ID which service belong to  */
     psa_signal_t signal;            /* Service signal                        */
     uint32_t sid;                   /* Service identifier                    */
@@ -134,14 +133,10 @@ struct tfm_spm_service_db_t {
 };
 
 /* RoT Service data */
-struct tfm_spm_service_t {
-    const struct tfm_spm_service_db_t *service_db;/* Service database pointer */
-    struct partition_t *partition;           /*
-                                              * Point to secure partition
-                                              * data
-                                              */
-    struct tfm_list_node_t handle_list;      /* Service handle list          */
-    struct tfm_list_node_t list;             /* For list operation           */
+struct service_t {
+    const struct service_static_t *p_static; /* Service database pointer     */
+    struct partition_t *p_owner;             /* Point to partition           */
+    struct tfm_list_node_t node;             /* For list operation           */
 };
 
 /* RoT connection handle list */
@@ -160,9 +155,9 @@ struct tfm_conn_handle_t {
                                          *  - secure partition id;
                                          *  - non secure client endpoint id.
                                          */
-    struct tfm_msg_body_t internal_msg; /* Internal message for message queue */
-    struct tfm_spm_service_t *service;  /* RoT service pointer                */
-    struct tfm_list_node_t list;        /* list node                          */
+    struct tfm_msg_body_t internal_msg; /* Internal message for message list */
+    struct service_t *service;          /* RoT service pointer               */
+    struct tfm_list_node_t list;        /* list node                         */
 };
 
 enum tfm_memory_access_e {
@@ -211,9 +206,8 @@ uint32_t tfm_spm_partition_get_running_partition_id(void);
  * \retval NULL             Create failed
  * \retval "Not NULL"       Service handle created
  */
-struct tfm_conn_handle_t *tfm_spm_create_conn_handle(
-                                        struct tfm_spm_service_t *service,
-                                        int32_t client_id);
+struct tfm_conn_handle_t *tfm_spm_create_conn_handle(struct service_t *service,
+                                                     int32_t client_id);
 
 /**
  * \brief                   Validate connection handle for client connect
@@ -246,9 +240,9 @@ struct partition_t *tfm_spm_get_running_partition(void);
  *
  * \retval NULL             Failed
  * \retval "Not NULL"       Target service context pointer,
- *                          \ref tfm_spm_service_t structures
+ *                          \ref service_t structures
  */
-struct tfm_spm_service_t *tfm_spm_get_service_by_sid(uint32_t sid);
+struct service_t *tfm_spm_get_service_by_sid(uint32_t sid);
 
 /************************ Message functions **********************************/
 
@@ -280,7 +274,7 @@ struct tfm_msg_body_t *
  * \param[in] caller_outvec Array of caller output \ref psa_outvec structures
  */
 void tfm_spm_fill_msg(struct tfm_msg_body_t *msg,
-                      struct tfm_spm_service_t *service,
+                      struct service_t *service,
                       psa_handle_t handle,
                       int32_t type, int32_t client_id,
                       psa_invec *invec, size_t in_len,
@@ -301,7 +295,7 @@ void tfm_spm_fill_msg(struct tfm_msg_body_t *msg,
  * \retval IPC_ERROR_BAD_PARAMETERS Bad parameters input
  * \retval IPC_ERROR_GENERIC Failed to enqueue message to service message queue
  */
-int32_t tfm_spm_send_event(struct tfm_spm_service_t *service,
+int32_t tfm_spm_send_event(struct service_t *service,
                            struct tfm_msg_body_t *msg);
 
 /**
@@ -316,7 +310,7 @@ int32_t tfm_spm_send_event(struct tfm_spm_service_t *service,
  * \retval IPC_ERROR_BAD_PARAMETERS Bad parameters input
  * \retval IPC_ERROR_VERSION Check failed
  */
-int32_t tfm_spm_check_client_version(struct tfm_spm_service_t *service,
+int32_t tfm_spm_check_client_version(struct service_t *service,
                                      uint32_t version);
 
 /**
@@ -330,8 +324,7 @@ int32_t tfm_spm_check_client_version(struct tfm_spm_service_t *service,
  * \retval IPC_SUCCESS      Success
  * \retval IPC_ERROR_GENERIC Authorization check failed
  */
-int32_t tfm_spm_check_authorization(uint32_t sid,
-                                    struct tfm_spm_service_t *service,
+int32_t tfm_spm_check_authorization(uint32_t sid, struct service_t *service,
                                     bool ns_caller);
 
 /**

@@ -38,10 +38,6 @@
 #include "secure_fw/partitions/tfm_service_list.inc"
 #include "tfm_spm_db_ipc.inc"
 
-/* Extern service variable */
-extern struct tfm_spm_service_t service[];
-extern const struct tfm_spm_service_db_t service_db[];
-
 /* Pools */
 TFM_POOL_DECLARE(conn_handle_pool, sizeof(struct tfm_conn_handle_t),
                  TFM_CONN_HANDLE_MAX_NUM);
@@ -136,9 +132,8 @@ struct tfm_conn_handle_t *tfm_spm_to_handle_instance(psa_handle_t user_handle)
 }
 
 /* Service handle management functions */
-struct tfm_conn_handle_t *tfm_spm_create_conn_handle(
-                                        struct tfm_spm_service_t *service,
-                                        int32_t client_id)
+struct tfm_conn_handle_t *tfm_spm_create_conn_handle(struct service_t *service,
+                                                     int32_t client_id)
 {
     struct tfm_conn_handle_t *p_handle;
 
@@ -153,9 +148,6 @@ struct tfm_conn_handle_t *tfm_spm_create_conn_handle(
     p_handle->service = service;
     p_handle->status = TFM_HANDLE_STATUS_IDLE;
     p_handle->client_id = client_id;
-
-    /* Add handle node to list for next psa functions */
-    tfm_list_add_tail(&service->handle_list, &p_handle->list);
 
     return p_handle;
 }
@@ -189,7 +181,7 @@ int32_t tfm_spm_validate_conn_handle(
  * \retval IPC_ERROR_BAD_PARAMETERS  Bad parameters input
  * \retval "Does not return"  Panic for not find service by handle
  */
-static int32_t tfm_spm_free_conn_handle(struct tfm_spm_service_t *service,
+static int32_t tfm_spm_free_conn_handle(struct service_t *service,
                                         struct tfm_conn_handle_t *conn_handle)
 {
     TFM_CORE_ASSERT(service);
@@ -218,7 +210,7 @@ static int32_t tfm_spm_free_conn_handle(struct tfm_spm_service_t *service,
  * \retval IPC_ERROR_BAD_PARAMETERS  Bad parameters input
  * \retval "Does not return"  Panic for not find handle node
  */
-static int32_t tfm_spm_set_rhandle(struct tfm_spm_service_t *service,
+static int32_t tfm_spm_set_rhandle(struct service_t *service,
                                    struct tfm_conn_handle_t *conn_handle,
                                    void *rhandle)
 {
@@ -243,7 +235,7 @@ static int32_t tfm_spm_set_rhandle(struct tfm_spm_service_t *service,
  *                              hanlde is \ref PSA_NULL_HANDLE
  *                              handle node does not be found
  */
-static void *tfm_spm_get_rhandle(struct tfm_spm_service_t *service,
+static void *tfm_spm_get_rhandle(struct service_t *service,
                                  struct tfm_conn_handle_t *conn_handle)
 {
     TFM_CORE_ASSERT(service);
@@ -288,9 +280,9 @@ static struct tfm_msg_body_t *
      */
     TFM_LIST_FOR_EACH(node, head) {
         tmp_msg = TFM_GET_CONTAINER_PTR(node, struct tfm_msg_body_t, msg_node);
-        if (tmp_msg->service->service_db->signal == signal && msg) {
+        if (tmp_msg->service->p_static->signal == signal && msg) {
             return msg;
-        } else if (tmp_msg->service->service_db->signal == signal) {
+        } else if (tmp_msg->service->p_static->signal == signal) {
             msg = tmp_msg;
             tfm_list_del_node(node);
         }
@@ -389,14 +381,14 @@ bool tfm_is_partition_privileged(uint32_t partition_idx)
            TFM_PARTITION_PRIVILEGED_MODE;
 }
 
-struct tfm_spm_service_t *tfm_spm_get_service_by_sid(uint32_t sid)
+struct service_t *tfm_spm_get_service_by_sid(uint32_t sid)
 {
     uint32_t i, num;
 
-    num = sizeof(service) / sizeof(struct tfm_spm_service_t);
+    num = sizeof(service_list) / sizeof(struct service_t);
     for (i = 0; i < num; i++) {
-        if (service[i].service_db->sid == sid) {
-            return &service[i];
+        if (service_list[i].p_static->sid == sid) {
+            return &service_list[i];
         }
     }
 
@@ -432,19 +424,19 @@ struct partition_t *tfm_spm_get_running_partition(void)
     return partition;
 }
 
-int32_t tfm_spm_check_client_version(struct tfm_spm_service_t *service,
+int32_t tfm_spm_check_client_version(struct service_t *service,
                                      uint32_t version)
 {
     TFM_CORE_ASSERT(service);
 
-    switch (service->service_db->version_policy) {
+    switch (service->p_static->version_policy) {
     case TFM_VERSION_POLICY_RELAXED:
-        if (version > service->service_db->version) {
+        if (version > service->p_static->version) {
             return IPC_ERROR_VERSION;
         }
         break;
     case TFM_VERSION_POLICY_STRICT:
-        if (version != service->service_db->version) {
+        if (version != service->p_static->version) {
             return IPC_ERROR_VERSION;
         }
         break;
@@ -455,7 +447,7 @@ int32_t tfm_spm_check_client_version(struct tfm_spm_service_t *service,
 }
 
 int32_t tfm_spm_check_authorization(uint32_t sid,
-                                    struct tfm_spm_service_t *service,
+                                    struct service_t *service,
                                     bool ns_caller)
 {
     struct partition_t *partition = NULL;
@@ -464,7 +456,7 @@ int32_t tfm_spm_check_authorization(uint32_t sid,
     TFM_CORE_ASSERT(service);
 
     if (ns_caller) {
-        if (!service->service_db->non_secure_client) {
+        if (!service->p_static->non_secure_client) {
             return IPC_ERROR_GENERIC;
         }
     } else {
@@ -531,7 +523,7 @@ static struct tfm_msg_body_t *
 
     /* Check that the running partition owns the message */
     partition_id = tfm_spm_partition_get_running_partition_id();
-    if (partition_id != p_msg->service->partition->p_static->pid) {
+    if (partition_id != p_msg->service->p_owner->p_static->pid) {
         return NULL;
     }
 
@@ -547,7 +539,7 @@ struct tfm_msg_body_t *
 }
 
 void tfm_spm_fill_msg(struct tfm_msg_body_t *msg,
-                      struct tfm_spm_service_t *service,
+                      struct service_t *service,
                       psa_handle_t handle,
                       int32_t type, int32_t client_id,
                       psa_invec *invec, size_t in_len,
@@ -604,10 +596,10 @@ void tfm_spm_fill_msg(struct tfm_msg_body_t *msg,
     }
 }
 
-int32_t tfm_spm_send_event(struct tfm_spm_service_t *service,
+int32_t tfm_spm_send_event(struct service_t *service,
                            struct tfm_msg_body_t *msg)
 {
-    struct partition_t *partition = service->partition;
+    struct partition_t *partition = service->p_owner;
 
     TFM_CORE_ASSERT(service);
     TFM_CORE_ASSERT(msg);
@@ -616,7 +608,7 @@ int32_t tfm_spm_send_event(struct tfm_spm_service_t *service,
     tfm_list_add_tail(&partition->msg_list, &msg->msg_node);
 
     /* Messages put. Update signals */
-    partition->signals_asserted |= service->service_db->signal;
+    partition->signals_asserted |= service->p_static->signal;
 
     tfm_event_wake(&partition->event,
                    (partition->signals_asserted & partition->signals_waiting));
@@ -761,18 +753,16 @@ uint32_t tfm_spm_init(void)
     }
 
     /* Init Service */
-    num = sizeof(service) / sizeof(struct tfm_spm_service_t);
+    num = sizeof(service_list) / sizeof(struct service_t);
     for (i = 0; i < num; i++) {
-        service[i].service_db = &service_db[i];
+        service_list[i].p_static = &service_static_list[i];
         partition =
-            tfm_spm_get_partition_by_id(service[i].service_db->partition_id);
+            tfm_spm_get_partition_by_id(service_list[i].p_static->partition_id);
         if (!partition) {
             tfm_core_panic();
         }
-        service[i].partition = partition;
-        partition->signals_allowed |= service[i].service_db->signal;
-
-        tfm_list_init(&service[i].handle_list);
+        service_list[i].p_owner = partition;
+        partition->signals_allowed |= service_list[i].p_static->signal;
     }
 
     /*
@@ -1090,7 +1080,7 @@ size_t tfm_spm_psa_read(uint32_t *args)
         tfm_core_panic();
     }
 
-    partition = msg->service->partition;
+    partition = msg->service->p_owner;
     privileged = tfm_spm_partition_get_privileged_mode(
                                                     partition->p_static->flags);
 
@@ -1213,7 +1203,7 @@ void tfm_spm_psa_write(uint32_t *args)
         tfm_core_panic();
     }
 
-    partition = msg->service->partition;
+    partition = msg->service->p_owner;
     privileged = tfm_spm_partition_get_privileged_mode(
                                                     partition->p_static->flags);
 
@@ -1286,7 +1276,7 @@ void tfm_spm_psa_reply(uint32_t *args)
 {
     psa_handle_t msg_handle;
     psa_status_t status;
-    struct tfm_spm_service_t *service = NULL;
+    struct service_t *service = NULL;
     struct tfm_msg_body_t *msg = NULL;
     int32_t ret = PSA_SUCCESS;
     struct tfm_conn_handle_t *conn_handle;
