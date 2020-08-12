@@ -6,14 +6,13 @@
  */
 
 #include "region.h"
+#include "spm_func.h"
 #include "tfm_internal.h"
 #include "tfm_irq_list.h"
 #include "tfm_nspm.h"
 #include "tfm_spm_hal.h"
 #include "tfm_version.h"
 #include "log/tfm_log.h"
-#include "spm_func.h"
-#include "spm_partition_defs.h"
 
 /*
  * Avoids the semihosting issue
@@ -25,10 +24,10 @@ __asm("  .global __ARM_use_no_argv\n");
 
 #ifndef TFM_LVL
 #error TFM_LVL is not defined!
-#endif
-
+#else
 #if (TFM_LVL != 1)
 #error Only TFM_LVL 1 is supported for library model!
+#endif
 #endif
 
 REGION_DECLARE(Image$$, ARM_LIB_STACK_MSP,  $$ZI$$Base);
