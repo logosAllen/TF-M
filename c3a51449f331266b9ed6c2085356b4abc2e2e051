@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30a77703_9d68ff6d",
+        "filename": "platform/ext/target/cypress/psoc64/partition/region_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-08-12T06:38:19Z",
+      "side": 1,
+      "message": "The macro name can be a little confusing. It is actually nothing to do with PSA.\nIt may sound more accurate to define it as \"PSA_API_TEST_NVMEM_XXX\".",
+      "range": {
+        "startLine": 165,
+        "startChar": 8,
+        "endLine": 165,
+        "endChar": 30
+      },
+      "revId": "c3a51449f331266b9ed6c2085356b4abc2e2e051",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bc630f2_66140981",
+        "filename": "platform/ext/target/cypress/psoc64/partition/region_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-08-12T06:38:19Z",
+      "side": 1,
+      "message": "It is a bit strange to define a region before the previous one after the previous one is defined. :)\n\nIt is OK but I\u0027d suggest to add a static check to make sure (shared area size + NVMEM size \u003c NS_DATA_SIZE).",
+      "revId": "c3a51449f331266b9ed6c2085356b4abc2e2e051",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
