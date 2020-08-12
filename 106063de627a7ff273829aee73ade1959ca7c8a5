@@ -2,6 +2,86 @@
   "comments": [
     {
       "key": {
+        "uuid": "58fbabd0_717abed7",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-12T11:54:28Z",
+      "side": 1,
+      "message": "I realize these HAL APIs are to break down the work being done in spm_init(). But I fail to understand why the functionality has to be platform specific and hence part of HAL ?\n\nIs there some case we are saying the current model is not scaling or platforms need to load differently? If that is the case, we need more justification in the introduction of the API.",
+      "revId": "106063de627a7ff273829aee73ade1959ca7c8a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b225c0f6_e5e6a0f0",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-12T11:54:28Z",
+      "side": 1,
+      "message": "Isnt most of the info part of manifest ? I think we should not consider manifest data part of HAL API. The manifest provides info which is processed in a platform-agnostic way at build time for SPM to consume. The SPM then uses HAL to configure isolation and interrupts. The rest of the  code is non-platform specific as I see it.\n\nPlease correct me on this.\n\nSome of the comments below are related to this thinking.",
+      "revId": "106063de627a7ff273829aee73ade1959ca7c8a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0eb53905_1498d6fb",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-12T11:54:28Z",
+      "side": 1,
+      "message": "I need to understand why some fields here are part of HAL data structure as the tooling generates all this info regardless of platform.\n\nThis structure looks like an internal SPM data structure rather than part of HAL ?",
+      "range": {
+        "startLine": 580,
+        "startChar": 39,
+        "endLine": 580,
+        "endChar": 47
+      },
+      "revId": "106063de627a7ff273829aee73ade1959ca7c8a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3411f62_5caf2f7c",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-12T11:54:28Z",
+      "side": 1,
+      "message": "`flags` is not explained.",
+      "range": {
+        "startLine": 604,
+        "startChar": 24,
+        "endLine": 604,
+        "endChar": 29
+      },
+      "revId": "106063de627a7ff273829aee73ade1959ca7c8a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1274ecbd_87c8223a",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 4
@@ -18,6 +98,75 @@
         "startChar": 8,
         "endLine": 612,
         "endChar": 31
+      },
+      "revId": "106063de627a7ff273829aee73ade1959ca7c8a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f631262_7f146faf",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-12T11:54:28Z",
+      "side": 1,
+      "message": "can we map this to secure priority range used by NVIC, i.e 0x7F - Low \n0x1F - Normal\n0x00 - high",
+      "range": {
+        "startLine": 629,
+        "startChar": 0,
+        "endLine": 631,
+        "endChar": 19
+      },
+      "revId": "106063de627a7ff273829aee73ade1959ca7c8a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9dd696c_4402ad1e",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-12T11:54:28Z",
+      "side": 1,
+      "message": "If the parition does not need heap, can these fields be NULL ?",
+      "range": {
+        "startLine": 642,
+        "startChar": 0,
+        "endLine": 643,
+        "endChar": 52
+      },
+      "revId": "106063de627a7ff273829aee73ade1959ca7c8a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fb94f74_7c7b49c3",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-12T11:54:28Z",
+      "side": 1,
+      "message": "Can we provide a structure to represent the `must` fields ? As I see it, the stack and heap info is present in `partition_static_t`.\n\nI guess SPM needs this to configure attributes correctly and gets this from tooling during build. So then should this be a HAL api ?",
+      "range": {
+        "startLine": 659,
+        "startChar": 2,
+        "endLine": 659,
+        "endChar": 56
       },
       "revId": "106063de627a7ff273829aee73ade1959ca7c8a5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
