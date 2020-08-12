@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f261352d_88970296",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-12T20:03:35Z",
+      "side": 1,
+      "message": "-\u003e \"its\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 61,
+        "endLine": 7,
+        "endChar": 65
+      },
+      "revId": "9fe707e3601a0cf7c7f68ef7a74363a560f28203",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15859dc3_6d7b756a",
+        "filename": "platform/ext/target/cypress/psoc64/cypress_psoc64_spec.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-12T20:03:35Z",
+      "side": 1,
+      "message": "maybe best to spell out firmware?",
+      "range": {
+        "startLine": 34,
+        "startChar": 33,
+        "endLine": 34,
+        "endChar": 35
+      },
+      "revId": "9fe707e3601a0cf7c7f68ef7a74363a560f28203",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89b8fca9_41ee002e",
+        "filename": "platform/ext/target/cypress/psoc64/cypress_psoc64_spec.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-12T20:03:35Z",
+      "side": 1,
+      "message": "This should be PS, not SST.\n\nQuestion, is the ordering correct here? It looks to me like erasing the PS partition might need to be before flashing the NS image (if only because of the \"shutdown\" versus \"run\" at the end).",
+      "range": {
+        "startLine": 394,
+        "startChar": 18,
+        "endLine": 394,
+        "endChar": 21
+      },
+      "revId": "9fe707e3601a0cf7c7f68ef7a74363a560f28203",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f15cfc48_7ba99ea2",
+        "filename": "platform/ext/target/cypress/psoc64/cypress_psoc64_spec.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-12T20:03:35Z",
+      "side": 1,
+      "message": "Again, PS.",
+      "range": {
+        "startLine": 431,
+        "startChar": 18,
+        "endLine": 431,
+        "endChar": 21
+      },
+      "revId": "9fe707e3601a0cf7c7f68ef7a74363a560f28203",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
