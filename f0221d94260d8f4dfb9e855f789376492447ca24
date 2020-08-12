@@ -22,6 +22,52 @@
       "revId": "f0221d94260d8f4dfb9e855f789376492447ca24",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d64b7cf_196a0e48",
+        "filename": "platform/ext/common/tfm_hal_spm_logdev.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-08-12T03:31:38Z",
+      "side": 1,
+      "message": "miss return type. if doesn\u0027t need, you can just write \u0027void\u0027.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 14
+      },
+      "revId": "f0221d94260d8f4dfb9e855f789376492447ca24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f43d5df1_f683dd0e",
+        "filename": "secure_fw/spm/include/tfm_spm_log.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-08-12T03:31:38Z",
+      "side": 1,
+      "message": "/*\n * xxx\n */",
+      "range": {
+        "startLine": 15,
+        "startChar": 38,
+        "endLine": 16,
+        "endChar": 64
+      },
+      "revId": "f0221d94260d8f4dfb9e855f789376492447ca24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
