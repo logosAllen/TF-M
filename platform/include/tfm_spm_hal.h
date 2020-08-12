@@ -63,8 +63,6 @@ struct tfm_spm_partition_memory_data_t
     uint32_t zi_limit;     /*!< Address of the byte beyond the end of the zero
                             *   initialised region of this partition.
                             */
-    uint32_t stack_bottom; /*!< The bottom of the stack for the partition. */
-    uint32_t stack_top;    /*!< The top of the stack for the partition. */
 };
 #endif
 

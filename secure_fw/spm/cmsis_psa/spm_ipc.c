@@ -736,8 +736,8 @@ uint32_t tfm_spm_init(void)
         tfm_core_thrd_init(pth,
                            (tfm_core_thrd_entry_t)partition->p_static->entry,
                            NULL,
-                           (uintptr_t)partition->memory_data->stack_top,
-                           (uintptr_t)partition->memory_data->stack_bottom);
+                           (uintptr_t)partition->p_static->stack_base_addr,
+                           (size_t)partition->p_static->stack_size);
 
         pth->prior = partition->p_static->priority;
 
@@ -1626,7 +1626,7 @@ void tfm_spm_validate_caller(struct partition_t *p_cur_sp, uint32_t *p_ctx,
             stacked_ctx_pos += TFM_BASIC_FP_CONTEXT_WORDS * sizeof(uint32_t);
         }
 
-        if (stacked_ctx_pos != p_cur_sp->sp_thread.stk_top) {
+        if (stacked_ctx_pos != p_cur_sp->sp_thread.stk_limit) {
             tfm_core_panic();
         }
     } else if (p_cur_sp->p_static->pid <= 0) {

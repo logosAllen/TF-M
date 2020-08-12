@@ -41,8 +41,8 @@ typedef void *(*tfm_core_thrd_entry_t)(void *);
 struct tfm_core_thread_t {
     tfm_core_thrd_entry_t pfn;          /* entry function               */
     void            *param;             /* entry parameter              */
-    uintptr_t       stk_btm;            /* stack bottom (lower address) */
-    uintptr_t       stk_top;            /* stack top    (higher address)*/
+    uintptr_t       stk_base;           /* stack base address (low)     */
+    uintptr_t       stk_limit;          /* stack limit address (higher) */
     uint32_t        prior;              /* priority                     */
     uint32_t        state;              /* state                        */
 
@@ -66,7 +66,7 @@ struct tfm_core_thread_t {
  */
 void tfm_core_thrd_init(struct tfm_core_thread_t *pth,
                         tfm_core_thrd_entry_t pfn, void *param,
-                        uintptr_t stk_top, uintptr_t stk_btm);
+                        uintptr_t stk_base, size_t stk_size);
 
 /*
  * Set thread priority.

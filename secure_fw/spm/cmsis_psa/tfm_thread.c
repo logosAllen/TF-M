@@ -84,14 +84,14 @@ static void update_running_head(struct tfm_core_thread_t **runn,
 /* Set context members only. No validation here */
 void tfm_core_thrd_init(struct tfm_core_thread_t *pth,
                         tfm_core_thrd_entry_t pfn, void *param,
-                        uintptr_t stk_top, uintptr_t stk_btm)
+                        uintptr_t stk_base, uintptr_t stk_size)
 {
     pth->prior = THRD_PRIOR_MEDIUM;
     pth->state = THRD_STATE_CREATING;
     pth->pfn = pfn;
     pth->param = param;
-    pth->stk_btm = stk_btm;
-    pth->stk_top = stk_top;
+    pth->stk_base = stk_base;
+    pth->stk_limit = stk_base + stk_size;
 }
 
 uint32_t tfm_core_thrd_start(struct tfm_core_thread_t *pth)
@@ -99,14 +99,14 @@ uint32_t tfm_core_thrd_start(struct tfm_core_thread_t *pth)
     /* Validate parameters before really start */
     if ((pth->state != THRD_STATE_CREATING) ||
         (pth->pfn == NULL)                  ||
-        (pth->stk_btm == 0)                 ||
-        (pth->stk_top == 0)) {
+        (pth->stk_base == 0)                ||
+        (pth->stk_limit == 0)) {
         return THRD_ERR_INVALID_PARAM;
     }
 
     /* Thread management runs in handler mode; set context for thread mode. */
     tfm_arch_init_context(&pth->arch_ctx, pth->param, (uintptr_t)pth->pfn,
-                          pth->stk_btm, pth->stk_top);
+                          pth->stk_base, pth->stk_limit);
 
     /* Insert a new thread with priority */
     insert_by_prior(&LIST_HEAD, pth);

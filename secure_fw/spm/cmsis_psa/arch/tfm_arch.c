@@ -58,16 +58,16 @@ static void tfm_arch_init_state_ctx(struct tfm_state_context_t *p_stat_ctx,
     p_stat_ctx->xpsr = XPSR_T32;
 }
 
-void tfm_arch_init_context(struct tfm_arch_ctx_t *p_actx,
-                           void *param, uintptr_t pfn,
-                           uintptr_t stk_btm, uintptr_t stk_top)
+void tfm_arch_init_context(struct tfm_arch_ctx_t *p_actx, void *param,
+                           uintptr_t pfn, uintptr_t stk_base,
+                           uintptr_t stk_limit)
 {
     /*
      * For security consideration, set unused registers into ZERO;
      * and only necessary registers are set here.
      */
     struct tfm_state_context_t *p_stat_ctx =
-                            (struct tfm_state_context_t *)stk_top;
+                                        (struct tfm_state_context_t *)stk_limit;
 
     /*
      * Shift back SP to leave space for holding base context
@@ -81,5 +81,5 @@ void tfm_arch_init_context(struct tfm_arch_ctx_t *p_actx,
 
     /* Initialize architecture context */
     spm_memset(p_actx, 0, sizeof(*p_actx));
-    tfm_arch_init_actx(p_actx, (uint32_t)p_stat_ctx, (uint32_t)stk_btm);
+    tfm_arch_init_actx(p_actx, (uint32_t)p_stat_ctx, (uint32_t)stk_base);
 }
