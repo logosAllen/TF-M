@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "14f215e4_a7e4dc1b",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-13T02:25:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dabe3579_72846a8f",
+      "range": {
+        "startLine": 310,
+        "startChar": 16,
+        "endLine": 311,
+        "endChar": 5
+      },
+      "revId": "9570ac4614a9228c3faad509474aa64f3c841794",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d78ac38_5ebeae28",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 10
@@ -94,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "78a398d0_c7b02411",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-13T02:25:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22b10ad5_7561437d",
+      "range": {
+        "startLine": 318,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 46
+      },
+      "revId": "9570ac4614a9228c3faad509474aa64f3c841794",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "274ae708_3752a2c3",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 10
@@ -117,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "4c3963d0_11745e39",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-13T02:25:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "274ae708_3752a2c3",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 45
+      },
+      "revId": "9570ac4614a9228c3faad509474aa64f3c841794",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dcd95974_941323a4",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 10
@@ -128,6 +200,30 @@
       "writtenOn": "2020-07-20T13:51:36Z",
       "side": 1,
       "message": "What is the difference between this and the NS_LAUNCH_ADDR ?",
+      "range": {
+        "startLine": 376,
+        "startChar": 4,
+        "endLine": 376,
+        "endChar": 34
+      },
+      "revId": "9570ac4614a9228c3faad509474aa64f3c841794",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceb10b61_7c7f269e",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-13T02:25:10Z",
+      "side": 1,
+      "message": "The NS_LAUNCH_ADDR is the address where NS code start execution when boot up.\nNS_ENTRY_AREA is a centralized area where the NS veneer calls finally go to.\nIt is currently used to check if the caller is from NS side.",
+      "parentUuid": "dcd95974_941323a4",
       "range": {
         "startLine": 376,
         "startChar": 4,
@@ -160,6 +256,30 @@
       "revId": "9570ac4614a9228c3faad509474aa64f3c841794",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75c1838a_267c9abf",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-13T02:25:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "800b6c79_4c965340",
+      "range": {
+        "startLine": 409,
+        "startChar": 22,
+        "endLine": 409,
+        "endChar": 34
+      },
+      "revId": "9570ac4614a9228c3faad509474aa64f3c841794",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
