@@ -166,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "d6f495d2_76f1c888",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-13T13:13:54Z",
+      "side": 1,
+      "message": "After checking further, it seems assert() is not declared for common use in TF-M. So currently I am inclined to leave it as per existing pattern.",
+      "parentUuid": "7bcaa466_3e7f20f2",
+      "range": {
+        "startLine": 888,
+        "startChar": 5,
+        "endLine": 888,
+        "endChar": 16
+      },
+      "revId": "ff6a9ac9b14427d1f0a433f5999600268ea024c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cf02a38b_d074a934",
         "filename": "secure_fw/partitions/crypto/tfm_crypto_secure_api.c",
         "patchSetId": 1
