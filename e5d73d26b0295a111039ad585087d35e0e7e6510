@@ -22,6 +22,30 @@
       "revId": "e5d73d26b0295a111039ad585087d35e0e7e6510",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fab8feef_add8d6dd",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-13T02:13:14Z",
+      "side": 1,
+      "message": "For what?\nThe subdirectories to use?\nI believe that\u0027s not how the current build system is designed.\nOtherwise, this CMake would include the commonconfig, rather than every sub-project include that. 😉",
+      "parentUuid": "8d4452b8_736fdd83",
+      "range": {
+        "startLine": 14,
+        "startChar": 17,
+        "endLine": 14,
+        "endChar": 30
+      },
+      "revId": "e5d73d26b0295a111039ad585087d35e0e7e6510",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
