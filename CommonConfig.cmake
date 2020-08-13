@@ -153,7 +153,7 @@ elseif(${COMPILER} STREQUAL "IARARM")
 	include("Common/FindIARARM")
 	include("Common/${IARARM_MODULE}")
 
-	set (COMMON_COMPILE_FLAGS -e --dlib_config=full --vla --silent -DNO_TYPEOF --diag_suppress Pe546,Pe940,Pa082,Pa084)
+	set (COMMON_COMPILE_FLAGS -e --dlib_config=full --vla --silent -DNO_TYPEOF -D_NO_DEFINITIONS_IN_HEADER_FILES --diag_suppress Pe546,Pe940,Pa082,Pa084)
 	##Shared compiler and linker settings.
 	function(config_setting_shared_compiler_flags tgt)
 		embedded_set_target_compile_flags(TARGET ${tgt} LANGUAGE C APPEND FLAGS ${COMMON_COMPILE_FLAGS} )
