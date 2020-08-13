@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "22933bfc_f8f5038d",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-13T11:43:39Z",
+      "side": 1,
+      "message": "That\u0027s a good point. This is part of client code. So any fault here, will fault at the client side. We could do a trivial check for NULL but then none of the other write functions seem to do that here.",
+      "parentUuid": "26164a0d_c67eb5be",
+      "range": {
+        "startLine": 568,
+        "startChar": 5,
+        "endLine": 568,
+        "endChar": 17
+      },
+      "revId": "ff6a9ac9b14427d1f0a433f5999600268ea024c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bacda082_3c49eaef",
         "filename": "interface/src/tfm_crypto_ipc_api.c",
         "patchSetId": 1
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "8ff87230_1e230d29",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-13T11:43:39Z",
+      "side": 1,
+      "message": "That\u0027s a mistake. will correct.",
+      "parentUuid": "7ba16fe7_c427d564",
+      "range": {
+        "startLine": 863,
+        "startChar": 5,
+        "endLine": 863,
+        "endChar": 42
+      },
+      "revId": "ff6a9ac9b14427d1f0a433f5999600268ea024c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12e4ae57_b41b6c41",
         "filename": "secure_fw/partitions/crypto/tfm_crypto_secure_api.c",
         "patchSetId": 1
@@ -82,6 +130,30 @@
       "writtenOn": "2020-08-12T09:09:09Z",
       "side": 1,
       "message": "Not sure if it is essential but it looks better to validate hash_length is a valid pointer before accessing it.",
+      "range": {
+        "startLine": 888,
+        "startChar": 5,
+        "endLine": 888,
+        "endChar": 16
+      },
+      "revId": "ff6a9ac9b14427d1f0a433f5999600268ea024c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bcaa466_3e7f20f2",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-13T11:43:39Z",
+      "side": 1,
+      "message": "I could do a trivial NULL check, This is running in client memory domain. I would rather make it an assert as I think this is more of a check for developer rather than security protection.",
+      "parentUuid": "12e4ae57_b41b6c41",
       "range": {
         "startLine": 888,
         "startChar": 5,
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "556de153_f552c926",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-13T11:43:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cf02a38b_d074a934",
+      "range": {
+        "startLine": 905,
+        "startChar": 5,
+        "endLine": 905,
+        "endChar": 41
+      },
+      "revId": "ff6a9ac9b14427d1f0a433f5999600268ea024c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ce7d463_6c239223",
         "filename": "secure_fw/partitions/crypto/tfm_crypto_secure_api.c",
         "patchSetId": 1
@@ -137,6 +233,30 @@
       "revId": "ff6a9ac9b14427d1f0a433f5999600268ea024c6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42bcfdcb_fcd99c70",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_secure_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-13T11:43:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8ce7d463_6c239223",
+      "range": {
+        "startLine": 917,
+        "startChar": 0,
+        "endLine": 917,
+        "endChar": 2
+      },
+      "revId": "ff6a9ac9b14427d1f0a433f5999600268ea024c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
