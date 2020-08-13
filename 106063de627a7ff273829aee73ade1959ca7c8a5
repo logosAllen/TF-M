@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "080f07fe_c82af502",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-08-13T02:13:00Z",
+      "side": 1,
+      "message": "Hints:\n\n- The partition memory information or partition itself is decided by platform. Even if loader is decided to be implemented with arrays for quite a long time, the abstract of memory information is still different between compilers/platforms. So let\u0027s ask platform to give us the information of partition instead of abstracting the memory info.\n\n- As some info are variable (dependencies and services), using a global array would waste the memory for putting pointers. This part is going to be changed into another binary assembling way, so at least now we got two ways of assembling partition.",
+      "parentUuid": "58fbabd0_717abed7",
+      "revId": "106063de627a7ff273829aee73ade1959ca7c8a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b225c0f6_e5e6a0f0",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 4
