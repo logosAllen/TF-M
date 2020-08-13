@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc8514b9_54e50919",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 1146,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-13T10:37:00Z",
+      "side": 1,
+      "message": "Should be clarified that IRQ handling for partitions will be defined by the specific model of partition execution. This ISR is only for platform drivers",
+      "revId": "1b92ea6608e39f7762093a14c7505e8422c46742",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
