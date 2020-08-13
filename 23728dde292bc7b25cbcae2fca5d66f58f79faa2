@@ -22,6 +22,30 @@
       "revId": "23728dde292bc7b25cbcae2fca5d66f58f79faa2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33a1e1a0_ade91331",
+        "filename": "platform/ext/target/mps2/an519/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-13T11:51:49Z",
+      "side": 1,
+      "message": "Hmm, it is more flexible, but from a code readability point of view, the platform is not sure what is the size being applied unless it is aware of the overrides happening.\n\nAlso, overrides are usually a maintenance hazard as it is difficult to track down any unintentional overrides that may creep in over time.\n\nIdeally, we could have a config system to drive these values (with suitable defaults) but then these values should no longer be set by headers (even conditionally).\n\nI think it is better to keep it clear and precise till we have clarity on the config system.",
+      "parentUuid": "02e46311_fd083613",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 6
+      },
+      "revId": "23728dde292bc7b25cbcae2fca5d66f58f79faa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
