@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4b80ab2d_65cac005",
+        "filename": "platform/ext/common/tfm_hal_spm_logdev.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-08-13T09:35:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "01ef5c39_3ca7c028",
+      "range": {
+        "startLine": 16,
+        "startChar": 26,
+        "endLine": 16,
+        "endChar": 45
+      },
+      "revId": "3e394da5a664c06dd542fbce004b0baca6885f34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cccfbfc9_162ea56f",
         "filename": "platform/ext/common/tfm_hal_spm_logdev.h",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "3e394da5a664c06dd542fbce004b0baca6885f34",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bd73b49_63b60f80",
+        "filename": "platform/ext/common/tfm_hal_spm_logdev.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-08-13T09:35:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cccfbfc9_162ea56f",
+      "range": {
+        "startLine": 17,
+        "startChar": 26,
+        "endLine": 17,
+        "endChar": 45
+      },
+      "revId": "3e394da5a664c06dd542fbce004b0baca6885f34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f25454a9_ec3f7a0d",
+        "filename": "secure_fw/spm/include/tfm_spm_log.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-08-13T09:35:08Z",
+      "side": 1,
+      "message": "It is define, let\u0027s discuss a better solution offline.",
+      "parentUuid": "812cd343_510df561",
+      "range": {
+        "startLine": 16,
+        "startChar": 41,
+        "endLine": 16,
+        "endChar": 42
+      },
+      "revId": "3e394da5a664c06dd542fbce004b0baca6885f34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72e9c37a_0905a677",
         "filename": "secure_fw/spm/include/tfm_spm_log.h",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "c16b1b02_68e046ad",
+        "filename": "secure_fw/spm/include/tfm_spm_log.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-08-13T09:35:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "72e9c37a_0905a677",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 37
+      },
+      "revId": "3e394da5a664c06dd542fbce004b0baca6885f34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3b28e7d_4b2b9f0d",
         "filename": "secure_fw/spm/include/tfm_spm_log.h",
         "patchSetId": 4
@@ -114,6 +210,30 @@
       "revId": "3e394da5a664c06dd542fbce004b0baca6885f34",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3aba8353_a989d787",
+        "filename": "secure_fw/spm/include/tfm_spm_log.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-08-13T09:35:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d3b28e7d_4b2b9f0d",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 50
+      },
+      "revId": "3e394da5a664c06dd542fbce004b0baca6885f34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -161,6 +281,30 @@
       "revId": "3e394da5a664c06dd542fbce004b0baca6885f34",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "182d6c11_efb121e8",
+        "filename": "secure_fw/spm/include/tfm_spm_log.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-08-13T09:35:08Z",
+      "side": 1,
+      "message": "It\u0027s defined, not actually used.\nBut I will verify it.",
+      "parentUuid": "f34a8a48_354ed836",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 65
+      },
+      "revId": "3e394da5a664c06dd542fbce004b0baca6885f34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
