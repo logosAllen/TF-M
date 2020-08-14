@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "ea2292af_6b5a8009",
+        "filename": "secure_fw/spm/include/tfm_spm_log.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-08-14T02:43:31Z",
+      "side": 1,
+      "message": "I\u0027d prefer use this way, as it presents the log level from strong to weak and it\u0027s the same order with the define below.",
+      "parentUuid": "c16b1b02_68e046ad",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 37
+      },
+      "revId": "3e394da5a664c06dd542fbce004b0baca6885f34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3b28e7d_4b2b9f0d",
         "filename": "secure_fw/spm/include/tfm_spm_log.h",
         "patchSetId": 4
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "d3b28e7d_4b2b9f0d",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 50
+      },
+      "revId": "3e394da5a664c06dd542fbce004b0baca6885f34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99243076_9beb20b9",
+        "filename": "secure_fw/spm/include/tfm_spm_log.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-08-14T02:43:31Z",
+      "side": 1,
+      "message": "It is sample, but it lacks the handling of incorrect/undefined log levels.",
+      "parentUuid": "3aba8353_a989d787",
       "range": {
         "startLine": 22,
         "startChar": 0,
