@@ -5,7 +5,10 @@ Tools
     :maxdepth: 1
     :glob:
 
-    **
+    tf_fuzz/index.rst
+
+    iat-verifier/*
+    tf_fuzz/docs/index.rst
 
 --------------
 
