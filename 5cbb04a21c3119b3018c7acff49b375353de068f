@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ead905d8_a42aeee2",
+        "filename": "platform/include/tfm_ps_hal.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-08-17T22:41:03Z",
+      "side": 1,
+      "message": "It feels a bit redundant to have two virtually identical HALs. I can\u0027t see ITS \u0026 PS diverging enough in the foreseeable future to need different HAL APIs.\n\nTo combine the two functions, the flash ID enumeration that is currently in its_flash.h could move to the HAL and be a parameter for a combined tfm_storage_hal_fs_info() function.",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 23
+      },
+      "revId": "5cbb04a21c3119b3018c7acff49b375353de068f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86de9ae4_9f1c0a83",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash_info_external.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-08-17T22:41:03Z",
+      "side": 1,
+      "message": "needs updating, ditto others",
+      "range": {
+        "startLine": 106,
+        "startChar": 36,
+        "endLine": 106,
+        "endChar": 44
+      },
+      "revId": "5cbb04a21c3119b3018c7acff49b375353de068f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bae700e_328f681a",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-08-17T22:41:03Z",
+      "side": 1,
+      "message": "uint32_t would normally be used in ITS (and avoids signed/unsigned conversion with sizeof below)",
+      "range": {
+        "startLine": 513,
+        "startChar": 7,
+        "endLine": 513,
+        "endChar": 10
+      },
+      "revId": "5cbb04a21c3119b3018c7acff49b375353de068f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5629d300_f537aab1",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-08-17T22:41:03Z",
+      "side": 1,
+      "message": "tfm style is to use braces even for one-liners",
+      "range": {
+        "startLine": 515,
+        "startChar": 29,
+        "endLine": 517,
+        "endChar": 4
+      },
+      "revId": "5cbb04a21c3119b3018c7acff49b375353de068f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5133457_953fc439",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-08-17T22:41:03Z",
+      "side": 1,
+      "message": "as above (though could also argue this should be size_t instead)",
+      "range": {
+        "startLine": 521,
+        "startChar": 7,
+        "endLine": 521,
+        "endChar": 11
+      },
+      "revId": "5cbb04a21c3119b3018c7acff49b375353de068f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "209647a8_38941808",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-08-17T22:41:03Z",
+      "side": 1,
+      "message": "Could do with some of the supporting explanations for the checks in this function being brought across from check_info.h. I\u0027m not sure this stuff is well-documented elsewhere.",
+      "range": {
+        "startLine": 533,
+        "startChar": 7,
+        "endLine": 533,
+        "endChar": 46
+      },
+      "revId": "5cbb04a21c3119b3018c7acff49b375353de068f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
