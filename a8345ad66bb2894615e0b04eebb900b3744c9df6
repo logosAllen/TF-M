@@ -22,6 +22,30 @@
       "revId": "a8345ad66bb2894615e0b04eebb900b3744c9df6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a165c510_1bcade5e",
+        "filename": "cmake/Compiler/ARMClang.cmake",
+        "patchSetId": 27
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-08-17T12:34:02Z",
+      "side": 1,
+      "message": "These are the same changes that was for GNUARM, and according to https://developer.arm.com/documentation/100067/0611/armclang-Command-line-Options the options are the same.\nhttps://gcc.gnu.org/onlinedocs/gcc/Preprocessor-Options.html\nI see no difference in options for the supported armclang versions.\nI have used this during my testing and there has been no problems with these.",
+      "parentUuid": "e9652b9e_3b164080",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 69
+      },
+      "revId": "a8345ad66bb2894615e0b04eebb900b3744c9df6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
