@@ -68,6 +68,29 @@
       "revId": "d011bc85734ad6afad0047be522404e1c0a930e4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f2b0b47_ab5fbecb",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 11
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-17T12:53:05Z",
+      "side": 1,
+      "message": "Call this tfm_hal_platform_setup() ?\n\n`post_init` does not seem like a good function name unless there is a pre-init or an init.",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 17
+      },
+      "revId": "d011bc85734ad6afad0047be522404e1c0a930e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
