@@ -91,6 +91,46 @@
       "revId": "4a0c2e0e75452df8bb525567c43b6454ba010125",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd47db44_d82bbb29",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-08-17T02:26:51Z",
+      "side": 1,
+      "message": "armclang in Armclang 6.10.1 is unable to recognize the legacy style of assemble codes in TF-M. Builds with Armclang 6.10.1 failed.\nIt may be specified as armasm to enable all the Armclang versions.",
+      "range": {
+        "startLine": 16,
+        "startChar": 23,
+        "endLine": 16,
+        "endChar": 31
+      },
+      "revId": "4a0c2e0e75452df8bb525567c43b6454ba010125",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a3adf30_c272e7b8",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-08-17T02:26:51Z",
+      "side": 1,
+      "message": "CMake error occurs at line 75 with CMake 3.18 on AN521.\n\n\"string sub-command REGEX, mode REPLACE needs at least 6 arguments total to\n  command.\"",
+      "revId": "4a0c2e0e75452df8bb525567c43b6454ba010125",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
