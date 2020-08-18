@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "e84e8b95_ce324099",
+        "filename": "platform/include/tfm_ps_hal.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-18T15:21:04Z",
+      "side": 1,
+      "message": "I was on the same opinion as Jamie previously, but thinking about isolation requirements of partitions, ITS is a PSA RoT whereas PS is APP RoT. So if we disable sharing code between App RoT and PSA RoT as part of isolation requirements, then we would need to have separate HAL APis for them.\n\nSo although it is an overhead, would be good to have separation of HAL as well ?",
+      "parentUuid": "859dd889_7e635474",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 23
+      },
+      "revId": "5cbb04a21c3119b3018c7acff49b375353de068f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "86de9ae4_9f1c0a83",
         "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash_info_external.c",
         "patchSetId": 12
