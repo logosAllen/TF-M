@@ -20,6 +20,10 @@
 
 #include "flash_layout.h"
 
+#ifdef BL2
+#error "BL2 configuration is not supported"
+#endif /* BL2 */
+
 #define TOTAL_ROM_SIZE FLASH_TOTAL_SIZE
 /* 2KB of RAM (at the end of the SRAM) are reserved for system use. Using
  * this memory region for other purposes will lead to unexpected behavior.
@@ -54,12 +58,8 @@
  * of partitions is defined in accordance with this constraint.
  */
 
-#ifdef BL2
-#error "BL2 configuration is not supported"
-#else
 #define S_IMAGE_PRIMARY_PARTITION_OFFSET  SECURE_IMAGE_OFFSET
 #define NS_IMAGE_PRIMARY_PARTITION_OFFSET NON_SECURE_IMAGE_OFFSET
-#endif /* BL2 */
 
 /* TFM PSoC6 CY8CKIT_064 RAM layout:
  *
@@ -86,17 +86,12 @@
  * because we reserve space for the image header and trailer introduced by the
  * bootloader.
  */
-#ifdef BL2
-#error "BL2 configuration is not supported"
-#else
 /* Even though TFM BL2 is excluded from the build,
  * CY BL built externally is used and it needs offsets for header and trailer
  * to be taken in account.
  * */
 #define BL2_HEADER_SIZE      (0x400)
 #define BL2_TRAILER_SIZE     (0x400)
-
-#endif /* BL2 */
 
 #define IMAGE_S_CODE_SIZE \
             (FLASH_S_PARTITION_SIZE - BL2_HEADER_SIZE - BL2_TRAILER_SIZE)
@@ -179,10 +174,6 @@
             (NS_ROM_ALIAS(NS_IMAGE_PRIMARY_PARTITION_OFFSET))
 
 #define NS_PARTITION_SIZE (FLASH_NS_PARTITION_SIZE)
-
-#ifdef BL2
-#error "BL2 configuration is not supported"
-#endif /* BL2 */
 
 /* Shared data area between bootloader and runtime firmware.
  * Shared data area is allocated at the beginning of the privileged data area,
