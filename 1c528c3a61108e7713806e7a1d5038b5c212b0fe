@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc87b37a_8678a37b",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-08-18T09:20:22Z",
+      "side": 1,
+      "message": "__AS_BOUNDS is an internal, unpublished interface, and the use of it may cause future issues.\nA better solution is probably to use the symbol _NO_DEFINITIONS_IN_HEADER_FILES instead.",
+      "revId": "1c528c3a61108e7713806e7a1d5038b5c212b0fe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
