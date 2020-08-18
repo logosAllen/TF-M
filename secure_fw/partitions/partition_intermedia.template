@@ -1,0 +1,17 @@
+/*
+ * Copyright (c) 2020, Arm Limited. All rights reserved.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ *
+ */
+
+{{utilities.donotedit_warning}}
+
+#ifndef __PARTITION_INTERMEDIA_{{manifest.name.upper()}}_H__
+#define __PARTITION_INTERMEDIA_{{manifest.name.upper()}}_H__
+
+#include <stdint.h>
+
+uint8_t {{manifest.name.lower()}}_stack[{{manifest.stack_size}}] __attribute__((aligned(8)));
+
+#endif /* __PARTITION_INTERMEDIA_{{manifest.name.upper()}}_H__ */
