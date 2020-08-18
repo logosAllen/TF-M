@@ -60,6 +60,10 @@ target_sources(tfm_spm
         $<$<AND:$<BOOL:${TFM_PSA_API}>,$<STREQUAL:${CMAKE_SYSTEM_ARCHITECTURE},armv8-m.main>>:cmsis_psa/arch/tfm_arch_v8m_main.c>
         $<$<AND:$<BOOL:${TFM_PSA_API}>,$<STREQUAL:${CMAKE_SYSTEM_ARCHITECTURE},armv6-m>>:cmsis_psa/arch/tfm_arch_v6m_v7m.c>
         $<$<AND:$<BOOL:${TFM_PSA_API}>,$<STREQUAL:${CMAKE_SYSTEM_ARCHITECTURE},armv7-m>>:cmsis_psa/arch/tfm_arch_v6m_v7m.c>
+        #workaround for arch-test
+        $<$<STREQUAL:${TEST_PSA_API},IPC>:auto_generated/intermedia_client_partition.c>
+        $<$<STREQUAL:${TEST_PSA_API},IPC>:auto_generated/intermedia_server_partition.c>
+        $<$<STREQUAL:${TEST_PSA_API},IPC>:auto_generated/intermedia_driver_partition.c>
 )
 
 target_link_libraries(tfm_spm

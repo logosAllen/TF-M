@@ -102,6 +102,10 @@ def process_manifest(manifest_list_files):
         # change output path to tf-m build directory.
         if 'source_path' in manifest_item:
             outfile_name = outfile_name.split(manifest_item['source_path'])[-1]
+        
+        # workaroud for arch-test
+        if 'generated_intermedia_file' in manifest_item:
+            intermediafile_name = manifest_item['generated_intermedia_file']
 
         manifest_header_list.append(outfile_name)
 
