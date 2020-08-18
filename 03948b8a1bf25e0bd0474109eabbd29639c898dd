@@ -1,0 +1,395 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72dbed03_8e1dbb2b",
+        "filename": "platform/ext/target/musca_s1/CMSIS_Driver/Driver_Flash_MRAM.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2020-08-18T12:58:53Z",
+      "side": 1,
+      "message": "\u003d 0 is obsolete",
+      "revId": "03948b8a1bf25e0bd0474109eabbd29639c898dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f0f7f5e_f56ca942",
+        "filename": "platform/ext/target/musca_s1/CMSIS_Driver/Driver_Flash_MRAM.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2020-08-18T12:58:53Z",
+      "side": 1,
+      "message": "add new line",
+      "revId": "03948b8a1bf25e0bd0474109eabbd29639c898dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "938cdc49_d2568526",
+        "filename": "platform/ext/target/musca_s1/CMSIS_Driver/Driver_Flash_MRAM.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2020-08-18T12:58:53Z",
+      "side": 1,
+      "message": "add new line and space before {",
+      "revId": "03948b8a1bf25e0bd0474109eabbd29639c898dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "938f7b26_5b0d557b",
+        "filename": "platform/ext/target/musca_s1/CMSIS_Driver/Driver_Flash_MRAM.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2020-08-18T12:58:53Z",
+      "side": 1,
+      "message": "\u003d 0 is obsolete.",
+      "revId": "03948b8a1bf25e0bd0474109eabbd29639c898dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "081af51e_ab8a97cf",
+        "filename": "platform/ext/target/musca_s1/CMSIS_Driver/Driver_Flash_MRAM.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2020-08-18T12:58:53Z",
+      "side": 1,
+      "message": "add new line",
+      "revId": "03948b8a1bf25e0bd0474109eabbd29639c898dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14684c73_30fae703",
+        "filename": "platform/ext/target/musca_s1/CMSIS_Driver/Driver_Flash_MRAM.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2020-08-18T12:58:53Z",
+      "side": 1,
+      "message": "new line + space",
+      "revId": "03948b8a1bf25e0bd0474109eabbd29639c898dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83324cbb_108f0c8e",
+        "filename": "platform/ext/target/musca_s1/CMSIS_Driver/Driver_Flash_MRAM.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2020-08-18T12:58:53Z",
+      "side": 1,
+      "message": "new line + space",
+      "revId": "03948b8a1bf25e0bd0474109eabbd29639c898dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1114c96_274a01e1",
+        "filename": "platform/ext/target/musca_s1/Native_Driver/cache_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2020-08-18T12:58:53Z",
+      "side": 1,
+      "message": "should it be\nSPDX-License-Identifier: BSD-3-Clause\n?",
+      "revId": "03948b8a1bf25e0bd0474109eabbd29639c898dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9cabac4_3717aec2",
+        "filename": "platform/ext/target/musca_s1/Native_Driver/cache_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2020-08-18T12:58:53Z",
+      "side": 1,
+      "message": "+ space after if\nuse extra () for comparison operations",
+      "revId": "03948b8a1bf25e0bd0474109eabbd29639c898dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81214861_69ad8184",
+        "filename": "platform/ext/target/musca_s1/Native_Driver/cache_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2020-08-18T12:58:53Z",
+      "side": 1,
+      "message": "else is obsolete",
+      "revId": "03948b8a1bf25e0bd0474109eabbd29639c898dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc911257_28620680",
+        "filename": "platform/ext/target/musca_s1/Native_Driver/cache_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2020-08-18T12:58:53Z",
+      "side": 1,
+      "message": "return (p_cache-\u003ecacheichwparams \u0026 ARM_CACHEICHWPARAMS_STATS_MASK) !\u003d 0;",
+      "revId": "03948b8a1bf25e0bd0474109eabbd29639c898dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9108b0a_9598f050",
+        "filename": "platform/ext/target/musca_s1/Native_Driver/cache_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2020-08-18T12:58:53Z",
+      "side": 1,
+      "message": "the same",
+      "revId": "03948b8a1bf25e0bd0474109eabbd29639c898dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8de68349_d41be090",
+        "filename": "platform/ext/target/musca_s1/Native_Driver/cache_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2020-08-18T12:58:53Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "03948b8a1bf25e0bd0474109eabbd29639c898dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbb9affe_7c17d36c",
+        "filename": "platform/ext/target/musca_s1/Native_Driver/cache_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2020-08-18T12:58:53Z",
+      "side": 1,
+      "message": "while ((arm_cache_get_raw_intr_status(dev) \u0026 arm_cache_cec_intr_mask) \u003d\u003d 0) {\n}",
+      "revId": "03948b8a1bf25e0bd0474109eabbd29639c898dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1013fa9c_ab46f48e",
+        "filename": "platform/ext/target/musca_s1/Native_Driver/cache_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2020-08-18T12:58:53Z",
+      "side": 1,
+      "message": "remove here and in all other places",
+      "revId": "03948b8a1bf25e0bd0474109eabbd29639c898dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eff1db7f_a598dc76",
+        "filename": "platform/ext/target/musca_s1/Native_Driver/cache_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2020-08-18T12:58:53Z",
+      "side": 1,
+      "message": "see comment for line #145",
+      "revId": "03948b8a1bf25e0bd0474109eabbd29639c898dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "202007f5_b247743f",
+        "filename": "platform/ext/target/musca_s1/Native_Driver/cache_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2020-08-18T12:58:53Z",
+      "side": 1,
+      "message": "see comment for line #117",
+      "revId": "03948b8a1bf25e0bd0474109eabbd29639c898dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e763c649_f536bdd8",
+        "filename": "platform/ext/target/musca_s1/Native_Driver/cache_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2020-08-18T12:58:53Z",
+      "side": 1,
+      "message": "see comment for line #145",
+      "revId": "03948b8a1bf25e0bd0474109eabbd29639c898dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b121480_b5f0db77",
+        "filename": "platform/ext/target/musca_s1/Native_Driver/cache_drv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2020-08-18T12:58:53Z",
+      "side": 1,
+      "message": "should it be\nSPDX-License-Identifier: BSD-3-Clause\n?",
+      "revId": "03948b8a1bf25e0bd0474109eabbd29639c898dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "100da577_21986ace",
+        "filename": "platform/ext/target/musca_s1/Native_Driver/cache_drv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2020-08-18T12:58:53Z",
+      "side": 1,
+      "message": "https://trustedfirmware-a.readthedocs.io/en/latest/process/coding-style.html#header-guards",
+      "revId": "03948b8a1bf25e0bd0474109eabbd29639c898dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74d3782a_f0e88b75",
+        "filename": "platform/ext/target/musca_s1/Native_Driver/cache_drv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2020-08-18T12:58:53Z",
+      "side": 1,
+      "message": "put in alphabetical order",
+      "revId": "03948b8a1bf25e0bd0474109eabbd29639c898dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e361ed12_8e0fd223",
+        "filename": "platform/ext/target/musca_s1/Native_Driver/cache_drv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2020-08-18T12:58:53Z",
+      "side": 1,
+      "message": "MISRA will complain about using \"u\", use \"U\" instead",
+      "revId": "03948b8a1bf25e0bd0474109eabbd29639c898dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6011f2e_ce703029",
+        "filename": "platform/ext/target/musca_s1/Native_Driver/cache_drv.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000105
+      },
+      "writtenOn": "2020-08-18T12:58:53Z",
+      "side": 1,
+      "message": "remove ,",
+      "revId": "03948b8a1bf25e0bd0474109eabbd29639c898dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
