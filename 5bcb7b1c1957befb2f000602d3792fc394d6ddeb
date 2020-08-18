@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da42ba68_76b074fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-08-18T09:08:49Z",
+      "side": 1,
+      "message": "change to \u0027SPM\u0027",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "5bcb7b1c1957befb2f000602d3792fc394d6ddeb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dacae15f_c05dc03e",
+        "filename": "secure_fw/spm/include/tfm_spm_log.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-08-18T09:08:49Z",
+      "side": 1,
+      "message": "suggest put them in the same second line.",
+      "range": {
+        "startLine": 22,
+        "startChar": 52,
+        "endLine": 23,
+        "endChar": 31
+      },
+      "revId": "5bcb7b1c1957befb2f000602d3792fc394d6ddeb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7f05b02_d8291bac",
+        "filename": "secure_fw/spm/include/tfm_spm_log.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-08-18T09:08:49Z",
+      "side": 1,
+      "message": "remove line in 28,30,32,34,36,38,42,44,46,48,50,52,54,56,58,60",
+      "revId": "5bcb7b1c1957befb2f000602d3792fc394d6ddeb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
