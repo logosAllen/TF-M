@@ -91,6 +91,30 @@
       "revId": "d011bc85734ad6afad0047be522404e1c0a930e4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b59094e_d73998e6",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 11
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-08-18T07:10:29Z",
+      "side": 1,
+      "message": "The \u0027post\u0027 here is because there is a simple SystemInit() during initialization code which is regarded as a \u0027pre\u0027 init.\n\nLet Kevin decide one.",
+      "parentUuid": "1f2b0b47_ab5fbecb",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 17
+      },
+      "revId": "d011bc85734ad6afad0047be522404e1c0a930e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
