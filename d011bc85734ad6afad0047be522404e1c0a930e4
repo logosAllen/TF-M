@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8c336bf9_d3d9aded",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-19T08:03:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2ec6f9c_f406a350",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 37
+      },
+      "revId": "d011bc85734ad6afad0047be522404e1c0a930e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da4fcd51_9d7a80ee",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 11
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5ef3eab3_ceafea34",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 11
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-19T08:03:14Z",
+      "side": 1,
+      "message": "There would be a \"API Definition for Secure Partitions\"",
+      "parentUuid": "da4fcd51_9d7a80ee",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 27
+      },
+      "revId": "d011bc85734ad6afad0047be522404e1c0a930e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8bdb0439_3bd8074c",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 11
@@ -59,6 +107,30 @@
       "writtenOn": "2020-08-17T05:48:54Z",
       "side": 1,
       "message": "Do you think we need to add some lines here before \u0027Platform API\u0027? Connect two Heads looks a bit strange.",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 1
+      },
+      "revId": "d011bc85734ad6afad0047be522404e1c0a930e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0ae7ee6_e431d6d4",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 11
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-19T08:03:14Z",
+      "side": 1,
+      "message": "Yes, added that these APIs are for SPM.",
+      "parentUuid": "8bdb0439_3bd8074c",
       "range": {
         "startLine": 211,
         "startChar": 0,
@@ -154,6 +226,30 @@
       "side": 1,
       "message": "Why not keep the older name tfm_hal_init_platform()? It is not conflict with SystemInit() except there is another platform init function in SPM.",
       "parentUuid": "e8e31a9b_a196b337",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 17
+      },
+      "revId": "d011bc85734ad6afad0047be522404e1c0a930e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "339b3c28_428f0892",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 11
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-19T08:03:14Z",
+      "side": 1,
+      "message": "Agree you all, reversted to tfm_hal_platform_init.\nWell, tfm_hal_init_platform, what\u0027s the difference 😉\nI don\u0027t want to push a new PS for this.",
+      "parentUuid": "4f3daf34_6fe5ebd1",
       "range": {
         "startLine": 218,
         "startChar": 0,
