@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9eccd788_281f2e72",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000078
+      },
+      "writtenOn": "2020-08-19T21:30:54Z",
+      "side": 1,
+      "message": "tfm_ps_hal.h ?\nIt makes tfm_ps_hal_fs_info() available and it also includes tfm_its_hal.h",
+      "range": {
+        "startLine": 17,
+        "startChar": 23,
+        "endLine": 17,
+        "endChar": 24
+      },
+      "revId": "c490396b89dd62b69e5e94a529dc7885505845cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
