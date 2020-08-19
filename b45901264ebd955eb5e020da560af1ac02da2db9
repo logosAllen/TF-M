@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "090ecaed_feca2d53",
+        "filename": "secure_fw/spm/cmsis_func/main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-19T16:28:30Z",
+      "side": 1,
+      "message": "You might want to move this one to the top of the list, too (it\u0027s a little unclear what how to sort files within subdirectories).",
+      "range": {
+        "startLine": 15,
+        "startChar": 9,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "b45901264ebd955eb5e020da560af1ac02da2db9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9b1df65_84b988b9",
+        "filename": "secure_fw/spm/cmsis_func/main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-19T16:28:30Z",
+      "side": 1,
+      "message": "I don\u0027t understand the rationale for this change. It increases the level of nesting, making the code slightly harder to read. Does it change the behaviour in any way? Given that line 26 is a #error, I don\u0027t see how...",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 5
+      },
+      "revId": "b45901264ebd955eb5e020da560af1ac02da2db9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
