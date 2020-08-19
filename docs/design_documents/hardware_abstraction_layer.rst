@@ -54,8 +54,6 @@ Here lists a minimal set of necessary functionalities:
     to check the permissions of memory access.
   - **Platform API**: Provides the platform initialization, platform-specific
     memory information, system reset, etc.
-  - **Loader API**: Provides the functions to load partitions and services and
-    provides the necessary data to :term:`SPM`.
   - **Log dev API**: Provides the log system functions.
   - **Interrupt API**: Provides the interrupt functions.
 
@@ -197,13 +195,13 @@ Status code to indicate that the current number has got the max value.
 
   #define TFM_HAL_ERROR_MAX_VALUE ((tfm_hal_status_t)-6)
 
-TFM_HAL_ERROR_MEM_FAULT
------------------------
-Status code to indicate that the memory check failed.
+TFM_HAL_ERROR_ACCESS_DENIED
+---------------------------
+Status code to indicate that the memory access check failed.
 
 .. code-block:: c
 
-  #define TFM_HAL_ERROR_MEM_FAULT ((tfm_hal_status_t)-7)
+  #define TFM_HAL_ERROR_ACCESS_DENIED ((tfm_hal_status_t)-7)
 
 --------------
 
