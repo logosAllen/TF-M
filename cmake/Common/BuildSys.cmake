@@ -113,11 +113,30 @@ endmacro()
 
 macro(embedded_fixup_build_type_vars LANG)
 	#since all CMake "built in" scripts already executed, we need fo fix up some things here.
+	remove_dup_arg_strings(CMAKE_${LANG}_FLAGS_DEBUG_INIT)
+	remove_dup_arg_strings(CMAKE_${LANG}_FLAGS_MINSIZEREL_INIT)
+	remove_dup_arg_strings(CMAKE_${LANG}_FLAGS_RELEASE_INIT)
+	remove_dup_arg_strings(CMAKE_${LANG}_FLAGS_RELWITHDEBINFO_INIT)
 	set (CMAKE_${LANG}_FLAGS_DEBUG "${CMAKE_${LANG}_FLAGS_DEBUG_INIT}" CACHE STRING "Flags used by the compiler during debug builds." FORCE)
 	set (CMAKE_${LANG}_FLAGS_MINSIZEREL "${CMAKE_${LANG}_FLAGS_MINSIZEREL_INIT}" CACHE STRING "Flags used by the compiler during release builds for minimum size." FORCE)
 	set (CMAKE_${LANG}_FLAGS_RELEASE "${CMAKE_${LANG}_FLAGS_RELEASE_INIT}" CACHE STRING "Flags used by the compiler during release builds." FORCE)
 	set (CMAKE_${LANG}_FLAGS_RELWITHDEBINFO "${CMAKE_${LANG}_FLAGS_RELWITHDEBINFO_INIT}" CACHE STRING "Flags used by the compiler during release builds with debug info." FORCE)
 endmacro()
+
+#Remove duplicate arg strings
+#
+#Example
+#  remove_dup_arg_strings(my_strings)
+#
+#INPUT/OUTPUT:
+# STR  -  (mandatory) - name of variable to remove duplicates from
+#
+function(remove_dup_arg_strings STR)
+	separate_arguments(TEMP NATIVE_COMMAND ${${STR}})
+	list(REMOVE_DUPLICATES TEMP)
+	list_to_string(TMPSTR ${TEMP})
+	set(${STR} ${TMPSTR} PARENT_SCOPE)
+endfunction()
 
 
 #Convert a CMake list to a string
