@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ee299503_e728fe7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-20T19:06:30Z",
+      "side": 1,
+      "message": "Yes, this is the first step down that path.",
+      "parentUuid": "9b1ac948_030d96fa",
+      "range": {
+        "startLine": 16,
+        "startChar": 47,
+        "endLine": 17,
+        "endChar": 18
+      },
+      "revId": "c490396b89dd62b69e5e94a529dc7885505845cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0f50dc57_d7622465",
         "filename": "platform/ext/common/tfm_platform.c",
         "patchSetId": 15
@@ -71,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "4c743789_496a3e39",
+        "filename": "platform/ext/common/tfm_platform.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-20T19:06:30Z",
+      "side": 1,
+      "message": "Right. We initialise the contents of fs_info to {0, 0}, so if this function doesn\u0027t change that, num_blocks will be set to 0, which means that the validate function will return an error (PSA_ERROR_STORAGE_FAILURE). Note that the return from its_flash_get_info() is a pointer, which just gets set to NULL if an error is detected (the actual error doesn\u0027t get propagated up).\n\nThat is all a bit hidden, though, and it may be better to make it more explicit.",
+      "parentUuid": "0f50dc57_d7622465",
+      "range": {
+        "startLine": 39,
+        "startChar": 7,
+        "endLine": 39,
+        "endChar": 11
+      },
+      "revId": "c490396b89dd62b69e5e94a529dc7885505845cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab937eeb_5072b5df",
+        "filename": "platform/ext/common/tfm_platform.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-20T19:06:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fcb78e11_98cfdfed",
+      "range": {
+        "startLine": 39,
+        "startChar": 12,
+        "endLine": 39,
+        "endChar": 31
+      },
+      "revId": "c490396b89dd62b69e5e94a529dc7885505845cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7765d2c0_0942cb9f",
         "filename": "platform/ext/common/tfm_platform.c",
         "patchSetId": 15
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "95aebcff_7dd0d819",
+        "filename": "platform/ext/common/tfm_platform.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-20T19:06:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7765d2c0_0942cb9f",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 45,
+        "endChar": 30
+      },
+      "revId": "c490396b89dd62b69e5e94a529dc7885505845cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52076b07_6f642be7",
         "filename": "platform/ext/common/tfm_platform.c",
         "patchSetId": 15
@@ -111,6 +207,24 @@
     },
     {
       "key": {
+        "uuid": "4c0457e5_59fa1a98",
+        "filename": "platform/ext/common/tfm_platform.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-20T19:06:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "52076b07_6f642be7",
+      "revId": "c490396b89dd62b69e5e94a529dc7885505845cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d4b2a84_a451fd5f",
         "filename": "platform/include/tfm_its_hal.h",
         "patchSetId": 15
@@ -125,6 +239,24 @@
       "revId": "c490396b89dd62b69e5e94a529dc7885505845cc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5472c698_8f0c3f73",
+        "filename": "platform/include/tfm_its_hal.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-20T19:06:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1d4b2a84_a451fd5f",
+      "revId": "c490396b89dd62b69e5e94a529dc7885505845cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -174,6 +306,30 @@
     },
     {
       "key": {
+        "uuid": "44587ff4_d911f5a0",
+        "filename": "platform/include/tfm_its_hal.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-20T19:06:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3bb9db1a_3fb712f5",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 16
+      },
+      "revId": "c490396b89dd62b69e5e94a529dc7885505845cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "968bc1b9_fb6b2d59",
         "filename": "platform/include/tfm_ps_hal.h",
         "patchSetId": 15
@@ -188,6 +344,24 @@
       "revId": "c490396b89dd62b69e5e94a529dc7885505845cc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c540b301_e1bb354f",
+        "filename": "platform/include/tfm_ps_hal.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-20T19:06:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "968bc1b9_fb6b2d59",
+      "revId": "c490396b89dd62b69e5e94a529dc7885505845cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -234,6 +408,30 @@
       "revId": "c490396b89dd62b69e5e94a529dc7885505845cc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "176e6cbe_08c5172d",
+        "filename": "platform/include/tfm_ps_hal.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-20T19:06:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fc907ce5_fa546db5",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "c490396b89dd62b69e5e94a529dc7885505845cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
