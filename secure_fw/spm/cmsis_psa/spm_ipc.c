@@ -368,12 +368,6 @@ static void tfm_spm_partition_change_privilege(uint32_t privileged)
 }
 #endif /* if(TFM_LVL != 1) */
 
-uint32_t tfm_spm_partition_get_partition_id(uint32_t partition_idx)
-{
-    return g_spm_partition_db.partitions[partition_idx].static_data->
-           partition_id;
-}
-
 uint32_t tfm_spm_partition_get_privileged_mode(uint32_t partition_flags)
 {
     if (partition_flags & SPM_PART_FLAG_PSA_ROT) {
