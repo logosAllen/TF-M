@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65fc3cf2_ad77d9e1",
+        "filename": "platform/include/tfm_hal_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-08-20T03:38:47Z",
+      "side": 1,
+      "message": "I believe our coding style said only typedef on function is accepted.\nI know PSA specified psa_status_t, but can we use common types?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 15
+      },
+      "revId": "64249bcab8cb953782638ae8f0c85cb610da58b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
