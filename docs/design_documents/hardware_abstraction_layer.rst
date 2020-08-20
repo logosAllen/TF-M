@@ -121,89 +121,78 @@ Status Codes
 ************
 These are common status and error codes for all :term:`HAL` APIs.
 
-Types
-=====
-tfm_hal_status_t
-----------------
-This is a status code to be used as the return type of :term:`HAL` APIs.
-
-.. code-block:: c
-
-  typedef int32_t tfm_hal_status_t
-
-Error Codes
-===========
+Use int32_t as the return type of :term:`HAL` APIs.
 Negative values indicate an error. Zero and positive values indicate success.
 
 Here is the general list. The detailed usages for each error code are described
 in the API introduction sections.
 
 TFM_HAL_SUCCESS
----------------
+===============
 Status code to indicate general success.
 
 .. code-block:: c
 
-  #define TFM_HAL_SUCCESS ((tfm_hal_status_t)0)
+  #define TFM_HAL_SUCCESS ((int32_t)0)
 
 TFM_HAL_ERROR_GENERIC
----------------------
+=====================
 Status code to indicate an error that does not correspond to any defined failure
 cause.
 
 .. code-block:: c
 
-  #define TFM_HAL_ERROR_GENERIC ((tfm_hal_status_t)-1)
+  #define TFM_HAL_ERROR_GENERIC ((int32_t)-1)
 
 TFM_HAL_ERROR_NOT_INIT
-----------------------
+======================
 Status code to indicate that the module is not initialed.
 
 .. code-block:: c
 
-  #define TFM_HAL_ERROR_NOT_INIT ((tfm_hal_status_t)-2)
+  #define TFM_HAL_ERROR_NOT_INIT ((int32_t)-2)
 
 TFM_HAL_ERROR_INVALID_INPUT
----------------------------
+===========================
 Status code to indicate that the input is invalid.
 
 .. code-block:: c
 
-  #define TFM_HAL_ERROR_INVALID_INPUT ((tfm_hal_status_t)-3)
+  #define TFM_HAL_ERROR_INVALID_INPUT ((int32_t)-3)
 
 TFM_HAL_ERROR_NOT_SUPPORTED
----------------------------
+===========================
 Status code to indicate that the requested operation or a parameter is not
 supported.
 
 .. code-block:: c
 
-  #define TFM_HAL_ERROR_NOT_SUPPORTED ((tfm_hal_status_t)-4)
+  #define TFM_HAL_ERROR_NOT_SUPPORTED ((int32_t)-4)
 
 TFM_HAL_ERROR_BAD_STATE
------------------------
+=======================
 Status code to indicate that the requested action cannot be performed in the
 current state.
 
 .. code-block:: c
 
-  #define TFM_HAL_ERROR_BAD_STATE ((tfm_hal_status_t)-5)
+  #define TFM_HAL_ERROR_BAD_STATE ((int32_t)-5)
 
 TFM_HAL_ERROR_MAX_VALUE
------------------------
+=======================
 Status code to indicate that the current number has got the max value.
 
 .. code-block:: c
 
-  #define TFM_HAL_ERROR_MAX_VALUE ((tfm_hal_status_t)-6)
+  #define TFM_HAL_ERROR_MAX_VALUE ((int32_t)-6)
 
 TFM_HAL_ERROR_MEM_FAULT
------------------------
+=======================
 Status code to indicate that the memory check failed.
 
 .. code-block:: c
 
-  #define TFM_HAL_ERROR_MEM_FAULT ((tfm_hal_status_t)-7)
+  #define TFM_HAL_ERROR_MEM_FAULT ((int32_t)-7)
 
 --------------
 
