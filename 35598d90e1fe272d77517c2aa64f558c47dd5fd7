@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "adee13b2_f6bf96a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-20T09:54:52Z",
+      "side": 1,
+      "message": "Add “HAL:” would be better.",
+      "revId": "35598d90e1fe272d77517c2aa64f558c47dd5fd7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "35ba2f9e_4d0a6f28",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -18,6 +35,52 @@
         "startChar": 0,
         "endLine": 10,
         "endChar": 23
+      },
+      "revId": "35598d90e1fe272d77517c2aa64f558c47dd5fd7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4857cf8e_75cebfc7",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-20T09:54:52Z",
+      "side": 1,
+      "message": "Please remove this line.\nIt\u0027s redundant.",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 65
+      },
+      "revId": "35598d90e1fe272d77517c2aa64f558c47dd5fd7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bd11ca8_4937580e",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-20T09:54:52Z",
+      "side": 1,
+      "message": "``int32_t`` is used",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 11
       },
       "revId": "35598d90e1fe272d77517c2aa64f558c47dd5fd7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
