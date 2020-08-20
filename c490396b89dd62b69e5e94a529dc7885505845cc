@@ -2,6 +2,241 @@
   "comments": [
     {
       "key": {
+        "uuid": "9b1ac948_030d96fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-20T02:57:59Z",
+      "side": 1,
+      "message": "There are lots of compile-time decided configurations in flash_layout.h, and maybe in other files.\nGuess this is only a step towards this goal.",
+      "range": {
+        "startLine": 16,
+        "startChar": 47,
+        "endLine": 17,
+        "endChar": 18
+      },
+      "revId": "c490396b89dd62b69e5e94a529dc7885505845cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f50dc57_d7622465",
+        "filename": "platform/ext/common/tfm_platform.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-20T02:57:59Z",
+      "side": 1,
+      "message": "Doesn\u0027t return value required here?\nAlthough it\u0027s a \"static\" implementation now, if it\u0027s going to be runtime information fetching, then I think...\nHmmm, OK, the validition function right?",
+      "range": {
+        "startLine": 39,
+        "startChar": 7,
+        "endLine": 39,
+        "endChar": 11
+      },
+      "revId": "c490396b89dd62b69e5e94a529dc7885505845cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcb78e11_98cfdfed",
+        "filename": "platform/ext/common/tfm_platform.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-20T02:57:59Z",
+      "side": 1,
+      "message": "Please create a tfm_hal_its.c for this to align the HAL design: \nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/docs/design_documents/hardware_abstraction_layer.rst #line 109",
+      "range": {
+        "startLine": 39,
+        "startChar": 12,
+        "endLine": 39,
+        "endChar": 31
+      },
+      "revId": "c490396b89dd62b69e5e94a529dc7885505845cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7765d2c0_0942cb9f",
+        "filename": "platform/ext/common/tfm_platform.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-20T02:57:59Z",
+      "side": 1,
+      "message": "Please create the tfm_hal_ps.c for it.",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 45,
+        "endChar": 30
+      },
+      "revId": "c490396b89dd62b69e5e94a529dc7885505845cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52076b07_6f642be7",
+        "filename": "platform/ext/common/tfm_platform.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-20T02:57:59Z",
+      "side": 1,
+      "message": "Adding input parameter check? Usually it is preferred to have.",
+      "revId": "c490396b89dd62b69e5e94a529dc7885505845cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d4b2a84_a451fd5f",
+        "filename": "platform/include/tfm_its_hal.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-20T02:57:59Z",
+      "side": 1,
+      "message": "Could you rename the header file to \"tfm_hal_its.h\" to align the HAL design: \nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/docs/design_documents/hardware_abstraction_layer.rst #line 109",
+      "revId": "c490396b89dd62b69e5e94a529dc7885505845cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec88835b_bda7c66c",
+        "filename": "platform/include/tfm_its_hal.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-20T02:57:59Z",
+      "side": 1,
+      "message": "Suggest to move it to its_flash.h",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 2
+      },
+      "revId": "c490396b89dd62b69e5e94a529dc7885505845cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bb9db1a_3fb712f5",
+        "filename": "platform/include/tfm_its_hal.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-20T02:57:59Z",
+      "side": 1,
+      "message": "Please rename it to tfm_hal_xxx to align with the TF-M HAL design",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 16
+      },
+      "revId": "c490396b89dd62b69e5e94a529dc7885505845cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "968bc1b9_fb6b2d59",
+        "filename": "platform/include/tfm_ps_hal.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-20T02:57:59Z",
+      "side": 1,
+      "message": "Could you rename the header file to \"tfm_hal_its.h\" to align the HAL design: \nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/docs/design_documents/hardware_abstraction_layer.rst #line 109",
+      "revId": "c490396b89dd62b69e5e94a529dc7885505845cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b78e795_6041bb69",
+        "filename": "platform/include/tfm_ps_hal.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-20T02:57:59Z",
+      "side": 1,
+      "message": "Guess this is for struct flash_fs_info_t fs_info.\nAfter the struct is moved, this include can be removed.",
+      "range": {
+        "startLine": 13,
+        "startChar": 9,
+        "endLine": 13,
+        "endChar": 24
+      },
+      "revId": "c490396b89dd62b69e5e94a529dc7885505845cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc907ce5_fa546db5",
+        "filename": "platform/include/tfm_ps_hal.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-20T02:57:59Z",
+      "side": 1,
+      "message": "Please rename to tfm_hal_xxx",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "c490396b89dd62b69e5e94a529dc7885505845cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9eccd788_281f2e72",
         "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash.h",
         "patchSetId": 15
@@ -37,6 +272,30 @@
       "side": 1,
       "message": "But this file doesn\u0027t use tfm_ps_hal_fs_info().",
       "parentUuid": "9eccd788_281f2e72",
+      "range": {
+        "startLine": 17,
+        "startChar": 23,
+        "endLine": 17,
+        "endChar": 24
+      },
+      "revId": "c490396b89dd62b69e5e94a529dc7885505845cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e6b73e1_510daa11",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-20T02:57:59Z",
+      "side": 1,
+      "message": "I guess this include is only for the struct flash_fs_info_t fs_info.\nActually I think this structure does not belong to HAL, it\u0027s identical to all platforms.\nSo I\u0027d suggest to move struct flash_fs_info_t fs_info to this header.",
+      "parentUuid": "3eca46b1_8e4c5b58",
       "range": {
         "startLine": 17,
         "startChar": 23,
