@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "29901b3b_1a54f189",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-08-20T03:04:37Z",
+      "side": 1,
+      "message": "arch.h is only for library model. Functions declared in it is used for library model internally.",
+      "parentUuid": "89787b1c_4add325f",
+      "range": {
+        "startLine": 11,
+        "startChar": 59,
+        "endLine": 11,
+        "endChar": 65
+      },
+      "revId": "b5118492faf7b413e7e4f45115d19796d0f210fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1495d565_13b92109",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "cb92bf07_2f80fc07",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-08-20T03:04:37Z",
+      "side": 1,
+      "message": "will refine it.",
+      "parentUuid": "1495d565_13b92109",
+      "range": {
+        "startLine": 12,
+        "startChar": 3,
+        "endLine": 12,
+        "endChar": 65
+      },
+      "revId": "b5118492faf7b413e7e4f45115d19796d0f210fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f4cf4be8_a14da421",
         "filename": "secure_fw/spm/include/tfm_irq_list.h",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2020-08-19T16:33:21Z",
       "side": 1,
       "message": "This change seems unrelated",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 34
+      },
+      "revId": "b5118492faf7b413e7e4f45115d19796d0f210fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "112b9bb9_aefa8165",
+        "filename": "secure_fw/spm/include/tfm_irq_list.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-08-20T03:04:37Z",
+      "side": 1,
+      "message": "It used for \u0027IRQn_Type\u0027, without it will cause build error.",
+      "parentUuid": "f4cf4be8_a14da421",
       "range": {
         "startLine": 11,
         "startChar": 0,
