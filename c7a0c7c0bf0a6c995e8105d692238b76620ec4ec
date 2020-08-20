@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "429a39c0_8648ccf5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-20T13:22:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4777cfe_c304f5d3",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 1
+      },
+      "revId": "c7a0c7c0bf0a6c995e8105d692238b76620ec4ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9156856_ae4356cb",
         "filename": "docs/getting_started/tfm_sw_requirement.rst",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3fe78cbe_07d25c49",
+        "filename": "docs/getting_started/tfm_sw_requirement.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-20T13:22:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9156856_ae4356cb",
+      "range": {
+        "startLine": 141,
+        "startChar": 76,
+        "endLine": 141,
+        "endChar": 82
+      },
+      "revId": "c7a0c7c0bf0a6c995e8105d692238b76620ec4ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62c754d1_9b3da061",
         "filename": "interface/include/psa/crypto_sizes.h",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2020-08-20T11:33:26Z",
       "side": 1,
       "message": "Is there any way for this definition to reach this header? I don\u0027t see any include of the Mbed TLS config header",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 29
+      },
+      "revId": "c7a0c7c0bf0a6c995e8105d692238b76620ec4ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e121fb4_1e740c8c",
+        "filename": "interface/include/psa/crypto_sizes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-20T13:22:05Z",
+      "side": 1,
+      "message": "This is one of the issues with current header structure. Previously TF-M only defined the SHA512 config but now small profile defines a smaller SHA.\n\nI could remove this conditional include, but now this means the profile small clients would overallocate buffers than required. It would not cause any failure as mbedTLS would still be configured to reject the higher sizes. Perhaps this is the way forward now till we figure out how to export the mbedTLS config.",
+      "parentUuid": "62c754d1_9b3da061",
       "range": {
         "startLine": 83,
         "startChar": 4,
@@ -88,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "550df769_5c01d9e7",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-20T13:22:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9936ff4b_15453ec6",
+      "revId": "c7a0c7c0bf0a6c995e8105d692238b76620ec4ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56e261d2_4d9c2b65",
         "filename": "secure_fw/partitions/crypto/crypto_hash.c",
         "patchSetId": 4
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "61ae0c2e_d2b2f844",
+        "filename": "secure_fw/partitions/crypto/crypto_hash.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-20T13:22:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56e261d2_4d9c2b65",
+      "range": {
+        "startLine": 349,
+        "startChar": 80,
+        "endLine": 349,
+        "endChar": 90
+      },
+      "revId": "c7a0c7c0bf0a6c995e8105d692238b76620ec4ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "113dac16_4380ed1b",
         "filename": "secure_fw/partitions/crypto/crypto_hash.c",
         "patchSetId": 4
@@ -131,6 +245,30 @@
       "revId": "c7a0c7c0bf0a6c995e8105d692238b76620ec4ec",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20ea63fa_1699b3b5",
+        "filename": "secure_fw/partitions/crypto/crypto_hash.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-20T13:22:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "113dac16_4380ed1b",
+      "range": {
+        "startLine": 382,
+        "startChar": 11,
+        "endLine": 382,
+        "endChar": 17
+      },
+      "revId": "c7a0c7c0bf0a6c995e8105d692238b76620ec4ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
