@@ -109,6 +109,30 @@
       "revId": "61ea3a69937d890dd16dc9f8e74e5dc1d0307ce6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c5f41fa_ac3bdace",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2020-08-20T12:51:14Z",
+      "side": 1,
+      "message": "I want to avoid having to replicate what happens in the TF-M build system. \n\nIdeally, I don\u0027t want to have to link my Zephyr app with any C files from TF-M, just a single (or a few) libs that were created by the TF-M build system.\n\nBasically, I create just the os wrapper, then link the libs and veneers and os wrapper into my Zephyr app.\n\nI think this would be of great help to anyone wanting to integrate TF-M into existing systems.",
+      "parentUuid": "6ceafa64_1198391f",
+      "range": {
+        "startLine": 133,
+        "startChar": 8,
+        "endLine": 133,
+        "endChar": 22
+      },
+      "revId": "61ea3a69937d890dd16dc9f8e74e5dc1d0307ce6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
