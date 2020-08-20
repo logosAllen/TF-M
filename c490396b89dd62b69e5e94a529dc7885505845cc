@@ -283,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "9a3a8036_09c183e2",
+        "filename": "platform/include/tfm_its_hal.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-20T19:36:04Z",
+      "side": 1,
+      "message": "That\u0027s a little tricky because its_flash.h is in secure_fw/partitions/internal_trusted_storage/flash. Not sure what the cleanest way to do that is - we could move that whole file elsewhere, or put this one definition in a new file, or leave it here.",
+      "parentUuid": "ec88835b_bda7c66c",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 2
+      },
+      "revId": "c490396b89dd62b69e5e94a529dc7885505845cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3bb9db1a_3fb712f5",
         "filename": "platform/include/tfm_its_hal.h",
         "patchSetId": 15
@@ -376,6 +400,30 @@
       "writtenOn": "2020-08-20T02:57:59Z",
       "side": 1,
       "message": "Guess this is for struct flash_fs_info_t fs_info.\nAfter the struct is moved, this include can be removed.",
+      "range": {
+        "startLine": 13,
+        "startChar": 9,
+        "endLine": 13,
+        "endChar": 24
+      },
+      "revId": "c490396b89dd62b69e5e94a529dc7885505845cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc2b29c5_27b6dbb6",
+        "filename": "platform/include/tfm_ps_hal.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-20T19:36:04Z",
+      "side": 1,
+      "message": "Yes, it is for that struct.",
+      "parentUuid": "6b78e795_6041bb69",
       "range": {
         "startLine": 13,
         "startChar": 9,
@@ -494,6 +542,30 @@
       "side": 1,
       "message": "I guess this include is only for the struct flash_fs_info_t fs_info.\nActually I think this structure does not belong to HAL, it\u0027s identical to all platforms.\nSo I\u0027d suggest to move struct flash_fs_info_t fs_info to this header.",
       "parentUuid": "3eca46b1_8e4c5b58",
+      "range": {
+        "startLine": 17,
+        "startChar": 23,
+        "endLine": 17,
+        "endChar": 24
+      },
+      "revId": "c490396b89dd62b69e5e94a529dc7885505845cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cd5b38c_683a1538",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-20T19:36:04Z",
+      "side": 1,
+      "message": "As noted elsewhere, that\u0027s not as straight-forward as it sounds.",
+      "parentUuid": "1e6b73e1_510daa11",
       "range": {
         "startLine": 17,
         "startChar": 23,
