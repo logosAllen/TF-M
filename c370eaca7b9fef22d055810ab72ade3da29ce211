@@ -22,6 +22,30 @@
       "revId": "c370eaca7b9fef22d055810ab72ade3da29ce211",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d0f9237_0e375168",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_spm_db_ipc.inc.template",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-08-21T06:01:20Z",
+      "side": 1,
+      "message": "Image$$execution_region_name$$Length, is a armclang linker defined symbol, representing length of the execution region. \nNeed to manually set it in GNUARM link script, and the name must be \u0027Length\u0027.",
+      "parentUuid": "d0fe7d0b_8ff89947",
+      "range": {
+        "startLine": 121,
+        "startChar": 78,
+        "endLine": 121,
+        "endChar": 84
+      },
+      "revId": "c370eaca7b9fef22d055810ab72ade3da29ce211",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
