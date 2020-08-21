@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6c7e3686_70798cd3",
+        "filename": "docs/processes/code_review_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-08-21T04:02:39Z",
+      "side": 1,
+      "message": "Good point. Let me wait for other\u0027s input.",
+      "parentUuid": "68deaff6_0c9b55f2",
+      "range": {
+        "startLine": 155,
+        "startChar": 17,
+        "endLine": 155,
+        "endChar": 56
+      },
+      "revId": "f2d4404c4f22826c0e5afaac7b7b258c6685cd93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "06b1b575_40cd4c0a",
         "filename": "docs/processes/code_review_guide.rst",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "9308e0c3_50f2a3bf",
+        "filename": "docs/processes/code_review_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-08-21T04:02:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "06b1b575_40cd4c0a",
+      "range": {
+        "startLine": 178,
+        "startChar": 11,
+        "endLine": 178,
+        "endChar": 26
+      },
+      "revId": "f2d4404c4f22826c0e5afaac7b7b258c6685cd93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5fe31005_c6b9d868",
         "filename": "docs/processes/code_review_guide.rst",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2020-08-20T19:49:03Z",
       "side": 1,
       "message": "What if a patch affects more than one of these?",
+      "range": {
+        "startLine": 199,
+        "startChar": 4,
+        "endLine": 199,
+        "endChar": 69
+      },
+      "revId": "f2d4404c4f22826c0e5afaac7b7b258c6685cd93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ea5a7a3_8be588c0",
+        "filename": "docs/processes/code_review_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-08-21T04:02:39Z",
+      "side": 1,
+      "message": "There was a priority attribute for comparing but it looks too compilicated. Let me add them back ;)",
+      "parentUuid": "5fe31005_c6b9d868",
       "range": {
         "startLine": 199,
         "startChar": 4,
