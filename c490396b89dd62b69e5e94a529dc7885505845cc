@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "58407274_ce5dcac7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-21T13:10:21Z",
+      "side": 1,
+      "message": "Just to clarify, I would not expect all of the compile time decided configuration to be part of runtime HAL API. I think for the compile time constants, we need to move towards a concept of configuration (similar to how mbedTLS is configured by platforms). This means that platforms will configure the ITS module at build time via header/CMake.\n\nThere is also a case that the some of the constants can be removed to simplify the configuration, but that can come in later.",
+      "parentUuid": "ee299503_e728fe7c",
+      "range": {
+        "startLine": 16,
+        "startChar": 47,
+        "endLine": 17,
+        "endChar": 18
+      },
+      "revId": "c490396b89dd62b69e5e94a529dc7885505845cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0f50dc57_d7622465",
         "filename": "platform/ext/common/tfm_platform.c",
         "patchSetId": 15
