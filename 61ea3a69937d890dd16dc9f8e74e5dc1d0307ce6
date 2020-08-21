@@ -133,6 +133,30 @@
       "revId": "61ea3a69937d890dd16dc9f8e74e5dc1d0307ce6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "721d5849_dc1f4dbb",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-08-21T02:22:14Z",
+      "side": 1,
+      "message": "It ca be possible. But it might be a little complex when NS and S require different build flags. Besides, it still requires NS side to include TF-M header files. The current way should be more flexible while may cost RTOS some effort to build TF-M NS interface.\n\nBut it is very welcome if you can propose the idea to mailing list or share it in TF-M tech forum. It will be even better if you can upstream patches to enable that idea in TF-M build. It is a good time to add new feature into TF-M. :)",
+      "parentUuid": "6c5f41fa_ac3bdace",
+      "range": {
+        "startLine": 133,
+        "startChar": 8,
+        "endLine": 133,
+        "endChar": 22
+      },
+      "revId": "61ea3a69937d890dd16dc9f8e74e5dc1d0307ce6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
