@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fadbe78f_2a0d2c6b",
+        "filename": "secure_fw/include/tfm/tfm_its_flash.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-21T19:19:31Z",
+      "side": 1,
+      "message": "I\u0027m happy to put wherever it makes sense.\nWould be good to get Kevin\u0027s opinion, as he didn\u0027t like it there...",
+      "parentUuid": "9ce8bde8_b5b0d325",
+      "revId": "370fe68ad3ef4179bb8740d716e52ceb0c0f3b2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c320a70f_25968525",
         "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash.c",
         "patchSetId": 17
@@ -30,6 +48,30 @@
       "writtenOn": "2020-08-21T03:43:06Z",
       "side": 1,
       "message": "Should directly return NULL here.",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 18
+      },
+      "revId": "370fe68ad3ef4179bb8740d716e52ceb0c0f3b2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8c6037e_576c89ac",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-21T19:19:31Z",
+      "side": 1,
+      "message": "Good catch! Thanks.",
+      "parentUuid": "c320a70f_25968525",
       "range": {
         "startLine": 43,
         "startChar": 8,
