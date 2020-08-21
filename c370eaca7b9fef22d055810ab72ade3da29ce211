@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "fae2e9ed_b2ba9921",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-21T10:03:14Z",
+      "side": 1,
+      "message": "Have you checked if IAR needs similiar change?",
+      "range": {
+        "startLine": 12,
+        "startChar": 13,
+        "endLine": 12,
+        "endChar": 26
+      },
+      "revId": "c370eaca7b9fef22d055810ab72ade3da29ce211",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82803777_ccf64c0a",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld.template",
+        "patchSetId": 2
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-21T10:03:14Z",
+      "side": 1,
+      "message": "will this increase memory footprint?",
+      "range": {
+        "startLine": 415,
+        "startChar": 4,
+        "endLine": 415,
+        "endChar": 114
+      },
+      "revId": "c370eaca7b9fef22d055810ab72ade3da29ce211",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d0fe7d0b_8ff89947",
         "filename": "secure_fw/spm/cmsis_psa/tfm_spm_db_ipc.inc.template",
         "patchSetId": 2
@@ -66,6 +112,29 @@
         "startChar": 78,
         "endLine": 121,
         "endChar": 84
+      },
+      "revId": "c370eaca7b9fef22d055810ab72ade3da29ce211",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35348efc_d8bb84e5",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_spm_db_ipc.inc.template",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-21T10:03:14Z",
+      "side": 1,
+      "message": "Is it possible to use (limit - base).",
+      "range": {
+        "startLine": 121,
+        "startChar": 9,
+        "endLine": 121,
+        "endChar": 30
       },
       "revId": "c370eaca7b9fef22d055810ab72ade3da29ce211",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
