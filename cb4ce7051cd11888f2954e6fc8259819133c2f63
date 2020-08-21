@@ -22,6 +22,132 @@
       "revId": "cb4ce7051cd11888f2954e6fc8259819133c2f63",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9aa3149a_3d6b680b",
+        "filename": "docs/design_documents/psa_isolation.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-21T15:51:56Z",
+      "side": 1,
+      "message": "not clear what the 3 types are.",
+      "range": {
+        "startLine": 97,
+        "startChar": 57,
+        "endLine": 97,
+        "endChar": 64
+      },
+      "revId": "cb4ce7051cd11888f2954e6fc8259819133c2f63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d8ae9ab_2aa65e6c",
+        "filename": "docs/design_documents/psa_isolation.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-21T15:51:56Z",
+      "side": 1,
+      "message": "This means no shared code between domains. This is slighly different from what is stated here.\n\n\"All code in a domain are private to that domain and code will not be shared with other domains\"",
+      "range": {
+        "startLine": 101,
+        "startChar": 6,
+        "endLine": 102,
+        "endChar": 21
+      },
+      "revId": "cb4ce7051cd11888f2954e6fc8259819133c2f63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "047349a0_981109fc",
+        "filename": "docs/design_documents/psa_isolation.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-21T15:51:56Z",
+      "side": 1,
+      "message": "needto define what is non-prevented domain.",
+      "range": {
+        "startLine": 103,
+        "startChar": 56,
+        "endLine": 104,
+        "endChar": 8
+      },
+      "revId": "cb4ce7051cd11888f2954e6fc8259819133c2f63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60d5499e_0e9b9551",
+        "filename": "docs/design_documents/psa_isolation.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-21T15:51:56Z",
+      "side": 1,
+      "message": "I think this can be done by making SPRTL copy for every parition. I think currently we are proposing a shared object design for SPRTL.",
+      "revId": "cb4ce7051cd11888f2954e6fc8259819133c2f63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b4ee11c_9a2f29e3",
+        "filename": "docs/design_documents/psa_isolation.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-21T15:51:56Z",
+      "side": 1,
+      "message": "Is this mandatory? I mean this is a specific implementation choice we made. For rules I6, compiling/linking each binary separately and then joining them togther would be more efficient I think.",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 43
+      },
+      "revId": "cb4ce7051cd11888f2954e6fc8259819133c2f63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "225f1b54_bc0e2b18",
+        "filename": "docs/design_documents/psa_isolation.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-08-21T15:51:56Z",
+      "side": 1,
+      "message": "we seem to have missed one section, initialized data (not zero). where does that go ?",
+      "revId": "cb4ce7051cd11888f2954e6fc8259819133c2f63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
