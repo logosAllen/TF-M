@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0fe7d0b_8ff89947",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_spm_db_ipc.inc.template",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-08-21T03:40:55Z",
+      "side": 1,
+      "message": "I think it\u0027s better to name \u0027Size\u0027 since member name is \u0027stack_size\u0027.",
+      "range": {
+        "startLine": 121,
+        "startChar": 78,
+        "endLine": 121,
+        "endChar": 84
+      },
+      "revId": "c370eaca7b9fef22d055810ab72ade3da29ce211",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
