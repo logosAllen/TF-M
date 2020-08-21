@@ -82,6 +82,24 @@
     },
     {
       "key": {
+        "uuid": "8005920c_b71632e9",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-21T19:28:31Z",
+      "side": 1,
+      "message": "I\u0027d probably add a \"For all Isolation levels:\" line here for clarity",
+      "parentUuid": "5d1bc053_1c118bef",
+      "revId": "23b7d90468791af94c28d3ce71827f35127f5112",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc416bae_6083dfd4",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 4
@@ -98,6 +116,29 @@
         "startChar": 4,
         "endLine": 385,
         "endChar": 16
+      },
+      "revId": "23b7d90468791af94c28d3ce71827f35127f5112",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e45a9d3_eab26a33",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-08-21T19:28:31Z",
+      "side": 1,
+      "message": "Is this something that every platform is going to have to do, or can we just make it happen in the common code?",
+      "range": {
+        "startLine": 399,
+        "startChar": 12,
+        "endLine": 399,
+        "endChar": 66
       },
       "revId": "23b7d90468791af94c28d3ce71827f35127f5112",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
