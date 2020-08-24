@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ebff3435_b6015b6a",
+        "filename": "docs/user_guides/tfm_psa_api_test_guide.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-08-24T19:22:09Z",
+      "side": 1,
+      "message": "Done, have removed PS \u0026 ITS in favour of just STORAGE, as it should be all that\u0027s needed for most people",
+      "parentUuid": "ebf814f3_92b3ff98",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "3e52190ea4fa62415b768ef4d338a0e7d77097cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40b7c46d_6d4f1b25",
         "filename": "docs/user_guides/tfm_psa_api_test_guide.rst",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "30b5cbcc_59b0d18e",
+        "filename": "docs/user_guides/tfm_psa_api_test_guide.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-08-24T19:22:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40b7c46d_6d4f1b25",
+      "range": {
+        "startLine": 52,
+        "startChar": 42,
+        "endLine": 52,
+        "endChar": 65
+      },
+      "revId": "3e52190ea4fa62415b768ef4d338a0e7d77097cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79a89449_e66c02b2",
         "filename": "docs/user_guides/tfm_psa_api_test_guide.rst",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "3e52190ea4fa62415b768ef4d338a0e7d77097cb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7db82ea8_e202ad9b",
+        "filename": "docs/user_guides/tfm_psa_api_test_guide.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-08-24T19:22:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79a89449_e66c02b2",
+      "range": {
+        "startLine": 74,
+        "startChar": 37,
+        "endLine": 74,
+        "endChar": 74
+      },
+      "revId": "3e52190ea4fa62415b768ef4d338a0e7d77097cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
