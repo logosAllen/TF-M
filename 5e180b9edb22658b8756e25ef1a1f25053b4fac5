@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ef47e934_a3c1a510",
+        "filename": "tools/index.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-08-24T09:04:43Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "04674c10_5dfa6b4d",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 2
+      },
+      "revId": "5e180b9edb22658b8756e25ef1a1f25053b4fac5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08ffc85a_92c55254",
         "filename": "tools/index.rst",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-08-20T15:20:49Z",
       "side": 1,
       "message": "The extension is assumed to be .rst in table of content\n    tf_fuzz/docs/index",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 1
+      },
+      "revId": "5e180b9edb22658b8756e25ef1a1f25053b4fac5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b173f0d_c61361d8",
+        "filename": "tools/index.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-08-24T09:04:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08ffc85a_92c55254",
       "range": {
         "startLine": 11,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "46148b3f_e29bc62b",
+        "filename": "tools/tf_fuzz/docs/index.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-08-24T09:04:43Z",
+      "side": 1,
+      "message": "Added",
+      "parentUuid": "422bc2b9_22ff96d5",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 13
+      },
+      "revId": "5e180b9edb22658b8756e25ef1a1f25053b4fac5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ce1b0a9_2d7281bf",
         "filename": "tools/tf_fuzz/docs/index.rst",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2020-08-20T15:20:49Z",
       "side": 1,
       "message": "A blank line is required after -----",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 10,
+        "endChar": 15
+      },
+      "revId": "5e180b9edb22658b8756e25ef1a1f25053b4fac5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cce4e66_542a367a",
+        "filename": "tools/tf_fuzz/docs/index.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-08-24T09:04:43Z",
+      "side": 1,
+      "message": "Added",
+      "parentUuid": "2ce1b0a9_2d7281bf",
       "range": {
         "startLine": 9,
         "startChar": 1,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "0a40376a_e01fb14b",
+        "filename": "tools/tf_fuzz/docs/lib_dir.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-08-24T09:04:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "426d45ab_d8bec02b",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 7
+      },
+      "revId": "5e180b9edb22658b8756e25ef1a1f25053b4fac5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1f3b77a3_b2b8b7c8",
         "filename": "tools/tf_fuzz/docs/parser_dir.rst",
         "patchSetId": 1
@@ -128,6 +248,30 @@
       "writtenOn": "2020-08-20T15:20:49Z",
       "side": 1,
       "message": "Please remove special formatting from titles",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 10
+      },
+      "revId": "5e180b9edb22658b8756e25ef1a1f25053b4fac5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e26f6cc3_441e4604",
+        "filename": "tools/tf_fuzz/docs/parser_dir.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-08-24T09:04:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f3b77a3_b2b8b7c8",
       "range": {
         "startLine": 2,
         "startChar": 0,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "e92d4159_29f6d105",
+        "filename": "tools/tf_fuzz/docs/regression_dir.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-08-24T09:04:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d780e17a_92a3a412",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 14
+      },
+      "revId": "5e180b9edb22658b8756e25ef1a1f25053b4fac5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "20d60e81_f845af71",
         "filename": "tools/tf_fuzz/docs/template_dir.rst",
         "patchSetId": 1
@@ -174,6 +342,30 @@
       "writtenOn": "2020-08-20T15:20:49Z",
       "side": 1,
       "message": "Please remove special formatting from titles",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 12
+      },
+      "revId": "5e180b9edb22658b8756e25ef1a1f25053b4fac5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35bacc39_c032ae91",
+        "filename": "tools/tf_fuzz/docs/template_dir.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-08-24T09:04:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20d60e81_f845af71",
       "range": {
         "startLine": 2,
         "startChar": 0,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "65c73c76_bc4a2312",
+        "filename": "tools/tf_fuzz/docs/tests_dir.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-08-24T09:04:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f252008_d37d6aef",
+      "range": {
+        "startLine": 2,
+        "startChar": 2,
+        "endLine": 2,
+        "endChar": 9
+      },
+      "revId": "5e180b9edb22658b8756e25ef1a1f25053b4fac5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fdce6fa8_cbb4ba47",
         "filename": "tools/tf_fuzz/docs/tf_fuzz_dir.rst",
         "patchSetId": 1
@@ -220,6 +436,30 @@
       "writtenOn": "2020-08-20T15:20:49Z",
       "side": 1,
       "message": "Indentation is not required",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 94
+      },
+      "revId": "5e180b9edb22658b8756e25ef1a1f25053b4fac5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "780c3450_9244bf72",
+        "filename": "tools/tf_fuzz/docs/tf_fuzz_dir.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-08-24T09:04:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdce6fa8_cbb4ba47",
       "range": {
         "startLine": 11,
         "startChar": 0,
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "8fbcbada_71a41f59",
+        "filename": "tools/tf_fuzz/docs/utility_dir.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-08-24T09:04:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aadec75a_042c8ee3",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 11
+      },
+      "revId": "5e180b9edb22658b8756e25ef1a1f25053b4fac5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f55f85b5_7caf4ca1",
         "filename": "tools/tf_fuzz/docs/visualStudio_dir.rst",
         "patchSetId": 1
@@ -266,6 +530,30 @@
       "writtenOn": "2020-08-20T15:20:49Z",
       "side": 1,
       "message": "Please remove special formatting from titles",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 16
+      },
+      "revId": "5e180b9edb22658b8756e25ef1a1f25053b4fac5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ea6d449_7fb19bb7",
+        "filename": "tools/tf_fuzz/docs/visualStudio_dir.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2020-08-24T09:04:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f55f85b5_7caf4ca1",
       "range": {
         "startLine": 2,
         "startChar": 0,
