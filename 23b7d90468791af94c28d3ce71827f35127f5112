@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "26c70fc2_ba819e8f",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-08-24T04:58:21Z",
+      "side": 1,
+      "message": "Is it possible to separate read and write, which makes write-only possible for future extension?",
+      "parentUuid": "54659ce8_8d7ac627",
+      "revId": "23b7d90468791af94c28d3ce71827f35127f5112",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d217897_657087a0",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 4
@@ -35,6 +53,53 @@
         "startChar": 19,
         "endLine": 306,
         "endChar": 43
+      },
+      "revId": "23b7d90468791af94c28d3ce71827f35127f5112",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db11bc45_2e18b320",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-08-24T04:58:21Z",
+      "side": 1,
+      "message": "I think so.",
+      "parentUuid": "3d217897_657087a0",
+      "range": {
+        "startLine": 306,
+        "startChar": 19,
+        "endLine": 306,
+        "endChar": 43
+      },
+      "revId": "23b7d90468791af94c28d3ce71827f35127f5112",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dec80f8_a71909d0",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-08-24T04:58:21Z",
+      "side": 1,
+      "message": "So the static here means there would be dynamic things?\n\nI think the basic \u0027tfm_hal_setup_static_(isolation_)boundaries()\u0027 is good enough, or to align with other function name \u0027tfm_hal_isolation_static_boundaries_setup()\u0027 is good as well.\n\nThese items needs to be done in this function:\n\n1. Setup SAU/IDAU which isolates S/NS;\n2. (Configurable) Setup RO /ROXN /RWXN attribute for whole image;\n3. (Enhancement to point 2.) If possible, Setup RO/ROXN/RWXN for SPM code, and disable accessing (or at least unprivileged accessing) to memory out of SPM code.\n4. If 1, 2 or 3 is done already in SystemInit(), do double check in this function to see if 1, 2 ,3 is configured correctly (Checking the ON bit status is the least requirement).",
+      "range": {
+        "startLine": 330,
+        "startChar": 0,
+        "endLine": 330,
+        "endChar": 30
       },
       "revId": "23b7d90468791af94c28d3ce71827f35127f5112",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
@@ -123,6 +188,30 @@
     },
     {
       "key": {
+        "uuid": "cfdd8869_721a52ad",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-08-24T04:58:21Z",
+      "side": 1,
+      "message": "[To be clarified by author] I believe these info are contained in platform internal data structure while setting up isolation objects.",
+      "parentUuid": "bc416bae_6083dfd4",
+      "range": {
+        "startLine": 385,
+        "startChar": 4,
+        "endLine": 385,
+        "endChar": 16
+      },
+      "revId": "23b7d90468791af94c28d3ce71827f35127f5112",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3e45a9d3_eab26a33",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 4
@@ -139,6 +228,53 @@
         "startChar": 12,
         "endLine": 399,
         "endChar": 66
+      },
+      "revId": "23b7d90468791af94c28d3ce71827f35127f5112",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73aeb9d5_6a5552c7",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-08-24T04:58:21Z",
+      "side": 1,
+      "message": "[To be clarified by author] Platform only implementation level 1 could skip implementing this API. The sentence here sounds like a practical implementation inside SPM which should not be mentioned in this doc.",
+      "parentUuid": "3e45a9d3_eab26a33",
+      "range": {
+        "startLine": 399,
+        "startChar": 12,
+        "endLine": 399,
+        "endChar": 66
+      },
+      "revId": "23b7d90468791af94c28d3ce71827f35127f5112",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e5bbdf8_0e0f672f",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-08-24T04:58:21Z",
+      "side": 1,
+      "message": "\u0027config\u0027 means updating an existing thing, while here we want to do is:\n\ncreate a new isolation boundary based on inputs.\n\nA \u0027void *\u0027 type object need to be returned after successful creating.\nIf we are creating an object for one partition, the necessary information needs to be given to platform. It can be:\n\n- A partition specific platform data, which holds the memory data for this partition.\n\n- The partition static data structure - less prefer as unnecessary data structures are exposed to platform.\n\n- Give the memory data one by one - less prefer as there would be at least 3 times calling for each memory regions, with MMIO then more would be involved.\n\nso the name is ideally \u0027tfm_hal_allocate_dynamic_(isolation_)boundary\u0027, the parameter would be:\n\n  void *platform_data; // for partition associated platform data",
+      "range": {
+        "startLine": 414,
+        "startChar": 19,
+        "endLine": 414,
+        "endChar": 50
       },
       "revId": "23b7d90468791af94c28d3ce71827f35127f5112",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
