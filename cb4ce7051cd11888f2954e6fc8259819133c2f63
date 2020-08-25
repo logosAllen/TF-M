@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "29284d93_c9e0be55",
+        "filename": "docs/design_documents/psa_isolation.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-08-25T07:37:27Z",
+      "side": 1,
+      "message": "TODO",
+      "parentUuid": "9aa3149a_3d6b680b",
+      "range": {
+        "startLine": 97,
+        "startChar": 57,
+        "endLine": 97,
+        "endChar": 64
+      },
+      "revId": "cb4ce7051cd11888f2954e6fc8259819133c2f63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2d8ae9ab_2aa65e6c",
         "filename": "docs/design_documents/psa_isolation.rst",
         "patchSetId": 4
@@ -111,6 +135,24 @@
     },
     {
       "key": {
+        "uuid": "25428659_2a2e6e43",
+        "filename": "docs/design_documents/psa_isolation.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-08-25T07:37:27Z",
+      "side": 1,
+      "message": "Then that\u0027s not shared library.",
+      "parentUuid": "60d5499e_0e9b9551",
+      "revId": "cb4ce7051cd11888f2954e6fc8259819133c2f63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0b4ee11c_9a2f29e3",
         "filename": "docs/design_documents/psa_isolation.rst",
         "patchSetId": 4
@@ -134,6 +176,30 @@
     },
     {
       "key": {
+        "uuid": "d1baa70c_7c4dd408",
+        "filename": "docs/design_documents/psa_isolation.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-08-25T07:37:27Z",
+      "side": 1,
+      "message": "Well, as this document would be helpful for future expansion then let\u0027s update this part.",
+      "parentUuid": "0b4ee11c_9a2f29e3",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 43
+      },
+      "revId": "cb4ce7051cd11888f2954e6fc8259819133c2f63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "225f1b54_bc0e2b18",
         "filename": "docs/design_documents/psa_isolation.rst",
         "patchSetId": 4
@@ -145,6 +211,24 @@
       "writtenOn": "2020-08-21T15:51:56Z",
       "side": 1,
       "message": "we seem to have missed one section, initialized data (not zero). where does that go ?",
+      "revId": "cb4ce7051cd11888f2954e6fc8259819133c2f63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbc07f90_18daa4a7",
+        "filename": "docs/design_documents/psa_isolation.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-08-25T07:37:27Z",
+      "side": 1,
+      "message": "This is COMMON under GNUARM which belong to during the Image. And in ARMCLANG this is set as ZI already. Let me add more description here.",
+      "parentUuid": "225f1b54_bc0e2b18",
       "revId": "cb4ce7051cd11888f2954e6fc8259819133c2f63",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
