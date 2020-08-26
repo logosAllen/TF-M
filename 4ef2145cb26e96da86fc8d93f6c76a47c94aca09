@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39fb856d_b00e5ed4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-08-26T13:51:05Z",
+      "side": 1,
+      "message": "A bit misleading, because its scope is very narrow, focusing only on the crypto keys:\n\nDocs: Design of the crypto key HAL",
+      "range": {
+        "startLine": 7,
+        "startChar": 20,
+        "endLine": 7,
+        "endChar": 26
+      },
+      "revId": "4ef2145cb26e96da86fc8d93f6c76a47c94aca09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cd27360_7f499e48",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-08-26T13:51:05Z",
+      "side": 1,
+      "message": "crypto key",
+      "range": {
+        "startLine": 9,
+        "startChar": 13,
+        "endLine": 9,
+        "endChar": 19
+      },
+      "revId": "4ef2145cb26e96da86fc8d93f6c76a47c94aca09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc2f4660_1e9999ee",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 1959,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-08-26T13:51:05Z",
+      "side": 1,
+      "message": "This ROTPK API also has defined in TF-M tfm_plat_crypto_keys.h. It is used by the bootloader (MCUboot) to authenticates the public key, which is used to verify the image\u0027s signature. It might worth to include here as well. \n\nenum tfm_plat_err_t\ntfm_plat_get_rotpk_hash(uint8_t image_id,\n                        uint8_t *rotpk_hash,\n                        uint32_t *rotpk_hash_size);",
+      "range": {
+        "startLine": 1959,
+        "startChar": 0,
+        "endLine": 1959,
+        "endChar": 17
+      },
+      "revId": "4ef2145cb26e96da86fc8d93f6c76a47c94aca09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93dd651b_ad3aba1d",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 2010,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-08-26T13:51:05Z",
+      "side": 1,
+      "message": "Symmetric attestation use a different API currently:\n\nenum tfm_plat_err_t tfm_plat_get_symmetric_iak(uint8_t *key_buf,\n                                               size_t buf_len,\n                                               size_t *key_len,\n                                               psa_algorithm_t *key_alg);\n\nFurther symmetric attestation defines an optional API to get the key-id:\n\nenum tfm_plat_err_t tfm_plat_get_symmetric_iak_id(void *kid_buf,\n                                                  size_t buf_len,\n                                                  size_t *kid_len);",
+      "range": {
+        "startLine": 2010,
+        "startChar": 0,
+        "endLine": 2010,
+        "endChar": 30
+      },
+      "revId": "4ef2145cb26e96da86fc8d93f6c76a47c94aca09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
