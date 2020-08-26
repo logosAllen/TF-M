@@ -18,15 +18,6 @@
 #error TFM_LVL is not defined!
 #endif
 
-/* Follow CMSE flag definitions */
-#define MEM_CHECK_MPU_READWRITE         (1 << 0x0)
-#define MEM_CHECK_AU_NONSECURE          (1 << 0x1)
-#define MEM_CHECK_MPU_UNPRIV            (1 << 0x2)
-#define MEM_CHECK_MPU_READ              (1 << 0x3)
-#define MEM_CHECK_MPU_NONSECURE         (1 << 0x4)
-#define MEM_CHECK_NONSECURE             (MEM_CHECK_AU_NONSECURE | \
-                                         MEM_CHECK_MPU_NONSECURE)
-
 /**
  * \brief Check whether a memory range is inside a memory region.
  *
@@ -418,17 +409,7 @@ static enum tfm_status_e mem_attr_check(struct mem_attr_info_t attr,
     return secure_mem_attr_check(attr, flags);
 }
 
-/**
- * \brief Check whether a memory access is allowed to access to a memory range
- *
- * \param[in] p      The start address of the range to check
- * \param[in] s      The size of the range to check
- * \param[in] flags  The flags indicating the access permissions.
- *
- * \return TFM_SUCCESS if the access is allowed,
- *         TFM_ERROR_GENERIC otherwise.
- */
-static int32_t has_access_to_region(const void *p, size_t s, uint8_t flags)
+int32_t tfm_has_access_to_region(const void *p, size_t s, uint8_t flags)
 {
     struct security_attr_info_t security_attr;
     struct mem_attr_info_t mem_attr;
@@ -491,7 +472,7 @@ int32_t tfm_core_has_read_access_to_region(const void *p, size_t s,
         flags |= MEM_CHECK_NONSECURE;
     }
 
-    return has_access_to_region(p, s, flags);
+    return tfm_has_access_to_region(p, s, flags);
 }
 
 int32_t tfm_core_has_write_access_to_region(void *p, size_t s,
@@ -510,5 +491,5 @@ int32_t tfm_core_has_write_access_to_region(void *p, size_t s,
         flags |= MEM_CHECK_NONSECURE;
     }
 
-    return has_access_to_region(p, s, flags);
+    return tfm_has_access_to_region(p, s, flags);
 }
