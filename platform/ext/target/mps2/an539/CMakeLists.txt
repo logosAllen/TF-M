@@ -101,6 +101,7 @@ target_sources(platform_s
         native_drivers/systimer_armv8-m_drv.c
         native_drivers/syscounter_armv8-m_cntrl_drv.c
         spm_hal.c
+        tfm_hal_isolation.c
         target_cfg.c
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>

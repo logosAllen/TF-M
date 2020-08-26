@@ -98,6 +98,7 @@ target_sources(platform_s
         services/src/tfm_platform_system.c
         target_cfg.c
         spm_hal.c
+        tfm_hal_isolation.c
         boot_hal.c
         ${PLATFORM_DIR}/ext/common/uart_stdout.c
         ${PLATFORM_DIR}/ext/common/template/attest_hal.c

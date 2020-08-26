@@ -97,6 +97,7 @@ target_sources(platform_s
         native_drivers/mpc_sie_drv.c
         native_drivers/ppc_sse300_drv.c
         spm_hal.c
+        tfm_hal_isolation.c
         native_drivers/mpu_armv8m_drv.c
         cmsis_drivers/Driver_MPC.c
         cmsis_drivers/Driver_SSE300_PPC.c

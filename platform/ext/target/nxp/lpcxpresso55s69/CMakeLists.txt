@@ -84,6 +84,7 @@ target_sources(platform_s
     PRIVATE
         target_cfg.c
         spm_hal.c
+        tfm_hal_isolation.c
         Native_Driver/project_template/s/board.c
         Native_Driver/project_template/s/clock_config.c
         Native_Driver/project_template/s/peripherals.c
