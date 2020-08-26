@@ -22,6 +22,30 @@
       "revId": "67ff93b9af90ce2e49ee0b5f9d83d270b77243b1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a9075b3_3f640cda",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-08-26T14:31:25Z",
+      "side": 1,
+      "message": "Good spot. will add in the comment instead.\nAnd this statement is not correct, the correct one should be:\n\n((stk_top + 1) \u0026 ~((uintptr_t)0x7));\n\nWhile using an array for the stack, user may give the `N - 1` bytes offset as the limit, this is to shift the stack pointer to a valid offset.",
+      "parentUuid": "c790531c_cf91f1d7",
+      "range": {
+        "startLine": 70,
+        "startChar": 55,
+        "endLine": 70,
+        "endChar": 74
+      },
+      "revId": "67ff93b9af90ce2e49ee0b5f9d83d270b77243b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
