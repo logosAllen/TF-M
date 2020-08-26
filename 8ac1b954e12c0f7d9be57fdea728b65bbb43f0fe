@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "655e483b_1e788e9b",
+        "filename": "secure_fw/spm/cmsis_psa/CMakeLists.inc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-08-26T10:27:31Z",
+      "side": 1,
+      "message": "I was thinking if we need to define these as a MACRO, as showing: common/xxxx.c and cmsis_xxxx/xxx.c would makes more sense.\n\nBut this is a tiny update, can be done in another separate patch, please check if there are other reviewer\u0027s comment.",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 23
+      },
+      "revId": "8ac1b954e12c0f7d9be57fdea728b65bbb43f0fe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
