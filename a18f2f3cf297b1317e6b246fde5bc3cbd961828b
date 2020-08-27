@@ -92,6 +92,30 @@
       "revId": "a18f2f3cf297b1317e6b246fde5bc3cbd961828b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2b91ed4_54adceb1",
+        "filename": "secure_fw/spm/include/tfm_spm_log.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-27T07:19:11Z",
+      "side": 1,
+      "message": "This is for scalibility. Imagine you had new higher log level, e.g. TFM_SPM_LOG_LEVEL_DEBUG+1.\nThen the SPMLOG_DBGMSGXXX should be enabled when the TFM_SPM_LOG_LEVEL \u003d\u003d TFM_SPM_LOG_LEVEL_DEBUG or TFM_SPM_LOG_LEVEL \u003d\u003d TFM_SPM_LOG_LEVEL_DEBUG+1, which equals to TFM_SPM_LOG_LEVEL \u003e\u003d TFM_SPM_LOG_LEVEL_DEBUG.\nYou need to change this line. Sometimes it\u0027s easy to be ignored.\nThat\u0027s why directly use \u003e\u003d is better. And it is the fact that as long as TFM_SPM_LOG_LEVEL \u003e\u003d TFM_SPM_LOG_LEVEL_DEBUG, the following APIs should be defined, not only TFM_SPM_LOG_LEVEL \u003d\u003d TFM_SPM_LOG_LEVEL_DEBUG.",
+      "parentUuid": "f4c62bb8_652739dd",
+      "range": {
+        "startLine": 27,
+        "startChar": 23,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "a18f2f3cf297b1317e6b246fde5bc3cbd961828b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
