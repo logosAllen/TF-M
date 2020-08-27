@@ -164,6 +164,30 @@
       "revId": "a18f2f3cf297b1317e6b246fde5bc3cbd961828b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b9e3ad4_897bb5bc",
+        "filename": "secure_fw/spm/include/tfm_spm_log.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-27T08:44:17Z",
+      "side": 1,
+      "message": "I don\u0027t think they conflict with each other.\nThere is still the \u0027\u003d\u0027 in the \u0027\u003e\u003d\u0027.\nIt\u0027s only because it\u0027s the highest level of log.\nIt should be the same as \"TFM_SPM_LOG_LEVEL \u003e\u003d TFM_SPM_LOG_LEVEL_RELEASE\" to  me.\nAnyway, please take your own call, @Shawn.",
+      "parentUuid": "317c9b38_47d4a65f",
+      "range": {
+        "startLine": 27,
+        "startChar": 23,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "a18f2f3cf297b1317e6b246fde5bc3cbd961828b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
