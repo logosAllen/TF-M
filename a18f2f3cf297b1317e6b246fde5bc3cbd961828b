@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "09a34f05_b522619a",
+        "filename": "secure_fw/spm/include/tfm_spm_log.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-27T09:50:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "60411321_6c162e61",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "a18f2f3cf297b1317e6b246fde5bc3cbd961828b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74c9b7a2_9453bc5b",
         "filename": "secure_fw/spm/include/tfm_spm_log.h",
         "patchSetId": 6
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "yes, it also can be checked in cmake file.",
       "parentUuid": "74c9b7a2_9453bc5b",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "a18f2f3cf297b1317e6b246fde5bc3cbd961828b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e0e223e_1c92cae2",
+        "filename": "secure_fw/spm/include/tfm_spm_log.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-08-27T09:50:11Z",
+      "side": 1,
+      "message": "Don\u0027t rely on cmake, not every one use cmake 😉",
+      "parentUuid": "0827af2c_b00e3c46",
       "range": {
         "startLine": 22,
         "startChar": 5,
