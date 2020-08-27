@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "60411321_6c162e61",
+        "filename": "secure_fw/spm/include/tfm_spm_log.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-08-27T08:53:01Z",
+      "side": 1,
+      "message": "size_t defined in stdlib.h, not stdint.h\nuint32_t defined in stdint.h\nnecessary headers already included.",
+      "parentUuid": "15bf342b_bd421276",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "a18f2f3cf297b1317e6b246fde5bc3cbd961828b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "74c9b7a2_9453bc5b",
         "filename": "secure_fw/spm/include/tfm_spm_log.h",
         "patchSetId": 6
