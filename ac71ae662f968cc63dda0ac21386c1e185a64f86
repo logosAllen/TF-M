@@ -46,6 +46,30 @@
       "revId": "ac71ae662f968cc63dda0ac21386c1e185a64f86",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8af5e878_2b2a7ddf",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-08-27T16:18:18Z",
+      "side": 1,
+      "message": "Yeah bit silly to have an else with only a comment so have moved the comment.\n\nI followed the existing file which has implementations for both v6m and v7m. I suppose it could be useful if there is ever a platform that uses a v7m core for secure.",
+      "parentUuid": "2f1d95c3_5ff028b2",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 23
+      },
+      "revId": "ac71ae662f968cc63dda0ac21386c1e185a64f86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
