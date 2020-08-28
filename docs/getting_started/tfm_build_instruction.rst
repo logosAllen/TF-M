@@ -17,43 +17,66 @@ TF-M build steps
 TF-M uses `cmake <https://cmake.org/overview/>`__ to provide an out-of-source
 build environment. The instructions are below.
 
-.. Note::
-
-    It is recommended to build each different build configurations in separate
-    directories.
-
 Getting the source-code
 =======================
 .. code-block:: bash
 
     cd <TF-M base folder>
     git clone https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git
-    git clone https://github.com/ARMmbed/mbed-crypto.git -b mbedcrypto-3.0.1
-    git clone https://git.trustedfirmware.org/TF-M/tf-m-tests.git
-    git clone https://github.com/JuulLabs-OSS/mcuboot.git -b v1.6.0
 
 .. Note::
-   For building with Armclang compiler version 6.10.0, please follow the note
+
+ - For building with Armclang compiler version 6.10.0, please follow the note
    in :ref:`docs/getting_started/tfm_sw_requirement:External dependencies` section.
-
-.. Note::
-   For building with the IAR toolchain, please see the notes in
+ - For building with the IAR toolchain, please see the notes in
    :doc:`software requirements <tfm_build_instruction_iar>`
 
-Build steps for the AN521 target platform:
-==========================================
+Build steps 
+===========
+
+TF-M build system will try to fetch all dependent projects with appropriate 
+versions and allocate them inside the build tree. If you have local copies 
+already or want to avoid downloading it every build time you can specify 
+PATHs to the dependent projects explicitly like:
+
+    - MbedCrypto: -DMBEDCRYPTO_PATH=/projects/mbed-crypto 
+    - CMSIS_5:    -DCMSIS_5_PATH=/projects/CMSIS_5  
+    - MCUBoot:    -DMCUBOOT_PATH=/projects/mcuboot  
+
+There is no difference in building TF-M for any supported platforms 
+using command line tools: Linux or Windows (or even OSX with a good luck).
+
+These parameters have to be specified explivitly in order to build TF-M:
+    1. TFM_PLATFORM = the target platform as a folder name down to /platform/ext/target 
+    2. CMAKE_TOOLCHAIN_FILE = The build tools as a path to a toolchain file
+
+By default MinSizeRel configuration builds. A Different build type specified 
+by: -DCMAKE_BUILD_TYPE=Debug. 
+The full list of default options is in 
+<TF-M base folder>/config/config_default.cmake
+
+Example: building TF-M for AN521 platform using GCC:
+====================================================
 .. code-block:: bash
 
     cd <TF-M base folder>
     cd trusted-firmware-m
-    mkdir cmake_build
-    cd cmake_build
-    cmake ../ -G"Unix Makefiles" -DTARGET_PLATFORM=AN521 -DCOMPILER=ARMCLANG
-    cmake --build ./ -- install
+    cmake -S . -B cmake_build -G"Unix Makefiles" -DTFM_PLATFORM=mps2/an521 -DCMAKE_TOOLCHAIN_FILE=toolchain_GNUARM.cmake
+    cmake -B cmake_build -- install
+
+.. Note::
+
+    It is recommended to build each different build configurations in separate
+    directories.
+
+================================================================================
+
+Rest of the text is obsolete and need update new build system
+=============================================================
+
 
 Regression Tests for the AN521 target platform
 ==============================================
-*TF-M build regression tests on Linux*
 
 .. code-block:: bash
 
@@ -64,16 +87,6 @@ Regression Tests for the AN521 target platform
     cmake -G"Unix Makefiles" -DPROJ_CONFIG=`readlink -f ../configs/ConfigRegression.cmake` -DTARGET_PLATFORM=AN521 -DCOMPILER=ARMCLANG ../
     cmake --build ./ -- install
 
-*TF-M build regression tests on Windows*
-
-.. code-block:: bash
-
-    cd <TF-M base folder>
-    cd trusted-firmware-m
-    mkdir cmake_test
-    cd cmake_test
-    cmake -G"Unix Makefiles" -DPROJ_CONFIG=`cygpath -am ../configs/ConfigRegression.cmake` -DTARGET_PLATFORM=AN521 -DCOMPILER=ARMCLANG ../
-    cmake --build ./ -- install
 
 Build for PSA Developer API compliance tests
 ============================================
@@ -379,4 +392,4 @@ The following table describes the differences between the configurations:
 
 --------------
 
-*Copyright (c) 2017-2020, Arm Limited. All rights reserved.*
+*Copyright (c) 2017-2020, Arm Limited. All rights reserved.   
