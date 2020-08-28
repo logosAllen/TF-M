@@ -22,6 +22,30 @@
       "revId": "0c889d2c9f0ccb7698e0101a415f8884441eabf7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfcec286_d711772d",
+        "filename": "secure_fw/spm/common/psa_client_service_apis.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-08-28T09:40:24Z",
+      "side": 1,
+      "message": "IPC only.\nCurious about why putting them in common/ folder.",
+      "parentUuid": "8a14ec9f_f469829e",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "0c889d2c9f0ccb7698e0101a415f8884441eabf7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
