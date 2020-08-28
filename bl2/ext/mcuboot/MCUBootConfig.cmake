@@ -30,7 +30,7 @@ if (BL2)
 	validate_cache_value(MCUBOOT_SIGNATURE_TYPE)
 
 	#FixMe: These checks can be removed when the upgrade strategies in question are upstreamed to the original MCUBoot repo.
-	if (TARGET_PLATFORM STREQUAL "MUSCA_A" OR TARGET_PLATFORM STREQUAL "AN524")
+	if (TARGET_PLATFORM STREQUAL "AN524")
 		if (MCUBOOT_REPO STREQUAL "UPSTREAM")
 		    message(WARNING "The 'UPSTREAM' MCUBoot repository cannot be used when building for ${TARGET_PLATFORM}. Your choice was overridden.")
 		endif()
@@ -62,9 +62,8 @@ if (BL2)
 			set(MCUBOOT_ENC_IMAGES On)
 		endif()
 
-		set_property(CACHE MCUBOOT_UPGRADE_STRATEGY PROPERTY STRINGS "OVERWRITE_ONLY;SWAP")
-		if (${MCUBOOT_UPGRADE_STRATEGY} STREQUAL "NO_SWAP" OR
-			${MCUBOOT_UPGRADE_STRATEGY} STREQUAL "RAM_LOADING")
+		set_property(CACHE MCUBOOT_UPGRADE_STRATEGY PROPERTY STRINGS "OVERWRITE_ONLY;SWAP;RAM_LOADING")
+		if (${MCUBOOT_UPGRADE_STRATEGY} STREQUAL "NO_SWAP")
 			message(WARNING "The ${MCUBOOT_UPGRADE_STRATEGY} upgrade strategy cannot be used when building against"
 				" upstream MCUBoot. Your choice was overriden.")
 			mcuboot_override_upgrade_strategy("OVERWRITE_ONLY")
