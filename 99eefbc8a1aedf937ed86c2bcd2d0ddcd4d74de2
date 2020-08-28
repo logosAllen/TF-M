@@ -94,6 +94,30 @@
       "revId": "99eefbc8a1aedf937ed86c2bcd2d0ddcd4d74de2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d5b22e0_f95b6a74",
+        "filename": "secure_fw/spm/cmsis_func/spm_func.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-08-28T05:03:56Z",
+      "side": 1,
+      "message": "That is the point here. There is no other level in Library model. Thus it is very enough to mention that it will always be privileged mode in Library model.\nMentioning other levels here can be vague that it may mislead readers that there will be other levels to be supported in library model.",
+      "parentUuid": "6c5fbf0e_1217a7dd",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 16
+      },
+      "revId": "99eefbc8a1aedf937ed86c2bcd2d0ddcd4d74de2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
