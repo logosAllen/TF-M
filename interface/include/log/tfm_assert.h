@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -8,7 +8,7 @@
 #ifndef __TFM_ASSERT_H__
 #define __TFM_ASSERT_H__
 
-#include "tfm_log_raw.h"
+#include "secure_fw/partitions/lib/sprt/include/tfm_log_raw.h"
 
 /* Functions and macros in this file is for 'thread mode' usage. */
 

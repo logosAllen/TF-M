@@ -9,7 +9,7 @@
 
 #include "tfm_crypto_api.h"
 #include "tfm_crypto_defs.h"
-#include "log/tfm_log.h"
+#include "tfm_log.h"
 
 /*
  * \brief This Mbed TLS include is needed to initialise the memory allocator
