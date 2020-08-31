@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "d3d7c2ae_5a898613",
+        "filename": "docs/processes/code_review_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-08-31T03:21:32Z",
+      "side": 1,
+      "message": "This should be avoided by defining a better structure guideline.",
+      "parentUuid": "3ae2096b_3f291f2a",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 7
+      },
+      "revId": "536553657be37b16f977fc8f73b0f9d64dff85ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3e015556_dca1da02",
         "filename": "docs/processes/code_review_guide.rst",
         "patchSetId": 2
