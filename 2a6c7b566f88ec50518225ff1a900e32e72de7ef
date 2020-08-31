@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a9f441c_22538759",
+        "filename": "platform/ext/target/musca_a/preload.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-08-31T06:35:02Z",
+      "side": 1,
+      "message": "This is toolchain dependent and will not work for IAR.\n\nIAR wants this to be \"Cortex-M33.no_dsp\".\n\nThis should preferably be redone to decouple it from gnuarm/armclang.\n\nThe same applies to all targets I guess.",
+      "revId": "2a6c7b566f88ec50518225ff1a900e32e72de7ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
