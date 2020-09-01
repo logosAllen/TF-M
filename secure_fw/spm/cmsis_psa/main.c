@@ -11,6 +11,7 @@
 #include "spm_ipc.h"
 #include "tfm_hal_platform.h"
 #include "tfm_irq_list.h"
+#include "tfm_hal_defs.h"
 #include "tfm_nspm.h"
 #include "tfm_spm_hal.h"
 #include "tfm_version.h"
@@ -150,11 +151,9 @@ int main(void)
         tfm_core_panic();
     }
 
-#ifdef CONFIG_TFM_ENABLE_MEMORY_PROTECT
-    if (tfm_spm_hal_setup_isolation_hw() != TFM_PLAT_ERR_SUCCESS) {
+    if (tfm_spm_setup_static_isolation() != TFM_SUCCESS) {
         tfm_core_panic();
     }
-#endif /* CONFIG_TFM_ENABLE_MEMORY_PROTECT */
 
     /*
      * Prioritise secure exceptions to avoid NS being able to pre-empt
