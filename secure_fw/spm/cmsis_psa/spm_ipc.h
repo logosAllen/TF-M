@@ -9,6 +9,7 @@
 #define __SPM_IPC_H__
 
 #include <stdint.h>
+#include "isolation.h"
 #include "spm_partition_defs.h"
 #include "tfm_arch.h"
 #include "tfm_list.h"
@@ -517,5 +518,7 @@ void notify_with_signal(int32_t partition_id, psa_signal_t signal);
 int32_t get_irq_line_for_signal(int32_t partition_id,
                                 psa_signal_t signal,
                                 IRQn_Type *irq_line);
+
+int32_t tfm_spm_setup_static_isolation(void);
 
 #endif /* __SPM_IPC_H__ */
