@@ -117,6 +117,30 @@
     },
     {
       "key": {
+        "uuid": "be72b917_4d59b652",
+        "filename": "secure_fw/partitions/crypto/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-02T00:53:15Z",
+      "side": 1,
+      "message": "It turns out that only CMake 3.18 can work. Thus it requires to update the minimum cmake version if the implementation won\u0027t be changed.",
+      "parentUuid": "0ea82f2d_a083a64c",
+      "range": {
+        "startLine": 115,
+        "startChar": 27,
+        "endLine": 115,
+        "endChar": 52
+      },
+      "revId": "a6302dc9eb26af1a768dcc46ab737520fc755975",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "93953f62_75c58d3b",
         "filename": "secure_fw/partitions/crypto/CMakeLists.txt",
         "patchSetId": 2
