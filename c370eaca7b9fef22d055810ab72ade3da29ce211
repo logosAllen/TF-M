@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "60fafe50_d404f6b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-09-02T12:22:38Z",
+      "side": 1,
+      "message": "I don\u0027t see this $$Length variable being used anywhere outside of the gnu linker, so it appears fine as is for IAR.\n\nBuilds and runs on IAR anyway.",
+      "parentUuid": "be81e3eb_ad1005df",
+      "range": {
+        "startLine": 12,
+        "startChar": 13,
+        "endLine": 12,
+        "endChar": 26
+      },
+      "revId": "c370eaca7b9fef22d055810ab72ade3da29ce211",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82803777_ccf64c0a",
         "filename": "platform/ext/common/gcc/tfm_common_s.ld.template",
         "patchSetId": 2
