@@ -96,6 +96,29 @@
     },
     {
       "key": {
+        "uuid": "c4b7e692_ff7537e3",
+        "filename": "secure_fw/spm/cmsis_psa/include/spm_ipc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-09-02T11:02:20Z",
+      "side": 1,
+      "message": "could you add some description for these member since some name are too simple to get the meaning, like \"ndeps\" ?",
+      "range": {
+        "startLine": 85,
+        "startChar": 3,
+        "endLine": 96,
+        "endChar": 19
+      },
+      "revId": "c370eaca7b9fef22d055810ab72ade3da29ce211",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d0fe7d0b_8ff89947",
         "filename": "secure_fw/spm/cmsis_psa/tfm_spm_db_ipc.inc.template",
         "patchSetId": 2
