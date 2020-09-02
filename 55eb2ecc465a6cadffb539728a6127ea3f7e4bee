@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "78a503f9_1f3cd363",
+        "filename": "docs/getting_started/tfm_build_instruction.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-02T01:02:05Z",
+      "side": 1,
+      "message": "Hmmm, not sure if \u003d\u003c 6.10.1 can still work with current implementation. Only armasm in \u003d\u003c 6.10.1 can recognize legacy assembly code format.",
+      "range": {
+        "startLine": 29,
+        "startChar": 21,
+        "endLine": 29,
+        "endChar": 53
+      },
+      "revId": "55eb2ecc465a6cadffb539728a6127ea3f7e4bee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a934205f_9cb57e9a",
+        "filename": "docs/getting_started/tfm_build_instruction.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-02T01:02:05Z",
+      "side": 1,
+      "message": "trailing space",
+      "range": {
+        "startLine": 34,
+        "startChar": 11,
+        "endLine": 34,
+        "endChar": 12
+      },
+      "revId": "55eb2ecc465a6cadffb539728a6127ea3f7e4bee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76ff1c18_2e996bda",
+        "filename": "docs/getting_started/tfm_build_instruction.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-02T01:02:05Z",
+      "side": 1,
+      "message": "trailing space",
+      "range": {
+        "startLine": 37,
+        "startChar": 75,
+        "endLine": 37,
+        "endChar": 76
+      },
+      "revId": "55eb2ecc465a6cadffb539728a6127ea3f7e4bee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6ca33aca_5338509c",
         "filename": "docs/getting_started/tfm_build_instruction.rst",
         "patchSetId": 1
@@ -64,6 +133,52 @@
         "startChar": 0,
         "endLine": 74,
         "endChar": 61
+      },
+      "revId": "55eb2ecc465a6cadffb539728a6127ea3f7e4bee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deeb13e2_10a77d10",
+        "filename": "docs/getting_started/tfm_build_instruction.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-02T01:02:05Z",
+      "side": 1,
+      "message": "It may be necessary to specify the supported version of Armclang",
+      "range": {
+        "startLine": 87,
+        "startChar": 126,
+        "endLine": 87,
+        "endChar": 134
+      },
+      "revId": "55eb2ecc465a6cadffb539728a6127ea3f7e4bee",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f023d2f_777b809a",
+        "filename": "docs/getting_started/tfm_build_instruction.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-02T01:02:05Z",
+      "side": 1,
+      "message": "Trailing space and the ending * is lost.",
+      "range": {
+        "startLine": 395,
+        "startChar": 59,
+        "endLine": 395,
+        "endChar": 62
       },
       "revId": "55eb2ecc465a6cadffb539728a6127ea3f7e4bee",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
