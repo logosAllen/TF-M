@@ -22,27 +22,15 @@
 
 LR_CODE S_CODE_START {
 
-    /****  This initial section contains common code for secure binary */
-    ER_TFM_CODE S_CODE_START S_CODE_SIZE {
+    /**** This initial section contains mainly the SPM code */
+    ER_TFM_CODE S_CODE_START {
         *.o (RESET +First)
-        * (+RO)
+        * (+RO-CODE)
     }
 
-    /**** Unprivileged Secure code start here */
-    TFM_UNPRIV_CODE +0 ALIGN 32 {
-        platform_retarget_dev.o (+RO)
-        device_definition.o (+RO)
-        *(SFN)
-        *armlib*
-        *libtfmsprt.a (+RO)
-    }
-
-    /**** PSA RoT RO part (CODE + RODATA) start here */
-    /*
-     * This empty, zero long execution region is here to mark the start address
-     * of PSA RoT code.
-     */
+    /**** PSA RoT CODE starts here */
     TFM_PSA_CODE_START +0 ALIGN 32 EMPTY 0x0 {
+        /* Address mark */
     }
 
 {% for manifest in manifests %}
@@ -53,12 +41,12 @@ LR_CODE S_CODE_START {
     {{manifest.manifest.name}}_LINKER +0 ALIGN 32 {
     {% if manifest.attr.linker_pattern.library_list %}
         {% for pattern in manifest.attr.linker_pattern.library_list %}
-        {{pattern}} (+RO)
+        {{pattern}} (+RO-CODE)
         {% endfor %}
     {% endif %}
     {% if manifest.attr.linker_pattern.object_list %}
         {% for pattern in manifest.attr.linker_pattern.object_list %}
-        {{pattern}} (+RO)
+        {{pattern}} (+RO-CODE)
         {% endfor %}
     {% endif %}
         *({{manifest.manifest.name}}_ATTR_FN)
@@ -69,19 +57,14 @@ LR_CODE S_CODE_START {
 
     {% endif %}
 {% endfor %}
-    /*
-     * This empty, zero long execution region is here to mark the end address
-     * of PSA RoT code.
-     */
+
     TFM_PSA_CODE_END +0 ALIGN 32 EMPTY 0x0 {
+        /* Address mark */
     }
 
-    /**** APPLICATION RoT RO part (CODE + RODATA) start here */
-    /*
-     * This empty, zero long execution region is here to mark the start address
-     * of APP RoT code.
-     */
+    /**** APPLICATION RoT CODE starts here */
     TFM_APP_CODE_START +0 ALIGN 32 EMPTY 0x0 {
+        /* Address mark */
     }
 
 {% for manifest in manifests %}
@@ -92,12 +75,12 @@ LR_CODE S_CODE_START {
     {{manifest.manifest.name}}_LINKER +0 ALIGN 32 {
     {% if manifest.attr.linker_pattern.library_list %}
         {% for pattern in manifest.attr.linker_pattern.library_list %}
-        {{pattern}} (+RO)
+        {{pattern}} (+RO-CODE)
         {% endfor %}
     {% endif %}
     {% if manifest.attr.linker_pattern.object_list %}
         {% for pattern in manifest.attr.linker_pattern.object_list %}
-        {{pattern}} (+RO)
+        {{pattern}} (+RO-CODE)
         {% endfor %}
     {% endif %}
         *({{manifest.manifest.name}}_ATTR_FN)
@@ -108,21 +91,100 @@ LR_CODE S_CODE_START {
 
     {% endif %}
 {% endfor %}
-    /*
-     * This empty, zero long execution region is here to mark the end address
-     * of APP RoT code.
-     */
+
     TFM_APP_CODE_END +0 ALIGN 32 EMPTY 0x0 {
+        /* Address mark */
     }
 
-#if defined(S_CODE_SRAM_ALIAS_BASE)
-    /* eFlash driver code that gets copied from Flash to SRAM */
-    ER_CODE_SRAM S_CODE_SRAM_ALIAS_BASE ALIGN 4 {
-        Driver_GFC100_EFlash.o (+RO)
-        gfc100_eflash_drv.o (+RO)
-        musca_b1_eflash_drv.o (+RO)
+    /**** Unprivileged Secure code start here */
+    TFM_UNPRIV_CODE +0 ALIGN 32 {
+        platform_retarget_dev.o (+RO-CODE)
+        device_definition.o (+RO-CODE)
+        *(SFN)
+        *armlib* (+RO-CODE)
+        *libtfmsprt.a (+RO-CODE)
     }
-#endif
+
+    /****  This initial section contains mainly SPM RO data */
+    ER_TFM_RODATA +0 ALIGN 32 {
+        * (+RO-DATA)
+    }
+
+    /**** PSA RoT RO data starts here */
+    TFM_PSA_RODATA_START +0 ALIGN 32 EMPTY 0x0 {
+        /* Address mark */
+    }
+
+{% for manifest in manifests %}
+    {% if manifest.manifest.type == 'PSA-ROT' %}
+    {% if manifest.attr.conditional %}
+#ifdef {{manifest.attr.conditional}}
+    {% endif %}
+    {{manifest.manifest.name}}_RODATA +0 ALIGN 32 {
+    {% if manifest.attr.linker_pattern.library_list %}
+        {% for pattern in manifest.attr.linker_pattern.library_list %}
+        {{pattern}} (+RO-DATA)
+        {% endfor %}
+    {% endif %}
+    {% if manifest.attr.linker_pattern.object_list %}
+        {% for pattern in manifest.attr.linker_pattern.object_list %}
+        {{pattern}} (+RO-DATA)
+        {% endfor %}
+    {% endif %}
+        *({{manifest.manifest.name}}_ATTR_RODATA)
+    }
+    {% if manifest.attr.conditional %}
+#endif /* {{manifest.attr.conditional}} */
+    {% endif %}
+
+    {% endif %}
+{% endfor %}
+
+    TFM_PSA_RODATA_END +0 ALIGN 32 EMPTY 0x0 {
+        /* Address mark */
+    }
+
+    /**** APPLICATION RoT RO data starts here */
+    TFM_APP_RODATA_START +0 ALIGN 32 EMPTY 0x0 {
+        /* Address mark */
+    }
+
+{% for manifest in manifests %}
+    {% if manifest.manifest.type == 'APPLICATION-ROT' %}
+    {% if manifest.attr.conditional %}
+#ifdef {{manifest.attr.conditional}}
+    {% endif %}
+    {{manifest.manifest.name}}_RODATA +0 ALIGN 32 {
+    {% if manifest.attr.linker_pattern.library_list %}
+        {% for pattern in manifest.attr.linker_pattern.library_list %}
+        {{pattern}} (+RO-DATA)
+        {% endfor %}
+    {% endif %}
+    {% if manifest.attr.linker_pattern.object_list %}
+        {% for pattern in manifest.attr.linker_pattern.object_list %}
+        {{pattern}} (+RO-DATA)
+        {% endfor %}
+    {% endif %}
+        *({{manifest.manifest.name}}_ATTR_RODATA)
+    }
+    {% if manifest.attr.conditional %}
+#endif /* {{manifest.attr.conditional}} */
+    {% endif %}
+
+    {% endif %}
+{% endfor %}
+
+    TFM_APP_RODATA_END +0 ALIGN 32 EMPTY 0x0 {
+        /* Address mark */
+    }
+
+    /**** Unprivileged Secure RO data starts here */
+    TFM_UNPRIV_RODATA +0 ALIGN 32 {
+        platform_retarget_dev.o (+RO-DATA)
+        device_definition.o (+RO-DATA)
+        *armlib* (+RO-DATA)
+        *libtfmsprt.a (+RO-DATA)
+    }
 
     /**** Base address of secure data area */
     TFM_SECURE_DATA_START S_DATA_START {
@@ -140,14 +202,6 @@ LR_CODE S_CODE_START {
      * beginning of privileged data region in multi-core topology.
      */
 #ifndef TFM_MULTI_CORE_TOPOLOGY
-    /* Shared area between BL2 and runtime to exchange data */
-    TFM_SHARED_DATA +0 ALIGN 32 OVERLAY EMPTY BOOT_TFM_SHARED_DATA_SIZE {
-    }
-
-    /* MSP */
-    ARM_LIB_STACK_MSP +0 ALIGN 32 OVERLAY EMPTY S_MSP_STACK_SIZE {
-    }
-
     /* PSP is unprivileged in single-core topology */
     ARM_LIB_STACK +0 ALIGN 32 EMPTY S_PSP_STACK_SIZE {
     }
@@ -202,17 +256,12 @@ LR_CODE S_CODE_START {
     TFM_APP_RW_STACK_END +0 ALIGN 32 EMPTY 0x0 {
     }
 
-#ifdef TFM_MULTI_CORE_TOPOLOGY
 #ifdef S_DATA_PRIV_START
     /**** Privileged data area base address specified by multi-core platform */
     TFM_SECURE_PRIV_DATA_BOUNDARY S_DATA_PRIV_START {
     }
 #endif
 
-    /*
-     * Move BL2 shared area and MSP stack to the beginning of privileged data
-     * area in multi-core topology.
-     */
     /* Shared area between BL2 and runtime to exchange data */
     TFM_SHARED_DATA +0 ALIGN 32 OVERLAY EMPTY BOOT_TFM_SHARED_DATA_SIZE {
     }
@@ -221,6 +270,7 @@ LR_CODE S_CODE_START {
     ARM_LIB_STACK_MSP +0 ALIGN 32 OVERLAY EMPTY S_MSP_STACK_SIZE {
     }
 
+#ifdef TFM_MULTI_CORE_TOPOLOGY
     /* PSP is privileged in multi-core topology */
     ARM_LIB_STACK +0 ALIGN 32 EMPTY S_PSP_STACK_SIZE {
     }
@@ -291,6 +341,21 @@ LR_CODE S_CODE_START {
      * size of the SRAM available.
      */
     ScatterAssert(ImageLimit(SRAM_WATERMARK) <= S_DATA_START + S_DATA_SIZE)
+
+#if defined(S_CODE_SRAM_ALIAS_BASE)
+    /* eFlash driver code that gets copied from Flash to SRAM */
+    ER_EFLASH_DRIVER_CODE S_CODE_SRAM_ALIAS_BASE ALIGN 32 {
+        Driver_GFC100_EFlash.o (+RO-CODE)
+        gfc100_eflash_drv.o (+RO-CODE)
+        musca_b1_eflash_drv.o (+RO-CODE)
+    }
+
+    ER_EFLASH_DRIVER_RODATA +0 ALIGN 32 {
+        Driver_GFC100_EFlash.o (+RO-DATA)
+        gfc100_eflash_drv.o (+RO-DATA)
+        musca_b1_eflash_drv.o (+RO-DATA)
+    }
+#endif
 }
 
 #ifndef TFM_MULTI_CORE_TOPOLOGY
