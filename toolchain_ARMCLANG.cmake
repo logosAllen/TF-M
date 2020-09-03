@@ -42,7 +42,7 @@ macro(_compiler_reload)
             # future, better handling should be implemented.
             # string(APPEND CMAKE_SYSTEM_PROCESSOR "+fp")
         else()
-            # string(APPEND CMAKE_SYSTEM_PROCESSOR "+nofp")
+            string(APPEND CMAKE_SYSTEM_PROCESSOR "+nofp")
         endif()
     endif()
 
