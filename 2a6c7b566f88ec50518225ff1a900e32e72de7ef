@@ -16,6 +16,24 @@
       "revId": "2a6c7b566f88ec50518225ff1a900e32e72de7ef",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4824de29_0f03147e",
+        "filename": "platform/ext/target/musca_a/preload.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-09-03T19:50:45Z",
+      "side": 1,
+      "message": "I have worked around the issue in the toolchain_IARARM.cmake file.",
+      "parentUuid": "6a9f441c_22538759",
+      "revId": "2a6c7b566f88ec50518225ff1a900e32e72de7ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
