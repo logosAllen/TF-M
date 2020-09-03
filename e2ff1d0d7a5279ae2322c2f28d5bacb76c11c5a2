@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "50938714_ad8fae5f",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-03T14:44:50Z",
+      "side": 1,
+      "message": "There were a lot of issues when trying to use armasm, using armclang as a compiler was the best solution that could be found. This is also related to having to have version 3.15. I can dig up the list of issues if needed but I think it was roughly a week of engineering time on trying to make it work, if you want a sense of the scale of the issues.\n\nNote that armclang can compile legacy armasm code - it just requires a newish version. It\u0027s on my todo list to work out which version it is but I\u0027ve only had one report of this so far.",
+      "parentUuid": "6008650f_32546dfb",
+      "range": {
+        "startLine": 16,
+        "startChar": 23,
+        "endLine": 16,
+        "endChar": 31
+      },
+      "revId": "e2ff1d0d7a5279ae2322c2f28d5bacb76c11c5a2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "47bf13c9_33fb4fbc",
         "filename": "toolchain_ARMCLANG.cmake",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-07-29T03:38:37Z",
       "side": 1,
       "message": "-masm\u003dauto can be more flexible.",
+      "range": {
+        "startLine": 29,
+        "startChar": 10,
+        "endLine": 29,
+        "endChar": 16
+      },
+      "revId": "e2ff1d0d7a5279ae2322c2f28d5bacb76c11c5a2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09224ca3_9cf9d255",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-03T14:44:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47bf13c9_33fb4fbc",
       "range": {
         "startLine": 29,
         "startChar": 10,
