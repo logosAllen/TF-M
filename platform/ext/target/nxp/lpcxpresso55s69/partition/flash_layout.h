@@ -1,6 +1,7 @@
 /*
  * Copyright (c) 2018-2020 Arm Limited. All rights reserved.
  * Copyright (c) 2020 Cypress Semiconductor Corporation. All rights reserved.
+ * Copyright (c) 2020 Linaro. All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,7 +19,35 @@
 #ifndef __FLASH_LAYOUT_H__
 #define __FLASH_LAYOUT_H__
 
-/* Flash layout on LPC55S69 without BL2:
+/* Flash layout on LPC55S69 with BL2 (multiple image boot):
+ *
+ * 0x0000_0000 BL2 - MCUBoot (32 KB)
+ * 0x0000_8000 Secure image     primary slot (150 KB)
+ * 0x0002_D800 Non-secure image primary slot (130 KB)
+ * 0x0004_B800 Secure image     secondary slot (150 KB)
+ * 0x0007_1000 Non-secure image secondary slot (130 KB)
+ * 0x0008_F000 Scratch area (1 KB)
+ * 0x0008_F400 Protected Storage Area (16 KB)
+ * 0x0009_3400 Internal Trusted Storage Area (8 KB)
+ * 0x0009_5400 NV counters area (512 B)
+ * 0x0009_5600 Unused (10 KB)
+ *
+ * Flash layout on MPS2 AN521 with BL2 (single image boot):
+ *
+ * 0x0000_0000 BL2 - MCUBoot (32 KB)
+ * 0x0000_8000 Primary image area (280 KB):
+ *    0x0000_8000 Secure     image primary (150 KB)
+ *    0x0002_D800 Non-secure image primary (130 KB)
+ * 0x0004_B800 Secondary image area (280 KB):
+ *    0x0004_B800 Secure     image secondary (150 KB)
+ *    0x0007_1000 Non-secure image secondary (130 KB)
+ * 0x0008_F000 Scratch area (1 KB)
+ * 0x0008_F400 Protected Storage Area (16 KB)
+ * 0x0009_3400 Internal Trusted Storage Area (8 KB)
+ * 0x0009_5400 NV counters area (512 B)
+ * 0x0009_5600 Unused (10 KB)
+ *
+ * Flash layout on LPC55S69 without BL2:
  *
  * 0x0000_0000 Primary image area(576 kB):
  *    0x0000_0000 Secure     image primary
@@ -38,21 +67,21 @@
  */
 
 /* Size of a Secure and of a Non-secure image */
-#define FLASH_S_PARTITION_SIZE                (0x40000)       /* S partition: 256 kB*/
-#define FLASH_NS_PARTITION_SIZE               (0x40000)       /* NS partition: 256 kB*/
+#define FLASH_S_PARTITION_SIZE          (0x28000) /* S partition: 160 KB */
+#define FLASH_NS_PARTITION_SIZE         (0x18000) /* NS partition: 96 KB */
 #define FLASH_MAX_PARTITION_SIZE        ((FLASH_S_PARTITION_SIZE >   \
                                           FLASH_NS_PARTITION_SIZE) ? \
                                          FLASH_S_PARTITION_SIZE :    \
                                          FLASH_NS_PARTITION_SIZE)
 
 /* Sector size of the embedded flash hardware (erase/program) */
-#define FLASH_AREA_IMAGE_SECTOR_SIZE        (512)           /* 512 B. Flash memory program/erase operations have a page granularity. */
+#define FLASH_AREA_IMAGE_SECTOR_SIZE    (512)        /* 512 B. Flash memory program/erase operations have a page granularity. */
 
-/* FLASH size */
-#define FLASH_TOTAL_SIZE                    (0x00098000)    /* 608 kB. The last 17 pages (10KB) are reserved on the 640KB flash. Sub-regiuon is 32KB, so avalble for application is 608KB. */
+/* Flash size, same as FLASH0_SIZE */
+#define FLASH_TOTAL_SIZE                (0x00098000) /* 608 KB. The last 17 pages (10 KB) are reserved on the 640 KB flash. Sub-region is 32KB, so available for application is 608 KB. */
 
 /* Flash layout info for BL2 bootloader */
-#define FLASH_BASE_ADDRESS                  (0x00000000)
+#define FLASH_BASE_ADDRESS              (0x00000000)
 
 #ifdef BL2
 /* Offset and size definitions of the flash partitions that are handled by the
@@ -61,7 +90,7 @@
  * swapping.
  */
 #define FLASH_AREA_BL2_OFFSET      (0x0)
-#define FLASH_AREA_BL2_SIZE        (0x20000) /* 128 KB */
+#define FLASH_AREA_BL2_SIZE        (0x8000) /* 32 KB */
 
 #if !defined(MCUBOOT_IMAGE_NUMBER) || (MCUBOOT_IMAGE_NUMBER == 1)
 /* Secure + Non-secure image primary slot */
@@ -74,12 +103,14 @@
 #define FLASH_AREA_2_OFFSET        (FLASH_AREA_0_OFFSET + FLASH_AREA_0_SIZE)
 #define FLASH_AREA_2_SIZE          (FLASH_S_PARTITION_SIZE + \
                                     FLASH_NS_PARTITION_SIZE)
-/* Not used, only the Non-swapping firmware upgrade operation
- * is supported on Musca-B1.
- */
+/* Scratch area */
 #define FLASH_AREA_SCRATCH_ID      (FLASH_AREA_2_ID + 1)
 #define FLASH_AREA_SCRATCH_OFFSET  (FLASH_AREA_2_OFFSET + FLASH_AREA_2_SIZE)
-#define FLASH_AREA_SCRATCH_SIZE    (0)
+#define FLASH_AREA_SCRATCH_SIZE    (2 * FLASH_AREA_IMAGE_SECTOR_SIZE)
+/* The maximum number of status entries supported by the bootloader. */
+#define MCUBOOT_STATUS_MAX_ENTRIES ((FLASH_S_PARTITION_SIZE + \
+                                     FLASH_NS_PARTITION_SIZE) / \
+                                    FLASH_AREA_SCRATCH_SIZE)
 /* Maximum number of image sectors supported by the bootloader. */
 #define MCUBOOT_MAX_IMG_SECTORS    ((FLASH_S_PARTITION_SIZE + \
                                      FLASH_NS_PARTITION_SIZE) / \
@@ -101,12 +132,13 @@
 #define FLASH_AREA_3_ID            (FLASH_AREA_2_ID + 1)
 #define FLASH_AREA_3_OFFSET        (FLASH_AREA_2_OFFSET + FLASH_AREA_2_SIZE)
 #define FLASH_AREA_3_SIZE          (FLASH_NS_PARTITION_SIZE)
-/* Not used, only the Non-swapping firmware upgrade operation
- * is supported on Musca-B1.
- */
+/* Scratch area */
 #define FLASH_AREA_SCRATCH_ID      (FLASH_AREA_3_ID + 1)
 #define FLASH_AREA_SCRATCH_OFFSET  (FLASH_AREA_3_OFFSET + FLASH_AREA_3_SIZE)
-#define FLASH_AREA_SCRATCH_SIZE    (0)
+#define FLASH_AREA_SCRATCH_SIZE    (2 * FLASH_AREA_IMAGE_SECTOR_SIZE)
+/* The maximum number of status entries supported by the bootloader. */
+#define MCUBOOT_STATUS_MAX_ENTRIES (FLASH_MAX_PARTITION_SIZE / \
+                                    FLASH_AREA_SCRATCH_SIZE)
 /* Maximum number of image sectors supported by the bootloader. */
 #define MCUBOOT_MAX_IMG_SECTORS    (FLASH_MAX_PARTITION_SIZE / \
                                     FLASH_AREA_IMAGE_SECTOR_SIZE)
@@ -114,13 +146,7 @@
 #error "Only MCUBOOT_IMAGE_NUMBER 1 and 2 are supported!"
 #endif /* MCUBOOT_IMAGE_NUMBER */
 
-/* Not used, only the Non-swapping firmware upgrade operation
- * is supported on Musca-B1. The maximum number of status entries
- * supported by the bootloader.
- */
-#define MCUBOOT_STATUS_MAX_ENTRIES      (0)
-
-#else
+#else /* NO BL2 */
 
 /* Secure + Non-secure image primary slot */
 #define FLASH_AREA_0_ID            (1)
@@ -138,9 +164,9 @@
  * FLASH_NV_COUNTERS_AREA_OFFSET point to offsets in flash, but reads and writes
  * to these addresses are redirected to Code SRAM by Driver_Flash.c.
  */
-#define FLASH_PS_AREA_OFFSET           (FLASH_AREA_SCRATCH_OFFSET + \
+#define FLASH_PS_AREA_OFFSET            (FLASH_AREA_SCRATCH_OFFSET + \
                                          FLASH_AREA_SCRATCH_SIZE)
-#define FLASH_PS_AREA_SIZE             (0x2000)   /* 8 KB */
+#define FLASH_PS_AREA_SIZE              (0x2000)   /* 8 KB */
 
 /* Internal Trusted Storage (ITS) Service definitions */
 #define FLASH_ITS_AREA_OFFSET           (FLASH_PS_AREA_OFFSET + \
@@ -217,7 +243,7 @@
 
 /* NV Counters definitions */
 #define TFM_NV_COUNTERS_AREA_ADDR    FLASH_NV_COUNTERS_AREA_OFFSET
-#define TFM_NV_COUNTERS_AREA_SIZE    FLASH_NV_COUNTERS_AREA_SIZE
+#define TFM_NV_COUNTERS_AREA_SIZE    FLASH_AREA_IMAGE_SECTOR_SIZE
 #define TFM_NV_COUNTERS_SECTOR_ADDR  FLASH_NV_COUNTERS_AREA_OFFSET
 #define TFM_NV_COUNTERS_SECTOR_SIZE  FLASH_AREA_IMAGE_SECTOR_SIZE
 
