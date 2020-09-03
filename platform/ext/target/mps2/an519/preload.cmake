@@ -21,7 +21,9 @@ _compiler_reload()
 add_compile_options(
     $<$<C_COMPILER_ID:ARMClang>:-mfpu=none>
     $<$<C_COMPILER_ID:GNU>:-msoft-float>
+    $<$<C_COMPILER_ID:IAR>:--fpu\;none>
 )
 add_link_options(
     $<$<C_COMPILER_ID:ARMClang>:--fpu=softvfp>
+    $<$<C_COMPILER_ID:IAR>:--fpu\;none>
 )
