@@ -54,6 +54,7 @@ extern void {{manifest.manifest.entry_point}}(void);
 /** Memory region declarations */
 /**************************************************************************/
 REGION_DECLARE(Image$$, ARM_LIB_STACK, $$ZI$$Base);
+REGION_DECLARE(Image$$, ARM_LIB_STACK, $$ZI$$Length);
 REGION_DECLARE(Image$$, ARM_LIB_STACK, $$ZI$$Limit);
 
 {% for manifest in manifests %}
@@ -61,6 +62,7 @@ REGION_DECLARE(Image$$, ARM_LIB_STACK, $$ZI$$Limit);
 #ifdef {{manifest.attr.conditional}}
     {% endif %}
 REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LINKER, _STACK$$ZI$$Base);
+REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LINKER, _STACK$$ZI$$Length);
 REGION_DECLARE(Image$$, {{manifest.manifest.name}}_LINKER, _STACK$$ZI$$Limit);
 #if TFM_LVL == 3
 REGION_DECLARE(Image$$, PT_{{manifest.manifest.name}}_PRIVATE, _DATA_START$$Base);
@@ -111,8 +113,8 @@ const struct partition_static_t static_data_list[] =
 #endif
         .priority             = TFM_PRIORITY_LOW,
         .entry                = tfm_nspm_thread_entry,
-        .stack_base_addr      = 0,
-        .stack_size           = 0
+        .stack_base_addr      = (uintptr_t)PART_REGION_ADDR(ARM_LIB_STACK, $$ZI$$Base),
+        .stack_size           = (size_t)PART_REGION_ADDR(ARM_LIB_STACK, $$ZI$$Length)
     },
 
 {% for manifest in manifests %}
@@ -141,8 +143,8 @@ const struct partition_static_t static_data_list[] =
                               ,
         .priority             = TFM_PRIORITY({{manifest.manifest.priority}}),
         .entry                = {{manifest.manifest.entry_point}},
-        .stack_base_addr      = 0,
-        .stack_size           = 0,
+        .stack_base_addr      = (uintptr_t)PART_REGION_ADDR({{manifest.manifest.name}}_LINKER, _STACK$$ZI$$Base),
+        .stack_size           = (size_t)PART_REGION_ADDR({{manifest.manifest.name}}_LINKER, _STACK$$ZI$$Length),
         .ndeps                = {{manifest.manifest.dependencies | length()}},
     {% if manifest.manifest.dependencies %}
         .deps                 = dependencies_{{manifest.manifest.name}},

@@ -349,6 +349,7 @@ SECTIONS
 # endif
     } > RAM
     Image$$ARM_LIB_STACK$$ZI$$Base = ADDR(.psp_stack);
+    Image$$ARM_LIB_STACK$$ZI$$Length = SIZEOF(.psp_stack);
     Image$$ARM_LIB_STACK$$ZI$$Limit = ADDR(.psp_stack) + SIZEOF(.psp_stack);
 
 # if !defined(TFM_PSA_API)
@@ -451,6 +452,7 @@ SECTIONS
         . += {{manifest.manifest.stack_size}};
     } > RAM
     Image$${{manifest.manifest.name}}_LINKER_STACK$$ZI$$Base = ADDR(.{{manifest.manifest.name}}_LINKER_STACK);
+    Image$${{manifest.manifest.name}}_LINKER_STACK$$ZI$$Length = SIZEOF(.{{manifest.manifest.name}}_LINKER_STACK);
     Image$${{manifest.manifest.name}}_LINKER_STACK$$ZI$$Limit = ADDR(.{{manifest.manifest.name}}_LINKER_STACK) + SIZEOF(.{{manifest.manifest.name}}_LINKER_STACK);
 #endif
     {% endif %}
@@ -543,6 +545,7 @@ SECTIONS
         . += __psp_stack_size__;
     } > RAM
     Image$$ARM_LIB_STACK$$ZI$$Base = ADDR(.psp_stack);
+    Image$$ARM_LIB_STACK$$ZI$$Length = SIZEOF(.psp_stack);
     Image$$ARM_LIB_STACK$$ZI$$Limit = ADDR(.psp_stack) + SIZEOF(.psp_stack);
 #endif
 
@@ -601,6 +604,7 @@ SECTIONS
         . += {{manifest.manifest.stack_size}};
     } > RAM
     Image$${{manifest.manifest.name}}_LINKER_STACK$$ZI$$Base = ADDR(.{{manifest.manifest.name}}_LINKER_STACK);
+    Image$${{manifest.manifest.name}}_LINKER_STACK$$ZI$$Length = SIZEOF(.{{manifest.manifest.name}}_LINKER_STACK);
     Image$${{manifest.manifest.name}}_LINKER_STACK$$ZI$$Limit = ADDR(.{{manifest.manifest.name}}_LINKER_STACK) + SIZEOF(.{{manifest.manifest.name}}_LINKER_STACK);
 #endif
     {% endif %}
