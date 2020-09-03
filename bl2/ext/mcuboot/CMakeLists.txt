@@ -59,8 +59,9 @@ configure_file(signing_layout.c.in signing_layout_s.c @ONLY)
 add_library(signing_layout_s OBJECT ${CMAKE_CURRENT_BINARY_DIR}/signing_layout_s.c)
 target_compile_options(signing_layout_s
     PRIVATE
-        -E
-        -xc
+        $<$<C_COMPILER_ID:ARMClang,GNU>:-E>
+        $<$<C_COMPILER_ID:ARMClang,GNU>:-xc>
+        $<$<C_COMPILER_ID:IAR>:--preprocess=ns\;$<TARGET_OBJECTS:signing_layout_s>>
 )
 target_compile_definitions(signing_layout_s
     PRIVATE
@@ -125,8 +126,9 @@ if(NS)
     add_library(signing_layout_ns OBJECT ${CMAKE_CURRENT_BINARY_DIR}/signing_layout_ns.c)
     target_compile_options(signing_layout_ns
         PRIVATE
-            -E
-            -xc
+            $<$<C_COMPILER_ID:ARMClang,GNU>:-E>
+            $<$<C_COMPILER_ID:ARMClang,GNU>:-xc>
+            $<$<C_COMPILER_ID:IAR>:--preprocess=ns\;$<TARGET_OBJECTS:signing_layout_ns>>
     )
     target_compile_definitions(signing_layout_ns
         PRIVATE
