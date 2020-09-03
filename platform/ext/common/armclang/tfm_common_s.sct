@@ -22,16 +22,16 @@
 
 LR_CODE S_CODE_START {
 
+    TFM_CODE_START S_CODE_START ALIGN 32 EMPTY 0x0 {
+    }
+
     /**** This initial section contains mainly the SPM code */
-    ER_TFM_CODE S_CODE_START {
+    ER_TFM_CODE +0 ALIGN 32 {
         *.o (RESET +First)
         * (+RO-CODE)
     }
 
     /**** PSA RoT CODE starts here */
-    TFM_PSA_CODE_START +0 ALIGN 32 EMPTY 0x0 {
-        /* Address mark */
-    }
 
 #ifdef TFM_PARTITION_INTERNAL_TRUSTED_STORAGE
     TFM_SP_ITS_LINKER +0 ALIGN 32 {
@@ -165,15 +165,20 @@ LR_CODE S_CODE_START {
         *libtfmsprt.a (+RO-CODE)
     }
 
+    TFM_CODE_END +0 ALIGN 32 EMPTY 0x0 {
+        /* Address mark */
+    }
+
+    TFM_RODATA_START +0 ALIGN 32 EMPTY 0x0 {
+        /* Address mark */
+    }
+
     /****  This initial section contains mainly SPM RO data */
     ER_TFM_RODATA +0 ALIGN 32 {
         * (+RO-DATA)
     }
 
     /**** PSA RoT RO data starts here */
-    TFM_PSA_RODATA_START +0 ALIGN 32 EMPTY 0x0 {
-        /* Address mark */
-    }
 
 #ifdef TFM_PARTITION_INTERNAL_TRUSTED_STORAGE
     TFM_SP_ITS_RODATA +0 ALIGN 32 {
@@ -247,10 +252,6 @@ LR_CODE S_CODE_START {
 #endif /* TFM_PARTITION_TEST_PS */
 
 
-    TFM_PSA_RODATA_END +0 ALIGN 32 EMPTY 0x0 {
-        /* Address mark */
-    }
-
     /**** APPLICATION RoT RO data starts here */
     TFM_APP_RODATA_START +0 ALIGN 32 EMPTY 0x0 {
         /* Address mark */
@@ -294,10 +295,6 @@ LR_CODE S_CODE_START {
 #endif /* TFM_PARTITION_TEST_SECURE_SERVICES */
 
 
-    TFM_APP_RODATA_END +0 ALIGN 32 EMPTY 0x0 {
-        /* Address mark */
-    }
-
     /**** Unprivileged Secure RO data starts here */
     TFM_UNPRIV_RODATA +0 ALIGN 32 {
         platform_retarget_dev.o (+RO-DATA)
@@ -306,9 +303,23 @@ LR_CODE S_CODE_START {
         *libtfmsprt.a (+RO-DATA)
     }
 
+    TFM_RODATA_END +0 ALIGN 32 EMPTY 0x0 {
+        /* Address mark */
+    }
+
     /**** Base address of secure data area */
     TFM_SECURE_DATA_START S_DATA_START {
     }
+
+#if TFM_LVL == 1
+    TFM_RW_DATA_START +0 ALIGN 32 EMPTY 0x0 {
+        /* Address mark */
+    }
+#elif TFM_LVL ==2
+    TFM_UNPRIV_DATA_START +0 ALIGN 32 EMPTY 0x0 {
+        /* Address mark */
+    }
+#endif
 
     /*
      * MPU on Armv6-M/v7-M core in multi-core topology may require more strict
@@ -397,9 +408,21 @@ LR_CODE S_CODE_START {
     TFM_APP_RW_STACK_END +0 ALIGN 32 EMPTY 0x0 {
     }
 
+#if TFM_LVL == 2
+    TFM_UNPRIV_DATA_END +0 ALIGN 32 EMPTY 0x0 {
+        /* Address mark */
+    }
+#endif
+
 #ifdef S_DATA_PRIV_START
     /**** Privileged data area base address specified by multi-core platform */
     TFM_SECURE_PRIV_DATA_BOUNDARY S_DATA_PRIV_START {
+    }
+#endif
+
+#if TFM_LVL == 2
+    TFM_PRIV_DATA_START +0 ALIGN 32 EMPTY 0x0 {
+        /* Address mark */
     }
 #endif
 
@@ -425,12 +448,6 @@ LR_CODE S_CODE_START {
     }
 
     /**** PSA RoT DATA start here */
-    /*
-     * This empty, zero long execution region is here to mark the start address
-     * of PSA RoT RW and Stack.
-     */
-    TFM_PSA_RW_STACK_START +0 ALIGN 32 EMPTY 0x0 {
-    }
 
 #ifdef TFM_PARTITION_INTERNAL_TRUSTED_STORAGE
     TFM_SP_ITS_LINKER_DATA +0 ALIGN 32 {
@@ -521,12 +538,16 @@ LR_CODE S_CODE_START {
 
 #endif /* TFM_PARTITION_TEST_PS */
 
-    /*
-     * This empty, zero long execution region is here to mark the end address
-     * of PSA RoT RW and Stack.
-     */
-    TFM_PSA_RW_STACK_END +0 ALIGN 32 EMPTY 0x0 {
+
+#if TFM_LVL == 1
+    TFM_RW_DATA_END +0 ALIGN 32 EMPTY 0x0 {
+        /* Address mark */
     }
+#elif TFM_LVL == 2
+    TFM_PRIV_DATA_END +0 ALIGN 32 EMPTY 0x0 {
+        /* Address mark */
+    }
+#endif
 
 #if defined (S_RAM_CODE_START)
     /* Executable code allocated in RAM */
