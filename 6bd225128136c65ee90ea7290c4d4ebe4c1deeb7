@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "d74cf45c_26a8a2e8",
+        "filename": "docs/reference/services/tfm_crypto_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2020-09-04T11:08:52Z",
+      "side": 1,
+      "message": "is ?",
+      "range": {
+        "startLine": 72,
+        "startChar": 51,
+        "endLine": 72,
+        "endChar": 55
+      },
+      "revId": "6bd225128136c65ee90ea7290c4d4ebe4c1deeb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b7c27de9_eeaf7298",
         "filename": "docs/reference/services/tfm_crypto_integration_guide.rst",
         "patchSetId": 1
@@ -41,6 +64,29 @@
         "startChar": 65,
         "endLine": 74,
         "endChar": 74
+      },
+      "revId": "6bd225128136c65ee90ea7290c4d4ebe4c1deeb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "092c4423_95d0c0e0",
+        "filename": "docs/reference/services/tfm_crypto_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2020-09-04T11:08:52Z",
+      "side": 1,
+      "message": "what about remove \u0027sufficient\u0027 since randomness is NULL ?",
+      "range": {
+        "startLine": 81,
+        "startChar": 56,
+        "endLine": 81,
+        "endChar": 66
       },
       "revId": "6bd225128136c65ee90ea7290c4d4ebe4c1deeb7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
