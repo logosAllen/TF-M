@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "15450a71_80901cf4",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-04T09:15:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b8d1d1c_55675ef5",
+      "revId": "61ea3a69937d890dd16dc9f8e74e5dc1d0307ce6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbba41ac_9f9a5682",
         "filename": "interface/CMakeLists.txt",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "d6608d2a_3b137503",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-04T09:15:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbba41ac_9f9a5682",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 13
+      },
+      "revId": "61ea3a69937d890dd16dc9f8e74e5dc1d0307ce6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ce4772d_1bb17abd",
         "filename": "interface/CMakeLists.txt",
         "patchSetId": 2
@@ -53,6 +95,30 @@
       "writtenOn": "2020-08-10T04:44:45Z",
       "side": 1,
       "message": "Sorry the bad implementation may mislead you.\nActually if (NOT TFM_MULTI_CORE_TOPOLOGY) is enough.",
+      "range": {
+        "startLine": 120,
+        "startChar": 8,
+        "endLine": 120,
+        "endChar": 73
+      },
+      "revId": "61ea3a69937d890dd16dc9f8e74e5dc1d0307ce6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c90be59a_1e3869d2",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-04T09:15:32Z",
+      "side": 1,
+      "message": "My mistake on the cmake - I think I got a bit confused about how NOT and DEFINED work",
+      "parentUuid": "8ce4772d_1bb17abd",
       "range": {
         "startLine": 120,
         "startChar": 8,
@@ -172,6 +238,30 @@
       "side": 1,
       "message": "Thanks, I\u0027ll see if I can write to the list.\n\nI wanted to see if we could do it as part of the restructuring, I don\u0027t want to start any patches myself before the restructuring is done.\n\nI don\u0027t know about build flags, I\u0027m not an expert in Cmake. I would think at least some of the build flags are applied when creating the libs. That\u0027s actually some of the reason why I think this is a good idea. That way, the RTOS build system doesn\u0027t need to know all the build flags to set.",
       "parentUuid": "721d5849_dc1f4dbb",
+      "range": {
+        "startLine": 133,
+        "startChar": 8,
+        "endLine": 133,
+        "endChar": 22
+      },
+      "revId": "61ea3a69937d890dd16dc9f8e74e5dc1d0307ce6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fbab373_2543366a",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-04T09:15:32Z",
+      "side": 1,
+      "message": "I agree with you Øyvind - It\u0027d be an ideal usecase to just be able to do\n```\ntarget_link_library(APP\n    psa_api_ns\n)\n```\nAnd have that be all the integration that was required. I\u0027ve had a look and the only thing in the PSA api that requires cmsis as of this point is NS client identification. It doesn\u0027t seem like that should be how it works, but this PS is getting huge anyway so I think that should be looked at later seperately. For now I\u0027ve made the link conditional so if you turn off NS client identification (and set NS off) it won\u0027t use cmsis at all and you\u0027ll get a \"clean\" libpsa_api_ns.a that should integrate nicely.",
+      "parentUuid": "8c71186a_b6ec2176",
       "range": {
         "startLine": 133,
         "startChar": 8,
