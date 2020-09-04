@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d8bb310_6b178b19",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-09-04T10:20:13Z",
+      "side": 1,
+      "message": "Please capitalise",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 1
+      },
+      "revId": "6bd225128136c65ee90ea7290c4d4ebe4c1deeb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7c27de9_eeaf7298",
+        "filename": "docs/reference/services/tfm_crypto_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-09-04T10:20:13Z",
+      "side": 1,
+      "message": "typo: overridden",
+      "range": {
+        "startLine": 74,
+        "startChar": 65,
+        "endLine": 74,
+        "endChar": 74
+      },
+      "revId": "6bd225128136c65ee90ea7290c4d4ebe4c1deeb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00dd911f_457a087d",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-09-04T10:20:13Z",
+      "side": 1,
+      "message": "more than 80 char",
+      "range": {
+        "startLine": 285,
+        "startChar": 78,
+        "endLine": 285,
+        "endChar": 103
+      },
+      "revId": "6bd225128136c65ee90ea7290c4d4ebe4c1deeb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
