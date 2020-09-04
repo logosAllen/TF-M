@@ -43,7 +43,7 @@ extern "C" {
  * Upgrade mode
  */
 #cmakedefine MCUBOOT_OVERWRITE_ONLY
-#cmakedefine MCUBOOT_NO_SWAP
+#cmakedefine MCUBOOT_DIRECT_XIP
 #cmakedefine MCUBOOT_RAM_LOADING
 
 #cmakedefine MCUBOOT_HW_KEY

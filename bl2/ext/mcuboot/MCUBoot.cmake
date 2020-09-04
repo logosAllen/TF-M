@@ -339,10 +339,10 @@ endfunction()
 #  MCUBOOT_UPGRADE_STRATEGY variable is set to the new strategy.
 #
 function(mcuboot_override_upgrade_strategy strategy)
-	if ((${strategy} STREQUAL "NO_SWAP" OR
+	if ((${strategy} STREQUAL "DIRECT_XIP" OR
 		 ${strategy} STREQUAL "RAM_LOADING") AND
 		NOT (MCUBOOT_IMAGE_NUMBER EQUAL 1))
-		message(WARNING "The number of separately updatable images with the NO_SWAP or the RAM_LOADING"
+		message(WARNING "The number of separately updatable images with the DIRECT_XIP or the RAM_LOADING"
 			" upgrade strategy can be only '1'. Your choice was overriden.")
 		set(MCUBOOT_IMAGE_NUMBER 1 PARENT_SCOPE)
 	endif()
@@ -352,7 +352,7 @@ function(mcuboot_override_upgrade_strategy strategy)
 		#Set the default upgrade strategy if the CACHE variable has not been set yet.
 		set(MCUBOOT_UPGRADE_STRATEGY "OVERWRITE_ONLY" CACHE STRING "Configure BL2 which upgrade strategy to use")
 		if (MCUBOOT_REPO STREQUAL "TF-M")
-			set_property(CACHE MCUBOOT_UPGRADE_STRATEGY PROPERTY STRINGS "OVERWRITE_ONLY;SWAP;NO_SWAP;RAM_LOADING")
+			set_property(CACHE MCUBOOT_UPGRADE_STRATEGY PROPERTY STRINGS "OVERWRITE_ONLY;SWAP;DIRECT_XIP;RAM_LOADING")
 		else()
 			set_property(CACHE MCUBOOT_UPGRADE_STRATEGY PROPERTY STRINGS "OVERWRITE_ONLY;SWAP")
 		endif()
