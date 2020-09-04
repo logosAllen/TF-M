@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "469358eb_4d4a8ca2",
+        "filename": "platform/ext/target/cypress/psoc64/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-04T09:32:43Z",
+      "side": 1,
+      "message": "The platform_region_defs target is a slightly meta target that provides information about the flash layout to any other target that needs is (bl2, sst, etc), by means of providing flash_layout.h and region_defs.h.\n\nIn this case, those files are in the partition folder, so that include directory is added.",
+      "parentUuid": "3bed330d_1945a094",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "80e9bdf96d217c20e0bd0dace9070d3817964a7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5c2ed888_41d5568f",
         "filename": "platform/ext/target/cypress/psoc64/CMakeLists.txt",
         "patchSetId": 1
@@ -142,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "537e3ca8_ca340379",
+        "filename": "platform/ext/target/cypress/psoc64/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-04T09:32:43Z",
+      "side": 1,
+      "message": "The way it works currently (as of the PS after this comment) is that if you set NS on then you\u0027ll get a full bootable image with the demo app, and possibly the regression tests, as a working out of the box example.\n\nWith NS off, all that is built is the full secure side image, and the NS PSA api as a static library. This is probably more useful for integration with other projects since it avoids a lot of dependencies and just builds the core TFM features that are necessary.",
+      "parentUuid": "21656371_0ec05cce",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 6
+      },
+      "revId": "80e9bdf96d217c20e0bd0dace9070d3817964a7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d97ec7d_f5421518",
         "filename": "platform/ext/target/cypress/psoc64/CMakeLists.txt",
         "patchSetId": 1
@@ -201,6 +249,30 @@
       "side": 1,
       "message": "Yeah, it\u0027s probably easier to maintain if we do that.",
       "parentUuid": "1e195f99_639ca862",
+      "range": {
+        "startLine": 128,
+        "startChar": 12,
+        "endLine": 137,
+        "endChar": 64
+      },
+      "revId": "80e9bdf96d217c20e0bd0dace9070d3817964a7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60b913f3_974b876e",
+        "filename": "platform/ext/target/cypress/psoc64/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-04T09:32:43Z",
+      "side": 1,
+      "message": "One of my aims was to remove a lot of the extraneous compiles / includes, which is why a lot of theses were lost. With that said, I agree that for maintainability it\u0027s probably better to just add all of them back and let the link-time pruning take care of it. I\u0027ll put back the full set.",
+      "parentUuid": "6c197dfe_ca4a2d9b",
       "range": {
         "startLine": 128,
         "startChar": 12,
