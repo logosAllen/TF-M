@@ -163,6 +163,30 @@
     },
     {
       "key": {
+        "uuid": "aa14c1b2_8340a773",
+        "filename": "docs/design_documents/psa_isolation.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-09-06T10:59:12Z",
+      "side": 1,
+      "message": "Sounds better, okay.",
+      "parentUuid": "b8cd2555_0bae12f2",
+      "range": {
+        "startLine": 147,
+        "startChar": 48,
+        "endLine": 149,
+        "endChar": 49
+      },
+      "revId": "da44f99f9052468f11f5c1dc3e0888f04e9edf53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7115f1c5_0d6ab8a0",
         "filename": "docs/design_documents/psa_isolation.rst",
         "patchSetId": 6
@@ -174,6 +198,30 @@
       "writtenOn": "2020-09-04T13:27:36Z",
       "side": 1,
       "message": "\"There is re-usable code like the C-Runtime and ... which are same across different partitions.\"",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 16
+      },
+      "revId": "da44f99f9052468f11f5c1dc3e0888f04e9edf53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f41cd817_c0556723",
+        "filename": "docs/design_documents/psa_isolation.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-09-06T10:59:12Z",
+      "side": 1,
+      "message": "Okay",
+      "parentUuid": "7115f1c5_0d6ab8a0",
       "range": {
         "startLine": 151,
         "startChar": 0,
@@ -209,6 +257,30 @@
     },
     {
       "key": {
+        "uuid": "07f6d23a_fef814c4",
+        "filename": "docs/design_documents/psa_isolation.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-09-06T10:59:12Z",
+      "side": 1,
+      "message": "The reason is I direct referecning them in the following chapters. let me check again to find out a way (or refine the following chapters would be a choice but there are many places) ;)",
+      "parentUuid": "fa55f066_5f2764e2",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 20
+      },
+      "revId": "da44f99f9052468f11f5c1dc3e0888f04e9edf53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "52350262_83ad4239",
         "filename": "docs/design_documents/psa_isolation.rst",
         "patchSetId": 6
@@ -232,6 +304,30 @@
     },
     {
       "key": {
+        "uuid": "58036077_9ba8bb95",
+        "filename": "docs/design_documents/psa_isolation.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-09-06T10:59:12Z",
+      "side": 1,
+      "message": "good",
+      "parentUuid": "52350262_83ad4239",
+      "range": {
+        "startLine": 191,
+        "startChar": 21,
+        "endLine": 191,
+        "endChar": 36
+      },
+      "revId": "da44f99f9052468f11f5c1dc3e0888f04e9edf53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "91db7c64_3d1c0ede",
         "filename": "docs/design_documents/psa_isolation.rst",
         "patchSetId": 6
@@ -243,6 +339,30 @@
       "writtenOn": "2020-09-04T13:27:36Z",
       "side": 1,
       "message": "better to follow ARM ARM terminology\n\n\"Any privilege\"",
+      "range": {
+        "startLine": 196,
+        "startChar": 21,
+        "endLine": 196,
+        "endChar": 34
+      },
+      "revId": "da44f99f9052468f11f5c1dc3e0888f04e9edf53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf011643_bd3a0807",
+        "filename": "docs/design_documents/psa_isolation.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-09-06T10:59:12Z",
+      "side": 1,
+      "message": "Good.",
+      "parentUuid": "91db7c64_3d1c0ede",
       "range": {
         "startLine": 196,
         "startChar": 21,
@@ -341,6 +461,30 @@
     },
     {
       "key": {
+        "uuid": "dbe5e020_1b3fbcd6",
+        "filename": "docs/design_documents/psa_isolation.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-09-06T10:59:12Z",
+      "side": 1,
+      "message": "good, let me simplify it.",
+      "parentUuid": "957ece6f_f08c2705",
+      "range": {
+        "startLine": 259,
+        "startChar": 5,
+        "endLine": 263,
+        "endChar": 74
+      },
+      "revId": "da44f99f9052468f11f5c1dc3e0888f04e9edf53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "593f08e2_cb591165",
         "filename": "docs/design_documents/psa_isolation.rst",
         "patchSetId": 6
@@ -352,6 +496,30 @@
       "writtenOn": "2020-09-04T13:27:36Z",
       "side": 1,
       "message": "Is this correct ? If PRoT service code is executing as privileged, will setting PXN work? Or even PSA Service is running as unpriveleged?",
+      "range": {
+        "startLine": 285,
+        "startChar": 2,
+        "endLine": 285,
+        "endChar": 72
+      },
+      "revId": "da44f99f9052468f11f5c1dc3e0888f04e9edf53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f82dd1a_5a65b90f",
+        "filename": "docs/design_documents/psa_isolation.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-09-06T10:59:12Z",
+      "side": 1,
+      "message": "With I6 only SPM could access anywhere, so this is one design goal that we could put PRoT Service Code under unprivileged mode -- in that case a SFN model can\u0027t be avoided, but it is a long term goal.",
+      "parentUuid": "593f08e2_cb591165",
       "range": {
         "startLine": 285,
         "startChar": 2,
