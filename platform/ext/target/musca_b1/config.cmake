@@ -29,6 +29,8 @@ if (DEFINED FORWARD_PROT_MSG AND FORWARD_PROT_MSG)
     # will treat its own TFM Secure binary as Secure, and this SSE-200 image
     # as Non-Secure image.
     set(MCUBOOT_KEY_S                       "${CMAKE_SOURCE_DIR}/bl2/ext/mcuboot/root-${MCUBOOT_SIGNATURE_TYPE}-${MCUBOOT_SIGNATURE_KEY_LEN}_1.pem" CACHE FILEPATH "Path to key with which to sign secure binary" FORCE)
+    set(BL0 ON)
 else()
     set(CRYPTO_HW_ACCELERATOR               ON          CACHE BOOL      "Whether to enable the crypto hardware accelerator on supported platforms" FORCE)
+    set(BL0 OFF)
 endif()
