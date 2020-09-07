@@ -13,6 +13,7 @@ if (NOT FORWARD_PROT_MSG)
     if(CRYPTO_HW_ACCELERATOR_OTP_STATE STREQUAL "ENABLED")
         set(PLATFORM_DUMMY_CRYPTO_KEYS      FALSE       CACHE BOOL      "Use dummy crypto keys. Should not be used in production." FORCE)
     endif()
+    set(BL0 OFF)
 else()
     if(NOT TFM_ISOLATION_LEVEL EQUAL 1)
         message(FATAL_ERROR "ERROR: PSA RoT message forwarding only supported on isolation level 1!")
@@ -35,4 +36,5 @@ else()
     # will treat its own TFM Secure binary as Secure, and this SSE-200 image
     # as Non-Secure image.
     set(MCUBOOT_KEY_S                       "${CMAKE_SOURCE_DIR}/bl2/ext/mcuboot/root-${MCUBOOT_SIGNATURE_TYPE}-${MCUBOOT_SIGNATURE_KEY_LEN}_1.pem" CACHE FILEPATH "Path to key with which to sign secure binary" FORCE)
+    set(BL0 ON)
 endif()
