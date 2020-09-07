@@ -16,6 +16,24 @@
       "revId": "31dd91ba77df48a41ffc21bdb3552aff10a9a264",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd905e17_3505af10",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 13
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-07T05:45:46Z",
+      "side": 1,
+      "message": "Are you referring to the measurement flags?\nYes, they are removed because this API is purely platform \"specific\" initializations now, not related to TF-M.\nThose \"measurement initializations\" seem to be arch-dependent.\nWe don\u0027t see any platform-specific cases for now.\nNew APIs needed if there were any.",
+      "parentUuid": "a89d9763_082f07a7",
+      "revId": "31dd91ba77df48a41ffc21bdb3552aff10a9a264",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
