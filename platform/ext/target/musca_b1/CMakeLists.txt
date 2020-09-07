@@ -7,6 +7,7 @@
 
 cmake_policy(SET CMP0076 NEW)
 set(CMAKE_CURRENT_SOURCE_DIR ${CMAKE_CURRENT_LIST_DIR})
+set(CMAKE_MUSCA_B1_SSE_200_SOURCE_DIR ${CMAKE_CURRENT_LIST_DIR})
 
 #========================= Platform region defs ===============================#
 
@@ -62,6 +63,10 @@ if(BL2)
         PUBLIC
             $<$<BOOL:${FORWARD_PROT_MSG}>:FORWARD_PROT_MSG=${FORWARD_PROT_MSG}>
     )
+endif()
+
+if(BL0)
+    add_subdirectory(bl0)
 endif()
 
 #========================= Platform Secure ====================================#
