@@ -291,6 +291,8 @@ line arguments:
          - 2
          - 3
          - 4
+   * - -DFORWARD_PROT_MSG=<ON|OFF>
+     - Enables the forwarding of PSA RoT IPC messages to a Secure Enclave.
 
 .. Note::
     Follow :doc:`secure boot <./tfm_secure_boot>` to build the binaries with or
