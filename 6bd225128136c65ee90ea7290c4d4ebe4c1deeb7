@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "572ac21f_0ae747c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-09-08T11:16:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d8bb310_6b178b19",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 1
+      },
+      "revId": "6bd225128136c65ee90ea7290c4d4ebe4c1deeb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d74cf45c_26a8a2e8",
         "filename": "docs/reference/services/tfm_crypto_integration_guide.rst",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "6bd225128136c65ee90ea7290c4d4ebe4c1deeb7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d6a8424_94dbcf77",
+        "filename": "docs/reference/services/tfm_crypto_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-09-08T11:16:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d74cf45c_26a8a2e8",
+      "range": {
+        "startLine": 72,
+        "startChar": 51,
+        "endLine": 72,
+        "endChar": 55
+      },
+      "revId": "6bd225128136c65ee90ea7290c4d4ebe4c1deeb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ddf89529_b435841c",
+        "filename": "docs/reference/services/tfm_crypto_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-09-08T11:16:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7c27de9_eeaf7298",
+      "range": {
+        "startLine": 74,
+        "startChar": 65,
+        "endLine": 74,
+        "endChar": 74
+      },
+      "revId": "6bd225128136c65ee90ea7290c4d4ebe4c1deeb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "092c4423_95d0c0e0",
         "filename": "docs/reference/services/tfm_crypto_integration_guide.rst",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "554fcc22_2e35946f",
+        "filename": "docs/reference/services/tfm_crypto_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-09-08T11:16:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "092c4423_95d0c0e0",
+      "range": {
+        "startLine": 81,
+        "startChar": 56,
+        "endLine": 81,
+        "endChar": 66
+      },
+      "revId": "6bd225128136c65ee90ea7290c4d4ebe4c1deeb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00dd911f_457a087d",
         "filename": "secure_fw/partitions/crypto/crypto_init.c",
         "patchSetId": 1
@@ -105,6 +201,30 @@
       "writtenOn": "2020-09-04T10:20:13Z",
       "side": 1,
       "message": "more than 80 char",
+      "range": {
+        "startLine": 285,
+        "startChar": 78,
+        "endLine": 285,
+        "endChar": 103
+      },
+      "revId": "6bd225128136c65ee90ea7290c4d4ebe4c1deeb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b351503_a18520d4",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-09-08T11:16:26Z",
+      "side": 1,
+      "message": "As discussed, being a print string, will keep it as such.",
+      "parentUuid": "00dd911f_457a087d",
       "range": {
         "startLine": 285,
         "startChar": 78,
