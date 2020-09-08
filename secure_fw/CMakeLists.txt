@@ -267,6 +267,11 @@ function(set_up_secure_fw_build)
 		embedded_set_target_link_defines(TARGET ${EXE_NAME} DEFINES "TFM_PARTITION_PLATFORM")
 	endif()
 
+	if (TFM_PARTITION_PSA_PROXY)
+		target_link_libraries(${EXE_NAME} tfm_psa_proxy)
+		embedded_set_target_link_defines(TARGET ${EXE_NAME} DEFINES "TFM_PARTITION_PSA_PROXY")
+	endif()
+
 	#Add the PSA API compliance test secure libraries
 	if(PSA_API_TEST_IPC)
 		add_definitions(-DPSA_API_TEST_IPC)
@@ -308,6 +313,10 @@ function(set_up_secure_fw_build)
 	if (BL2)
 		#Add BL2 and MCUBOOT_IMAGE_NUMBER defines to linker to resolve symbols in region_defs.h and flash_layout.h
 		embedded_set_target_link_defines(TARGET ${EXE_NAME} DEFINES "BL2" "MCUBOOT_IMAGE_NUMBER=${MCUBOOT_IMAGE_NUMBER}")
+	endif()
+
+	if (DEFINED FORWARD_PSAROT_MESSAGES AND FORWARD_PSAROT_MESSAGES)
+		embedded_set_target_link_defines(TARGET ${EXE_NAME} DEFINES "FORWARD_PSAROT_MESSAGES")
 	endif()
 
 	if (TFM_PSA_API)
@@ -548,6 +557,11 @@ endif()
 #Add the audit logging library target
 if (TFM_PARTITION_AUDIT_LOG)
 	add_subdirectory(${SECURE_FW_DIR}/partitions/audit_logging)
+endif()
+
+#Add the PSA Proxy library target
+if (TFM_PARTITION_PSA_PROXY)
+	add_subdirectory(${SECURE_FW_DIR}/partitions/psa_proxy)
 endif()
 
 #Add the secure runtime library target
