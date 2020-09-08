@@ -173,6 +173,11 @@ config_setting_shared_linker_flags(${PROJECT_NAME})
 #Add BL2 and MCUBOOT_IMAGE_NUMBER defines to linker to resolve symbols in region_defs.h and flash_layout.h
 embedded_set_target_link_defines(TARGET ${PROJECT_NAME} DEFINES "BL2" "MCUBOOT_IMAGE_NUMBER=${MCUBOOT_IMAGE_NUMBER}")
 
+
+if (DEFINED FORWARD_PSAROT_MESSAGES AND FORWARD_PSAROT_MESSAGES)
+    embedded_set_target_link_defines(TARGET ${PROJECT_NAME} DEFINES "FORWARD_PSAROT_MESSAGES")
+endif()
+
 if(NOT DEFINED TEST_FRAMEWORK_S)
 	message(FATAL_ERROR "Incomplete build configuration: TEST_FRAMEWORK_S is undefined.")
 elseif(TEST_FRAMEWORK_S)
