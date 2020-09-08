@@ -73,15 +73,6 @@ static inline void set_queue_slot_woken(uint8_t idx)
     }
 }
 
-static inline bool is_queue_slot_woken(uint8_t idx)
-{
-    if (idx < NUM_MAILBOX_QUEUE_SLOT) {
-        return mailbox_queue_ptr->queue[idx].is_woken;
-    }
-
-    return false;
-}
-
 static inline void clear_queue_slot_woken(uint8_t idx)
 {
     if (idx < NUM_MAILBOX_QUEUE_SLOT) {
