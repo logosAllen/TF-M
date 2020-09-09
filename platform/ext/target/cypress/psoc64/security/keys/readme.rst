@@ -7,8 +7,10 @@ TFM_S_KEY_PRIV.pem  - private OEM key for signing CM0P image in PEM format
 TFM_NS_KEY.json     - private OEM key for signing CM4 image
 TFM_NS_KEY_PRIV.pem - private OEM key for signing CM4 image in PEM format
 
+The keys included in the repository are for reference and development only.
+DO NOT USE THESE KEYS IN ANY ACTUAL DEPLOYMENT!
 
-Use cysecuretools to generate the key pairs defined by the policy file, for example:
+Use cysecuretools to generate the new key pairs defined by the policy file, for example:
 
 .. code-block:: bash
     cd platform/ext/target/cypress/psoc64/security
