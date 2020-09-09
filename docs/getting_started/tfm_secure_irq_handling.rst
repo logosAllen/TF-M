@@ -48,8 +48,11 @@ An IRQ handler is defined by the following nodes:
 
 - ``source``: The IRQ number or the name IRQ line. With the name of the IRQ
   line, there must be defined a macro in ``tfm_peripherals_def.h`` which is
-  substituted to the IRQ line num.
-- ``signal`` The name of the signal for this IRQ
+  substituted to the IRQ line num. All IRQ line nums and source are defined in
+  ``platform_irq.h`` for each platform. When defining new macros in
+  ``tfm_peripherals_def.h``, it is important the macro name matches the
+  platform's handler function for that IRQ source.
+- ``signal``: The name of the signal for this IRQ.
 - ``tfm_irq_priority``: The priority of the IRQ. This number must be in the
   range [0-255] inclusive. Please note that some of the less significant bits of
   this value might be dropped based on the number of priority bits implemented
@@ -65,8 +68,11 @@ An IRQ handler is defined by the following nodes:
   - In case ``source`` is defined IRQ macro, the name of the handler becomes
     ``void <macro>_Handler(void)``.
 
-  This is important, because the derived name have to be present in the vector
-  table as the handler of the IRQ.
+  This is important, because the derived name has to be present in the vector
+  table as the handler of the IRQ. The platform startup functions are defined
+  in ``startup_cmsdk_<platform>_s.s``. The user should verify the names
+  of the generated handlers match for a given platform IRQ.
+
 
 .. Note::
 
@@ -109,8 +115,8 @@ The signature of the IRQ handler in the partition must be the following:
 
 The detailed description on how secure interrupt handling works in the Library
 model see
-`Secure Partition Interrupt Handling design document <https://developer.trustedfirmware.org/w/tf_m/design/secure_partition_interrupt_handling/>`_.
 
+`Secure Partition Interrupt Handling design document <https://developer.trustedfirmware.org/w/tf_m/design/secure_partition_interrupt_handling/>`_.
 IPC model
 =========
 
@@ -172,4 +178,4 @@ So the max stack size can be calculated as a function of the IRQ count of 'A':
 
 --------------
 
-*Copyright (c) 2018-2019, Arm Limited. All rights reserved.*
+*Copyright (c) 2018-2020, Arm Limited. All rights reserved.*
