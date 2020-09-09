@@ -207,6 +207,10 @@ macro(target_add_scatter_file target)
             -E
             -xc
     )
+    target_compile_definitions(${target}_scatter
+        PUBLIC
+            $<$<BOOL:${FORWARD_PROT_MSG}>:FORWARD_PROT_MSG=${FORWARD_PROT_MSG}>
+    )
 endmacro()
 
 macro(add_convert_to_bin_target target)
