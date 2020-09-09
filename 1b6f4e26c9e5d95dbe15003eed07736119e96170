@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "352e2844_abffdd13",
+        "filename": "platform/include/tfm_platform_system.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-09-09T06:47:21Z",
+      "side": 1,
+      "message": "This method is not encouraged actually. Some function contains RODATA, which also needs to be cared, for example:\n\nvoid my_function(void)\n{\n    printf(\"abcdef\");\n}\n\nThen abcdef would be RODATA of this function but they are put into different positions.\n\nThe better way is arranging the whole object files.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 38
+      },
+      "revId": "1b6f4e26c9e5d95dbe15003eed07736119e96170",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
