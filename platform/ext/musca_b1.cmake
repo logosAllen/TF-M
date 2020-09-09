@@ -63,6 +63,22 @@ embedded_include_directories(PATH "${PLATFORM_DIR}/target/musca_b1/services/incl
 embedded_include_directories(PATH "${PLATFORM_DIR}/target/musca_b1/Libraries" ABSOLUTE)
 embedded_include_directories(PATH "${PLATFORM_DIR}/../include" ABSOLUTE)
 
+if (FORWARD_PROT_MSG)
+    set(MCUBOOT_IMAGE_NUMBER 1)
+    set(BOOT_DATA_AVAILABLE OFF)
+
+    list(APPEND ALL_SRC_C_S "${PLATFORM_DIR}/target/musca_b1/mailbox/platform_multicore.c")
+    list(APPEND ALL_SRC_C_S "${PLATFORM_DIR}/target/musca_b1/mailbox/platform_ns_mailbox.c")
+    list(APPEND ALL_SRC_C_S "${PLATFORM_DIR}/target/musca_b1/Native_Driver/mhu_v2_x.c")
+    list(APPEND ALL_SRC_C_S "${PLATFORM_DIR}/../../interface/src/tfm_ns_mailbox.c")
+    embedded_include_directories(PATH "${PLATFORM_DIR}/target/musca_b1/mailbox/" ABSOLUTE)
+    embedded_include_directories(PATH "${PLATFORM_DIR}/../../interface/include/psa" ABSOLUTE)
+
+    add_definitions(-DPSA_PROXY_ADDR_TRANSLATION)
+    add_definitions(-DLINK_TO_EFLASH1)
+    add_definitions(-DUSE_SECURE_ENCLAVE_MAILBOX)
+endif()
+
 # Gather all source files we need.
 if (TFM_PARTITION_PLATFORM)
     list(APPEND ALL_SRC_C_NS "${PLATFORM_DIR}/target/musca_b1/services/src/tfm_ioctl_ns_api.c")

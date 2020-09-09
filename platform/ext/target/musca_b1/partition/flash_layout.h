@@ -63,8 +63,13 @@
  */
 
 /* Size of a Secure and of a Non-secure image */
+#ifndef FORWARD_PROT_MSG
 #define FLASH_S_PARTITION_SIZE          (0x60000) /* S partition: 384 KB */
 #define FLASH_NS_PARTITION_SIZE         (0x80000) /* NS partition: 512 KB */
+#else
+#define FLASH_S_PARTITION_SIZE          (0x30000) /* S partition: 192 KB */
+#define FLASH_NS_PARTITION_SIZE         (0x50000) /* NS partition: 320 KB */
+#endif
 #define FLASH_MAX_PARTITION_SIZE        ((FLASH_S_PARTITION_SIZE >   \
                                           FLASH_NS_PARTITION_SIZE) ? \
                                          FLASH_S_PARTITION_SIZE :    \
@@ -79,16 +84,26 @@
 #define QSPI_FLASH_TOTAL_SIZE             (0x800000) /* 8 MB */
 
 /* Flash layout info for BL2 bootloader */
-/* Same as MUSCA_B1_EFLASH0_S_BASE */
+#ifndef FORWARD_PROT_MSG
+/* Images are placed in eFlash 0 */
 #define FLASH_BASE_ADDRESS              (0x1A000000)
+#else
+/* Images are placed in eFlash 1 */
+#define FLASH_BASE_ADDRESS              (0x1A200000)
+#endif
 
 /* Offset and size definitions of the flash partitions that are handled by the
  * bootloader. The image swapping is done between IMAGE_PRIMARY and
  * IMAGE_SECONDARY, SCRATCH is used as a temporary storage during image
  * swapping.
  */
+#ifndef FORWARD_PROT_MSG
 #define FLASH_AREA_BL2_OFFSET      (0x0)
 #define FLASH_AREA_BL2_SIZE        (0x20000) /* 128 KB */
+#else
+#define FLASH_AREA_BL2_OFFSET      (0x0)
+#define FLASH_AREA_BL2_SIZE        (0x60000) /* 384 KB */
+#endif
 
 #if !defined(MCUBOOT_IMAGE_NUMBER) || (MCUBOOT_IMAGE_NUMBER == 1)
 /* Secure + Non-secure image primary slot */
@@ -110,9 +125,13 @@
                                      FLASH_NS_PARTITION_SIZE) / \
                                     FLASH_AREA_SCRATCH_SIZE)
 /* Maximum number of image sectors supported by the bootloader. */
+#ifndef FORWARD_PROT_MSG
 #define MCUBOOT_MAX_IMG_SECTORS    ((FLASH_S_PARTITION_SIZE + \
                                      FLASH_NS_PARTITION_SIZE) / \
                                     FLASH_AREA_IMAGE_SECTOR_SIZE)
+#else
+#define MCUBOOT_MAX_IMG_SECTORS    (32)
+#endif
 #elif (MCUBOOT_IMAGE_NUMBER == 2)
 /* Secure image primary slot */
 #define FLASH_AREA_0_ID            (1)
@@ -233,8 +252,15 @@
 #define TFM_NV_COUNTERS_SECTOR_SIZE  FLASH_NV_COUNTERS_AREA_SIZE
 
 /* Use eFlash 0 memory to store Code data */
+#ifndef FORWARD_PROT_MSG
+/* Images are placed in eFlash 0 */
 #define S_ROM_ALIAS_BASE  (0x1A000000)
 #define NS_ROM_ALIAS_BASE (0x0A000000)
+#else
+/* Images are placed in eFlash 1 */
+#define S_ROM_ALIAS_BASE  (0x1A200000)
+#define NS_ROM_ALIAS_BASE (0x0A200000)
+#endif
 
 /* FIXME: Use SRAM2 memory to store RW data */
 #define S_RAM_ALIAS_BASE  (0x30000000)
