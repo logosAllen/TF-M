@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f15f6344_9cd39f3d",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-09-09T06:52:10Z",
+      "side": 1,
+      "message": "If we can define a better name then it would be nice, such as POS_XXX or TAG_XXX, or SIGN_xxx",
+      "range": {
+        "startLine": 591,
+        "startChar": 4,
+        "endLine": 591,
+        "endChar": 20
+      },
+      "revId": "d52b417953e25e25c4e87769714244ebf9aa9c9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ba0fc3f_6731f2de",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-09-09T06:52:10Z",
+      "side": 1,
+      "message": "I think this #if can be removed - putting more signs here won\u0027t cost much.",
+      "range": {
+        "startLine": 273,
+        "startChar": 4,
+        "endLine": 273,
+        "endChar": 12
+      },
+      "revId": "d52b417953e25e25c4e87769714244ebf9aa9c9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
