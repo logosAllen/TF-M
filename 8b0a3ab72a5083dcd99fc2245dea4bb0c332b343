@@ -16,6 +16,24 @@
       "revId": "8b0a3ab72a5083dcd99fc2245dea4bb0c332b343",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0235e1e_9998b534",
+        "filename": "secure_fw/spm/common/tfm_core_mem_check.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2020-09-09T17:40:20Z",
+      "side": 1,
+      "message": "Thanks for your comment, Mathew 😊\n\nHm, what you suggest is a bit more intrusive, compared to what I had in mind 😊\n\nAnyway, my only concern with the __weak implementation is that it would still need to call cmse_check_address_range((void *)p, s, flags), first, as this is the fastest way to get a positive result (in terms of run-time performance) if the current partition _does_ have access to the given memory. Therefore, we would be putting (and duplicating) platform-agnostic logic into platform porting code, which is not ideal, from design perspective.\n\nThe current proposal clearly separates the 2 steps: a) a platform-agnostic CMSE call (first time lucky) that is left in the SPM, and b) a platform-specific fall-back if the result from the first check is unsuccessful, which is to be implemented in platform code.\n\nRegardless of that, as Kevin Peng mentioned in this review, this functionality will be covered by a new API soon, so this change will be short-lived, anyways.\n\nLet me know if you insist on changing the implementation, though.",
+      "parentUuid": "d1df5716_cefbaa78",
+      "revId": "8b0a3ab72a5083dcd99fc2245dea4bb0c332b343",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
