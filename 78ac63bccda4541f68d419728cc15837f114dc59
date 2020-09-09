@@ -22,6 +22,30 @@
       "revId": "78ac63bccda4541f68d419728cc15837f114dc59",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c14a001_08c1ba47",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-09T10:15:02Z",
+      "side": 1,
+      "message": "By \"privileged area\", are you referring to privileged code and RO-data?",
+      "parentUuid": "82647a5d_5aff99a5",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 4
+      },
+      "revId": "78ac63bccda4541f68d419728cc15837f114dc59",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
