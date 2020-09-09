@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "5b932002_3068379c",
+        "filename": "docs/design_documents/psa_isolation.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-09T10:05:12Z",
+      "side": 1,
+      "message": "FF-M",
+      "range": {
+        "startLine": 8,
+        "startChar": 66,
+        "endLine": 8,
+        "endChar": 74
+      },
+      "revId": "da44f99f9052468f11f5c1dc3e0888f04e9edf53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45d7c84f_8f5f4e8a",
+        "filename": "docs/design_documents/psa_isolation.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-09T10:05:12Z",
+      "side": 1,
+      "message": "Better to add how many domains in every level.",
+      "revId": "da44f99f9052468f11f5c1dc3e0888f04e9edf53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1845bd2d_c6caedef",
         "filename": "docs/design_documents/psa_isolation.rst",
         "patchSetId": 6
@@ -13,6 +53,30 @@
       "writtenOn": "2020-09-04T13:27:36Z",
       "side": 1,
       "message": "suggest : \"But if the PSA RoT Services needs to be accessed by NSPE ..\"",
+      "range": {
+        "startLine": 47,
+        "startChar": 57,
+        "endLine": 48,
+        "endChar": 30
+      },
+      "revId": "da44f99f9052468f11f5c1dc3e0888f04e9edf53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e50e2f85_0ab2a45a",
+        "filename": "docs/design_documents/psa_isolation.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-09T10:05:12Z",
+      "side": 1,
+      "message": "\"But if a PSA RoT service xxx, then it must be...",
+      "parentUuid": "1845bd2d_c6caedef",
       "range": {
         "startLine": 47,
         "startChar": 57,
@@ -71,6 +135,53 @@
     },
     {
       "key": {
+        "uuid": "0372069c_06e3820a",
+        "filename": "docs/design_documents/psa_isolation.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-09T10:05:12Z",
+      "side": 1,
+      "message": "I think putting the summaries here would be much easier for some of the readers.\nWorth to keep them.",
+      "parentUuid": "fdfd9add_1c20390d",
+      "range": {
+        "startLine": 73,
+        "startChar": 49,
+        "endLine": 73,
+        "endChar": 50
+      },
+      "revId": "da44f99f9052468f11f5c1dc3e0888f04e9edf53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcb26442_4cb03f81",
+        "filename": "docs/design_documents/psa_isolation.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-09T10:05:12Z",
+      "side": 1,
+      "message": "This sentence does not read from here.",
+      "range": {
+        "startLine": 91,
+        "startChar": 62,
+        "endLine": 91,
+        "endChar": 71
+      },
+      "revId": "da44f99f9052468f11f5c1dc3e0888f04e9edf53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bf318da2_c4221c3c",
         "filename": "docs/design_documents/psa_isolation.rst",
         "patchSetId": 6
@@ -94,6 +205,29 @@
     },
     {
       "key": {
+        "uuid": "01db1e23_fd0f66e6",
+        "filename": "docs/design_documents/psa_isolation.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-09T10:05:12Z",
+      "side": 1,
+      "message": "\"The number of supported MPU regions is IMPLEMENTATION DEFINED\"",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 44
+      },
+      "revId": "da44f99f9052468f11f5c1dc3e0888f04e9edf53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4ea6cc1c_745df49e",
         "filename": "docs/design_documents/psa_isolation.rst",
         "patchSetId": 6
@@ -110,6 +244,29 @@
         "startChar": 20,
         "endLine": 137,
         "endChar": 30
+      },
+      "revId": "da44f99f9052468f11f5c1dc3e0888f04e9edf53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a52384d_078e9b5b",
+        "filename": "docs/design_documents/psa_isolation.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-09T10:05:12Z",
+      "side": 1,
+      "message": "Is this already mentioned?",
+      "range": {
+        "startLine": 140,
+        "startChar": 3,
+        "endLine": 140,
+        "endChar": 51
       },
       "revId": "da44f99f9052468f11f5c1dc3e0888f04e9edf53",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
@@ -543,6 +700,24 @@
       "writtenOn": "2020-09-04T13:27:36Z",
       "side": 1,
       "message": "Another idea of platforms hardpressed for MPU regions : the RO and RO+XN can be combined into a single region. It is a slight tradeoff in security.",
+      "revId": "da44f99f9052468f11f5c1dc3e0888f04e9edf53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88a3c75f_81625ba7",
+        "filename": "docs/design_documents/psa_isolation.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-09T10:05:12Z",
+      "side": 1,
+      "message": "Does this breaks the first isolation rule, making RO data executable?\nAnd is that the tradeoff?",
+      "parentUuid": "0043b1bc_4b6b2a5a",
       "revId": "da44f99f9052468f11f5c1dc3e0888f04e9edf53",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
