@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "377db938_f71b4890",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-09-09T07:39:23Z",
+      "side": 1,
+      "message": "repo",
+      "range": {
+        "startLine": 24,
+        "startChar": 51,
+        "endLine": 24,
+        "endChar": 54
+      },
+      "revId": "ccc0bdd2b8553c5c7add9098d9d4747066f0ccf8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4235bba9_11488a80",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-09-09T07:39:23Z",
+      "side": 1,
+      "message": "Won\u0027t it exceed stack area limit?\nex: stk_top is 0x31FF, then p_stat_ctx will be 0x3200, which is beyond stack area.",
+      "range": {
+        "startLine": 68,
+        "startChar": 43,
+        "endLine": 68,
+        "endChar": 56
+      },
+      "revId": "ccc0bdd2b8553c5c7add9098d9d4747066f0ccf8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
