@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "9571fe68_1b5b175e",
+        "filename": "platform/include/tfm_spm_hal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2020-09-09T10:37:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aec9fd25_341784c8",
+      "range": {
+        "startLine": 332,
+        "startChar": 11,
+        "endLine": 332,
+        "endChar": 15
+      },
+      "revId": "b7199564e36bd799a1b6eaead474aa91ec92b16b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1b652ad_1fce0774",
         "filename": "secure_fw/spm/common/runtime/tfm_core_mem_check.c",
         "patchSetId": 2
