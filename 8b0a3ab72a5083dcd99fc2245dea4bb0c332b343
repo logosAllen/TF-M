@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1df5716_cefbaa78",
+        "filename": "secure_fw/spm/common/tfm_core_mem_check.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-09-09T15:55:15Z",
+      "side": 1,
+      "message": "An alternative implementation in this case would be implement a default weak version of \ntfm_spm_hal_has_access_to_region() as cmse_check_address_range((void *)p, s, flags);\n\nThen the nordic platform can implement a strong version and override the default as appropriate.\n\n2 advantages with that proposal :\n\n1. the main code remain simple with just a call to HAL api and hence better for code readability with less conditional code.\n\n2. Any future implementations which have trouble with current CMSE check but may fail due to other reasons can be accomodated.",
+      "revId": "8b0a3ab72a5083dcd99fc2245dea4bb0c332b343",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
