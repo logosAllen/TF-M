@@ -25,7 +25,11 @@ set(LINKER_VENEER_OUTPUT_FLAG --import_cmse_lib_out= )
 # as cmake does not allow the use of command-line defined variables in toolchain
 # files and the path is platform dependent.
 macro(_compiler_reload)
-    set(CMAKE_SYSTEM_PROCESSOR ${TFM_SYSTEM_PROCESSOR})
+    if(${TFM_SYSTEM_PROCESSOR} STREQUAL "cortex-m0plus")
+      set(CMAKE_SYSTEM_PROCESSOR Cortex-M0+)
+    else()
+      set(CMAKE_SYSTEM_PROCESSOR ${TFM_SYSTEM_PROCESSOR})
+    endif()
     set(CMAKE_SYSTEM_ARCHITECTURE ${TFM_SYSTEM_ARCHITECTURE})
 
     if (DEFINED TFM_SYSTEM_FP)
@@ -36,8 +40,6 @@ macro(_compiler_reload)
             # enabled, this is commented out for now to avoid those failures. In
             # future, better handling should be implemented.
             # string(APPEND CMAKE_SYSTEM_PROCESSOR ".fp")
-        else()
-            string(APPEND CMAKE_SYSTEM_PROCESSOR ".no_fp")
         endif()
     endif()
 
@@ -62,6 +64,7 @@ macro(_compiler_reload)
         $<$<COMPILE_LANGUAGE:C,CXX>:--vla>
         $<$<COMPILE_LANGUAGE:C,CXX>:--silent>
         $<$<COMPILE_LANGUAGE:C,CXX>:-DNO_TYPEOF>
+        $<$<COMPILE_LANGUAGE:C,CXX>:-D_NO_DEFINITIONS_IN_HEADER_FILES>
         $<$<COMPILE_LANGUAGE:C,CXX>:--diag_suppress=Pe546,Pe940,Pa082,Pa084>
     )
     add_link_options(
