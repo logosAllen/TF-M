@@ -18,26 +18,21 @@ Please make sure you have all required software installed as explained in the
 Please also make sure that all the source code are fetched by following
 :doc:`general building instruction </docs/getting_started/tfm_build_instruction>`.
 
-Install CySecureTools.
+Install CySecureTools or update it to the newest version.
 
 .. code-block:: bash
 
-    pip3 install cysecuretools==1.4.0
-
-
-Note: the upcoming CY SecureBoot release requires CySecuretools v2.0.0 or newer.
-
-.. code-block:: bash
-
-    pip3 install cysecuretools==2.0.0
+    pip3 install --upgrade --force-reinstall cysecuretools
 
 For more details please refer to
 `CySecureTools <https://pypi.org/project/cysecuretools>`_ page.
 
-Install OpenOCD with PSoC6 support. Download the latest revision from:
+Install OpenOCD with PSoC6 support. Download the latest revision 4.0.0
+or newer from:
 https://github.com/cypresssemiconductorco/openocd/releases
 
-Note: the latest CY SecureBoot release requires OpenOCD 3.1.0 or newer.
+Lastly, the PSoC64 board KitProg firmware needs to be 2.00.744 or greater.
+Please use Cypress Modus Toolbox or CyProgrammer to update it if needed.
 
 ******************************************
 Building Multi-Core TF-M on Cypress PSoC64
@@ -266,6 +261,10 @@ listed above.
 Signing the images
 **********************
 
+###########################
+Converting axf files to hex
+###########################
+
 First, convert tfm_s.axf and tfm_ns.axf images to hex format. This also places
 resulting files one folder level up.
 
@@ -290,20 +289,50 @@ IARARM build:
     ielftool --silent --ihex <build folder>/secure_fw/tfm_s.axf <build folder>/tfm_s.hex
     ielftool --silent --ihex <build folder>/app/tfm_ns.axf <build folder>/tfm_ns.hex
 
-Copy secure keys used in the board provisioning process to
+############
+Signing keys
+############
+
+Note: provisioned board in SECURE state is required, otherwise refer to
+Cypress documentation for details on the provisioning process.
+https://www.cypress.com/documentation/software-and-drivers/psoc-64-secure-mcu-secure-boot-sdk-user-guide
+
+If the board was previously provisioned with signing keys and policy, copy
+secure signing keys used in the board provisioning process to
 platform/ext/target/cypress/psoc64/security/keys:
 
--MCUBOOT_CM0P_KEY_PRIV.pem - private OEM key for signing CM0P image
--USERAPP_CM4_KEY_PRIV.pem  - private OEM key for signing CM4 image
+TFM_S_KEY.json      - private OEM key for signing CM0P image
+TFM_S_KEY_PRIV.pem  - private OEM key for signing CM0P image in PEM format
+TFM_NS_KEY.json     - private OEM key for signing CM4 image
+TFM_NS_KEY_PRIV.pem - private OEM key for signing CM4 image in PEM format
 
-Note: provisioned board in SECURE claimed state is required, otherwise refer to
-Cypress documentation for details on the provisioning process.
+Alternatively, you can generate a new set of signing keys using cysecuretools
+create-keys command and provision the keys to the board, if the previously
+provisioned policy allows board's re-provisioning.
 
+Initialize cysecuretools environment:
 
-CySecureTools 2.x.x
-===================
+.. code-block:: bash
+    cd platform/ext/target/cypress/psoc64/security
+    cysecuretools -t cy8ckit-064s0s2-4343w init
+
+Generate a new set of keys:
+
+.. code-block:: bash
+    cysecuretools -t cy8ckit-064s0s2-4343w -p policy/policy_multi_CM0_CM4_tfm.json create-keys
+
+Provision the new keys to the board:
+
+.. code-block:: bash
+    cysecuretools -t cy8ckit-064s0s2-4343w -p policy/policy_multi_CM0_CM4_tfm.json re-provision-device
+
+##################
+Signing the images
+##################
 
 Sign the images using CySecureTools CLI tool.
+Note: the tool overwrites unsigned file with a signed one, it also creates an
+unsigned copy <filename>_unsigned.hex.
 
 SPE image:
 
@@ -311,7 +340,7 @@ SPE image:
 
     cysecuretools \
     --policy platform/ext/target/cypress/psoc64/security/policy/policy_multi_CM0_CM4_tfm.json \
-    --target cy8ckit-064b0s2-4343w \
+    --target cy8ckit-064s0s2-4343w \
     sign-image \
     --hex <build folder>/tfm_s.hex \
     --image-type BOOT \
@@ -323,7 +352,7 @@ NSPE image:
 
     cysecuretools \
     --policy platform/ext/target/cypress/psoc64/security/policy/policy_multi_CM0_CM4_tfm.json \
-    --target cy8ckit-064b0s2-4343w \
+    --target cy8ckit-064s0s2-4343w \
     sign-image \
     --hex <build folder>/tfm_ns.hex \
     --image-type BOOT \
@@ -365,40 +394,14 @@ Copy tfm hex files one by one to the DAPLINK device:
     cp <build folder>/tfm_ns.hex <mount point>/DAPLINK/; sync
     cp <build folder>/tfm_s.hex <mount point>/DAPLINK/; sync
 
-OpenOCD v.2.x
-=============
+OpenOCD v.4.0.0
+===============
 
-Using KitProg3 mode button, switch to KitProg3 CMSIS-DAP BULK or
-CMSIS-DAP HID mode. Status LED should be ON and not blinking for
-CMSIS-DAP BULK or slowly blinking for CMSIS-DAP HID mode. Device programming
-in CMSIS-DAP BULK mode is faster and thus is recommended.
+Using KitProg3 mode button, switch to KitProg3 CMSIS-DAP BULK. Status LED
+should be ON and not blinking for CMSIS-DAP BULK.
 
-To program the signed tfm_s and tfm_ns images to the device with openocd
-(assuming OPENOCD_PATH is pointing at the openocd installation directory)
-run the following commands:
-
-.. code-block:: bash
-
-    OPENOCD_PATH=<cyprogrammer dir>/openocd
-    BUILD_DIR=<build folder>
-
-    ${OPENOCD_PATH}/bin/openocd \
-            -s ${OPENOCD_PATH}/scripts \
-            -f interface/kitprog3.cfg \
-            -c "set ENABLE_ACQUIRE 0" \
-            -f target/psoc6_2m_secure.cfg \
-            -c "init; reset init; flash write_image erase ${BUILD_DIR}/tfm_s_signed.hex" \
-            -c "resume; reset; exit"
-
-    ${OPENOCD_PATH}/bin/openocd \
-            -s ${OPENOCD_PATH}/scripts \
-            -f interface/kitprog3.cfg \
-            -c "set ENABLE_ACQUIRE 0" \
-            -f target/psoc6_2m_secure.cfg \
-            -c "init; reset init; flash write_image erase ${BUILD_DIR}/tfm_ns_signed.hex" \
-            -c "resume; reset; exit"
-
-Optionally, erase PS partition:
+Before programming the images, erase PS partition if needed.
+This will clear all data and force PS to reformat partition.
 
 .. code-block:: bash
 
@@ -417,14 +420,6 @@ address of the secure primary image specified in the file:
 
 so be sure to change it if you change that file.
 
-OpenOCD v.3.x
-=============
-
-Using KitProg3 mode button, switch to KitProg3 CMSIS-DAP BULK or
-CMSIS-DAP HID mode. Status LED should be ON and not blinking for
-CMSIS-DAP BULK or slowly blinking for CMSIS-DAP HID mode. Device programming
-in CMSIS-DAP BULK mode is faster and thus is recommended.
-
 To program the signed tfm_s and tfm_ns images to the device with openocd
 (assuming OPENOCD_PATH is pointing at the openocd installation directory)
 run the following commands:
@@ -438,7 +433,7 @@ run the following commands:
             -s ${OPENOCD_PATH}/scripts \
             -f interface/kitprog3.cfg \
             -f target/psoc6_2m_secure.cfg \
-            -c "init; reset" \
+            -c "init; reset init" \
             -c "flash write_image erase ${BUILD_DIR}/tfm_s.hex" \
             -c "shutdown"
 
@@ -446,55 +441,33 @@ run the following commands:
             -s ${OPENOCD_PATH}/scripts \
             -f interface/kitprog3.cfg \
             -f target/psoc6_2m_secure.cfg \
-            -c "init; reset" \
+            -c "init; reset init" \
             -c "flash write_image erase ${BUILD_DIR}/tfm_ns.hex" \
             -c "reset run"
+
+PyOCD v.0.27
+==============
+
+PyOCD v0.27 is installed by CySecureTools automatically. It can be used
+to program TFM images into the board.
+
+Using KitProg3 mode button, switch to KitProg3 DAPLink mode.
+Mode LED should start blinking rapidly.
 
 Optionally, erase PS partition:
 
 .. code-block:: bash
 
-    ${OPENOCD_PATH}/bin/openocd \
-            -s ${OPENOCD_PATH}/scripts \
-            -f interface/kitprog3.cfg \
-            -f target/psoc6_2m_secure.cfg \
-            -c "init; reset" \
-            -c "flash erase_address 0x101c0000 0x10000" \
-            -c "shutdown"
-
-Note that the ``0x101C0000`` in the command above must match the PS start
-address of the secure primary image specified in the file:
-
-    platform/ext/target/cypress/psoc64/partition/flash_layout.h
-
-so be sure to change it if you change that file.
-
-
-PyOCD
-=====
-
-PyOCD is installed by CySecureTools automatically. It can be used
-to program TFM images into the board.
-
-Using KitProg3 mode button, switch to KitProg3 CMSIS-DAP BULK or
-CMSIS-DAP HID mode. Status LED should be ON and not blinking for
-CMSIS-DAP BULK or slowly blinking for CMSIS-DAP HID mode. Device programming
-in CMSIS-DAP BULK mode is faster and thus is recommended.
+    pyocd erase -t cy8c64xa_cm4 -s 0x101c0000+0x10000
 
 To program the signed tfm_s and tfm_ns images to the device with pyocd
 run the following commands:
 
 .. code-block:: bash
 
-    pyocd flash  -t cy8c64xa_cm4_full_flash ${BUILD_DIR}/tfm_s.hex
+    pyocd flash -t cy8c64xa_cm4 ${BUILD_DIR}/tfm_s.hex
 
-    pyocd flash  -t cy8c64xa_cm4_full_flash ${BUILD_DIR}/tfm_ns.hex
-
-Optionally, erase PS partition:
-
-.. code-block:: bash
-
-    pyocd erase -t cy8c64xa_cm4_full_flash 0x101c0000+0x10000
+    pyocd flash -t cy8c64xa_cm4 ${BUILD_DIR}/tfm_ns.hex
 
 *Copyright (c) 2017-2020, Arm Limited. All rights reserved.*
 
