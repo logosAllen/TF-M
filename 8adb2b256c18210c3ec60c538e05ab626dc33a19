@@ -16,6 +16,24 @@
       "revId": "8adb2b256c18210c3ec60c538e05ab626dc33a19",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc51cb8c_eb8a8054",
+        "filename": "docs/getting_started/tfm_build_instruction.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-10T15:11:16Z",
+      "side": 1,
+      "message": "Unfortunately the variable CMAKE_TOOLCHAIN_FILE is a magic variable, as it is used for early initialization, and hence we can\u0027t do anything like set(CMAKE_TOOLCHAIN_FILE toolchain_${COMPILER}).\n\nThe other variables could have their names aliased to the old versions, but since CMAKE_TOOLCHAIN_FILE can\u0027t then I think it wouldn\u0027t be that useful.",
+      "parentUuid": "ac332ad0_8ff4ed20",
+      "revId": "8adb2b256c18210c3ec60c538e05ab626dc33a19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
