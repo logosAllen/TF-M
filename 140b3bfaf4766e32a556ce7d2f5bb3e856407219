@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "79696bb4_53cd0bb6",
+        "filename": "platform/ext/target/cypress/psoc64/preload.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-10T08:20:36Z",
+      "side": 1,
+      "message": "Oops. I bet that\u0027s in all of the preload files as well 😞",
+      "parentUuid": "3434ac2b_a25cda77",
+      "range": {
+        "startLine": 10,
+        "startChar": 17,
+        "endLine": 10,
+        "endChar": 24
+      },
+      "revId": "140b3bfaf4766e32a556ce7d2f5bb3e856407219",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "438dacbf_10b4d827",
         "filename": "platform/ext/target/cypress/psoc64/preload.cmake",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2020-09-10T03:46:18Z",
       "side": 1,
       "message": "Hmm, in current build system, it has to be exactly set to Armv6S-M otherwise it won\u0027t fit the arch type during building.\nNot sure if it is still required in new build system.",
+      "range": {
+        "startLine": 15,
+        "startChar": 28,
+        "endLine": 15,
+        "endChar": 35
+      },
+      "revId": "140b3bfaf4766e32a556ce7d2f5bb3e856407219",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0b08e22_365301b4",
+        "filename": "platform/ext/target/cypress/psoc64/preload.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-10T08:20:36Z",
+      "side": 1,
+      "message": "It\u0027s the other way round in the new buildsystem - this is[1] passed directly to the compiler using -march (or equivalent), and none of the compilers I\u0027ve seem will let you select armv6s-m. If you run `armclang -march\u003dlist --target\u003darm-arm-none-eabi` you\u0027ll see what I mean.\n\n[1] It\u0027s also less of an issue because the compiler is _actually_ using the -mcpu\u003dcortex-m0plus, which should be aware that it\u0027s SVE compatible. I do however want to preserve the rule of having TFM_SYSTEM_ARCHITECTURE being exactly aligned with the compiler flags, since it makes everything very neat. Extra compatibility for things like FP are handled by setting TFM_SYSTEM_FP\u003dOFF/ON so if we needed to detect the v6m + SVE combo we could add a variable like TFM_SYSTEM_SVE.",
+      "parentUuid": "438dacbf_10b4d827",
       "range": {
         "startLine": 15,
         "startChar": 28,
