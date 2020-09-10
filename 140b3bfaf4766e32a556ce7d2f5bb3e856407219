@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3434ac2b_a25cda77",
+        "filename": "platform/ext/target/cypress/psoc64/preload.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-10T03:46:18Z",
+      "side": 1,
+      "message": "typo 😂",
+      "range": {
+        "startLine": 10,
+        "startChar": 17,
+        "endLine": 10,
+        "endChar": 24
+      },
+      "revId": "140b3bfaf4766e32a556ce7d2f5bb3e856407219",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "438dacbf_10b4d827",
+        "filename": "platform/ext/target/cypress/psoc64/preload.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-10T03:46:18Z",
+      "side": 1,
+      "message": "Hmm, in current build system, it has to be exactly set to Armv6S-M otherwise it won\u0027t fit the arch type during building.\nNot sure if it is still required in new build system.",
+      "range": {
+        "startLine": 15,
+        "startChar": 28,
+        "endLine": 15,
+        "endChar": 35
+      },
+      "revId": "140b3bfaf4766e32a556ce7d2f5bb3e856407219",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a471448_14788515",
+        "filename": "platform/ext/target/cypress/psoc64/preload_ns.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-10T03:46:18Z",
+      "side": 1,
+      "message": "Hmm, may require Andrei\u0027s input since he is looking in the FPU on PSoC 64.",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 18
+      },
+      "revId": "140b3bfaf4766e32a556ce7d2f5bb3e856407219",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
