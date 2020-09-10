@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f634637_62559be0",
+        "filename": "platform/ext/target/cypress/psoc64/cypress_psoc64_spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-09-10T19:23:03Z",
+      "side": 1,
+      "message": "Probably best to spell it out in full before using the acronym",
+      "range": {
+        "startLine": 474,
+        "startChar": 13,
+        "endLine": 474,
+        "endChar": 16
+      },
+      "revId": "253ec0625f08c875f01981e0c6aeaf04a8466446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13a67942_c6173690",
+        "filename": "platform/ext/target/cypress/psoc64/cypress_psoc64_spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-09-10T19:23:03Z",
+      "side": 1,
+      "message": "I wonder if we need some words here giving a high-level overview and detailing why the user might want to do this. That could also be the place to spell out AWS.",
+      "revId": "253ec0625f08c875f01981e0c6aeaf04a8466446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96e7fd5c_ccdd1afc",
+        "filename": "platform/ext/target/cypress/psoc64/cypress_psoc64_spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-09-10T19:23:03Z",
+      "side": 1,
+      "message": "code-block:: bash",
+      "range": {
+        "startLine": 487,
+        "startChar": 22,
+        "endLine": 487,
+        "endChar": 50
+      },
+      "revId": "253ec0625f08c875f01981e0c6aeaf04a8466446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc020bf6_0dcc5737",
+        "filename": "platform/ext/target/cypress/psoc64/cypress_psoc64_spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-09-10T19:23:03Z",
+      "side": 1,
+      "message": "code-block:: bash",
+      "range": {
+        "startLine": 492,
+        "startChar": 3,
+        "endLine": 492,
+        "endChar": 27
+      },
+      "revId": "253ec0625f08c875f01981e0c6aeaf04a8466446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92674d31_b96cd838",
+        "filename": "platform/ext/target/cypress/psoc64/cypress_psoc64_spec.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-09-10T19:23:03Z",
+      "side": 1,
+      "message": "I would say \"Answer Yes to generate new signing keys in the keys directory, or No to retain and use the existing keys.\" - it seems quite likely that users will want to generate new keys at some point...",
+      "range": {
+        "startLine": 498,
+        "startChar": 59,
+        "endLine": 500,
+        "endChar": 27
+      },
+      "revId": "253ec0625f08c875f01981e0c6aeaf04a8466446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
