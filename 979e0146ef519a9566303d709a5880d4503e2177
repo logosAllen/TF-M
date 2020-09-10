@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da8a250d_1000257b",
+        "filename": "docs/design_documents/tfm_secure_partition_interrupt_handling.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-09-10T15:17:03Z",
+      "side": 1,
+      "message": "needs wrapping to 80 char",
+      "range": {
+        "startLine": 43,
+        "startChar": 76,
+        "endLine": 43,
+        "endChar": 121
+      },
+      "revId": "979e0146ef519a9566303d709a5880d4503e2177",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "760438d0_6e72922a",
+        "filename": "docs/getting_started/tfm_secure_irq_handling.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-09-10T15:17:03Z",
+      "side": 1,
+      "message": "this might not have the same name for all platforms",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 20
+      },
+      "revId": "979e0146ef519a9566303d709a5880d4503e2177",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6599115_ddf33b64",
+        "filename": "docs/getting_started/tfm_secure_irq_handling.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-09-10T15:17:03Z",
+      "side": 1,
+      "message": "The name of the startup file could be different for some platforms so better to just say something along the lines of \"the vector table defined in the Secure startup file\"",
+      "range": {
+        "startLine": 72,
+        "startChar": 34,
+        "endLine": 73,
+        "endChar": 38
+      },
+      "revId": "979e0146ef519a9566303d709a5880d4503e2177",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0b7175b_99523884",
+        "filename": "docs/getting_started/tfm_secure_irq_handling.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-09-10T15:17:03Z",
+      "side": 1,
+      "message": "don\u0027t think this change was intended",
+      "revId": "979e0146ef519a9566303d709a5880d4503e2177",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
