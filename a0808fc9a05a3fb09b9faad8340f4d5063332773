@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95b23d7d_752c5544",
+        "filename": "lib/ext/CMSIS_5/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-09-11T15:34:39Z",
+      "side": 1,
+      "message": "whitespace",
+      "range": {
+        "startLine": 12,
+        "startChar": 51,
+        "endLine": 12,
+        "endChar": 52
+      },
+      "revId": "a0808fc9a05a3fb09b9faad8340f4d5063332773",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e37e0b50_9bbb6584",
+        "filename": "lib/ext/mbedcrypto/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-09-11T15:34:39Z",
+      "side": 1,
+      "message": "whitespace",
+      "range": {
+        "startLine": 12,
+        "startChar": 51,
+        "endLine": 12,
+        "endChar": 52
+      },
+      "revId": "a0808fc9a05a3fb09b9faad8340f4d5063332773",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6885b13_c8fac128",
+        "filename": "lib/ext/psa_arch_tests/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-09-11T15:34:39Z",
+      "side": 1,
+      "message": "Whitespace",
+      "range": {
+        "startLine": 12,
+        "startChar": 51,
+        "endLine": 12,
+        "endChar": 52
+      },
+      "revId": "a0808fc9a05a3fb09b9faad8340f4d5063332773",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79604175_ed21bfbe",
+        "filename": "lib/ext/qcbor/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-09-11T15:34:39Z",
+      "side": 1,
+      "message": "Is there any reason we do not set the minimum version across the new build system to 3.16 and simplify all the version checks for https://cmake.org/cmake/help/v3.16/policy/CMP0097.html?",
+      "range": {
+        "startLine": 8,
+        "startChar": 23,
+        "endLine": 8,
+        "endChar": 35
+      },
+      "revId": "a0808fc9a05a3fb09b9faad8340f4d5063332773",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dd66639_105d9dd7",
+        "filename": "lib/ext/t_cose/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-09-11T15:34:39Z",
+      "side": 1,
+      "message": "Whitespace, Two occurences",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 11
+      },
+      "revId": "a0808fc9a05a3fb09b9faad8340f4d5063332773",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "362672f6_f36ce22b",
+        "filename": "lib/ext/tf-m-tests/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-09-11T15:34:39Z",
+      "side": 1,
+      "message": "Whitespace",
+      "range": {
+        "startLine": 12,
+        "startChar": 51,
+        "endLine": 12,
+        "endChar": 52
+      },
+      "revId": "a0808fc9a05a3fb09b9faad8340f4d5063332773",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
