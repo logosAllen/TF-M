@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7b1d4e8_74de210a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-09-11T03:19:14Z",
+      "side": 1,
+      "message": "suggest use full word \u0027implement\u0027",
+      "range": {
+        "startLine": 7,
+        "startChar": 28,
+        "endLine": 7,
+        "endChar": 32
+      },
+      "revId": "a286e54d837b54bd9c4f7e9964b6a0524730e774",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1412d25_217f4922",
+        "filename": "platform/ext/common/tfm_hal_isolation_mpu_v8m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-09-11T03:19:14Z",
+      "side": 1,
+      "message": "suggest arrange follow the alphabetical order",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 23
+      },
+      "revId": "a286e54d837b54bd9c4f7e9964b6a0524730e774",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e66ec1d_d7e874dc",
+        "filename": "platform/ext/common/tfm_hal_isolation_mpu_v8m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-09-11T03:19:14Z",
+      "side": 1,
+      "message": "remove spaces",
+      "range": {
+        "startLine": 99,
+        "startChar": 32,
+        "endLine": 99,
+        "endChar": 40
+      },
+      "revId": "a286e54d837b54bd9c4f7e9964b6a0524730e774",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
