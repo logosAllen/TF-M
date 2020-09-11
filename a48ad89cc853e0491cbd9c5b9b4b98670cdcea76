@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "adf5038e_ca6ee6a2",
+        "filename": "platform/ext/target/mps2/an519/gcc/startup_cmsdk_mps2_an519_s.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-09-11T13:21:01Z",
+      "side": 1,
+      "message": "Can we go further than the current change ? \n\nInfact all code from the reset_Handler is uniform for all platforms.\n\nSo instead of junmping to main(), can TF-M provide a startup() function which does the aspects in the lines below here? \n\nAlso this code should be compiler agnostic ideally if the assembler formats are standard. So ARM Clang, GCC and IAR should be able to use the same startup() ?\n\nThis will help in bringing all this duplicated code to a single place.",
+      "revId": "a48ad89cc853e0491cbd9c5b9b4b98670cdcea76",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
