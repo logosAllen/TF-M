@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5972951a_cfeac576",
+        "filename": "bl2/ext/mcuboot/signing_layout.c.in",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-09-11T10:56:07Z",
+      "side": 1,
+      "message": "Any specific reason that this needs to be between comment blocks?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "3f57aecb2a118d511f1759a5ff1f0ffe9c95b4b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f609aeda_b484b9ce",
+        "filename": "bl2/ext/mcuboot/signing_layout.c.in",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-09-11T10:56:07Z",
+      "side": 1,
+      "message": "If editing this file those could be aligned too.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 56
+      },
+      "revId": "3f57aecb2a118d511f1759a5ff1f0ffe9c95b4b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
