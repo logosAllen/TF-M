@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "64a64b69_14db76ec",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-09-11T03:08:48Z",
+      "side": 1,
+      "message": "suggest to change the section name to TFM_SP_ITS_CODE, to align with the following name TFM_SP_ITS_RODATA\nsame for other partitions.",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 21
+      },
+      "revId": "78ac63bccda4541f68d419728cc15837f114dc59",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "82647a5d_5aff99a5",
         "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
         "patchSetId": 2
