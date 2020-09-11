@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc39ca8d_2f28c437",
+        "filename": "docs/reference/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-09-11T16:32:15Z",
+      "side": 1,
+      "message": "If that is the only modification we could reword that:\n\nThe current CMake configuration should also be updated, by updating CommonConfig.cmake to include the definition of the newly introduced partition.",
+      "range": {
+        "startLine": 276,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 72
+      },
+      "revId": "abcf7c1dacd8e615e53eb90424a9227eb716b78d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
