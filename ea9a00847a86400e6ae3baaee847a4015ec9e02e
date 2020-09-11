@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fdf9271_f7dd38bc",
+        "filename": "docs/getting_started/tfm_build_instruction.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-09-11T08:53:20Z",
+      "side": 1,
+      "message": "cmake_build will be created automatically, is it ?\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/5472/8/docs/getting_started/tfm_build_instruction.rst#182\nThe doc build steps are need to create folder manually, but the platform build does not: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/5472/8/docs/getting_started/tfm_build_instruction.rst#136",
+      "revId": "ea9a00847a86400e6ae3baaee847a4015ec9e02e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
