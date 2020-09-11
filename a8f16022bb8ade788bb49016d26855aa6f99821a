@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eaadd337_8545d5de",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-09-11T10:59:05Z",
+      "side": 1,
+      "message": "Please replace with this:\n\n$\u003c$\u003cAND:$\u003cBOOL:${BL2}\u003e,$\u003cBOOL:${MCUBOOT_MEASURED_BOOT}\u003e\u003e:BOOT_DATA_AVAILABLE\u003e",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 78,
+        "endChar": 45
+      },
+      "revId": "a8f16022bb8ade788bb49016d26855aa6f99821a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
