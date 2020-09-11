@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "9ab2a839_6b3907e7",
+        "filename": "secure_fw/partitions/initial_attestation/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-09-11T12:18:25Z",
+      "side": 1,
+      "message": "should be only: INCLUDE_OPTIONAL_CLAIMS",
+      "range": {
+        "startLine": 47,
+        "startChar": 52,
+        "endLine": 47,
+        "endChar": 82
+      },
+      "revId": "a8f16022bb8ade788bb49016d26855aa6f99821a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "241d4de6_e40c4144",
+        "filename": "secure_fw/partitions/initial_attestation/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-09-11T12:18:25Z",
+      "side": 1,
+      "message": "Should be INCLUDE_COSE_KEY_ID",
+      "range": {
+        "startLine": 48,
+        "startChar": 48,
+        "endLine": 48,
+        "endChar": 74
+      },
+      "revId": "a8f16022bb8ade788bb49016d26855aa6f99821a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eaadd337_8545d5de",
         "filename": "secure_fw/spm/CMakeLists.txt",
         "patchSetId": 7
