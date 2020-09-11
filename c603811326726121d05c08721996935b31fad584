@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dc6fe866_9a4bea60",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-11T14:44:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42197e17_8637c926",
+      "range": {
+        "startLine": 95,
+        "startChar": 10,
+        "endLine": 95,
+        "endChar": 12
+      },
+      "revId": "c603811326726121d05c08721996935b31fad584",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90d2ab25_ea70635e",
         "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5b516eb1_5d89853d",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-11T14:44:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90d2ab25_ea70635e",
+      "range": {
+        "startLine": 97,
+        "startChar": 13,
+        "endLine": 97,
+        "endChar": 15
+      },
+      "revId": "c603811326726121d05c08721996935b31fad584",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11c3c3b5_ca50ab2a",
         "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
         "patchSetId": 5
@@ -59,6 +107,30 @@
       "writtenOn": "2020-09-11T10:57:31Z",
       "side": 1,
       "message": "In case of single image boot (-DMCUBOOT_IMAGE_NUMBER\u003d1) this should be the branch taken, but instead it takes the SPE case, because the layout file is called the same (*_s.o)",
+      "range": {
+        "startLine": 100,
+        "startChar": 23,
+        "endLine": 100,
+        "endChar": 32
+      },
+      "revId": "c603811326726121d05c08721996935b31fad584",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "142a0b60_026127a8",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-11T14:44:52Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "11c3c3b5_ca50ab2a",
       "range": {
         "startLine": 100,
         "startChar": 23,
