@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e4ca99c_213d8f96",
+        "filename": "docs/getting_started/tfm_build_instruction.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-09-11T10:18:22Z",
+      "side": 1,
+      "message": "Since we are adding new tables it may be better for consistency purposes to use the\n\n.. table:: Table name\n   :widths: auto\n\nNotation. ( In all the tables ). This is a non blocker and can be done later on",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 80
+      },
+      "revId": "251541e87b753b156df825714a0203b51b6f354a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}

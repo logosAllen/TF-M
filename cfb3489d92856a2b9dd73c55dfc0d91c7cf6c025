@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfed6f36_600aa43f",
+        "filename": "docs/getting_started/tfm_build_instruction.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-09-11T10:18:22Z",
+      "side": 0,
+      "message": "I would add a comment explaining the new mechanism that is retrieving the dependencies, as well as the manual fetching \"legacy\" method, and providing them as -D arguments.\n\nThat way it will fit different partner models and will not create a contextual disconnected, when people read about dependencies on the sw requirements but do not understand how they are bring brought in.\n\nThe behaviour is described in the secure_boot and crypto integration segments, but the exception for this document is to be helpful to users completely unfamiliar with our system.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 67
+      },
+      "revId": "cfb3489d92856a2b9dd73c55dfc0d91c7cf6c025",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
