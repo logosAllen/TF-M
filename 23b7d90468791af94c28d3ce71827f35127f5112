@@ -740,6 +740,30 @@
       "revId": "23b7d90468791af94c28d3ce71827f35127f5112",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "574af901_f05cc1e8",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-09-14T07:31:19Z",
+      "side": 1,
+      "message": "Hi Soby. Implementing tfm_hal_get_region_access_flags() may require at least double the cost as the current API.\nFirst, we need to test all the possible cases(privileged and unprivileged), about 4 TT instruction queries and then analyze the returned result. But the current method only requires 2 TT instruction queries.",
+      "parentUuid": "d2cf0b3f_690f17eb",
+      "range": {
+        "startLine": 455,
+        "startChar": 19,
+        "endLine": 455,
+        "endChar": 47
+      },
+      "revId": "23b7d90468791af94c28d3ce71827f35127f5112",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
