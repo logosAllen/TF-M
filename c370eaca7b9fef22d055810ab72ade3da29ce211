@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "3e7f4d9b_fbea7009",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_spm_db_ipc.inc",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-09-14T07:05:22Z",
+      "side": 1,
+      "message": "Hi Soby, \u0027$$Length\u0027 is an armclang compiler built-in symbol. We need to manually add it in GNUARM link script.\nhttps://www.keil.com/support/man/docs/armlink/armlink_pge1362065952432.htm",
+      "parentUuid": "b3ac73d7_547f0375",
+      "range": {
+        "startLine": 139,
+        "startChar": 45,
+        "endLine": 139,
+        "endChar": 51
+      },
+      "revId": "c370eaca7b9fef22d055810ab72ade3da29ce211",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d0fe7d0b_8ff89947",
         "filename": "secure_fw/spm/cmsis_psa/tfm_spm_db_ipc.inc.template",
         "patchSetId": 2
