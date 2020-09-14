@@ -117,6 +117,30 @@
       "revId": "78ac63bccda4541f68d419728cc15837f114dc59",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e12f4cf3_faa5a911",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-14T03:11:35Z",
+      "side": 1,
+      "message": "I think the next phase would be to allow platform cutomized image layout and isolation implementations.",
+      "parentUuid": "46dd1d93_42af70c4",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 4
+      },
+      "revId": "78ac63bccda4541f68d419728cc15837f114dc59",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
