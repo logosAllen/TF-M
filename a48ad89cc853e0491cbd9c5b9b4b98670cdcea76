@@ -34,6 +34,24 @@
       "revId": "a48ad89cc853e0491cbd9c5b9b4b98670cdcea76",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ef06f30_6d31215f",
+        "filename": "platform/ext/target/mps2/an519/gcc/startup_cmsdk_mps2_an519_s.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-09-14T11:14:28Z",
+      "side": 1,
+      "message": "I was referring to C runtime init rather than platform init. SystemInit can still be provided by CMSIS. If the C runtime environment setup is going to be common (i.e set up of stack, BSS, data etc) for platforms, might as well make it common for them.",
+      "parentUuid": "b673448b_46bead9d",
+      "revId": "a48ad89cc853e0491cbd9c5b9b4b98670cdcea76",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
