@@ -22,6 +22,167 @@
       "revId": "abcf7c1dacd8e615e53eb90424a9227eb716b78d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "288c7342_ecf16c67",
+        "filename": "docs/reference/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-14T06:00:12Z",
+      "side": 1,
+      "message": "\"You\" is prefered in user guides.",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 328,
+        "endChar": 2
+      },
+      "revId": "abcf7c1dacd8e615e53eb90424a9227eb716b78d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba98758b_d94d2952",
+        "filename": "docs/reference/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-14T06:00:12Z",
+      "side": 1,
+      "message": "suggest to elaborate on this.",
+      "range": {
+        "startLine": 329,
+        "startChar": 63,
+        "endLine": 331,
+        "endChar": 14
+      },
+      "revId": "abcf7c1dacd8e615e53eb90424a9227eb716b78d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e00fff6f_8e07f965",
+        "filename": "docs/reference/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-14T06:00:12Z",
+      "side": 1,
+      "message": "Hmmm, I\u0027m not sure \"Let us\" is common in this kind of documents.\nI\u0027d suggest avoid it.",
+      "range": {
+        "startLine": 333,
+        "startChar": 0,
+        "endLine": 333,
+        "endChar": 40
+      },
+      "revId": "abcf7c1dacd8e615e53eb90424a9227eb716b78d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f45f5f8c_8c594a21",
+        "filename": "docs/reference/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-14T06:00:12Z",
+      "side": 1,
+      "message": "The rot_A() is implemented ...",
+      "range": {
+        "startLine": 362,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 44
+      },
+      "revId": "abcf7c1dacd8e615e53eb90424a9227eb716b78d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "289e8c15_8a9c771c",
+        "filename": "docs/reference/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-14T06:00:12Z",
+      "side": 1,
+      "message": "More indentions?",
+      "range": {
+        "startLine": 381,
+        "startChar": 0,
+        "endLine": 386,
+        "endChar": 9
+      },
+      "revId": "abcf7c1dacd8e615e53eb90424a9227eb716b78d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe5ddd3a_d37ed3c9",
+        "filename": "docs/reference/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-14T06:00:12Z",
+      "side": 1,
+      "message": "you",
+      "range": {
+        "startLine": 415,
+        "startChar": 56,
+        "endLine": 415,
+        "endChar": 59
+      },
+      "revId": "abcf7c1dacd8e615e53eb90424a9227eb716b78d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36f3b81f_46daf6a1",
+        "filename": "docs/reference/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-14T06:00:12Z",
+      "side": 1,
+      "message": "I don\u0027t think this is an good example.\nUsaually partitions have their dedicated test suties.\nActually I believe a service can be called from any NS threads directly if it allows NS clients and the purpose is only to prove the service works.",
+      "range": {
+        "startLine": 416,
+        "startChar": 16,
+        "endLine": 416,
+        "endChar": 61
+      },
+      "revId": "abcf7c1dacd8e615e53eb90424a9227eb716b78d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
