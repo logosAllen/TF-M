@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "75651c8b_5e8bd4ce",
+        "filename": "lib/ext/CMSIS_5/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-14T07:52:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "95b23d7d_752c5544",
+      "range": {
+        "startLine": 12,
+        "startChar": 51,
+        "endLine": 12,
+        "endChar": 52
+      },
+      "revId": "a0808fc9a05a3fb09b9faad8340f4d5063332773",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e37e0b50_9bbb6584",
         "filename": "lib/ext/mbedcrypto/CMakeLists.txt",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "a0808fc9a05a3fb09b9faad8340f4d5063332773",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc495ee1_a3761c0d",
+        "filename": "lib/ext/mbedcrypto/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-14T07:52:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e37e0b50_9bbb6584",
+      "range": {
+        "startLine": 12,
+        "startChar": 51,
+        "endLine": 12,
+        "endChar": 52
+      },
+      "revId": "a0808fc9a05a3fb09b9faad8340f4d5063332773",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "fe45ef24_9a2402e0",
+        "filename": "lib/ext/psa_arch_tests/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-14T07:52:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d6885b13_c8fac128",
+      "range": {
+        "startLine": 12,
+        "startChar": 51,
+        "endLine": 12,
+        "endChar": 52
+      },
+      "revId": "a0808fc9a05a3fb09b9faad8340f4d5063332773",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "79604175_ed21bfbe",
         "filename": "lib/ext/qcbor/CMakeLists.txt",
         "patchSetId": 6
@@ -82,6 +154,30 @@
       "writtenOn": "2020-09-11T15:34:39Z",
       "side": 1,
       "message": "Is there any reason we do not set the minimum version across the new build system to 3.16 and simplify all the version checks for https://cmake.org/cmake/help/v3.16/policy/CMP0097.html?",
+      "range": {
+        "startLine": 8,
+        "startChar": 23,
+        "endLine": 8,
+        "endChar": 35
+      },
+      "revId": "a0808fc9a05a3fb09b9faad8340f4d5063332773",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "124eeb06_da59dda4",
+        "filename": "lib/ext/qcbor/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-14T07:52:12Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s worth it to bump cmake version for the while project - all that CMP0097 is making subproject handling a bit more streamlined. We are already up to versions of cmake that are not widely packaged, and the lower the version we can support the sooner the version will stop being something that needs to be explicitly considered.",
+      "parentUuid": "79604175_ed21bfbe",
       "range": {
         "startLine": 8,
         "startChar": 23,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "7bf65a19_f78f96c0",
+        "filename": "lib/ext/t_cose/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-14T07:52:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9dd66639_105d9dd7",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 11
+      },
+      "revId": "a0808fc9a05a3fb09b9faad8340f4d5063332773",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "362672f6_f36ce22b",
         "filename": "lib/ext/tf-m-tests/CMakeLists.txt",
         "patchSetId": 6
@@ -137,6 +257,30 @@
       "revId": "a0808fc9a05a3fb09b9faad8340f4d5063332773",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3766e4a6_4d414b96",
+        "filename": "lib/ext/tf-m-tests/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-14T07:52:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "362672f6_f36ce22b",
+      "range": {
+        "startLine": 12,
+        "startChar": 51,
+        "endLine": 12,
+        "endChar": 52
+      },
+      "revId": "a0808fc9a05a3fb09b9faad8340f4d5063332773",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
