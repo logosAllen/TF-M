@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7da59c84_27c0df96",
+        "filename": "platform/ext/target/musca_s1/Device/Include/platform_base_address.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-09-15T12:17:47Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 27
+      },
+      "revId": "8bb4d852d8e123e3e7086c9eda32e58aef2969f2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fa306a8_4ceec717",
+        "filename": "platform/ext/target/musca_s1/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-09-15T12:17:47Z",
+      "side": 1,
+      "message": "Why this needed? Is it a workaround for a HW issue?",
+      "range": {
+        "startLine": 406,
+        "startChar": 5,
+        "endLine": 406,
+        "endChar": 40
+      },
+      "revId": "8bb4d852d8e123e3e7086c9eda32e58aef2969f2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
