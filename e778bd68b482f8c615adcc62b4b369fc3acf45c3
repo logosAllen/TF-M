@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2755651_b5e0e99c",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 5
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-09-15T15:18:53Z",
+      "side": 1,
+      "message": "Since you have added \"PT_CODE_START\" and \"PT_RODATA_START\", is it possible to put these two region into the above code/rodata region?",
+      "range": {
+        "startLine": 372,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 6
+      },
+      "revId": "e778bd68b482f8c615adcc62b4b369fc3acf45c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
