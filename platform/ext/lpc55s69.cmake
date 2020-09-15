@@ -86,6 +86,8 @@ embedded_include_directories(PATH "${PLATFORM_DIR}/target/nxp/lpcxpresso55s69/Na
 embedded_include_directories(PATH "${PLATFORM_DIR}/target/nxp/lpcxpresso55s69/partition" ABSOLUTE)
 embedded_include_directories(PATH "${PLATFORM_DIR}/../include" ABSOLUTE)
 
+add_definitions(-DTFM_SPM_LOG_LEVEL=1)
+
 if (NOT DEFINED BUILD_UART_STDOUT)
   message(FATAL_ERROR "Configuration variable BUILD_UART_STDOUT (true|false) is undefined!")
 elseif(BUILD_UART_STDOUT)
@@ -95,6 +97,7 @@ elseif(BUILD_UART_STDOUT)
     add_definitions(-DSECURE_UART1)
   endif()
   list(APPEND ALL_SRC_C "${PLATFORM_DIR}/common/uart_stdout.c")
+  list(APPEND ALL_SRC_C "${PLATFORM_DIR}/common/tfm_hal_spm_logdev_peripheral.c")
   embedded_include_directories(PATH "${PLATFORM_DIR}/common" ABSOLUTE)
   set(BUILD_NATIVE_DRIVERS true)
   set(BUILD_CMSIS_DRIVERS true)
