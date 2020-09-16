@@ -88,6 +88,24 @@
       "revId": "31dd91ba77df48a41ffc21bdb3552aff10a9a264",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "263e8030_4e29e401",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 13
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-16T07:42:26Z",
+      "side": 1,
+      "message": "This API is intended for very platform-specific initializations - initializations that could have nothing to do with TF-M.\nThose initialization you talked about I believe are those that are now we consider they are architecturally common and would use CMSIS implementations.",
+      "parentUuid": "045c8f5b_24224c55",
+      "revId": "31dd91ba77df48a41ffc21bdb3552aff10a9a264",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
