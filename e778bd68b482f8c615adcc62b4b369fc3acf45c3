@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "e655b8b8_95e22167",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-09-16T06:35:36Z",
+      "side": 1,
+      "message": "There is PT_SECURE_DATA_START but no \u0027PT_SECURE_DATA_END\u0027 position tag.",
+      "range": {
+        "startLine": 192,
+        "startChar": 3,
+        "endLine": 192,
+        "endChar": 24
+      },
+      "revId": "e778bd68b482f8c615adcc62b4b369fc3acf45c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df1c0128_51df6775",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 5
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-09-16T06:35:36Z",
+      "side": 1,
+      "message": "please reconsider the position of this position tag. If TFM_MULTI_CORE_TOPOLOGY is defined, the tag will be missing.\n\nIs it possible to move this tag to line 213 before \"#ifndef TFM_MULTI_CORE_TOPOLOGY\"?",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 6
+      },
+      "revId": "e778bd68b482f8c615adcc62b4b369fc3acf45c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2755651_b5e0e99c",
         "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
         "patchSetId": 5
