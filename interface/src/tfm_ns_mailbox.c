@@ -73,6 +73,7 @@ static inline void set_queue_slot_woken(uint8_t idx)
     }
 }
 
+#ifdef TFM_MULTI_CORE_MULTI_CLIENT_CALL
 static inline bool is_queue_slot_woken(uint8_t idx)
 {
     if (idx < NUM_MAILBOX_QUEUE_SLOT) {
@@ -81,6 +82,7 @@ static inline bool is_queue_slot_woken(uint8_t idx)
 
     return false;
 }
+#endif
 
 static inline void clear_queue_slot_woken(uint8_t idx)
 {
