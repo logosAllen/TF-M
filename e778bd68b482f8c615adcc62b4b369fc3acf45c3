@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a5c72a00_d5e647ae",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-17T07:20:10Z",
+      "side": 1,
+      "message": "There is the PT_SRAM_WATERMARK, believe that\u0027s the END.\nActually this START can be removed, it\u0027s just used to mark the start of secure data. Then following regions can use \"+0\".",
+      "parentUuid": "e655b8b8_95e22167",
+      "range": {
+        "startLine": 192,
+        "startChar": 3,
+        "endLine": 192,
+        "endChar": 24
+      },
+      "revId": "e778bd68b482f8c615adcc62b4b369fc3acf45c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "df1c0128_51df6775",
         "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c0ca3c90_37b44549",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 5
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-17T07:20:10Z",
+      "side": 1,
+      "message": "Yes, a little bit tricky, we have talked offline.",
+      "parentUuid": "df1c0128_51df6775",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 6
+      },
+      "revId": "e778bd68b482f8c615adcc62b4b369fc3acf45c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2755651_b5e0e99c",
         "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
         "patchSetId": 5
@@ -59,6 +107,30 @@
       "writtenOn": "2020-09-15T15:18:53Z",
       "side": 1,
       "message": "Since you have added \"PT_CODE_START\" and \"PT_RODATA_START\", is it possible to put these two region into the above code/rodata region?",
+      "range": {
+        "startLine": 372,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 6
+      },
+      "revId": "e778bd68b482f8c615adcc62b4b369fc3acf45c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4439cd74_45c4e74a",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 5
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-17T07:20:10Z",
+      "side": 1,
+      "message": "We have talked offline.",
+      "parentUuid": "d2755651_b5e0e99c",
       "range": {
         "startLine": 372,
         "startChar": 0,
