@@ -198,11 +198,13 @@ void sau_and_idau_cfg(void)
                 | SAU_RLAR_ENABLE_Msk;
 #endif /* BL2 */
 
+    /*  Commented out this part, as SPM log don't have enough paremeters.
     LOG_MSG("=== [SAU NS] =======\r\n");
     LOG_MSG("NS ROM [0x%x, 0x%x]\r\n", memory_regions.non_secure_partition_base, memory_regions.non_secure_partition_limit);
     LOG_MSG("NS DATA [0x%x, 0x%x]\r\n", NS_DATA_START, NS_DATA_LIMIT);
     LOG_MSG("NSC [0x%x, 0x%x]\r\n", memory_regions.veneer_base, memory_regions.veneer_limit);
     LOG_MSG("PERIPHERALS [0x%x, 0x%x]\r\n", PERIPHERALS_BASE_NS_START, PERIPHERALS_BASE_NS_END);
+    */
 }
 
 /*------------------- Memory configuration functions -------------------------*/
@@ -360,9 +362,11 @@ int32_t ahb_secure_control_memory_init(void)
         }
     }
 
+    /*  Commented out this part, as SPM log don't have enough paremeters.
     LOG_MSG("=== [AHB MPC NS] =======\r\n");
     LOG_MSG("NS ROM [0x%x, 0x%x]\r\n", memory_regions.non_secure_partition_base, memory_regions.non_secure_partition_limit);
     LOG_MSG("NS DATA [0x%x, 0x%x]\r\n", NS_DATA_START, NS_DATA_LIMIT);
+    */
 
     /* Add barriers to assure the MPC configuration is done before continue
      * the execution.
