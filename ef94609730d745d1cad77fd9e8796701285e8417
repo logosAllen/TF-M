@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4ea86de4_e68d398e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-17T08:07:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb0003d5_ac22b470",
+      "revId": "ef94609730d745d1cad77fd9e8796701285e8417",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf68f614_756e3655",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "c1878c0d_0d56a848",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-17T08:07:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf68f614_756e3655",
+      "revId": "ef94609730d745d1cad77fd9e8796701285e8417",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea2c21a4_a3834166",
         "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
         "patchSetId": 4
@@ -47,6 +83,30 @@
       "writtenOn": "2020-09-15T15:11:18Z",
       "side": 1,
       "message": "these part should be placed before the position tag check \"PT_SRAM_WATERMARK\"",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 370,
+        "endChar": 6
+      },
+      "revId": "ef94609730d745d1cad77fd9e8796701285e8417",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed83f790_a3cddcef",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-17T08:07:51Z",
+      "side": 1,
+      "message": "They shouldn\u0027t.\nThey are not even in the same storage area.",
+      "parentUuid": "ea2c21a4_a3834166",
       "range": {
         "startLine": 357,
         "startChar": 0,
