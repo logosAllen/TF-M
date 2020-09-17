@@ -11,6 +11,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "tfm_hal_spm_logdev.h"
+#include "tfm_hal_defs.h"
 
 /* The SPM log levels */
 #define TFM_SPM_LOG_LEVEL_DEBUG    2  /* All log APIs output */
@@ -50,8 +51,8 @@
 #endif
 
 /**
- * \brief SPM output API to combine message and value together as a joint
- *        message, and call the log HAL API tfm_hal_output_spm_log.
+ * \brief SPM output API to convert digit number into HEX string and call the
+ *        HAL API tfm_hal_output_spm_log.
  *
  * \param[in]  msg    A string message
  * \param[in]  len    The length of the message
