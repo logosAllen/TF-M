@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "30261ec9_db92618f",
+        "filename": "docs/design_documents/psa_isolation.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-09-17T03:56:30Z",
+      "side": 1,
+      "message": "These are almost referenced for the FF-M, so let user understand that.",
+      "parentUuid": "45d7c84f_8f5f4e8a",
+      "revId": "da44f99f9052468f11f5c1dc3e0888f04e9edf53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1845bd2d_c6caedef",
         "filename": "docs/design_documents/psa_isolation.rst",
         "patchSetId": 6
@@ -147,6 +165,30 @@
       "side": 1,
       "message": "I think putting the summaries here would be much easier for some of the readers.\nWorth to keep them.",
       "parentUuid": "fdfd9add_1c20390d",
+      "range": {
+        "startLine": 73,
+        "startChar": 49,
+        "endLine": 73,
+        "endChar": 50
+      },
+      "revId": "da44f99f9052468f11f5c1dc3e0888f04e9edf53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98043b51_425a5b62",
+        "filename": "docs/design_documents/psa_isolation.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-09-17T03:56:30Z",
+      "side": 1,
+      "message": "Well, let my add them back.",
+      "parentUuid": "0372069c_06e3820a",
       "range": {
         "startLine": 73,
         "startChar": 49,
