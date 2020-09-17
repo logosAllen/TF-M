@@ -10,8 +10,8 @@
 #include "tfm_spe_mailbox.h"
 #include "utilities.h"
 #include "log/tfm_assert.h"
-#include "log/tfm_log.h"
 #include "log/tfm_assert.h"
+#include "tfm_spm_log.h"
 
 #define DEFAULT_NS_CLIENT_ID            (-1)
 
@@ -24,7 +24,7 @@ void tfm_nspm_thread_entry(void)
 {
 #ifdef TFM_CORE_DEBUG
     /* Boot up non-secure core */
-    LOG_MSG("Enabling non-secure core...");
+    SPMLOG_DBGMSG("Enabling non-secure core...");
 #endif
 
     tfm_spm_hal_boot_ns_cpu(tfm_spm_hal_get_ns_VTOR());
