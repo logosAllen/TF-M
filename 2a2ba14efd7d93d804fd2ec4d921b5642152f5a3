@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13763ad9_6e787144",
+        "filename": "secure_fw/spm/cmsis_psa/isolation.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-09-17T12:51:45Z",
+      "side": 1,
+      "message": "These are really platform specific, can we try to move them into platfom/common?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 40
+      },
+      "revId": "2a2ba14efd7d93d804fd2ec4d921b5642152f5a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aad09550_b20adc16",
+        "filename": "secure_fw/spm/cmsis_psa/isolation.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-09-17T12:51:45Z",
+      "side": 1,
+      "message": "Woun\u0027t these be included inside the above tfm_hal_isolation_init?",
+      "range": {
+        "startLine": 40,
+        "startChar": 13,
+        "endLine": 40,
+        "endChar": 41
+      },
+      "revId": "2a2ba14efd7d93d804fd2ec4d921b5642152f5a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
