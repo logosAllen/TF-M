@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6bc3479_18f82b68",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-09-17T08:33:49Z",
+      "side": 1,
+      "message": "Minor comment: General advice to start commit-msg with a verb, something like this\nPlatform: Make possible to set flash device for NV counters",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "1a63b28cd7f97b2a1d305657b7ca703167ff5a11",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dc4160a_1c4f31ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-09-17T08:33:49Z",
+      "side": 1,
+      "message": "Might just add one more sentence:\nSome platforms have more than one Flash device and it can happen that firmware images and NV counters are allocated to different flash area.",
+      "revId": "1a63b28cd7f97b2a1d305657b7ca703167ff5a11",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40ae4df2_cc1d84a0",
+        "filename": "platform/ext/common/template/nv_counters.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-09-17T08:33:49Z",
+      "side": 1,
+      "message": "If NV_COUNTERS_FLASH_DEV_NAME is defined then the checking of FLASH_DEV_NAME definition does not happens.",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 34
+      },
+      "revId": "1a63b28cd7f97b2a1d305657b7ca703167ff5a11",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
