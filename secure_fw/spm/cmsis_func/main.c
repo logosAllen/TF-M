@@ -15,6 +15,7 @@
 #include "tfm_nspm.h"
 #include "tfm_spm_hal.h"
 #include "tfm_version.h"
+#include "tfm_spm_log.h"
 
 /*
  * Avoids the semihosting issue
@@ -75,10 +76,10 @@ static int32_t tfm_core_init(void)
     /* Configures architecture-specific coprocessors */
     tfm_arch_configure_coprocessors();
 
-    LOG_MSG("\033[1;34m[Sec Thread] Secure image initializing!\033[0m\r\n");
+    SPMLOG_INFMSG("\033[1;34m[Sec Thread] Secure image initializing!\033[0m\r\n");
 
 #ifdef TFM_CORE_DEBUG
-    LOG_MSG("TF-M isolation level is: %d\r\n", TFM_LVL);
+    SPMLOG_DBGMSGVAL("TF-M isolation level is: %d\r\n", TFM_LVL);
 #endif
 
     tfm_core_validate_boot_data();
@@ -143,9 +144,12 @@ int main(void)
     if (tfm_core_init() != TFM_SUCCESS) {
         tfm_core_panic();
     }
+
     /* Print the TF-M version */
+    /*  Commented out this part, as SPM log don't have enough paremeters.
     LOG_MSG("\033[1;34mBooting TFM v%d.%d %s\033[0m\r\n",
             VERSION_MAJOR, VERSION_MINOR, VERSION_STRING);
+    */
 
     if (tfm_spm_db_init() != SPM_ERR_OK) {
         tfm_core_panic();
@@ -188,7 +192,7 @@ int main(void)
 
 #ifdef TFM_CORE_DEBUG
     /* Jumps to non-secure code */
-    LOG_MSG("\033[1;34mJumping to non-secure code...\033[0m\r\n");
+    SPMLOG_DBGMSG("\033[1;34mJumping to non-secure code...\033[0m\r\n");
 #endif
 
     jump_to_ns_code();
