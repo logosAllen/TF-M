@@ -22,6 +22,30 @@
       "revId": "15ffe498ff29f4e974ca971041e879d6c84df8cc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "218e12ec_7dcde411",
+        "filename": "platform/ext/common/tfm_hal_isolation_mpu_v8m.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-09-18T10:10:06Z",
+      "side": 1,
+      "message": "It is not necessary to define two bits for privileged mode and unprivileged mode separately. As discussed, can reconsider and refine these macros in later patches.",
+      "parentUuid": "8269f78b_1b58dd79",
+      "range": {
+        "startLine": 137,
+        "startChar": 4,
+        "endLine": 141,
+        "endChar": 5
+      },
+      "revId": "15ffe498ff29f4e974ca971041e879d6c84df8cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
