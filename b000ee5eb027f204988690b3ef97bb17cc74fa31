@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "453d395a_fa58d9bd",
+        "filename": "secure_fw/spm/cmsis_psa/isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-09-18T08:18:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3a206845_142a2811",
+      "range": {
+        "startLine": 102,
+        "startChar": 3,
+        "endLine": 105,
+        "endChar": 7
+      },
+      "revId": "b000ee5eb027f204988690b3ef97bb17cc74fa31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc54cbcd_1e2672e9",
         "filename": "secure_fw/spm/cmsis_psa/isolation.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "b000ee5eb027f204988690b3ef97bb17cc74fa31",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85b0b619_452ab354",
+        "filename": "secure_fw/spm/cmsis_psa/isolation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-09-18T08:18:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cc54cbcd_1e2672e9",
+      "range": {
+        "startLine": 20,
+        "startChar": 42,
+        "endLine": 20,
+        "endChar": 58
+      },
+      "revId": "b000ee5eb027f204988690b3ef97bb17cc74fa31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "03daef07_57536ff3",
+        "filename": "secure_fw/spm/cmsis_psa/isolation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-09-18T08:18:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7a06055b_2365ccf8",
+      "range": {
+        "startLine": 21,
+        "startChar": 49,
+        "endLine": 21,
+        "endChar": 52
+      },
+      "revId": "b000ee5eb027f204988690b3ef97bb17cc74fa31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f36ffe5_0d57badd",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "b000ee5eb027f204988690b3ef97bb17cc74fa31",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aadb7d81_130de96a",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-09-18T08:18:23Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "9f36ffe5_0d57badd",
+      "range": {
+        "startLine": 785,
+        "startChar": 12,
+        "endLine": 785,
+        "endChar": 71
+      },
+      "revId": "b000ee5eb027f204988690b3ef97bb17cc74fa31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
