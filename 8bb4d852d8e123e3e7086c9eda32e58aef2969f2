@@ -117,6 +117,30 @@
       "revId": "8bb4d852d8e123e3e7086c9eda32e58aef2969f2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54112530_163dbabc",
+        "filename": "platform/ext/target/musca_s1/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2020-09-18T10:07:18Z",
+      "side": 1,
+      "message": "I added a comment explaining the need for this.\nI think B1 has a similar solution, but I am not sure of the reasons.",
+      "parentUuid": "a25b1a6d_72538321",
+      "range": {
+        "startLine": 406,
+        "startChar": 5,
+        "endLine": 406,
+        "endChar": 40
+      },
+      "revId": "8bb4d852d8e123e3e7086c9eda32e58aef2969f2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
