@@ -22,6 +22,30 @@
       "revId": "a1fdd91908e59ae3827834989b35d75f3a633a77",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a59cfde6_735d21d7",
+        "filename": "platform/ext/common/tfm_hal_isolation_mpu_v8m.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-09-18T07:06:49Z",
+      "side": 1,
+      "message": "privilege_mode",
+      "parentUuid": "5217fcf4_d5e0c2cf",
+      "range": {
+        "startLine": 134,
+        "startChar": 13,
+        "endLine": 134,
+        "endChar": 23
+      },
+      "revId": "a1fdd91908e59ae3827834989b35d75f3a633a77",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
