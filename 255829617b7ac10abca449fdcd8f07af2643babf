@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "c75b38ef_4226403d",
+        "filename": "platform/ext/Mps2AN521.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-18T02:58:22Z",
+      "side": 1,
+      "message": "Suggest to exclude it for now.\nAdd it when it\u0027s implemented.",
+      "range": {
+        "startLine": 106,
+        "startChar": 48,
+        "endLine": 106,
+        "endChar": 73
+      },
+      "revId": "255829617b7ac10abca449fdcd8f07af2643babf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51393ea4_93831856",
+        "filename": "platform/ext/Mps2AN521.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-18T02:58:22Z",
+      "side": 1,
+      "message": "This should append to line 97.",
+      "range": {
+        "startLine": 109,
+        "startChar": 48,
+        "endLine": 109,
+        "endChar": 77
+      },
+      "revId": "255829617b7ac10abca449fdcd8f07af2643babf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0b58b6a_e53435ba",
+        "filename": "platform/ext/Mps2AN521.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-18T02:58:22Z",
+      "side": 1,
+      "message": "This should move to SPM cmake as it belong to SPM. - remember to rename the file as well.",
+      "range": {
+        "startLine": 110,
+        "startChar": 48,
+        "endLine": 110,
+        "endChar": 66
+      },
+      "revId": "255829617b7ac10abca449fdcd8f07af2643babf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2175f980_7612ceee",
+        "filename": "platform/ext/common/tfm_hal_spm_logdev_memory.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-18T02:58:22Z",
+      "side": 1,
+      "message": "I would suggest to exclude this file because it is not implemented.\nEven if you\u0027d like to have it, should remove NOT_SUPPORTED here.",
+      "range": {
+        "startLine": 13,
+        "startChar": 11,
+        "endLine": 13,
+        "endChar": 26
+      },
+      "revId": "255829617b7ac10abca449fdcd8f07af2643babf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "17737baa_8aba7c7c",
         "filename": "platform/ext/common/tfm_hal_spm_logdev_peripheral.c",
         "patchSetId": 1
