@@ -117,6 +117,29 @@
     },
     {
       "key": {
+        "uuid": "6f9e5b57_3fd6700f",
+        "filename": "platform/include/tfm_plat_psa_proxy.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-09-18T14:00:33Z",
+      "side": 1,
+      "message": "void *addr, same below",
+      "range": {
+        "startLine": 23,
+        "startChar": 37,
+        "endLine": 23,
+        "endChar": 47
+      },
+      "revId": "b0ff606cf687580d20b4ea5e66fb502eb6c66b7b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1d20756e_b1c80c8e",
         "filename": "platform/include/tfm_plat_psa_proxy.h",
         "patchSetId": 2
@@ -163,6 +186,184 @@
     },
     {
       "key": {
+        "uuid": "9ef8de8a_1c58112e",
+        "filename": "secure_fw/partitions/psa_proxy/psa_proxy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-09-18T14:00:33Z",
+      "side": 1,
+      "message": "inconsistent spaces around pointer declarations:\npsa_handle_t* h\npsa_msg_t *msg",
+      "revId": "b0ff606cf687580d20b4ea5e66fb502eb6c66b7b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ed853b4_ea1fc804",
+        "filename": "secure_fw/partitions/psa_proxy/psa_proxy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-09-18T14:00:33Z",
+      "side": 1,
+      "message": "I think brackets are not necessary here",
+      "range": {
+        "startLine": 19,
+        "startChar": 40,
+        "endLine": 19,
+        "endChar": 43
+      },
+      "revId": "b0ff606cf687580d20b4ea5e66fb502eb6c66b7b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "197162f3_f1ef4fb7",
+        "filename": "secure_fw/partitions/psa_proxy/psa_proxy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-09-18T14:00:33Z",
+      "side": 1,
+      "message": "80 char",
+      "range": {
+        "startLine": 114,
+        "startChar": 75,
+        "endLine": 114,
+        "endChar": 83
+      },
+      "revId": "b0ff606cf687580d20b4ea5e66fb502eb6c66b7b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cab70e5_22dbdff5",
+        "filename": "secure_fw/partitions/psa_proxy/psa_proxy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-09-18T14:00:33Z",
+      "side": 1,
+      "message": "more occurrence:\n\nwhile(!tfm_ns_mailbox_is_msg_replied(mailbox_handle)) {\n    ;\n}",
+      "range": {
+        "startLine": 118,
+        "startChar": 6,
+        "endLine": 119,
+        "endChar": 13
+      },
+      "revId": "b0ff606cf687580d20b4ea5e66fb502eb6c66b7b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92f3b79a_3d9b72d2",
+        "filename": "secure_fw/partitions/psa_proxy/psa_proxy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-09-18T14:00:33Z",
+      "side": 1,
+      "message": "80 char",
+      "range": {
+        "startLine": 121,
+        "startChar": 72,
+        "endLine": 121,
+        "endChar": 92
+      },
+      "revId": "b0ff606cf687580d20b4ea5e66fb502eb6c66b7b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d014f75b_d9c8990b",
+        "filename": "secure_fw/partitions/psa_proxy/psa_proxy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-09-18T14:00:33Z",
+      "side": 1,
+      "message": "you can remove brackets, same in line 127, 133",
+      "range": {
+        "startLine": 124,
+        "startChar": 12,
+        "endLine": 124,
+        "endChar": 33
+      },
+      "revId": "b0ff606cf687580d20b4ea5e66fb502eb6c66b7b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e320a108_aecf3d68",
+        "filename": "secure_fw/partitions/psa_proxy/psa_proxy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-09-18T14:00:33Z",
+      "side": 1,
+      "message": "} else {",
+      "range": {
+        "startLine": 135,
+        "startChar": 3,
+        "endLine": 136,
+        "endChar": 10
+      },
+      "revId": "b0ff606cf687580d20b4ea5e66fb502eb6c66b7b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a23b6aff_23139212",
+        "filename": "secure_fw/partitions/psa_proxy/psa_proxy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-09-18T14:00:33Z",
+      "side": 1,
+      "message": "previous line",
+      "range": {
+        "startLine": 144,
+        "startChar": 3,
+        "endLine": 144,
+        "endChar": 5
+      },
+      "revId": "b0ff606cf687580d20b4ea5e66fb502eb6c66b7b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1900d51a_9f45bd28",
         "filename": "secure_fw/partitions/psa_proxy/psa_proxy.c",
         "patchSetId": 2
@@ -179,6 +380,190 @@
         "startChar": 15,
         "endLine": 146,
         "endChar": 26
+      },
+      "revId": "b0ff606cf687580d20b4ea5e66fb502eb6c66b7b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d841ce5_6c987499",
+        "filename": "secure_fw/partitions/psa_proxy/psa_proxy.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-09-18T14:00:33Z",
+      "side": 1,
+      "message": "PSA_SUCCESS",
+      "range": {
+        "startLine": 224,
+        "startChar": 11,
+        "endLine": 224,
+        "endChar": 12
+      },
+      "revId": "b0ff606cf687580d20b4ea5e66fb502eb6c66b7b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4cdfa2b_67fcc6a7",
+        "filename": "secure_fw/partitions/psa_proxy/psa_proxy_shared_mem_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-09-18T14:00:33Z",
+      "side": 1,
+      "message": "next line",
+      "range": {
+        "startLine": 15,
+        "startChar": 52,
+        "endLine": 15,
+        "endChar": 54
+      },
+      "revId": "b0ff606cf687580d20b4ea5e66fb502eb6c66b7b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79618838_e671cdb4",
+        "filename": "secure_fw/partitions/psa_proxy/psa_proxy_shared_mem_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-09-18T14:00:33Z",
+      "side": 1,
+      "message": "next line",
+      "range": {
+        "startLine": 38,
+        "startChar": 52,
+        "endLine": 38,
+        "endChar": 54
+      },
+      "revId": "b0ff606cf687580d20b4ea5e66fb502eb6c66b7b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c7983c2_a226f4b2",
+        "filename": "secure_fw/partitions/psa_proxy/psa_proxy_shared_mem_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-09-18T14:00:33Z",
+      "side": 1,
+      "message": "remove space",
+      "range": {
+        "startLine": 48,
+        "startChar": 16,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "b0ff606cf687580d20b4ea5e66fb502eb6c66b7b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2846bbe2_bb558a7e",
+        "filename": "secure_fw/partitions/psa_proxy/psa_proxy_shared_mem_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-09-18T14:00:33Z",
+      "side": 1,
+      "message": "80 char",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 73
+      },
+      "revId": "b0ff606cf687580d20b4ea5e66fb502eb6c66b7b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43d151f9_7403c2ed",
+        "filename": "secure_fw/partitions/psa_proxy/psa_proxy_shared_mem_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-09-18T14:00:33Z",
+      "side": 1,
+      "message": "more occurrence:\n } else {",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 64,
+        "endChar": 10
+      },
+      "revId": "b0ff606cf687580d20b4ea5e66fb502eb6c66b7b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f6382fd_c3080521",
+        "filename": "secure_fw/partitions/psa_proxy/psa_proxy_shared_mem_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-09-18T14:00:33Z",
+      "side": 1,
+      "message": "more occurrence:\nprevious line",
+      "range": {
+        "startLine": 156,
+        "startChar": 8,
+        "endLine": 156,
+        "endChar": 9
+      },
+      "revId": "b0ff606cf687580d20b4ea5e66fb502eb6c66b7b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73c80786_51348c2f",
+        "filename": "secure_fw/partitions/psa_proxy/psa_proxy_shared_mem_mngr.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-09-18T14:00:33Z",
+      "side": 1,
+      "message": "more occurrence:\npsa_msg_t *msg",
+      "range": {
+        "startLine": 37,
+        "startChar": 14,
+        "endLine": 37,
+        "endChar": 28
       },
       "revId": "b0ff606cf687580d20b4ea5e66fb502eb6c66b7b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
