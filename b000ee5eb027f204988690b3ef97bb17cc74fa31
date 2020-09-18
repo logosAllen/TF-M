@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46a4d39a_3c0f32d4",
+        "filename": "CommonConfig.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-18T02:42:26Z",
+      "side": 0,
+      "message": "what if TFM_LVL is set to 4 accidently?\nI think we still need a check e.g. TFM_LVL \"GREATER than\" 3.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 6
+      },
+      "revId": "b000ee5eb027f204988690b3ef97bb17cc74fa31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49f65570_d06f38da",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-18T02:42:26Z",
+      "side": 0,
+      "message": "change to \u003c\u003d 1 and \u003e\u003d 3 check would be better.",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 38
+      },
+      "revId": "b000ee5eb027f204988690b3ef97bb17cc74fa31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
