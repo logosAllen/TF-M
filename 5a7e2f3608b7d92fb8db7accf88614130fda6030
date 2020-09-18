@@ -22,6 +22,109 @@
       "revId": "5a7e2f3608b7d92fb8db7accf88614130fda6030",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51aa8c33_fa214303",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-18T10:16:53Z",
+      "side": 1,
+      "message": "I\u0027m very interested in the memory access check on the client calls from Host in Secure Enclave.\nDual-cpu support implements a dedicate memory access check scheme https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/docs/design_documents/dual-cpu/tfm_multi_core_access_check.rst.\nI wonder if additional rules should be added to support Secure Enclave use case. I don\u0027t know if Host and Secure Enclave shares the same memory address space and if SE can get full knowledge of Host.",
+      "revId": "5a7e2f3608b7d92fb8db7accf88614130fda6030",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1ac3960_27dcede9",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-18T10:16:53Z",
+      "side": 1,
+      "message": "Sorry if I misunderstand. There are 2 routines:\n- Forward a client call of APP RoT service on Host to SE.\n- Client call from NS side of Host.\n\nThe first routine is described very clearly. But can you point me to the details of the 2nd routine?",
+      "revId": "5a7e2f3608b7d92fb8db7accf88614130fda6030",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb208bab_c538de88",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-18T10:16:53Z",
+      "side": 1,
+      "message": "It looks like a SPM is also required in Host to manage Proxy partition and APP RoT partitions. From the perspective of Host, Host SPM should belong to PSA RoT. However, from the perspective of SE, Host SPM is not trustworthy.\n\nAs a result, Host SPM belongs to a special secure domain between APP RoT (on host) and PSA RoT (on SE). It actually implies a special case in isolation level 2 and level 3 configuration. May I know if the implementation takes care of it?",
+      "range": {
+        "startLine": 76,
+        "startChar": 23,
+        "endLine": 76,
+        "endChar": 45
+      },
+      "revId": "5a7e2f3608b7d92fb8db7accf88614130fda6030",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7108f02_63a0faa1",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-18T10:16:53Z",
+      "side": 1,
+      "message": "In current NS mailbox implementation, there is a semaphore to support multiple NS client calls. May I know how you deal with the semaphore? (I can find it in patch but it would be very helpful if you can directly point it to me :) )",
+      "range": {
+        "startLine": 88,
+        "startChar": 20,
+        "endLine": 88,
+        "endChar": 37
+      },
+      "revId": "5a7e2f3608b7d92fb8db7accf88614130fda6030",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aed11794_4be9c36f",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-18T10:16:53Z",
+      "side": 1,
+      "message": "So what should we do if part of IOs belong to APP RoT and the other IOs belong to PSA RoT? :p",
+      "range": {
+        "startLine": 100,
+        "startChar": 15,
+        "endLine": 101,
+        "endChar": 33
+      },
+      "revId": "5a7e2f3608b7d92fb8db7accf88614130fda6030",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
