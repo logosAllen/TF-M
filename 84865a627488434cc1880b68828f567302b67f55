@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e97c0e06_9d3bb850",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-09-19T05:31:14Z",
+      "side": 1,
+      "message": "It is firmware framework - M",
+      "parentUuid": "5c78bade_e5a927c4",
+      "range": {
+        "startLine": 9,
+        "startChar": 59,
+        "endLine": 9,
+        "endChar": 63
+      },
+      "revId": "84865a627488434cc1880b68828f567302b67f55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d7271200_12f89857",
         "filename": "/COMMIT_MSG",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2020-09-18T10:01:15Z",
       "side": 1,
       "message": "missing \".\"? A little confuse about this sentence.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 17
+      },
+      "revId": "84865a627488434cc1880b68828f567302b67f55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8584f9c0_251bb2f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-09-19T05:31:14Z",
+      "side": 1,
+      "message": "The \u0027,\u0027 here can be removed, but it still okay if keep it.",
+      "parentUuid": "d7271200_12f89857",
       "range": {
         "startLine": 9,
         "startChar": 0,
