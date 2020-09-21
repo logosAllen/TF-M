@@ -1,5 +1,5 @@
 ;/*
-; * Copyright (c) 2017-2018 ARM Limited
+; * Copyright (c) 2017-2020 ARM Limited
 ; * Copyright (c) 2019-2020, Cypress Semiconductor Corporation. All rights reserved.
 ; *
 ; * Licensed under the Apache License, Version 2.0 (the "License");
@@ -34,8 +34,8 @@ CY_NMI_HANLDER_ADDR    EQU    0x0000000D
 
 ; Vector Table Mapped to Address 0 at Reset
 
-                SECTION  ARM_LIB_STACK_MSP:DATA:NOROOT(3)
                 SECTION  ARM_LIB_STACK:DATA:NOROOT(3)
+                SECTION  ER_INITIAL_PSP_STACK:DATA:NOROOT(3)
 
                 SECTION  .intvec:CODE:NOROOT(2)
 
@@ -56,7 +56,7 @@ CY_NMI_HANLDER_ADDR    EQU    0x0000000D
                 DATA
 
 __vector_table       ;Core Interrupts
-                DCD     sfe(ARM_LIB_STACK_MSP)    ; Top of Stack
+                DCD     sfe(ARM_LIB_STACK)        ; Top of Stack
                 DCD     Reset_Handler             ; Reset Handler
                 DCD     CY_NMI_HANLDER_ADDR       ; NMI Handler
                 DCD     HardFault_Handler         ; Hard Fault Handler
@@ -106,12 +106,6 @@ Reset_Handler
                 CPSID   i              ; Disable IRQs
                 LDR     R0, =SystemInit
                 BLX     R0
-                LDR     R0, =sfe(ARM_LIB_STACK)      ; End of PROC_STACK
-                MSR     PSP, R0
-                MRS     R0, control    ; Get control value
-                MOVS    R1, #2
-                ORRS    R0, R0, R1     ; Select switch to PSP
-                MSR     control, R0
                 LDR     R0, =__iar_program_start
                 BX      R0
 End_Of_Main

@@ -337,3 +337,19 @@ __attribute__((naked)) void SVC_Handler(void)
     );
 }
 #endif
+
+__attribute__((naked))
+void reset_msp_and_psp_call(uintptr_t pfn)
+{
+    __ASM volatile(
+    "MRS     r1, control                                 \n"
+    "ORR     r1, r1, #2                                  \n"
+    "MSR     control, r1                                 \n"
+    "LDR     r1, =Image$$ARM_LIB_STACK$$ZI$$Limit        \n"
+    "MSR     msp, r1                                     \n"
+    "LDR     r1, =Image$$ER_INITIAL_PSP_STACK$$ZI$$Limit \n"
+    "MSR     psp, r1                                     \n"
+    "ORR     r0, r0, #1                                  \n"
+    "BX      r0                                          \n"
+    );
+}

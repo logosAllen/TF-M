@@ -135,8 +135,8 @@ extern void tfm_secure_client_2_init(void);
 /**************************************************************************/
 /** Memory region declarations */
 /**************************************************************************/
-REGION_DECLARE(Image$$, ARM_LIB_STACK, $$ZI$$Base);
-REGION_DECLARE(Image$$, ARM_LIB_STACK, $$ZI$$Limit);
+REGION_DECLARE(Image$$, ER_INITIAL_PSP_STACK, $$ZI$$Base);
+REGION_DECLARE(Image$$, ER_INITIAL_PSP_STACK, $$ZI$$Limit);
 
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
 #if TFM_LVL == 3
@@ -666,11 +666,11 @@ const struct tfm_spm_partition_memory_data_t memory_data_list[] =
 {
     {
 #if TFM_LVL == 3
-        .data_start           = PART_REGION_ADDR(ARM_LIB_STACK, $$ZI$$Base),
-        .data_limit           = PART_REGION_ADDR(ARM_LIB_STACK, $$ZI$$Limit),
+        .data_start           = PART_REGION_ADDR(ER_INITIAL_PSP_STACK, $$ZI$$Base),
+        .data_limit           = PART_REGION_ADDR(ER_INITIAL_PSP_STACK, $$ZI$$Limit),
 #endif
-        .stack_bottom         = PART_REGION_ADDR(ARM_LIB_STACK, $$ZI$$Base),
-        .stack_top            = PART_REGION_ADDR(ARM_LIB_STACK, $$ZI$$Limit),
+        .stack_bottom         = PART_REGION_ADDR(ER_INITIAL_PSP_STACK, $$ZI$$Base),
+        .stack_top            = PART_REGION_ADDR(ER_INITIAL_PSP_STACK, $$ZI$$Limit),
     },
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
     {
