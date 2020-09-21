@@ -24,6 +24,8 @@
 #include "psa_manifest/pid.h"
 #include "tfm/tfm_spm_services.h"
 #include "tfm_spm_db_func.inc"
+#include "log/tfm_log.h"
+#include "arch.h"
 
 #define EXC_RETURN_SECURE_FUNCTION 0xFFFFFFFD
 #define EXC_RETURN_SECURE_HANDLER  0xFFFFFFF1
@@ -1387,4 +1389,53 @@ enum spm_err_t tfm_spm_db_init(void)
     g_spm_partition_db.is_init = 1;
 
     return SPM_ERR_OK;
+}
+
+static int32_t tfm_core_set_secure_exception_priorities(void)
+{
+    enum tfm_plat_err_t plat_err = TFM_PLAT_ERR_SYSTEM_ERR;
+
+    tfm_arch_prioritize_secure_exception();
+
+    /* Explicitly set Secure SVC priority to highest */
+    plat_err = tfm_spm_hal_set_secure_irq_priority(SVCall_IRQn, 0);
+    if (plat_err != TFM_PLAT_ERR_SUCCESS) {
+        return TFM_ERROR_GENERIC;
+    }
+
+    tfm_arch_set_pendsv_priority();
+
+    return TFM_SUCCESS;
+}
+
+void core_partition_main(void)
+{
+    if (tfm_spm_partition_init() != SPM_ERR_OK) {
+        /* Certain systems might refuse to boot altogether if partitions fail
+         * to initialize. This is a placeholder for such an error handler
+         */
+    }
+
+    /*
+     * Prioritise secure exceptions to avoid NS being able to pre-empt
+     * secure SVC or SecureFault. Do it before PSA API initialization.
+     */
+    if (tfm_core_set_secure_exception_priorities() != TFM_SUCCESS) {
+        tfm_core_panic();
+    }
+
+    /* We close the TFM_SP_CORE_ID partition, because its only purpose is
+     * to be able to pass the state checks for the tests started from secure.
+     */
+    tfm_spm_partition_set_state(TFM_SP_CORE_ID, SPM_PARTITION_STATE_CLOSED);
+    tfm_spm_partition_set_state(TFM_SP_NON_SECURE_ID,
+                                SPM_PARTITION_STATE_RUNNING);
+
+#ifdef TFM_CORE_DEBUG
+    /* Jumps to non-secure code */
+    LOG_MSG("\033[1;34mJumping to non-secure code...\033[0m\r\n");
+#endif
+
+    jump_to_ns_code();
+
 }
