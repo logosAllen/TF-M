@@ -395,4 +395,10 @@ uint32_t tfm_spm_partition_get_privileged_mode(uint32_t partition_flags);
  */
 void tfm_spm_request_handler(const struct tfm_state_context_t *svc_ctx);
 
+/**
+ * \brief     Initialization for Core Partition, and call others partitions'
+ *            init function.
+ */
+void core_partition_main(void);
+
 #endif /* __SPM_FUNC_H__ */

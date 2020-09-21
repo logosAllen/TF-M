@@ -8,6 +8,8 @@
 #ifndef __ARCH_H__
 #define __ARCH_H__
 
+#include <stdint.h>
+
 /*
  * This function pointer is meant to only hold non secure function pointers.
  * It will be turned into a non-secure one (LSB cleared) before being called
@@ -24,4 +26,8 @@ extern nsfptr_t ns_entry;
  */
 void jump_to_ns_code(void);
 
+/**
+ * \brief  Reset MSP and call function with PSP.
+ */
+void reset_msp_and_psp_call(uintptr_t pfn);
 #endif /* __ARCH_H__ */

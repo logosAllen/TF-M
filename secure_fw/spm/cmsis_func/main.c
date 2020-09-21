@@ -30,7 +30,9 @@ __asm("  .global __ARM_use_no_argv\n");
 #error Only TFM_LVL 1 is supported for library model!
 #endif
 
-REGION_DECLARE(Image$$, ARM_LIB_STACK_MSP,  $$ZI$$Base);
+REGION_DECLARE(Image$$, ARM_LIB_STACK,  $$ZI$$Base);
+REGION_DECLARE(Image$$, ARM_LIB_STACK_PSP, $$ZI$$Base);
+
 
 static int32_t tfm_core_init(void)
 {
@@ -117,27 +119,20 @@ static int32_t tfm_core_init(void)
     return TFM_SUCCESS;
 }
 
-static int32_t tfm_core_set_secure_exception_priorities(void)
+static void launch_core_partition(void)
 {
-    enum tfm_plat_err_t plat_err = TFM_PLAT_ERR_SYSTEM_ERR;
+    uintptr_t pfn = (uintptr_t)core_partition_main;
 
-    tfm_arch_prioritize_secure_exception();
-
-    /* Explicitly set Secure SVC priority to highest */
-    plat_err = tfm_spm_hal_set_secure_irq_priority(SVCall_IRQn, 0);
-    if (plat_err != TFM_PLAT_ERR_SUCCESS) {
-        return TFM_ERROR_GENERIC;
-    }
-
-    tfm_arch_set_pendsv_priority();
-
-    return TFM_SUCCESS;
+    tfm_spm_partition_set_state(TFM_SP_CORE_ID, SPM_PARTITION_STATE_RUNNING);
+    reset_msp_and_psp_call(pfn);
 }
 
 int main(void)
 {
-    /* set Main Stack Pointer limit */
-    tfm_arch_set_msplim((uint32_t)&REGION_NAME(Image$$, ARM_LIB_STACK_MSP,
+    /* set Stack Pointer limit */
+    tfm_arch_set_msplim((uint32_t)&REGION_NAME(Image$$, ARM_LIB_STACK,
+                                               $$ZI$$Base));
+    tfm_arch_set_psplim((uint32_t)&REGION_NAME(Image$$, ARM_LIB_STACK_PSP,
                                                $$ZI$$Base));
 
     if (tfm_core_init() != TFM_SUCCESS) {
@@ -157,39 +152,7 @@ int main(void)
     }
 #endif /* CONFIG_TFM_ENABLE_MEMORY_PROTECT */
 
-    tfm_spm_partition_set_state(TFM_SP_CORE_ID, SPM_PARTITION_STATE_RUNNING);
+    launch_core_partition();
 
-    REGION_DECLARE(Image$$, ARM_LIB_STACK, $$ZI$$Base)[];
-    uint32_t psp_stack_bottom =
-                      (uint32_t)REGION_NAME(Image$$, ARM_LIB_STACK, $$ZI$$Base);
-
-    tfm_arch_set_psplim(psp_stack_bottom);
-
-    if (tfm_spm_partition_init() != SPM_ERR_OK) {
-        /* Certain systems might refuse to boot altogether if partitions fail
-         * to initialize. This is a placeholder for such an error handler
-         */
-    }
-
-    /*
-     * Prioritise secure exceptions to avoid NS being able to pre-empt
-     * secure SVC or SecureFault. Do it before PSA API initialization.
-     */
-    if (tfm_core_set_secure_exception_priorities() != TFM_SUCCESS) {
-        tfm_core_panic();
-    }
-
-    /* We close the TFM_SP_CORE_ID partition, because its only purpose is
-     * to be able to pass the state checks for the tests started from secure.
-     */
-    tfm_spm_partition_set_state(TFM_SP_CORE_ID, SPM_PARTITION_STATE_CLOSED);
-    tfm_spm_partition_set_state(TFM_SP_NON_SECURE_ID,
-                                SPM_PARTITION_STATE_RUNNING);
-
-#ifdef TFM_CORE_DEBUG
-    /* Jumps to non-secure code */
-    LOG_MSG("\033[1;34mJumping to non-secure code...\033[0m\r\n");
-#endif
-
-    jump_to_ns_code();
+    /* Never return here */
 }

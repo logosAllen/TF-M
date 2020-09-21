@@ -31,7 +31,7 @@ __asm("  .global __ARM_use_no_argv\n");
 #error Only TFM_LVL 1 and 2 are supported for IPC model!
 #endif
 
-REGION_DECLARE(Image$$, ARM_LIB_STACK_MSP,  $$ZI$$Base);
+REGION_DECLARE(Image$$, ARM_LIB_STACK,  $$ZI$$Base);
 
 static int32_t tfm_core_init(void)
 {
@@ -137,7 +137,7 @@ static int32_t tfm_core_set_secure_exception_priorities(void)
 int main(void)
 {
     /* set Main Stack Pointer limit */
-    tfm_arch_set_msplim((uint32_t)&REGION_NAME(Image$$, ARM_LIB_STACK_MSP,
+    tfm_arch_set_msplim((uint32_t)&REGION_NAME(Image$$, ARM_LIB_STACK,
                                                $$ZI$$Base));
 
     if (tfm_core_init() != TFM_SUCCESS) {
