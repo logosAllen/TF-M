@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "06d36c97_969915f6",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-09-21T08:42:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "567892d0_7e60947a",
+      "range": {
+        "startLine": 22,
+        "startChar": 19,
+        "endLine": 22,
+        "endChar": 37
+      },
+      "revId": "5a7e2f3608b7d92fb8db7accf88614130fda6030",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "51aa8c33_fa214303",
         "filename": "docs/design_documents/secure_enclave_solution.rst",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2020-09-18T10:16:53Z",
       "side": 1,
       "message": "I\u0027m very interested in the memory access check on the client calls from Host in Secure Enclave.\nDual-cpu support implements a dedicate memory access check scheme https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/docs/design_documents/dual-cpu/tfm_multi_core_access_check.rst.\nI wonder if additional rules should be added to support Secure Enclave use case. I don\u0027t know if Host and Secure Enclave shares the same memory address space and if SE can get full knowledge of Host.",
+      "revId": "5a7e2f3608b7d92fb8db7accf88614130fda6030",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ae9a42d_a5f261c7",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-09-21T08:42:55Z",
+      "side": 1,
+      "message": "In my proof of concept solution from Secure Enclave\u0027s point of view all memory areas accessible to host are treated as Non-secure (Host image, Host\u0027s RAM and the shared memory). So this is the same as in the Dual-CPU solution, I add it to the document.\nI do not think more rules needed, as from Secure Enclave\u0027s point of view the whole Host is not trusted.\nWhether SE have access to all Host memories can be implementation defined. In the PoC solution on Musca-B1 SE can not access Host\u0027s RAM.",
+      "parentUuid": "51aa8c33_fa214303",
       "revId": "5a7e2f3608b7d92fb8db7accf88614130fda6030",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "4c1bef04_ca8cc606",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-09-21T08:42:55Z",
+      "side": 1,
+      "message": "If I understand your question well the two cases are the same at the end. If a client on the NS side of Host wants to call a PSA RoT service it will send the request to Host\u0027s SPM through veneers. SPM will awake the PSA Proxy partition and it will forward the call to SE, so the mechanism is the same for the two cases. Let me know if you thought something else.",
+      "parentUuid": "f1ac3960_27dcede9",
+      "revId": "5a7e2f3608b7d92fb8db7accf88614130fda6030",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb208bab_c538de88",
         "filename": "docs/design_documents/secure_enclave_solution.rst",
         "patchSetId": 1
@@ -70,6 +130,30 @@
       "writtenOn": "2020-09-18T10:16:53Z",
       "side": 1,
       "message": "It looks like a SPM is also required in Host to manage Proxy partition and APP RoT partitions. From the perspective of Host, Host SPM should belong to PSA RoT. However, from the perspective of SE, Host SPM is not trustworthy.\n\nAs a result, Host SPM belongs to a special secure domain between APP RoT (on host) and PSA RoT (on SE). It actually implies a special case in isolation level 2 and level 3 configuration. May I know if the implementation takes care of it?",
+      "range": {
+        "startLine": 76,
+        "startChar": 23,
+        "endLine": 76,
+        "endChar": 45
+      },
+      "revId": "5a7e2f3608b7d92fb8db7accf88614130fda6030",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32651713_9569ac1b",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-09-21T08:42:55Z",
+      "side": 1,
+      "message": "I agree that Host\u0027s SPM is a special domain, but I did not take care of it in my PoC, and it might not needed. I think SE do not trust Host, and should not give any permission to entities in host. And from Host\u0027s point of view the security domains currently defined in TF-M are exist, and there is more trusted system SE.",
+      "parentUuid": "fb208bab_c538de88",
       "range": {
         "startLine": 76,
         "startChar": 23,
@@ -105,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "a7beea5a_57a27953",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-09-21T08:42:55Z",
+      "side": 1,
+      "message": "Actually I have not implemented the semaphore, as the Proxy partition can only push one message to the mailbox, and then it will wait until that message is answered by SE. When SE ready will write the \u0027replied_slots\u0027 member of the mailbox, and as it is a uint32_t variable there is no chance of problem here.\nAnyhow, the PSA Proxy partition uses the mailbox interface, so anything beyond that is implementation defined.",
+      "parentUuid": "e7108f02_63a0faa1",
+      "range": {
+        "startLine": 88,
+        "startChar": 20,
+        "endLine": 88,
+        "endChar": 37
+      },
+      "revId": "5a7e2f3608b7d92fb8db7accf88614130fda6030",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aed11794_4be9c36f",
         "filename": "docs/design_documents/secure_enclave_solution.rst",
         "patchSetId": 1
@@ -116,6 +224,30 @@
       "writtenOn": "2020-09-18T10:16:53Z",
       "side": 1,
       "message": "So what should we do if part of IOs belong to APP RoT and the other IOs belong to PSA RoT? :p",
+      "range": {
+        "startLine": 100,
+        "startChar": 15,
+        "endLine": 101,
+        "endChar": 33
+      },
+      "revId": "5a7e2f3608b7d92fb8db7accf88614130fda6030",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a7c70f9_562efccb",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-09-21T08:42:55Z",
+      "side": 1,
+      "message": "Good question :) In such a case a possible solution could be to provide the IOCTL service by a partition running on Host. This partition could take care of App RoT IOs, or ask PSA Proxy to forward a call to SE if a PSA RoT IO is the subject of the call.",
+      "parentUuid": "aed11794_4be9c36f",
       "range": {
         "startLine": 100,
         "startChar": 15,
