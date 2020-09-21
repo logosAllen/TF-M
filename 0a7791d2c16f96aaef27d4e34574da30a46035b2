@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61e122f3_f47c7e25",
+        "filename": "secure_fw/spm/common/tfm_spm_msgval.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-21T07:25:24Z",
+      "side": 1,
+      "message": "I think check on if i \u003e MAX_DIGIT_BITS is needed?",
+      "revId": "0a7791d2c16f96aaef27d4e34574da30a46035b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
