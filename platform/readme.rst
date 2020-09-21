@@ -43,6 +43,16 @@ This file contains the declarations of functions that a platform implementation
 has to provide for TF-M's Platform Service. For details see
 ``docs/user_guides/services/tfm_platform_integration_guide.rst``
 
+**************
+System Startup
+**************
+
+TF-M expects platform code to implement the reset handler to perform system
+startup. Before calling the main() function in the secure binary, platform
+startup code should initialise all system clocks and the vector table.
+Configuration of architectural features, such as the Armv8-M Security Extension
+and Floating-point Extension, is not required at this stage.
+
 *****************************
 Debug authentication settings
 *****************************
