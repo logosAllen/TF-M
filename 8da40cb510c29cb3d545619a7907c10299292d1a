@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc8ec6ee_65941a98",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-09-22T07:32:32Z",
+      "side": 1,
+      "message": "Be detail:\n\nUpdate linker symbols for stack pointer",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 26
+      },
+      "revId": "8da40cb510c29cb3d545619a7907c10299292d1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d98f42e5_76e7695b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-09-22T07:32:32Z",
+      "side": 1,
+      "message": "Introduce the background here:\n\nThe toolchain takes the ARM_LIB_STACK as initial runtime stack pointer, while the first component run inside TF-M is the SPM. SPM should run with a dedicated stack, ideally the MSP, even SPM would switch modes during booting. This patch:\n\n- Use \u0027ARM_LIB_STACK\u0027 to represent MSP which is the default stack pointer for SPM.\n- Use \u0027ARM_LIB_STACK_PSP\u0027 to indicate booting PSP for two special partitions.\n- Under library model, swith to CORE SP with booting PSP to re-use the SPM function call management on partition initiialzion routines.\n\n.....",
+      "range": {
+        "startLine": 9,
+        "startChar": 2,
+        "endLine": 9,
+        "endChar": 9
+      },
+      "revId": "8da40cb510c29cb3d545619a7907c10299292d1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
