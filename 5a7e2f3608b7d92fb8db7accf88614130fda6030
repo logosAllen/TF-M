@@ -179,6 +179,24 @@
     },
     {
       "key": {
+        "uuid": "79a6f1c3_8f6d989b",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-09-22T08:27:06Z",
+      "side": 1,
+      "message": "I did not change anything in SPM, instead I created the Proxy partition, and in its manifest I listed all the PSA RoT services. So in my patches for example the Crypto Service is implemented by the Crypto partition and by the Proxy partition. (Of course Proxy implements the service only \u0027virtually\u0027, SE will do the real work.) And at build time it is a choice whether someone wants to include the Proxy partition or the \u0027originial\u0027 partitions (Attestation, Crypto, ITS, Platform) in a TFM configuration.",
+      "parentUuid": "dd4414e5_b0eb99a5",
+      "revId": "5a7e2f3608b7d92fb8db7accf88614130fda6030",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb208bab_c538de88",
         "filename": "docs/design_documents/secure_enclave_solution.rst",
         "patchSetId": 1
