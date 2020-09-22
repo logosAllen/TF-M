@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6f134e54_23bee25a",
+        "filename": "platform/ext/common/tfm_hal_spm_logdev_peripheral.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-09-22T06:44:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6a66fb49_7145bd92",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 31
+      },
+      "revId": "efe5694cacd60327b976813b57f23553ab0217fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7f68860c_abe430b7",
         "filename": "secure_fw/spm/common/spm_log.c",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2020-09-22T05:55:24Z",
       "side": 1,
       "message": "i think \"!\u003d\" is better.",
+      "range": {
+        "startLine": 48,
+        "startChar": 15,
+        "endLine": 48,
+        "endChar": 16
+      },
+      "revId": "efe5694cacd60327b976813b57f23553ab0217fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd291996_bf86d6aa",
+        "filename": "secure_fw/spm/common/spm_log.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-09-22T06:44:33Z",
+      "side": 1,
+      "message": "when return value \u003e 0, means the number of chars have output, here will update.",
+      "parentUuid": "7f68860c_abe430b7",
       "range": {
         "startLine": 48,
         "startChar": 15,
