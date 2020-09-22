@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "232b9759_c03bc395",
+        "filename": "secure_fw/spm/include/tfm_spm_log.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-09-22T05:52:06Z",
+      "side": 1,
+      "message": "move it before tfm_hal_spm_logdev.h to follow the alphabetical order",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 25
+      },
+      "revId": "381036c74942865d38f159a503cae828253cda37",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
