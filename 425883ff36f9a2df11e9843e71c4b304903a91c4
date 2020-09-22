@@ -42,6 +42,48 @@
     },
     {
       "key": {
+        "uuid": "8b1c5eea_7cd98c7a",
+        "filename": "docs/design_documents/profiles/tfm_profile_medium.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-22T09:17:47Z",
+      "side": 1,
+      "message": "It\u0027s covered in the tfm_build_instructions.rst - it uses the same setting as all other configs. It\u0027s also covered in the examples below.",
+      "parentUuid": "e47c4031_f66e40f0",
+      "revId": "425883ff36f9a2df11e9843e71c4b304903a91c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04f7f96d_fa2bed6b",
+        "filename": "docs/design_documents/profiles/tfm_profile_medium.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-22T09:17:47Z",
+      "side": 1,
+      "message": "Do you recommend removing the note or changing the behaviour?\n\nI\u0027d like to note that Configdefault and CommonConfig have _both_ been removed. This note refers to config_default.cmake, which covers all default settings (think a merged version of the two).",
+      "parentUuid": "3d9682c8_b846c553",
+      "range": {
+        "startLine": 273,
+        "startChar": 3,
+        "endLine": 275,
+        "endChar": 8
+      },
+      "revId": "425883ff36f9a2df11e9843e71c4b304903a91c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "762645fb_19163688",
         "filename": "docs/design_documents/profiles/tfm_profile_medium.rst",
         "patchSetId": 8
@@ -88,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "b4c91bb0_df32426b",
+        "filename": "docs/design_documents/profiles/tfm_profile_medium.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-22T09:17:47Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "de4b65ca_cfd6e6f9",
+      "range": {
+        "startLine": 372,
+        "startChar": 17,
+        "endLine": 372,
+        "endChar": 22
+      },
+      "revId": "425883ff36f9a2df11e9843e71c4b304903a91c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "300d3678_df02c9fa",
         "filename": "docs/design_documents/profiles/tfm_profile_small.rst",
         "patchSetId": 8
@@ -99,6 +165,30 @@
       "writtenOn": "2020-09-22T02:59:59Z",
       "side": 1,
       "message": "Please remove this additional description.\nProfile Small was introduced prior to Profile Medium. Thus logically it unnecessary to mention other Profiles.",
+      "range": {
+        "startLine": 335,
+        "startChar": 70,
+        "endLine": 336,
+        "endChar": 27
+      },
+      "revId": "425883ff36f9a2df11e9843e71c4b304903a91c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c797a99_a3d1541c",
+        "filename": "docs/design_documents/profiles/tfm_profile_small.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-22T09:17:47Z",
+      "side": 1,
+      "message": "As these are both now documentation files there is no clear reason to differentiate between which was added first IMO. Regardless ack.",
+      "parentUuid": "300d3678_df02c9fa",
       "range": {
         "startLine": 335,
         "startChar": 70,
@@ -145,6 +235,24 @@
     },
     {
       "key": {
+        "uuid": "5ceb8348_8742fcd2",
+        "filename": "docs/design_documents/profiles/tfm_profile_small.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-22T09:17:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b8ec61e6_eb2fc47f",
+      "revId": "425883ff36f9a2df11e9843e71c4b304903a91c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ae2a2a7_07a9a4c9",
         "filename": "docs/design_documents/profiles/tfm_profile_small.rst",
         "patchSetId": 8
@@ -156,6 +264,30 @@
       "writtenOn": "2020-09-22T02:59:59Z",
       "side": 1,
       "message": "It is a different idea from my very own opinion.\nMBEDTLS_USER_CONFIG_FILE is the standard way provided by MbedTLS. MbedTLS will execute a check on mbedtsl configurations after the config file and *user* config file are included, to avoid incorrect or conflict settings.\n\nIf extra mbedtls configurations are provided by platform config file, it looks like those ones are not covered by mbedTLS check. It is a little misleading.\n\nThus I\u0027d prefer to keep the original descriptions.",
+      "range": {
+        "startLine": 461,
+        "startChar": 62,
+        "endLine": 463,
+        "endChar": 43
+      },
+      "revId": "425883ff36f9a2df11e9843e71c4b304903a91c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f753b197_11e50993",
+        "filename": "docs/design_documents/profiles/tfm_profile_small.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-22T09:17:47Z",
+      "side": 1,
+      "message": "This was after a conversation with Soby on how platform mbedcrypto config should be handled. There was eventually a consensus that most platforms would end up providing their own config file which contained exactly the options they needed.\nIt\u0027s gone backwards and forwards a few times if there should be a config option for platform config. I\u0027m going to add it back.",
+      "parentUuid": "8ae2a2a7_07a9a4c9",
       "range": {
         "startLine": 461,
         "startChar": 62,
@@ -185,6 +317,24 @@
     },
     {
       "key": {
+        "uuid": "e49406ec_3a8d8b57",
+        "filename": "docs/design_documents/profiles/tfm_profile_small.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-22T09:17:47Z",
+      "side": 1,
+      "message": "They have been added to the table above, will revert",
+      "parentUuid": "00ff3d29_c623f4f9",
+      "revId": "425883ff36f9a2df11e9843e71c4b304903a91c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "13145be1_b3ee06b4",
         "filename": "docs/design_documents/profiles/tfm_profile_small.rst",
         "patchSetId": 8
@@ -205,6 +355,30 @@
       "revId": "425883ff36f9a2df11e9843e71c4b304903a91c4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16b158d1_31ad41b2",
+        "filename": "docs/design_documents/profiles/tfm_profile_small.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-22T09:17:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "13145be1_b3ee06b4",
+      "range": {
+        "startLine": 521,
+        "startChar": 0,
+        "endLine": 521,
+        "endChar": 22
+      },
+      "revId": "425883ff36f9a2df11e9843e71c4b304903a91c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -254,6 +428,30 @@
     },
     {
       "key": {
+        "uuid": "bca3df00_dd7ba4f3",
+        "filename": "docs/getting_started/tfm_build_instruction.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-22T09:17:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e9131c3d_dbbc1cbc",
+      "range": {
+        "startLine": 44,
+        "startChar": 24,
+        "endLine": 44,
+        "endChar": 31
+      },
+      "revId": "425883ff36f9a2df11e9843e71c4b304903a91c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e88ab732_aba78c4e",
         "filename": "platform/ext/target/cypress/psoc64/cypress_psoc64_spec.rst",
         "patchSetId": 8
@@ -265,6 +463,24 @@
       "writtenOn": "2020-09-22T02:59:59Z",
       "side": 1,
       "message": "May I suggest to update the psa-arch-test build commands instead of directly removing them",
+      "revId": "425883ff36f9a2df11e9843e71c4b304903a91c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f53a537_ae69caff",
+        "filename": "platform/ext/target/cypress/psoc64/cypress_psoc64_spec.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-22T09:17:47Z",
+      "side": 1,
+      "message": "The build commands have been updated (see line 179 and 120). All that has been removed is the definition of the TEST_PSA_API options. I\u0027m not sure this documentation should be duplicated here - it should be centralized with a link.",
+      "parentUuid": "e88ab732_aba78c4e",
       "revId": "425883ff36f9a2df11e9843e71c4b304903a91c4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true

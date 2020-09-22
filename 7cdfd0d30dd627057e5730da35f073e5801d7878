@@ -68,6 +68,30 @@
       "revId": "7cdfd0d30dd627057e5730da35f073e5801d7878",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9fe6c43_ee7a3d32",
+        "filename": "configs/profile_m_config_ext_ps_disabled.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-22T09:17:47Z",
+      "side": 0,
+      "message": "It was removed since it\u0027s now possible to just set -DTFM_PARTITION_PROTECTED_STORAGE\u003dOFF or set -DTFM_EXTRA_CONFIG_PATH. I\u0027ll add a note about it to the profile medium design doc.",
+      "parentUuid": "a5c36717_0f9c4690",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 40
+      },
+      "revId": "7cdfd0d30dd627057e5730da35f073e5801d7878",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
