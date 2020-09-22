@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "0f3b0607_5f1c4fc0",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-22T04:45:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4ae9a42d_a5f261c7",
+      "revId": "5a7e2f3608b7d92fb8db7accf88614130fda6030",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1ac3960_27dcede9",
         "filename": "docs/design_documents/secure_enclave_solution.rst",
         "patchSetId": 1
@@ -137,6 +155,24 @@
       "side": 1,
       "message": "If I understand your question well the two cases are the same at the end. If a client on the NS side of Host wants to call a PSA RoT service it will send the request to Host\u0027s SPM through veneers. SPM will awake the PSA Proxy partition and it will forward the call to SE, so the mechanism is the same for the two cases. Let me know if you thought something else.",
       "parentUuid": "f1ac3960_27dcede9",
+      "revId": "5a7e2f3608b7d92fb8db7accf88614130fda6030",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd4414e5_b0eb99a5",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-22T04:45:02Z",
+      "side": 1,
+      "message": "Yes. I\u0027d like to know more details about the routine from Host NS side to Proxy Partition.\nIt sounds like SPM on Host will parse the PSA call from NS the distinguish whether it should be delivered to APP RoT services or redirect it to Proxy Partition. And is there an additional wrap of the redirected PSA call to Proxy Partition?",
+      "parentUuid": "4c1bef04_ca8cc606",
       "revId": "5a7e2f3608b7d92fb8db7accf88614130fda6030",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -190,6 +226,30 @@
     },
     {
       "key": {
+        "uuid": "bd462deb_0ccb252b",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-22T04:45:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "32651713_9569ac1b",
+      "range": {
+        "startLine": 76,
+        "startChar": 23,
+        "endLine": 76,
+        "endChar": 45
+      },
+      "revId": "5a7e2f3608b7d92fb8db7accf88614130fda6030",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7108f02_63a0faa1",
         "filename": "docs/design_documents/secure_enclave_solution.rst",
         "patchSetId": 1
@@ -225,6 +285,30 @@
       "side": 1,
       "message": "Actually I have not implemented the semaphore, as the Proxy partition can only push one message to the mailbox, and then it will wait until that message is answered by SE. When SE ready will write the \u0027replied_slots\u0027 member of the mailbox, and as it is a uint32_t variable there is no chance of problem here.\nAnyhow, the PSA Proxy partition uses the mailbox interface, so anything beyond that is implementation defined.",
       "parentUuid": "e7108f02_63a0faa1",
+      "range": {
+        "startLine": 88,
+        "startChar": 20,
+        "endLine": 88,
+        "endChar": 37
+      },
+      "revId": "5a7e2f3608b7d92fb8db7accf88614130fda6030",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b992a23c_22e2773e",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-22T04:45:02Z",
+      "side": 1,
+      "message": "Got it. Empty implementation is also an implementation.",
+      "parentUuid": "a7beea5a_57a27953",
       "range": {
         "startLine": 88,
         "startChar": 20,
@@ -281,6 +365,30 @@
       "revId": "5a7e2f3608b7d92fb8db7accf88614130fda6030",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b249e47_77e15c96",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-22T04:45:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4a7c70f9_562efccb",
+      "range": {
+        "startLine": 100,
+        "startChar": 15,
+        "endLine": 101,
+        "endChar": 33
+      },
+      "revId": "5a7e2f3608b7d92fb8db7accf88614130fda6030",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
