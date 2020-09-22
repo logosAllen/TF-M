@@ -1,0 +1,273 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e47c4031_f66e40f0",
+        "filename": "docs/design_documents/profiles/tfm_profile_medium.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-22T02:59:59Z",
+      "side": 1,
+      "message": "Similarly, I\u0027d suggest to keep test case setting. I cannot find a guide now for how to set tests for Profile Small and Profile Medium.",
+      "revId": "425883ff36f9a2df11e9843e71c4b304903a91c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d9682c8_b846c553",
+        "filename": "docs/design_documents/profiles/tfm_profile_medium.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-22T02:59:59Z",
+      "side": 1,
+      "message": "I\u0027d suggest to remove this note. The basic idea of Profile config files is to collect all the dedicated settings and therefore developers can easily understand what TF-M Profile requires.\nTF-M Profile config file does skip some *DEFAULT* settings, but not the *ConfigDefault* settings. *DEFAULT* settings are those automatically configured in ConfigCommon.cmake while *ConfigDefault* only covers some Library model setting.\n\nIMOO, it is a little misleading.",
+      "range": {
+        "startLine": 273,
+        "startChar": 3,
+        "endLine": 275,
+        "endChar": 8
+      },
+      "revId": "425883ff36f9a2df11e9843e71c4b304903a91c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "762645fb_19163688",
+        "filename": "docs/design_documents/profiles/tfm_profile_medium.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-22T02:59:59Z",
+      "side": 1,
+      "message": "ditto as in Profile Small",
+      "range": {
+        "startLine": 317,
+        "startChar": 63,
+        "endLine": 321,
+        "endChar": 0
+      },
+      "revId": "425883ff36f9a2df11e9843e71c4b304903a91c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de4b65ca_cfd6e6f9",
+        "filename": "docs/design_documents/profiles/tfm_profile_medium.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-22T02:59:59Z",
+      "side": 1,
+      "message": "Medium",
+      "range": {
+        "startLine": 372,
+        "startChar": 17,
+        "endLine": 372,
+        "endChar": 22
+      },
+      "revId": "425883ff36f9a2df11e9843e71c4b304903a91c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "300d3678_df02c9fa",
+        "filename": "docs/design_documents/profiles/tfm_profile_small.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-22T02:59:59Z",
+      "side": 1,
+      "message": "Please remove this additional description.\nProfile Small was introduced prior to Profile Medium. Thus logically it unnecessary to mention other Profiles.",
+      "range": {
+        "startLine": 335,
+        "startChar": 70,
+        "endLine": 336,
+        "endChar": 27
+      },
+      "revId": "425883ff36f9a2df11e9843e71c4b304903a91c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ad05fa2_7b10260a",
+        "filename": "docs/design_documents/profiles/tfm_profile_small.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-22T02:59:59Z",
+      "side": 1,
+      "message": "I\u0027d suggest to keep test case settings otherwise developers have to take a longer time to figure out it. It is opposite to the purpose of TF-M Profiles.",
+      "revId": "425883ff36f9a2df11e9843e71c4b304903a91c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8ec61e6_eb2fc47f",
+        "filename": "docs/design_documents/profiles/tfm_profile_small.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-22T02:59:59Z",
+      "side": 1,
+      "message": "If ConfigRegressionProfileS.cmake is removed, how can developers know which test cases should be enabled?",
+      "revId": "425883ff36f9a2df11e9843e71c4b304903a91c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ae2a2a7_07a9a4c9",
+        "filename": "docs/design_documents/profiles/tfm_profile_small.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-22T02:59:59Z",
+      "side": 1,
+      "message": "It is a different idea from my very own opinion.\nMBEDTLS_USER_CONFIG_FILE is the standard way provided by MbedTLS. MbedTLS will execute a check on mbedtsl configurations after the config file and *user* config file are included, to avoid incorrect or conflict settings.\n\nIf extra mbedtls configurations are provided by platform config file, it looks like those ones are not covered by mbedTLS check. It is a little misleading.\n\nThus I\u0027d prefer to keep the original descriptions.",
+      "range": {
+        "startLine": 461,
+        "startChar": 62,
+        "endLine": 463,
+        "endChar": 43
+      },
+      "revId": "425883ff36f9a2df11e9843e71c4b304903a91c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00ff3d29_c623f4f9",
+        "filename": "docs/design_documents/profiles/tfm_profile_small.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-22T02:59:59Z",
+      "side": 1,
+      "message": "May I know why remove the details of MCUBoot configurations?",
+      "revId": "425883ff36f9a2df11e9843e71c4b304903a91c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13145be1_b3ee06b4",
+        "filename": "docs/design_documents/profiles/tfm_profile_small.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-22T02:59:59Z",
+      "side": 1,
+      "message": "Sine the Platform support heading is removed, another new one should be added. Otherwise, the structure of heading is confusing.",
+      "range": {
+        "startLine": 521,
+        "startChar": 0,
+        "endLine": 521,
+        "endChar": 22
+      },
+      "revId": "425883ff36f9a2df11e9843e71c4b304903a91c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "663e16d8_81395151",
+        "filename": "docs/design_documents/profiles/tfm_profile_small.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-22T02:59:59Z",
+      "side": 1,
+      "message": "It is great.",
+      "range": {
+        "startLine": 560,
+        "startChar": 3,
+        "endLine": 563,
+        "endChar": 49
+      },
+      "revId": "425883ff36f9a2df11e9843e71c4b304903a91c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9131c3d_dbbc1cbc",
+        "filename": "docs/getting_started/tfm_build_instruction.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-22T02:59:59Z",
+      "side": 1,
+      "message": "*P*rofile please",
+      "range": {
+        "startLine": 44,
+        "startChar": 24,
+        "endLine": 44,
+        "endChar": 31
+      },
+      "revId": "425883ff36f9a2df11e9843e71c4b304903a91c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e88ab732_aba78c4e",
+        "filename": "platform/ext/target/cypress/psoc64/cypress_psoc64_spec.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-22T02:59:59Z",
+      "side": 1,
+      "message": "May I suggest to update the psa-arch-test build commands instead of directly removing them",
+      "revId": "425883ff36f9a2df11e9843e71c4b304903a91c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
