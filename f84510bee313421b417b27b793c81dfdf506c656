@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d4f0f0be_a5d59226",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-23T09:10:28Z",
+      "side": 1,
+      "message": "Missed one:\n./secure_fw/partitions/crypto/crypto_init.c:285",
+      "range": {
+        "startLine": 9,
+        "startChar": 11,
+        "endLine": 9,
+        "endChar": 19
+      },
+      "revId": "f84510bee313421b417b27b793c81dfdf506c656",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d6b2cf96_7a4a27bc",
         "filename": "secure_fw/spm/cmsis_func/main.c",
         "patchSetId": 3
@@ -85,6 +108,30 @@
       "side": 1,
       "message": "\"\\r\\n\" can also added in the implementation.\nHope it don\u0027t looks strange;)",
       "parentUuid": "ef05b579_63fe4fec",
+      "range": {
+        "startLine": 80,
+        "startChar": 20,
+        "endLine": 80,
+        "endChar": 58
+      },
+      "revId": "f84510bee313421b417b27b793c81dfdf506c656",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e67b14b_f4904277",
+        "filename": "secure_fw/spm/cmsis_func/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-23T09:10:28Z",
+      "side": 1,
+      "message": "Please don\u0027t add \u0027\\r\\n\u0027 as the defined end of line.\nJust call another SPMLOG_DBGMSG(\"\\r\\n\"); for new line.",
+      "parentUuid": "cd664b3a_eae7a33d",
       "range": {
         "startLine": 80,
         "startChar": 20,

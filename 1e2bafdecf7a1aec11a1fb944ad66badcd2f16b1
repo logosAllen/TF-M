@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "fac0b1bf_8ffa9038",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/target_cfg.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-23T09:10:28Z",
+      "side": 0,
+      "message": "Please keep these, can be implemented by multiple calles",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 96
+      },
+      "revId": "1e2bafdecf7a1aec11a1fb944ad66badcd2f16b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b11f174d_f654a3d1",
+        "filename": "secure_fw/spm/cmsis_func/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-23T09:10:28Z",
+      "side": 0,
+      "message": "Please keep this.",
+      "range": {
+        "startLine": 80,
+        "startChar": 7,
+        "endLine": 80,
+        "endChar": 21
+      },
+      "revId": "1e2bafdecf7a1aec11a1fb944ad66badcd2f16b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0e02e574_c3a5ba55",
         "filename": "secure_fw/spm/cmsis_func/main.c",
         "patchSetId": 3
@@ -65,6 +111,99 @@
         "startLine": 147,
         "startChar": 4,
         "endLine": 148,
+        "endChar": 58
+      },
+      "revId": "1e2bafdecf7a1aec11a1fb944ad66badcd2f16b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52dc7c06_6b327917",
+        "filename": "secure_fw/spm/cmsis_func/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-23T09:10:28Z",
+      "side": 0,
+      "message": "Yes, please achieve this by multiple calls.",
+      "parentUuid": "0dad4707_8ebbfed9",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 58
+      },
+      "revId": "1e2bafdecf7a1aec11a1fb944ad66badcd2f16b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "456bd0a1_261ddf70",
+        "filename": "secure_fw/spm/cmsis_func/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-23T09:10:28Z",
+      "side": 0,
+      "message": "Please keep this.",
+      "range": {
+        "startLine": 189,
+        "startChar": 7,
+        "endLine": 189,
+        "endChar": 21
+      },
+      "revId": "1e2bafdecf7a1aec11a1fb944ad66badcd2f16b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f96be6dc_01266090",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-23T09:10:28Z",
+      "side": 0,
+      "message": "Unless there is a strong reason, please keep this.\nEven if we want to do that, do not include in this patch.",
+      "range": {
+        "startLine": 78,
+        "startChar": 7,
+        "endLine": 78,
+        "endChar": 21
+      },
+      "revId": "1e2bafdecf7a1aec11a1fb944ad66badcd2f16b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f10be305_df141f77",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-23T09:10:28Z",
+      "side": 0,
+      "message": "Please keep this, this is added intentionally.\nAlthough SPM log does not support formatted string, you can still try to print this by multiple calls:\nSPMLOG_INFMSGVAL(”Booting TFM v“, VERSION_MAGJOR);\nSPMLOG_INFMSGVAL(\".“, VERSION_MINOR);\nSPMLOG_INFMSG(\" \");\nSPMLOG_INFMSG(VERSION_STRING);\nSPMLOG_INFMSG(\"\\r\\n\");",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 146,
         "endChar": 58
       },
       "revId": "1e2bafdecf7a1aec11a1fb944ad66badcd2f16b1",
