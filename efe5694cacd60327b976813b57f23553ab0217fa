@@ -49,6 +49,115 @@
     },
     {
       "key": {
+        "uuid": "9024a95f_ee378d2e",
+        "filename": "secure_fw/spm/common/spm_log.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-23T09:10:17Z",
+      "side": 1,
+      "message": "Please add comments on what is this and why it is 13.\nBTW shouldn\u0027t it be 11?\nIf the output is hex format, then uint32_t max value is 0xFFFFFFFF plus a \u0027\\0\u0027, 8 \u0027F\u0027 + \u00270x\u0027 is 11?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "efe5694cacd60327b976813b57f23553ab0217fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8109398_35ae8105",
+        "filename": "secure_fw/spm/common/spm_log.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-23T09:10:17Z",
+      "side": 1,
+      "message": "Please add some comments what this static function does, e.g. converts int to char arrary in \"HEX\" format and returns xxx. The point is tell reader the format and the parameters and returns",
+      "revId": "efe5694cacd60327b976813b57f23553ab0217fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "958d45cc_1caea256",
+        "filename": "secure_fw/spm/common/spm_log.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-23T09:10:17Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary, no one is using it to find the end of string.\nThe length of the string is passed down as parameters.",
+      "range": {
+        "startLine": 24,
+        "startChar": 15,
+        "endLine": 24,
+        "endChar": 18
+      },
+      "revId": "efe5694cacd60327b976813b57f23553ab0217fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b417c0f4_9af053c2",
+        "filename": "secure_fw/spm/common/spm_log.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-23T09:10:17Z",
+      "side": 1,
+      "message": "I think upper case is more popular.",
+      "range": {
+        "startLine": 28,
+        "startChar": 42,
+        "endLine": 28,
+        "endChar": 43
+      },
+      "revId": "efe5694cacd60327b976813b57f23553ab0217fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e532d0ae_3e248241",
+        "filename": "secure_fw/spm/common/spm_log.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-23T09:10:17Z",
+      "side": 1,
+      "message": "Switching this two callers would have two advantages:\n1. Logic clearer - output \u0027msg\u0027 and then value\n2. In current sequence, if output msg failed, then tfm_itoa is wasted",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 59
+      },
+      "revId": "efe5694cacd60327b976813b57f23553ab0217fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7f68860c_abe430b7",
         "filename": "secure_fw/spm/common/spm_log.c",
         "patchSetId": 4
