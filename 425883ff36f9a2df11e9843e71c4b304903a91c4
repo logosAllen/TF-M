@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "9c3f16d8_984304ab",
+        "filename": "docs/design_documents/profiles/tfm_profile_medium.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-23T03:18:51Z",
+      "side": 1,
+      "message": "I\u0027d prefer more details. The build instruction document only mentions how S or NS test suites are enabled/disabled. The details of test cases of specific secure services are required here since not all the secure services are enabled and not all the features are enabled.",
+      "parentUuid": "8b1c5eea_7cd98c7a",
+      "revId": "425883ff36f9a2df11e9843e71c4b304903a91c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "762645fb_19163688",
         "filename": "docs/design_documents/profiles/tfm_profile_medium.rst",
         "patchSetId": 8
@@ -481,6 +499,24 @@
       "side": 1,
       "message": "The build commands have been updated (see line 179 and 120). All that has been removed is the definition of the TEST_PSA_API options. I\u0027m not sure this documentation should be duplicated here - it should be centralized with a link.",
       "parentUuid": "e88ab732_aba78c4e",
+      "revId": "425883ff36f9a2df11e9843e71c4b304903a91c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a92f1a5_d7faff9a",
+        "filename": "platform/ext/target/cypress/psoc64/cypress_psoc64_spec.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-23T03:18:51Z",
+      "side": 1,
+      "message": "Hmmm, I guess we shall leave it to Cypress to comment.",
+      "parentUuid": "6f53a537_ae69caff",
       "revId": "425883ff36f9a2df11e9843e71c4b304903a91c4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
