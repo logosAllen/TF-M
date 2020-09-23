@@ -156,6 +156,24 @@
     },
     {
       "key": {
+        "uuid": "7839ff00_3da1b072",
+        "filename": "docs/design_documents/profiles/tfm_profile_medium.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-23T11:58:36Z",
+      "side": 1,
+      "message": "May I know how this example will look like?\n\nHonestly speaking, the original descriptions of test cases in Profile documents were not specific enough. But all the details are specified and well described in RegressionProfileM.config, thus I didn\u0027t update the design document for every details. But if the test details are both removed from documents and configurations, I\u0027m not sure how developers can figure out which test case should be included.\n\nMore important, Profiles are pre-defined feature list and reference implementations for PSA cert. Thus it should explicitly defines the test case should be checked and enable platforms to adopt Profiles directly.",
+      "parentUuid": "8449c01b_52d4d2c7",
+      "revId": "425883ff36f9a2df11e9843e71c4b304903a91c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "762645fb_19163688",
         "filename": "docs/design_documents/profiles/tfm_profile_medium.rst",
         "patchSetId": 8
