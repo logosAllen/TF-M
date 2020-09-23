@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fcfdb4d0_3beff95d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-09-23T09:16:32Z",
+      "side": 1,
+      "message": "Agreed, but it seems this commit will not need with new cmake system",
+      "parentUuid": "d8f29e79_14376a9b",
+      "revId": "9e9c94662b9f4c0ad29c950c4a1f6b97e695207d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e12a637f_9ac49365",
         "filename": "CMakeLists.txt",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2020-09-18T14:01:04Z",
       "side": 1,
       "message": "It might would be simpler to define SECURE_ONLY anyway and then just check it value? It would simply if statements in other cmake file as well.",
+      "range": {
+        "startLine": 19,
+        "startChar": 16,
+        "endLine": 19,
+        "endChar": 27
+      },
+      "revId": "9e9c94662b9f4c0ad29c950c4a1f6b97e695207d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fd4f4bc_ef2c3f68",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-09-23T09:16:32Z",
+      "side": 1,
+      "message": "Agreed, but it seems this commit will not need with new cmake system",
+      "parentUuid": "e12a637f_9ac49365",
       "range": {
         "startLine": 19,
         "startChar": 16,
