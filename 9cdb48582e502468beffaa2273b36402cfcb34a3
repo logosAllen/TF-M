@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b7f33948_046ba55c",
+        "filename": "platform/ext/musca_b1_secure_enclave.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-09-24T09:53:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e81418bb_97a37e20",
+      "range": {
+        "startLine": 34,
+        "startChar": 23,
+        "endLine": 34,
+        "endChar": 64
+      },
+      "revId": "9cdb48582e502468beffaa2273b36402cfcb34a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b34e5fbb_22565cbc",
         "filename": "platform/ext/musca_b1_secure_enclave.cmake",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "66557b14_9043029f",
+        "filename": "platform/ext/musca_b1_secure_enclave.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-09-24T09:53:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b34e5fbb_22565cbc",
+      "range": {
+        "startLine": 122,
+        "startChar": 29,
+        "endLine": 122,
+        "endChar": 41
+      },
+      "revId": "9cdb48582e502468beffaa2273b36402cfcb34a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "65eb53f8_d10a7f09",
         "filename": "platform/ext/target/musca_b1_secure_enclave/CMSIS_Driver/Config/RTE_Device.h",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2020-09-17T09:25:54Z",
       "side": 1,
       "message": "My understanding is that Musca-B1-Secure-Enclave is a derivation of Musca-B1. I think we should retain the original copy right dates from the original files. Applicable to all file which is not created from scratch.",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "9cdb48582e502468beffaa2273b36402cfcb34a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d76f528_d8dc6eec",
+        "filename": "platform/ext/target/musca_b1_secure_enclave/CMSIS_Driver/Config/RTE_Device.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-09-24T09:53:09Z",
+      "side": 1,
+      "message": "Agreed, copyright headers checked and updated in all files.",
+      "parentUuid": "65eb53f8_d10a7f09",
       "range": {
         "startLine": 2,
         "startChar": 17,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "2f9a5b66_843fda4c",
+        "filename": "platform/ext/target/musca_b1_secure_enclave/CMSIS_Driver/Config/RTE_Device.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-09-24T09:53:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1ecf870_f1eef696",
+      "range": {
+        "startLine": 19,
+        "startChar": 21,
+        "endLine": 19,
+        "endChar": 22
+      },
+      "revId": "9cdb48582e502468beffaa2273b36402cfcb34a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e62237c_6c986a22",
         "filename": "platform/ext/target/musca_b1_secure_enclave/Device/Include/device_definition.h",
         "patchSetId": 1
@@ -108,6 +204,24 @@
       "revId": "9cdb48582e502468beffaa2273b36402cfcb34a3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1d9bc9f_60c70a67",
+        "filename": "platform/ext/target/musca_b1_secure_enclave/Device/Include/device_definition.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-09-24T09:53:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e62237c_6c986a22",
+      "revId": "9cdb48582e502468beffaa2273b36402cfcb34a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
