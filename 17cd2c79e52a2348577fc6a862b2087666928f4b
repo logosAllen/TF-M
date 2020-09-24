@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3002efe6_3f1dd316",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-24T01:38:25Z",
+      "side": 1,
+      "message": "I\u0027m thinking if this will not be set/used by toolchain, we might be able to rename it to exclude the toolchain prefix \"ARM_LIM_STACK\".\nAnd missed changing in data base inc.",
+      "range": {
+        "startLine": 236,
+        "startChar": 4,
+        "endLine": 236,
+        "endChar": 21
+      },
+      "revId": "17cd2c79e52a2348577fc6a862b2087666928f4b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
