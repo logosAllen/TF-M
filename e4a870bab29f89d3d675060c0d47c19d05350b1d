@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "82a302a3_2ff6b5ea",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-24T14:42:29Z",
+      "side": 1,
+      "message": "Ack. Will put a patch together. As a note, be careful using the comma syntax in C_COMPILER_ID - it\u0027s a relatively new cmake feature and causes errors in versions that tfm supports, so we can\u0027t really use it.",
+      "parentUuid": "eb4094e8_e4b9617b",
+      "revId": "e4a870bab29f89d3d675060c0d47c19d05350b1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "852f2d7c_19b79c38",
         "filename": "secure_fw/partitions/crypto/CMakeLists.txt",
         "patchSetId": 1
