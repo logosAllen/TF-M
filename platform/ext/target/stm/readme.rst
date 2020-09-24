@@ -66,7 +66,7 @@ and build the selected configuration as follow.
 
 Write software on target
 ========================
-In install folder:
+In build folder:
 
   - ``postbuild.sh``: Updates regression.sh and TFM_UPDATE.sh scripts according to flash_layout.h.
   - ``regression.sh``: Sets platform option bytes config and erase platform.
