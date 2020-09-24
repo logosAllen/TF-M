@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "0dfb85a2_aa29f73a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-09-24T02:06:25Z",
+      "side": 1,
+      "message": "Summer is right.",
+      "parentUuid": "d4f0f0be_a5d59226",
+      "range": {
+        "startLine": 9,
+        "startChar": 11,
+        "endLine": 9,
+        "endChar": 19
+      },
+      "revId": "f84510bee313421b417b27b793c81dfdf506c656",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d6b2cf96_7a4a27bc",
         "filename": "secure_fw/spm/cmsis_func/main.c",
         "patchSetId": 3
