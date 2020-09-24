@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb4094e8_e4b9617b",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-09-24T14:04:33Z",
+      "side": 1,
+      "message": "This does not work with IAR, change it to:\n    COMPILE_FLAGS $\u003c$\u003cC_COMPILER_ID:ARMClang,GNUARM\u003e:-Wno-unused-parameter\u003e",
+      "revId": "e4a870bab29f89d3d675060c0d47c19d05350b1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "852f2d7c_19b79c38",
+        "filename": "secure_fw/partitions/crypto/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2020-09-24T14:04:33Z",
+      "side": 1,
+      "message": "This does not work with IAR, change to:\n        $\u003c$\u003cC_COMPILER_ID:ARMClang,GNUARM\u003e:-Wno-unused-parameter\u003e",
+      "revId": "e4a870bab29f89d3d675060c0d47c19d05350b1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
