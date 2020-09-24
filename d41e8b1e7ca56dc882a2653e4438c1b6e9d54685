@@ -22,6 +22,30 @@
       "revId": "d41e8b1e7ca56dc882a2653e4438c1b6e9d54685",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f54684e6_bc32ae9a",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_list.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-09-24T09:53:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c82a43a0_77686bf3",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "d41e8b1e7ca56dc882a2653e4438c1b6e9d54685",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
