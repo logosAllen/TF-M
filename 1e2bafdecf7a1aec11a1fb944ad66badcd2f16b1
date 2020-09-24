@@ -305,6 +305,30 @@
       "revId": "1e2bafdecf7a1aec11a1fb944ad66badcd2f16b1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b182e97_d67ebdd9",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-09-24T03:10:12Z",
+      "side": 0,
+      "message": "We can use a preprocess to define a combined version string, please try to do this, for example:\n\n#define VERSION_VERBOSE_STRING #VERSION_MAJOR_#VERSION_MINOR .....\n\nThen you just need to SPMLOG_INFMSG(VERSION_VERBOSE_STRING);",
+      "parentUuid": "fe0f6e0e_83e07125",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 58
+      },
+      "revId": "1e2bafdecf7a1aec11a1fb944ad66badcd2f16b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
