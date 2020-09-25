@@ -56,7 +56,6 @@ target_link_libraries(platform_s
     PRIVATE
         psa_interface
         tfm_secure_api
-        $<$<BOOL:${BL2}>:platform_bl2>
         tfm_arch
 )
 
