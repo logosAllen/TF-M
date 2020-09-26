@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "235402f7_5e8bce18",
+        "filename": "secure_fw/partitions/platform/tfm_platform.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-09-26T10:01:11Z",
+      "side": 1,
+      "message": "Well, it is a bit tricky.\nNot sure if adding 0x100 may cause problems in other platforms. Wait for some tests.",
+      "range": {
+        "startLine": 14,
+        "startChar": 17,
+        "endLine": 14,
+        "endChar": 23
+      },
+      "revId": "1f72befd75eb77448bc813e2828236f713917c01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
