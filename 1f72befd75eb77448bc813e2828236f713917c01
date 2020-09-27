@@ -22,6 +22,30 @@
       "revId": "1f72befd75eb77448bc813e2828236f713917c01",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5553d25c_cc4b38a5",
+        "filename": "secure_fw/partitions/platform/tfm_platform.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-27T03:25:33Z",
+      "side": 1,
+      "message": "Tried building on most constrait arm platforms - Musca-A and AN524 - passed.",
+      "parentUuid": "235402f7_5e8bce18",
+      "range": {
+        "startLine": 14,
+        "startChar": 17,
+        "endLine": 14,
+        "endChar": 23
+      },
+      "revId": "1f72befd75eb77448bc813e2828236f713917c01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
