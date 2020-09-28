@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "c1c577be_809d0d30",
+        "filename": "platform/ext/target/stm/common/stm32l5xx/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-09-28T15:56:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0d04a27b_871ebf17",
+      "range": {
+        "startLine": 196,
+        "startChar": 7,
+        "endLine": 196,
+        "endChar": 9
+      },
+      "revId": "d7177528bf3d6136e89491b78dda7b80def7c191",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7d18648_14c07cf0",
         "filename": "platform/ext/target/stm/common/stm32l5xx/CMakeLists.txt",
         "patchSetId": 3
@@ -94,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "bb66d9f7_63bffb34",
+        "filename": "platform/ext/target/stm/common/stm32l5xx/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-09-28T15:56:27Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "8293558e_ba64afc7",
+      "range": {
+        "startLine": 201,
+        "startChar": 70,
+        "endLine": 201,
+        "endChar": 79
+      },
+      "revId": "d7177528bf3d6136e89491b78dda7b80def7c191",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b2a9f751_bb31f9d6",
         "filename": "platform/ext/target/stm/nucleo_l552ze_q/include/flash_layout.h",
         "patchSetId": 3
@@ -117,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "0f7c904b_910ee124",
+        "filename": "platform/ext/target/stm/nucleo_l552ze_q/include/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-09-28T15:56:27Z",
+      "side": 1,
+      "message": "no.I should update",
+      "parentUuid": "b2a9f751_bb31f9d6",
+      "range": {
+        "startLine": 68,
+        "startChar": 40,
+        "endLine": 68,
+        "endChar": 48
+      },
+      "revId": "d7177528bf3d6136e89491b78dda7b80def7c191",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "00b0b761_5a290a8a",
         "filename": "platform/ext/target/stm/stm32l562e_dk/include/flash_layout.h",
         "patchSetId": 3
@@ -128,6 +200,30 @@
       "writtenOn": "2020-09-28T14:08:27Z",
       "side": 1,
       "message": "are comments above aligned?",
+      "range": {
+        "startLine": 68,
+        "startChar": 41,
+        "endLine": 68,
+        "endChar": 47
+      },
+      "revId": "d7177528bf3d6136e89491b78dda7b80def7c191",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a9c8107_39c32560",
+        "filename": "platform/ext/target/stm/stm32l562e_dk/include/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-09-28T15:56:27Z",
+      "side": 1,
+      "message": "no ,I ll update",
+      "parentUuid": "00b0b761_5a290a8a",
       "range": {
         "startLine": 68,
         "startChar": 41,
