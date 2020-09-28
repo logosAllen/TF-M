@@ -22,6 +22,30 @@
       "revId": "5e8ea8413ea82e2fd5e0b26ef48190753b6f4e63",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8adfe453_ec75588d",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-28T09:03:13Z",
+      "side": 1,
+      "message": "This check doesn\u0027t do any compiler version validation, it just checks that you\u0027re using either Armclang, GNU or IAR. I plan to remove this since I\u0027m not sure it makes sense as we only have the 3 toolchain files.",
+      "parentUuid": "8948f98d_7c863eda",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 72
+      },
+      "revId": "5e8ea8413ea82e2fd5e0b26ef48190753b6f4e63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
