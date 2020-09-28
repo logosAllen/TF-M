@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8565d34d_02c569a3",
+        "filename": "secure_fw/spm/cmsis_psa/isolation.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-28T06:36:17Z",
+      "side": 1,
+      "message": "#ifndef MULTI_CORE",
+      "revId": "a99ae871e8c0766fb7898ffda5a3fbd808ee0d58",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
