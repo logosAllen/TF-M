@@ -46,6 +46,30 @@
       "revId": "5e8ea8413ea82e2fd5e0b26ef48190753b6f4e63",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74c0ed3b_675e6d25",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-09-28T15:38:42Z",
+      "side": 1,
+      "message": "Sorry for not being clear - I meant the values themselves, as listed in lines 24..26 (\"GNU\", \"ARMclang\" and \"IAR\"). With the old build system, we had \"GNUARM\", \"ARMCLANG\", and \"IAR\".",
+      "parentUuid": "8adfe453_ec75588d",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 72
+      },
+      "revId": "5e8ea8413ea82e2fd5e0b26ef48190753b6f4e63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
