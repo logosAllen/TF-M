@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "01ac7f04_b4a79b7f",
+        "filename": "platform/ext/common/tfm_hal_spm_logdev_peripheral.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-09-28T08:39:59Z",
+      "side": 1,
+      "message": "There will be some errors like type miss match with output string.",
+      "parentUuid": "662aed6f_211672a2",
+      "range": {
+        "startLine": 11,
+        "startChar": 31,
+        "endLine": 11,
+        "endChar": 43
+      },
+      "revId": "efe5694cacd60327b976813b57f23553ab0217fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9024a95f_ee378d2e",
         "filename": "secure_fw/spm/common/spm_log.c",
         "patchSetId": 4
