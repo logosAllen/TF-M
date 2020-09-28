@@ -329,6 +329,30 @@
       "revId": "1e2bafdecf7a1aec11a1fb944ad66badcd2f16b1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a8e6f2a_586e4500",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-28T09:55:39Z",
+      "side": 0,
+      "message": "I think it\u0027s a little difficult for VERSION_MAJOR is a #define.\nAnother workaround is to wrap the multiple calls to a Macro.",
+      "parentUuid": "3b182e97_d67ebdd9",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 58
+      },
+      "revId": "1e2bafdecf7a1aec11a1fb944ad66badcd2f16b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
