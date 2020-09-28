@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "14137b4e_f9626244",
+        "filename": "platform/ext/Mps2AN521.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-09-28T09:27:43Z",
+      "side": 1,
+      "message": "You\u0027re hard-coding the TFM_SPM_LOG_LEVEL to 1 here.\nHow are you expecting users to set their desired log level?\nBy modifying the value \"1\" here?\nAnyway this old build system is deprecated on master.\nThis patch wouldn\u0027t be needed.",
+      "parentUuid": "c7673800_2d482ee7",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 38
+      },
+      "revId": "1e2bafdecf7a1aec11a1fb944ad66badcd2f16b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ce42e42e_93f4b6b7",
         "filename": "platform/ext/fvp_sse300_mps2.cmake",
         "patchSetId": 3
