@@ -10,6 +10,7 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include "tfm_hal_defs.h"
 #include "tfm_hal_spm_logdev.h"
 
 /* The SPM log levels */
