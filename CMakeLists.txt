@@ -86,6 +86,7 @@ if(NS AND (TEST_S OR TEST_NS))
 endif()
 
 include(cmake/install.cmake)
+include(cmake/cppcheck.cmake)
 
 if(CRYPTO_HW_ACCELERATOR)
     add_subdirectory(platform/ext/accelerator)
