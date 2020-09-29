@@ -22,6 +22,30 @@
       "revId": "4468c5c176d51e10f65eea5d6c48977de27d0661",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45146de1_62792383",
+        "filename": "platform/ext/target/cypress/psoc64/CMSIS_Driver/Driver_Flash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2020-09-29T22:31:51Z",
+      "side": 1,
+      "message": "Yes for ARM Clang and GCC, and I think it also works for ICCARM v8 and up. Will add Tamas to confirm.",
+      "parentUuid": "2cf85b9e_d842d9d9",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 18
+      },
+      "revId": "4468c5c176d51e10f65eea5d6c48977de27d0661",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
