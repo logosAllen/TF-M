@@ -35,6 +35,7 @@ set(TFM_CODE_SHARING_PATH               ""          CACHE PATH      "Path to rep
 set(TFM_INSTALL_PATH                    ${CMAKE_BINARY_DIR}/install CACHE PATH "Path to which to install TF-M files")
 
 set(TFM_CODE_COVERAGE                   OFF         CACHE BOOL      "Whether to build the binary for lcov tools by adding -g")
+set(CPPCHECK                            OFF         CACHE BOOL      "Enable cppcheck validation at build-time")
 
 ########################## BL2 #################################################
 
