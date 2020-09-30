@@ -46,6 +46,30 @@
       "revId": "4468c5c176d51e10f65eea5d6c48977de27d0661",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f907864_224ad67e",
+        "filename": "platform/ext/target/cypress/psoc64/CMSIS_Driver/Driver_Flash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-09-30T07:31:20Z",
+      "side": 1,
+      "message": "It\u0027s supported because there is a C language extension for ARM architecture. This extension is supported by all compilers which supports ARM.\nWorth to  check:\nhttps://developer.arm.com/architectures/system-architectures/software-standards/acle",
+      "parentUuid": "45146de1_62792383",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 18
+      },
+      "revId": "4468c5c176d51e10f65eea5d6c48977de27d0661",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
