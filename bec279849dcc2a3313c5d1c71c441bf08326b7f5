@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff3a54f1_ba77de27",
+        "filename": "docs/getting_started/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-09-30T13:58:39Z",
+      "side": 1,
+      "message": "Could you please elaborate on what purpose this linkage? I could not find any shinx reference as to what this does.",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 28
+      },
+      "revId": "bec279849dcc2a3313c5d1c71c441bf08326b7f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6856af2c_25bcb28b",
+        "filename": "docs/getting_started/tfm_psa_api_test_guide.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-09-30T13:58:39Z",
+      "side": 1,
+      "message": "Can we please follow the proposed guidelines for consistency? \n\n#####\ntitle\n#####",
+      "revId": "bec279849dcc2a3313c5d1c71c441bf08326b7f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8f86bcb_5fca8445",
+        "filename": "docs/getting_started/tfm_psa_api_test_guide.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-09-30T13:58:39Z",
+      "side": 1,
+      "message": "***********************\nBuild the PSA API Tests\n***********************",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 23
+      },
+      "revId": "bec279849dcc2a3313c5d1c71c441bf08326b7f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2db3899c_d393f112",
+        "filename": "docs/getting_started/tfm_psa_api_test_guide.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-09-30T13:58:39Z",
+      "side": 1,
+      "message": "If those headings are meant to be H2 the syntax should be \n\n****\nH2\n**\n\nIf it is meant to be H4 then keep it as is",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 10
+      },
+      "revId": "bec279849dcc2a3313c5d1c71c441bf08326b7f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3498dacb_91fd4f89",
+        "filename": "docs/getting_started/tfm_psa_api_test_guide.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-09-30T13:58:39Z",
+      "side": 1,
+      "message": "Could we please use .. code-block:: bash syntax ?",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 46
+      },
+      "revId": "bec279849dcc2a3313c5d1c71c441bf08326b7f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
