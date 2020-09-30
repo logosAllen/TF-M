@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25297ed4_07876ac8",
+        "filename": "lib/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-09-30T08:16:04Z",
+      "side": 1,
+      "message": "In general better I think to add this to `lib/ext/CMakeLists.txt`. It\u0027s already doing the same thing there with the PSA tests and if there\u0027s no need to use BL2 then there\u0027s no real reason to include this file at all",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 8
+      },
+      "revId": "11e9f38ecdb70a428ae168ba28e1270525389611",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
