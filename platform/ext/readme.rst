@@ -31,7 +31,8 @@ cc312
 This folder contains cmake and code files to interact with the CC312
 cryptographic accelerator. Integrating a platform with the CC312 requires some
 configuration, of which an example can be seen in the
-``platform/ext/musca_b1.cmake`` file.
+``platform/ext/target/musca_b1/sse200/config.cmake`` and
+``platform/ext/target/musca_b1/sse200/preload.cmake`` files.
 
 To configure the CC312 at build time, a few cmake arguments can be specified.
 
