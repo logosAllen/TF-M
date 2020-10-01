@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a43ea9eb_ee179325",
+        "filename": "cmake/cppcheck/arm-cortex-m.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-10-01T13:37:57Z",
+      "side": 1,
+      "message": "This should be 2020",
+      "range": {
+        "startLine": 4,
+        "startChar": 16,
+        "endLine": 4,
+        "endChar": 25
+      },
+      "revId": "821acf4b48625615d59f1483e987e67478fca42f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c352bb25_cddc7c50",
+        "filename": "cmake/cppcheck/tfm-suppress-list.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-10-01T13:37:57Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "821acf4b48625615d59f1483e987e67478fca42f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0fc24c7_d2825e8f",
+        "filename": "cmake/cppcheck/tfm-suppress-list.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-10-01T13:37:57Z",
+      "side": 1,
+      "message": "Is there any reason for space after comment being inconsistent?",
+      "range": {
+        "startLine": 24,
+        "startChar": 100,
+        "endLine": 27,
+        "endChar": 8
+      },
+      "revId": "821acf4b48625615d59f1483e987e67478fca42f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
