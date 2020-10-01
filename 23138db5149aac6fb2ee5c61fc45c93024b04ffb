@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "1502c6b3_f56375de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-01T13:32:52Z",
+      "side": 1,
+      "message": "I cannot find the compiler specific linker script for the secure binary in the usual location: common/armclang/nordic_nrf_s.sct",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 56
+      },
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "84614b1f_06c09035",
         "filename": "platform/ext/target/nordic_nrf/common/armclang/nordic_nrf_bl2.sct",
         "patchSetId": 5
@@ -59,6 +82,366 @@
       "writtenOn": "2020-10-01T12:42:28Z",
       "side": 1,
       "message": "it can be deleted new cmake solves preprocessing in another way.",
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dda71aa_04057509",
+        "filename": "platform/ext/target/nordic_nrf/common/armclang/nordic_nrf_ns.sct",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-01T13:32:52Z",
+      "side": 1,
+      "message": "pls delete",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 65
+      },
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4ce416c_6f4d1e9c",
+        "filename": "platform/ext/target/nordic_nrf/common/gcc/nordic_nrf_s.ld",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-01T13:32:52Z",
+      "side": 1,
+      "message": "The new build system use the on-the-fly generated linker scripts. Only the template must be checked-in in the repo the generated file not.\n\nConsider to remove this file.",
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4558836_47e061c6",
+        "filename": "platform/ext/target/nordic_nrf/common/gcc/nordic_nrf_s.ld.template",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-01T13:32:52Z",
+      "side": 1,
+      "message": "missing Nordic copyright however file is modified. consider to add",
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29385bf0_b2636dda",
+        "filename": "platform/ext/target/nordic_nrf/common/gcc/nordic_nrf_s.ld.template",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-01T13:32:52Z",
+      "side": 1,
+      "message": "in the tfm_common_s.ld.template these are:\n        *libtfm_sprt*:*(.text*)\n        *libtfm_sprt*:*(.rodata*)\n\nIntentional change?",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 31
+      },
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b6aa71d_5fd87be8",
+        "filename": "platform/ext/target/nordic_nrf/common/iar/nordic_nrf_bl2.icf",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-01T13:32:52Z",
+      "side": 1,
+      "message": "check this change:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/4438",
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "034343c7_e8f3dbb0",
+        "filename": "platform/ext/target/nordic_nrf/common/iar/nordic_nrf_ns.icf",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-01T13:32:52Z",
+      "side": 1,
+      "message": "check this change:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/4438",
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b0b531c_ef8eb6fb",
+        "filename": "platform/ext/target/nordic_nrf/common/native_drivers/spu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-01T13:32:52Z",
+      "side": 1,
+      "message": "minor comment:\n\njust found that here are tabs used for indentation otherwise spaces",
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b6f00b5_11e93ee4",
+        "filename": "platform/ext/target/nordic_nrf/nrf5340/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-01T13:32:52Z",
+      "side": 1,
+      "message": "missing file",
+      "range": {
+        "startLine": 25,
+        "startChar": 58,
+        "endLine": 25,
+        "endChar": 89
+      },
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f28fee1_eaf11310",
+        "filename": "platform/ext/target/nordic_nrf/nrf5340/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-01T13:32:52Z",
+      "side": 1,
+      "message": "missing file",
+      "range": {
+        "startLine": 27,
+        "startChar": 54,
+        "endLine": 27,
+        "endChar": 79
+      },
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "633c872f_d45f19ad",
+        "filename": "platform/ext/target/nordic_nrf/nrf5340/README.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-01T13:32:52Z",
+      "side": 1,
+      "message": "need to update",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 18
+      },
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d46f88f_9e7c986e",
+        "filename": "platform/ext/target/nordic_nrf/nrf5340/target_cfg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-01T13:32:52Z",
+      "side": 1,
+      "message": "mixed spaces and tabs",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 7
+      },
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19cb6b97_33f7ace8",
+        "filename": "platform/ext/target/nordic_nrf/nrf5340/target_cfg.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-01T13:32:52Z",
+      "side": 1,
+      "message": "What is SPU?  What it is meant for?",
+      "range": {
+        "startLine": 55,
+        "startChar": 20,
+        "endLine": 55,
+        "endChar": 23
+      },
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ad889fb_6f8a867c",
+        "filename": "platform/ext/target/nordic_nrf/nrf5340pdk_nrf5340_cpuapp/config.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-01T13:32:52Z",
+      "side": 1,
+      "message": "missing license",
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ec1c8fc_f4f7e5be",
+        "filename": "platform/ext/target/nordic_nrf/nrf5340pdk_nrf5340_cpuapp/preload.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-01T13:32:52Z",
+      "side": 1,
+      "message": "missing license",
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d2e23a7_60e7d407",
+        "filename": "platform/ext/target/nordic_nrf/nrf9160/README.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-01T13:32:52Z",
+      "side": 1,
+      "message": "need to update",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 18
+      },
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf655dac_e2dbd2ad",
+        "filename": "platform/ext/target/nordic_nrf/nrf9160/target_cfg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-01T13:32:52Z",
+      "side": 1,
+      "message": "mixed usage of tabs and spaces",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 1
+      },
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bff1858_867f78fb",
+        "filename": "platform/ext/target/nordic_nrf/nrf9160dk_nrf9160/config.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-01T13:32:52Z",
+      "side": 1,
+      "message": "missing license",
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb4a9337_db0b1610",
+        "filename": "platform/ext/target/nordic_nrf/nrf9160dk_nrf9160/preload.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-01T13:32:52Z",
+      "side": 1,
+      "message": "missing license, pls check all file",
       "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
