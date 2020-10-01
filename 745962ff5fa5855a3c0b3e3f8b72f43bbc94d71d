@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11ea3d11_7e608307",
+        "filename": "platform/ext/target/musca_s1/boot_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-01T10:05:26Z",
+      "side": 1,
+      "message": "Will these still respect the MCUBOOT_LOG_LEVEL configuration option?",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 10
+      },
+      "revId": "745962ff5fa5855a3c0b3e3f8b72f43bbc94d71d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
