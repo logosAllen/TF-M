@@ -154,7 +154,7 @@ Platforms supported
 
     - Cortex-M Secure Enclave system:
 
-        - :doc:`Musca-B1 Secure Enclave. </platform/ext/target/musca_b1_secure_enclave/readme>`
+        - :doc:`Musca-B1 Secure Enclave. </platform/ext/target/musca_b1/secure_enclave/readme>`
 
 .. Note::
 
