@@ -307,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "221dba0e_e074a879",
+        "filename": "platform/ext/target/musca_b1/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-10-02T14:52:50Z",
+      "side": 1,
+      "message": "Flash layout is restructured if FORWARD_PSAROT_MESSAGES is ON, and comment added to check Secure Encalve\u0027s flash layout file for more information.",
+      "parentUuid": "8f330951_e90f3ca9",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 66,
+        "endChar": 31
+      },
+      "revId": "309a34b07237aba6cd23cd1763407dfa2c41a9c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f403c609_e7357d8a",
         "filename": "platform/ext/target/musca_b1/partition/region_defs.h",
         "patchSetId": 2
