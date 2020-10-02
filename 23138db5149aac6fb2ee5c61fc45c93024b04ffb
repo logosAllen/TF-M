@@ -279,6 +279,24 @@
     },
     {
       "key": {
+        "uuid": "6a3f8d19_7556612c",
+        "filename": "platform/ext/target/nordic_nrf/common/native_drivers/spu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2020-10-02T10:42:52Z",
+      "side": 1,
+      "message": "Will fix this, thanks.",
+      "parentUuid": "5b0b531c_ef8eb6fb",
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2b6f00b5_11e93ee4",
         "filename": "platform/ext/target/nordic_nrf/nrf5340/CMakeLists.txt",
         "patchSetId": 5
@@ -371,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "a429a4a0_1bfff3a8",
+        "filename": "platform/ext/target/nordic_nrf/nrf5340/target_cfg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2020-10-02T10:42:52Z",
+      "side": 1,
+      "message": "Will fix that, thanks.",
+      "parentUuid": "1d46f88f_9e7c986e",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 7
+      },
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "19cb6b97_33f7ace8",
         "filename": "platform/ext/target/nordic_nrf/nrf5340/target_cfg.h",
         "patchSetId": 5
@@ -382,6 +424,30 @@
       "writtenOn": "2020-10-01T13:32:52Z",
       "side": 1,
       "message": "What is SPU?  What it is meant for?",
+      "range": {
+        "startLine": 55,
+        "startChar": 20,
+        "endLine": 55,
+        "endChar": 23
+      },
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9169db8e_a2280dad",
+        "filename": "platform/ext/target/nordic_nrf/nrf5340/target_cfg.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2020-10-02T10:42:52Z",
+      "side": 1,
+      "message": "SPU (System Protection Unit) is the Nordic-specific IDAU. I think it is mentioned in several places. But I will add this comment here, for ease of reading.",
+      "parentUuid": "19cb6b97_33f7ace8",
       "range": {
         "startLine": 55,
         "startChar": 20,
