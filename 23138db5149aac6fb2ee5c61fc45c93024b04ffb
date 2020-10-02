@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "6459f563_badb5ceb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2020-10-02T07:24:06Z",
+      "side": 1,
+      "message": "It\u0027s theoretically possible to modify the common template to accomodate our IDAU, and we might do that in the future. In the meanwhile, all changes to tfm_common_s.ld.template must be manually propagated to our platforms (a single shared linker script).",
+      "parentUuid": "7e8877b7_f10d4a84",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 60
+      },
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1502c6b3_f56375de",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
@@ -122,6 +146,24 @@
       "writtenOn": "2020-10-01T13:32:52Z",
       "side": 1,
       "message": "The new build system use the on-the-fly generated linker scripts. Only the template must be checked-in in the repo the generated file not.\n\nConsider to remove this file.",
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffd2f104_e754f8bc",
+        "filename": "platform/ext/target/nordic_nrf/common/gcc/nordic_nrf_s.ld",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2020-10-02T07:24:06Z",
+      "side": 1,
+      "message": "I could not find a way to provide our own template to the generation process, except to add it to tfm_generated_file_list.yaml. If we did that, the Nordic-specific file would be generated also for other platforms, so I opted for the least invasive solution initially. Please tell me which is the preferred solution.",
+      "parentUuid": "a4ce416c_6f4d1e9c",
       "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
