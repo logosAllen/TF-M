@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3bd23f50_5d8a64fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2020-10-02T13:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46efe252_7bea0899",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 1
+      },
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e8877b7_f10d4a84",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
@@ -95,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "6968f0dd_5cb7c7c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2020-10-02T13:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1502c6b3_f56375de",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 56
+      },
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84614b1f_06c09035",
         "filename": "platform/ext/target/nordic_nrf/common/armclang/nordic_nrf_bl2.sct",
         "patchSetId": 5
@@ -109,6 +157,24 @@
       "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "463cc670_fa291097",
+        "filename": "platform/ext/target/nordic_nrf/common/armclang/nordic_nrf_bl2.sct",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2020-10-02T13:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84614b1f_06c09035",
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -132,6 +198,30 @@
       "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b3b0e90_911efcec",
+        "filename": "platform/ext/target/nordic_nrf/common/armclang/nordic_nrf_ns.sct",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2020-10-02T13:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dda71aa_04057509",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 65
+      },
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -188,6 +278,24 @@
     },
     {
       "key": {
+        "uuid": "c8e55104_2e4ad3d7",
+        "filename": "platform/ext/target/nordic_nrf/common/gcc/nordic_nrf_s.ld",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2020-10-02T13:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cef3dfd_646e12fb",
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4558836_47e061c6",
         "filename": "platform/ext/target/nordic_nrf/common/gcc/nordic_nrf_s.ld.template",
         "patchSetId": 5
@@ -228,6 +336,30 @@
     },
     {
       "key": {
+        "uuid": "93654adf_4cda684f",
+        "filename": "platform/ext/target/nordic_nrf/common/gcc/nordic_nrf_s.ld.template",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2020-10-02T13:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29385bf0_b2636dda",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 31
+      },
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b6aa71d_5fd87be8",
         "filename": "platform/ext/target/nordic_nrf/common/iar/nordic_nrf_bl2.icf",
         "patchSetId": 5
@@ -245,6 +377,24 @@
     },
     {
       "key": {
+        "uuid": "a93ccb0a_02f5c1ec",
+        "filename": "platform/ext/target/nordic_nrf/common/iar/nordic_nrf_bl2.icf",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2020-10-02T13:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b6aa71d_5fd87be8",
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "034343c7_e8f3dbb0",
         "filename": "platform/ext/target/nordic_nrf/common/iar/nordic_nrf_ns.icf",
         "patchSetId": 5
@@ -259,6 +409,24 @@
       "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35d21ba5_070ab7fe",
+        "filename": "platform/ext/target/nordic_nrf/common/iar/nordic_nrf_ns.icf",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2020-10-02T13:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "034343c7_e8f3dbb0",
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -320,6 +488,54 @@
     },
     {
       "key": {
+        "uuid": "32a917f3_9845d8a5",
+        "filename": "platform/ext/target/nordic_nrf/nrf5340/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2020-10-02T13:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b6f00b5_11e93ee4",
+      "range": {
+        "startLine": 25,
+        "startChar": 58,
+        "endLine": 25,
+        "endChar": 89
+      },
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "432befb8_67a0446a",
+        "filename": "platform/ext/target/nordic_nrf/nrf5340/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2020-10-02T13:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b6f00b5_11e93ee4",
+      "range": {
+        "startLine": 25,
+        "startChar": 58,
+        "endLine": 25,
+        "endChar": 89
+      },
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f28fee1_eaf11310",
         "filename": "platform/ext/target/nordic_nrf/nrf5340/CMakeLists.txt",
         "patchSetId": 5
@@ -340,6 +556,54 @@
       "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73b68f45_ca2de121",
+        "filename": "platform/ext/target/nordic_nrf/nrf5340/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2020-10-02T13:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f28fee1_eaf11310",
+      "range": {
+        "startLine": 27,
+        "startChar": 54,
+        "endLine": 27,
+        "endChar": 79
+      },
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "88f876d6_28d54bb7",
+        "filename": "platform/ext/target/nordic_nrf/nrf5340/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2020-10-02T13:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f28fee1_eaf11310",
+      "range": {
+        "startLine": 27,
+        "startChar": 54,
+        "endLine": 27,
+        "endChar": 79
+      },
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -477,6 +741,24 @@
     },
     {
       "key": {
+        "uuid": "52b03bca_c332c7de",
+        "filename": "platform/ext/target/nordic_nrf/nrf5340pdk_nrf5340_cpuapp/config.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2020-10-02T13:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ad889fb_6f8a867c",
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ec1c8fc_f4f7e5be",
         "filename": "platform/ext/target/nordic_nrf/nrf5340pdk_nrf5340_cpuapp/preload.cmake",
         "patchSetId": 5
@@ -491,6 +773,24 @@
       "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "338e43c3_38ff80ae",
+        "filename": "platform/ext/target/nordic_nrf/nrf5340pdk_nrf5340_cpuapp/preload.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2020-10-02T13:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ec1c8fc_f4f7e5be",
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -557,6 +857,24 @@
     },
     {
       "key": {
+        "uuid": "3cda2258_a75cc84e",
+        "filename": "platform/ext/target/nordic_nrf/nrf9160dk_nrf9160/config.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2020-10-02T13:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bff1858_867f78fb",
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb4a9337_db0b1610",
         "filename": "platform/ext/target/nordic_nrf/nrf9160dk_nrf9160/preload.cmake",
         "patchSetId": 5
@@ -571,6 +889,24 @@
       "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d92ac882_b98e0735",
+        "filename": "platform/ext/target/nordic_nrf/nrf9160dk_nrf9160/preload.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2020-10-02T13:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb4a9337_db0b1610",
+      "revId": "23138db5149aac6fb2ee5c61fc45c93024b04ffb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
