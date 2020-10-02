@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4395185e_8b2fe23d",
+        "filename": "platform/ext/target/cypress/psoc64/partition/region_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000128
+      },
+      "writtenOn": "2020-10-02T19:19:08Z",
+      "side": 1,
+      "message": "CYBL_HEADER_SIZE and CYBL_TRAILER_SIZE to avoid confusion with relation to the BL2 configuration?",
+      "range": {
+        "startLine": 93,
+        "startChar": 8,
+        "endLine": 93,
+        "endChar": 21
+      },
+      "revId": "017ef6bd435c11b696cf0098d8297dba8cf89760",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
