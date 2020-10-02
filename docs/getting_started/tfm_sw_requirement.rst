@@ -81,12 +81,15 @@ Supported CMake versions
 
 The build-system is CMake based and supports the following versions:
 
-    - 3.7
-    - 3.10
-    - 3.11
-    - 3.12
+If ARMclang support is **not** required:
     - 3.13
     - 3.14
+
+For full compiler support:
+    - 3.15
+    - 3.16
+    - 3.17
+    - 3.18
 
 .. Note::
     - Please use the latest build version available (i.e. 3.7.2 instead of
