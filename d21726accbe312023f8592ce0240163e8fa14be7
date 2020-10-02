@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "192fe432_e01765fe",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-10-02T11:36:41Z",
+      "side": 1,
+      "message": "Needs to be indented to the level of Secure above",
+      "revId": "d21726accbe312023f8592ce0240163e8fa14be7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e462bf58_3795cb6e",
         "filename": "docs/design_documents/secure_enclave_solution.rst",
         "patchSetId": 3
@@ -13,6 +30,30 @@
       "writtenOn": "2020-10-02T10:14:36Z",
       "side": 1,
       "message": "The newline e between the bullet-point entries will break formatting on the first period following the `-` . \n\nWould it be possible to remove either the new-line or the bullet-point list operators?",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 36
+      },
+      "revId": "d21726accbe312023f8592ce0240163e8fa14be7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68a8010c_cace6804",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-10-02T11:36:41Z",
+      "side": 1,
+      "message": "Also indetation should be aligned\n\n- Entry abck...\n  line continuation...",
+      "parentUuid": "e462bf58_3795cb6e",
       "range": {
         "startLine": 106,
         "startChar": 0,
