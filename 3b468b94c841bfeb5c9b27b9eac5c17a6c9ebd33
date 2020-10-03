@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac578a1d_eb16b256",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-10-03T13:28:55Z",
+      "side": 1,
+      "message": "This is for debugger retrieve the fault status I believe, as we are not using them now so we can remove these code and related variables.",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 5
+      },
+      "revId": "3b468b94c841bfeb5c9b27b9eac5c17a6c9ebd33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
