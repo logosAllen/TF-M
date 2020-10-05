@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9056b6c9_7b1fbac6",
+        "filename": "platform/ext/target/mps2/an521/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-10-05T13:11:55Z",
+      "side": 1,
+      "message": "Why is that timer driver linked differently across platforms?\n\nIn some AN521 it is in PRIVATE and in others ie AN519 it is in PUBLIC",
+      "range": {
+        "startLine": 116,
+        "startChar": 7,
+        "endLine": 116,
+        "endChar": 48
+      },
+      "revId": "d7a12c85569b7d0fc8cd4c5b46323f0f6d50659a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
