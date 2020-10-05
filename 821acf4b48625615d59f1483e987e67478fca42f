@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6c7967ac_b154cd57",
+        "filename": "cmake/cppcheck/arm-cortex-m.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-05T11:51:28Z",
+      "side": 1,
+      "message": "These have been copied from the tfm-ci-scripts repo, and since they haven\u0027t been altered the copyright doesn\u0027t need to (and in fact can\u0027t) be updated",
+      "parentUuid": "a43ea9eb_ee179325",
+      "range": {
+        "startLine": 4,
+        "startChar": 16,
+        "endLine": 4,
+        "endChar": 25
+      },
+      "revId": "821acf4b48625615d59f1483e987e67478fca42f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c352bb25_cddc7c50",
         "filename": "cmake/cppcheck/tfm-suppress-list.txt",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2020-10-01T13:37:57Z",
       "side": 1,
       "message": "2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "821acf4b48625615d59f1483e987e67478fca42f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a69d256_4390b1ca",
+        "filename": "cmake/cppcheck/tfm-suppress-list.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-05T11:51:28Z",
+      "side": 1,
+      "message": "Same here, except that since this file needs some work it will need to be updated",
+      "parentUuid": "c352bb25_cddc7c50",
       "range": {
         "startLine": 2,
         "startChar": 17,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "74477ff3_3488c7de",
+        "filename": "cmake/cppcheck/tfm-suppress-list.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-05T11:51:28Z",
+      "side": 1,
+      "message": "Not sure - would have to ask whoever wrote it initially",
+      "parentUuid": "e0fc24c7_d2825e8f",
+      "range": {
+        "startLine": 24,
+        "startChar": 100,
+        "endLine": 27,
+        "endChar": 8
+      },
+      "revId": "821acf4b48625615d59f1483e987e67478fca42f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dcb20e75_8f43032a",
         "filename": "cmake/cppcheck/tfm-suppress-list.txt",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "821acf4b48625615d59f1483e987e67478fca42f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1ee985c_d6ec28cf",
+        "filename": "cmake/cppcheck/tfm-suppress-list.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-05T11:51:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcb20e75_8f43032a",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 67
+      },
+      "revId": "821acf4b48625615d59f1483e987e67478fca42f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
