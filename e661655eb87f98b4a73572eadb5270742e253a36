@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82d2042d_aab3e87f",
+        "filename": "docs/getting_started/tfm_integration_guide.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-05T13:10:58Z",
+      "side": 1,
+      "message": "might add a link here to nRF chips",
+      "revId": "e661655eb87f98b4a73572eadb5270742e253a36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "127f15ea_2fb776ac",
+        "filename": "docs/getting_started/tfm_secure_boot.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-05T13:10:58Z",
+      "side": 1,
+      "message": "this is actually compiling without any issue (-DBL2\u003dOFF). I cannot test it on HW.",
+      "range": {
+        "startLine": 225,
+        "startChar": 24,
+        "endLine": 225,
+        "endChar": 36
+      },
+      "revId": "e661655eb87f98b4a73572eadb5270742e253a36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c25d0dcc_6ed900e3",
+        "filename": "docs/getting_started/tfm_secure_boot.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-05T13:10:58Z",
+      "side": 1,
+      "message": "Are these just not tested or is there any HW/SW limitation?",
+      "range": {
+        "startLine": 229,
+        "startChar": 58,
+        "endLine": 229,
+        "endChar": 84
+      },
+      "revId": "e661655eb87f98b4a73572eadb5270742e253a36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd1579dd_e863adba",
+        "filename": "platform/ext/target/nordic_nrf/nrf5340/config.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-05T13:10:58Z",
+      "side": 1,
+      "message": "Does the PSA test suite supported?",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 9,
+        "endChar": 28
+      },
+      "revId": "e661655eb87f98b4a73572eadb5270742e253a36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "077daf07_093cb12f",
+        "filename": "platform/ext/target/nordic_nrf/nrf9160/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-05T13:10:58Z",
+      "side": 1,
+      "message": "please remove armclang and iar specific lines",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 89
+      },
+      "revId": "e661655eb87f98b4a73572eadb5270742e253a36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
