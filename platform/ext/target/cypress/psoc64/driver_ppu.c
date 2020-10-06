@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019, Cypress Semiconductor Corporation. All rights reserved.
+ * Copyright (c) 2019-2020, Cypress Semiconductor Corporation. All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -222,7 +222,7 @@ cy_en_prot_status_t PPU_Configure(const PPU_Resources *ppu_dev)
 #endif
 
     default:
-        printf("Unexpected peripheral type %d\n", ppu_dev->ppu_type);
+        printf("Unexpected peripheral type %d\r\n", ppu_dev->ppu_type);
         return CY_PROT_BAD_PARAM;
     }
 

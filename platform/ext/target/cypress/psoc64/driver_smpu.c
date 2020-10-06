@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019, Cypress Semiconductor Corporation. All rights reserved.
+ * Copyright (c) 2019-2020, Cypress Semiconductor Corporation. All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -78,16 +78,16 @@ static const char * smpu_name(const SMPU_Resources *smpu_dev)
 
 void SMPU_Print_Config(const SMPU_Resources *smpu_dev)
 {
-    printf("%s - address = %p, size = %#"PRIx32" bytes, %s subregions enabled\n",
+    printf("%s - address = %p, size = %#"PRIx32" bytes, %s subregions enabled\r\n",
            smpu_name(smpu_dev),
            smpu_dev->slave_config.address,
            (uint32_t)REGIONSIZE_TO_BYTES(smpu_dev->slave_config.regionSize),
            smpu_dev->slave_config.subregions == ALL_ENABLED ? "all" : "some");
     if (smpu_dev->slave_config.subregions != ALL_ENABLED) {
-        printf("\tsubregion size = %#"PRIx32" bytes\n",
+        printf("\tsubregion size = %#"PRIx32" bytes\r\n",
             (uint32_t)REGIONSIZE_TO_BYTES(smpu_dev->slave_config.regionSize)/8);
         for (int i=0; i<8; i++) {
-            printf("\tsubregion %d %s\n",
+            printf("\tsubregion %d %s\r\n",
                    i,
                    smpu_dev->slave_config.subregions & (1<<i) ? "disabled" : "enabled");
         }
