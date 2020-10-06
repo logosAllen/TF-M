@@ -16,7 +16,6 @@
  */
 
 #include <assert.h>
-#include <stdio.h> /* for debugging printfs */
 #include <inttypes.h>
 
 #include "cy_prot.h"
@@ -30,6 +29,7 @@
 #include "RTE_Device.h"
 #include "target_cfg.h"
 #include "tfm_plat_defs.h"
+#include "log/tfm_log.h"
 #include "region.h"
 
 
@@ -109,7 +109,7 @@ void platform_init(void)
 #ifdef TFM_ENABLE_IRQ_TEST
     rc = Cy_SysInt_Init(&CY_TCPWM_NVIC_CFG_S, TFM_TIMER0_IRQ_Handler);
     if (rc != CY_SYSINT_SUCCESS) {
-        printf("WARNING: Fail to initialize timer interrupt (IRQ TEST might fail)!\r\n");
+        LOG_MSG("WARNING: Fail to initialize timer interrupt (IRQ TEST might fail)!\r\n");
     }
 #endif /* TFM_ENABLE_IRQ_TEST */
 
@@ -247,12 +247,12 @@ void smpu_init_cfg(void)
 
 void smpu_print_config(void)
 {
-    printf("\nSMPU config:\r\n");
-    printf("memory_regions.non_secure_code_start = %#"PRIx32"\r\n",
+    LOG_MSG("\nSMPU config:\r\n");
+    LOG_MSG("memory_regions.non_secure_code_start = 0x%X\r\n",
            memory_regions.non_secure_code_start);
-    printf("memory_regions.non_secure_partition_base = %#"PRIx32"\r\n",
+    LOG_MSG("memory_regions.non_secure_partition_base = 0x%X\r\n",
            memory_regions.non_secure_partition_base);
-    printf("memory_regions.non_secure_partition_limit = %#"PRIx32"\r\n",
+    LOG_MSG("memory_regions.non_secure_partition_limit = 0x%X\r\n",
            memory_regions.non_secure_partition_limit);
 
     size_t n = sizeof(smpu_init_table)/sizeof(smpu_init_table[0]);

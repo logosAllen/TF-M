@@ -14,7 +14,6 @@
  * limitations under the License.
  */
 #include <inttypes.h>
-#include <stdio.h>
 
 #include "driver_smpu.h"
 #include "pc_config.h"
@@ -78,16 +77,16 @@ static const char * smpu_name(const SMPU_Resources *smpu_dev)
 
 void SMPU_Print_Config(const SMPU_Resources *smpu_dev)
 {
-    printf("%s - address = %p, size = %#"PRIx32" bytes, %s subregions enabled\r\n",
+    LOG_MSG("%s - address = %p, size = 0x%X bytes, %s subregions enabled\r\n",
            smpu_name(smpu_dev),
            smpu_dev->slave_config.address,
            (uint32_t)REGIONSIZE_TO_BYTES(smpu_dev->slave_config.regionSize),
            smpu_dev->slave_config.subregions == ALL_ENABLED ? "all" : "some");
     if (smpu_dev->slave_config.subregions != ALL_ENABLED) {
-        printf("\tsubregion size = %#"PRIx32" bytes\r\n",
+        LOG_MSG("\tsubregion size = 0x%X bytes\r\n",
             (uint32_t)REGIONSIZE_TO_BYTES(smpu_dev->slave_config.regionSize)/8);
         for (int i=0; i<8; i++) {
-            printf("\tsubregion %d %s\r\n",
+            LOG_MSG("\tsubregion %d %s\r\n",
                    i,
                    smpu_dev->slave_config.subregions & (1<<i) ? "disabled" : "enabled");
         }
