@@ -154,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "a01ef5d2_a6fbd040",
+        "filename": "platform/ext/target/nordic_nrf/nrf5340/config.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2020-10-06T10:11:18Z",
+      "side": 1,
+      "message": "Thanks. I will declare these as CACHE variables in the next revision",
+      "parentUuid": "da0e59be_f287b21f",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 4
+      },
+      "revId": "e661655eb87f98b4a73572eadb5270742e253a36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dd1579dd_e863adba",
         "filename": "platform/ext/target/nordic_nrf/nrf5340/config.cmake",
         "patchSetId": 7
