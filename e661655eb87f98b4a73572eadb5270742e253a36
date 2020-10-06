@@ -154,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "ce72d031_72b59950",
+        "filename": "platform/ext/target/nordic_nrf/nrf5340/config.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2020-10-06T09:22:53Z",
+      "side": 1,
+      "message": "We have it working locally, but it needs a slight change here, and we also need to get our port upstreamed to psa-arch-tests.",
+      "parentUuid": "dd1579dd_e863adba",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 9,
+        "endChar": 28
+      },
+      "revId": "e661655eb87f98b4a73572eadb5270742e253a36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "077daf07_093cb12f",
         "filename": "platform/ext/target/nordic_nrf/nrf9160/CMakeLists.txt",
         "patchSetId": 7
