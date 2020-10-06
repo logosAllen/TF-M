@@ -165,3 +165,11 @@ if(BL2)
             Native_Driver
     )
 endif()
+
+#================================= BL2 ========================================#
+
+target_compile_definitions(bl2
+    PUBLIC
+        $<$<C_COMPILER_ID:GNU>:__STARTUP_CLEAR_BSS_MULTIPLE>
+        $<$<C_COMPILER_ID:GNU>:__STARTUP_COPY_MULTIPLE>
+)
