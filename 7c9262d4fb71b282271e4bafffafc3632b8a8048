@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "465d4f16_f956d48d",
+        "filename": "platform/ext/target/cypress/psoc64/spm_hal.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-10-07T22:15:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7a0abbe7_4e60eb3e",
+      "range": {
+        "startLine": 426,
+        "startChar": 0,
+        "endLine": 426,
+        "endChar": 33
+      },
+      "revId": "7c9262d4fb71b282271e4bafffafc3632b8a8048",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5936627f_6d31480b",
         "filename": "platform/ext/target/cypress/psoc64/spm_hal.c",
         "patchSetId": 3
