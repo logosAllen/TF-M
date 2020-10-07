@@ -46,6 +46,30 @@
       "revId": "efebc7ce23d681683585b3cb9a30e5716c4d72d9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40598121_3b867fec",
+        "filename": "platform/ext/target/nordic_nrf/common/core/CMakeLists.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2020-10-07T10:28:27Z",
+      "side": 1,
+      "message": "I sort of agree, I do not believe we should expect any other supported architecture besides Cortex-M33(F) in the foreseeable future.",
+      "parentUuid": "e32cfbfb_e42a65f5",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 25
+      },
+      "revId": "efebc7ce23d681683585b3cb9a30e5716c4d72d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
