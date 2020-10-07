@@ -1,0 +1,354 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a1d295d_673855ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-07T14:24:37Z",
+      "side": 1,
+      "message": "doubled",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 50
+      },
+      "revId": "10547da400efcd74af618374fa459ce9937af987",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dddc45c_ca8dd88d",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-07T14:24:37Z",
+      "side": 1,
+      "message": "might remove because it is added twice at line 47. ask Raef",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 88
+      },
+      "revId": "10547da400efcd74af618374fa459ce9937af987",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a0c6543_10441a8e",
+        "filename": "platform/ext/target/musca_b1/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-07T14:24:37Z",
+      "side": 1,
+      "message": "could not this be removed?",
+      "range": {
+        "startLine": 89,
+        "startChar": 45,
+        "endLine": 89,
+        "endChar": 73
+      },
+      "revId": "10547da400efcd74af618374fa459ce9937af987",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "995b90f7_1186ae4d",
+        "filename": "platform/ext/target/musca_b1/Native_Driver/mhu_v2_x.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-07T14:24:37Z",
+      "side": 1,
+      "message": "General:\n- please check pointers:   type* variable   -\u003e  type *variable",
+      "revId": "10547da400efcd74af618374fa459ce9937af987",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39dc70b3_3abd8b17",
+        "filename": "platform/ext/target/musca_b1/Native_Driver/mhu_v2_x.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-07T14:24:37Z",
+      "side": 1,
+      "message": "if(dev-\u003eframe \u003d\u003d MHU_V2_X_SENDER_FRAME) {\n        return (SEND_FRAME(p_mhu))-\u003emhu_cfg;\n    } else {\n        return (RECV_FRAME(p_mhu))-\u003emhu_cfg;\n    }",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 44
+      },
+      "revId": "10547da400efcd74af618374fa459ce9937af987",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2f597eb_11fd3c7a",
+        "filename": "platform/ext/target/musca_b1/Native_Driver/mhu_v2_x.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-07T14:24:37Z",
+      "side": 1,
+      "message": "} else {",
+      "range": {
+        "startLine": 218,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 10
+      },
+      "revId": "10547da400efcd74af618374fa459ce9937af987",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a0f5512_ca6df118",
+        "filename": "platform/ext/target/musca_b1/Native_Driver/mhu_v2_x.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-07T14:24:37Z",
+      "side": 1,
+      "message": "General:\n- please check pointers:   type* variable   -\u003e  type *variable\n- if `struct mhu_v2_x_dev_t* dev` is just input then should not it be `const struct mhu_v2_x_dev_t *dev`",
+      "revId": "10547da400efcd74af618374fa459ce9937af987",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59821ab1_566d7569",
+        "filename": "platform/ext/target/musca_b1/Native_Driver/mhu_v2_x.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-07T14:24:37Z",
+      "side": 1,
+      "message": "it seems strange",
+      "range": {
+        "startLine": 65,
+        "startChar": 40,
+        "endLine": 65,
+        "endChar": 44
+      },
+      "revId": "10547da400efcd74af618374fa459ce9937af987",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e59f16d2_d377166f",
+        "filename": "platform/ext/target/musca_b1/config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-07T14:24:37Z",
+      "side": 1,
+      "message": "could not be removed?",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 28
+      },
+      "revId": "10547da400efcd74af618374fa459ce9937af987",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87338a66_47a28299",
+        "filename": "platform/ext/target/musca_b1/config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-07T14:24:37Z",
+      "side": 1,
+      "message": "some variables are pushed to CACHE other are not. Why?",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 31
+      },
+      "revId": "10547da400efcd74af618374fa459ce9937af987",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e372710_d01be751",
+        "filename": "platform/ext/target/musca_b1/config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-07T14:24:37Z",
+      "side": 1,
+      "message": "same is set in line 33 but with different value",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 47
+      },
+      "revId": "10547da400efcd74af618374fa459ce9937af987",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0d2b79e_35c398ad",
+        "filename": "platform/ext/target/musca_b1/mailbox/platform_multicore.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-07T14:24:37Z",
+      "side": 1,
+      "message": "void *addr. same in line 63",
+      "range": {
+        "startLine": 59,
+        "startChar": 37,
+        "endLine": 59,
+        "endChar": 47
+      },
+      "revId": "10547da400efcd74af618374fa459ce9937af987",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7acb442a_0eabedf7",
+        "filename": "platform/ext/target/musca_b1/mailbox/platform_multicore.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-07T14:24:37Z",
+      "side": 1,
+      "message": "void *",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 5
+      },
+      "revId": "10547da400efcd74af618374fa459ce9937af987",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a079434e_f3c21e61",
+        "filename": "platform/ext/target/musca_b1/mailbox/platform_multicore.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-07T14:24:37Z",
+      "side": 1,
+      "message": "insert an empty line",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 0
+      },
+      "revId": "10547da400efcd74af618374fa459ce9937af987",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bebe66e0_31ac8b16",
+        "filename": "platform/ext/target/musca_b1/mailbox/platform_ns_mailbox.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-07T14:24:37Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 49,
+        "startChar": 11,
+        "endLine": 49,
+        "endChar": 12
+      },
+      "revId": "10547da400efcd74af618374fa459ce9937af987",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93741e0b_fff9dcbe",
+        "filename": "platform/ext/target/musca_b1/partition/flash_layout.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-07T14:24:37Z",
+      "side": 1,
+      "message": "Reviewed at this point",
+      "revId": "10547da400efcd74af618374fa459ce9937af987",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
