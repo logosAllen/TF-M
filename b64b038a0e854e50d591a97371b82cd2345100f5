@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "207f013e_ff381759",
+        "filename": "platform/ext/target/cypress/psoc64/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-10-07T22:43:48Z",
+      "side": 1,
+      "message": "Please add ./Native_Driver/generated_source/cycfg_qspi_memslot.c too",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 56
+      },
+      "revId": "b64b038a0e854e50d591a97371b82cd2345100f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
