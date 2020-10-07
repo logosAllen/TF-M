@@ -70,6 +70,30 @@
       "revId": "efebc7ce23d681683585b3cb9a30e5716c4d72d9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "613ddb80_0709c6a7",
+        "filename": "platform/ext/target/nordic_nrf/common/core/CMakeLists.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-07T11:51:14Z",
+      "side": 1,
+      "message": "Ack, it\u0027s okay to leave as-is if there are no other platforms expected.",
+      "parentUuid": "40598121_3b867fec",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 25
+      },
+      "revId": "efebc7ce23d681683585b3cb9a30e5716c4d72d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
