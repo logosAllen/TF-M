@@ -137,6 +137,7 @@ Reset_Handler:
  *  data to implement than the latter.
  *  Macro __STARTUP_COPY_MULTIPLE is used to choose between two schemes.  */
 
+#define __STARTUP_COPY_MULTIPLE
 #ifdef __STARTUP_COPY_MULTIPLE
 /*  Multiple sections scheme.
  *
@@ -206,6 +207,7 @@ Reset_Handler:
  *  Define macro __STARTUP_CLEAR_BSS_MULTIPLE to choose the former.
  *  Otherwise define macro __STARTUP_CLEAR_BSS to choose the later.
  */
+#define __STARTUP_CLEAR_BSS_MULTIPLE
 #ifdef __STARTUP_CLEAR_BSS_MULTIPLE
 /*  Multiple sections scheme.
  *
