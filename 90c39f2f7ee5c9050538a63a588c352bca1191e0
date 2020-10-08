@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "a46fe0d4_6fa60b7a",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf9160/target_cfg.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-08T14:42:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6549b0c1_15590b0e",
+      "range": {
+        "startLine": 147,
+        "startChar": 5,
+        "endLine": 147,
+        "endChar": 21
+      },
+      "revId": "90c39f2f7ee5c9050538a63a588c352bca1191e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f2c2cd2_1fb434ba",
         "filename": "platform/ext/target/nordic_nrf/common/nrf9160/target_cfg.c",
         "patchSetId": 13
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "Good question. So, even if SAU is not present, the Architecture implementation still requires set the ALLNS bit to avoid TrustZone-M triggering violations. So the setting needs to be here.",
       "parentUuid": "5f2c2cd2_1fb434ba",
+      "range": {
+        "startLine": 150,
+        "startChar": 42,
+        "endLine": 150,
+        "endChar": 67
+      },
+      "revId": "90c39f2f7ee5c9050538a63a588c352bca1191e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47f5120c_53ffe82f",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf9160/target_cfg.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-08T14:42:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d82988ee_78f8e777",
       "range": {
         "startLine": 150,
         "startChar": 42,
