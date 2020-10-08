@@ -46,6 +46,52 @@
       "revId": "90c39f2f7ee5c9050538a63a588c352bca1191e0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d08f2ec_844cc626",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf9160/target_cfg.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-08T13:36:07Z",
+      "side": 1,
+      "message": "Migth rename to sau_cfg() to make more clear that there is no static IDAU in the system. \n\nOR just move these lines (if necessary at all) to tfm_spm_hal_init_isolation_hw()",
+      "range": {
+        "startLine": 147,
+        "startChar": 5,
+        "endLine": 147,
+        "endChar": 21
+      },
+      "revId": "90c39f2f7ee5c9050538a63a588c352bca1191e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f2c2cd2_1fb434ba",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf9160/target_cfg.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-08T13:36:07Z",
+      "side": 1,
+      "message": "If this is true then config in line 152-153 is still necessary?",
+      "range": {
+        "startLine": 150,
+        "startChar": 42,
+        "endLine": 150,
+        "endChar": 67
+      },
+      "revId": "90c39f2f7ee5c9050538a63a588c352bca1191e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
