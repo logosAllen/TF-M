@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c02876d_132743ad",
+        "filename": "platform/ext/target/musca_b1/Device/Source/armclang/musca_bl0.sct",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-08T14:43:41Z",
+      "side": 1,
+      "message": "please remove",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 52
+      },
+      "revId": "039c406025f2ff4284c66788470af438fe748f35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6473c756_fad232ad",
+        "filename": "platform/ext/target/musca_b1/Device/Source/gcc/musca_bl0.ld",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-08T14:43:41Z",
+      "side": 1,
+      "message": "please remove",
+      "range": {
+        "startLine": 123,
+        "startChar": 3,
+        "endLine": 139,
+        "endChar": 110
+      },
+      "revId": "039c406025f2ff4284c66788470af438fe748f35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "572c5675_14d663b1",
+        "filename": "platform/ext/target/musca_b1/bl0/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-08T14:43:41Z",
+      "side": 1,
+      "message": "What is about IAR? left out intentionally?",
+      "range": {
+        "startLine": 22,
+        "startChar": 26,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "039c406025f2ff4284c66788470af438fe748f35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a5c4b33_30667ab6",
+        "filename": "platform/ext/target/musca_b1/bl0/bl0_main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-08T14:43:41Z",
+      "side": 1,
+      "message": "What it is stands for?",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 10
+      },
+      "revId": "039c406025f2ff4284c66788470af438fe748f35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f4e21aa_84a39d8c",
+        "filename": "platform/ext/target/musca_b1/bl0/bl0_main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-08T14:43:41Z",
+      "side": 1,
+      "message": "..... {\n    ;\n}",
+      "range": {
+        "startLine": 81,
+        "startChar": 55,
+        "endLine": 81,
+        "endChar": 56
+      },
+      "revId": "039c406025f2ff4284c66788470af438fe748f35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9809549_e5ed46e3",
+        "filename": "platform/ext/target/musca_b1/bl0/bl0_main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-08T14:43:41Z",
+      "side": 1,
+      "message": "Please add a comment that what address is received here",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 68
+      },
+      "revId": "039c406025f2ff4284c66788470af438fe748f35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8003f3df_935ad801",
+        "filename": "platform/ext/target/musca_b1/bl0/bl0_main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-08T14:43:41Z",
+      "side": 1,
+      "message": "How the address of Reset_Handler loaded here?",
+      "range": {
+        "startLine": 92,
+        "startChar": 24,
+        "endLine": 92,
+        "endChar": 26
+      },
+      "revId": "039c406025f2ff4284c66788470af438fe748f35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
