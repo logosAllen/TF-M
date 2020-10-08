@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21a77468_dc89e3fd",
+        "filename": "platform/ext/target/nordic_nrf/common/core/CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-08T09:45:44Z",
+      "side": 1,
+      "message": "As we\u0027ve now merged the changes to the rtx lib, this should be updated to:\n```\n    target_link_libraries(CMSIS_5_tfm_ns\n        INTERFACE\n            CMSIS_5_RTX_V8MMN\n    )\n```",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 5
+      },
+      "revId": "90c39f2f7ee5c9050538a63a588c352bca1191e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
