@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3307aa2f_99e401ec",
+        "filename": "platform/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-10-09T01:28:44Z",
+      "side": 1,
+      "message": "Before calling `main()`, the platform source should initialise all system clocks, perform runtime initialization and other steps such as setting the vector table. The following settings can be optional as TF-M architecture code would check and initialise them:\n\n- The Security Extension setting.\n- The Floating-point Extension setting.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 60
+      },
+      "revId": "861f9c959621fdc51d8f11b818fd8986d344fa19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
