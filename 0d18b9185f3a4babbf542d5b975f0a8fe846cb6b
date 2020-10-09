@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c6f79ed_3cc82b9d",
+        "filename": "platform/ext/target/cypress/psoc64/driver_smpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-09T04:02:29Z",
+      "side": 1,
+      "message": "IMOO, it looks SMPU_DYNAMIC_BASE alone is enough to indicate the dynamic configuration requirement.",
+      "range": {
+        "startLine": 79,
+        "startChar": 43,
+        "endLine": 79,
+        "endChar": 60
+      },
+      "revId": "0d18b9185f3a4babbf542d5b975f0a8fe846cb6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1929cd21_48baf7dc",
+        "filename": "platform/ext/target/cypress/psoc64/driver_smpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-09T04:02:29Z",
+      "side": 1,
+      "message": "Can the Min size be directly set to MIN_REGIONSIZE?",
+      "range": {
+        "startLine": 96,
+        "startChar": 41,
+        "endLine": 96,
+        "endChar": 42
+      },
+      "revId": "0d18b9185f3a4babbf542d5b975f0a8fe846cb6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20237a23_ee649445",
+        "filename": "platform/ext/target/cypress/psoc64/driver_smpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-09T04:02:29Z",
+      "side": 1,
+      "message": "May I know the purpose of high_rs? Is it for the case in which the target region only occupies a single sub-region?",
+      "range": {
+        "startLine": 162,
+        "startChar": 54,
+        "endLine": 162,
+        "endChar": 75
+      },
+      "revId": "0d18b9185f3a4babbf542d5b975f0a8fe846cb6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99489197_499297cc",
+        "filename": "platform/ext/target/cypress/psoc64/driver_smpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-09T04:02:29Z",
+      "side": 1,
+      "message": "Unaligned indentation",
+      "range": {
+        "startLine": 237,
+        "startChar": 7,
+        "endLine": 237,
+        "endChar": 8
+      },
+      "revId": "0d18b9185f3a4babbf542d5b975f0a8fe846cb6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00269e94_afcf3d1a",
+        "filename": "platform/ext/target/cypress/psoc64/driver_smpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-09T04:02:29Z",
+      "side": 1,
+      "message": "Can we assign a Macro PROT_SMPU_SMPU_ITS to indicate the SMPU used by ITS, instead of the SMPU structure with a hardcode number itself?",
+      "range": {
+        "startLine": 254,
+        "startChar": 16,
+        "endLine": 254,
+        "endChar": 38
+      },
+      "revId": "0d18b9185f3a4babbf542d5b975f0a8fe846cb6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb40269c_cf37931b",
+        "filename": "platform/ext/target/cypress/psoc64/driver_smpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-09T04:02:29Z",
+      "side": 1,
+      "message": "Is it really necessary to run the whole process again just for message dump?\nIs there another way to retrieve the size information? For example, can we read the configured SMPU structure or similar data structure?",
+      "range": {
+        "startLine": 298,
+        "startChar": 14,
+        "endLine": 298,
+        "endChar": 33
+      },
+      "revId": "0d18b9185f3a4babbf542d5b975f0a8fe846cb6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
