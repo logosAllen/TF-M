@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e80f39b_04979ada",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-09T02:45:03Z",
+      "side": 1,
+      "message": "Is this a specific requirement on PSoC 64?\nGenerally speaking, images can also be written by an OTA secure service in PSA RoT.\n\nBTW, I guess it could be \"secure\" image instead of \"SPM\" image.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 54
+      },
+      "revId": "a5e86f3f657f02ebb0706608174ba3992b4c4b5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
