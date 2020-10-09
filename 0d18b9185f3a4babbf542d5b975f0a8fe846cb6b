@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4436dc8a_8e4a6792",
+        "filename": "platform/ext/target/cypress/psoc64/driver_smpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-10-09T20:54:18Z",
+      "side": 1,
+      "message": "Yes, I could just use the address. It felt a little safer to check three flags rather than just one.",
+      "parentUuid": "3c6f79ed_3cc82b9d",
+      "range": {
+        "startLine": 79,
+        "startChar": 43,
+        "endLine": 79,
+        "endChar": 60
+      },
+      "revId": "0d18b9185f3a4babbf542d5b975f0a8fe846cb6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1929cd21_48baf7dc",
         "filename": "platform/ext/target/cypress/psoc64/driver_smpu.c",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2020-10-09T04:02:29Z",
       "side": 1,
       "message": "Can the Min size be directly set to MIN_REGIONSIZE?",
+      "range": {
+        "startLine": 96,
+        "startChar": 41,
+        "endLine": 96,
+        "endChar": 42
+      },
+      "revId": "0d18b9185f3a4babbf542d5b975f0a8fe846cb6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f35422a_95c97abc",
+        "filename": "platform/ext/target/cypress/psoc64/driver_smpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-10-09T20:54:18Z",
+      "side": 1,
+      "message": "I guess this is asking about low_rs at line 161?\n\nIf so, the, yes, we could start at MIN_REGIONSIZE and work up. Given that the sizes are currently 16KB, 1KB, and 20KB, though, the current implementation skips the first 8, 12, and 13 times through the loop that would be needed if we did so (this implementation loops a maximum of 8 times). That feels worthwhile to me.",
+      "parentUuid": "1929cd21_48baf7dc",
       "range": {
         "startLine": 96,
         "startChar": 41,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8ec2b0a2_40130d63",
+        "filename": "platform/ext/target/cypress/psoc64/driver_smpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-10-09T20:54:18Z",
+      "side": 1,
+      "message": "Right. The idea is that low_rs and high_rs are the two extremes we need to check. The smallest region size that might work is equal to the size, and the largest would have size in a single subregion. Then the loop at line 171 checks all the valid region sizes between these two.",
+      "parentUuid": "20237a23_ee649445",
+      "range": {
+        "startLine": 162,
+        "startChar": 54,
+        "endLine": 162,
+        "endChar": 75
+      },
+      "revId": "0d18b9185f3a4babbf542d5b975f0a8fe846cb6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "99489197_499297cc",
         "filename": "platform/ext/target/cypress/psoc64/driver_smpu.c",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "0d18b9185f3a4babbf542d5b975f0a8fe846cb6b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96019b17_6c22109e",
+        "filename": "platform/ext/target/cypress/psoc64/driver_smpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-10-09T20:54:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "99489197_499297cc",
+      "range": {
+        "startLine": 237,
+        "startChar": 7,
+        "endLine": 237,
+        "endChar": 8
+      },
+      "revId": "0d18b9185f3a4babbf542d5b975f0a8fe846cb6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "97e81849_8b03b373",
+        "filename": "platform/ext/target/cypress/psoc64/driver_smpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-10-09T20:54:18Z",
+      "side": 1,
+      "message": "Good idea. Much cleaner to have all the configuration in one place. Thanks.",
+      "parentUuid": "00269e94_afcf3d1a",
+      "range": {
+        "startLine": 254,
+        "startChar": 16,
+        "endLine": 254,
+        "endChar": 38
+      },
+      "revId": "0d18b9185f3a4babbf542d5b975f0a8fe846cb6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eb40269c_cf37931b",
         "filename": "platform/ext/target/cypress/psoc64/driver_smpu.c",
         "patchSetId": 3
@@ -128,6 +248,30 @@
       "writtenOn": "2020-10-09T04:02:29Z",
       "side": 1,
       "message": "Is it really necessary to run the whole process again just for message dump?\nIs there another way to retrieve the size information? For example, can we read the configured SMPU structure or similar data structure?",
+      "range": {
+        "startLine": 298,
+        "startChar": 14,
+        "endLine": 298,
+        "endChar": 33
+      },
+      "revId": "0d18b9185f3a4babbf542d5b975f0a8fe846cb6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a98db30b_2d17de8e",
+        "filename": "platform/ext/target/cypress/psoc64/driver_smpu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-10-09T20:54:18Z",
+      "side": 1,
+      "message": "Hmmm. There\u0027s some history here :-) Originally, we dumped this information while we programmed the SMPU, but at some point that started happening before the UART was configured, so we added this function. Adding the dynamic stuff of course makes this significantly more expensive now. Before I fixed the startup error handling, it was also easier to debug the dynamic code during this pass than during the actual configuration, but that\u0027s no longer true.\n\nAs an aside, this printout has proven to be very useful for debugging hard faults triggered by the SMPU.\n\nSo overall, I think you\u0027re probably right that this should be changed. I\u0027m going to update this patch to address the other comments and look into the best way to rework this. Depending on the result, I may make that a separate patch, if that\u0027s ok with you.",
+      "parentUuid": "eb40269c_cf37931b",
       "range": {
         "startLine": 298,
         "startChar": 14,
