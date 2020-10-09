@@ -567,6 +567,30 @@
     },
     {
       "key": {
+        "uuid": "9bb557ae_ec5ccfa2",
+        "filename": "platform/ext/target/musca_b1/config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2020-10-09T11:49:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc74fd9f_858bbb64",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 47
+      },
+      "revId": "10547da400efcd74af618374fa459ce9937af987",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0d2b79e_35c398ad",
         "filename": "platform/ext/target/musca_b1/mailbox/platform_multicore.c",
         "patchSetId": 6
