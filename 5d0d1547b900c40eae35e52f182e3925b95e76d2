@@ -16,6 +16,24 @@
       "revId": "5d0d1547b900c40eae35e52f182e3925b95e76d2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35756852_70accf56",
+        "filename": "docs/getting_started/tfm_sw_requirement.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-09T10:41:06Z",
+      "side": 1,
+      "message": "I think that might be too large a change to be made here - this is about aligning the documentation to current behavior, and I\u0027d rather it be merged sooner rather than later as there have been several inquiries about the incorrect documentation",
+      "parentUuid": "1b015334_c664110d",
+      "revId": "5d0d1547b900c40eae35e52f182e3925b95e76d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
