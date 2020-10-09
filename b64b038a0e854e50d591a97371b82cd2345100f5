@@ -22,6 +22,29 @@
       "revId": "b64b038a0e854e50d591a97371b82cd2345100f5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b10e3d4_bbd53350",
+        "filename": "platform/ext/target/cypress/psoc64/spm_hal.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-09T08:04:08Z",
+      "side": 1,
+      "message": "I guess the indentation is unnecessary.",
+      "range": {
+        "startLine": 427,
+        "startChar": 4,
+        "endLine": 427,
+        "endChar": 8
+      },
+      "revId": "b64b038a0e854e50d591a97371b82cd2345100f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
