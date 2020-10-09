@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8c3ae77f_549673ae",
+        "filename": "platform/ext/target/musca_b1/Device/Source/armclang/musca_bl0.sct",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2020-10-09T11:48:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c02876d_132743ad",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 52
+      },
+      "revId": "039c406025f2ff4284c66788470af438fe748f35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6473c756_fad232ad",
         "filename": "platform/ext/target/musca_b1/Device/Source/gcc/musca_bl0.ld",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "039c406025f2ff4284c66788470af438fe748f35",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f35fe8e6_003c20a6",
+        "filename": "platform/ext/target/musca_b1/Device/Source/gcc/musca_bl0.ld",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2020-10-09T11:48:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6473c756_fad232ad",
+      "range": {
+        "startLine": 123,
+        "startChar": 3,
+        "endLine": 139,
+        "endChar": 110
+      },
+      "revId": "039c406025f2ff4284c66788470af438fe748f35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -165,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "b51cd870_20d9f29d",
+        "filename": "platform/ext/target/musca_b1/bl0/bl0_main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2020-10-09T11:48:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f4e21aa_84a39d8c",
+      "range": {
+        "startLine": 81,
+        "startChar": 55,
+        "endLine": 81,
+        "endChar": 56
+      },
+      "revId": "039c406025f2ff4284c66788470af438fe748f35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9809549_e5ed46e3",
         "filename": "platform/ext/target/musca_b1/bl0/bl0_main.c",
         "patchSetId": 5
@@ -185,6 +257,30 @@
       "revId": "039c406025f2ff4284c66788470af438fe748f35",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "846b89a1_08eeef8f",
+        "filename": "platform/ext/target/musca_b1/bl0/bl0_main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2020-10-09T11:48:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9809549_e5ed46e3",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 68
+      },
+      "revId": "039c406025f2ff4284c66788470af438fe748f35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
