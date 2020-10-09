@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b015334_c664110d",
+        "filename": "docs/getting_started/tfm_sw_requirement.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-10-09T10:33:01Z",
+      "side": 1,
+      "message": "Why don\u0027t we simply require cmake X (a single version) for everything? It decreases testing efforts a lot, and it is quite easy to get cmake for any host os. There are portable versions so using these no admin access right is needed. There is even a pip package.\n\nSo is there real need for supporting a wide range of cmake versions?",
+      "revId": "5d0d1547b900c40eae35e52f182e3925b95e76d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
