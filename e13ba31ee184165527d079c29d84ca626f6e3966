@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bab7d6e_0b30906d",
+        "filename": "platform/ext/target/musca_b1/secure_enclave/readme.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-09T20:39:06Z",
+      "side": 1,
+      "message": "just an idea, binaries are also in the bin folder, so it can be shortened:\n\n\u003cSE build dir\u003e\\bin\\bl2.bin",
+      "range": {
+        "startLine": 81,
+        "startChar": 32,
+        "endLine": 81,
+        "endChar": 71
+      },
+      "revId": "e13ba31ee184165527d079c29d84ca626f6e3966",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
