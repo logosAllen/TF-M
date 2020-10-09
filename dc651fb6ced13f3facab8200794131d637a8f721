@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "4c1b255f_6a2358fa",
+        "filename": "docs/getting_started/tfm_build_instruction.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-10-09T09:55:32Z",
+      "side": 1,
+      "message": "Underling is missing an `\u003d` sign.",
+      "range": {
+        "startLine": 480,
+        "startChar": 0,
+        "endLine": 480,
+        "endChar": 63
+      },
+      "revId": "dc651fb6ced13f3facab8200794131d637a8f721",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2413c80d_6d246b1c",
         "filename": "docs/getting_started/tfm_sw_requirement.rst",
         "patchSetId": 4
