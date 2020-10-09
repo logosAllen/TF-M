@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "0121ea69_83b41f0a",
+        "filename": "platform/ext/target/musca_b1/bl0/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-09T20:17:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7bff7649_f8d1f4ac",
+      "range": {
+        "startLine": 22,
+        "startChar": 26,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "039c406025f2ff4284c66788470af438fe748f35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a5c4b33_30667ab6",
         "filename": "platform/ext/target/musca_b1/bl0/bl0_main.c",
         "patchSetId": 5
@@ -178,6 +202,30 @@
       "side": 1,
       "message": "This prefix comes from Musca-B1 TRM, and refers to the CryptoIsland-300 subsystem.",
       "parentUuid": "2a5c4b33_30667ab6",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 10
+      },
+      "revId": "039c406025f2ff4284c66788470af438fe748f35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8fff7a7_9058b79f",
+        "filename": "platform/ext/target/musca_b1/bl0/bl0_main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-09T20:17:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "97263563_1261ecc8",
       "range": {
         "startLine": 41,
         "startChar": 8,
