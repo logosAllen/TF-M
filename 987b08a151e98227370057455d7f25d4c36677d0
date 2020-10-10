@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c01d263c_02d5beac",
+        "filename": "platform/ext/target/cypress/psoc64/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-10T10:09:46Z",
+      "side": 1,
+      "message": "Is it necessary to update the address and size together in this line?\nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/platform/ext/target/cypress/psoc64/cypress_psoc64_spec.rst#n316",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 46
+      },
+      "revId": "987b08a151e98227370057455d7f25d4c36677d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
