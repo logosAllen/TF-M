@@ -44,7 +44,7 @@ or all of the functions, by returning the values expected by the test cases,
 without actually executing the action expected by the test. A platform can also
 set the corresponding control flag to ``OFF`` to skip a test case. For example,
 A platform can skip peripheral access test case by setting
-``TFM_ENABLE_PERIPH_ACCESS_TEST`` to ``OFF`` in its cmake configuration file.
+``TFM_PERIPH_ACCESS_TEST`` to ``OFF`` in its cmake configuration file.
 
 ******************
 IRQ handling tests
@@ -92,7 +92,7 @@ non-secure memory location.
 For scenario 5 a Non-secure timer is set up and ``TFM_SP_CORE_TEST_2`` waits for
 it to be triggered
 
-A platform can skip IRQ handling test by setting ``TFM_ENABLE_IRQ_TEST`` to
+A platform can skip IRQ handling test by setting ``TFM_IRQ_TEST`` to
 ``OFF`` in its cmake configuration file.
 
 The irq test services also demonstrate how to use the ``IRQ_TEST_TOOL_*``
