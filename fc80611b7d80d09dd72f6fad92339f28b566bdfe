@@ -70,6 +70,30 @@
       "revId": "fc80611b7d80d09dd72f6fad92339f28b566bdfe",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18b0143a_25b055c4",
+        "filename": "platform/ext/target/musca_b1_secure_enclave/preload_ns.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-12T13:13:38Z",
+      "side": 1,
+      "message": "Oops, I see now what the build-flow is. Yes, this is a sensible thing to do.",
+      "parentUuid": "251bf782_4e84ee55",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 6
+      },
+      "revId": "fc80611b7d80d09dd72f6fad92339f28b566bdfe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
