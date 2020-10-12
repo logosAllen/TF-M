@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "7907c1cc_6a489846",
+        "filename": "platform/ext/target/musca_b1/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2020-10-12T11:46:50Z",
+      "side": 1,
+      "message": "platform_bl2 does not depend on psa_interface, but I agree with all the other places.",
+      "parentUuid": "c8ee80f9_091aac4d",
+      "revId": "2099ffebf907c4e9400fcdbb3db25811c1aa832e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01912fdb_a81b3350",
         "filename": "toolchain_ARMCLANG.cmake",
         "patchSetId": 9
