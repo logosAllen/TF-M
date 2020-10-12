@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "32e630f7_d51bf198",
+        "filename": "platform/ext/target/musca_b1/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-12T11:53:05Z",
+      "side": 1,
+      "message": "This define, what is it conceptually controlling? If it is required by BL2 code is it something to do with the layout of code in flash or ram? The other possible place it could be defined is in the `platform_region_defs` target at the bottom of this platform/cmakelists.txt, which collects options that affect region layout.",
+      "parentUuid": "7907c1cc_6a489846",
+      "revId": "2099ffebf907c4e9400fcdbb3db25811c1aa832e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01912fdb_a81b3350",
         "filename": "toolchain_ARMCLANG.cmake",
         "patchSetId": 9
