@@ -46,6 +46,30 @@
       "revId": "fc80611b7d80d09dd72f6fad92339f28b566bdfe",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "251bf782_4e84ee55",
+        "filename": "platform/ext/target/musca_b1_secure_enclave/preload_ns.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-12T11:49:55Z",
+      "side": 1,
+      "message": "I think this is a misunderstanding of what NS is doing - the NS variable only controls building the TFM example app. The thing that is of interest in this case is the PSA api that would be used by an integrating process to call TFM functions, which is always built. In this case, it sounds like this means that the NS code would be running on the m33 (the NS mailbox queue code etc), while the secure code would be running on the M0. Currently, the PSA interface will be being built for the M0+, which is (I assume) not correct.",
+      "parentUuid": "2d06c033_40a51927",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 6
+      },
+      "revId": "fc80611b7d80d09dd72f6fad92339f28b566bdfe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
