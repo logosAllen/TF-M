@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4287bbb4_e3f8e385",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-12T10:31:26Z",
+      "side": 1,
+      "message": "IRQ test and peripheral access test were both enabled by default previously.\nBut I actually prefer to keep them both as OFF by default, as this patch does. ;)\nIt will be better to check the document and some adjustments can be necessary.",
+      "revId": "6fbeef93fac27cf0b1658eef02ec18d366285fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
