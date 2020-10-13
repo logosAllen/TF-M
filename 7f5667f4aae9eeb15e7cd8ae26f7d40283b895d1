@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9900fef3_fa4908a4",
+        "filename": "platform/ext/accelerator/cc312/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-13T12:46:10Z",
+      "side": 1,
+      "message": "It\u0027s one of those magic cmake things - BOOL takes a variable and returns true if the variables is _not_ one of \"\", NO, FALSE, OFF and a few more. In this case, this works as a check - if that variable is set to something other than OFF/ \"\" then it adds the define CRYPTO_HW_ACCELERATOR_OTP_${CRYPTO_HW_ACCELERATOR_OTP_STATE}, else it doesn\u0027t add any define",
+      "parentUuid": "f0d445a8_7e75d0e9",
+      "range": {
+        "startLine": 18,
+        "startChar": 11,
+        "endLine": 18,
+        "endChar": 50
+      },
+      "revId": "7f5667f4aae9eeb15e7cd8ae26f7d40283b895d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c07d2ff6_821a686d",
         "filename": "platform/ext/target/musca_s1/CMakeLists.txt",
         "patchSetId": 1
