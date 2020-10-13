@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f3d38d1_bcab30d9",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-13T14:43:49Z",
+      "side": 1,
+      "message": "Just a minor comment: the naming FORWARD_PROT_MSG is too general. It can be more specific if the naming can highlight the characteristic of secure enclave.",
+      "range": {
+        "startLine": 74,
+        "startChar": 24,
+        "endLine": 74,
+        "endChar": 40
+      },
+      "revId": "70f42a1b5d12790893e8c24e899e417e73ec789a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77b7afcb_48494ee0",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-13T14:43:49Z",
+      "side": 1,
+      "message": "Can FORWARD_PROT_MSG be added here instead of removing INITIAL_ATTESTATION?",
+      "revId": "70f42a1b5d12790893e8c24e899e417e73ec789a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
