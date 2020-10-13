@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "3567090d_36146130",
+        "filename": "docs/design_documents/ff_isolation.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-10-13T07:58:35Z",
+      "side": 1,
+      "message": "To mark it as an obvious \u0027X\u0027.",
+      "parentUuid": "36875901_90650687",
+      "range": {
+        "startLine": 326,
+        "startChar": 35,
+        "endLine": 326,
+        "endChar": 40
+      },
+      "revId": "bbfbb355904c86683c387cba01eeadb4f60644d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8291acd6_f7b3889a",
         "filename": "docs/design_documents/ff_isolation.rst",
         "patchSetId": 9
@@ -82,6 +106,30 @@
       "writtenOn": "2020-10-02T15:43:03Z",
       "side": 1,
       "message": "This link is currently invalid. What would be the scope of it? \n\nLink to a document?\nLink to a specifics reference on a section to of a document?\nLink to an external source?\n\nI assume it is intended to refer to this document once it is merged?",
+      "range": {
+        "startLine": 383,
+        "startChar": 1,
+        "endLine": 383,
+        "endChar": 79
+      },
+      "revId": "bbfbb355904c86683c387cba01eeadb4f60644d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcc3711b_36779d60",
+        "filename": "docs/design_documents/ff_isolation.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-10-13T07:58:35Z",
+      "side": 1,
+      "message": "Yes.\nBut as the document is no there, let\u0027s remove the reference at current and update here after target doc is merged.",
+      "parentUuid": "8291acd6_f7b3889a",
       "range": {
         "startLine": 383,
         "startChar": 1,
