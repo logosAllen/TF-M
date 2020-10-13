@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0d445a8_7e75d0e9",
+        "filename": "platform/ext/accelerator/cc312/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-13T08:26:08Z",
+      "side": 1,
+      "message": "How does this works? Is it always true? \n\nShould not be enough something like this:\n$\u003cCRYPTO_HW_ACCELERATOR_OTP_${CRYPTO_HW_ACCELERATOR_OTP_STATE}\u003e",
+      "range": {
+        "startLine": 18,
+        "startChar": 11,
+        "endLine": 18,
+        "endChar": 50
+      },
+      "revId": "7f5667f4aae9eeb15e7cd8ae26f7d40283b895d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c07d2ff6_821a686d",
+        "filename": "platform/ext/target/musca_s1/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-13T08:26:08Z",
+      "side": 1,
+      "message": "Why needed? here absolute path is needed, but the rest of the files are referenced with relative path?",
+      "range": {
+        "startLine": 134,
+        "startChar": 69,
+        "endLine": 134,
+        "endChar": 97
+      },
+      "revId": "7f5667f4aae9eeb15e7cd8ae26f7d40283b895d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
