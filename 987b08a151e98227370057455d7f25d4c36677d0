@@ -22,6 +22,30 @@
       "revId": "987b08a151e98227370057455d7f25d4c36677d0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64e14187_cdb5c3b3",
+        "filename": "platform/ext/target/cypress/psoc64/partition/flash_layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-10-13T19:43:59Z",
+      "side": 1,
+      "message": "Thanks for suggesting that - I hadn\u0027t checked whether that document also needs to change.\nIn fact that part of the document says to erase 0x1_0000 bytes at 0x101c_0000, which covers all the ITS, PS, and NV Counters (and the unused area), both before and after this change.",
+      "parentUuid": "c01d263c_02d5beac",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 46
+      },
+      "revId": "987b08a151e98227370057455d7f25d4c36677d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
