@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92eece88_24585941",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-13T09:56:27Z",
+      "side": 1,
+      "message": "Over 80 chars.",
+      "range": {
+        "startLine": 206,
+        "startChar": 79,
+        "endLine": 206,
+        "endChar": 83
+      },
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38df084f_ffd446a7",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-13T09:56:27Z",
+      "side": 1,
+      "message": "Can those two be represented by a single bit?\nSet: Privileged. Clear: Unprivileged.",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 48
+      },
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75992de6_acb3ecff",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-13T09:56:27Z",
+      "side": 1,
+      "message": "It can be unnecessary.",
+      "range": {
+        "startLine": 274,
+        "startChar": 6,
+        "endLine": 274,
+        "endChar": 11
+      },
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56ae8390_024699cd",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-13T09:56:27Z",
+      "side": 1,
+      "message": "\u0027setup\u0027 or \u0027configure\u0027 can be more precise.",
+      "range": {
+        "startLine": 285,
+        "startChar": 8,
+        "endLine": 285,
+        "endChar": 11
+      },
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00c67629_2be2323f",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-13T09:56:27Z",
+      "side": 1,
+      "message": "As I commented previously, in my very own opinion, it can be a little overkill to split the configuration so detailed. It can be difficult for every platform to clearly split configurations to map to multiple APIs.\n\nIt is definitely reasonable to split level 1/2 configuration from level 3 configuration.\nSo can I suggest to define a static configuration API to cover level 1 and level 2 isolation, and a dynamic configuration API to cover level 3 isolation?",
+      "range": {
+        "startLine": 295,
+        "startChar": 40,
+        "endLine": 296,
+        "endChar": 13
+      },
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24d1e55e_083474db",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-13T09:56:27Z",
+      "side": 1,
+      "message": "Over 80 chars",
+      "range": {
+        "startLine": 299,
+        "startChar": 77,
+        "endLine": 299,
+        "endChar": 84
+      },
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cda60e7_9aad5cb0",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-13T09:56:27Z",
+      "side": 1,
+      "message": "It can be my own problem but I feel like it is unnecessary to talk about so much which is out of scope of this API. It can be more confusing.",
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8236d65c_d890ba15",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-13T09:56:27Z",
+      "side": 1,
+      "message": "Security Attribution Unit (SAU), IMPLEMENTATION DEFINED Attribution Unit (IDAU) ...",
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67f698aa_99e77f70",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-13T09:56:27Z",
+      "side": 1,
+      "message": "I\u0027m sorry that I\u0027m still unable to fully understand this API.\n1. What does a \"region\" refer to? A MPU region? An isolation region?\n2. I wonder if it can be possible that the regions are not continuous, representing a isolation region. If so, how does this API cover this case?\n3. Why not configure a region one by one? Is there any special reason to configure multiple regions together?",
+      "range": {
+        "startLine": 351,
+        "startChar": 0,
+        "endLine": 353,
+        "endChar": 50
+      },
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
