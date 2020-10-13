@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "46499dae_403dc3ee",
+        "filename": "platform/ext/target/cypress/psoc64/mailbox/platform_ns_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000197
+      },
+      "writtenOn": "2020-10-13T03:38:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3bd96472_5ced66e8",
+      "range": {
+        "startLine": 126,
+        "startChar": 4,
+        "endLine": 126,
+        "endChar": 8
+      },
+      "revId": "5cf7bb4e212520d2902fa8f0ca1feb7c8d813538",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf309656_68bffd0d",
         "filename": "platform/ext/target/cypress/psoc64/mailbox/platform_ns_mailbox.c",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "5cf7bb4e212520d2902fa8f0ca1feb7c8d813538",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dc8db8d_be0a2ed8",
+        "filename": "platform/ext/target/cypress/psoc64/mailbox/platform_ns_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000197
+      },
+      "writtenOn": "2020-10-13T03:38:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bf309656_68bffd0d",
+      "range": {
+        "startLine": 143,
+        "startChar": 4,
+        "endLine": 143,
+        "endChar": 8
+      },
+      "revId": "5cf7bb4e212520d2902fa8f0ca1feb7c8d813538",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
