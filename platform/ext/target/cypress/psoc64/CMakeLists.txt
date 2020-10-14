@@ -98,6 +98,7 @@ target_sources(platform_s
         ./Native_Driver/generated_source/cycfg_routing.c
         ./Native_Driver/generated_source/cycfg_system.c
         ./spm_hal.c
+        ./tfm_hal_isolation.c
         ./CMSIS_Driver/Driver_Flash.c
         ./CMSIS_Driver/Driver_USART.c
         ./target_cfg.c
