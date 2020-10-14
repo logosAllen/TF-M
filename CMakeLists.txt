@@ -62,6 +62,15 @@ if (TFM_EXTRA_CONFIG_PATH)
     include(${TFM_EXTRA_CONFIG_PATH})
 endif()
 
+# Include the common dual-cpu configurations.
+if (TFM_MULTI_CORE_TOPOLOGY)
+    if (NOT TFM_PSA_API)
+        message(FATAL_ERROR "Dual-cpu topology feature only supports IPC model")
+    endif()
+
+    include(config/multi_core/config_multi_core.cmake)
+endif()
+
 list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
 
 ################################################################################

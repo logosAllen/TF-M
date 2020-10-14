@@ -47,6 +47,9 @@ Configuration is provided in multiple stages, with multiple priorities.
    4. If it exists, TFM Profile specific config is applied from ``config/profile/<tfm_profile>.cmake``, overriding all previous settings.
    5. Target specific config from ``platform/ext/target/<target_platform>/config.cmake`` is applied, overriding all previous settings.
    6. If the ``TFM_EXTRA_CONFIG_PATH`` variable has been set, that file is loaded and overrides all previous settings.
+   7. Default dual-cpu configurations in ``config/multi_core/config_multi_core.cmake`` will be loaded
+      if ``TFM_MULTI_CORE_TOPOLOGY`` is enabled. Dual-cpu configurations already
+      configured in platform ``config.cmake`` won't be overridden.
 
 .. Warning::
     This means that command-line settings are not applied when they conflict
