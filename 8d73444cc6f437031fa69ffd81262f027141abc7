@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7ee0a27_be6aca21",
+        "filename": "platform/include/tfm_hal_isolation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-10-14T20:06:50Z",
+      "side": 1,
+      "message": "there is no parameter named idx",
+      "range": {
+        "startLine": 73,
+        "startChar": 37,
+        "endLine": 73,
+        "endChar": 60
+      },
+      "revId": "8d73444cc6f437031fa69ffd81262f027141abc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "964b409e_7e964669",
+        "filename": "platform/include/tfm_hal_isolation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-10-14T20:06:50Z",
+      "side": 1,
+      "message": "Looks like the intent here is that this function is called multiple times, with lots of the list entries being the same each time? So maybe a first call with cnt\u003d5, idx_start\u003d0, idx_end\u003d4, a second call with cnt\u003d7, idx_start\u003d5, idx_end\u003d6 and then a third call with those parameters the same (but regions[5..6] having changed).",
+      "revId": "8d73444cc6f437031fa69ffd81262f027141abc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44c2fa20_7662dc44",
+        "filename": "platform/include/tfm_hal_isolation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-10-14T20:06:50Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 85,
+        "startChar": 25,
+        "endLine": 85,
+        "endChar": 35
+      },
+      "revId": "8d73444cc6f437031fa69ffd81262f027141abc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cc9e9cf_feac6f39",
+        "filename": "platform/include/tfm_hal_isolation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-10-14T20:06:50Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 86,
+        "startChar": 15,
+        "endLine": 86,
+        "endChar": 25
+      },
+      "revId": "8d73444cc6f437031fa69ffd81262f027141abc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97b70485_c84aecfd",
+        "filename": "platform/include/tfm_hal_isolation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-10-14T20:06:50Z",
+      "side": 1,
+      "message": "So it looks like the two missing from that list are \"device\" and \"executable\" - why is that? And that means that the function should ignore those attributes when comparing? So if the memory is RWX and attr\u003dRW, it should return success (if other attributes match)?",
+      "revId": "8d73444cc6f437031fa69ffd81262f027141abc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56d7665e_450f98e3",
+        "filename": "platform/include/tfm_hal_isolation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-10-14T20:06:50Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 91,
+        "startChar": 41,
+        "endLine": 91,
+        "endChar": 51
+      },
+      "revId": "8d73444cc6f437031fa69ffd81262f027141abc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
