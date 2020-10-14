@@ -422,6 +422,30 @@
       "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21b1463b_237dea52",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-14T09:41:36Z",
+      "side": 1,
+      "message": "I\u0027d suggest to provide a more high-level API.\nThe underlying platform specific implementation may not rely on MPU, or not entirely rely on MPU. It can be confusing to map MPU region to platform specific isolation implementation.\nBesides, in my very own opinion, it can be more flexible to let platform implementation decide which MPU region, or which HW configuration resource, are used to enable the isolation region configuration. It can be unnecessary for SPM to specify the detailed MPU regions to be configured.",
+      "parentUuid": "1a86a74d_bc634d8b",
+      "range": {
+        "startLine": 351,
+        "startChar": 0,
+        "endLine": 353,
+        "endChar": 50
+      },
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
