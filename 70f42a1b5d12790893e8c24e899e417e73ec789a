@@ -75,6 +75,24 @@
       "revId": "70f42a1b5d12790893e8c24e899e417e73ec789a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1951b15_9881db82",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-10-14T08:56:16Z",
+      "side": 1,
+      "message": "Yes, this change only needed to able to build the system when you do not build Initial Attestation. And that is the case when FORWARD_PROT is set.",
+      "parentUuid": "ed867084_4daef4c7",
+      "revId": "70f42a1b5d12790893e8c24e899e417e73ec789a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
