@@ -50,6 +50,11 @@ if (TFM_PROFILE)
     include(config/profile/${TFM_PROFILE}.cmake)
 endif()
 
+# Include the common dual-cpu configurations.
+if (TFM_MULTI_CORE_TOPOLOGY)
+    include(config/multi_core/config_multi_core.cmake)
+endif()
+
 # Then load the platform options, overriding profile, build type config,
 # defaults and command line.
 if (EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/config.cmake)
