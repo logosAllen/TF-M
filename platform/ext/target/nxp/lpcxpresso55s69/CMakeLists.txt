@@ -67,6 +67,7 @@ target_sources(platform_s
     PRIVATE
         target_cfg.c
         spm_hal.c
+        tfm_hal_isolation.c
         Native_Driver/project_template/s/board.c
         Native_Driver/project_template/s/clock_config.c
         Native_Driver/project_template/s/hardware_init.c
@@ -117,6 +118,7 @@ target_sources(platform_s
         ../common/Native_Driver/utilities/debug_console/fsl_debug_console.c
         ../common/Native_Driver/utilities/str/fsl_str.c
         ../lpcxpresso55s69/Native_Driver/system_LPC55S69_cm33_core0.c
+        ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_isolation_mpu_v8m.c
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
 )
