@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd636aa8_76315a1d",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-14T08:39:41Z",
+      "side": 1,
+      "message": "I think it would be better to set this default in one of the config files as a CACHE variable so it is available globally by default. There are two options here:\n\n1) Add to config_defualt.cmake as ON. This is probably the better option, but means it will be enabled even in multi-core is disabled. Then you could either update the generator expressions to have an AND clause or just leave it as I believe is shouldn\u0027t affect anything.\n\n2) Add to cypress/psoc64/config.cmake as ON. This means it won\u0027t ever be enabled when multi-core is disabled as multi-core is required for psoc64. Downside of this method is that every multi-core platform will have to explicitly set this to be ON in their config.cmake\n\nWhat do you think?",
+      "revId": "54828da88891263d3c37c49a91db5ffc1129af99",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddf51c59_498010c0",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-14T08:39:41Z",
+      "side": 1,
+      "message": "This should be done in platform/cmakelists.txt, in the platform_ns section there",
+      "revId": "54828da88891263d3c37c49a91db5ffc1129af99",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb648303_1b8a7301",
+        "filename": "platform/ext/target/cypress/psoc64/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-14T08:39:41Z",
+      "side": 1,
+      "message": "Which file exactly needs this header? I think there might be a better solution involving adding this include to platform_s / platform_ns and then linking that to the target that needs the header",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 1
+      },
+      "revId": "54828da88891263d3c37c49a91db5ffc1129af99",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
