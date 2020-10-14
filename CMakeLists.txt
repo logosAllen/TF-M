@@ -62,6 +62,10 @@ if (TFM_EXTRA_CONFIG_PATH)
     include(${TFM_EXTRA_CONFIG_PATH})
 endif()
 
+if (TFM_MULTI_CORE_TOPOLOGY)
+    include(config/multi_core/config_multi_core.cmake)
+endif()
+
 list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
 
 ################################################################################
