@@ -12,9 +12,20 @@ cmake_policy(SET CMP0079 NEW)
 
 if (TFM_MULTI_CORE_TOPOLOGY)
     include(${CMAKE_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/preload_ns.cmake)
+
+    # Enable multiple PSA client call feature by default
+    if (NOT DEFINED TFM_MULTI_CORE_MULTI_CLIENT_CALL)
+        set(TFM_MULTI_CORE_MULTI_CLIENT_CALL ON)
+    endif()
+
     # The platform target is created in this directory/file so that it has the
     # same settings as the main ns target.
     add_library(platform_ns STATIC)
+
+    target_compile_definitions(platform_ns
+        PRIVATE
+            $<$<BOOL:${TFM_MULTI_CORE_MULTI_CLIENT_CALL}>:TFM_MULTI_CORE_MULTI_CLIENT_CALL>
+    )
 endif()
 
 ###################### PSA interface (header only) #############################
@@ -46,6 +57,7 @@ target_compile_definitions(psa_interface
         $<$<BOOL:${TFM_ISOLATION_LEVEL}>:TFM_LVL=${TFM_ISOLATION_LEVEL}>
         $<$<VERSION_GREATER:${TFM_ISOLATION_LEVEL},1>:CONFIG_TFM_ENABLE_MEMORY_PROTECT>
         $<$<BOOL:${TFM_MULTI_CORE_TOPOLOGY}>:TFM_MULTI_CORE_TOPOLOGY>
+        $<$<BOOL:${TFM_MULTI_CORE_MULTI_CLIENT_CALL}>:TFM_MULTI_CORE_MULTI_CLIENT_CALL>
 )
 
 ###################### PSA api (S lib) #########################################
