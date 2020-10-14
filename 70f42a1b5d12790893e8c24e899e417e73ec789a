@@ -39,6 +39,24 @@
       "revId": "70f42a1b5d12790893e8c24e899e417e73ec789a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7169469e_1189ca6f",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2020-10-14T07:50:21Z",
+      "side": 1,
+      "message": "I removed the condition, because only tfm_boot_data.c defines tfm_core_validate_boot_data() function, which is always called from main, regardless of INITIAL_ATTESTATION being enabled or not.\nIf there is no BOOT_DATA_AVAILABLE then that is basically a return true function.",
+      "parentUuid": "77b7afcb_48494ee0",
+      "revId": "70f42a1b5d12790893e8c24e899e417e73ec789a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
