@@ -446,6 +446,30 @@
       "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8cc37e9_4b9f511d",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-10-14T10:08:30Z",
+      "side": 1,
+      "message": "So now half-half, one side agrees high level API, and the other agrees detailed purpose if we dont have explict examples.\n\nAs first iteration, these API looks quite specific -- it is acceptable as we are now using MPU only (any excpetions?). Let\u0027s do the API change after staging relase happened.",
+      "parentUuid": "21b1463b_237dea52",
+      "range": {
+        "startLine": 351,
+        "startChar": 0,
+        "endLine": 353,
+        "endChar": 50
+      },
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
