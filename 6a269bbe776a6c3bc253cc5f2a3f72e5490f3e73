@@ -120,6 +120,29 @@
     },
     {
       "key": {
+        "uuid": "9313f644_8ebdcece",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-10-14T19:28:33Z",
+      "side": 1,
+      "message": "typo \"accessible\" (throughout).\nSorry - English is stupid sometimes.",
+      "range": {
+        "startLine": 258,
+        "startChar": 14,
+        "endLine": 258,
+        "endChar": 24
+      },
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "75992de6_acb3ecff",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 8
@@ -164,6 +187,29 @@
       "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f78dd103_0043f965",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-10-14T19:28:33Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 281,
+        "startChar": 26,
+        "endLine": 281,
+        "endChar": 36
+      },
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     },
     {
       "key": {
@@ -378,6 +424,23 @@
     },
     {
       "key": {
+        "uuid": "27676f58_69f5feea",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-10-14T19:28:33Z",
+      "side": 1,
+      "message": "I have to admit that having read all that, I\u0027m still pretty unclear on exactly what I have to do to implement this function.\nWould it be fair to say that the job of this function is to ensure that the NSPE cannot access any secure memory or peripherals?",
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67f698aa_99e77f70",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 8
@@ -466,6 +529,121 @@
         "startChar": 0,
         "endLine": 353,
         "endChar": 50
+      },
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a76b416d_e27e5c0f",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-10-14T19:28:33Z",
+      "side": 1,
+      "message": "How does this happen? It\u0027s apparently external to this API...",
+      "range": {
+        "startLine": 356,
+        "startChar": 28,
+        "endLine": 356,
+        "endChar": 74
+      },
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9bbb5be_9d855484",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-10-14T19:28:33Z",
+      "side": 1,
+      "message": "This sounds like the platform may not have sufficient information to do the disabling.",
+      "range": {
+        "startLine": 383,
+        "startChar": 4,
+        "endLine": 383,
+        "endChar": 51
+      },
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0430ae6a_b2dfb455",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-10-14T19:28:33Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 404,
+        "startChar": 6,
+        "endLine": 404,
+        "endChar": 16
+      },
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "255abcf5_7b078b91",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-10-14T19:28:33Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 405,
+        "startChar": 4,
+        "endLine": 405,
+        "endChar": 14
+      },
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "306b6339_71237b5d",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-10-14T19:28:33Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 412,
+        "startChar": 32,
+        "endLine": 412,
+        "endChar": 42
       },
       "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
