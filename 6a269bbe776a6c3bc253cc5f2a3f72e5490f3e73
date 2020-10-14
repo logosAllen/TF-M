@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "14d2e8ad_62e608d8",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-14T01:31:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "92eece88_24585941",
+      "range": {
+        "startLine": 206,
+        "startChar": 79,
+        "endLine": 206,
+        "endChar": 83
+      },
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38df084f_ffd446a7",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 8
@@ -36,6 +60,30 @@
       "writtenOn": "2020-10-13T09:56:27Z",
       "side": 1,
       "message": "Can those two be represented by a single bit?\nSet: Privileged. Clear: Unprivileged.",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 48
+      },
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "108c5c62_a80796b1",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-14T01:31:59Z",
+      "side": 1,
+      "message": "Yes, we\u0027ve considered about that.\nI couldn\u0027t remember to details.\nI\u0027ll come back to you when they get back.",
+      "parentUuid": "38df084f_ffd446a7",
       "range": {
         "startLine": 232,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4a46696f_761ebdb0",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-14T01:31:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "75992de6_acb3ecff",
+      "range": {
+        "startLine": 274,
+        "startChar": 6,
+        "endLine": 274,
+        "endChar": 11
+      },
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56ae8390_024699cd",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 8
@@ -82,6 +154,30 @@
       "writtenOn": "2020-10-13T09:56:27Z",
       "side": 1,
       "message": "\u0027setup\u0027 or \u0027configure\u0027 can be more precise.",
+      "range": {
+        "startLine": 285,
+        "startChar": 8,
+        "endLine": 285,
+        "endChar": 11
+      },
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29cc13c8_c69e0cdb",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-14T01:31:59Z",
+      "side": 1,
+      "message": "This one is missed. Actually it has been changed to set up if you look at the API prototype below.",
+      "parentUuid": "56ae8390_024699cd",
       "range": {
         "startLine": 285,
         "startChar": 8,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "39f492a6_e4de6b72",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-14T01:31:59Z",
+      "side": 1,
+      "message": "If we put too many things in one API, it is not friendly for platform vendors to understand and integrate their platforms to TF-M.\nThey might ask, what\u0027s this API for? What should I set up?\nSeprated APIs could ease the integration.\nThere are some other minor reasons such as the different isolations are implemented by different HWs and may have different HAL APIs.",
+      "parentUuid": "00c67629_2be2323f",
+      "range": {
+        "startLine": 295,
+        "startChar": 40,
+        "endLine": 296,
+        "endChar": 13
+      },
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "24d1e55e_083474db",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 8
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "2c5b4a38_71ccf52a",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-14T01:31:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "24d1e55e_083474db",
+      "range": {
+        "startLine": 299,
+        "startChar": 77,
+        "endLine": 299,
+        "endChar": 84
+      },
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9cda60e7_9aad5cb0",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 8
@@ -151,6 +295,24 @@
       "writtenOn": "2020-10-13T09:56:27Z",
       "side": 1,
       "message": "It can be my own problem but I feel like it is unnecessary to talk about so much which is out of scope of this API. It can be more confusing.",
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6f9140c_8b150d65",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-14T01:31:59Z",
+      "side": 1,
+      "message": "I\u0027m expecting this kind of comments. Thanks.\nIf the audience feels confusing, then I\u0027ll remove them.",
+      "parentUuid": "9cda60e7_9aad5cb0",
       "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -174,6 +336,24 @@
     },
     {
       "key": {
+        "uuid": "4328ba83_b3e2b62a",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-14T01:31:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8236d65c_d890ba15",
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67f698aa_99e77f70",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 8
@@ -185,6 +365,30 @@
       "writtenOn": "2020-10-13T09:56:27Z",
       "side": 1,
       "message": "I\u0027m sorry that I\u0027m still unable to fully understand this API.\n1. What does a \"region\" refer to? A MPU region? An isolation region?\n2. I wonder if it can be possible that the regions are not continuous, representing a isolation region. If so, how does this API cover this case?\n3. Why not configure a region one by one? Is there any special reason to configure multiple regions together?",
+      "range": {
+        "startLine": 351,
+        "startChar": 0,
+        "endLine": 353,
+        "endChar": 50
+      },
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a86a74d_bc634d8b",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-14T01:31:59Z",
+      "side": 1,
+      "message": "Truely, this API is not easy to understand. If you look at the reference implementation, it would be much easier.\n1. It\u0027s a isolation region, of course in an MPU implemenation, you can take it as an MPU region.\n2. Yes, of course. The API takes a region \"list\". Every item in the list does not have to be continuous.\n3. If we can configure multiple regions in one call, why shall we configure them one by one?",
+      "parentUuid": "67f698aa_99e77f70",
       "range": {
         "startLine": 351,
         "startChar": 0,
