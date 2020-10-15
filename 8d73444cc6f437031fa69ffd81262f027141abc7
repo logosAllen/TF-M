@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f39a6dec_cf6162fb",
+        "filename": "platform/include/tfm_hal_isolation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-15T01:39:09Z",
+      "side": 1,
+      "message": "Sorry, the API was updated while the descriptions here were not.",
+      "parentUuid": "c7ee0a27_be6aca21",
+      "range": {
+        "startLine": 73,
+        "startChar": 37,
+        "endLine": 73,
+        "endChar": 60
+      },
+      "revId": "8d73444cc6f437031fa69ffd81262f027141abc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "964b409e_7e964669",
         "filename": "platform/include/tfm_hal_isolation.h",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2020-10-14T20:06:50Z",
       "side": 1,
       "message": "Looks like the intent here is that this function is called multiple times, with lots of the list entries being the same each time? So maybe a first call with cnt\u003d5, idx_start\u003d0, idx_end\u003d4, a second call with cnt\u003d7, idx_start\u003d5, idx_end\u003d6 and then a third call with those parameters the same (but regions[5..6] having changed).",
+      "revId": "8d73444cc6f437031fa69ffd81262f027141abc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daa44630_5a4f39b9",
+        "filename": "platform/include/tfm_hal_isolation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-15T01:39:09Z",
+      "side": 1,
+      "message": "Looks like this API is quite confusing.\nIt is actually a combination of \"tfm_hal_enable_memory_access\" and \"tfm_hal_disable_memory_access\".\nIn isolation L3, Accesses of Partitions to MMIO(memory mapped device) are limited to their own declared ones. When SPM does the Partition scheduling, it needs first disable the ones the current partition uses and then enable the ones the next partition use.\nIn this API, the \"cnt\" is the number of regions to enable, the reset is to be disabled - the total region number can be larger than \"cnt\".\n\nAnyway, since it\u0027s too complicated. I prefer to split it to two APIs.",
+      "parentUuid": "964b409e_7e964669",
       "revId": "8d73444cc6f437031fa69ffd81262f027141abc7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "c9582fef_7f7a5d43",
+        "filename": "platform/include/tfm_hal_isolation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-15T01:39:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "44c2fa20_7662dc44",
+      "range": {
+        "startLine": 85,
+        "startChar": 25,
+        "endLine": 85,
+        "endChar": 35
+      },
+      "revId": "8d73444cc6f437031fa69ffd81262f027141abc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5cc9e9cf_feac6f39",
         "filename": "platform/include/tfm_hal_isolation.h",
         "patchSetId": 1
@@ -85,6 +151,30 @@
       "revId": "8d73444cc6f437031fa69ffd81262f027141abc7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "618c69a4_eeeddc58",
+        "filename": "platform/include/tfm_hal_isolation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-15T01:39:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5cc9e9cf_feac6f39",
+      "range": {
+        "startLine": 86,
+        "startChar": 15,
+        "endLine": 86,
+        "endChar": 25
+      },
+      "revId": "8d73444cc6f437031fa69ffd81262f027141abc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -125,6 +215,30 @@
       "revId": "8d73444cc6f437031fa69ffd81262f027141abc7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6bf4067_fd2dfd20",
+        "filename": "platform/include/tfm_hal_isolation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-15T01:39:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "56d7665e_450f98e3",
+      "range": {
+        "startLine": 91,
+        "startChar": 41,
+        "endLine": 91,
+        "endChar": 51
+      },
+      "revId": "8d73444cc6f437031fa69ffd81262f027141abc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
