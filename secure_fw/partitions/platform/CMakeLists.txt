@@ -5,6 +5,8 @@
 #
 #-------------------------------------------------------------------------------
 
+file(RELATIVE_PATH PART_DIR ${CMAKE_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
+
 if (NOT TFM_PARTITION_PLATFORM)
     return()
 endif()
@@ -14,6 +16,8 @@ cmake_policy(SET CMP0079 NEW)
 
 add_library(tfm_partition_platform STATIC
     platform_sp.c
+    $<$<BOOL:${TFM_PSA_API}>:
+        ${CMAKE_BINARY_DIR}/generated/${PART_DIR}/auto_generated/intermedia_tfm_platform.c>
 )
 
 target_include_directories(tfm_partition_platform

@@ -5,6 +5,8 @@
 #
 #-------------------------------------------------------------------------------
 
+file(RELATIVE_PATH PART_DIR ${CMAKE_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
+
 if (NOT TFM_PARTITION_PROTECTED_STORAGE)
     return()
 endif()
@@ -33,6 +35,8 @@ target_sources(tfm_partition_ps
         # The test_ps_nv_counters.c will be used instead, when secure test is ON
         # and PS_TEST_NV_COUNTERS ON
         $<$<NOT:$<AND:$<BOOL:${TEST_S}>,$<BOOL:${PS_TEST_NV_COUNTERS}>>>:nv_counters/ps_nv_counters.c>
+        $<$<BOOL:${TFM_PSA_API}>:
+            ${CMAKE_BINARY_DIR}/generated/${PART_DIR}/auto_generated/intermedia_tfm_protected_storage.c>
 )
 
 target_link_libraries(tfm_partition_ps

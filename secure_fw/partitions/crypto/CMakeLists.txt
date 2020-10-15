@@ -5,6 +5,8 @@
 #
 #-------------------------------------------------------------------------------
 
+file(RELATIVE_PATH PART_DIR ${CMAKE_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
+
 if (NOT TFM_PARTITION_CRYPTO)
     return()
 endif()
@@ -25,6 +27,8 @@ target_sources(tfm_partition_crypto
         crypto_aead.c
         crypto_asymmetric.c
         crypto_key_derivation.c
+        $<$<BOOL:${TFM_PSA_API}>:
+            ${CMAKE_BINARY_DIR}/generated/${PART_DIR}/auto_generated/intermedia_tfm_crypto.c>
 )
 
 target_include_directories(tfm_partition_crypto

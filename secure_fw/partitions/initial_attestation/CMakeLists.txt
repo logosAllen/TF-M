@@ -5,6 +5,8 @@
 #
 #-------------------------------------------------------------------------------
 
+file(RELATIVE_PATH PART_DIR ${CMAKE_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
+
 if (NOT TFM_PARTITION_INITIAL_ATTESTATION)
     return()
 endif()
@@ -21,6 +23,8 @@ target_sources(tfm_partition_attestation PRIVATE
     $<$<NOT:$<BOOL:${SYMMETRIC_INITIAL_ATTESTATION}>>:attest_asymmetric_key.c>
     $<$<BOOL:${SYMMETRIC_INITIAL_ATTESTATION}>:attest_symmetric_key.c>
     attest_token_encode.c
+    $<$<BOOL:${TFM_PSA_API}>:
+        ${CMAKE_BINARY_DIR}/generated/${PART_DIR}/auto_generated/intermedia_tfm_initial_attestation.c>
 )
 
 target_include_directories(tfm_partition_attestation
