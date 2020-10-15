@@ -22,6 +22,7 @@ add_library(tfm_partition_audit STATIC)
 target_sources(tfm_partition_audit
     PRIVATE
         audit_core.c
+        $<$<BOOL:${TFM_PSA_API}>:auto_generated/intermedia_tfm_audit_logging.c>
 )
 
 target_include_directories(tfm_partition_audit

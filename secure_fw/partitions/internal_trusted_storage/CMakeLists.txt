@@ -37,6 +37,7 @@ target_sources(tfm_partition_its
         flash_fs/its_flash_fs.c
         flash_fs/its_flash_fs_dblock.c
         flash_fs/its_flash_fs_mblock.c
+        $<$<BOOL:${TFM_PSA_API}>:auto_generated/intermedia_tfm_internal_trusted_storage.c>
 )
 
 target_link_libraries(tfm_partition_its

@@ -25,6 +25,7 @@ target_sources(tfm_partition_crypto
         crypto_aead.c
         crypto_asymmetric.c
         crypto_key_derivation.c
+        $<$<BOOL:${TFM_PSA_API}>:auto_generated/intermedia_tfm_crypto.c>
 )
 
 target_include_directories(tfm_partition_crypto

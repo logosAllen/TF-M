@@ -74,8 +74,8 @@ def process_manifest(manifest_list_files):
             manifest_dic = yaml.safe_load(manifest_list_yaml_file)
             manifest_list.extend(manifest_dic["manifest_list"])
 
-    templatefile_name = 'secure_fw/partitions/manifestfilename.template'
-    template = ENV.get_template(templatefile_name)
+    manifesttemplate = ENV.get_template('secure_fw/partitions/manifestfilename.template')
+    memorytemplate = ENV.get_template('secure_fw/partitions/partition_intermedia.template')
 
     print("Start to generate PSA manifests:")
     for manifest_item in manifest_list:
@@ -97,6 +97,7 @@ def process_manifest(manifest_list_files):
         outfile_name = manifest_name.replace('yaml', 'h').replace('json', 'h')
         context['file_name'] = outfile_name.replace('.h', '')
         outfile_name = os.path.join(manifest_dir, "psa_manifest", outfile_name).replace('\\', '/')
+        intermediafile_name = os.path.join(manifest_dir, "auto_generated", 'intermedia_' + context['file_name'] + '.c').replace('\\', '/')
 
         # change output path to tf-m build directory.
         if 'source_path' in manifest_item:
@@ -114,8 +115,17 @@ def process_manifest(manifest_list_files):
         print ("Generating " + outfile_name)
 
         outfile = io.open(outfile_name, "w", newline=None)
-        outfile.write(template.render(context))
+        outfile.write(manifesttemplate.render(context))
         outfile.close()
+
+        print ("Generating " + intermediafile_name)
+
+        if not os.path.exists(os.path.dirname(intermediafile_name)):
+            os.makedirs(os.path.dirname(intermediafile_name))
+
+        memoutfile = io.open(intermediafile_name, "w", newline=None)
+        memoutfile.write(memorytemplate.render(context))
+        memoutfile.close()
 
     return manifest_header_list, db
 

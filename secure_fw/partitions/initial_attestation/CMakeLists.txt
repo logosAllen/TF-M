@@ -21,6 +21,7 @@ target_sources(tfm_partition_attestation PRIVATE
     $<$<NOT:$<BOOL:${SYMMETRIC_INITIAL_ATTESTATION}>>:attest_asymmetric_key.c>
     $<$<BOOL:${SYMMETRIC_INITIAL_ATTESTATION}>:attest_symmetric_key.c>
     attest_token_encode.c
+    $<$<BOOL:${TFM_PSA_API}>:auto_generated/intermedia_tfm_initial_attestation.c>
 )
 
 target_include_directories(tfm_partition_attestation

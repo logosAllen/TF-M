@@ -14,6 +14,7 @@ cmake_policy(SET CMP0079 NEW)
 
 add_library(tfm_partition_platform STATIC
     platform_sp.c
+    $<$<BOOL:${TFM_PSA_API}>:auto_generated/intermedia_tfm_platform.c>
 )
 
 target_include_directories(tfm_partition_platform

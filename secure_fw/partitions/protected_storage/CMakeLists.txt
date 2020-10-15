@@ -31,6 +31,7 @@ target_sources(tfm_partition_ps
         $<$<BOOL:${PS_ENCRYPTION}>:crypto/ps_crypto_interface.c>
         $<$<BOOL:${PS_ENCRYPTION}>:ps_encrypted_object.c>
         $<$<NOT:$<BOOL:${PS_TEST_NV_COUNTERS}>>:nv_counters/ps_nv_counters.c>
+        $<$<BOOL:${TFM_PSA_API}>:auto_generated/intermedia_tfm_protected_storage.c>
 )
 
 target_link_libraries(tfm_partition_ps
