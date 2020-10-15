@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a185af0_9708ab1a",
+        "filename": "secure_fw/partitions/crypto/crypto_cipher.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-10-15T02:25:19Z",
+      "side": 0,
+      "message": "if out_len \u003d 1, then in the original judgment it will return error. But in your new CRYPTO_IN_OUT_LEN_VALIDATE judgment, it won\u0027t.\nJust curious if the orignal judgment is wrong or the new judgment should be CRYPTO_IN_OUT_LEN_VALIDATE(in_len, 1, 1, out_len, 2, 2);\n\nsame for other judgment",
+      "range": {
+        "startLine": 38,
+        "startChar": 26,
+        "endLine": 38,
+        "endChar": 38
+      },
+      "revId": "3d554f2c9938132f88c40760a0c4a2359df361b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
