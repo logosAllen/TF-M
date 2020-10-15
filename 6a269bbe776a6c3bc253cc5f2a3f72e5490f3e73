@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "d929c932_be88be76",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-15T01:38:59Z",
+      "side": 1,
+      "message": "Well, I think every language could have this kind of issues.\nGood thing is people can understand even with the typos. 😊",
+      "parentUuid": "9313f644_8ebdcece",
+      "range": {
+        "startLine": 258,
+        "startChar": 14,
+        "endLine": 258,
+        "endChar": 24
+      },
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75992de6_acb3ecff",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 8
@@ -210,6 +234,30 @@
       "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87599fb1_ab7458b5",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-15T01:38:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f78dd103_0043f965",
+      "range": {
+        "startLine": 281,
+        "startChar": 26,
+        "endLine": 281,
+        "endChar": 36
+      },
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -441,6 +489,24 @@
     },
     {
       "key": {
+        "uuid": "cbc9ec6a_eca24641",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-15T01:38:59Z",
+      "side": 1,
+      "message": "Yes, that\u0027s right. The \"SPE boundary\" is the term in FF-M referring to the boundary between S and NS.\nExpect the ones TF-M owns, what are the secure memories and peripherals  could be platform specific, and the HW implementation could be as well.",
+      "parentUuid": "27676f58_69f5feea",
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "67f698aa_99e77f70",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 8
@@ -536,6 +602,30 @@
     },
     {
       "key": {
+        "uuid": "a0e5834f_6125e90d",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-15T01:38:59Z",
+      "side": 1,
+      "message": "High level API is OK.\nAnd this API is not specified to MPU. I\u0027ve never mentioned MPU in the API descriptions. Although I have to admit the basic concepts are from MPU. MPU is the only thing we can reference.\nThis is one acception which is the psoc64, I have no knowlege on their HWs.\n\nThis API - API that configurates individual isolation regions - is required anyway. We need it for isolation L3 and SPTRL as well.\nThose parts can not be done by platforms.",
+      "parentUuid": "a8cc37e9_4b9f511d",
+      "range": {
+        "startLine": 351,
+        "startChar": 0,
+        "endLine": 353,
+        "endChar": 50
+      },
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a76b416d_e27e5c0f",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 8
@@ -547,6 +637,30 @@
       "writtenOn": "2020-10-14T19:28:33Z",
       "side": 1,
       "message": "How does this happen? It\u0027s apparently external to this API...",
+      "range": {
+        "startLine": 356,
+        "startChar": 28,
+        "endLine": 356,
+        "endChar": 74
+      },
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdec4837_4942acc5",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-15T01:38:59Z",
+      "side": 1,
+      "message": "Well, basically it\u0027s an isolation region array in c file.\nWe are making some reference codes. Would be easier to undertand when you saw the codes.",
+      "parentUuid": "a76b416d_e27e5c0f",
       "range": {
         "startLine": 356,
         "startChar": 28,
@@ -582,6 +696,30 @@
     },
     {
       "key": {
+        "uuid": "7750d476_d00cec96",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-15T01:38:59Z",
+      "side": 1,
+      "message": "(I\u0027m expecting inputs on this. Thanks.)\nYes, for MPU, to disable a isolation region, the index is enough.\nBut for other HWs, this may not work.\nI guess it\u0027s better to pass the region list in all cases.",
+      "parentUuid": "c9bbb5be_9d855484",
+      "range": {
+        "startLine": 383,
+        "startChar": 4,
+        "endLine": 383,
+        "endChar": 51
+      },
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0430ae6a_b2dfb455",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 8
@@ -602,6 +740,30 @@
       "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c700ba6_da77e8f2",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-15T01:38:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0430ae6a_b2dfb455",
+      "range": {
+        "startLine": 404,
+        "startChar": 6,
+        "endLine": 404,
+        "endChar": 16
+      },
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -628,6 +790,30 @@
     },
     {
       "key": {
+        "uuid": "3b660954_4cb0ee1f",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-15T01:38:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "255abcf5_7b078b91",
+      "range": {
+        "startLine": 405,
+        "startChar": 4,
+        "endLine": 405,
+        "endChar": 14
+      },
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "306b6339_71237b5d",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 8
@@ -648,6 +834,30 @@
       "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2d19eb8_8b5743e5",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-15T01:38:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "306b6339_71237b5d",
+      "range": {
+        "startLine": 412,
+        "startChar": 32,
+        "endLine": 412,
+        "endChar": 42
+      },
+      "revId": "6a269bbe776a6c3bc253cc5f2a3f72e5490f3e73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
