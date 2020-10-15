@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c972a108_442d68d8",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-15T10:09:38Z",
+      "side": 1,
+      "message": "Also need to update the docs for config load order in tfm_build_instructions.rst",
+      "revId": "1f2a667fd2479713c348782bc04b989903333ba4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91bc04f7_78d63ad5",
+        "filename": "config/multi_core/config_multi_core.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-15T10:09:38Z",
+      "side": 1,
+      "message": "Should also be added to config_default.cmake as default OFF, as that file collects all configuration options",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "1f2a667fd2479713c348782bc04b989903333ba4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
