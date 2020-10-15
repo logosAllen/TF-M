@@ -19,6 +19,13 @@ target_sources(tfm_partition_audit
         audit_core.c
 )
 
+# The generated sources
+target_sources(tfm_partition_audit
+    PRIVATE
+        $<$<BOOL:${TFM_PSA_API}>:
+            ${CMAKE_BINARY_DIR}/generated/secure_fw/partitions/audit_logging/auto_generated/intermedia_tfm_audit_logging.c>
+)
+
 target_include_directories(tfm_partition_audit
     PUBLIC
         .
