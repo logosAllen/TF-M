@@ -81,6 +81,30 @@
       "revId": "1f2a667fd2479713c348782bc04b989903333ba4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "376adca5_e029eab3",
+        "filename": "config/multi_core/config_multi_core.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-15T10:29:55Z",
+      "side": 1,
+      "message": "It\u0027s more so that you can read config_default.cmake and you\u0027ll know what options exist (and what the default state of them is). If they\u0027re not in there then it\u0027s much harder to know that this option exists",
+      "parentUuid": "e910307d_1bff9a12",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "1f2a667fd2479713c348782bc04b989903333ba4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
