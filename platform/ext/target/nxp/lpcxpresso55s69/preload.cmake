@@ -22,3 +22,6 @@ add_definitions(-DCPU_LPC55S69JBD100_cm33_core0)
 
 # Define serial port ID
 add_definitions(-DSERIAL_PORT_TYPE_UART=1)
+
+# Define SPM log levels
+add_definitions(-DTFM_SPM_LOG_LEVEL=1)

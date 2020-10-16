@@ -18,3 +18,6 @@ set(SECURE_UART1 ON)
 
 # Reload compiler to generate options from the CPU and architecture
 _compiler_reload()
+
+# Define SPM log levels
+add_definitions(-DTFM_SPM_LOG_LEVEL=1)

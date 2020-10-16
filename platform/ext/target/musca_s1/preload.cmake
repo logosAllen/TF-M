@@ -19,3 +19,6 @@ _compiler_reload()
 
 # The MUSCA_S1 has a CryptoCell-312 as an accelerator.
 set(CRYPTO_HW_ACCELERATOR_TYPE cc312)
+
+# Define SPM log levels
+add_definitions(-DTFM_SPM_LOG_LEVEL=1)

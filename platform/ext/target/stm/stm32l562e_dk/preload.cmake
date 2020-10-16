@@ -20,3 +20,6 @@ _compiler_reload()
 add_compile_definitions(
     STM32L562xx
 )
+
+# Define SPM log levels
+add_definitions(-DTFM_SPM_LOG_LEVEL=1)
