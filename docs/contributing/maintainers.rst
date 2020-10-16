@@ -139,6 +139,13 @@ Andrzej Głąbek
     :github: `oyvindronningstad <https://github.com/oyvindronningstad>`__
 
 
+Nuvoton Platform: 
+~~~~~~~~~~~~~~~~~
+
+WS Chang
+    :email: `MS20 WSChang0@nuvoton.com <wschang0@nuvoton.com>`__
+    :github: `wschang0 <https://github.com/wschang0>`__
+
 =============
 
 *Copyright (c) 2017-2020, Arm Limited. All rights reserved.*
