@@ -98,6 +98,10 @@ def process_manifest(manifest_list_files):
         context['file_name'] = outfile_name.replace('.h', '')
         outfile_name = os.path.join(manifest_dir, "psa_manifest", outfile_name).replace('\\', '/')
 
+        # change output path to tf-m build directory.
+        if 'source_path' in manifest_item:
+            outfile_name = outfile_name.split(manifest_item['source_path'])[-1]
+
         manifest_header_list.append(outfile_name)
 
         if OUT_DIR is not None:
