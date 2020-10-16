@@ -105,6 +105,30 @@
       "revId": "1f2a667fd2479713c348782bc04b989903333ba4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f2c3ed0_a65bba4e",
+        "filename": "config/multi_core/config_multi_core.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-16T09:16:10Z",
+      "side": 1,
+      "message": "It looks a bit difficult to add this flag into config_default.cmake.\n\nThe config_multi_core.cmake must be included at last since it relies on TFM_MULTI_CORE_TOPOLOGY, which is set in platform \u0027config.cmake\u0027. Therefore, if any of multi-core configurations is set in `config_default.cmake`, it must be set to default value with `FORCE` in `config_multi_core.cmake`. However, `FORCE` flag will override the value set in platform `config.cmake`.\n\nFor example, if `TFM_MULTI_CORE_MULTI_CLIENT_CALL` is set as OFF in `config_default.cmake`, `config_multi_core.cmake` must set it as `ON` with `FORCE`. Otherwise it won\u0027t work as a default value. However, platform `config.cmake` setting of `TFM_MULTI_CORE_MULTI_CLIENT_CALL` won\u0027t take effect then.\n\nAs a result, I\u0027d prefer to skip setting `TFM_MULTI_CORE_MULTI_CLEINT_CALL` in `config_default.cmake`.",
+      "parentUuid": "376adca5_e029eab3",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "1f2a667fd2479713c348782bc04b989903333ba4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
