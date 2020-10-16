@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "3751a1bb_8c532e74",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-10-16T13:57:51Z",
+      "side": 1,
+      "message": "This should be a TAG: Short Title\ni.e\nPlatform M2351: (Nuvoton) Adding ...\n\nor\nNuvoton Platform: Adding M2351 support\n\nor any other variant that would fit your needs.\n\nYou can use the same tag in the future for all platform related code, which makes it easier as a maintainer to filter our patches and traverse git history.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 1
+      },
+      "revId": "c1523e09f66ef39939ffb413889b28ce988e8091",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8fcb2681_4182198b",
         "filename": "platform/ext/target/nuvoton/m2351/README.rst",
         "patchSetId": 1
