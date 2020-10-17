@@ -13,7 +13,7 @@ add_library(platform_region_defs INTERFACE)
 
 # under the multicore topology, NS is declared in the same place as the PSA
 # interface so that it picks up the compiler definitions for the NS CPU
-if(NOT TFM_MULTI_CORE_TOPOLOGY)
+if(NOT TFM_MULTI_CORE_TOPOLOGY AND NS)
     add_library(platform_ns STATIC)
 endif()
 
@@ -67,32 +67,34 @@ target_compile_definitions(platform_s
 
 #========================= Platform Non-Secure ================================#
 
-target_include_directories(platform_ns
-    PUBLIC
-        ext
-        ext/common
-        ext/driver
-        ext/common
-        include
-        ext/cmsis
-)
+if(NS)
+    target_include_directories(platform_ns
+        PUBLIC
+            ext
+            ext/common
+            ext/driver
+            ext/common
+            include
+            ext/cmsis
+    )
 
-target_sources(platform_ns
-    PRIVATE
-        ext/common/uart_stdout.c
-)
+    target_sources(platform_ns
+        PRIVATE
+            ext/common/uart_stdout.c
+    )
 
-target_link_libraries(platform_ns
-    PUBLIC
-        platform_region_defs
-        psa_interface
-)
+    target_link_libraries(platform_ns
+        PUBLIC
+            platform_region_defs
+            psa_interface
+    )
 
-target_compile_definitions(platform_ns
-    PRIVATE
-        $<$<BOOL:${TFM_IRQ_TEST}>:TFM_ENABLE_IRQ_TEST>
-        $<$<BOOL:${TFM_PERIPH_ACCESS_TEST}>:TFM_ENABLE_PERIPH_ACCESS_TEST>
-)
+    target_compile_definitions(platform_ns
+        PRIVATE
+            $<$<BOOL:${TFM_IRQ_TEST}>:TFM_ENABLE_IRQ_TEST>
+            $<$<BOOL:${TFM_PERIPH_ACCESS_TEST}>:TFM_ENABLE_PERIPH_ACCESS_TEST>
+    )
+endif()
 
 #========================= Platform BL2 =======================================#
 if(BL2)

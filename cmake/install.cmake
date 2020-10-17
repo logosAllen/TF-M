@@ -19,10 +19,12 @@ set(EXPORT_INC_DIR    ${CMAKE_BINARY_DIR}/install/export/tfm/include)
 set(EXPORT_SRC_DIR    ${CMAKE_BINARY_DIR}/install/export/tfm/src)
 
 # export NS static lib
-install(TARGETS psa_api_ns
-        ARCHIVE
-        DESTINATION ${CMAKE_BINARY_DIR}/install/export/tfm/lib
-)
+if (NS)
+    install(TARGETS psa_api_ns
+            ARCHIVE
+            DESTINATION ${CMAKE_BINARY_DIR}/install/export/tfm/lib
+    )
+endif()
 
 ####################### export headers #########################################
 

@@ -134,51 +134,53 @@ target_compile_definitions(platform_s
 
 #========================= Platform Non-Secure ================================#
 
-target_sources(platform_ns
-    PRIVATE
-        Native_Driver/system_LPC55S69_cm33_core0.c
-        Native_Driver/project_template/ns/board.c
-        Native_Driver/project_template/ns/hardware_init.c
-        Native_Driver/project_template/ns/clock_config.c
-        Native_Driver/project_template/ns/peripherals.c
-        Native_Driver/project_template/ns/pin_mux.c
-        ${PLATFORM_DIR}/ext/target/nxp/common/CMSIS_Driver/Driver_USART.c
-        ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/components/lists/generic_list.c
-        ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/components/serial_manager/serial_manager.c
-        ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/components/serial_manager/serial_port_uart.c
-        ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/components/uart/usart_adapter.c
-        ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/drivers/fsl_casper.c
-        ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/drivers/fsl_clock.c
-        ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/drivers/fsl_common.c
-        ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/drivers/fsl_ctimer.c
-        ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/drivers/fsl_flexcomm.c
-        ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/drivers/fsl_gpio.c
-        ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/drivers/fsl_hashcrypt.c
-        ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/drivers/fsl_iap.c
-        ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/drivers/fsl_power.c
-        ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/drivers/fsl_reset.c
-        ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/drivers/fsl_rng.c
-        ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/drivers/fsl_usart.c
-        ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/utilities/fsl_assert.c
-        ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/utilities/fsl_sbrk.c
-        ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/utilities/debug_console/fsl_debug_console.c
-        ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/utilities/str/fsl_str.c
-        $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
-        $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
-)
+if (NS)
+    target_sources(platform_ns
+        PRIVATE
+            Native_Driver/system_LPC55S69_cm33_core0.c
+            Native_Driver/project_template/ns/board.c
+            Native_Driver/project_template/ns/hardware_init.c
+            Native_Driver/project_template/ns/clock_config.c
+            Native_Driver/project_template/ns/peripherals.c
+            Native_Driver/project_template/ns/pin_mux.c
+            ${PLATFORM_DIR}/ext/target/nxp/common/CMSIS_Driver/Driver_USART.c
+            ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/components/lists/generic_list.c
+            ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/components/serial_manager/serial_manager.c
+            ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/components/serial_manager/serial_port_uart.c
+            ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/components/uart/usart_adapter.c
+            ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/drivers/fsl_casper.c
+            ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/drivers/fsl_clock.c
+            ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/drivers/fsl_common.c
+            ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/drivers/fsl_ctimer.c
+            ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/drivers/fsl_flexcomm.c
+            ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/drivers/fsl_gpio.c
+            ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/drivers/fsl_hashcrypt.c
+            ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/drivers/fsl_iap.c
+            ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/drivers/fsl_power.c
+            ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/drivers/fsl_reset.c
+            ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/drivers/fsl_rng.c
+            ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/drivers/fsl_usart.c
+            ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/utilities/fsl_assert.c
+            ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/utilities/fsl_sbrk.c
+            ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/utilities/debug_console/fsl_debug_console.c
+            ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/utilities/str/fsl_str.c
+            $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
+            $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
+    )
 
-target_include_directories(platform_ns
-    PUBLIC
-        .
-        Device/Config
-        Device/Include
-        Native_Driver
-        Native_Driver/project_template/ns
-        ${PLATFORM_DIR}/ext/common
-        ${PLATFORM_DIR}/ext/driver
-        ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/components/uart
-        ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/components/serial_manager
-        ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/drivers
-        ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/utilities/debug_console
-        ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/utilities/str
-)
+    target_include_directories(platform_ns
+        PUBLIC
+            .
+            Device/Config
+            Device/Include
+            Native_Driver
+            Native_Driver/project_template/ns
+            ${PLATFORM_DIR}/ext/common
+            ${PLATFORM_DIR}/ext/driver
+            ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/components/uart
+            ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/components/serial_manager
+            ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/drivers
+            ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/utilities/debug_console
+            ${PLATFORM_DIR}/ext/target/nxp/common/Native_Driver/utilities/str
+    )
+endif()

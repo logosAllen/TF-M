@@ -109,27 +109,29 @@ target_compile_definitions(platform_s PUBLIC
 
 #========================= Platform Non-Secure ================================#
 
-target_sources(platform_ns
-    PRIVATE
-        native_drivers/uart_cmsdk_drv.c
-        native_drivers/timer_cmsdk/timer_cmsdk_drv.c
-        cmsis_drivers/Driver_USART.c
-        retarget/platform_retarget_dev.c
-        cmsis_core/system_cmsdk_sse-200_aws.c
-        $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
-        $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
-)
+if(NS)
+    target_sources(platform_ns
+        PRIVATE
+            native_drivers/uart_cmsdk_drv.c
+            native_drivers/timer_cmsdk/timer_cmsdk_drv.c
+            cmsis_drivers/Driver_USART.c
+            retarget/platform_retarget_dev.c
+            cmsis_core/system_cmsdk_sse-200_aws.c
+            $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
+            $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
+    )
 
-target_include_directories(platform_ns
-    PUBLIC
-        .
-        ../common
-        ${PLATFORM_DIR}/..
-        retarget
-        cmsis_core
-        native_drivers
-        native_drivers/timer_cmsdk
-)
+    target_include_directories(platform_ns
+        PUBLIC
+            .
+            ../common
+            ${PLATFORM_DIR}/..
+            retarget
+            cmsis_core
+            native_drivers
+            native_drivers/timer_cmsdk
+    )
+endif()
 
 #========================= Platform BL2 =======================================#
 

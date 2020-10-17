@@ -81,21 +81,23 @@ target_compile_definitions(platform_s
 
 #========================= Platform Non-Secure ================================#
 
-target_sources(platform_ns
-    PRIVATE
-        cmsis_drivers/Driver_USART.c
-        nrfx/drivers/src/nrfx_uarte.c
-        nrfx_glue.c
-)
+if(NS)
+    target_sources(platform_ns
+        PRIVATE
+            cmsis_drivers/Driver_USART.c
+            nrfx/drivers/src/nrfx_uarte.c
+            nrfx_glue.c
+    )
 
-target_include_directories(platform_ns
-    PUBLIC
-        .
-        nrfx
-        nrfx/mdk
-        nrfx/drivers/include
-        ${PLATFORM_DIR}/..
-)
+    target_include_directories(platform_ns
+        PUBLIC
+            .
+            nrfx
+            nrfx/mdk
+            nrfx/drivers/include
+            ${PLATFORM_DIR}/..
+    )
+endif()
 
 #========================= Platform BL2 =======================================#
 

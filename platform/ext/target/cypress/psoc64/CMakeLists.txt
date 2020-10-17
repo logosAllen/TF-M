@@ -137,61 +137,63 @@ target_sources(tfm_s
 
 #========================= Platform Non-Secure ================================#
 
-target_sources(platform_ns
-    PRIVATE
-        ./mailbox/platform_ns_mailbox.c
-        ./Device/Source/system_psoc6_cm4.c
-        ./Native_Driver/source/cy_device.c
-        ./Native_Driver/source/cy_flash.c
-        ./Native_Driver/source/cy_gpio.c
-        ./Native_Driver/source/cy_prot.c
-        ./Native_Driver/source/cy_ipc_drv.c
-        ./Native_Driver/source/cy_ipc_pipe.c
-        ./Native_Driver/source/cy_ipc_sema.c
-        ./Native_Driver/source/cy_scb_common.c
-        ./Native_Driver/source/cy_scb_uart.c
-        ./Native_Driver/source/cy_sysclk.c
-        ./Native_Driver/source/cy_sysint.c
-        ./Native_Driver/source/cy_syslib.c
-        ./Native_Driver/source/cy_syspm.c
-        ./Native_Driver/source/cy_systick.c
-        ./Native_Driver/source/cy_tcpwm_counter.c
-        ./Native_Driver/source/cy_trigmux.c
-        ./Native_Driver/source/cy_wdt.c
-        ./Native_Driver/generated_source/cycfg.c
-        ./Native_Driver/generated_source/cycfg_clocks.c
-        ./Native_Driver/generated_source/cycfg_clocks.c
-        ./Native_Driver/generated_source/cycfg_peripherals.c
-        ./Native_Driver/generated_source/cycfg_pins.c
-        ./Native_Driver/generated_source/cycfg_routing.c
-        ./Native_Driver/generated_source/cycfg_system.c
-        ./mailbox/platform_multicore.c
-        ./CMSIS_Driver/Driver_USART.c
-        ./Device/Source/device_definition.c
-        $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
-        $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
-)
+if(NS)
+    target_sources(platform_ns
+        PRIVATE
+            ./mailbox/platform_ns_mailbox.c
+            ./Device/Source/system_psoc6_cm4.c
+            ./Native_Driver/source/cy_device.c
+            ./Native_Driver/source/cy_flash.c
+            ./Native_Driver/source/cy_gpio.c
+            ./Native_Driver/source/cy_prot.c
+            ./Native_Driver/source/cy_ipc_drv.c
+            ./Native_Driver/source/cy_ipc_pipe.c
+            ./Native_Driver/source/cy_ipc_sema.c
+            ./Native_Driver/source/cy_scb_common.c
+            ./Native_Driver/source/cy_scb_uart.c
+            ./Native_Driver/source/cy_sysclk.c
+            ./Native_Driver/source/cy_sysint.c
+            ./Native_Driver/source/cy_syslib.c
+            ./Native_Driver/source/cy_syspm.c
+            ./Native_Driver/source/cy_systick.c
+            ./Native_Driver/source/cy_tcpwm_counter.c
+            ./Native_Driver/source/cy_trigmux.c
+            ./Native_Driver/source/cy_wdt.c
+            ./Native_Driver/generated_source/cycfg.c
+            ./Native_Driver/generated_source/cycfg_clocks.c
+            ./Native_Driver/generated_source/cycfg_clocks.c
+            ./Native_Driver/generated_source/cycfg_peripherals.c
+            ./Native_Driver/generated_source/cycfg_pins.c
+            ./Native_Driver/generated_source/cycfg_routing.c
+            ./Native_Driver/generated_source/cycfg_system.c
+            ./mailbox/platform_multicore.c
+            ./CMSIS_Driver/Driver_USART.c
+            ./Device/Source/device_definition.c
+            $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
+            $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
+    )
 
-target_include_directories(platform_ns
-    PUBLIC
-        .
-        Device/Config
-        Device/Include
-        Native_Driver/include
-        Native_Driver/generated_source
-        ./CMSIS_Driver/Config
-)
+    target_include_directories(platform_ns
+        PUBLIC
+            .
+            Device/Config
+            Device/Include
+            Native_Driver/include
+            Native_Driver/generated_source
+            ./CMSIS_Driver/Config
+    )
 
-target_compile_definitions(platform_ns
-    PUBLIC
-        TFM_MULTI_CORE_MULTI_CLIENT_CALL
-        RTE_USART5
-)
+    target_compile_definitions(platform_ns
+        PUBLIC
+            TFM_MULTI_CORE_MULTI_CLIENT_CALL
+            RTE_USART5
+    )
 
-target_link_libraries(platform_ns
-    PRIVATE
-        psa_interface
-)
+    target_link_libraries(platform_ns
+        PRIVATE
+            psa_interface
+    )
+endif()
 
 ########################### export sources #####################################
 
