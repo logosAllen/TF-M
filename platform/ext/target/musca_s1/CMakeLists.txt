@@ -105,26 +105,28 @@ target_compile_definitions(platform_s
 
 #========================= Platform Non-Secure ================================#
 
-target_sources(platform_ns
-    PRIVATE
-        Native_Driver/uart_pl011_drv.c
-        Native_Driver/timer_cmsdk_drv.c
-        CMSIS_Driver/Driver_USART.c
-        Device/Source/system_core_init.c
-        Device/Source/device_definition.c
-        $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
-        $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
-)
+if(NS)
+    target_sources(platform_ns
+        PRIVATE
+            Native_Driver/uart_pl011_drv.c
+            Native_Driver/timer_cmsdk_drv.c
+            CMSIS_Driver/Driver_USART.c
+            Device/Source/system_core_init.c
+            Device/Source/device_definition.c
+            $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
+            $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
+    )
 
-target_include_directories(platform_ns
-    PUBLIC
-        .
-        CMSIS_Driver/Config
-        Device/Config
-        Device/Include
-        Native_Driver
-        services/include
-)
+    target_include_directories(platform_ns
+        PUBLIC
+            .
+            CMSIS_Driver/Config
+            Device/Config
+            Device/Include
+            Native_Driver
+            services/include
+    )
+endif()
 
 #========================= Platform BL2 =======================================#
 

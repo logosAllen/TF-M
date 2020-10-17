@@ -62,22 +62,24 @@ target_compile_definitions(platform_s
 
 #========================= Platform Non-Secure ================================#
 
-target_include_directories(platform_ns
-    PUBLIC
-        .
-)
+if(NS)
+    target_include_directories(platform_ns
+        PUBLIC
+            .
+    )
 
-target_sources(platform_ns
-    PRIVATE
-        ../core/nrfx/mdk/system_nrf5340_application.c
-)
+    target_sources(platform_ns
+        PRIVATE
+            ../core/nrfx/mdk/system_nrf5340_application.c
+    )
 
-target_compile_definitions(platform_ns
-    PUBLIC
-        NRF5340_XXAA_APPLICATION
-        NRF_TRUSTZONE_NONSECURE
-        DOMAIN_NS=1
-)
+    target_compile_definitions(platform_ns
+        PUBLIC
+            NRF5340_XXAA_APPLICATION
+            NRF_TRUSTZONE_NONSECURE
+            DOMAIN_NS=1
+    )
+endif()
 
 #========================= Platform BL2 =======================================#
 
