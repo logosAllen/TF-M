@@ -69,6 +69,29 @@
       "revId": "e373be5f12074fcc91f07d105d01f8fb9fe19c9b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a128bc84_75c1eca2",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_multi_core_mem_check.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-10-18T08:58:57Z",
+      "side": 1,
+      "message": "These two did not appear in linker script.",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 53
+      },
+      "revId": "e373be5f12074fcc91f07d105d01f8fb9fe19c9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
