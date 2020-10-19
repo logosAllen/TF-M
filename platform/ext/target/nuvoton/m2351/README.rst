@@ -4,7 +4,7 @@ NuMaker-PFM-M2351
 Building TF-M
 --------------
 
-Build TF-M with M2351 by following commands: 
+Build TF-M with M2351 by following commands:
 
 .. code:: bash
 
@@ -25,10 +25,10 @@ Flashing Image with Nuvoton NuLink Tool
 NuMaker-PFM-M2351 board supports on board ICE called NuLink.
 Connect NuLink to PC with USB cable and using `NuLink Command Tool <https://github.com/OpenNuvoton/Nuvoton_Tools>`__
 to flashing the image.
-    
+
 The commands are as follows:
 
-.. code:: dos
+.. code:: doscon
 
     > NuLink_M2351_M261 -C
     > NuLink_M2351_M261 -E ALL
@@ -41,7 +41,7 @@ Debug with Keil MDK
 
 User could load debug symboles to debug TF-M with UV4 IDE of Keil MDK.
 
-.. code:: UV4 Initialization File
+. code::
 
     load "..\\..\\..\\..\\..\\..\\build\\bin\\bl2.axf" INCREMENTAL NOCODE
     load "..\\..\\..\\..\\..\\..\\build\\bin\\tfm_s.axf" INCREMENTAL NOCODE
