@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b74c7f67_5a576ac5",
+        "filename": "platform/ext/target/nuvoton/m2351/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-19T08:56:55Z",
+      "side": 1,
+      "message": "Can you confirm the copyright here? Should it belong to Nuvoton or not?",
+      "range": {
+        "startLine": 2,
+        "startChar": 2,
+        "endLine": 2,
+        "endChar": 54
+      },
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "236cdd25_287d9a3a",
+        "filename": "platform/ext/target/nuvoton/m2351/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-19T08:56:55Z",
+      "side": 1,
+      "message": "Trailing space",
+      "range": {
+        "startLine": 68,
+        "startChar": 7,
+        "endLine": 68,
+        "endChar": 8
+      },
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcb9586d_1bba4080",
+        "filename": "platform/ext/target/nuvoton/m2351/README.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-19T08:56:55Z",
+      "side": 1,
+      "message": "Trailing space",
+      "range": {
+        "startLine": 7,
+        "startChar": 44,
+        "endLine": 7,
+        "endChar": 45
+      },
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9ab17b3_8fc8fe3c",
+        "filename": "platform/ext/target/nuvoton/m2351/README.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-19T08:56:55Z",
+      "side": 1,
+      "message": "Can you please specify which option in following command is mandatory and which is optional?\nIt can be more precise to highlight the following command is an example, instead of a default one.",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fb2a218_2ea7588e",
+        "filename": "platform/ext/target/nuvoton/m2351/README.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-19T08:56:55Z",
+      "side": 1,
+      "message": "According to the files upstreamed, it looks like GCC, Armclang and IAR are all supported.\nCould you please add more description to specify the Compiler supported?",
+      "range": {
+        "startLine": 16,
+        "startChar": 13,
+        "endLine": 16,
+        "endChar": 60
+      },
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
