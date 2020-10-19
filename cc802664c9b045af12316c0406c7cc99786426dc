@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "0c59526e_41e050f9",
+        "filename": "platform/ext/target/musca_b1_secure_enclave/CMSIS_Driver/Driver_GFC100_EFlash.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2020-10-19T12:57:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6d96f1f_34cf79ec",
+      "revId": "cc802664c9b045af12316c0406c7cc99786426dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d4f44d9_4d991340",
         "filename": "platform/ext/target/musca_b1_secure_enclave/Libraries/mt25ql_flash_lib.c",
         "patchSetId": 10
@@ -67,6 +85,24 @@
       "revId": "cc802664c9b045af12316c0406c7cc99786426dc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53785bd0_28441e13",
+        "filename": "platform/ext/target/musca_b1_secure_enclave/Libraries/mt25ql_flash_lib.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2020-10-19T12:57:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d4f44d9_4d991340",
+      "revId": "cc802664c9b045af12316c0406c7cc99786426dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
