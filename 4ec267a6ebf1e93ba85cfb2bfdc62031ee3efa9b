@@ -114,6 +114,172 @@
       "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1c06068_f6944f2f",
+        "filename": "platform/ext/target/nuvoton/m2351/bsp/Device/Nuvoton/M2351/Include/acmp_reg.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-10-19T10:51:42Z",
+      "side": 1,
+      "message": "tf-m suggests \"Max 80 characters length.\" Refer to docs/contributing/coding_guide.rst.\n\nBetter to align your code and comments",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 81
+      },
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "686e5ea5_c1ae4b62",
+        "filename": "platform/ext/target/nuvoton/m2351/bsp/Device/Nuvoton/M2351/Source/ARM/startup_M2351.s",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-10-19T10:51:42Z",
+      "side": 1,
+      "message": "remove the tap",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 2
+      },
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7876e334_03f110e1",
+        "filename": "platform/ext/target/nuvoton/m2351/bsp/Device/Nuvoton/M2351/Source/ARM/startup_M2351.s",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-10-19T10:51:42Z",
+      "side": 1,
+      "message": "remove all the extra spaces",
+      "range": {
+        "startLine": 78,
+        "startChar": 54,
+        "endLine": 78,
+        "endChar": 56
+      },
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d02032cd_5150beec",
+        "filename": "platform/ext/target/nuvoton/m2351/bsp/Device/Nuvoton/M2351/Source/GCC/semihosting.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-10-19T10:51:42Z",
+      "side": 1,
+      "message": "missing license for this file",
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd76cb72_10505717",
+        "filename": "platform/ext/target/nuvoton/m2351/bsp/Device/Nuvoton/M2351/Source/GCC/startup_M2351.S",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-10-19T10:51:42Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 4
+      },
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "396fc49a_526fa97d",
+        "filename": "platform/ext/target/nuvoton/m2351/partition/region_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-10-19T10:51:42Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 95,
+        "startChar": 69,
+        "endLine": 95,
+        "endChar": 72
+      },
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0a50a37_e31152b0",
+        "filename": "platform/ext/target/nuvoton/m2351/plat_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-10-19T10:51:42Z",
+      "side": 1,
+      "message": "remove this space line",
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5b711e4_6410dab7",
+        "filename": "platform/ext/target/nuvoton/m2351/target_cfg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-10-19T10:51:42Z",
+      "side": 1,
+      "message": "remove the space line",
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
