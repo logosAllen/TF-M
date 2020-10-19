@@ -38,7 +38,7 @@ following commands:
 
     $ mkdir build && cd build
     $ cmake -DTFM_PLATFORM=nordic_nrf/nrf5340pdk_nrf5340_cpuapp \
-            -DCMAKE_TOOLCHAIN_FILE=../toolchain_GNUARM.cmake \
+            -DTFM_TOOLCHAIN_FILE=`readlink -f ../toolchain_GNUARM.cmake` \
             ../
     $ make install
 
