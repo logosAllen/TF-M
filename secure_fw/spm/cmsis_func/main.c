@@ -30,10 +30,15 @@ __asm("  .global __ARM_use_no_argv\n");
 #error Only TFM_LVL 1 is supported for library model!
 #endif
 
-#define PRINT_TFM_VERSION  SPMLOG_INFMSGVAL("Booting TFM v", VERSION_MAJOR); \
-                           SPMLOG_INFMSGVAL(".", VERSION_MINOR); \
-                           SPMLOG_INFMSG(" "); \
-                           SPMLOG_INFMSG(VERSION_STRING); \
+#define NumToStr(x)        #x
+#define Num_Str(x)         NumToStr(x)
+
+#define PRINT_TFM_VERSION  SPMLOG_INFMSG("Booting TFM v");        \
+                           SPMLOG_INFMSG(Num_Str(VERSION_MAJOR)); \
+                           SPMLOG_INFMSG(".");                    \
+                           SPMLOG_INFMSG(Num_Str(VERSION_MINOR)); \
+                           SPMLOG_INFMSG(" ");                    \
+                           SPMLOG_INFMSG(VERSION_STRING);         \
                            SPMLOG_INFMSG("\r\n")
 
 REGION_DECLARE(Image$$, ARM_LIB_STACK_MSP,  $$ZI$$Base);
@@ -84,7 +89,8 @@ static int32_t tfm_core_init(void)
     SPMLOG_INFMSG("\033[1;34m[Sec Thread] Secure image initializing!\033[0m\r\n");
 
 #ifdef TFM_CORE_DEBUG
-    SPMLOG_DBGMSGVAL("TF-M isolation level is: ", TFM_LVL);
+    SPMLOG_DBGMSG("TF-M isolation level is: ");
+    SPMLOG_DBGMSG(Num_Str(TFM_LVL));
     SPMLOG_DBGMSG("\r\n");
 #endif
 
