@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de363f9f_9bdd6d1f",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld.template",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-10-19T13:17:02Z",
+      "side": 1,
+      "message": "Hmm, this change shows the limitation of the current linker script organization. We should allow platforms to include other sections without affecting the common script. \n\nHow about this :\n\nAt the top declare something like :\n\n#ifdef PLAT_XTRA_LD\n#include PLAT_XTRA_LD\n#endif\n\n\nThen the platform can define this custom script within its platform folder. This needs to be done for sct and IAR.\n\nThis need not be done now, but can be taken up as a second step.",
+      "revId": "c6d00a874915cf861d279b5bc4ed8b5e6e09ce02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77301eb9_2caf3687",
+        "filename": "platform/include/tfm_plat_psa_proxy.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-10-19T13:17:02Z",
+      "side": 1,
+      "message": "Why is this needed ? Presumably this will only be included by the Secure enclave platforms needing address translation ?",
+      "range": {
+        "startLine": 15,
+        "startChar": 7,
+        "endLine": 15,
+        "endChar": 33
+      },
+      "revId": "c6d00a874915cf861d279b5bc4ed8b5e6e09ce02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc599132_90723554",
+        "filename": "secure_fw/partitions/psa_proxy/psa_proxy.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-10-19T13:17:02Z",
+      "side": 1,
+      "message": "I guess as a first implementation this is OK, but might be better to return to SPM and wait for signal to fetch the reply.",
+      "revId": "c6d00a874915cf861d279b5bc4ed8b5e6e09ce02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
