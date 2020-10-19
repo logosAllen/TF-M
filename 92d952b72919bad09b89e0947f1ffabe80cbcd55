@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "509e5747_0b4d782a",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_private.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-10-19T15:05:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f022b42_2083a1f2",
+      "range": {
+        "startLine": 17,
+        "startChar": 40,
+        "endLine": 17,
+        "endChar": 44
+      },
+      "revId": "92d952b72919bad09b89e0947f1ffabe80cbcd55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5725bae9_ce8c2ecf",
         "filename": "secure_fw/partitions/crypto/tfm_crypto_private.h",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "92d952b72919bad09b89e0947f1ffabe80cbcd55",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b92b3a6e_77cdd4b7",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_private.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-10-19T15:05:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5725bae9_ce8c2ecf",
+      "range": {
+        "startLine": 29,
+        "startChar": 75,
+        "endLine": 29,
+        "endChar": 76
+      },
+      "revId": "92d952b72919bad09b89e0947f1ffabe80cbcd55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -83,6 +131,30 @@
       "side": 1,
       "message": "I think PROGRAMMER_ERROR should be the correct error here, because the error case only occurs if the client has passed a malformed message, which should result in the connection being invalidated.\n\nPSA FF-M pg 69 says this:\n\n    The call is a PROGRAMMER ERROR if one or more of the following are true:\n        [...]\n        • The message is unrecognized by the RoT Service or incorrectly formatted.\n\n\nThis also might be a good time to clean up the incorrect usage of CONNECTION_REFUSED in the service.",
       "parentUuid": "04a783ef_aa7d29ca",
+      "range": {
+        "startLine": 30,
+        "startChar": 27,
+        "endLine": 30,
+        "endChar": 51
+      },
+      "revId": "92d952b72919bad09b89e0947f1ffabe80cbcd55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efa334e1_f5e85e14",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_private.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-10-19T15:05:00Z",
+      "side": 1,
+      "message": "I have removed the CONNECTION REFUSED error.  Changed the error for IPC mode.",
+      "parentUuid": "de4e9320_b33f9b12",
       "range": {
         "startLine": 30,
         "startChar": 27,
@@ -141,6 +213,54 @@
     },
     {
       "key": {
+        "uuid": "cead8372_0cfb1720",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_private.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-10-19T15:05:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a06917f_5c2780f0",
+      "range": {
+        "startLine": 34,
+        "startChar": 44,
+        "endLine": 34,
+        "endChar": 48
+      },
+      "revId": "92d952b72919bad09b89e0947f1ffabe80cbcd55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d35e0b48_c670f18b",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_private.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-10-19T15:05:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94776752_6678b3bc",
+      "range": {
+        "startLine": 34,
+        "startChar": 66,
+        "endLine": 34,
+        "endChar": 70
+      },
+      "revId": "92d952b72919bad09b89e0947f1ffabe80cbcd55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "869815f9_8743c255",
         "filename": "secure_fw/partitions/crypto/tfm_crypto_private.h",
         "patchSetId": 4
@@ -161,6 +281,30 @@
       "revId": "92d952b72919bad09b89e0947f1ffabe80cbcd55",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "884b6b79_c0f3c43d",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_private.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-10-19T15:05:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "869815f9_8743c255",
+      "range": {
+        "startLine": 40,
+        "startChar": 16,
+        "endLine": 40,
+        "endChar": 50
+      },
+      "revId": "92d952b72919bad09b89e0947f1ffabe80cbcd55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
