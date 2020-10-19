@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "1df428df_e6b31e9d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-19T17:27:08Z",
+      "side": 1,
+      "message": "Please modify to:\nPlatform: Adding Nuvoton M2351 support",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd343869_f8e79bbd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-19T17:27:08Z",
+      "side": 1,
+      "message": "Missing mandatory field:\nSigned-off-by: \u003cNAME\u003e \u003cemail\u003e",
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b74c7f67_5a576ac5",
         "filename": "platform/ext/target/nuvoton/m2351/CMakeLists.txt",
         "patchSetId": 2
@@ -13,6 +53,30 @@
       "writtenOn": "2020-10-19T08:56:55Z",
       "side": 1,
       "message": "Can you confirm the copyright here? Should it belong to Nuvoton or not?",
+      "range": {
+        "startLine": 2,
+        "startChar": 2,
+        "endLine": 2,
+        "endChar": 54
+      },
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9888328_f66c90e4",
+        "filename": "platform/ext/target/nuvoton/m2351/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-19T17:27:08Z",
+      "side": 1,
+      "message": "Not necessarily.  If this is a copy of an arm platform then arm copyright should remain and of course Nuvoton copyright can be added.",
+      "parentUuid": "b74c7f67_5a576ac5",
       "range": {
         "startLine": 2,
         "startChar": 2,
@@ -117,6 +181,29 @@
     },
     {
       "key": {
+        "uuid": "e8336431_61837c9d",
+        "filename": "platform/ext/target/nuvoton/m2351/README.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-19T17:27:08Z",
+      "side": 1,
+      "message": "License identifier is not necessary in rst files. you can remove",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 39
+      },
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c1c06068_f6944f2f",
         "filename": "platform/ext/target/nuvoton/m2351/bsp/Device/Nuvoton/M2351/Include/acmp_reg.h",
         "patchSetId": 2
@@ -186,6 +273,52 @@
     },
     {
       "key": {
+        "uuid": "23c33993_07f8fccb",
+        "filename": "platform/ext/target/nuvoton/m2351/bsp/Device/Nuvoton/M2351/Source/ARM/startup_M2351.s",
+        "patchSetId": 2
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-19T17:27:08Z",
+      "side": 1,
+      "message": "What is this function meant for?",
+      "range": {
+        "startLine": 478,
+        "startChar": 9,
+        "endLine": 478,
+        "endChar": 21
+      },
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dda153b_0dcec10f",
+        "filename": "platform/ext/target/nuvoton/m2351/bsp/Device/Nuvoton/M2351/Source/GCC/_syscalls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-19T17:27:08Z",
+      "side": 1,
+      "message": "GPL license is not allowed in tf-m",
+      "range": {
+        "startLine": 3,
+        "startChar": 51,
+        "endLine": 3,
+        "endChar": 68
+      },
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d02032cd_5150beec",
         "filename": "platform/ext/target/nuvoton/m2351/bsp/Device/Nuvoton/M2351/Source/GCC/semihosting.h",
         "patchSetId": 2
@@ -220,6 +353,103 @@
         "endLine": 14,
         "endChar": 4
       },
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d224cb90_87e3756b",
+        "filename": "platform/ext/target/nuvoton/m2351/cmsis_drivers/Driver_Flash.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-19T17:27:08Z",
+      "side": 1,
+      "message": "Those files which originated from ARM platform the original Copyright must remain, but if you updated it then you can add Nuvoton copyright.",
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b832333e_cc59d311",
+        "filename": "platform/ext/target/nuvoton/m2351/debug/debug.ini",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-19T17:27:08Z",
+      "side": 1,
+      "message": "I assume these (*.ini) are IDE related files. Are these necessary to upstream?",
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f73b98e_51989809",
+        "filename": "platform/ext/target/nuvoton/m2351/device/source/armclang/m2351_bl2.sct",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-19T17:27:08Z",
+      "side": 1,
+      "message": "this is not necessary in the new build system",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 65
+      },
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ec0e4a7_c408c169",
+        "filename": "platform/ext/target/nuvoton/m2351/device/source/armclang/m2351_ns.sct",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-19T17:27:08Z",
+      "side": 1,
+      "message": "you can remove",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 65
+      },
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "163cdc55_1f4e8207",
+        "filename": "platform/ext/target/nuvoton/m2351/device/source/armclang/m2351_s.sct",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-19T17:27:08Z",
+      "side": 1,
+      "message": "you can remove",
       "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
