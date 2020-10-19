@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ae3e2fd8_11b9ad57",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-10-19T08:17:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "43581572_784e209f",
+      "range": {
+        "startLine": 26,
+        "startChar": 38,
+        "endLine": 26,
+        "endChar": 47
+      },
+      "revId": "e373be5f12074fcc91f07d105d01f8fb9fe19c9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84a80b57_ce673ce8",
         "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-10-18T14:17:15Z",
       "side": 1,
       "message": "Change name? And it seems not to be used in codes.",
+      "range": {
+        "startLine": 159,
+        "startChar": 4,
+        "endLine": 159,
+        "endChar": 20
+      },
+      "revId": "e373be5f12074fcc91f07d105d01f8fb9fe19c9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "212729b7_edad8e97",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-10-19T08:17:52Z",
+      "side": 1,
+      "message": "It\u0027s for library model, keep it as it is.",
+      "parentUuid": "84a80b57_ce673ce8",
       "range": {
         "startLine": 159,
         "startChar": 4,
@@ -92,6 +140,30 @@
       "revId": "e373be5f12074fcc91f07d105d01f8fb9fe19c9b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7565341f_5fe9434c",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-10-19T08:17:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "91d5f04a_1866c27a",
+      "range": {
+        "startLine": 294,
+        "startChar": 4,
+        "endLine": 294,
+        "endChar": 16
+      },
+      "revId": "e373be5f12074fcc91f07d105d01f8fb9fe19c9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
