@@ -22,6 +22,30 @@
       "revId": "1be81e44dba39a69241bc5d5e8c848959f271352",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8c190fc_d409e475",
+        "filename": "platform/ext/target/musca_a/CMSIS_Driver/Driver_QSPI_Flash.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2020-10-19T15:15:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b21ebbcd_4d7a92ef",
+      "range": {
+        "startLine": 61,
+        "startChar": 38,
+        "endLine": 61,
+        "endChar": 58
+      },
+      "revId": "1be81e44dba39a69241bc5d5e8c848959f271352",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
