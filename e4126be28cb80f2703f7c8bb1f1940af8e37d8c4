@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47e64e03_2abb7fe2",
+        "filename": "platform/ext/target/musca_a/CMSIS_Driver/Driver_QSPI_Flash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-10-19T10:24:06Z",
+      "side": 1,
+      "message": "Please use a macro.  It could be added somewhere around line 50 or 58.\n\"#define DATA_ACCESS_SIZE (4u)\" maybe?\n\nOr you can make this definition generic based on the DriverCapabilities structure (for example using conditional/ternary operator).\nBit I wouldn\u0027t think it\u0027s important.",
+      "range": {
+        "startLine": 204,
+        "startChar": 14,
+        "endLine": 204,
+        "endChar": 15
+      },
+      "revId": "e4126be28cb80f2703f7c8bb1f1940af8e37d8c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a02967d_220543d8",
+        "filename": "platform/ext/target/musca_a/CMSIS_Driver/Driver_QSPI_Flash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-10-19T10:24:06Z",
+      "side": 1,
+      "message": "Exceeds 80 chars.",
+      "range": {
+        "startLine": 212,
+        "startChar": 8,
+        "endLine": 212,
+        "endChar": 82
+      },
+      "revId": "e4126be28cb80f2703f7c8bb1f1940af8e37d8c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
