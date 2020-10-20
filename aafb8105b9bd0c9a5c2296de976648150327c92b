@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c330e3c_87021311",
+        "filename": "bl2/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-20T13:06:51Z",
+      "side": 1,
+      "message": "This seems like it should be rolled into the current mbedtls patching support in lib/ext/mbedcrypto",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 23
+      },
+      "revId": "aafb8105b9bd0c9a5c2296de976648150327c92b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
