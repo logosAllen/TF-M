@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bc849557_97866eed",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld.template",
+        "patchSetId": 11
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-10-20T07:46:19Z",
+      "side": 1,
+      "message": "I agree, and I would add this to the list of missing improvements. It might will not be so simple as some of the changes needed to put to specific places.",
+      "parentUuid": "de363f9f_9bdd6d1f",
+      "revId": "c6d00a874915cf861d279b5bc4ed8b5e6e09ce02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "77301eb9_2caf3687",
         "filename": "platform/include/tfm_plat_psa_proxy.h",
         "patchSetId": 11
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "6966141f_0901869a",
+        "filename": "platform/include/tfm_plat_psa_proxy.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-10-20T07:46:19Z",
+      "side": 1,
+      "message": "I agree as I currently cannot imagine any other feature for proxy to be implemented at platform level. I rename this file and move the preprocessor conditional into secure_fw/partitions/psa_proxy/psa_proxy_shared_mem_mngr.c, to include this header if PSA_PROXY_ADDR_TRANSLATION is defined.",
+      "parentUuid": "77301eb9_2caf3687",
+      "range": {
+        "startLine": 15,
+        "startChar": 7,
+        "endLine": 15,
+        "endChar": 33
+      },
+      "revId": "c6d00a874915cf861d279b5bc4ed8b5e6e09ce02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc599132_90723554",
         "filename": "secure_fw/partitions/psa_proxy/psa_proxy.c",
         "patchSetId": 11
@@ -53,6 +95,24 @@
       "writtenOn": "2020-10-19T13:17:02Z",
       "side": 1,
       "message": "I guess as a first implementation this is OK, but might be better to return to SPM and wait for signal to fetch the reply.",
+      "revId": "c6d00a874915cf861d279b5bc4ed8b5e6e09ce02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37ed7e60_f2f5b216",
+        "filename": "secure_fw/partitions/psa_proxy/psa_proxy.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-10-20T07:46:19Z",
+      "side": 1,
+      "message": "Yes, this is currently a limitation can be fixed later. I mentioned it in the commit message (- All IPC message forwarding is a blocking call), let me know if you think this should be clarified there more.",
+      "parentUuid": "dc599132_90723554",
       "revId": "c6d00a874915cf861d279b5bc4ed8b5e6e09ce02",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
