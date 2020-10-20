@@ -45,6 +45,98 @@
       "revId": "5ae2aa16c05e3a623448da4d85a933f204b3da13",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f2b8556_a8c86eba",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-20T13:52:52Z",
+      "side": 1,
+      "message": "Would it be possible to invoke objcopy to directly create an axf with the required symbols instead of doing all 4 steps.\n\nIt seems like you might be able to pass objcopy --strip-all and then --keep-symbol\u003d\u003cx\u003e to achieve this.",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 4
+      },
+      "revId": "5ae2aa16c05e3a623448da4d85a933f204b3da13",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5de9b0c8_51df677d",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-20T13:52:52Z",
+      "side": 1,
+      "message": "Install it typically reserved for information that is required for system integrators / final binaries, this seems like it would be an intermediate byproduct and hence wouldn\u0027t be installed.",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 3
+      },
+      "revId": "5ae2aa16c05e3a623448da4d85a933f204b3da13",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e448f9cc_19b6b740",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-20T13:52:52Z",
+      "side": 1,
+      "message": "If we have produced the axf file, would it not be possible to do a single-pass operation in the previous macro and use a `target_link_libraries` directive to perform the link there. This would mean that SHARED_CODE_PATH would not be required.",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 4
+      },
+      "revId": "5ae2aa16c05e3a623448da4d85a933f204b3da13",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "384012a0_d51bb7ed",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-20T13:52:52Z",
+      "side": 1,
+      "message": "as a `compiler` macro, this should be declared in the toolchain file. I\u0027d suggest it be renamed, but as a wrapper around objcopy it might also be possible to be folded into the other simplified macros",
+      "range": {
+        "startLine": 260,
+        "startChar": 4,
+        "endLine": 260,
+        "endChar": 25
+      },
+      "revId": "5ae2aa16c05e3a623448da4d85a933f204b3da13",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
