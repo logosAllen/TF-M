@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46d41984_02472864",
+        "filename": "platform/ext/target/cypress/psoc64/config.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-10-20T23:06:51Z",
+      "side": 1,
+      "message": "I wonder if \"The only difference is that in the default configuration CY semaphore structures are allocated on NSPE (CM4) side, not on SPE (CM0P).\" might be slightly clearer.",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 68
+      },
+      "revId": "5732861faf594703660047ddb40aeba73dbdec9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
