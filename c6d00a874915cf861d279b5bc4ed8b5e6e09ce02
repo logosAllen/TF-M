@@ -84,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "9f7d26ac_d3c793dd",
+        "filename": "platform/include/tfm_plat_psa_proxy.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-10-20T09:53:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6966141f_0901869a",
+      "range": {
+        "startLine": 15,
+        "startChar": 7,
+        "endLine": 15,
+        "endChar": 33
+      },
+      "revId": "c6d00a874915cf861d279b5bc4ed8b5e6e09ce02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc599132_90723554",
         "filename": "secure_fw/partitions/psa_proxy/psa_proxy.c",
         "patchSetId": 11
