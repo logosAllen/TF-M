@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ead3d99_89781217",
+        "filename": "docs/design_documents/tfm_log_system_design_document.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-10-20T03:06:23Z",
+      "side": 1,
+      "message": "The following 3 LOG APIs output the given \u0027msg\u0027 with hexadecimal formatted \u0027val\u0027 together. These APIs provide constrained ability to output numbers inside SPM. The \u0027msg\u0027 can be skipped with giving an empty string like \"\". And these APIs supports constant \u0027msg\u0027 string only, giving a runtime string as parameter \u0027msg\u0027 would potentially cause a runtime error.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 47
+      },
+      "revId": "c5b43ad9919604c111057de75cc4895a11cb71db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a19e384_2258f62a",
+        "filename": "docs/design_documents/tfm_log_system_design_document.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-10-20T03:06:23Z",
+      "side": 1,
+      "message": "A C-function needs to work as an underlayer for these APIs as string formatting is required. Check \u0027spm_log_msgval\u0027 for details.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 76
+      },
+      "revId": "c5b43ad9919604c111057de75cc4895a11cb71db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11d203e9_94cff235",
+        "filename": "docs/design_documents/tfm_log_system_design_document.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-10-20T03:06:23Z",
+      "side": 1,
+      "message": "output the given message plus one value as hexadecimal. The message can be skipped if the \u0027msg\u0027 is \u0027NULL\u0027 or \u0027len\u0027 equals 0. The formatted hexadecimal string for \u0027value\u0027 has a \u00270x\u0027 prefix and leading zeros are not stripped.\nThis function rely on HAL API tfm_hal_output_spm_log to output the formatted string.",
+      "range": {
+        "startLine": 73,
+        "startChar": 23,
+        "endLine": 74,
+        "endChar": 28
+      },
+      "revId": "c5b43ad9919604c111057de75cc4895a11cb71db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20a7e7d7_b9d46483",
+        "filename": "docs/design_documents/tfm_log_system_design_document.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-10-20T03:06:23Z",
+      "side": 1,
+      "message": "return type is missing.",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 16
+      },
+      "revId": "c5b43ad9919604c111057de75cc4895a11cb71db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
