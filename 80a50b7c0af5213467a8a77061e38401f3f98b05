@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "36da3aa2_ad5abd74",
+        "filename": "secure_fw/spm/include/tfm_spm_log.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-10-20T06:11:21Z",
+      "side": 1,
+      "message": "Mentioned in below comments.",
+      "parentUuid": "896ba326_5cfd63b8",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 13,
+        "endChar": 22
+      },
+      "revId": "80a50b7c0af5213467a8a77061e38401f3f98b05",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57993f5c_0a9c6f33",
         "filename": "secure_fw/spm/include/tfm_spm_log.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "80a50b7c0af5213467a8a77061e38401f3f98b05",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db573e2a_90da5e6a",
+        "filename": "secure_fw/spm/include/tfm_spm_log.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-10-20T06:11:21Z",
+      "side": 1,
+      "message": "yes, need tfm_hal_output_spm_log.",
+      "parentUuid": "57993f5c_0a9c6f33",
+      "range": {
+        "startLine": 14,
+        "startChar": 10,
+        "endLine": 14,
+        "endChar": 28
+      },
+      "revId": "80a50b7c0af5213467a8a77061e38401f3f98b05",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
