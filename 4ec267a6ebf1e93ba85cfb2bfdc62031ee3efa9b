@@ -89,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "ab972e34_f3699990",
+        "filename": "platform/ext/target/nuvoton/m2351/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2020-10-20T03:43:59Z",
+      "side": 1,
+      "message": "I copy and modify the file from Arm. So I think the copyright should still be Arm.",
+      "parentUuid": "b74c7f67_5a576ac5",
+      "range": {
+        "startLine": 2,
+        "startChar": 2,
+        "endLine": 2,
+        "endChar": 54
+      },
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "236cdd25_287d9a3a",
         "filename": "platform/ext/target/nuvoton/m2351/CMakeLists.txt",
         "patchSetId": 2
@@ -158,6 +182,54 @@
     },
     {
       "key": {
+        "uuid": "263c5909_0c2943bf",
+        "filename": "platform/ext/target/nuvoton/m2351/README.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2020-10-20T03:43:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e9ab17b3_8fc8fe3c",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "92d63a2e_3fbae6e0",
+        "filename": "platform/ext/target/nuvoton/m2351/README.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2020-10-20T03:43:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fcb9586d_1bba4080",
+      "range": {
+        "startLine": 7,
+        "startChar": 44,
+        "endLine": 7,
+        "endChar": 45
+      },
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5fb2a218_2ea7588e",
         "filename": "platform/ext/target/nuvoton/m2351/README.rst",
         "patchSetId": 2
@@ -178,6 +250,30 @@
       "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08346b1d_f07d94e3",
+        "filename": "platform/ext/target/nuvoton/m2351/README.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2020-10-20T03:43:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5fb2a218_2ea7588e",
+      "range": {
+        "startLine": 16,
+        "startChar": 13,
+        "endLine": 16,
+        "endChar": 60
+      },
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -248,6 +344,30 @@
       "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "716c056a_367c6d5d",
+        "filename": "platform/ext/target/nuvoton/m2351/bsp/Device/Nuvoton/M2351/Include/acmp_reg.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2020-10-20T03:43:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9e10307c_61981a69",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 81
+      },
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
