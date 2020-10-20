@@ -46,6 +46,10 @@ endif()
 
 # If configured for tests, load config specific to tests overriding defaults.
 if (TEST_PSA_API)
+    if (${TEST_PSA_API} STREQUAL "IPC" AND NOT TFM_PSA_API)
+        message(FATAL_ERROR "PSA Arch FF test suite requires IPC model")
+    endif()
+
     include(config/tests/config_test_psa_api.cmake)
 endif()
 
