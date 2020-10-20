@@ -93,6 +93,30 @@
       "revId": "749619384fcb079a5ac9cb42984e7a67c49a4a0d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a819cf0b_94777596",
+        "filename": "docs/getting_started/tfm_build_instruction.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-10-20T10:17:26Z",
+      "side": 1,
+      "message": "I think there are nuances to the override. It is not necessary to override as in some cases it could be just checking some values and setting it conditionally. Or could be just a validation check in the config. It depends on the config implementation really. So \"overrides all previous settings\" may not be entirely true.\n\nThis is just the oder of config file evaluation and whether the setting is overridden or not depends on implementation. I think if something isn\u0027t working, having a sentence at top is enough to point out this to people. Repeating it for every step seems a bit over the top.",
+      "parentUuid": "32432c1b_a6b18895",
+      "range": {
+        "startLine": 47,
+        "startChar": 81,
+        "endLine": 47,
+        "endChar": 106
+      },
+      "revId": "749619384fcb079a5ac9cb42984e7a67c49a4a0d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
