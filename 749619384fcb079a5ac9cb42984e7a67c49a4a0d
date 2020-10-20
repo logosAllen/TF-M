@@ -69,6 +69,30 @@
       "revId": "749619384fcb079a5ac9cb42984e7a67c49a4a0d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32432c1b_a6b18895",
+        "filename": "docs/getting_started/tfm_build_instruction.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-20T10:09:03Z",
+      "side": 1,
+      "message": "One of my aims for repeating it was to make it as likely as possible that people would notice the subtleties of the overriding order. This is unfortunately one of the least intuitive bits of the new buildsystem, particularly where the command-line is concerned as people would rightly expect their command-line options to override all others. I worry that having it as one sentence at the start might make it easier to miss, which would then cause more confusion when overriding isn\u0027t working as people (rightly) expect it should. I\u0027d prefer to keep the original form for this reason.",
+      "parentUuid": "768bfedf_b51d91b8",
+      "range": {
+        "startLine": 47,
+        "startChar": 81,
+        "endLine": 47,
+        "endChar": 106
+      },
+      "revId": "749619384fcb079a5ac9cb42984e7a67c49a4a0d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
