@@ -48,6 +48,75 @@
     },
     {
       "key": {
+        "uuid": "79adb759_b7cdb80c",
+        "filename": "cmake/Common/Utils.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-20T13:57:32Z",
+      "side": 1,
+      "message": "I\u0027d prefer if this Utils.cmake file were removed in future, as it is not clear what its function is and why these particular functions are `util` and not in another specific file. I think it is best to avoid adding to it to make the work of removing it in future easier.",
+      "range": {
+        "startLine": 107,
+        "startChar": 6,
+        "endLine": 107,
+        "endChar": 27
+      },
+      "revId": "5ae2aa16c05e3a623448da4d85a933f204b3da13",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87c9de22_ca5a624d",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-20T13:57:32Z",
+      "side": 1,
+      "message": "Is it required to link to all of these libraries? It seems like the current code sharing is mainly mbedtls code, so would it be possible to interface directly with either the crypto partition static library or it\u0027s underlying mbedtls static library?",
+      "range": {
+        "startLine": 121,
+        "startChar": 17,
+        "endLine": 130,
+        "endChar": 24
+      },
+      "revId": "5ae2aa16c05e3a623448da4d85a933f204b3da13",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ac35653_e6aa6058",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-20T13:57:32Z",
+      "side": 1,
+      "message": "NOT TFM_CODE_SHARING_PATH",
+      "range": {
+        "startLine": 132,
+        "startChar": 8,
+        "endLine": 132,
+        "endChar": 48
+      },
+      "revId": "5ae2aa16c05e3a623448da4d85a933f204b3da13",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3f2b8556_a8c86eba",
         "filename": "toolchain_GNUARM.cmake",
         "patchSetId": 2
