@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c6fb7ca_b5579877",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-21T08:30:00Z",
+      "side": 1,
+      "message": "At some point we might want to look into having a cmakelists file in the root of the tf-m tests repo, which includes the app/ test/ and log/ directories. We could then unify these 3 includes into one.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 75
+      },
+      "revId": "d1c81319f71e9bce82aa5f32e7890c142388e916",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
