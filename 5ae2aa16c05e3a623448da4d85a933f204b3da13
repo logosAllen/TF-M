@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "5c5ac6f2_802e6c2e",
+        "filename": "cmake/Common/Utils.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-21T11:45:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "79adb759_b7cdb80c",
+      "range": {
+        "startLine": 107,
+        "startChar": 6,
+        "endLine": 107,
+        "endChar": 27
+      },
+      "revId": "5ae2aa16c05e3a623448da4d85a933f204b3da13",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87c9de22_ca5a624d",
         "filename": "secure_fw/CMakeLists.txt",
         "patchSetId": 2
@@ -82,6 +106,30 @@
       "writtenOn": "2020-10-20T13:57:32Z",
       "side": 1,
       "message": "Is it required to link to all of these libraries? It seems like the current code sharing is mainly mbedtls code, so would it be possible to interface directly with either the crypto partition static library or it\u0027s underlying mbedtls static library?",
+      "range": {
+        "startLine": 121,
+        "startChar": 17,
+        "endLine": 130,
+        "endChar": 24
+      },
+      "revId": "5ae2aa16c05e3a623448da4d85a933f204b3da13",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5141c392_a875e260",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-21T11:45:33Z",
+      "side": 1,
+      "message": "The idea is that code sharing can be generic feature not only crypto code related. It could be use to share the code of peripheral\u0027s driver which used both bl2 and tfm_s (i.e.: flash driver). The list is created here that the weaken-ing functionality (HideSymbols.cmake) can hide the code regardless in which library it is. With the old build system this list was not necessary because the list of libraries which are composing the tfm_s target was easy to get. I have tried to get them in the new build system as well but I failed.",
+      "parentUuid": "87c9de22_ca5a624d",
       "range": {
         "startLine": 121,
         "startChar": 17,
@@ -114,6 +162,30 @@
       "revId": "5ae2aa16c05e3a623448da4d85a933f204b3da13",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf1dbb43_c7cae9ca",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-21T11:45:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7ac35653_e6aa6058",
+      "range": {
+        "startLine": 132,
+        "startChar": 8,
+        "endLine": 132,
+        "endChar": 48
+      },
+      "revId": "5ae2aa16c05e3a623448da4d85a933f204b3da13",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +235,30 @@
     },
     {
       "key": {
+        "uuid": "a81b2b35_19765631",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-21T11:45:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5de9b0c8_51df677d",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 3
+      },
+      "revId": "5ae2aa16c05e3a623448da4d85a933f204b3da13",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e448f9cc_19b6b740",
         "filename": "toolchain_GNUARM.cmake",
         "patchSetId": 2
@@ -174,6 +270,30 @@
       "writtenOn": "2020-10-20T13:52:52Z",
       "side": 1,
       "message": "If we have produced the axf file, would it not be possible to do a single-pass operation in the previous macro and use a `target_link_libraries` directive to perform the link there. This would mean that SHARED_CODE_PATH would not be required.",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 4
+      },
+      "revId": "5ae2aa16c05e3a623448da4d85a933f204b3da13",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19d9de9b_14035c14",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-21T11:45:33Z",
+      "side": 1,
+      "message": "The main goal of SHARED_CODE_PATH is to make possible to add shared code to tfm_s if it is produced outside of tf-m build system. Let assume to have a custom bootloader with separated build system but use mbedtls as well. So if that build system capable to generate the shared_symbols.txt or shared_code.axf then it is possible to link against tfm_s.",
+      "parentUuid": "e448f9cc_19b6b740",
       "range": {
         "startLine": 255,
         "startChar": 0,
@@ -206,6 +326,30 @@
       "revId": "5ae2aa16c05e3a623448da4d85a933f204b3da13",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d3b7b74_c7ab0cab",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-21T11:45:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "384012a0_d51bb7ed",
+      "range": {
+        "startLine": 260,
+        "startChar": 4,
+        "endLine": 260,
+        "endChar": 25
+      },
+      "revId": "5ae2aa16c05e3a623448da4d85a933f204b3da13",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
