@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "ae4e91d0_4143b118",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-10-21T07:18:21Z",
+      "side": 1,
+      "message": "https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/6485/1/platform/CMakeLists.txt#115",
+      "parentUuid": "5ecc727b_6c5c5b92",
+      "range": {
+        "startLine": 116,
+        "startChar": 23,
+        "endLine": 116,
+        "endChar": 52
+      },
+      "revId": "6c45fd286a71c59e41e270c5d328b1f1d07f3cae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c800924a_3826eb0a",
         "filename": "secure_fw/spm/CMakeLists.txt",
         "patchSetId": 2
