@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89fec23e_10e6dff1",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-21T07:02:03Z",
+      "side": 1,
+      "message": "This is totally wrong.\nThis file only set the default values of CMake varibles.\nPlease reference the others:\nset(./interface/CMakeLists.txt 1 CACHE STRING \"xxx\")\nAdd adds definitions in the SPM CMakeLists.txt",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 38
+      },
+      "revId": "6c45fd286a71c59e41e270c5d328b1f1d07f3cae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ecc727b_6c5c5b92",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-21T07:02:03Z",
+      "side": 1,
+      "message": "Why does bl2 needs this too?",
+      "range": {
+        "startLine": 116,
+        "startChar": 23,
+        "endLine": 116,
+        "endChar": 52
+      },
+      "revId": "6c45fd286a71c59e41e270c5d328b1f1d07f3cae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c800924a_3826eb0a",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-21T07:02:03Z",
+      "side": 1,
+      "message": "I\u0027d suggest to add a dedicated spm_log library.\nPlease reference to the others and remember to user the LOG_LEVEL.",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 24
+      },
+      "revId": "6c45fd286a71c59e41e270c5d328b1f1d07f3cae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
