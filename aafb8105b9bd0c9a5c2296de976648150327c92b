@@ -22,6 +22,30 @@
       "revId": "aafb8105b9bd0c9a5c2296de976648150327c92b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b3c0ad8_3b7f2b7e",
+        "filename": "bl2/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-21T11:49:07Z",
+      "side": 1,
+      "message": "Do you mean just store this patch next to the others and might apply it regardless of TF_CODE_SHARING is enabled? Actually it should not has any effect on the crypto service. However it might cannot be unstreamed to mbedtls repo later.",
+      "parentUuid": "8c330e3c_87021311",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 23
+      },
+      "revId": "aafb8105b9bd0c9a5c2296de976648150327c92b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
