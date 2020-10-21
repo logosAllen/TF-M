@@ -142,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "d1e7f624_2289c5ac",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-21T11:53:07Z",
+      "side": 1,
+      "message": "I\u0027d suggest as a generic solution to provide a macro/function with the following signature:\n\ntfm_link_shared_code(target_to_link_to target_to_get_symbols_from [symbol [symbol ...]])\n\nThis way it can be kept generic, and also have better scope than just this toplevel secure_fw.There may be some subtleties, and possibly two functions might be required (one to create and one to consume), but I think this should work. We\u0027d then have one call to this function to link mbedcrypto_crypto_service to mbedcrypto_bl2, and could include more of them in future.",
+      "parentUuid": "5141c392_a875e260",
+      "range": {
+        "startLine": 121,
+        "startChar": 17,
+        "endLine": 130,
+        "endChar": 24
+      },
+      "revId": "5ae2aa16c05e3a623448da4d85a933f204b3da13",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7ac35653_e6aa6058",
         "filename": "secure_fw/CMakeLists.txt",
         "patchSetId": 2
