@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a48b9ff1_cc3fcbcb",
+        "filename": "secure_fw/spm/cmsis_func/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-10-21T08:18:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "84cabe01_7192358a",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 21
+      },
+      "revId": "0e62cb15368592ab24fbca20df47e0a7dd106c4d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fc0ef4a_06a40a85",
         "filename": "secure_fw/spm/cmsis_func/main.c",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "0e62cb15368592ab24fbca20df47e0a7dd106c4d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de3b5459_51bd91a5",
+        "filename": "secure_fw/spm/cmsis_func/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-10-21T08:18:59Z",
+      "side": 1,
+      "message": "Move to tfm_version.h make sense.",
+      "parentUuid": "0fc0ef4a_06a40a85",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 22
+      },
+      "revId": "0e62cb15368592ab24fbca20df47e0a7dd106c4d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
