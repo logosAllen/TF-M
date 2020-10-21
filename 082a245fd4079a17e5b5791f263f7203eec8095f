@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4b9dde49_868d2ef5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-10-21T07:01:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e28e1e3a_5cc8d167",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "082a245fd4079a17e5b5791f263f7203eec8095f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc408240_f72b2112",
         "filename": "platform/CMakeLists.txt",
         "patchSetId": 1
@@ -45,6 +69,53 @@
       "revId": "082a245fd4079a17e5b5791f263f7203eec8095f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61ef31b1_d7243b5b",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-10-21T07:01:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bc408240_f72b2112",
+      "range": {
+        "startLine": 84,
+        "startChar": 19,
+        "endLine": 84,
+        "endChar": 48
+      },
+      "revId": "082a245fd4079a17e5b5791f263f7203eec8095f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "907af1d2_c840fd7b",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-10-21T07:01:08Z",
+      "side": 1,
+      "message": "Don\u0027t need.",
+      "range": {
+        "startLine": 115,
+        "startChar": 12,
+        "endLine": 115,
+        "endChar": 54
+      },
+      "revId": "082a245fd4079a17e5b5791f263f7203eec8095f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
