@@ -46,6 +46,30 @@
       "revId": "aafb8105b9bd0c9a5c2296de976648150327c92b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f62227c7_6be36d4e",
+        "filename": "bl2/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-21T11:55:22Z",
+      "side": 1,
+      "message": "I think that would be better than duplicating the entire patching process - We\u0027d expect that patch to still produce correct crypto code so should be okay to always apply. There would also be the option of refactoring the patching code to allow better control of the patch files used, but I think it should definitely be centralised",
+      "parentUuid": "9b3c0ad8_3b7f2b7e",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 23
+      },
+      "revId": "aafb8105b9bd0c9a5c2296de976648150327c92b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
