@@ -153,7 +153,8 @@ Install the following tools:
 - Git tools v2.10.0
 - CMake (see the "Supported CMake versions" chapter)
 - GNU Make (see the "Supported make versions" chapter)
-- Python3 and the pip package manager (from Python 3.4 it's included)
+- Python3 (3.6 or newer) and the pip package manager
+  (from Python 3.4 it's included)
 - Python3 packages: *cryptography, pyasn1, yaml, jinja2 v2.10, cbor v1.0.0, click, imgtool v1.6.0*
 
   .. code-block:: bash
@@ -212,8 +213,8 @@ Install the following tools:
 - GNU make should be installed by selecting appropriate package during
   cygwin
   installation.
-- Python3 `(native Windows version) <https://www.python.org/downloads/>`__ and
-  the pip package manager (from Python 3.4 it's included)
+- Python3 (3.6 or newer) `(native Windows version) <https://www.python.org/downloads/>`__
+  and the pip package manager (from Python 3.4 it's included)
 - Python3 packages: *cryptography, pyasn1, yaml, jinja2 v2.10, cbor v1.0.0, click imgtool v1.6.0*
 
   .. code-block:: bash
@@ -374,7 +375,7 @@ To compile the TF-M User Guide
 
 The following additional tools are needed:
 
-    - Python3 and the following modules:
+    - Python3 (3.6 or newer) and the following modules:
     - Sphinx v1.7.9
     - m2r v0.2.0
     - sphinxcontrib-plantuml
@@ -411,7 +412,7 @@ For PDF generation:
 Windows + Cygwin
 """"""""""""""""
 Download and install the following tools:
-    - Python3 `(native Windows version) <https://www.python.org/downloads/>`__
+    - Python3 (3.6 or newer) `(native Windows version) <https://www.python.org/downloads/>`__
     - Pip packages *m2r, Sphinx, sphinx-rtd-theme sphinxcontrib-plantuml*
 
       .. code-block:: bash
