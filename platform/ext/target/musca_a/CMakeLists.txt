@@ -83,7 +83,6 @@ target_sources(platform_s
         CMSIS_Driver/Driver_QSPI_Flash.c
         CMSIS_Driver/Driver_MPC.c
         CMSIS_Driver/Driver_PPC.c
-        CMSIS_Driver/Driver_USART.c
         Device/Source/device_definition.c
         Device/Source/system_core_init.c
         Native_Driver/mpc_sie200_drv.c
@@ -96,12 +95,17 @@ target_sources(platform_s
         tfm_hal_isolation.c
         target_cfg.c
         Native_Driver/ppc_sse200_drv.c
-        Native_Driver/uart_pl011_drv.c
         Native_Driver/timer_cmsdk_drv.c
         ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_isolation_mpu_v8m.c
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
         Libraries/mt25ql_flash_lib.c
+)
+
+target_sources(platform_s_uart
+    INTERFACE
+        CMSIS_Driver/Driver_USART.c
+        Native_Driver/uart_pl011_drv.c
 )
 
 target_compile_options(platform_s
