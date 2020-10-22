@@ -58,8 +58,6 @@ target_include_directories(platform_s
 target_sources(platform_s
     PRIVATE
         cmsis_drivers/Driver_Flash.c
-        cmsis_drivers/Driver_USART.c
-        nrfx/drivers/src/nrfx_uarte.c
         nrfx/drivers/src/nrfx_nvmc.c
         nrfx_glue.c
         native_drivers/mpu_armv8m_drv.c
@@ -67,6 +65,12 @@ target_sources(platform_s
         spm_hal.c
         tfm_hal_isolation.c
         $<$<BOOL:TFM_PARTITION_PLATFORM>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
+)
+
+target_sources(platform_s_uart
+    INTERFACE
+        cmsis_drivers/Driver_USART.c
+        nrfx/drivers/src/nrfx_uarte.c
 )
 
 target_compile_options(platform_s
