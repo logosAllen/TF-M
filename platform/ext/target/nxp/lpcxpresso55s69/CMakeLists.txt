@@ -91,7 +91,6 @@ target_sources(platform_s
         Native_Driver/project_template/s/pin_mux.c
         Native_Driver/system_LPC55S69_cm33_core0.c
         ../common/CMSIS_Driver/Driver_Flash.c
-        ../common/CMSIS_Driver/Driver_USART.c
         ../common/Native_Driver/components/lists/generic_list.c
         ../common/Native_Driver/components/serial_manager/serial_manager.c
         ../common/Native_Driver/components/serial_manager/serial_port_uart.c
@@ -107,7 +106,6 @@ target_sources(platform_s
         ../common/Native_Driver/drivers/fsl_power.c
         ../common/Native_Driver/drivers/fsl_reset.c
         ../common/Native_Driver/drivers/fsl_rng.c
-        ../common/Native_Driver/drivers/fsl_usart.c
         ../common/Native_Driver/utilities/fsl_assert.c
         ../common/Native_Driver/utilities/fsl_sbrk.c
         ../common/Native_Driver/utilities/debug_console/fsl_debug_console.c
@@ -116,6 +114,12 @@ target_sources(platform_s
         ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_isolation_mpu_v8m.c
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
+)
+
+target_sources(platform_s_uart
+    INTERFACE
+        ../common/CMSIS_Driver/Driver_USART.c
+        ../common/Native_Driver/drivers/fsl_usart.c
 )
 
 target_compile_options(platform_s
