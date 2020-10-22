@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d528737_fe60fe75",
+        "filename": "platform/ext/target/cypress/psoc64/nv_counters.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-22T02:16:46Z",
+      "side": 1,
+      "message": "Sorry for a stupid question. Why we define nv_counters_offset and call nvc_flash_block here? It looks like FLASH_NV_COUTNERS_AREA_OFFSET/SIZE can be directly referred.",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 48
+      },
+      "revId": "017892d305b1382e2ea94fbc78a68ad6d3bb4561",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
