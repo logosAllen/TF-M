@@ -162,6 +162,35 @@ used which does not support all features.
 | TFM_CRYPTO_TEST_HKDF        | Test SHA-512 cryptography algorithm | ON            |
 +-----------------------------+-------------------------------------+---------------+
 
+TF-M Profiles
+-------------
+
+TF-M Profiles are implemented as a single cmake configuration file, under the
+``config/tfm_profile`` directory. The ultimate reference for Profiles is the
+design documents in the ``docs/design_documents/profiles/`` directory. A good
+understanding can also be gained quickly by looking at the Profile configuration
+files in ``config/profile``
+
+The table below describes some of the most important options controlled by each
+profile. Note that it is **NOT** definitive, some options have not been listed.
+
++----------------+-------------------------------------------------------------+
+| File           | Enabled options                                             |
++================+=============================================================+
+| Profile Small  | -DTFM_PSA_API=OFF                                           |
+|                | -DTFM_ISOLATION_LEVEL=1                                     |
+|                | -DMCUBOOT_NUMBER=1                                          |
+|                | -DTFM_PARTITION_PROTECTED_STORAGE=OFF                       |
+|                | -DTFM_PARTITION_PLATFORM=OFF                                |
+|                | -DTFM_PARTITION_AUDIT_LOG=OFF                               |
+|                | -DSYMMETRIC_INITIAL_ATTESTATION=OFF                         |
++----------------+-------------------------------------------------------------+
+| Profile Medium | -DTFM_PSA_API=ON                                            |
+|                | -DTFM_ISOLATION_LEVEL=2                                     |
+|                | -DMCUBOOT_NUMBER=2                                          |
+|                | -DTFM_PARTITION_AUDIT_LOG=OFF                               |
+|                | -DPS_CRYPTO_AEAD_ALG=PSA_ALG_CCM                            |
++----------------+-------------------------------------------------------------+
 
 PSA test configuration
 ----------------------
