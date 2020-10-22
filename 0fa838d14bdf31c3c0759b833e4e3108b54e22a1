@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20edb0e8_b9546e5a",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-22T11:27:11Z",
+      "side": 1,
+      "message": "When TFM_SPM_LOG_LEVEL is 0, the TFM_SPM_LOG_LEVEL compile definition wouldn\u0027t be defined.\nBut it is mandary, should be simply \"TFM_SPM_LOG_LEVEL\u003d${TFM_SPM_LOG_LEVEL}\"",
+      "range": {
+        "startLine": 84,
+        "startChar": 12,
+        "endLine": 84,
+        "endChar": 36
+      },
+      "revId": "0fa838d14bdf31c3c0759b833e4e3108b54e22a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
