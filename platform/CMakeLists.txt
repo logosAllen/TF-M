@@ -9,6 +9,7 @@ cmake_policy(SET CMP0076 NEW)
 cmake_policy(SET CMP0079 NEW)
 
 add_library(platform_s STATIC)
+add_library(platform_s_uart INTERFACE)
 add_library(platform_region_defs INTERFACE)
 
 # under the multicore topology, NS is declared in the same place as the PSA
@@ -43,12 +44,16 @@ target_sources(platform_s
         ext/common/tfm_hal_ps.c
         ext/common/tfm_hal_its.c
         ext/common/tfm_platform.c
-        ext/common/uart_stdout.c
         $<$<BOOL:${PLATFORM_DUMMY_ATTEST_HAL}>:ext/common/template/attest_hal.c>
         $<$<BOOL:${PLATFORM_DUMMY_NV_COUNTERS}>:ext/common/template/nv_counters.c>
         $<$<BOOL:${PLATFORM_DUMMY_CRYPTO_KEYS}>:ext/common/template/crypto_keys.c>
         $<$<BOOL:${PLATFORM_DUMMY_ROTPK}>:ext/common/template/tfm_rotpk.c>
         $<$<BOOL:${PLATFORM_DUMMY_IAK}>:ext/common/template/tfm_initial_attestation_key_material.c>
+)
+
+target_sources(platform_s_uart
+    INTERFACE
+        ext/common/uart_stdout.c
 )
 
 target_link_libraries(platform_s

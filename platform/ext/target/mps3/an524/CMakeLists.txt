@@ -84,17 +84,21 @@ target_sources(platform_s
         cmsis_drivers/Driver_Flash.c
         cmsis_drivers/Driver_MPC.c
         cmsis_drivers/Driver_PPC.c
-        cmsis_drivers/Driver_USART.c
         native_drivers/mpc_sie200_drv.c
         native_drivers/mpu_armv8m_drv.c
         native_drivers/ppc_sse200_drv.c
-        native_drivers/uart_cmsdk_drv.c
         native_drivers/timer_cmsdk_drv.c
         spm_hal.c
         target_cfg.c
         native_drivers/ppc_sse200_drv.c
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
+)
+
+target_sources(platform_s_uart
+    INTERFACE
+        cmsis_drivers/Driver_USART.c
+        native_drivers/uart_cmsdk_drv.c
 )
 
 target_compile_options(platform_s

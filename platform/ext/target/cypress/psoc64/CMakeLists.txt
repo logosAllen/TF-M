@@ -81,7 +81,6 @@ target_sources(platform_s
         ./Native_Driver/source/cy_ipc_pipe.c
         ./Native_Driver/source/cy_ipc_sema.c
         ./Native_Driver/source/cy_scb_common.c
-        ./Native_Driver/source/cy_scb_uart.c
         ./Native_Driver/source/cy_sysclk.c
         ./Native_Driver/source/cy_sysint.c
         ./Native_Driver/source/cy_syslib.c
@@ -99,7 +98,6 @@ target_sources(platform_s
         ./Native_Driver/generated_source/cycfg_system.c
         ./spm_hal.c
         ./CMSIS_Driver/Driver_Flash.c
-        ./CMSIS_Driver/Driver_USART.c
         ./target_cfg.c
         ./driver_smpu.c
         ./driver_ppu.c
@@ -110,6 +108,12 @@ target_sources(platform_s
         ./Device/Source/device_definition.c
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
+)
+
+target_sources(platform_s_uart
+    INTERFACE
+        ./CMSIS_Driver/Driver_USART.c
+        ./Native_Driver/source/cy_scb_uart.c
 )
 
 target_compile_definitions(platform_s
