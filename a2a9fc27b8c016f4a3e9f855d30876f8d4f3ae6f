@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "e5507f2f_83dca52f",
+        "filename": "platform/ext/target/nuvoton/m2351/README.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-10-22T09:30:32Z",
+      "side": 1,
+      "message": "could you double check this item, build error with\nregion `FLASH\u0027 overflowed by 5956 bytes\ncollect2: error: ld returned 1 exit status",
+      "range": {
+        "startLine": 18,
+        "startChar": 31,
+        "endLine": 18,
+        "endChar": 45
+      },
+      "revId": "a2a9fc27b8c016f4a3e9f855d30876f8d4f3ae6f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76654f3e_2fa9f6e8",
+        "filename": "platform/ext/target/nuvoton/m2351/README.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-10-22T09:30:32Z",
+      "side": 1,
+      "message": "should be NUVOTON/M2351/bl2.bin",
+      "range": {
+        "startLine": 41,
+        "startChar": 57,
+        "endLine": 41,
+        "endChar": 74
+      },
+      "revId": "a2a9fc27b8c016f4a3e9f855d30876f8d4f3ae6f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c9446c04_feec3bc8",
         "filename": "platform/ext/target/nuvoton/m2351/device/source/gcc/startup_cmsdk_m2351_ns.S",
         "patchSetId": 10
