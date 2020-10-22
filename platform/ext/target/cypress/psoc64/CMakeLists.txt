@@ -88,7 +88,6 @@ target_sources(platform_s
         ${CY_PDL_LIB_PATH}/drivers/source/cy_ipc_pipe.c
         ${CY_PDL_LIB_PATH}/drivers/source/cy_ipc_sema.c
         ${CY_PDL_LIB_PATH}/drivers/source/cy_scb_common.c
-        ${CY_PDL_LIB_PATH}/drivers/source/cy_scb_uart.c
         ${CY_PDL_LIB_PATH}/drivers/source/cy_sysclk.c
         ${CY_PDL_LIB_PATH}/drivers/source/cy_sysint.c
         ${CY_PDL_LIB_PATH}/drivers/source/cy_syslib.c
@@ -110,7 +109,6 @@ target_sources(platform_s
         ./spm_hal.c
         ./tfm_hal_isolation.c
         ./CMSIS_Driver/Driver_Flash.c
-        ./CMSIS_Driver/Driver_USART.c
         ./target_cfg.c
         ./driver_smpu.c
         ./driver_ppu.c
@@ -121,6 +119,12 @@ target_sources(platform_s
         ./Device/Source/device_definition.c
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
+)
+
+target_sources(platform_s_uart
+    INTERFACE
+        ./CMSIS_Driver/Driver_USART.c
+        ${CY_PDL_LIB_PATH}/drivers/source/cy_scb_uart.c
 )
 
 target_compile_definitions(platform_s
