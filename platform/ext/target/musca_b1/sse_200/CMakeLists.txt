@@ -96,7 +96,6 @@ target_sources(platform_s
         $<$<NOT:$<BOOL:${FORWARD_PROT_MSG}>>:${CMAKE_MUSCA_B1_COMMON_DIR}/CMSIS_Driver/Driver_GFC100_EFlash.c>
         CMSIS_Driver/Driver_MPC.c
         CMSIS_Driver/Driver_PPC.c
-        CMSIS_Driver/Driver_USART.c
         Device/Source/device_definition.c
         Device/Source/system_core_init.c
         Native_Driver/mpc_sie200_drv.c
@@ -113,7 +112,6 @@ target_sources(platform_s
         attest_hal.c
         target_cfg.c
         Native_Driver/ppc_sse200_drv.c
-        Native_Driver/uart_pl011_drv.c
         Native_Driver/timer_cmsdk_drv.c
         ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_isolation_mpu_v8m.c
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
@@ -121,6 +119,12 @@ target_sources(platform_s
         $<$<BOOL:${FORWARD_PROT_MSG}>:${CMAKE_CURRENT_SOURCE_DIR}/mailbox/platform_multicore.c>
         $<$<BOOL:${FORWARD_PROT_MSG}>:${CMAKE_CURRENT_SOURCE_DIR}/mailbox/platform_ns_mailbox.c>
         $<$<BOOL:${FORWARD_PROT_MSG}>:${CMAKE_MUSCA_B1_COMMON_DIR}/Native_Driver/mhu_v2_x.c>
+)
+
+target_sources(platform_s_uart
+    INTERFACE
+        CMSIS_Driver/Driver_USART.c
+        Native_Driver/uart_pl011_drv.c
 )
 
 target_compile_options(platform_s
