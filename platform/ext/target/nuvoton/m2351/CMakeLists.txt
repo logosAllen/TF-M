@@ -84,8 +84,6 @@ target_sources(platform_s
         device/source/system_core_init.c
         device/source/device_definition.c
         cmsis_drivers/Driver_Flash.c
-        cmsis_drivers/Driver_USART.c
-        native_drivers/uart_cmsdk_drv.c
         native_drivers/mpu_armv8m_drv.c
         native_drivers/timer_cmsdk_drv.c
         bsp/Library/StdDriver/src/timer.c
@@ -105,6 +103,12 @@ target_sources(platform_s
         ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_isolation_mpu_v8m.c
         $<$<BOOL:TFM_PARTITION_PLATFORM>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
         $<$<BOOL:TFM_PARTITION_PLATFORM>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
+)
+
+target_sources(platform_s_uart
+    INTERFACE
+        cmsis_drivers/Driver_USART.c
+        native_drivers/uart_cmsdk_drv.c
 )
 
 target_compile_options(platform_s
