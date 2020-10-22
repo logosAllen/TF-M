@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "06edb36e_19fecf62",
+        "filename": "platform/ext/target/mps2/an519/gcc/startup_cmsdk_mps2_an519_s.S",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-10-22T08:30:19Z",
+      "side": 1,
+      "message": "Oops, yes this will result in build error. This is one reason why we need to have partner platforms build in CI else it falls on developer to test build.",
+      "parentUuid": "58225316_92e4d2f9",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 9
+      },
+      "revId": "c2688a0feba8f02f9fe7e834b17324116fb9f5ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4680dbec_e4e35284",
         "filename": "platform/include/tfm_plat_config.h",
         "patchSetId": 4
