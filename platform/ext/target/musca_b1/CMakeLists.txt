@@ -8,9 +8,13 @@
 cmake_policy(SET CMP0076 NEW)
 set(CMAKE_CURRENT_SOURCE_DIR ${CMAKE_CURRENT_LIST_DIR})
 
-set(SUPPORTED_TFM_LVL 1 2)
+set(SUPPORTED_TFM_LVL 1 2 3)
 if (NOT TFM_ISOLATION_LEVEL IN_LIST SUPPORTED_TFM_LVL)
     Message(FATAL_ERROR "TFM_LVL ${TFM_ISOLATION_LEVEL} is not supported!")
+endif()
+
+if (TFM_ISOLATION_LEVEL EQUAL 3 AND C_COMPILER_ID STREQUAL IAR)
+    Message(FATAL_ERROR "Compiler ${C_COMPILER_ID} is not supported in TFM_LVL ${TFM_ISOLATION_LEVEL}!")
 endif()
 
 #========================= Platform region defs ===============================#
