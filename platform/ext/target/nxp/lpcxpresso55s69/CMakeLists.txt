@@ -9,6 +9,11 @@
 cmake_policy(SET CMP0076 NEW)
 set(CMAKE_CURRENT_SOURCE_DIR ${CMAKE_CURRENT_LIST_DIR})
 
+set(SUPPORTED_TFM_LVL 1 2)
+if (NOT TFM_ISOLATION_LEVEL IN_LIST SUPPORTED_TFM_LVL)
+    Message(FATAL_ERROR "TFM_LVL ${TFM_ISOLATION_LEVEL} is not supported!")
+endif()
+
 string(TOLOWER "${CMAKE_BUILD_TYPE}" BUILD_TYPE_LOWER)
 if (BL2 AND ${BUILD_TYPE_LOWER} STREQUAL "debug")
     Message(FATAL_ERROR "If BL2 is enabled, \"${CMAKE_BUILD_TYPE}\" build type cannot be selected as it is currently not \
