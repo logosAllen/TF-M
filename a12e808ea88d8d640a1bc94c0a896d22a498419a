@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "bf38a888_c2bfd5c7",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-23T08:45:40Z",
+      "side": 1,
+      "message": "This is a parellel section to Description, Parameter, etc...",
+      "parentUuid": "78176154_cb1252cf",
+      "range": {
+        "startLine": 309,
+        "startChar": 0,
+        "endLine": 309,
+        "endChar": 8
+      },
+      "revId": "a12e808ea88d8d640a1bc94c0a896d22a498419a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "22d3adb9_f67b702d",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 10
@@ -59,6 +83,30 @@
       "writtenOn": "2020-10-21T08:30:12Z",
       "side": 1,
       "message": "\"only\" can be skipped. It may also requires other IP in vendor platform while MPU is the main hardware",
+      "range": {
+        "startLine": 311,
+        "startChar": 66,
+        "endLine": 311,
+        "endChar": 71
+      },
+      "revId": "a12e808ea88d8d640a1bc94c0a896d22a498419a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27dc7b6d_67d0f1df",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-23T08:45:40Z",
+      "side": 1,
+      "message": "Should be \"only for\"",
+      "parentUuid": "22d3adb9_f67b702d",
       "range": {
         "startLine": 311,
         "startChar": 66,
