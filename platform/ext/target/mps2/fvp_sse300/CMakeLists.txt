@@ -8,6 +8,11 @@
 cmake_policy(SET CMP0076 NEW)
 set(CMAKE_CURRENT_SOURCE_DIR ${CMAKE_CURRENT_LIST_DIR})
 
+set(SUPPORTED_TFM_LVL 1 2)
+if (NOT TFM_ISOLATION_LEVEL IN_LIST SUPPORTED_TFM_LVL)
+    Message(FATAL_ERROR "TFM_LVL ${TFM_ISOLATION_LEVEL} is not supported!")
+endif()
+
 #========================= Platform region defs ===============================#
 
 target_include_directories(platform_region_defs
