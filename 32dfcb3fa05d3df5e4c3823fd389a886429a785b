@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bd3eb98_7a629460",
+        "filename": "docs/contributing/platform_deprecation.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-23T12:49:33Z",
+      "side": 1,
+      "message": "Remove newline",
+      "revId": "32dfcb3fa05d3df5e4c3823fd389a886429a785b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d09bd017_6abf5dff",
+        "filename": "platform/ext/target/mps2/an539/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-23T12:49:33Z",
+      "side": 1,
+      "message": "deprecation",
+      "range": {
+        "startLine": 12,
+        "startChar": 57,
+        "endLine": 12,
+        "endChar": 69
+      },
+      "revId": "32dfcb3fa05d3df5e4c3823fd389a886429a785b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
