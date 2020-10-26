@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "930375f8_6e86af55",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/scripts/flash.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-10-26T11:55:11Z",
+      "side": 1,
+      "message": "In order to avoid the need to sometimes perform a manual reset into ISP mode to recover the LPC55S69 after it has previously started executing TF-M, which disables SWD access (requiring the ISP reset, since this will prevent the TF-M firmware from starting up coming out of reset), the following code should be inserted before flashing the images:\n\nr\nh\nerase\nloadfile bin/bl2.hex\nloadfile bin/tfm_s_signed.bin 0x8000\nloadfile bin/tfm_ns_signed.bin 0x30000\nr\ngo\n\nThe first reset/halt/erase combo allows us to reset but not start executing the existing firmware image before we flash new ones.\n\nThe second one causes the new images to start executing as soon as the flashing is done, without the user having to press the reset button themselves.",
+      "revId": "e720fa90dfc7d0e9db5d3328f30995bbfaedd5d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
