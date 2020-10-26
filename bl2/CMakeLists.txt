@@ -107,3 +107,9 @@ target_link_libraries(mbedcrypto_bl2
     PUBLIC
         mbedcrypto_bl2_config
 )
+
+############################### CODE SHARING ###################################
+
+if (TFM_CODE_SHARING)
+    compiler_create_shared_code(bl2 ${CMAKE_CURRENT_SOURCE_DIR}/src/shared_symbol_template.txt)
+endif()
