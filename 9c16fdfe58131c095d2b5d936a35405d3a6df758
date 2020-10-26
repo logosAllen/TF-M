@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "5d77801c_a4ec7f07",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-10-26T12:00:41Z",
+      "side": 1,
+      "message": "Presumably a copy/paste error?\n\nThese addresses and numbers should be double-checked as well to make sure that they are accurate, so as not to mislead anyone.",
+      "revId": "9c16fdfe58131c095d2b5d936a35405d3a6df758",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d42534d0_824303fc",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-10-26T12:00:41Z",
+      "side": 1,
+      "message": "We should mention the size in KB for consistency sake.",
+      "revId": "9c16fdfe58131c095d2b5d936a35405d3a6df758",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b0019f4a_57ee29fd",
         "filename": "platform/ext/target/nxp/lpcxpresso55s69/partition/flash_layout.h",
         "patchSetId": 2
