@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63969be8_10631fa5",
+        "filename": "secure_fw/partitions/internal_trusted_storage/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-10-26T16:26:19Z",
+      "side": 1,
+      "message": "This conditional seems strange - looks like we\u0027re treating it as a boolean to decide whether to set the value or not? I wonder if these should just be unconditional (same for PS_NUM_ASSETS, PS_CRYPTO_AEAD_ALG, ITS_MAX_ASSET_SIZE, ITS_NUM_ASSETS, and ITS_BUF_SIZE, below). The only other symbol I see treated like that in TFM is MCUBOOT_IMAGE_NUMBER.",
+      "range": {
+        "startLine": 56,
+        "startChar": 10,
+        "endLine": 56,
+        "endChar": 38
+      },
+      "revId": "271819ab43a642b616d97140fc3a6f0909525bcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
