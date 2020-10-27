@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2677d0c_f11fef67",
+        "filename": "platform/ext/common/tfm_hal_isolation_mpu_v8m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-10-27T12:35:29Z",
+      "side": 1,
+      "message": "How about Private peripherals in APRoT ? Would this be covered under a single private data region ? This would be issue if the peripherals and the private data are not a single contigous memory region \nPerhaps an enhancement to be covered later ? would prefer create an external issue to capture future enhancements for Level 3 for better visibility.",
+      "revId": "4c22cc237c771ea8decf09250a681ca4645925e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
