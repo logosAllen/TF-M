@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "966dcdce_6b778e8e",
+        "filename": "platform/ext/target/nordic_nrf/common/core/gcc/nordic_nrf_s.ld.template",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-27T08:28:17Z",
+      "side": 1,
+      "message": "The change is for compatibility of tfm_core_svcalls_ipc.c",
+      "range": {
+        "startLine": 176,
+        "startChar": 11,
+        "endLine": 176,
+        "endChar": 13
+      },
+      "revId": "708114aa776aad75a8b850a2378e9abb61ff216c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
