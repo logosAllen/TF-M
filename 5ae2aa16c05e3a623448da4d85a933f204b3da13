@@ -166,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "b59a5d60_8d2ac4c7",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-27T10:52:06Z",
+      "side": 1,
+      "message": "Based on our offline discussion I see more benefit to have this function with the widest scope and automatically weaken all colliding symbols regardless in which library are they. The goal to make the developer life easier when might extending the shared code with drivers (Flash, serial, etc). With this solution he needs to modify only the template file and everything works automatically. He does not need add any code to cmake to hide symbols in i.e. platform library.",
+      "parentUuid": "d1e7f624_2289c5ac",
+      "range": {
+        "startLine": 121,
+        "startChar": 17,
+        "endLine": 130,
+        "endChar": 24
+      },
+      "revId": "5ae2aa16c05e3a623448da4d85a933f204b3da13",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7ac35653_e6aa6058",
         "filename": "secure_fw/CMakeLists.txt",
         "patchSetId": 2
@@ -224,6 +248,30 @@
       "writtenOn": "2020-10-20T13:52:52Z",
       "side": 1,
       "message": "Would it be possible to invoke objcopy to directly create an axf with the required symbols instead of doing all 4 steps.\n\nIt seems like you might be able to pass objcopy --strip-all and then --keep-symbol\u003d\u003cx\u003e to achieve this.",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 4
+      },
+      "revId": "5ae2aa16c05e3a623448da4d85a933f204b3da13",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "648d5897_b884c08c",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-27T10:52:06Z",
+      "side": 1,
+      "message": "I could not work out a single step solution with objcopy. First needed to create a filtered list of symbols which are matching the content of the pattern file. These will be kept in the next step when the rest is stripped.\n\nSome distinct steps could be moved to the script files. But some scripts (FilterSharedSymbols.cmake)is used by ARMCLANG as well so a single script solution does not seems feasible.",
+      "parentUuid": "3f2b8556_a8c86eba",
       "range": {
         "startLine": 208,
         "startChar": 0,
