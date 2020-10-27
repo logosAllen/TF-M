@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec0d7fb8_d00edcfe",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-10-27T12:47:00Z",
+      "side": 1,
+      "message": "Ah, I see the usage now. If this is the usage, the architecture provides TT instruction which is meant to work on ARMv8-M. This means all M-profile should support this and there is no platform dependancy (although there is an implementation detail for split regions).\n\nHence would prefer to keep this in core and not have a HAL API. We can have a HAL API later if there is some platform dependancy on this.",
+      "range": {
+        "startLine": 630,
+        "startChar": 10,
+        "endLine": 630,
+        "endChar": 35
+      },
+      "revId": "856c2e08cb106ae4409b4ef27e0f8d1d56beedfa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
