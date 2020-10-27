@@ -35,14 +35,16 @@ endif()
 
 ############################ CONFIGURATION #####################################
 
-# First load defaults.
-include(config/config_default.cmake)
+# First the configuration received over the command line is saved to the cmake cache
 
-# Then load the build type config, overriding defaults and command line.
+# Load the build type config
 string(TOLOWER "${CMAKE_BUILD_TYPE}" CMAKE_BUILD_TYPE_LOWERCASE)
 if (EXISTS ${CMAKE_SOURCE_DIR}/config/build_type/${CMAKE_BUILD_TYPE_LOWERCASE}.cmake)
     include(${CMAKE_SOURCE_DIR}/config/build_type/${CMAKE_BUILD_TYPE_LOWERCASE}.cmake)
 endif()
+
+# Load defaults.
+include(config/config_default.cmake)
 
 # If configured for tests, load config specific to tests overriding defaults.
 if (TEST_PSA_API)
