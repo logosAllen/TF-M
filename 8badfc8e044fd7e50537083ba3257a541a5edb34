@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4cf4913b_15272ec9",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 6
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-10-27T12:13:16Z",
+      "side": 1,
+      "message": "ideally platform specific object files should not be in this file, but this patch is not trying to solve that problem. Something for future.",
+      "revId": "8badfc8e044fd7e50537083ba3257a541a5edb34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
