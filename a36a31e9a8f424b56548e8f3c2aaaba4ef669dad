@@ -33,6 +33,24 @@
       "revId": "a36a31e9a8f424b56548e8f3c2aaaba4ef669dad",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6f8b823_415d38c0",
+        "filename": "platform/include/tfm_hal_isolation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-10-27T12:29:53Z",
+      "side": 1,
+      "message": "Ignore this comment as I can see from design document this is only for private data. Suggest to update function comments as well and a more suitable name to reflect this.",
+      "parentUuid": "afd53e2c_55ec0b31",
+      "revId": "a36a31e9a8f424b56548e8f3c2aaaba4ef669dad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
