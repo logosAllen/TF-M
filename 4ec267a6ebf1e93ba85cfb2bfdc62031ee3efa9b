@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "24c87472_c8c854d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2020-10-27T06:08:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1df428df_e6b31e9d",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd343869_f8e79bbd",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86f94ab6_1dab444d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2020-10-27T06:08:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fd343869_f8e79bbd",
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -110,6 +152,30 @@
       "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6681069_adfbb497",
+        "filename": "platform/ext/target/nuvoton/m2351/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2020-10-27T06:08:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ab972e34_f3699990",
+      "range": {
+        "startLine": 2,
+        "startChar": 2,
+        "endLine": 2,
+        "endChar": 54
+      },
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -277,6 +343,30 @@
     },
     {
       "key": {
+        "uuid": "abdefc78_30b3d8f9",
+        "filename": "platform/ext/target/nuvoton/m2351/README.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2020-10-27T06:08:20Z",
+      "side": 1,
+      "message": "Although I had implemented GCC/ARMCLANG and IAR supporting and test before pulling latest TF-M. However, only GNUARM could build well in my Cygwin environment after pulling latest TF-M . Duo to schedule issue, I want to upstream GNUARM version first. ARMCLANG and IARARM may work but I am not sure, so I didn\u0027t release them in my README.rst.",
+      "parentUuid": "08346b1d_f07d94e3",
+      "range": {
+        "startLine": 16,
+        "startChar": 13,
+        "endLine": 16,
+        "endChar": 60
+      },
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8336431_61837c9d",
         "filename": "platform/ext/target/nuvoton/m2351/README.rst",
         "patchSetId": 2
@@ -297,6 +387,30 @@
       "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa5c156f_c83e550b",
+        "filename": "platform/ext/target/nuvoton/m2351/README.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2020-10-27T06:08:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e8336431_61837c9d",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 39
+      },
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -359,6 +473,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "9e10307c_61981a69",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 81
+      },
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "350fb6b2_49a7a9de",
+        "filename": "platform/ext/target/nuvoton/m2351/bsp/Device/Nuvoton/M2351/Include/acmp_reg.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2020-10-27T06:08:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "716c056a_367c6d5d",
       "range": {
         "startLine": 19,
         "startChar": 0,
@@ -440,6 +578,30 @@
     },
     {
       "key": {
+        "uuid": "ceda6c60_12931d25",
+        "filename": "platform/ext/target/nuvoton/m2351/bsp/Device/Nuvoton/M2351/Source/ARM/startup_M2351.s",
+        "patchSetId": 2
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2020-10-27T06:08:20Z",
+      "side": 1,
+      "message": "This file is not used and I will kill it.",
+      "parentUuid": "23c33993_07f8fccb",
+      "range": {
+        "startLine": 478,
+        "startChar": 9,
+        "endLine": 478,
+        "endChar": 21
+      },
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3dda153b_0dcec10f",
         "filename": "platform/ext/target/nuvoton/m2351/bsp/Device/Nuvoton/M2351/Source/GCC/_syscalls.c",
         "patchSetId": 2
@@ -460,6 +622,30 @@
       "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74b4cc7c_7082e828",
+        "filename": "platform/ext/target/nuvoton/m2351/bsp/Device/Nuvoton/M2351/Source/GCC/_syscalls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2020-10-27T06:08:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3dda153b_0dcec10f",
+      "range": {
+        "startLine": 3,
+        "startChar": 51,
+        "endLine": 3,
+        "endChar": 68
+      },
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -520,6 +706,24 @@
     },
     {
       "key": {
+        "uuid": "efe265b6_8e7d0d40",
+        "filename": "platform/ext/target/nuvoton/m2351/cmsis_drivers/Driver_Flash.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2020-10-27T06:08:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d224cb90_87e3756b",
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b832333e_cc59d311",
         "filename": "platform/ext/target/nuvoton/m2351/debug/debug.ini",
         "patchSetId": 2
@@ -534,6 +738,24 @@
       "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb0f84d9_69dbf754",
+        "filename": "platform/ext/target/nuvoton/m2351/debug/debug.ini",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2020-10-27T06:08:20Z",
+      "side": 1,
+      "message": "It is not necessary. So I will remove them.",
+      "parentUuid": "b832333e_cc59d311",
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -557,6 +779,30 @@
       "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aebffc0_58ab1210",
+        "filename": "platform/ext/target/nuvoton/m2351/device/source/armclang/m2351_bl2.sct",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2020-10-27T06:08:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0f73b98e_51989809",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 65
+      },
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -637,6 +883,24 @@
       "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad388dc6_578ce523",
+        "filename": "platform/ext/target/nuvoton/m2351/plat_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2020-10-27T06:08:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a0a50a37_e31152b0",
+      "revId": "4ec267a6ebf1e93ba85cfb2bfdc62031ee3efa9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {

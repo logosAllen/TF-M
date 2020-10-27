@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "16fdde66_f563ba84",
+        "filename": "platform/ext/target/nuvoton/m2351/README.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2020-10-27T06:08:20Z",
+      "side": 1,
+      "message": "It looks ok at my side.\n\n\u003e\u003e Relwithdebinfo\n[ 78%] Linking C executable ../bin/tfm_s.axf\nMemory region         Used Size  Region Size  %age Used\n           FLASH:      192264 B     192704 B     99.77%\n             RAM:       51960 B        64 KB     79.28%\n         VENEERS:         800 B        832 B     96.15%\n[ 78%] Built target tfm_s\n\n\n[ 80%] Linking C executable ../bin/tfm_ns.axf\nMemory region         Used Size  Region Size  %age Used\n           FLASH:      114816 B       253 KB     44.32%\n             RAM:       28320 B        32 KB     86.43%\n[ 80%] Built target tfm_ns\n\n\n[ 97%] Linking C executable ../bin/bl2.axf\nMemory region         Used Size  Region Size  %age Used\n           FLASH:       26760 B        32 KB     81.67%\n             RAM:       24704 B        96 KB     25.13%\n[ 97%] Built target bl2\n\n\n\u003e\u003e Minsizerel\n\n[ 78%] Linking C executable ../bin/tfm_s.axf\nMemory region         Used Size  Region Size  %age Used\n           FLASH:      171144 B     192704 B     88.81%\n             RAM:       51960 B        64 KB     79.28%\n         VENEERS:         800 B        832 B     96.15%\n[ 78%] Built target tfm_s\n\n\n[ 80%] Linking C executable ../bin/tfm_ns.axf\nMemory region         Used Size  Region Size  %age Used\n           FLASH:      103992 B       253 KB     40.14%\n             RAM:       27744 B        32 KB     84.67%\n[ 80%] Built target tfm_ns\n\n\n[ 97%] Linking C executable ../bin/bl2.axf\nMemory region         Used Size  Region Size  %age Used\n           FLASH:       18656 B        32 KB     56.93%\n             RAM:       24704 B        96 KB     25.13%\n[ 97%] Built target bl2",
+      "parentUuid": "32981186_7ba4b823",
+      "range": {
+        "startLine": 18,
+        "startChar": 31,
+        "endLine": 18,
+        "endChar": 45
+      },
+      "revId": "a2a9fc27b8c016f4a3e9f855d30876f8d4f3ae6f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "76654f3e_2fa9f6e8",
         "filename": "platform/ext/target/nuvoton/m2351/README.rst",
         "patchSetId": 10
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "6ee534db_bd269dbc",
+        "filename": "platform/ext/target/nuvoton/m2351/README.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2020-10-27T06:08:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "76654f3e_2fa9f6e8",
+      "range": {
+        "startLine": 41,
+        "startChar": 57,
+        "endLine": 41,
+        "endChar": 74
+      },
+      "revId": "a2a9fc27b8c016f4a3e9f855d30876f8d4f3ae6f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9446c04_feec3bc8",
         "filename": "platform/ext/target/nuvoton/m2351/device/source/gcc/startup_cmsdk_m2351_ns.S",
         "patchSetId": 10
@@ -83,6 +131,24 @@
       "writtenOn": "2020-10-22T08:17:34Z",
       "side": 1,
       "message": "Is there any reason why you leave so many blank lines here?",
+      "revId": "a2a9fc27b8c016f4a3e9f855d30876f8d4f3ae6f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6570d4a_5c02d6da",
+        "filename": "platform/ext/target/nuvoton/m2351/device/source/gcc/startup_cmsdk_m2351_ns.S",
+        "patchSetId": 10
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2020-10-27T06:08:20Z",
+      "side": 1,
+      "message": "Each blank line is a reserved interrupt number",
+      "parentUuid": "c9446c04_feec3bc8",
       "revId": "a2a9fc27b8c016f4a3e9f855d30876f8d4f3ae6f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true

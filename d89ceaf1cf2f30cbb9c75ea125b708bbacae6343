@@ -22,6 +22,30 @@
       "revId": "d89ceaf1cf2f30cbb9c75ea125b708bbacae6343",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15d5ca36_b24caa98",
+        "filename": "platform/ext/target/nuvoton/m2351/bsp/Device/Nuvoton/M2351/Include/M2351.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2020-10-27T06:08:20Z",
+      "side": 1,
+      "message": "No special reason, just to be uniform with other files.\nIf it needs for doxygen. How about this?\n\n@copyright SPDX-License-Identifier: Apache-2.0 \n@copyright Copyright (C) 2019 Nuvoton Technology Corp. All rights reserved.",
+      "parentUuid": "4b492ffc_b99606d4",
+      "range": {
+        "startLine": 6,
+        "startChar": 8,
+        "endLine": 6,
+        "endChar": 0
+      },
+      "revId": "d89ceaf1cf2f30cbb9c75ea125b708bbacae6343",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
