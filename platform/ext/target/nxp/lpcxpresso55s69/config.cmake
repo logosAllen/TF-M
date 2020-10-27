@@ -5,4 +5,4 @@
 #
 #-------------------------------------------------------------------------------
 
-set(BL2                                 OFF         CACHE BOOL      "Whether to build BL2" FORCE)
+set(BL2                                 OFF         CACHE BOOL      "Whether to build BL2")
