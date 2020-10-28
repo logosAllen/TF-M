@@ -46,6 +46,30 @@
       "revId": "75f86000b14e645e6f0cb491238ca5b1dca22a83",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42aa9745_6d1c2220",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-10-28T03:13:28Z",
+      "side": 1,
+      "message": "Hi Soby, the LOG levels are defined here, please check\nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/spm/include/tfm_spm_log.h",
+      "parentUuid": "0c92309a_54efbc46",
+      "range": {
+        "startLine": 25,
+        "startChar": 40,
+        "endLine": 25,
+        "endChar": 42
+      },
+      "revId": "75f86000b14e645e6f0cb491238ca5b1dca22a83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
