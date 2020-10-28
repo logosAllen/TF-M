@@ -70,6 +70,30 @@
       "revId": "75f86000b14e645e6f0cb491238ca5b1dca22a83",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00f15199_43f8c1dc",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-10-28T12:05:51Z",
+      "side": 1,
+      "message": "Thanks, I get now. So this way doesn\u0027t seem flexible enough to me.\n\nWe need to set the right default based on DEBUG, or release build of TFM. So debug build , we need to have debug log level and release build, we need to have release log level.\n\nAlso the current scheme is a bit inflexible. For example, I cannot have a log level to just print the error prints and silence others. \n\nThe standard way of doing this is to assign numbers to type of log level\n\nfor eg: \n\nDEBUG is 1\nINFO is 2\nERR is 3\n\nSo if log level is set to 1, then we will have all output, if set to 2, only INFO and ERR is printed. If set to 3, only ERR will be printed. If set to 4, we will get silence.\n\nThe DEBUG build of firmware should set log level to 1\nRelease build should set to 2.\nThe log level can also be manually overridden by user.\n\nThis is the way most OSs and frameworks define LOG levels. Unless we have good reason, we should also stick to the same rather than deviate.",
+      "parentUuid": "42aa9745_6d1c2220",
+      "range": {
+        "startLine": 25,
+        "startChar": 40,
+        "endLine": 25,
+        "endChar": 42
+      },
+      "revId": "75f86000b14e645e6f0cb491238ca5b1dca22a83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
