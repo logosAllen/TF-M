@@ -70,6 +70,30 @@
       "revId": "a9acbdd67e4eca15815d4365e94e3297c170590f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f886e58_381b61bc",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/target_cfg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-10-28T11:05:09Z",
+      "side": 1,
+      "message": "Ah, yes, true, we cannot have format specifiers, OK ignore that comment. Can we reduce the name of the macro to something like\n\nINFO()  for pure string\nINFO_VAL() for pure value\n\nINFO_VAL2(str1, val, str2) for msg + val + msg - pass NULL if str not needed\n\n#define INFO_VAL2(str1, val, str2) \\\n     if(str1) \\\n           INFO(str); \\\n     INFO_VAL(val); \\\n     if(str2) \\\n           INFO(str2); \\\n\n\nLOG_MSG(\"NS ROM [0x%x, 0x%x]\\r\\n\", non_secure_partition_base, non_secure_partition_limit); would \nlook like:\n\nINFO_VAL2(\"NS ROM [,  non_secure_partition_base,\",\");\nINFO_VAL2(0, non_secure_partition_limit, \"]\\r\\n\");\n\nThe compiler will optimize the if(NULL), so no runtime branch evaluation either.\n\nFor SP, we could define variants with SP_ prefix like\n\nSP_INFO()",
+      "parentUuid": "0560a53b_64118e5d",
+      "range": {
+        "startLine": 200,
+        "startChar": 4,
+        "endLine": 200,
+        "endChar": 17
+      },
+      "revId": "a9acbdd67e4eca15815d4365e94e3297c170590f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
