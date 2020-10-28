@@ -195,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "95f61713_7340186d",
+        "filename": "platform/include/tfm_hal_isolation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-28T07:32:09Z",
+      "side": 1,
+      "message": "Sorry, missed this comment previously.\nThis API only cares about the read-write permissions of the given region.\n- So if the memory is RWX and attr\u003dRW, it should return success\n  Yes.",
+      "parentUuid": "97b70485_c84aecfd",
+      "revId": "8d73444cc6f437031fa69ffd81262f027141abc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "56d7665e_450f98e3",
         "filename": "platform/include/tfm_hal_isolation.h",
         "patchSetId": 1
