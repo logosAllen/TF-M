@@ -533,3 +533,7 @@ Alternately using traditional cmake syntax
 --------------
 
 *Copyright (c) 2017-2020, Arm Limited. All rights reserved.*
+
+**********************************
+This modification is for CI tests.
+**********************************
