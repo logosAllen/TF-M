@@ -34,6 +34,24 @@
       "revId": "8badfc8e044fd7e50537083ba3257a541a5edb34",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0af338a0_de13592d",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct.template",
+        "patchSetId": 6
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-10-28T18:28:08Z",
+      "side": 1,
+      "message": "I\u0027m wondering why we have both this block and the block at lines 435..440, above, which seem to do the same thing, except that this block is more platform-specific.",
+      "parentUuid": "258add90_2c057ca9",
+      "revId": "8badfc8e044fd7e50537083ba3257a541a5edb34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
