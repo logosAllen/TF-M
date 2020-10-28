@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "4ab3c7d5_d05b178a",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-10-28T08:24:04Z",
+      "side": 1,
+      "message": "I think no Jedi magic is needed here 😂 (using the FORCE is not needed). \n\nUnless I am mistaken the condition at line 61 and this FORCE conflicts. If the variable is defined we can not get here. If it is not FORCE is not needed?",
+      "range": {
+        "startLine": 62,
+        "startChar": 107,
+        "endLine": 62,
+        "endChar": 112
+      },
+      "revId": "0601fd2f12edf4758056907ccbde09709841c041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "61e14195_c5b97d79",
         "filename": "CMakeLists.txt",
         "patchSetId": 2
@@ -25,6 +48,23 @@
     },
     {
       "key": {
+        "uuid": "ea62994b_88831e1c",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-10-28T08:24:04Z",
+      "side": 1,
+      "message": "This is risky.\nIf tf-m is used as a sub-project, this might conflict with the main project which may use this variable for it\u0027s own purposes.",
+      "revId": "0601fd2f12edf4758056907ccbde09709841c041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f8993268_89a0ccef",
         "filename": "bl2/CMakeLists.txt",
         "patchSetId": 2
@@ -41,6 +81,29 @@
         "startChar": 23,
         "endLine": 8,
         "endChar": 35
+      },
+      "revId": "0601fd2f12edf4758056907ccbde09709841c041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04970649_f863f5b2",
+        "filename": "docs/design_documents/profiles/tfm_profile_medium.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-10-28T08:24:04Z",
+      "side": 1,
+      "message": "Not sure, but this may not work in windows as it may produce unix like paths (i.e. /cygdrive/c/\u003cwhatever\u003e) and cmake is unable to use these.\nOn windows it is safer to use cygpath -am \u003cpath\u003e. cygpath is path of git-bash, msys2 and cygwin too.\nBy the way is cmd.exe still supported as a build environment?",
+      "range": {
+        "startLine": 422,
+        "startChar": 31,
+        "endLine": 422,
+        "endChar": 40
       },
       "revId": "0601fd2f12edf4758056907ccbde09709841c041",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
@@ -87,6 +150,98 @@
         "startChar": 23,
         "endLine": 16,
         "endChar": 36
+      },
+      "revId": "0601fd2f12edf4758056907ccbde09709841c041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4208ce76_b7b84465",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-10-28T08:24:04Z",
+      "side": 1,
+      "message": "The fact that these are not CACHE variables eliminates the option to use tf-m as a sub-project for integration purposes. We are overriding global settings affecting any project \"above\" us.\n\nThis is a complex issue, not sure what would be the best design to solve it. Maybe the best way would be to use ExternalProject() (directly or trough FetchContent()) to get \"strong\" separation.",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "0601fd2f12edf4758056907ccbde09709841c041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98cd4e7d_1dbe7c9d",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-10-28T08:24:04Z",
+      "side": 1,
+      "message": "These two are standardized (see [1]), and these are expected to be the same for all compilers. Moving these to a non compiler specific file could eliminate unneeded code duplication. Turning these to be cache variables would allow overriding then from the command line as a safety measure.\n\n[1] https://developer.arm.com/documentation/100739/0100/The-ARM-C-Language-Extensions--ACLE--for-ARMv8-M/Building-a-Secure-image-using-the-ARMv8-M-Security-Extension?lang\u003den",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "0601fd2f12edf4758056907ccbde09709841c041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f99e298b_1b23e620",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-10-28T08:24:04Z",
+      "side": 1,
+      "message": "I assume this macro is used to remove unwanted effects of external projects on the main project.\nIt might be a better approach to:\n  - use an external project for better separation\n  - use FetchContent() and run the build phase of the external project \n    configuration time.\n  - to use patch files to fix the external project and use a patch file\n    while the up-stream is implementing or accepting a fix.\n\nThis conflict between the external and the main project indicates need for better separation. \nIn general better separation is a good idea to solve conflicts both ways. (See my comment below regarding -Wall.)",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 40
+      },
+      "revId": "0601fd2f12edf4758056907ccbde09709841c041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11e0fd97_7fe9a26e",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-10-28T08:24:04Z",
+      "side": 1,
+      "message": "Enforcing -wall for external projects might generate a lot of noise. This makes the life of the developer harder and also puts extra burden on the CI by hardening filtering requirements.\nIn TF-A Balint implemented a some abstract structures (map) using properties. He used these to increase the granularity of compilation options. Each component (core, compiler, platform, build-config) defines it\u0027s own flag sets and the build-system merges these. Still a module is free to add/remove module specific switches if needed. This enables i.e. building only specific modules with different optimization level or with/without debug info.\n\nTF-M could adapt this in the future.",
+      "range": {
+        "startLine": 33,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 13
       },
       "revId": "0601fd2f12edf4758056907ccbde09709841c041",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
