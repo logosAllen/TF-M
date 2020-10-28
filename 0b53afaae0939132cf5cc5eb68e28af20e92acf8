@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b493b6df_e439f113",
+        "filename": "platform/ext/target/nuvoton/m2351/README.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-10-28T16:35:12Z",
+      "side": 1,
+      "message": "Is that accurate? It should not be mkdir build, cd build or mkdir ./build cd ./build?\n\nI am not certain the build system will find the required cmake files if you exit the TF-M root director",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 17
+      },
+      "revId": "0b53afaae0939132cf5cc5eb68e28af20e92acf8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
