@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2364463b_5b812d3f",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-10-28T08:53:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7b848dae_57ba45b5",
+      "range": {
+        "startLine": 64,
+        "startChar": 5,
+        "endLine": 64,
+        "endChar": 37
+      },
+      "revId": "856c2e08cb106ae4409b4ef27e0f8d1d56beedfa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26a62d67_4e20d289",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
         "patchSetId": 2
