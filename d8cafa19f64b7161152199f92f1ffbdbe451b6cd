@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "7e0b2194_86c0bad7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-10-28T07:30:42Z",
+      "side": 1,
+      "message": "\"Updating GCC linker script to follow HAL update\"\n\nAs this patch is duplcating changes from ARMCLANG.",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "d8cafa19f64b7161152199f92f1ffbdbe451b6cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "edc80f81_46d1e6bf",
         "filename": "platform/ext/common/gcc/tfm_common_s.ld.template",
         "patchSetId": 4
