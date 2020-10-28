@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "054e625f_b3ecaf53",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-28T10:43:31Z",
+      "side": 1,
+      "message": "Since this is taken from the previous code (and just moved) I\u0027d prefer to keep it as-is because this change is already quite complex",
+      "parentUuid": "4ab3c7d5_d05b178a",
+      "range": {
+        "startLine": 62,
+        "startChar": 107,
+        "endLine": 62,
+        "endChar": 112
+      },
+      "revId": "0601fd2f12edf4758056907ccbde09709841c041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "61e14195_c5b97d79",
         "filename": "CMakeLists.txt",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2020-10-28T02:38:53Z",
       "side": 1,
       "message": "Is it possible that configurations in those config.cmake above will rely on compiler?",
+      "range": {
+        "startLine": 74,
+        "startChar": 48,
+        "endLine": 74,
+        "endChar": 61
+      },
+      "revId": "0601fd2f12edf4758056907ccbde09709841c041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "958b654c_9104d935",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-28T10:43:31Z",
+      "side": 1,
+      "message": "Preload.cmake should just be a few basic variables to do with hardware type, which are then interpreted by the compiler code. Compiler-specific stuff goes in one of the other configs",
+      "parentUuid": "61e14195_c5b97d79",
       "range": {
         "startLine": 74,
         "startChar": 48,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "906f3adb_a651bc99",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-28T10:43:31Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "ea62994b_88831e1c",
+      "revId": "0601fd2f12edf4758056907ccbde09709841c041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f8993268_89a0ccef",
         "filename": "bl2/CMakeLists.txt",
         "patchSetId": 2
@@ -76,6 +142,30 @@
       "writtenOn": "2020-10-28T02:38:53Z",
       "side": 1,
       "message": "Why we didn\u0027t update it to 3.15 at the very beginning?",
+      "range": {
+        "startLine": 8,
+        "startChar": 23,
+        "endLine": 8,
+        "endChar": 35
+      },
+      "revId": "0601fd2f12edf4758056907ccbde09709841c041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6e6d0ee_d8e80819",
+        "filename": "bl2/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-28T10:43:31Z",
+      "side": 1,
+      "message": "In hindsight, it would have been simpler to always require 3.15. Now there is part of the core CMake that requires 3.15, I\u0027ve simplified it so all files are set to require 3.15",
+      "parentUuid": "f8993268_89a0ccef",
       "range": {
         "startLine": 8,
         "startChar": 23,
@@ -134,6 +224,30 @@
     },
     {
       "key": {
+        "uuid": "c27114b0_a77588ae",
+        "filename": "docs/design_documents/profiles/tfm_profile_small.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-28T10:43:31Z",
+      "side": 1,
+      "message": "This is done because CMAKE_TOOLCHAIN_FILE was able to handle relative paths, where normally only absolute paths can be used. If you recall the old PROJ_CONF variable was the same. This approach of using readlink in the docs was taken from the old PROJ_CONF docs. Agreed that it makes this patch much larger, but I think it needs noting else people will get build failures from relative paths.",
+      "parentUuid": "9a128a40_18fa325b",
+      "range": {
+        "startLine": 586,
+        "startChar": 11,
+        "endLine": 586,
+        "endChar": 43
+      },
+      "revId": "0601fd2f12edf4758056907ccbde09709841c041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c52603c5_113d9461",
         "filename": "toolchain_GNUARM.cmake",
         "patchSetId": 2
@@ -145,6 +259,30 @@
       "writtenOn": "2020-10-28T02:38:53Z",
       "side": 1,
       "message": "A hard-code looks more stable to me :)",
+      "range": {
+        "startLine": 16,
+        "startChar": 23,
+        "endLine": 16,
+        "endChar": 36
+      },
+      "revId": "0601fd2f12edf4758056907ccbde09709841c041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9698117b_104ec9a6",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-28T10:43:31Z",
+      "side": 1,
+      "message": "Required by zephyr - if we hardcode it they can\u0027t use their own `arm-zephyr-eabi-gcc`",
+      "parentUuid": "c52603c5_113d9461",
       "range": {
         "startLine": 16,
         "startChar": 23,
@@ -180,6 +318,30 @@
     },
     {
       "key": {
+        "uuid": "e9900d95_520ed6af",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-28T10:43:31Z",
+      "side": 1,
+      "message": "I\u0027m not sure exactly what you mean WRT to externalproject / fetchcontent in this context. For the variables, do you have it backwards? - standard variable scoping is the directory it\u0027s created in (in this case the tfm root)",
+      "parentUuid": "4208ce76_b7b84465",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "0601fd2f12edf4758056907ccbde09709841c041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "98cd4e7d_1dbe7c9d",
         "filename": "toolchain_GNUARM.cmake",
         "patchSetId": 2
@@ -203,6 +365,30 @@
     },
     {
       "key": {
+        "uuid": "a021a355_869853d7",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-28T10:43:31Z",
+      "side": 1,
+      "message": "Not the same on IAR. (uses -cmse) I\u0027d prefer not to make these CACHE variables as they in general should never be touched by the user",
+      "parentUuid": "98cd4e7d_1dbe7c9d",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "0601fd2f12edf4758056907ccbde09709841c041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f99e298b_1b23e620",
         "filename": "toolchain_GNUARM.cmake",
         "patchSetId": 2
@@ -214,6 +400,30 @@
       "writtenOn": "2020-10-28T08:24:04Z",
       "side": 1,
       "message": "I assume this macro is used to remove unwanted effects of external projects on the main project.\nIt might be a better approach to:\n  - use an external project for better separation\n  - use FetchContent() and run the build phase of the external project \n    configuration time.\n  - to use patch files to fix the external project and use a patch file\n    while the up-stream is implementing or accepting a fix.\n\nThis conflict between the external and the main project indicates need for better separation. \nIn general better separation is a good idea to solve conflicts both ways. (See my comment below regarding -Wall.)",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 40
+      },
+      "revId": "0601fd2f12edf4758056907ccbde09709841c041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70601a49_3babf1f1",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-28T10:43:31Z",
+      "side": 1,
+      "message": "It\u0027s used for separation between NS and S cores in multi-core mode, particularly for things like FPU configuration. Mainly because removing a single variable from the cmake CFLAGS is tricky, so it\u0027s instead reset to a sane default",
+      "parentUuid": "f99e298b_1b23e620",
       "range": {
         "startLine": 28,
         "startChar": 6,
