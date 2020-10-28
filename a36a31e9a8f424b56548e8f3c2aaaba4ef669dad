@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1fb76bec_d4fa403a",
+        "filename": "platform/include/tfm_hal_isolation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-28T01:52:54Z",
+      "side": 1,
+      "message": "Almost correct. The only exception is that all the PRoT Partitions are in the same protection domain as SPM currently.\nThis means PRoT partitions have the same permissions as SPM - they can acess private data of ARoT partitions. And there are no isolations between PRoTs.\nWe plan to do more restrict isolations in the near future.",
+      "parentUuid": "741b0d50_dd07ccd3",
+      "revId": "a36a31e9a8f424b56548e8f3c2aaaba4ef669dad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "afd53e2c_55ec0b31",
         "filename": "platform/include/tfm_hal_isolation.h",
         "patchSetId": 3
@@ -48,6 +66,24 @@
       "side": 1,
       "message": "Ignore this comment as I can see from design document this is only for private data. Suggest to update function comments as well and a more suitable name to reflect this.",
       "parentUuid": "afd53e2c_55ec0b31",
+      "revId": "a36a31e9a8f424b56548e8f3c2aaaba4ef669dad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6213a783_95e9b7c4",
+        "filename": "platform/include/tfm_hal_isolation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-28T01:52:54Z",
+      "side": 1,
+      "message": "Yes, this is an API with very specific purpose (and for MPU based only) for initial isolation L3 support. We plan to introduce a much more generic alternative.\nWill update the function description to reflect the details.",
+      "parentUuid": "f6f8b823_415d38c0",
       "revId": "a36a31e9a8f424b56548e8f3c2aaaba4ef669dad",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
