@@ -52,6 +52,24 @@
       "revId": "4c22cc237c771ea8decf09250a681ca4645925e1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ff65e29_ddc1aead",
+        "filename": "platform/ext/common/tfm_hal_isolation_mpu_v8m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-28T03:45:20Z",
+      "side": 1,
+      "message": "https://developer.trustedfirmware.org/T858",
+      "parentUuid": "f5bafa04_db278816",
+      "revId": "4c22cc237c771ea8decf09250a681ca4645925e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
