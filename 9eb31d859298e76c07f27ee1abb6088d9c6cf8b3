@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7309852_7e020364",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_multi_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-28T08:16:27Z",
+      "side": 1,
+      "message": "Would it be better to add some prefix like \"multi_core\" to reflect the API is only for multi-core?",
+      "range": {
+        "startLine": 99,
+        "startChar": 11,
+        "endLine": 99,
+        "endChar": 12
+      },
+      "revId": "9eb31d859298e76c07f27ee1abb6088d9c6cf8b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}

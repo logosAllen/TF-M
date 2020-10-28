@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16fa2e9e_17bddb0b",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_multi_core_mem_check.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-28T08:16:27Z",
+      "side": 0,
+      "message": "Eventually this and the below API would be removed because SPM would call tfm_hal_memory_has_access instead of these two.",
+      "range": {
+        "startLine": 478,
+        "startChar": 8,
+        "endLine": 478,
+        "endChar": 32
+      },
+      "revId": "2537e8ac3b3213a3f76c674f1e1516d6edba0900",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
