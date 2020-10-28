@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "ce250eb5_6d07bdf9",
+        "filename": "platform/ext/common/tfm_hal_isolation_mpu_v8m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-28T08:35:02Z",
+      "side": 1,
+      "message": "I guess usually we don\u0027t need to worry about this otherwise TT instruction cannot work either.\nBut it can be more safe to mask NS interrupt in a critical period.",
+      "revId": "4c22cc237c771ea8decf09250a681ca4645925e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c32b6f7f_ef0ac0c2",
+        "filename": "platform/ext/common/tfm_hal_isolation_mpu_v8m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-28T08:35:02Z",
+      "side": 1,
+      "message": "Please convert it into another implementation which may be more straightforward and readable.\nxx \u003d yy() !\u003d zzz is not recommended.",
+      "range": {
+        "startLine": 64,
+        "startChar": 71,
+        "endLine": 64,
+        "endChar": 79
+      },
+      "revId": "4c22cc237c771ea8decf09250a681ca4645925e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c2677d0c_f11fef67",
         "filename": "platform/ext/common/tfm_hal_isolation_mpu_v8m.c",
         "patchSetId": 3
@@ -70,6 +110,29 @@
       "revId": "4c22cc237c771ea8decf09250a681ca4645925e1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bee3de4d_c3996624",
+        "filename": "platform/ext/common/tfm_hal_isolation_mpu_v8m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-28T08:35:02Z",
+      "side": 1,
+      "message": "Hmmm, it can be tricky that Veneer can be still necessary in some dual-cpu platforms, such as Armv8-M based secure enclave.\nGenerally speaking, I guess we can skip checking TFM_MULTI_CORE_TOPOLOGY here.",
+      "range": {
+        "startLine": 124,
+        "startChar": 8,
+        "endLine": 124,
+        "endChar": 31
+      },
+      "revId": "4c22cc237c771ea8decf09250a681ca4645925e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
