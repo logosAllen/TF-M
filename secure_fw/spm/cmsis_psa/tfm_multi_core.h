@@ -10,6 +10,15 @@
 
 #include <stdbool.h>
 
+/* Follow CMSE flag definitions */
+#define MEM_CHECK_MPU_READWRITE         (1 << 0x0)
+#define MEM_CHECK_AU_NONSECURE          (1 << 0x1)
+#define MEM_CHECK_MPU_UNPRIV            (1 << 0x2)
+#define MEM_CHECK_MPU_READ              (1 << 0x3)
+#define MEM_CHECK_MPU_NONSECURE         (1 << 0x4)
+#define MEM_CHECK_NONSECURE             (MEM_CHECK_AU_NONSECURE | \
+                                         MEM_CHECK_MPU_NONSECURE)
+
 /* Security attributes of target memory region in memory access check. */
 struct security_attr_info_t {
     bool is_valid;             /* Whether the target memory region is valid */
@@ -76,5 +85,17 @@ void tfm_get_secure_mem_region_attr(const void *p, size_t s,
  */
 void tfm_get_ns_mem_region_attr(const void *p, size_t s,
                                 struct mem_attr_info_t *p_attr);
+
+/**
+ * \brief Check whether a memory access is allowed to access to a memory range
+ *
+ * \param[in] p      The start address of the range to check
+ * \param[in] s      The size of the range to check
+ * \param[in] flags  The flags indicating the access permissions.
+ *
+ * \return TFM_SUCCESS if the access is allowed,
+ *         TFM_ERROR_GENERIC otherwise.
+ */
+int32_t tfm_has_access_to_region(const void *p, size_t s, uint8_t flags);
 
 #endif /* __TFM_MULTI_CORE_H__ */
