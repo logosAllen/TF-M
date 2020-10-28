@@ -34,6 +34,24 @@
       "revId": "4c22cc237c771ea8decf09250a681ca4645925e1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5bafa04_db278816",
+        "filename": "platform/ext/common/tfm_hal_isolation_mpu_v8m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-10-28T03:43:55Z",
+      "side": 1,
+      "message": "Right, peripherals also need MPU regions to switch dynamically.\nWould do future enhancements.",
+      "parentUuid": "c2677d0c_f11fef67",
+      "revId": "4c22cc237c771ea8decf09250a681ca4645925e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
