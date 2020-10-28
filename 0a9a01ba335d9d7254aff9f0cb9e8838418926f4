@@ -22,6 +22,30 @@
       "revId": "0a9a01ba335d9d7254aff9f0cb9e8838418926f4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16f1c1df_16b69c3f",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 11
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-28T01:39:12Z",
+      "side": 1,
+      "message": "Hmm, the \"partition boundary\" is the terminology aligned to FF-M spec.\nBecause the isolation APIs are currently a little bit high-level, platforms need to know how TF-M isolation works.\nSo this(permission not reflected in API) shouldn\u0027t be a big problem.\nI thinking adding the details in the header file should be enough.",
+      "parentUuid": "75022e97_a6b3f450",
+      "range": {
+        "startLine": 284,
+        "startChar": 24,
+        "endLine": 284,
+        "endChar": 61
+      },
+      "revId": "0a9a01ba335d9d7254aff9f0cb9e8838418926f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
