@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61e14195_c5b97d79",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-28T02:38:53Z",
+      "side": 1,
+      "message": "Is it possible that configurations in those config.cmake above will rely on compiler?",
+      "range": {
+        "startLine": 74,
+        "startChar": 48,
+        "endLine": 74,
+        "endChar": 61
+      },
+      "revId": "0601fd2f12edf4758056907ccbde09709841c041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8993268_89a0ccef",
+        "filename": "bl2/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-28T02:38:53Z",
+      "side": 1,
+      "message": "Why we didn\u0027t update it to 3.15 at the very beginning?",
+      "range": {
+        "startLine": 8,
+        "startChar": 23,
+        "endLine": 8,
+        "endChar": 35
+      },
+      "revId": "0601fd2f12edf4758056907ccbde09709841c041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a128a40_18fa325b",
+        "filename": "docs/design_documents/profiles/tfm_profile_small.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-28T02:38:53Z",
+      "side": 1,
+      "message": "I\u0027d prefer current implementation as the modification looks more complex with additional \"readlink -f\"",
+      "range": {
+        "startLine": 586,
+        "startChar": 11,
+        "endLine": 586,
+        "endChar": 43
+      },
+      "revId": "0601fd2f12edf4758056907ccbde09709841c041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c52603c5_113d9461",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-28T02:38:53Z",
+      "side": 1,
+      "message": "A hard-code looks more stable to me :)",
+      "range": {
+        "startLine": 16,
+        "startChar": 23,
+        "endLine": 16,
+        "endChar": 36
+      },
+      "revId": "0601fd2f12edf4758056907ccbde09709841c041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
