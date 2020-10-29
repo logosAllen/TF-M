@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "52411604_f1a25cf7",
+        "filename": "secure_fw/spm/common/spm_log.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-10-29T10:02:15Z",
+      "side": 1,
+      "message": "I suspect FIFO is only 8 bytes which means we can only print 8 char before FIFO is full and then we will wait for UART to finish. In my experience, most prints are larger than 8 characters. \n\nAlso prints are the first line of debug for most platforms and having efficient print is essential for not affecting the runtime timings for debugging.  Would prefer lesser characters to print and we can add this type of formatted print as a later change.",
+      "parentUuid": "f0c7c5fd_32facf8d",
+      "revId": "28aac517709ea903532eb9c6427c0b0ff64876c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb6ac886_afc26a65",
         "filename": "secure_fw/spm/common/spm_log.c",
         "patchSetId": 6
