@@ -118,6 +118,30 @@
       "revId": "75f86000b14e645e6f0cb491238ca5b1dca22a83",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bc01a26_538a52ee",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-10-29T10:47:05Z",
+      "side": 1,
+      "message": "Hmm, we need to get it right in the first step if possible. If we change it later, it is a compatibility issue as the meaning of build option is changing.\n\nAs far as possible, we should not change meaning of existing config options. Also with the scheme I mentioned, we provide a default log level for each build type and platforms can cusotmize it according to their preference.",
+      "parentUuid": "2f2abf86_b11bc894",
+      "range": {
+        "startLine": 25,
+        "startChar": 40,
+        "endLine": 25,
+        "endChar": 42
+      },
+      "revId": "75f86000b14e645e6f0cb491238ca5b1dca22a83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
