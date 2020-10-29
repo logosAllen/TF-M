@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "90d18849_581a3fa9",
+        "filename": "platform/ext/common/tfm_hal_isolation_mpu_v8m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-10-29T03:43:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8e9dc479_4d3bdd68",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 41
+      },
+      "revId": "4c22cc237c771ea8decf09250a681ca4645925e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce250eb5_6d07bdf9",
         "filename": "platform/ext/common/tfm_hal_isolation_mpu_v8m.c",
         "patchSetId": 3
@@ -39,6 +63,24 @@
       "revId": "4c22cc237c771ea8decf09250a681ca4645925e1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6331e26d_3978691c",
+        "filename": "platform/ext/common/tfm_hal_isolation_mpu_v8m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-10-29T03:43:02Z",
+      "side": 1,
+      "message": "okay",
+      "parentUuid": "ce250eb5_6d07bdf9",
+      "revId": "4c22cc237c771ea8decf09250a681ca4645925e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "4c22cc237c771ea8decf09250a681ca4645925e1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bdbe7c2_318ce8ce",
+        "filename": "platform/ext/common/tfm_hal_isolation_mpu_v8m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-10-29T03:43:02Z",
+      "side": 1,
+      "message": "yes, change to \"if\" condition.",
+      "parentUuid": "c32b6f7f_ef0ac0c2",
+      "range": {
+        "startLine": 64,
+        "startChar": 71,
+        "endLine": 64,
+        "endChar": 79
+      },
+      "revId": "4c22cc237c771ea8decf09250a681ca4645925e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -156,6 +222,30 @@
       "revId": "4c22cc237c771ea8decf09250a681ca4645925e1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18e51aa0_a0174d40",
+        "filename": "platform/ext/common/tfm_hal_isolation_mpu_v8m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-10-29T03:43:02Z",
+      "side": 1,
+      "message": "okay, remove check for dual core platforms.",
+      "parentUuid": "bee3de4d_c3996624",
+      "range": {
+        "startLine": 124,
+        "startChar": 8,
+        "endLine": 124,
+        "endChar": 31
+      },
+      "revId": "4c22cc237c771ea8decf09250a681ca4645925e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
