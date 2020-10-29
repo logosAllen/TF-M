@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5bb67b87_07cb628b",
+        "filename": "platform/ext/target/nuvoton/m2351/README.rst",
+        "patchSetId": 21
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-29T13:06:21Z",
+      "side": 1,
+      "message": "Over 80 chars.",
+      "range": {
+        "startLine": 24,
+        "startChar": 76,
+        "endLine": 24,
+        "endChar": 88
+      },
+      "revId": "87ebf054f8ea48e11651b8d03a3bfffa38155acb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ad85ac8_121a5534",
+        "filename": "platform/ext/target/nuvoton/m2351/partition/flash_layout.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-29T13:06:21Z",
+      "side": 1,
+      "message": "Can I know why not directly writing it as 256 KB?",
+      "range": {
+        "startLine": 42,
+        "startChar": 74,
+        "endLine": 42,
+        "endChar": 80
+      },
+      "revId": "87ebf054f8ea48e11651b8d03a3bfffa38155acb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4148843e_977039f3",
+        "filename": "platform/ext/target/nuvoton/m2351/partition/flash_layout.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-10-29T13:06:21Z",
+      "side": 1,
+      "message": "ditto. Why not directly writing it as 192 KB?",
+      "range": {
+        "startLine": 43,
+        "startChar": 74,
+        "endLine": 43,
+        "endChar": 80
+      },
+      "revId": "87ebf054f8ea48e11651b8d03a3bfffa38155acb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
