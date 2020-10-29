@@ -94,6 +94,30 @@
       "revId": "75f86000b14e645e6f0cb491238ca5b1dca22a83",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2f2abf86_b11bc894",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-10-29T07:27:10Z",
+      "side": 1,
+      "message": "We had tried to associate debug level and build types, but we found it would be hard to decide which level should belong to which build type (as everybody got their own thoughts, which is the case you gave the example about LOGERR) so we now just exposes the debug level as a quick configuration, and do more fine-tuning on this part later.\nBut yes, we should provide more explation under commit message or here in the option STRING.",
+      "parentUuid": "00f15199_43f8c1dc",
+      "range": {
+        "startLine": 25,
+        "startChar": 40,
+        "endLine": 25,
+        "endChar": 42
+      },
+      "revId": "75f86000b14e645e6f0cb491238ca5b1dca22a83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
