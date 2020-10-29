@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "8e9dc479_4d3bdd68",
+        "filename": "platform/ext/common/tfm_hal_isolation_mpu_v8m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-29T01:25:26Z",
+      "side": 1,
+      "message": "This replies on platforms to declare the MPU dev, but not everyone uses the same name.\nAnd having a local global copy here could still have the naming issue - having the same name with platforms defined.\nSo I suggest it to have local variables wherever uses it.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 41
+      },
+      "revId": "4c22cc237c771ea8decf09250a681ca4645925e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ce250eb5_6d07bdf9",
         "filename": "platform/ext/common/tfm_hal_isolation_mpu_v8m.c",
         "patchSetId": 3
