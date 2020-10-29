@@ -118,6 +118,30 @@
       "revId": "a9acbdd67e4eca15815d4365e94e3297c170590f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cc58a25_8c5559da",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/target_cfg.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-10-29T10:59:15Z",
+      "side": 1,
+      "message": "OK, that makes sense, SPM_ prefix can be added to logging macros for SPM and SP macros can be without any prefix.",
+      "parentUuid": "c4231b62_abcf308e",
+      "range": {
+        "startLine": 200,
+        "startChar": 4,
+        "endLine": 200,
+        "endChar": 17
+      },
+      "revId": "a9acbdd67e4eca15815d4365e94e3297c170590f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
