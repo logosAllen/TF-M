@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16b4d716_c37c51e7",
+        "filename": "secure_fw/partitions/internal_trusted_storage/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-29T11:52:48Z",
+      "side": 1,
+      "message": "Do these affect the flash layout? If so might be better in platform.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 1
+      },
+      "revId": "1f1e767554fe90a022eaaf60d1e59e80ca6c93fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
