@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "f0c7c5fd_32facf8d",
+        "filename": "secure_fw/spm/common/spm_log.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-10-29T07:17:27Z",
+      "side": 1,
+      "message": "In general, the SPM log is suppressed in most of the cases. Let\u0027s take this iteration as the first step and see the effect.\nAnd the efficent cost happen under the for loop only, the uart write is just one buffer write so if FIFO szie is enough we won\u0027t polling there.",
+      "parentUuid": "c70318bb_baf2e3c7",
+      "revId": "28aac517709ea903532eb9c6427c0b0ff64876c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb6ac886_afc26a65",
         "filename": "secure_fw/spm/common/spm_log.c",
         "patchSetId": 6
