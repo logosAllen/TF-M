@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19da76af_936637a7",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_sp_log_raw.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-29T04:03:08Z",
+      "side": 1,
+      "message": "This file is basically a duplication of the tfm_log_raw.c in interface/ with the change of line 33 calling HAL instead of uart driver directly.\nThe interface/tfm_log_raw should be removed after this patch got merged.",
+      "revId": "8ce2218b8ea131874a0772dbb2494540f31555df",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
