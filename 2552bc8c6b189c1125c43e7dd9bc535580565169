@@ -1,0 +1,222 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8778bea6_ced0a96f",
+        "filename": "docs/getting_started/tfm_secure_boot.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-30T08:44:40Z",
+      "side": 1,
+      "message": "lower case: o\nplease fix the line above as well\n\nHave you tested the supported cases with firmware update (loading image in both slot)?",
+      "range": {
+        "startLine": 239,
+        "startChar": 25,
+        "endLine": 239,
+        "endChar": 27
+      },
+      "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccd1acca_e1d559b3",
+        "filename": "platform/ext/target/mps3/fvp_sse300/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-30T08:44:40Z",
+      "side": 1,
+      "message": "pls move to preload.cmake. also checks for IAR",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 7
+      },
+      "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5ae7098_c6f4cbb8",
+        "filename": "platform/ext/target/mps3/fvp_sse300/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-30T08:44:40Z",
+      "side": 1,
+      "message": "pls remove the gcc and iar files (several occurrence) because they are not exists",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 1
+      },
+      "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f32c9019_af936a11",
+        "filename": "platform/ext/target/mps3/fvp_sse300/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-30T08:44:40Z",
+      "side": 1,
+      "message": "would be cool if this list would be sorted the same way like here in the corresponding CMakekList.txt in mps2/fvp_sse330\n\nIt would make slightly simpler to review. Feel free to open a PR to mps2/sse300 platform to reorder them ;)",
+      "range": {
+        "startLine": 90,
+        "startChar": 8,
+        "endLine": 106,
+        "endChar": 84
+      },
+      "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6b592de_5518ea11",
+        "filename": "platform/ext/target/mps3/fvp_sse300/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-30T08:44:40Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 129,
+        "startChar": 6,
+        "endLine": 136,
+        "endChar": 83
+      },
+      "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "221208ed_49f3cb6f",
+        "filename": "platform/ext/target/mps3/fvp_sse300/config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-30T08:44:40Z",
+      "side": 1,
+      "message": "Migth add a comment that this file is placeholder for platform specific configs",
+      "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb9057f4_7018bfb9",
+        "filename": "platform/ext/target/mps3/fvp_sse300/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-30T08:44:40Z",
+      "side": 1,
+      "message": "2x384 \u003d 768",
+      "range": {
+        "startLine": 36,
+        "startChar": 35,
+        "endLine": 36,
+        "endChar": 39
+      },
+      "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "686fdd87_aa7130d1",
+        "filename": "platform/ext/target/mps3/fvp_sse300/plat_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-30T08:44:40Z",
+      "side": 1,
+      "message": "insert an empty line bw these",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 19
+      },
+      "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7c4d3c4_611e39b7",
+        "filename": "platform/ext/target/mps3/fvp_sse300/plat_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-30T08:44:40Z",
+      "side": 1,
+      "message": "previous line",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 5
+      },
+      "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78d5a742_0f9eb21d",
+        "filename": "platform/ext/target/mps3/fvp_sse300/preload.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-10-30T08:44:40Z",
+      "side": 1,
+      "message": "add the checking of gcc and iar here. throw a meaningful error msg",
+      "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
