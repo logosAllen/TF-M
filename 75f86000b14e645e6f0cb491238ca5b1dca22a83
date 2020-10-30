@@ -166,6 +166,30 @@
       "revId": "75f86000b14e645e6f0cb491238ca5b1dca22a83",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5ea63ca_73f4c6e5",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-10-30T09:01:17Z",
+      "side": 1,
+      "message": "I think what Soby meaning is that the log level is generally a:\n1. there are several log levels, such as level 1,2,3,4,5...\n2. once the system level is decided, for example 3, log level 1,2,3 can output message while 4,5 not. The selected log level just like a ruler.\n3. While our log is simple, it just handle 3 cases: DEBUG, RELEASE, and SLIENCE.\n4. So what we need to do is to change the log level thing into log type for example, to make the scope clearer. Because a log indicates what Soby is meanning while we are propsing a very simple type based log.\n\nThe INFMSG must be shown under release as some info message is still necessary under release build.",
+      "parentUuid": "2da7f184_7d2d4794",
+      "range": {
+        "startLine": 25,
+        "startChar": 40,
+        "endLine": 25,
+        "endChar": 42
+      },
+      "revId": "75f86000b14e645e6f0cb491238ca5b1dca22a83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
