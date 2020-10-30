@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14c4e76c_17eff358",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/gcc/startup_nrf5340_s.S",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2020-10-30T09:41:52Z",
+      "side": 1,
+      "message": "I think this inclusion is breaking builds with gcc (but might be wrong)",
+      "revId": "462e58914b7ba308c7c7452775aed0e72f7b2541",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
