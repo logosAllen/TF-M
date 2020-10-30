@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93f64863_086c93f4",
+        "filename": "platform/ext/target/nuvoton/m2351/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-30T12:39:04Z",
+      "side": 1,
+      "message": "Previously these were using the Baseline libraries, should this be V8MBN?",
+      "range": {
+        "startLine": 47,
+        "startChar": 27,
+        "endLine": 47,
+        "endChar": 29
+      },
+      "revId": "03cf0b916b28094d83ea27049a08bfb73ec9fc60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "399fd2c3_98ec90a5",
+        "filename": "platform/ext/target/nuvoton/m2351/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-30T12:39:04Z",
+      "side": 1,
+      "message": "Same as below",
+      "revId": "03cf0b916b28094d83ea27049a08bfb73ec9fc60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04a6a8a8_5b19c6d3",
+        "filename": "platform/ext/target/nuvoton/m2351/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-30T12:39:04Z",
+      "side": 1,
+      "message": "Best to keep the comment same as in config_default.cmake - this is only used for documenting the options in third-party cmake config tools. If it needs a comment, it should use a standard # form on the line above",
+      "range": {
+        "startLine": 11,
+        "startChar": 68,
+        "endLine": 11,
+        "endChar": 104
+      },
+      "revId": "03cf0b916b28094d83ea27049a08bfb73ec9fc60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d0e4eb7_53e4cd21",
+        "filename": "platform/ext/target/nuvoton/m2351/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-30T12:39:04Z",
+      "side": 1,
+      "message": "Since the m2351 does not use a cryptographic accelerator, is this needed?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 7
+      },
+      "revId": "03cf0b916b28094d83ea27049a08bfb73ec9fc60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66b8bbd4_e71c71e3",
+        "filename": "platform/ext/target/nuvoton/m2351/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-10-30T12:39:04Z",
+      "side": 1,
+      "message": "For platforms that do not have much flash, it can be useful to set MBEDCRYPTO_BUILD_TYPE to make sure it it always built optimized for minimal size. See platform/ext/target/stm/nucleo_l552ze_q/config.cmake for an example",
+      "revId": "03cf0b916b28094d83ea27049a08bfb73ec9fc60",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
