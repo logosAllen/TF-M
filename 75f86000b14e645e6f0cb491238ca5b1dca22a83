@@ -142,6 +142,30 @@
       "revId": "75f86000b14e645e6f0cb491238ca5b1dca22a83",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2da7f184_7d2d4794",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-10-30T05:53:19Z",
+      "side": 1,
+      "message": "Soby, the log levels ARE numbers:\n#define TFM_SPM_LOG_LEVEL_DEBUG    2  /* All log APIs output */\n#define TFM_SPM_LOG_LEVEL_RELEASE  1  /*\n                                       * All log APIs output except SPMLOG_DBG\n                                       * and SPMLOG_DBGMSGVAL\n                                       */\n#define TFM_SPM_LOG_LEVEL_SILENCE  0  /* All log APIs are suppressed */\n\nAnd any build can define its own log level by adding the -DTFM_SPM_LOG_LEVEL\u003dx\nAnd platforms should be able to override in their CMakes.\n\nI guess the problem here is that what logs should be printed in what log leves are not well defined.\nThere are 3 levels now and the flexibilities to have different logs printed in different levels.\nI thinking adding one more level is what we can do.",
+      "parentUuid": "6bc01a26_538a52ee",
+      "range": {
+        "startLine": 25,
+        "startChar": 40,
+        "endLine": 25,
+        "endChar": 42
+      },
+      "revId": "75f86000b14e645e6f0cb491238ca5b1dca22a83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
