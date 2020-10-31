@@ -254,8 +254,8 @@ incoming notification from NSPE and activate the subsequent mailbox handling in
 SPE. Communication prototype design [1]_ defines the behavior of Inter-Processor
 Communication interrupt handler.
 
-NSPE OS can implement an interrupt handler or a polling of notification status
-to handle Inter-Processor Communication notification from SPE.
+NSPE can implement an interrupt handler or a polling of notification status to
+handle Inter-Processor Communication notification from SPE.
 
 Implement PSA Client API with NSPE Mailbox
 ==========================================
@@ -281,80 +281,134 @@ The pseudo code below shows a reference implementation of
       ...
   }
 
-``tfm_ns_mailbox_client_call()`` selects an empty NSPE mailbox queue slot to
-organize received PSA Client call parameters into a mailbox message. Then it
-sends the PSA Client call to SPE mailbox and waits for results. It writes the
-result back to NS caller task finally after the result is returned from SPE
-mailbox.
+``tfm_ns_mailbox_client_call()`` implementation can vary according to usage
+scenario. TF-M reference implementation provides implementations for NS OS and
+NS bare metal environment respectively. Refer to
+`TF-M reference implementation of NSPE mailbox`_ for details.
 
 As PSA Firmware Framework-M (FF-M) requests, a PSA Client API function should be
-blocked until the result is returned. To comply with FF-M,
-``tfm_ns_mailbox_client_call()`` requires proper mechanism(s) to keep current
-caller thread waiting for PSA Client call result or an empty mailbox queue slot.
-The waiting mechanism can be NS OS and application specific or a general
-implementation.
-
-Refer to `Mailbox APIs and data structures`_ for details of
-``tfm_ns_mailbox_client_call()``.
-
-Multiple outstanding PSA Client call feature
---------------------------------------------
-
-Multiple outstanding PSA Client call feature can enable dual-cpu platform to
-issue multiple PSA Client calls and those PSA Client calls can be served
-simultaneously.
-
-Without this feature, only a single PSA Client call can be issued and served.
-A new PSA Client call cannot be started until the previous one is completed.
-
-When multiple outstanding PSA Client call feature is enabled, while a NS
-application is waiting for its PSA Client call result, another NS application
-can be switched in by NS OS to prepare another PSA Client call or deal with its
-PSA Client call result. It can decrease the CPU idle time of waiting for PSA
-client call completion.
-
-If multiple NS applications request secure services in dual-cpu system, it is
-recommended to enable this feature. This feature requires NS OS to provide
-thread management and platform to enable Inter-Processor Communication
-interrupt.
-
-This feature is selected by setting ``TFM_MULTI_CORE_MULTI_CLIENT_CALL`` to
-``ON``.
-
-If ``TFM_MULTI_CORE_MULTI_CLIENT_CALL`` is set to ``ON``, platform should set
-the number of mailbox queue slots in ``NUM_MAILBOX_QUEUE_SLOT`` in platform's
-``config.cmake``. It will use more data area with multiple mailbox queue slots.
-
-TF-M reference implementation
------------------------------
-
-TF-M NS interface provides a reference implementation of
-``tfm_ns_mailbox_client_call()``.
+blocked until the result is returned. To comply with FF-M, NSPE mailbox requires
+proper mechanism(s) to keep current caller waiting for PSA Client result or an
+empty mailbox queue slot.
 
 .. note::
 
   ``tfm_ns_mailbox_client_call()`` may trap the current exception in sleep and
   therefore it must not be called in interrupt service routine.
 
-This reference implementation relies on NS OS semaphore to synchronize the calls
-from multiple NS applications. NS integration should implement
-``tfm_ns_multi_core_lock_acquire()`` and ``tfm_ns_multi_core_lock_release()``
-with RTOS semaphore implementation.
-Please refer to ``interface/include/multi_core/tfm_multi_core_api.h`` for API
-definitions.
+Refer to `Mailbox APIs and data structures`_ for details of
+``tfm_ns_mailbox_client_call()``.
 
-If ``TFM_MULTI_CORE_MULTI_CLIENT_CALL`` is selected, this reference
-implementation relies on NS OS thread management to fulfill wait and wake-up
-functionalities, to support multiple outstanding PSA Client calls.
-TF-M NSPE mailbox implementation defines several APIs to be implemented by NS
-RTOS specific thread management.
-Please refer to `NSPE mailbox RTOS abstraction APIs`_ for details.
+TF-M reference implementation of NSPE mailbox
+=============================================
 
-If ``TFM_MULTI_CORE_MULTI_CLIENT_CALL`` is disabled, this reference
-implementation will loop PSA Client call status until it is completed.
+TF-M NS interface provides a reference implementation of NS mailbox.
 
 This reference implementation defines several NS mailbox HAL APIs. Please refer
 to `NSPE mailbox HAL APIs`_ for details.
+
+Integration with NSPE
+---------------------
+
+TF-M reference implementation provides several mailbox build flags to control
+the integration with NS software.
+
+  .. __mailbox_os_flag:
+
+  - ``TFM_MULTI_CORE_NS_OS``
+
+    When integrating NS mailbox with NS OS, such as NS RTOS, that flag can be
+    selected to enable NS OS support in NS mailbox, such as thread management
+    to fulfill thread wait and wake-up.
+    Please refer to `NSPE mailbox RTOS abstraction APIs`_ for NS OS support
+    details.
+
+    With NS OS support, multiple outstanding PSA Client calls can be supported
+    in NS mailbox when number of mailbox queue slots configured in
+    ``NUM_MAILBOX_QUEUE_SLOT`` is greater than 1.
+
+   If ``TFM_MULTI_CORE_NS_OS`` is enabled, when a NS client starts a PSA Client
+   call:
+
+    - ``tfm_ns_mailbox_client_call()`` selects an empty NSPE mailbox queue slot
+      to organize received PSA client call parameters into a mailbox message.
+
+    - Then it sends those parameters to SPE mailbox and waits for results from
+      SPE. During waiting for the result, the NS client thread may be switched
+      out by NS OS scheduler.
+
+    - When the result arrives, the NS client thread will be woken up inside
+      NS mailbox interrupt handler.
+
+    - The result is then written back to NS client finally.
+
+    When that flag is disabled, NS mailbox runs as being integrated with NS bare
+    metal environment. NS mailbox simply loops mailbox message status while
+    waiting for results.
+
+  .. __mailbox_os_thread_flag:
+
+  - ``TFM_MULTI_CORE_OS_MAILBOX_THREAD``
+
+    When ``TFM_MULTI_CORE_NS_OS`` is enabled, this flag can be selected to
+    enable another NS mailbox thread model which relies on a NS mailbox
+    dedicated thread.
+
+    - It requires NS OS to create a dedicated thread to perform NS mailbox
+      functionalities. This dedicated thread invokes
+      ``tfm_ns_mailbox_thread_runner()`` to handle PSA Client calls.
+      ``tfm_ns_mailbox_thread_runner()`` constructs mailbox messages and sends
+      them to SPE mailbox.
+
+    - ``tfm_ns_mailbox_client_call()`` sends PSA Client calls to the dedicated
+      mailbox thread. It doesn't directly deal with mailbox messages.
+
+    - It also relies on NS OS to provide thread management and inter-thread
+      communication. Please refer to `NSPE mailbox RTOS abstraction APIs`_ for
+      details.
+
+    - It also requires dual-cpu platform to implement NS Inter-Processor
+      Communication interrupts. The interrupt handler invokes
+      ``tfm_ns_mailbox_wake_reply_owner_isr()`` to deal with PSA Client call
+      replies and notify the waiting threads.
+
+Multiple outstanding PSA Client call feature
+--------------------------------------------
+
+Multiple outstanding PSA Client call feature can enable dual-cpu platform to
+issue multiple PSA Client calls in NS OS and those PSA Client calls can be
+served simultaneously.
+
+Without this feature, only a single PSA Client call can be issued and served.
+A new PSA Client call cannot be started until the previous one is completed.
+
+When multiple outstanding PSA Client call feature is enabled, while a NS
+application is waiting for its PSA Client result, another NS application can be
+switched in by NS OS to prepare another PSA Client call or deal with its PSA
+client result. It can decrease the CPU idle time of waiting for PSA Client call
+completion.
+
+If multiple NS applications request secure services in NS OS, it is recommended
+to enable this feature.
+
+To implement this feature in NS OS:
+
+  - Platform should enable flag ``TFM_MULTI_CORE_MULTI_CLIENT_CALL`` and set the
+    number of mailbox queue slots in ``NUM_MAILBOX_QUEUE_SLOT`` in platform's
+    ``config.cmake``. It will use more data area with multiple mailbox queue
+    slots.
+
+    NSPE and SPE share the same ``NUM_MAILBOX_QUEUE_SLOT`` value.
+
+  - Enable ``TFM_MULTI_CORE_NS_OS``
+
+    For more details, refer to
+    :ref:`TFM_MULTI_CORE_NS_OS<mailbox_os_flag>`.
+
+    ``TFM_MULTI_CORE_OS_MAILBOX_THREAD`` can be enabled to select another NS
+    mailbox working model.
+    See :ref:`TFM_MULTI_CORE_OS_MAILBOX_THREAD<mailbox_os_thread_flag>` for
+    details.
 
 Critical section protection between cores
 =========================================
@@ -449,21 +503,6 @@ Data types
 
 Constants
 ---------
-
-``NUM_MAILBOX_QUEUE_SLOT``
-^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-``NUM_MAILBOX_QUEUE_SLOT`` sets the number of slots in NSPE and SPE mailbox
-queues. If ``TFM_MULTI_CORE_MULTI_CLIENT_CALL`` is disabled,
-``NUM_MAILBOX_QUEUE_SLOT`` is set to ``1`` by default.
-In current design, both NSPE and SPE mailbox should refer to the same
-``NUM_MAILBOX_QUEUE_SLOT`` definition.
-
-The following example configures 4 slots in mailbox queues.
-
-.. code-block:: c
-
-  #define NUM_MAILBOX_QUEUE_SLOT      (4)
 
 ``MAILBOX_SUCCESS``
 ^^^^^^^^^^^^^^^^^^^
@@ -607,7 +646,7 @@ The following structure describe a mailbox message and its members.
 
 - ``call_type`` indicates the PSA Client API type.
 - ``params`` stores the PSA Client call parameters.
-- ``client_id`` records the client ID of the non-secure caller. Optional.
+- ``client_id`` records the client ID of the non-secure client. Optional.
   It is used to identify the non-secure tasks in TF-M when NSPE OS enforces
   non-secure task isolation.
 
@@ -629,7 +668,10 @@ mailbox in non-secure memory.
 .. code-block:: c
 
   struct mailbox_reply_t {
-      int32_t return_val;
+      int32_t    return_val;
+      const void *owner;
+      int32_t    *reply;
+      uint8_t    *woken_flag;
   };
 
 Mailbox queue status bitmask
@@ -653,15 +695,6 @@ NSPE mailbox queue structure
   struct ns_mailbox_slot_t {
       struct mailbox_msg_t   msg;
       struct mailbox_reply_t reply;
-
-      /* Handle of the owner task of this slot */
-      const void             *owner;
-
-      /*
-       * Indicate that owner task has been or should be woken up, after the
-       * reply is received.
-       */
-      bool                   is_woken;
   };
 
 ``ns_mailbox_queue_t`` describes the NSPE mailbox queue and its members in
@@ -673,6 +706,7 @@ non-secure memory.
 - ``replied_slots`` is the bitmask of slots whose PSA Client result is returned
   but not extracted yet.
 - ``queue`` is the NSPE mailbox queue of slots.
+- ``is_full`` indicates whether NS mailbox queue is full.
 
 .. code-block:: c
 
@@ -682,6 +716,8 @@ non-secure memory.
       mailbox_queue_status_t   replied_slots;
 
       struct ns_mailbox_slot_t queue[NUM_MAILBOX_QUEUE_SLOT];
+
+      bool                     is_full;
   };
 
 SPE mailbox queue structure
@@ -786,8 +822,8 @@ result.
 +---------------+--------------------------------------------------+
 | ``client_id`` | ID of non-secure task.                           |
 +---------------+--------------------------------------------------+
-| ``reply``     | The caller task private buffer written with PSA  |
-|               | Client result                                    |
+| ``reply``     | The NS client task private buffer written with   |
+|               | PSA Client result                                |
 +---------------+--------------------------------------------------+
 
 **Return**
@@ -800,9 +836,37 @@ result.
 
 **Usage**
 
-``tfm_ns_mailbox_client_call()`` can set the owner of the mailbox message to
-identify the non-secure caller thread to support multiple outstanding
-NS PSA Client calls.
+If ``TFM_MULTI_CORE_OS_MAILBOX_THREAD`` is enabled,
+``tfm_ns_mailbox_client_call()`` will forward PSA Client calls to the dedicated
+mailbox thread via NS OS message queue.
+Otherwise, ``tfm_ns_mailbox_client_call()`` directly deals with PSA Client calls
+and perform NS mailbox functionalities.
+
+``tfm_ns_mailbox_thread_runner()``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This function handles PSA Client call inside a dedicated NS mailbox thread.
+It constructs mailbox messages and transmits them to SPE mailbox.
+
+.. code-block:: c
+
+  void tfm_ns_mailbox_thread_runner(void *args);
+
+**Parameters**
+
++----------+-------------------------------------------------------------+
+| ``args`` | The pointer to the structure of PSA Client call parameters. |
++----------+-------------------------------------------------------------+
+
+**Usage**
+
+``tfm_ns_mailbox_thread_runner()`` should be executed inside the dedicated
+mailbox thread.
+
+.. note::
+
+  ``tfm_ns_mailbox_thread_runner()`` is implemented as an empty function when
+  ``TFM_MULTI_CORE_OS_MAILBOX_THREAD`` is disabled.
 
 ``tfm_ns_mailbox_wake_reply_owner_isr()``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -828,6 +892,11 @@ This function wakes up the owner task(s) of the returned PSA Client result(s).
 
 ``tfm_ns_mailbox_wake_reply_owner_isr()`` should be called from platform
 specific Inter-Processor Communication interrupt handler.
+
+.. note::
+
+  ``tfm_ns_mailbox_wake_reply_owner_isr()`` is implemented as a dummy function
+  when ``TFM_MULTI_CORE_NS_OS`` is disabled.
 
 NSPE mailbox HAL APIs
 ---------------------
@@ -966,8 +1035,7 @@ NSPE mailbox RTOS abstraction APIs
 ----------------------------------
 
 The APIs defined in this section should be implemented by RTOS-specific
-implementation when multiple outstanding NS PSA Client calls feature is
-required.
+implementation when ``TFM_MULTI_CORE_NS_OS`` is enabled.
 
 ``tfm_ns_mailbox_os_lock_init()``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -990,6 +1058,8 @@ call(s). The actual implementation depends on the non-secure use scenario.
 **Usage**
 
 ``tfm_ns_mailbox_init()`` invokes this function to initialize the lock.
+If ``TFM_MULTI_CORE_OS_MAILBOX_THREAD`` is enabled,
+``tfm_ns_mailbox_os_lock_init()`` is defined as a dummy one.
 
 ``tfm_ns_mailbox_os_lock_acquire()``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1011,7 +1081,10 @@ The actual implementation depends on the non-secure use scenario.
 
 **Usage**
 
-``tfm_ns_mailbox_client_call()`` invokes this function to acquire the lock.
+``tfm_ns_mailbox_client_call()`` invokes this function to acquire the lock when
+``TFM_MULTI_CORE_OS_MAILBOX_THREAD`` is disabled
+If ``TFM_MULTI_CORE_OS_MAILBOX_THREAD`` is enabled,
+``tfm_ns_mailbox_os_lock_acquire()`` is defined as a dummy one.
 
 ``tfm_ns_mailbox_os_lock_release()``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1033,7 +1106,10 @@ The actual implementation depends on the non-secure use scenario.
 
 **Usage**
 
-``tfm_ns_mailbox_client_call()`` invokes this function to release the lock.
+``tfm_ns_mailbox_client_call()`` invokes this function to release the lock when
+``TFM_MULTI_CORE_OS_MAILBOX_THREAD`` is disabled
+If ``TFM_MULTI_CORE_OS_MAILBOX_THREAD`` is enabled,
+``tfm_ns_mailbox_os_lock_release()`` is defined as a dummy one.
 
 ``tfm_ns_mailbox_os_get_task_handle()``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1051,18 +1127,6 @@ functionalities.
 | Task handle | The non-secure task handle waiting for PSA Client result. |
 +-------------+-----------------------------------------------------------+
 
-**Usage**
-
-If NSPE OS enforces non-secure tasks isolation, it is recommended to invoke
-``tfm_ns_mailbox_os_get_task_handle()`` in privileged mode to protect owner
-value from disclosure or tampering.
-
-.. note::
-
-  If ``TFM_MULTI_CORE_MULTI_CLIENT_CALL`` is set to ``OFF``,
-  ``tfm_ns_mailbox_get_task_handle()`` is defined as a dummy function that
-  always returns ``NULL``.
-
 ``tfm_ns_mailbox_os_wait_reply()``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -1077,11 +1141,6 @@ for the reply of the specified mailbox message to be returned from SPE.
 
 The PSA Client API implementations call ``tfm_ns_mailbox_os_wait_reply()`` to
 fall into sleep to wait for PSA Client result.
-
-.. note::
-
-  If ``TFM_MULTI_CORE_MULTI_CLIENT_CALL`` is set to ``OFF``,
-  ``tfm_ns_mailbox_os_wait_reply()`` is defined as an empty function.
 
 ``tfm_ns_mailbox_os_wake_task_isr()``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -1099,10 +1158,105 @@ result, via RTOS-specific wake-up mechanism.
 | ``task_handle`` | The handle to the task to be woken up. |
 +-----------------+----------------------------------------+
 
+``tfm_ns_mailbox_os_mq_create()``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This function creates and initializes a NS OS message queue.
+
+.. code-block:: c
+
+  void *tfm_ns_mailbox_os_mq_create(ize_t msg_size, uint8_t msg_count);
+
+**Parameters**
+
++---------------+------------------------------------------+
+| ``msg_size``  | The maximum message size in bytes.       |
++---------------+------------------------------------------+
+| ``msg_count`` | The maximum number of messages in queue. |
++---------------+------------------------------------------+
+
+**Return**
+
++----------------------+-----------------------------------------------------+
+| message queue handle | The handle of the message queue created, or NULL in |
+|                      | case of error.                                      |
++----------------------+-----------------------------------------------------+
+
+**Usage**
+
+If ``TFM_MULTI_CORE_OS_MAILBOX_THREAD`` is disabled,
+``tfm_ns_mailbox_os_mq_create()`` is defined as a dummy one.
+
+``tfm_ns_mailbox_os_mq_send()``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This function sends PSA Client call request via NS OS message queue.
+
+.. code-block:: c
+
+  int32_t tfm_ns_mailbox_os_mq_send(void *mq_handle,
+                                    const void *msg_ptr,
+                                    size_t msg_size);
+
+**Parameters**
+
++---------------+----------------------------------------+
+| ``mq_handle`` | The handle of message queue.           |
++---------------+----------------------------------------+
+| ``msg_ptr``   | The pointer to the message to be sent. |
++---------------+----------------------------------------+
+
+**Return**
+
++---------------------+-------------------------------------+
+| ``MAILBOX_SUCCESS`` | The message is successfully sent.   |
++---------------------+-------------------------------------+
+| Other return code   | Operation fails with an error code. |
++---------------------+-------------------------------------+
+
+**Usage**
+
+If ``TFM_MULTI_CORE_OS_MAILBOX_THREAD`` is disabled,
+``tfm_ns_mailbox_os_mq_send()`` is defined as a dummy one.
+
+``tfm_ns_mailbox_os_mq_receive()``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This function receives PSA Client call requests via NS OS message queue.
+
+.. code-block:: c
+
+  int32_t tfm_ns_mailbox_os_mq_receive(void *mq_handle,
+                                       void *msg_ptr,
+                                       size_t msg_size);
+
+**Parameters**
+
++---------------+---------------------------------------------------+
+| ``mq_handle`` | The handle of message queue.                      |
++---------------+---------------------------------------------------+
+| ``msg_ptr``   | The pointer to buffer for message to be received. |
++---------------+---------------------------------------------------+
+| ``msg_size``  | The size of the buffer.                           |
++---------------+---------------------------------------------------+
+
+**Return**
+
++---------------------+-------------------------------------+
+| ``MAILBOX_SUCCESS`` | A message is successfully received. |
++---------------------+-------------------------------------+
+| Other return code   | Operation fails with an error code. |
++---------------------+-------------------------------------+
+
+**Usage**
+
+If ``TFM_MULTI_CORE_OS_MAILBOX_THREAD`` is disabled,
+``tfm_ns_mailbox_os_mq_receive()`` is defined as a dummy one.
+
 .. note::
 
-  If ``TFM_MULTI_CORE_MULTI_CLIENT_CALL`` is set to ``OFF``,
-  ``tfm_ns_mailbox_os_wake_task_isr()`` is defined as an empty function.
+  The function caller should be blocked until a PSA Client call request is
+  received from message queue, unless a fatal error occurs.
 
 SPE mailbox APIs
 ================
