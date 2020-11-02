@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e15d925_f34155a1",
+        "filename": "secure_fw/spm/cmsis_func/main.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-11-02T11:13:36Z",
+      "side": 1,
+      "message": "As I mentioned previously, these macros are still too long for my taste. \n\nSPM_INFO() is enough for a simple string and can be SPM_INFO_VAL() for string + val.",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 17
+      },
+      "revId": "16940e901e110db0abc01731cb5e9ab201d9e98b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
