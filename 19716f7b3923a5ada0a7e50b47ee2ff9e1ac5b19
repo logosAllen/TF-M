@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "391b6191_c950d4ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-11-02T15:35:31Z",
+      "side": 1,
+      "message": "Would like some more explanation regarding the changes",
+      "revId": "19716f7b3923a5ada0a7e50b47ee2ff9e1ac5b19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c12bb240_484043be",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-11-02T15:35:31Z",
+      "side": 1,
+      "message": "nit: \"triplet\"",
+      "range": {
+        "startLine": 10,
+        "startChar": 86,
+        "endLine": 10,
+        "endChar": 92
+      },
+      "revId": "19716f7b3923a5ada0a7e50b47ee2ff9e1ac5b19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3983eb12_0dd70a86",
+        "filename": "docs/getting_started/tfm_secure_boot.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-11-02T15:35:31Z",
+      "side": 1,
+      "message": "I hope you have confirmed this works well for windows environment as well.",
+      "range": {
+        "startLine": 465,
+        "startChar": 56,
+        "endLine": 465,
+        "endChar": 68
+      },
+      "revId": "19716f7b3923a5ada0a7e50b47ee2ff9e1ac5b19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f12daf03_0002c5f7",
+        "filename": "platform/ext/target/cypress/psoc64/preload_ns.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-11-02T15:35:31Z",
+      "side": 1,
+      "message": "It is not clear to me why only cypress ns need to reload compiler while it is removed from all places.",
+      "revId": "19716f7b3923a5ada0a7e50b47ee2ff9e1ac5b19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91563435_d29cd43c",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-11-02T15:35:31Z",
+      "side": 1,
+      "message": "why is this changed ? was there some limitation previously?",
+      "range": {
+        "startLine": 18,
+        "startChar": 23,
+        "endLine": 18,
+        "endChar": 29
+      },
+      "revId": "19716f7b3923a5ada0a7e50b47ee2ff9e1ac5b19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
