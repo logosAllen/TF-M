@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40b69cc7_f23d393c",
+        "filename": "docs/getting_started/tfm_build_instruction.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-11-02T14:10:30Z",
+      "side": 1,
+      "message": "Labels are Generated up to H3 across the documentation so this label which is a H4 does not exist. External Dependencies was an H2 which was possible to refer to.\n\nWe could refer to the document without being specific to the label\n:doc:`software requirements \u003ctfm_sw_requirement\u003e`\n\nOr just update the label to point to the `Tools for configuring and programming boards` section",
+      "range": {
+        "startLine": 30,
+        "startChar": 52,
+        "endLine": 30,
+        "endChar": 60
+      },
+      "revId": "5b18ad6ce722fcd963608c13852e8ece5689ed1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
