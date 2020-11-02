@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66c944b3_273f2a76",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-11-02T13:52:20Z",
+      "side": 1,
+      "message": "This seems inconsistent with the other uses of CROSS_COMPILE, where this will results in `arm-arm-*, etc.`",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 58
+      },
+      "revId": "db4e38154c775ec10efc5c42d17aae7427b0a95e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0ad8044_3bc5f24d",
+        "filename": "toolchain_IARARM.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000195
+      },
+      "writtenOn": "2020-11-02T13:52:20Z",
+      "side": 1,
+      "message": "This seems inconsistent with the other uses of CROSS_COMPILE, where this will results in `arm-arm-*, etc.`?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 58
+      },
+      "revId": "db4e38154c775ec10efc5c42d17aae7427b0a95e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
