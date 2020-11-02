@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "e6f5a663_472fae46",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-11-02T12:05:57Z",
+      "side": 1,
+      "message": "I",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "1a943a460c00d57418349c4b10b0254af93dd66d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26a40d17_c16a434b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-11-02T12:05:57Z",
+      "side": 1,
+      "message": "Tell more about the background. Try to describe more here, something like:\n\nThe interface for Isolation HAL API. Platform needs to implement the interface here to provide the isolaton functionality.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 37
+      },
+      "revId": "1a943a460c00d57418349c4b10b0254af93dd66d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4fa54f0d_7285d8f0",
         "filename": "platform/include/tfm_hal_isolation.h",
         "patchSetId": 5
