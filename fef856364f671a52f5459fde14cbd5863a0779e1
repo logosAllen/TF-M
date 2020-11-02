@@ -120,6 +120,46 @@
     },
     {
       "key": {
+        "uuid": "1fdd1e70_ce0d6ba6",
+        "filename": "platform/ext/target/mps2/an521/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-11-02T11:47:44Z",
+      "side": 1,
+      "message": "Please put the l3 sct and ld in a common location as my previous comment. Hence no need to duplicate same file for Musca-B1.",
+      "range": {
+        "startLine": 33,
+        "startChar": 130,
+        "endLine": 33,
+        "endChar": 151
+      },
+      "revId": "fef856364f671a52f5459fde14cbd5863a0779e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "084ac6ca_ecc820e3",
+        "filename": "platform/ext/target/mps2/an521/armclang/isolation_l3.sct.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-11-02T11:47:44Z",
+      "side": 1,
+      "message": "It seems we are not ready to change the main sct file. But there is still value in making this file more re-usable across L3 isolation platforms.\n\nCan I suggest you to add to plat/ext/common folder? The platform can include that file from a common location.",
+      "revId": "fef856364f671a52f5459fde14cbd5863a0779e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a9fe6164_5738ebb8",
         "filename": "platform/ext/target/mps2/an521/config.cmake",
         "patchSetId": 1
