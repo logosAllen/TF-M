@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7c9e7b07_b6747d06",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-11-02T12:19:17Z",
+      "side": 1,
+      "message": "Currently it is set by default in the code, in tfm_internal_trusted_storage.c",
+      "parentUuid": "7b8d2457_0cf876b1",
+      "range": {
+        "startLine": 89,
+        "startChar": 41,
+        "endLine": 89,
+        "endChar": 52
+      },
+      "revId": "761d2eeca198013996be3c592c37435f71f21e00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ef25652c_7a441795",
         "filename": "secure_fw/partitions/internal_trusted_storage/CMakeLists.txt",
         "patchSetId": 4
@@ -39,6 +63,24 @@
       "revId": "761d2eeca198013996be3c592c37435f71f21e00",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e50f608_3e55252f",
+        "filename": "secure_fw/partitions/internal_trusted_storage/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-11-02T12:19:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef25652c_7a441795",
+      "revId": "761d2eeca198013996be3c592c37435f71f21e00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
