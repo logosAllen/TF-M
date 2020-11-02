@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "946259d9_a14db2f8",
+        "filename": "platform/ext/target/cypress/psoc64/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-11-02T08:32:40Z",
+      "side": 1,
+      "message": "The following flag configuration block looks like a common one, can we combine them into tfm_has_access_to_region()?\nI guess the flag setting logic won\u0027t vary on different dual-cpu platforms.",
+      "revId": "956e3274c739f0dae3226f47a7c7db4131b843d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "227699ee_d6ef13d6",
+        "filename": "platform/ext/target/cypress/psoc64/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-11-02T08:32:40Z",
+      "side": 1,
+      "message": "((attr \u0026 TFM_HAL_ACCESS_WRITABLE) \u0026\u0026 (attr \u0026 TFM_HAL_ACCESS_READABLE)) can be more clear.",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 38
+      },
+      "revId": "956e3274c739f0dae3226f47a7c7db4131b843d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "954a984d_3f4f0ecb",
+        "filename": "platform/ext/target/cypress/psoc64/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-11-02T08:32:40Z",
+      "side": 1,
+      "message": "Although it is vary that a memory address is write only, I\u0027d suggest to make it as a valid option.",
+      "revId": "956e3274c739f0dae3226f47a7c7db4131b843d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb20bad3_f8863b32",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-11-02T08:32:40Z",
+      "side": 1,
+      "message": "But tfm_core_mem_check.c still contains the TFM_PSA_API directives.",
+      "range": {
+        "startLine": 41,
+        "startChar": 25,
+        "endLine": 41,
+        "endChar": 36
+      },
+      "revId": "956e3274c739f0dae3226f47a7c7db4131b843d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5701956b_6d644f90",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_multi_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-11-02T08:32:40Z",
+      "side": 1,
+      "message": "I\u0027d suggest to change this parameter to attr and therefore it can be more general to include the identical flag setting.",
+      "range": {
+        "startLine": 99,
+        "startChar": 58,
+        "endLine": 99,
+        "endChar": 71
+      },
+      "revId": "956e3274c739f0dae3226f47a7c7db4131b843d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
