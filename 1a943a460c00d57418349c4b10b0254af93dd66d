@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25a11681_f06992f1",
+        "filename": "platform/ext/target/stm/common/stm32l5xx/secure/spm_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-11-02T17:38:00Z",
+      "side": 0,
+      "message": "Why removing it from this platform , and keeping it for platform such as musca_b1?\nstm cannot build for instance in level 2 with PSA api",
+      "revId": "1a943a460c00d57418349c4b10b0254af93dd66d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
