@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "59c29db5_aa91fe03",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-11-02T16:26:29Z",
+      "side": 1,
+      "message": "What would you like explained further?",
+      "parentUuid": "391b6191_c950d4ea",
+      "revId": "19716f7b3923a5ada0a7e50b47ee2ff9e1ac5b19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c12bb240_484043be",
         "filename": "config/config_default.cmake",
         "patchSetId": 9
@@ -30,6 +48,30 @@
       "writtenOn": "2020-11-02T15:35:31Z",
       "side": 1,
       "message": "nit: \"triplet\"",
+      "range": {
+        "startLine": 10,
+        "startChar": 86,
+        "endLine": 10,
+        "endChar": 92
+      },
+      "revId": "19716f7b3923a5ada0a7e50b47ee2ff9e1ac5b19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68ea0cb2_e04a15cd",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-11-02T16:26:29Z",
+      "side": 1,
+      "message": "I\u0027ve seen it go both ways - LLVM uses triple apparently, but seems triplet is more common",
+      "parentUuid": "c12bb240_484043be",
       "range": {
         "startLine": 10,
         "startChar": 86,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "392e6e2e_2f789ba3",
+        "filename": "docs/getting_started/tfm_secure_boot.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-11-02T16:26:29Z",
+      "side": 1,
+      "message": "Have removed - cmake can resolve the relative path",
+      "parentUuid": "3983eb12_0dd70a86",
+      "range": {
+        "startLine": 465,
+        "startChar": 56,
+        "endLine": 465,
+        "endChar": 68
+      },
+      "revId": "19716f7b3923a5ada0a7e50b47ee2ff9e1ac5b19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f12daf03_0002c5f7",
         "filename": "platform/ext/target/cypress/psoc64/preload_ns.cmake",
         "patchSetId": 9
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "67946c03_4ab797ea",
+        "filename": "platform/ext/target/cypress/psoc64/preload_ns.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-11-02T16:26:29Z",
+      "side": 1,
+      "message": "This _is_ the only place that a compiler reload is used to switch code generation to the NS core. Regardless you\u0027re actually right, since this was added to the patch to tf-m-tests. Note that because of this change this patch will now not pass CI as it now relies on the changes to tf-m-tests to run this reload operation",
+      "parentUuid": "f12daf03_0002c5f7",
+      "revId": "19716f7b3923a5ada0a7e50b47ee2ff9e1ac5b19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "91563435_d29cd43c",
         "filename": "toolchain_ARMCLANG.cmake",
         "patchSetId": 9
@@ -93,6 +177,30 @@
       "writtenOn": "2020-11-02T15:35:31Z",
       "side": 1,
       "message": "why is this changed ? was there some limitation previously?",
+      "range": {
+        "startLine": 18,
+        "startChar": 23,
+        "endLine": 18,
+        "endChar": 29
+      },
+      "revId": "19716f7b3923a5ada0a7e50b47ee2ff9e1ac5b19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "852b8494_beeb7909",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-11-02T16:26:29Z",
+      "side": 1,
+      "message": "Previously we had a giant if around the assembler because it needed to support armasm for armclang 6.10.1 and used armclang itself for armclang \u003e 6.10.1. Since this duplicated loads of code, it was refactored to just use armasm at all times.",
+      "parentUuid": "91563435_d29cd43c",
       "range": {
         "startLine": 18,
         "startChar": 23,
