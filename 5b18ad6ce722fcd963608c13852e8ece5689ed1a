@@ -70,6 +70,53 @@
       "revId": "5b18ad6ce722fcd963608c13852e8ece5689ed1a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5025b401_ef8fb1d9",
+        "filename": "docs/getting_started/tfm_build_instruction.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-11-02T14:47:31Z",
+      "side": 1,
+      "message": "That could be a tool overriding project configuration, or a warning which currently works but is not guaranteed to in the future.\n\nBut even if that works, it should be pointing to the `Exceptions and special cases` which is far from what we meant to point at.",
+      "parentUuid": "1496d644_8d5f3709",
+      "range": {
+        "startLine": 30,
+        "startChar": 52,
+        "endLine": 30,
+        "endChar": 60
+      },
+      "revId": "5b18ad6ce722fcd963608c13852e8ece5689ed1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85e38b67_6d569f73",
+        "filename": "docs/getting_started/tfm_sw_requirement.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-11-02T14:47:31Z",
+      "side": 1,
+      "message": "I still believe the requirements should be listed here with a note pointing out the the file, for the shake of user experience. \n\nWhen someone reads the documentation, he should not have to find the co-debase, checkout the code and see if his system setup is compatible. \n\nWe could simply list the tools by name and point out to the file for version specifics, so we do not have to update them all the time",
+      "range": {
+        "startLine": 117,
+        "startChar": 6,
+        "endLine": 117,
+        "endChar": 77
+      },
+      "revId": "5b18ad6ce722fcd963608c13852e8ece5689ed1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
