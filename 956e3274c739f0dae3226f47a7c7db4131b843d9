@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4a00c3ff_cb65b3e3",
+        "filename": "platform/ext/target/cypress/psoc64/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-11-02T09:28:46Z",
+      "side": 1,
+      "message": "I think yes.",
+      "parentUuid": "946259d9_a14db2f8",
+      "revId": "956e3274c739f0dae3226f47a7c7db4131b843d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "227699ee_d6ef13d6",
         "filename": "platform/ext/target/cypress/psoc64/tfm_hal_isolation.c",
         "patchSetId": 1
@@ -53,6 +71,24 @@
       "writtenOn": "2020-11-02T08:32:40Z",
       "side": 1,
       "message": "Although it is vary that a memory address is write only, I\u0027d suggest to make it as a valid option.",
+      "revId": "956e3274c739f0dae3226f47a7c7db4131b843d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25544b55_1200244d",
+        "filename": "platform/ext/target/cypress/psoc64/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-11-02T09:28:46Z",
+      "side": 1,
+      "message": "I guess the problem is there is no equivalence of MEM_CHECK_MPU_XXX.",
+      "parentUuid": "954a984d_3f4f0ecb",
       "revId": "956e3274c739f0dae3226f47a7c7db4131b843d9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
