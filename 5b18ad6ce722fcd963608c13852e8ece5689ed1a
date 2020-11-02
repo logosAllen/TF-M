@@ -97,6 +97,29 @@
     },
     {
       "key": {
+        "uuid": "0295da82_3489f0fa",
+        "filename": "docs/getting_started/tfm_sw_requirement.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-11-02T15:22:28Z",
+      "side": 1,
+      "message": "Shouldn\u0027t that be v6.10.1+ and skipping the other versions?",
+      "range": {
+        "startLine": 39,
+        "startChar": 19,
+        "endLine": 39,
+        "endChar": 48
+      },
+      "revId": "5b18ad6ce722fcd963608c13852e8ece5689ed1a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "85e38b67_6d569f73",
         "filename": "docs/getting_started/tfm_sw_requirement.rst",
         "patchSetId": 1
