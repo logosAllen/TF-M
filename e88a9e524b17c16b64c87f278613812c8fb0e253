@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6a15f7ad_ac2aa9a6",
+        "filename": "docs/getting_started/tfm_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000441
+      },
+      "writtenOn": "2020-11-03T15:01:32Z",
+      "side": 1,
+      "message": "Agreed. I\u0027ll revert this change.",
+      "parentUuid": "f0f26849_2660fe79",
+      "revId": "e88a9e524b17c16b64c87f278613812c8fb0e253",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "718cabf0_78ce39fc",
         "filename": "docs/getting_started/tfm_secure_boot.rst",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-11-03T14:49:55Z",
       "side": 1,
       "message": "The other option is to list PDK/DK",
+      "revId": "e88a9e524b17c16b64c87f278613812c8fb0e253",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ff030e1_c74a4569",
+        "filename": "docs/getting_started/tfm_secure_boot.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000441
+      },
+      "writtenOn": "2020-11-03T15:01:32Z",
+      "side": 1,
+      "message": "That\u0027s what I had here initially. Then I changed it to \"(P)DK\" that I found in Zephyr sources. But I agree, \"PDK/DK\" will look better. I\u0027ll change it, in tfm_integration_guide.rst as well.",
+      "parentUuid": "718cabf0_78ce39fc",
       "revId": "e88a9e524b17c16b64c87f278613812c8fb0e253",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
