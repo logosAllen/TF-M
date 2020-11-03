@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3350ed8a_581ecfff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-11-03T08:17:13Z",
+      "side": 1,
+      "message": "Platform:",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "bad1ae1ba991dc823dd856aa1715fcb13067c03d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3eae27b_66c8eb3b",
+        "filename": "platform/ext/target/nuvoton/m2351/config.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-11-03T08:17:13Z",
+      "side": 1,
+      "message": "style comment: indent the columns properly",
+      "range": {
+        "startLine": 8,
+        "startChar": 67,
+        "endLine": 8,
+        "endChar": 72
+      },
+      "revId": "bad1ae1ba991dc823dd856aa1715fcb13067c03d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ceb18b6_833071ac",
+        "filename": "platform/ext/target/nuvoton/m2351/config.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-11-03T08:17:13Z",
+      "side": 1,
+      "message": "\" \" quate marks are not needed. please removed them.",
+      "range": {
+        "startLine": 9,
+        "startChar": 39,
+        "endLine": 9,
+        "endChar": 46
+      },
+      "revId": "bad1ae1ba991dc823dd856aa1715fcb13067c03d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
