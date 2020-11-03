@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ed156c8d_7f0c4d41",
+        "filename": "docs/getting_started/tfm_secure_boot.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2020-11-03T18:42:42Z",
+      "side": 1,
+      "message": "Yes, ran them locally. The supported configurations worked.",
+      "parentUuid": "8778bea6_ced0a96f",
+      "range": {
+        "startLine": 239,
+        "startChar": 25,
+        "endLine": 239,
+        "endChar": 27
+      },
+      "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ccd1acca_e1d559b3",
         "filename": "platform/ext/target/mps3/fvp_sse300/CMakeLists.txt",
         "patchSetId": 2
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "3854e575_7757511b",
+        "filename": "platform/ext/target/mps3/fvp_sse300/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2020-11-03T18:42:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1906a296_2aadcf92",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 7
+      },
+      "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5ae7098_c6f4cbb8",
         "filename": "platform/ext/target/mps3/fvp_sse300/CMakeLists.txt",
         "patchSetId": 2
@@ -92,6 +140,30 @@
       "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2ede841_86e7ced1",
+        "filename": "platform/ext/target/mps3/fvp_sse300/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2020-11-03T18:42:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5ae7098_c6f4cbb8",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 1
+      },
+      "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -118,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "0f51d8fe_450e8696",
+        "filename": "platform/ext/target/mps3/fvp_sse300/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2020-11-03T18:42:42Z",
+      "side": 1,
+      "message": "Okay, will do that",
+      "parentUuid": "f32c9019_af936a11",
+      "range": {
+        "startLine": 90,
+        "startChar": 8,
+        "endLine": 106,
+        "endChar": 84
+      },
+      "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6b592de_5518ea11",
         "filename": "platform/ext/target/mps3/fvp_sse300/CMakeLists.txt",
         "patchSetId": 2
@@ -141,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "7983f4e5_a5bf1ccd",
+        "filename": "platform/ext/target/mps3/fvp_sse300/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2020-11-03T18:42:42Z",
+      "side": 1,
+      "message": "Okay, will do that",
+      "parentUuid": "e6b592de_5518ea11",
+      "range": {
+        "startLine": 129,
+        "startChar": 6,
+        "endLine": 136,
+        "endChar": 83
+      },
+      "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cac1cb09_22f48b45",
         "filename": "platform/ext/target/mps3/fvp_sse300/cmsis_drivers/Driver_Flash.c",
         "patchSetId": 2
@@ -155,6 +275,24 @@
       "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc38cea8_562d4580",
+        "filename": "platform/ext/target/mps3/fvp_sse300/cmsis_drivers/Driver_Flash.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2020-11-03T18:42:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cac1cb09_22f48b45",
+      "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -229,6 +367,24 @@
     },
     {
       "key": {
+        "uuid": "247bb740_9b7a0023",
+        "filename": "platform/ext/target/mps3/fvp_sse300/config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2020-11-03T18:42:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "085f86dd_f6a01611",
+      "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95792390_bfba5afc",
         "filename": "platform/ext/target/mps3/fvp_sse300/partition/flash_layout.h",
         "patchSetId": 2
@@ -249,6 +405,30 @@
       "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77b55782_c8fb0388",
+        "filename": "platform/ext/target/mps3/fvp_sse300/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2020-11-03T18:42:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95792390_bfba5afc",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -275,6 +455,30 @@
     },
     {
       "key": {
+        "uuid": "e41844bd_44cfa066",
+        "filename": "platform/ext/target/mps3/fvp_sse300/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2020-11-03T18:42:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb9057f4_7018bfb9",
+      "range": {
+        "startLine": 36,
+        "startChar": 35,
+        "endLine": 36,
+        "endChar": 39
+      },
+      "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24c292e5_b847741f",
         "filename": "platform/ext/target/mps3/fvp_sse300/partition/flash_layout.h",
         "patchSetId": 2
@@ -295,6 +499,30 @@
       "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79da1bd9_f2b37ce3",
+        "filename": "platform/ext/target/mps3/fvp_sse300/partition/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2020-11-03T18:42:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24c292e5_b847741f",
+      "range": {
+        "startLine": 69,
+        "startChar": 40,
+        "endLine": 69,
+        "endChar": 51
+      },
+      "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -321,6 +549,30 @@
     },
     {
       "key": {
+        "uuid": "cbab3c5c_b64b4a3d",
+        "filename": "platform/ext/target/mps3/fvp_sse300/plat_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2020-11-03T18:42:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "686fdd87_aa7130d1",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 19
+      },
+      "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7c4d3c4_611e39b7",
         "filename": "platform/ext/target/mps3/fvp_sse300/plat_test.c",
         "patchSetId": 2
@@ -344,6 +596,30 @@
     },
     {
       "key": {
+        "uuid": "2fba0858_59ec2976",
+        "filename": "platform/ext/target/mps3/fvp_sse300/plat_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2020-11-03T18:42:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7c4d3c4_611e39b7",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 5
+      },
+      "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61117618_9f326c92",
         "filename": "platform/ext/target/mps3/fvp_sse300/preload.cmake",
         "patchSetId": 2
@@ -361,6 +637,24 @@
     },
     {
       "key": {
+        "uuid": "8d26bc5e_81c8a4d7",
+        "filename": "platform/ext/target/mps3/fvp_sse300/preload.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2020-11-03T18:42:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61117618_9f326c92",
+      "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78d5a742_0f9eb21d",
         "filename": "platform/ext/target/mps3/fvp_sse300/preload.cmake",
         "patchSetId": 2
@@ -375,6 +669,24 @@
       "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c05664af_4f65bcf4",
+        "filename": "platform/ext/target/mps3/fvp_sse300/preload.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000210
+      },
+      "writtenOn": "2020-11-03T18:42:42Z",
+      "side": 1,
+      "message": "Done in CMakeLists.txt as Raef suggested",
+      "parentUuid": "78d5a742_0f9eb21d",
+      "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
