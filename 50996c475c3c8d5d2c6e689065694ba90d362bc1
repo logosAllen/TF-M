@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "269d77c7_11ab517a",
+        "filename": "platform/ext/target/nuvoton/m2351/config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-11-03T05:56:39Z",
+      "side": 0,
+      "message": "Those configs were brought in from this patch: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/6589/7/platform/ext/target/nuvoton/m2351/config.cmake.\n\nCould you please check if it is necessary to keep them. Without those configurations here, M2351 will follow the default config which may require larger flash space.",
+      "revId": "50996c475c3c8d5d2c6e689065694ba90d362bc1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
