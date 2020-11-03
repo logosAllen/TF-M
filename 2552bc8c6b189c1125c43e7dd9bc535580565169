@@ -141,6 +141,23 @@
     },
     {
       "key": {
+        "uuid": "cac1cb09_22f48b45",
+        "filename": "platform/ext/target/mps3/fvp_sse300/cmsis_drivers/Driver_Flash.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-11-03T10:53:33Z",
+      "side": 1,
+      "message": "For future, we seem to be duplicating these files for every platform, Would need some kind of rationalization to reduce code duplication.",
+      "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "221208ed_49f3cb6f",
         "filename": "platform/ext/target/mps3/fvp_sse300/config.cmake",
         "patchSetId": 2
@@ -170,6 +187,24 @@
       "side": 1,
       "message": "I don\u0027t think we really need that - there are several other platforms where this file is blank. Plan to update the platform docs to be clearer on what the purpose of these files is",
       "parentUuid": "221208ed_49f3cb6f",
+      "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "118e54a2_94d16479",
+        "filename": "platform/ext/target/mps3/fvp_sse300/config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-11-03T10:53:33Z",
+      "side": 1,
+      "message": "Or the config can check for presence of this file which avoids a blank file. But for later.",
+      "parentUuid": "085f86dd_f6a01611",
       "revId": "2552bc8c6b189c1125c43e7dd9bc535580565169",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
