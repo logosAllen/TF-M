@@ -234,6 +234,30 @@
       "revId": "19716f7b3923a5ada0a7e50b47ee2ff9e1ac5b19",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f40d63e_b84e4129",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-11-03T09:43:15Z",
+      "side": 1,
+      "message": "The problem I had was that in order to work out whether to use armclang or armasm you need to know the version of armclang, which means the compiler detection has to have been run, which means that you need to have already made the armclang/armasm decision. It\u0027s the old chicken and egg scenario.\n\nI think you\u0027re right about the best way being to drop the legacy support, but that is a trickier discussion as it\u0027s not like cmake where everyone will always have access to the latest version.\n\nI think I\u0027ll leave it as-is at the moment, with a note that we need to deprecate 6.10.1 (all later versions are fine) sometime and swap back to armclang as an assembler",
+      "parentUuid": "27c3f6db_3c1bd85d",
+      "range": {
+        "startLine": 18,
+        "startChar": 23,
+        "endLine": 18,
+        "endChar": 29
+      },
+      "revId": "19716f7b3923a5ada0a7e50b47ee2ff9e1ac5b19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
