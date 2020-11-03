@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "0ec52c9c_56a3bcea",
+        "filename": "platform/ext/target/musca_s1/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-11-03T03:29:45Z",
+      "side": 1,
+      "message": "May I know why this patch has to touch Musca-B1?",
+      "range": {
+        "startLine": 43,
+        "startChar": 12,
+        "endLine": 43,
+        "endChar": 29
+      },
+      "revId": "6328ab04b1ffad7e137da390f2646925310685c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e5271c20_fa55ce3d",
         "filename": "platform/ext/target/nuvoton/m2351/README.rst",
         "patchSetId": 1
