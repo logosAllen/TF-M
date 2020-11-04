@@ -22,6 +22,30 @@
       "revId": "1b0d89f3327c313a72b4d219c3f88f6a80acf55e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23169700_bf68cd90",
+        "filename": "platform/ext/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-11-04T09:00:35Z",
+      "side": 1,
+      "message": "I agree that platform-specific accelerators belong in the platform directory, and vendor-specific ones belong in the vendor/common directory. However, it seems shortsighted to think that the CC312 is the only (potentially) multi-vendor accelerator we will ever have.\n\nI think a note about this being for general accelerators is a good idea.",
+      "parentUuid": "aa03919b_f3021070",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "revId": "1b0d89f3327c313a72b4d219c3f88f6a80acf55e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
