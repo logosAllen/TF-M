@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7003cf7a_505710d3",
+        "filename": "platform/ext/target/musca_b1/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-11-04T05:05:09Z",
+      "side": 1,
+      "message": "I guess we need to double check if this is the best solution.\nThis file has been added in platform_bl2 in platform/CMakeLists.txt, depending on PLATFORM_DUMMY_IAK. Besides, PLATFORM_DUMMY_IAK is not controlled by CRYPTO_HW_ACCELERATOR_OTP_STATE. So it may require another look at it.",
+      "range": {
+        "startLine": 135,
+        "startChar": 27,
+        "endLine": 135,
+        "endChar": 58
+      },
+      "revId": "e4064f9ee9783c8d33e527606088ac0cde6ec3a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
