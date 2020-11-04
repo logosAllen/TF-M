@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa03919b_f3021070",
+        "filename": "platform/ext/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-11-04T04:57:29Z",
+      "side": 1,
+      "message": "I can be wrong but it is likely that platform specific crypto hardware will be implemented inside platform folder.\nSo probably CRYPTO_HW_ACCELERATOR_TYPE is actually CC312 dedicated flag.\nAs a result, I prefer the previous description which focuses CC312 more. Actually, IMOO, all the 3 flags below can be CC312 specific. It can be unnecessary to make it so general.",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "revId": "1b0d89f3327c313a72b4d219c3f88f6a80acf55e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
