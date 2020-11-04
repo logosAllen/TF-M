@@ -75,6 +75,7 @@ endif()
 ################################################################################
 
 add_subdirectory(lib/ext)
+add_subdirectory(lib/fih)
 add_subdirectory(tools)
 add_subdirectory(docs)
 if(NS)
