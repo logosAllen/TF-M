@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42d9f498_5f02a15e",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-11-04T06:51:20Z",
+      "side": 1,
+      "message": "This is currently OK because most of the platforms have the same supported islation levels.\nBut what if some platforms only supported L1 in the future.\nShould we make more \"exceptions\" for them.\nI\u0027m still not fully convinced that we should do the platform-specific configurations check here rather than in platforms\u0027s CMakes.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 98
+      },
+      "revId": "c57f2692d9ebfd2f790482c8c46789b250f39d08",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
