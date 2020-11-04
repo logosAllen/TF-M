@@ -61,3 +61,7 @@ tfm_invalid_config(TFM_CODE_SHARING STREQUAL "OFF" AND TFM_CODE_SHARING_PATH)
 ####################### SP META Pointer ########################################
 
 tfm_invalid_config(TFM_SP_META_PTR_ENABLE AND NOT TFM_PSA_API)
+
+########################## FIH #################################################
+
+tfm_invalid_config(NOT TFM_FIH_PROFILE STREQUAL "OFF" AND NOT TFM_FIH_PROFILE STREQUAL "LOW" AND NOT TFM_FIH_PROFILE STREQUAL "MEDIUM" AND NOT TFM_FIH_PROFILE STREQUAL "HIGH")
