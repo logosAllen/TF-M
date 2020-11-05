@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e787370d_02ec5523",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-11-05T08:58:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ee96ba95_2f111b4c",
+      "range": {
+        "startLine": 9,
+        "startChar": 36,
+        "endLine": 9,
+        "endChar": 41
+      },
+      "revId": "6d163a356f5bb22a8d3ac8a20a80ba86156bf80f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b157d0a4_83cd0a3e",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2020-11-05T08:40:02Z",
       "side": 1,
       "message": "What about Musca-S1?",
+      "revId": "6d163a356f5bb22a8d3ac8a20a80ba86156bf80f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b12cadbb_bb3bc0b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-11-05T08:58:34Z",
+      "side": 1,
+      "message": "S1 is fine. UART0 is disabled.",
+      "parentUuid": "b157d0a4_83cd0a3e",
       "revId": "6d163a356f5bb22a8d3ac8a20a80ba86156bf80f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -62,6 +104,30 @@
       "revId": "6d163a356f5bb22a8d3ac8a20a80ba86156bf80f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0eeb7040_c6898b05",
+        "filename": "platform/ext/target/musca_a/CMSIS_Driver/Config/RTE_Device.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-11-05T08:58:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6a0c8ce4_dd609b90",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 27
+      },
+      "revId": "6d163a356f5bb22a8d3ac8a20a80ba86156bf80f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
