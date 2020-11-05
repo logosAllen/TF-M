@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "087b7994_566aeba5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-11-05T09:03:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e787370d_02ec5523",
+      "range": {
+        "startLine": 9,
+        "startChar": 36,
+        "endLine": 9,
+        "endChar": 41
+      },
+      "revId": "6d163a356f5bb22a8d3ac8a20a80ba86156bf80f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b157d0a4_83cd0a3e",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -119,6 +143,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "6a0c8ce4_dd609b90",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 27
+      },
+      "revId": "6d163a356f5bb22a8d3ac8a20a80ba86156bf80f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e9481f50_ba746819",
+        "filename": "platform/ext/target/musca_a/CMSIS_Driver/Config/RTE_Device.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-11-05T09:03:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0eeb7040_c6898b05",
       "range": {
         "startLine": 2,
         "startChar": 22,
