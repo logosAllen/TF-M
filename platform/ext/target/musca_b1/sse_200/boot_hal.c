@@ -8,7 +8,6 @@
 #include <stdio.h>
 #include "cmsis.h"
 #include "region.h"
-#include "target_cfg.h"
 #include "boot_hal.h"
 #include "Driver_Flash.h"
 #include "flash_layout.h"
