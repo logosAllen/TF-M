@@ -1,5 +1,6 @@
 #-------------------------------------------------------------------------------
 # Copyright (c) 2020, Arm Limited. All rights reserved.
+# Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -216,8 +217,21 @@ target_link_libraries(platform_ns
 
 ########################### export sources #####################################
 
-set(EXPORT_SRC_DIR    ${CMAKE_BINARY_DIR}/install/export/tfm/src)
+set(EXPORT_TFM_DIR    ${CMAKE_BINARY_DIR}/install/export/tfm/)
+set(EXPORT_SEC_DIR    ${CMAKE_BINARY_DIR}/install/export/tfm/security)
 
 install(FILES   mailbox/platform_multicore.c
                 mailbox/platform_ns_mailbox.c
-    DESTINATION ${EXPORT_SRC_DIR}/platform)
+    DESTINATION ${EXPORT_TFM_DIR}/src)
+
+install(FILES   mailbox/platform_multicore.h
+                mailbox/ns_ipc_config.h
+                Device/Config/device_cfg.h
+    DESTINATION ${EXPORT_TFM_DIR}/include)
+
+install(FILES   partition/flash_layout.h
+                partition/flash_layout_ns.h
+                partition/region_defs.h
+    DESTINATION ${EXPORT_TFM_DIR}/partition)
+install(FILES   security/policy/policy_multi_CM0_CM4_tfm_dev_certs.json
+    DESTINATION ${EXPORT_SEC_DIR}/policy)

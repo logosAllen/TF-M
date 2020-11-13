@@ -1,5 +1,6 @@
 #-------------------------------------------------------------------------------
 # Copyright (c) 2020, Arm Limited. All rights reserved.
+# Copyright (c) 2020, Cypress Semiconductor Corporation. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -39,6 +40,9 @@ install(FILES       ${INTERFACE_INC_DIR}/psa/client.h
 
 install(FILES       ${INTERFACE_INC_DIR}/os_wrapper/common.h
                     ${INTERFACE_INC_DIR}/os_wrapper/mutex.h
+                    ${INTERFACE_INC_DIR}/os_wrapper/semaphore.h
+                    ${INTERFACE_INC_DIR}/os_wrapper/thread.h
+                    ${INTERFACE_INC_DIR}/os_wrapper/tick.h
         DESTINATION ${EXPORT_INC_DIR}/os_wrapper)
 
 install(FILES       ${CMAKE_BINARY_DIR}/generated/interface/include/psa_manifest/sid.h
@@ -98,7 +102,7 @@ if (TFM_PARTITION_INITIAL_ATTESTATION)
             DESTINATION ${EXPORT_INC_DIR}/psa)
 endif()
 
-if(TFM_PARTITION_AUDIT_LOG)
+if(TFM_PARTITION_AUDIT_LOG AND NOT TFM_MULTI_CORE_TOPOLOGY)
     install(FILES       ${INTERFACE_INC_DIR}/psa_audit_api.h
                         ${INTERFACE_INC_DIR}/psa_audit_defs.h
             DESTINATION ${EXPORT_INC_DIR})
@@ -172,7 +176,7 @@ if (TFM_PARTITION_INITIAL_ATTESTATION)
     endif()
 endif()
 
-if(TFM_PARTITION_AUDIT_LOG)
+if(TFM_PARTITION_AUDIT_LOG AND NOT TFM_MULTI_CORE_TOPOLOGY)
     install(FILES       ${INTERFACE_SRC_DIR}/tfm_audit_func_api.c
             DESTINATION ${EXPORT_SRC_DIR})
 endif()
