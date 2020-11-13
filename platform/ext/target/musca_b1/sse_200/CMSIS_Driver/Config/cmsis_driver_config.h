@@ -21,7 +21,6 @@
 #include "device_definition.h"
 #include "platform_description.h"
 #include "RTE_Device.h"
-#include "target_cfg.h"
 
 #define UART0_DEV           UART0_PL011_DEV_NS
 #define UART1_DEV           UART1_PL011_DEV_NS
