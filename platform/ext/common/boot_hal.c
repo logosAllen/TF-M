@@ -5,7 +5,6 @@
  *
  */
 
-#include "target_cfg.h"
 #include "cmsis.h"
 #include "boot_hal.h"
 #include "Driver_Flash.h"

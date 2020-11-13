@@ -22,6 +22,7 @@
 #include "region_defs.h"
 #include "tfm_plat_defs.h"
 #include "region.h"
+#include "fault_injection_hardening.h"
 
 /* The section names come from the scatter file */
 REGION_DECLARE(Load$$LR$$, LR_NS_PARTITION, $$Base);
@@ -226,8 +227,9 @@ enum tfm_plat_err_t system_reset_cfg(void)
     return TFM_PLAT_ERR_SUCCESS;
 }
 
-enum tfm_plat_err_t init_debug(void)
+fih_int init_debug(void)
 {
+    fih_int fih_rc = FIH_FAILURE;
 
     volatile uint32_t *dbg_ctrl_p = (uint32_t*)DBG_CTRL_ADDR;
 
@@ -259,7 +261,9 @@ enum tfm_plat_err_t init_debug(void)
      */
     (void)dbg_ctrl_p;
 #endif
-    return TFM_PLAT_ERR_SUCCESS;
+    fih_rc = FIH_SUCCESS;
+
+    FIH_RET(fih_rc);
 }
 
 /*----------------- NVIC interrupt target state to NS configuration ----------*/
@@ -334,10 +338,16 @@ enum tfm_plat_err_t nvic_interrupt_enable(void)
 
 /*------------------- SAU/IDAU configuration functions -----------------------*/
 
-void sau_and_idau_cfg(void)
+fih_int sau_and_idau_cfg(void)
 {
     /* Enables SAU */
+#ifdef TFM_FIH_PROFILE_ON
     TZ_SAU_Enable();
+    TZ_SAU_Enable();
+    TZ_SAU_Enable();
+#else
+    TZ_SAU_Enable();
+#endif
 
     /* Configures SAU regions to be non-secure */
     SAU->RNR  = 0U;
@@ -375,13 +385,16 @@ void sau_and_idau_cfg(void)
     /* Allows SAU to define the code region as a NSC */
     struct spctrl_def* spctrl = CMSDK_SPCTRL;
     spctrl->nsccfg |= NSCCFG_CODENSC;
+
+    FIH_RET(FIH_SUCCESS);
 }
 
 /*------------------- Memory configuration functions -------------------------*/
 
-int32_t mpc_init_cfg(void)
+fih_int mpc_init_cfg(void)
 {
     int32_t ret = ARM_DRIVER_OK;
+    fih_int fih_rc = FIH_FAILURE;
 
     ARM_DRIVER_MPC* mpc_data_region0 = &Driver_ISRAM0_MPC;
     ARM_DRIVER_MPC* mpc_data_region1 = &Driver_ISRAM1_MPC;
@@ -390,13 +403,15 @@ int32_t mpc_init_cfg(void)
 
     ret = EFLASH_MPC.Initialize();
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        fih_rc = fih_int_encode(ret);
+        goto Done;
     }
     ret = EFLASH_MPC.ConfigRegion(memory_regions.non_secure_partition_base,
                                   memory_regions.non_secure_partition_limit,
                                   ARM_MPC_ATTR_NONSECURE);
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        fih_rc = fih_int_encode(ret);
+        goto Done;
     }
 
 #ifndef LINK_TO_EFLASH1
@@ -406,7 +421,8 @@ int32_t mpc_init_cfg(void)
                                   memory_regions.secondary_partition_limit,
                                   ARM_MPC_ATTR_NONSECURE);
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        fih_rc = fih_int_encode(ret);
+        goto Done;
     }
 #endif /* BL2 */
 #endif
@@ -416,51 +432,60 @@ int32_t mpc_init_cfg(void)
      */
     ret = Driver_CODE_SRAM_MPC.Initialize();
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        fih_rc = fih_int_encode(ret);
+        goto Done;
     }
 
     ret = mpc_data_region0->Initialize();
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        fih_rc = fih_int_encode(ret);
+        goto Done;
     }
     ret = mpc_data_region0->ConfigRegion(MPC_ISRAM0_RANGE_BASE_S,
                                    MPC_ISRAM0_RANGE_LIMIT_S,
                                    ARM_MPC_ATTR_SECURE);
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        fih_rc = fih_int_encode(ret);
+        goto Done;
     }
 
     ret = mpc_data_region1->Initialize();
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        fih_rc = fih_int_encode(ret);
+        goto Done;
     }
     ret = mpc_data_region1->ConfigRegion(MPC_ISRAM1_RANGE_BASE_S,
                                    MPC_ISRAM1_RANGE_LIMIT_S,
                                    ARM_MPC_ATTR_SECURE);
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        fih_rc = fih_int_encode(ret);
+        goto Done;
     }
 
     ret = mpc_data_region2->Initialize();
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        fih_rc = fih_int_encode(ret);
+        goto Done;
     }
     ret = mpc_data_region2->ConfigRegion(MPC_ISRAM2_RANGE_BASE_NS,
                                    MPC_ISRAM2_RANGE_LIMIT_NS,
                                    ARM_MPC_ATTR_NONSECURE);
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        fih_rc = fih_int_encode(ret);
+        goto Done;
     }
 
     ret = mpc_data_region3->Initialize();
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        fih_rc = fih_int_encode(ret);
+        goto Done;
     }
     ret = mpc_data_region3->ConfigRegion(MPC_ISRAM3_RANGE_BASE_NS,
                                    MPC_ISRAM3_RANGE_LIMIT_NS,
                                    ARM_MPC_ATTR_NONSECURE);
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        fih_rc = fih_int_encode(ret);
+        goto Done;
     }
 
     /* Add barriers to assure the MPC configuration is done before continue
@@ -469,7 +494,10 @@ int32_t mpc_init_cfg(void)
     __DSB();
     __ISB();
 
-    return ARM_DRIVER_OK;
+    fih_rc = FIH_SUCCESS;
+
+Done:
+    FIH_RET(fih_rc);
 }
 
 void mpc_revert_non_secure_to_secure_cfg(void)
@@ -498,17 +526,18 @@ void mpc_revert_non_secure_to_secure_cfg(void)
 
 /*---------------------- PPC configuration functions -------------------------*/
 
-int32_t ppc_init_cfg(void)
+fih_int ppc_init_cfg(void)
 {
     struct spctrl_def* spctrl = CMSDK_SPCTRL;
     int32_t ret = ARM_DRIVER_OK;
+    fih_int fih_rc = FIH_FAILURE;
 
     /* No peripherals are configured on AHB PPCEXP0, but device needs to be
      * initialialized so that the interrupt can be enabled later.
      */
     ret = Driver_AHB_PPCEXP0.Initialize();
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        goto Done;
     }
 
     /* Grant non-secure access to peripherals in the APB PPC0
@@ -516,37 +545,37 @@ int32_t ppc_init_cfg(void)
      */
     ret = Driver_APB_PPC0.Initialize();
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        goto Done;
     }
     ret = Driver_APB_PPC0.ConfigPeriph(CMSDK_TIMER0_APB_PPC_POS,
                                  ARM_PPC_NONSECURE_ONLY,
                                  ARM_PPC_PRIV_ONLY);
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        goto Done;
     }
     ret = Driver_APB_PPC0.ConfigPeriph(CMSDK_TIMER1_APB_PPC_POS,
                                  ARM_PPC_NONSECURE_ONLY,
                                  ARM_PPC_PRIV_ONLY);
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        goto Done;
     }
     ret = Driver_APB_PPC0.ConfigPeriph(CMSDK_DTIMER_APB_PPC_POS,
                                  ARM_PPC_NONSECURE_ONLY,
                                  ARM_PPC_PRIV_ONLY);
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        goto Done;
     }
     ret = Driver_APB_PPC0.ConfigPeriph(CMSDK_MHU0_APB_PPC_POS,
                                  ARM_PPC_NONSECURE_ONLY,
                                  ARM_PPC_PRIV_ONLY);
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        goto Done;
     }
     ret = Driver_APB_PPC0.ConfigPeriph(CMSDK_MHU1_APB_PPC_POS,
                                  ARM_PPC_NONSECURE_ONLY,
                                  ARM_PPC_PRIV_ONLY);
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        goto Done;
     }
 
     /* No peripherals are configured on APB PPC1, but device needs to be
@@ -554,7 +583,7 @@ int32_t ppc_init_cfg(void)
      */
     ret = Driver_APB_PPC1.Initialize();
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        goto Done;
     }
 
     /* No peripherals are configured on APB PPC EXP0, but device needs to be
@@ -562,91 +591,91 @@ int32_t ppc_init_cfg(void)
      */
     ret = Driver_APB_PPCEXP0.Initialize();
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        goto Done;
     }
 
     /* Grant non-secure access for APB peripherals on EXP1 */
     ret = Driver_APB_PPCEXP1.Initialize();
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        goto Done;
     }
     ret = Driver_APB_PPCEXP1.ConfigPeriph(MUSCA_B1_PWM0_APB_PPC_POS,
                                     ARM_PPC_NONSECURE_ONLY,
                                     ARM_PPC_PRIV_ONLY);
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        goto Done;
     }
     ret = Driver_APB_PPCEXP1.ConfigPeriph(MUSCA_B1_PWM1_APB_PPC_POS,
                                     ARM_PPC_NONSECURE_ONLY,
                                     ARM_PPC_PRIV_ONLY);
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        goto Done;
     }
     ret = Driver_APB_PPCEXP1.ConfigPeriph(MUSCA_B1_PWM2_APB_PPC_POS,
                                     ARM_PPC_NONSECURE_ONLY,
                                     ARM_PPC_PRIV_ONLY);
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        goto Done;
     }
     ret = Driver_APB_PPCEXP1.ConfigPeriph(MUSCA_B1_I2S_APB_PPC_POS,
                                     ARM_PPC_NONSECURE_ONLY,
                                     ARM_PPC_PRIV_ONLY);
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        goto Done;
     }
     ret = Driver_APB_PPCEXP1.ConfigPeriph(MUSCA_B1_UART0_APB_PPC_POS,
                                     ARM_PPC_NONSECURE_ONLY,
                                     ARM_PPC_PRIV_ONLY);
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        goto Done;
     }
     ret = Driver_APB_PPCEXP1.ConfigPeriph(MUSCA_B1_UART1_APB_PPC_POS,
                                     ARM_PPC_NONSECURE_ONLY,
                                     ARM_PPC_PRIV_AND_NONPRIV);
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        goto Done;
     }
     ret = Driver_APB_PPCEXP1.ConfigPeriph(MUSCA_B1_I2C0_APB_PPC_POS,
                                     ARM_PPC_NONSECURE_ONLY,
                                     ARM_PPC_PRIV_ONLY);
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        goto Done;
     }
     ret = Driver_APB_PPCEXP1.ConfigPeriph(MUSCA_B1_I2C1_APB_PPC_POS,
                                     ARM_PPC_NONSECURE_ONLY,
                                     ARM_PPC_PRIV_ONLY);
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        goto Done;
     }
     ret = Driver_APB_PPCEXP1.ConfigPeriph(MUSCA_B1_SPI_APB_PPC_POS,
                                     ARM_PPC_NONSECURE_ONLY,
                                     ARM_PPC_PRIV_ONLY);
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        goto Done;
     }
     ret = Driver_APB_PPCEXP1.ConfigPeriph(MUSCA_B1_GPTIMER_APB_PPC_POS,
                                     ARM_PPC_NONSECURE_ONLY,
                                     ARM_PPC_PRIV_ONLY);
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        goto Done;
     }
     ret = Driver_APB_PPCEXP1.ConfigPeriph(MUSCA_B1_RTC_APB_PPC_POS,
                                     ARM_PPC_NONSECURE_ONLY,
                                     ARM_PPC_PRIV_ONLY);
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        goto Done;
     }
     ret = Driver_APB_PPCEXP1.ConfigPeriph(MUSCA_B1_PVT_APB_PPC_POS,
                                     ARM_PPC_NONSECURE_ONLY,
                                     ARM_PPC_PRIV_ONLY);
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        goto Done;
     }
     ret = Driver_APB_PPCEXP1.ConfigPeriph(MUSCA_B1_SDIO_APB_PPC_POS,
                                     ARM_PPC_NONSECURE_ONLY,
                                     ARM_PPC_PRIV_ONLY);
     if (ret != ARM_DRIVER_OK) {
-        return ret;
+        goto Done;
     }
 
     /* Configure the response to a security violation as a
@@ -654,7 +683,13 @@ int32_t ppc_init_cfg(void)
      */
     spctrl->secrespcfg |= 1U;
 
-    return ARM_DRIVER_OK;
+    fih_rc = FIH_SUCCESS;
+Done:
+    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
+        fih_rc = fih_int_encode(ret);
+    }
+
+    FIH_RET(fih_rc);
 }
 
 void ppc_configure_to_non_secure(enum ppc_bank_e bank, uint16_t pos)
@@ -727,3 +762,95 @@ void ppc_clear_irq(void)
     Driver_APB_PPCEXP0.ClearInterrupt();
     Driver_APB_PPCEXP1.ClearInterrupt();
 }
+
+#ifdef TFM_FIH_PROFILE_ON
+#include "mpc_sie200_drv.h"
+
+fih_int verify_isolation_hw(void)
+{
+    int32_t ret = ARM_DRIVER_OK;
+    ARM_MPC_SEC_ATTR attr;
+    fih_int fih_rc = FIH_FAILURE;
+    ARM_DRIVER_MPC* mpc_data_region2 = &Driver_ISRAM2_MPC;
+    ARM_DRIVER_MPC* mpc_data_region3 = &Driver_ISRAM3_MPC;
+
+    /* Check SAU config */
+    if (!(SAU->CTRL & SAU_CTRL_ENABLE_Msk ||
+          SAU->CTRL | SAU_CTRL_ALLNS_Msk)) {
+        FIH_PANIC;
+    }
+
+    /* MPC LockDone is not implemented on Musca-B1 due to a platform specific
+     * issue. To be able perform a system warm reset the MPC config must be
+     * reverted before the reset, because MPC does not reset and it is persist
+     * its config and as a result the boot process fails after the reset. If
+     * MPC is locked down then this revert is not possible.
+     */
+
+        /* Check MPC config */
+    ret = Driver_EFLASH0_MPC.GetRegionConfig(
+                                  memory_regions.non_secure_partition_base,
+                                  memory_regions.non_secure_partition_limit,
+                                  &attr);
+    if (ret != ARM_DRIVER_OK) {
+        fih_rc = fih_int_encode(ret);
+        goto Done;
+    }
+
+    if (attr != ARM_MPC_ATTR_NONSECURE) {
+        fih_rc = FIH_FAILURE;
+        goto Done;
+    }
+
+#ifdef BL2
+    ret = Driver_EFLASH0_MPC.GetRegionConfig(
+                                  memory_regions.secondary_partition_base,
+                                  memory_regions.secondary_partition_limit,
+                                  &attr);
+    if (ret != ARM_DRIVER_OK) {
+        fih_rc = fih_int_encode(ret);
+        goto Done;
+    }
+
+    if (attr != ARM_MPC_ATTR_NONSECURE) {
+        fih_rc = FIH_FAILURE;
+        goto Done;
+    }
+#endif
+
+    ret = mpc_data_region2->GetRegionConfig(MPC_ISRAM2_RANGE_BASE_NS,
+                                            MPC_ISRAM2_RANGE_LIMIT_NS,
+                                            &attr);
+    if (ret != ARM_DRIVER_OK) {
+        fih_rc = fih_int_encode(ret);
+        goto Done;
+    }
+
+    if (attr != ARM_MPC_ATTR_NONSECURE) {
+        fih_rc = FIH_FAILURE;
+        goto Done;
+    }
+
+    ret = mpc_data_region3->GetRegionConfig(MPC_ISRAM3_RANGE_BASE_NS,
+                                            MPC_ISRAM3_RANGE_LIMIT_NS,
+                                            &attr);
+    if (ret != ARM_DRIVER_OK) {
+        fih_rc = fih_int_encode(ret);
+        goto Done;
+    }
+
+   if (attr != ARM_MPC_ATTR_NONSECURE) {
+        fih_rc = FIH_FAILURE;
+        goto Done;
+    }
+
+    /* Todo: Check PPC config */
+
+    /* Todo: Check static MPU config */
+
+    fih_rc = FIH_SUCCESS;
+
+Done:
+    FIH_RET(fih_rc);
+}
+#endif /* TFM_FIH_PROFILE_ON */

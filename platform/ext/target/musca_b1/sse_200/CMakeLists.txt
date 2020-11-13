@@ -136,6 +136,11 @@ target_compile_definitions(platform_s
         $<$<BOOL:${FORWARD_PROT_MSG}>:USE_SECURE_ENCLAVE_MAILBOX=1>
 )
 
+target_link_libraries(platform_s
+    PRIVATE
+        tfm_fih
+)
+
 #========================= Platform Non-Secure ================================#
 
 target_sources(platform_ns
@@ -159,6 +164,11 @@ target_include_directories(platform_ns
         services/include
         ${CMAKE_MUSCA_B1_COMMON_DIR}/Native_Driver
         ${CMAKE_MUSCA_B1_COMMON_DIR}/Libraries
+)
+
+target_link_libraries(platform_ns
+    PRIVATE
+        tfm_fih
 )
 
 #========================= Platform BL2 =======================================#
@@ -192,4 +202,9 @@ if(BL2)
             ${CMAKE_MUSCA_B1_COMMON_DIR}/Native_Driver
             ${CMAKE_MUSCA_B1_COMMON_DIR}/Libraries
     )
+
+    target_link_libraries(platform_bl2
+        PRIVATE
+            tfm_fih
+)
 endif()
