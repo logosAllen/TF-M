@@ -112,6 +112,11 @@ target_compile_options(platform_s
         ${COMPILER_CMSE_FLAG}
 )
 
+target_link_libraries(platform_s
+    PRIVATE
+        tfm_fih
+)
+
 #========================= Platform Non-Secure ================================#
 
 target_sources(platform_ns
@@ -134,6 +139,11 @@ target_include_directories(platform_ns
         Native_Driver
         Libraries
         services/include
+)
+
+target_link_libraries(platform_ns
+    PRIVATE
+        tfm_fih
 )
 
 #========================= Platform BL2 =======================================#
@@ -167,4 +177,9 @@ if(BL2)
             ${MCUBOOT_PATH}/boot/bootutil/include # for fault_injection_hardening.h only
             ${CMAKE_CURRENT_BINARY_DIR}/../../../../bl2/ext/mcuboot # for mcuboot_config.h only
     )
+
+    target_link_libraries(platform_bl2
+        PRIVATE
+            tfm_fih
+)
 endif()

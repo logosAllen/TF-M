@@ -11,6 +11,7 @@
 #include "region.h"
 #include "target_cfg.h"
 #include "tfm_hal_isolation.h"
+#include "fault_injection_hardening.h"
 
 #ifdef CONFIG_TFM_ENABLE_MEMORY_PROTECT
 #if TFM_LVL == 3
@@ -79,17 +80,25 @@ extern const struct memory_region_limits memory_regions;
 #endif /* TFM_LVL == 3 */
 #endif /* CONFIG_TFM_ENABLE_MEMORY_PROTECT */
 
-enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
-{
-    /* Set up isolation boundaries between SPE and NSPE */
-    sau_and_idau_cfg();
 
-    if (mpc_init_cfg() != ARM_DRIVER_OK) {
-        return TFM_HAL_ERROR_GENERIC;
+tfm_hal_status_or_fih_int tfm_hal_set_up_static_boundaries(void)
+{
+    fih_int fih_rc = FIH_FAILURE;
+
+    /* Set up isolation boundaries between SPE and NSPE */
+    FIH_CALL(sau_and_idau_cfg, fih_rc);
+    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
+        FIH_PANIC;
     }
 
-    if (ppc_init_cfg() != ARM_DRIVER_OK) {
-        return TFM_HAL_ERROR_GENERIC;
+    FIH_CALL(mpc_init_cfg, fih_rc);
+    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
+        FIH_PANIC;
+    }
+
+    FIH_CALL(ppc_init_cfg, fih_rc);
+    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
+        FIH_PANIC;
     }
 
     /* Set up static isolation boundaries inside SPE */
@@ -108,9 +117,10 @@ enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
         /* Update region number */
         isolation_regions[i].region_nr = i;
         /* Enable regions */
-        if (mpu_armv8m_region_enable(&dev_mpu_s, &isolation_regions[i])
-                                                             != MPU_ARMV8M_OK) {
-            return TFM_HAL_ERROR_GENERIC;
+        FIH_CALL(mpu_armv8m_region_enable, fih_rc, &dev_mpu_s,
+                 &isolation_regions[i]);
+        if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
+         FIH_RET(fih_int_encode(TFM_HAL_ERROR_GENERIC));
         }
     }
 #else /* TFM_LVL == 3 */
@@ -124,8 +134,9 @@ enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
     region_cfg.attr_access = MPU_ARMV8M_AP_RO_PRIV_UNPRIV;
     region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
     region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_OK;
-    if (mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg) != MPU_ARMV8M_OK) {
-        return TFM_HAL_ERROR_GENERIC;
+    FIH_CALL(mpu_armv8m_region_enable, fih_rc, &dev_mpu_s, &region_cfg);
+    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
+        FIH_RET(fih_int_encode(TFM_HAL_ERROR_GENERIC));
     }
 
     /* TFM Core unprivileged code region */
@@ -138,8 +149,9 @@ enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
     region_cfg.attr_access = MPU_ARMV8M_AP_RO_PRIV_UNPRIV;
     region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
     region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_OK;
-    if (mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg) != MPU_ARMV8M_OK) {
-        return TFM_HAL_ERROR_GENERIC;
+    FIH_CALL(mpu_armv8m_region_enable, fih_rc, &dev_mpu_s, &region_cfg);
+    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
+        FIH_RET(fih_int_encode(TFM_HAL_ERROR_GENERIC));
     }
 
     /* TFM Core unprivileged data region */
@@ -152,8 +164,9 @@ enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
     region_cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_UNPRIV;
     region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
     region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;
-    if (mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg) != MPU_ARMV8M_OK) {
-        return TFM_HAL_ERROR_GENERIC;
+    FIH_CALL(mpu_armv8m_region_enable, fih_rc, &dev_mpu_s, &region_cfg);
+    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
+        FIH_RET(fih_int_encode(TFM_HAL_ERROR_GENERIC));
     }
 
     /* NSPM PSP */
@@ -166,8 +179,9 @@ enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
     region_cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_UNPRIV;
     region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
     region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;
-    if (mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg) != MPU_ARMV8M_OK) {
-        return TFM_HAL_ERROR_GENERIC;
+    FIH_CALL(mpu_armv8m_region_enable, fih_rc, &dev_mpu_s, &region_cfg);
+    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
+        FIH_RET(fih_int_encode(TFM_HAL_ERROR_GENERIC));
     }
 
     /* RO region */
@@ -180,8 +194,9 @@ enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
     region_cfg.attr_access = MPU_ARMV8M_AP_RO_PRIV_UNPRIV;
     region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
     region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_OK;
-    if (mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg) != MPU_ARMV8M_OK) {
-        return TFM_HAL_ERROR_GENERIC;
+    FIH_CALL(mpu_armv8m_region_enable, fih_rc, &dev_mpu_s, &region_cfg);
+    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
+        FIH_RET(fih_int_encode(TFM_HAL_ERROR_GENERIC));
     }
 
     /* RW, ZI and stack as one region */
@@ -194,28 +209,29 @@ enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
     region_cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_UNPRIV;
     region_cfg.attr_sh = MPU_ARMV8M_SH_NONE;
     region_cfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;
-    if (mpu_armv8m_region_enable(&dev_mpu_s, &region_cfg) != MPU_ARMV8M_OK) {
-        return TFM_HAL_ERROR_GENERIC;
+    FIH_CALL(mpu_armv8m_region_enable, fih_rc, &dev_mpu_s, &region_cfg);
+    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
+        FIH_RET(fih_int_encode(TFM_HAL_ERROR_GENERIC));
     }
 #endif /* TFM_LVL == 3 */
 
     /* Enable MPU */
-    if (mpu_armv8m_enable(&dev_mpu_s,
-                          PRIVILEGED_DEFAULT_ENABLE,
-                          HARDFAULT_NMI_ENABLE) != MPU_ARMV8M_OK) {
-        return TFM_HAL_ERROR_GENERIC;
+    FIH_CALL(mpu_armv8m_enable, fih_rc, &dev_mpu_s,
+             PRIVILEGED_DEFAULT_ENABLE, HARDFAULT_NMI_ENABLE);
+    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
+        FIH_RET(fih_int_encode(TFM_HAL_ERROR_GENERIC));
     }
 #endif
 
-    return TFM_HAL_SUCCESS;
+    FIH_RET(fih_rc);
 }
 
 #if TFM_LVL == 3
-enum tfm_hal_status_t tfm_hal_mpu_update_partition_boundary(uintptr_t start,
-                                                            uintptr_t end)
+tfm_hal_status_or_fih_int tfm_hal_mpu_update_partition_boundary(uintptr_t start,
+                                                                uintptr_t end)
 {
+    fih_int fih_rc = FIH_FAILURE;
     struct mpu_armv8m_region_cfg_t cfg;
-    enum mpu_armv8m_error_t mpu_err;
     struct mpu_armv8m_dev_t dev_mpu_s = { MPU_BASE };
 
     /* Partition boundary regions is right after static regions */
@@ -226,10 +242,12 @@ enum tfm_hal_status_t tfm_hal_mpu_update_partition_boundary(uintptr_t start,
     cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_UNPRIV;
     cfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;
     cfg.attr_sh = MPU_ARMV8M_SH_NONE;
-    mpu_err = mpu_armv8m_region_enable(&dev_mpu_s, &cfg);
-    if (mpu_err != MPU_ARMV8M_OK) {
-        return TFM_HAL_ERROR_GENERIC;
+
+    FIH_CALL(mpu_armv8m_region_enable, fih_rc, &dev_mpu_s, &cfg)
+    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
+        FIH_RET(fih_int_encode(TFM_HAL_ERROR_GENERIC))
     }
-    return TFM_HAL_SUCCESS;
+
+    FIH_RET(fih_rc);
 }
 #endif /* TFM_LVL == 3 */
