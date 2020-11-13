@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2020, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -9,6 +9,7 @@
 #define __MPU_ARMV8M_DRV_H__
 
 #include <stdint.h>
+#include "fault_injection_hardening.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -82,9 +83,9 @@ struct mpu_armv8m_region_cfg_raw_t {
  * \note This function doesn't check if dev is NULL.
  */
 
-enum mpu_armv8m_error_t mpu_armv8m_enable(struct mpu_armv8m_dev_t *dev,
-                                          uint32_t privdef_en,
-                                          uint32_t hfnmi_en);
+fih_int mpu_armv8m_enable(struct mpu_armv8m_dev_t *dev,
+                          uint32_t privdef_en,
+                          uint32_t hfnmi_en);
 
 /**
  * \brief Disable MPU
@@ -118,9 +119,8 @@ enum mpu_armv8m_error_t mpu_armv8m_clean(struct mpu_armv8m_dev_t *dev);
  *
  * \note This function doesn't check if dev is NULL.
  */
-enum mpu_armv8m_error_t mpu_armv8m_region_enable(
-                                struct mpu_armv8m_dev_t *dev,
-                                struct mpu_armv8m_region_cfg_t *region_cfg);
+fih_int mpu_armv8m_region_enable(struct mpu_armv8m_dev_t *dev,
+                                 struct mpu_armv8m_region_cfg_t *region_cfg);
 
 /**
  * \brief Disable MPU Region
