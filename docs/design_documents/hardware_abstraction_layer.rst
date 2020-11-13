@@ -400,6 +400,176 @@ permissions.
 - ``TFM_HAL_ERROR_INVALID_INPUT`` - Invalid inputs.
 - ``TFM_HAL_ERROR_GENERIC`` - An error occurred.
 
+Interrupt APIs
+==============
+
+The SPM HAL interrupt APIs are only for operations on Interrupt Controllers of
+platforms. APIs for configuration and operational programming of interrupt
+source peripherals are not in the scope of this set of APIs.
+
+Secure Partitions can define the APIs for managing interrupts with the MMIO
+register interface to the device.
+
+APIs
+----
+
+tfm_hal_irq_enable()
+^^^^^^^^^^^^^^^^^^^^
+
+**Prototype**
+
+.. code-block:: c
+
+  enum tfm_hal_status_t tfm_hal_irq_enable(uint32_t irq_num)
+
+**Description**
+
+This API enables an interrupt from the Interrupt Controller of the platform.
+It is intended to be the backend implementation of the Secure Partition APIs
+``psa_irq_enable`` or ``psa_irq_restore``.
+
+SPM calls this API to enable interrupts as well.
+
+**Parameter**
+
+- ``irq_num`` - the interrupt to be enabled with a number
+
+**Return Values**
+
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - the ``irq_num`` is not invalid.
+- ``TFM_HAL_ERROR_GENERIC`` - failed to enable the interrupt.
+- ``TFM_HAL_SUCCESS`` - the interrupt is enabled.
+
+tfm_hal_irq_disable()
+^^^^^^^^^^^^^^^^^^^^^
+
+**Prototype**
+
+.. code-block:: c
+
+  enum tfm_hal_status_t tfm_hal_irq_disable(uint32_t irq_num)
+
+**Description**
+
+This API disables an interrupt from the Interrupt Controller of the platform.
+It is intended to be the backend implementation of the Secure Partition APIs
+``psa_irq_disable`` or ``psa_irq_restore``.
+
+SPM calls this API to disable interrupts as well.
+
+**Parameter**
+
+- ``irq_num`` - the interrupt to be disabled with a number
+
+**Return Values**
+
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - the ``irq_num`` is not invalid.
+- ``TFM_HAL_ERROR_GENERIC`` - failed to disable the interrupt.
+- ``TFM_HAL_SUCCESS`` - the interrupt is disabled.
+
+tfm_hal_irq_is_enabled()
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+**Prototype**
+
+.. code-block:: c
+
+  uint32_t tfm_hal_irq_is_enabled(uint32_t irq_num)
+
+**Description**
+
+This API queries the enabled status of an interrupt.
+
+**Parameter**
+
+- ``irq_num`` - the interrupt to be queried with a number
+
+**Return Values**
+
+- 0: the interrupt is disabled.
+- 1: the interrupt is enabled.
+
+tfm_hal_irq_clear_pending()
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**Prototype**
+
+.. code-block:: c
+
+  enum tfm_hal_status_t tfm_hal_irq_clear_pending(uint32_t irq_num)
+
+**Description**
+
+This API clears an active and pending interrupt.
+Usually it is called by SLIH interrupts at the end of interrupt handling.
+
+**Parameter**
+
+- ``irq_num`` - the interrupt to be disabled with a number
+
+**Return Values**
+
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - the ``irq_num`` is not invalid.
+- ``TFM_HAL_ERROR_GENERIC`` - failed to clear the pending interrupt.
+- ``TFM_HAL_SUCCESS`` - the pending interrupt is cleared.
+
+tfm_hal_irq_mask()
+^^^^^^^^^^^^^^^^^^
+
+**Prototype**
+
+.. code-block:: c
+
+  enum tfm_hal_status_t tfm_hal_irq_mask(uint32_t irq_num)
+
+**Description**
+
+This API masks an interrupt.
+
+In the SLIH model, the interrupt remains active until the Secure Partition calls
+``psa_eoi()``.
+
+The source peripheral can continue to assert the interrupt. The SPM will call
+this API to ensure that this does not result in continuous interrupt exceptions.
+
+The Interrupt Controller of platforms may not have support for this API. In this
+case, the API can be implemented as simply disabling the interrupt.
+
+**Parameter**
+
+- ``irq_num`` - the interrupt to be masked with a number
+
+**Return Values**
+
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - the ``irq_num`` is not invalid.
+- ``TFM_HAL_ERROR_GENERIC`` - failed to mask the interrupt.
+- ``TFM_HAL_SUCCESS`` - the interrupt is masked.
+
+tfm_hal_irq_unmask()
+^^^^^^^^^^^^^^^^^^^^
+
+**Prototype**
+
+.. code-block:: c
+
+  enum tfm_hal_status_t tfm_hal_irq_unmask(uint32_t irq_num)
+
+**Description**
+
+This API unmasks an interrupt.
+
+For SLIH interrupts, ``psa_eoi()`` calls this API to unmask interrupts.
+
+**Parameter**
+
+- ``irq_num`` - the interrupt to be unmasked with a number
+
+**Return Values**
+
+- ``TFM_HAL_ERROR_INVALID_INPUT`` - the ``irq_num`` is not invalid.
+- ``TFM_HAL_ERROR_GENERIC`` - failed to unmask the interrupt.
+- ``TFM_HAL_SUCCESS`` - the interrupt is unmasked.
+
 Log API
 =======
 The log API is used by the :term:`TF-M` :doc:`log system <tfm_log_system_design_document>`.
