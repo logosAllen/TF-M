@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47e6d909_ce3e6191",
+        "filename": "lib/ext/cryptocell-312-runtime/host/src/cc3x_lib/cc_lib.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-11-16T13:54:15Z",
+      "side": 1,
+      "message": "Just a thought, if this is something that is going to be platform specific, this should not be in the common CC312 driver. It should be passed down to this driver by the platform. Maybe this should be an argument to VerfiyPidVal() ?",
+      "revId": "af941361804fe9d06ddb5262b158216d1a591aa3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
