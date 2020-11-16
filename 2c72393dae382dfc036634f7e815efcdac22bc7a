@@ -22,6 +22,30 @@
       "revId": "2c72393dae382dfc036634f7e815efcdac22bc7a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fc481a9_b0286eae",
+        "filename": "secure_fw/partitions/protected_storage/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-11-16T02:49:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "56d16556_4483487e",
+      "range": {
+        "startLine": 33,
+        "startChar": 63,
+        "endLine": 33,
+        "endChar": 78
+      },
+      "revId": "2c72393dae382dfc036634f7e815efcdac22bc7a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
