@@ -25,6 +25,23 @@ issues found, additional release candidates may be created to fix the issues.
 Although this document specifies the release cadence, this does not preclude
 an adhoc release for specific project requirements.
 
+Release Version Scheme
+----------------------
+
+TrustedFirmware-M uses a semantic versioning scheme.A version number is
+compiled as a dot separated set of numbers:
+
+**TF-Mv<MAJOR>.<MINOR>.<HOTFIX>**
+
+- Major: Major release version for significant feature and API changes.
+- Minor: Minor release version for incremental features and API changes.
+- Hotfix: For critical patches, backported to existing versions.
+
+.. Note::
+
+    Hotfix will be incremented in critical patches. Trivial changes which have
+    been backported may not guarantee a version change.
+
 --------------
 
 *Copyright (c) 2020, Arm Limited. All rights reserved.*
