@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "083f0b24_58ef14d0",
+        "filename": "bl2/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-11-16T14:07:07Z",
+      "side": 1,
+      "message": "This is unrelated change. Can some explanation be provided for this change in commit message ?",
+      "revId": "f5fdd4260c70d3e0eb8d1893c78f1ac5de420f83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bab5623_451eb109",
+        "filename": "platform/ext/target/musca_b1_secure_enclave/uart_stdout.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-11-16T14:07:07Z",
+      "side": 1,
+      "message": "Hmm, this makes debug of this platform very difficult. Is this a limitation of the hardware or a security decision to not allow any prints ?",
+      "revId": "f5fdd4260c70d3e0eb8d1893c78f1ac5de420f83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
