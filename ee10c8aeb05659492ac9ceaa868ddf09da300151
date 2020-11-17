@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "ebf21de6_7700fb7b",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 15
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-11-17T09:32:09Z",
+      "side": 1,
+      "message": "What about a SE prefix?",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 20
+      },
+      "revId": "ee10c8aeb05659492ac9ceaa868ddf09da300151",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61f73b5f_9cfe77b8",
+        "filename": "platform/ext/target/musca_b1/config.cmake",
+        "patchSetId": 15
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-11-17T09:32:09Z",
+      "side": 1,
+      "message": "The ordering of including config files are adjusted. `FORCE` is unnecessary now.",
+      "range": {
+        "startLine": 8,
+        "startChar": 139,
+        "endLine": 8,
+        "endChar": 144
+      },
+      "revId": "ee10c8aeb05659492ac9ceaa868ddf09da300151",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fef5223_6ee5f66c",
+        "filename": "platform/ext/target/musca_b1/config.cmake",
+        "patchSetId": 15
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-11-17T09:32:09Z",
+      "side": 1,
+      "message": "Can it be more flexible to assign a dedicate config.cmake for Musca-B1 Secure Enclave.",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 24
+      },
+      "revId": "ee10c8aeb05659492ac9ceaa868ddf09da300151",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3de4e5b9_22b943e9",
         "filename": "platform/ext/target/musca_b1/config.cmake",
         "patchSetId": 15
