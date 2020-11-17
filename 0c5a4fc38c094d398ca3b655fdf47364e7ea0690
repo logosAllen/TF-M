@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "6d49feff_1dd865e0",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 14
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-11-17T09:27:35Z",
+      "side": 1,
+      "message": "As I commented in the slack, the psa_api_ns requires some improvement here. It should be built in NS part.\nAnother patch can be essential prior to Musca-B1 SE merge to make SE feature more smooth.",
+      "parentUuid": "b01edb87_d7a93042",
+      "revId": "0c5a4fc38c094d398ca3b655fdf47364e7ea0690",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7bae06ef_1f74ecc9",
         "filename": "platform/ext/common/gcc/tfm_common_s.ld.template",
         "patchSetId": 14
@@ -70,6 +88,52 @@
       "writtenOn": "2020-11-16T15:49:35Z",
       "side": 1,
       "message": "This doesn\u0027t seem very scalable. Can we not choose which partitions to build and then avoid building this partition ?",
+      "revId": "0c5a4fc38c094d398ca3b655fdf47364e7ea0690",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ab61f97_c0e3d9cf",
+        "filename": "secure_fw/partitions/initial_attestation/CMakeLists.txt",
+        "patchSetId": 14
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-11-17T09:27:35Z",
+      "side": 1,
+      "message": "A more general flag should be defined to control TFM_PARTITION_PSA_PROXY and other partitions.\n\nBesides, I\u0027d prefer a dedicate file to manage the relationship of SE feature and other partitions, than distributing them around multiple files.",
+      "range": {
+        "startLine": 9,
+        "startChar": 7,
+        "endLine": 9,
+        "endChar": 30
+      },
+      "revId": "0c5a4fc38c094d398ca3b655fdf47364e7ea0690",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bca870c_3c117399",
+        "filename": "secure_fw/partitions/psa_proxy/psa_proxy.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-11-17T09:27:35Z",
+      "side": 1,
+      "message": "It can be a serious issue when multiple SPE clients should be supported, for example supporting multiple key owners.\nBetter to accept the client ID from requests.",
+      "range": {
+        "startLine": 191,
+        "startChar": 7,
+        "endLine": 191,
+        "endChar": 62
+      },
       "revId": "0c5a4fc38c094d398ca3b655fdf47364e7ea0690",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
