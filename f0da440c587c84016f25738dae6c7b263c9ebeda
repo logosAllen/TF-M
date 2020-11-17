@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4451a0bd_07d93477",
+        "filename": "platform/ext/common/iar/tfm_common_s.icf.template",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-11-17T08:06:52Z",
+      "side": 1,
+      "message": "it is the old name, replaced by libtfm_sprt in new build system, please remove it.",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 31
+      },
+      "revId": "f0da440c587c84016f25738dae6c7b263c9ebeda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fde63c54_86a2734a",
+        "filename": "platform/ext/common/iar/tfm_common_s.icf.template",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-11-17T08:06:52Z",
+      "side": 1,
+      "message": "just compared with link script, tfm_log_raw is also put here, please help to check it.",
+      "revId": "f0da440c587c84016f25738dae6c7b263c9ebeda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
