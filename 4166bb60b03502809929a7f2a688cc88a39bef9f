@@ -25,6 +25,53 @@
     },
     {
       "key": {
+        "uuid": "71087101_6dfa2fe2",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-11-17T09:12:20Z",
+      "side": 1,
+      "message": "Just found this in readme.rst.\n\nAs commented in readme.rst, I\u0027d suggest to limit the special note in the scope of Musca-B1 Secure Enclave. In common secure enclave cases, such as A + M / Armv7-M + Armv6/7-M, it can be considered as a dual core. Musca-B1 Secure Enclave is a special case from my own point of view.",
+      "parentUuid": "2d5bcec0_d7d5b2db",
+      "range": {
+        "startLine": 32,
+        "startChar": 3,
+        "endLine": 34,
+        "endChar": 18
+      },
+      "revId": "4166bb60b03502809929a7f2a688cc88a39bef9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d6540e5_a68c9518",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-11-17T09:12:20Z",
+      "side": 1,
+      "message": "Could you please put a description of term \"Secure Enclave\" at the beginning of this document?\nIt can be more clear if the document can clarify that \"Secure Enclave\" specially refers to \"Musca-B1 Secure Enclave\" in this document. Otherwise, some descriptions may be confusing since TF-M may be ported to other secure enclave like platform later.",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 16
+      },
+      "revId": "4166bb60b03502809929a7f2a688cc88a39bef9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "64a37ab5_63838048",
         "filename": "docs/design_documents/secure_enclave_solution.rst",
         "patchSetId": 5
@@ -105,6 +152,30 @@
       "writtenOn": "2020-11-16T15:15:32Z",
       "side": 1,
       "message": "This is related to the confused deputy problem I hightlighted above. So if the parameters are validated by SPM in Host before forward to SE, then copy is not essential.\n\nThere is also another argument to this, as a good security design principle, it would be good to limit the range of memory accessible to Secure Enclace. So, if all the parameters are copied to shared buffer, then Secure enclave memory can be restricted to access only the shard buffer.",
+      "range": {
+        "startLine": 114,
+        "startChar": 21,
+        "endLine": 115,
+        "endChar": 38
+      },
+      "revId": "4166bb60b03502809929a7f2a688cc88a39bef9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8178287_f567698a",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-11-17T09:12:20Z",
+      "side": 1,
+      "message": "It more relies on how the SE deals with the pointers: the ordering of copy and validation, whether pointers are embedded. It may need further description here if SE has a different behavior compared to current TF-M default process.",
+      "parentUuid": "6e090079_cb0be5ca",
       "range": {
         "startLine": 114,
         "startChar": 21,
