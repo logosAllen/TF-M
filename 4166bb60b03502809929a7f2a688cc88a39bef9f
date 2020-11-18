@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "516cb1eb_9ceaa675",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-11-18T16:17:50Z",
+      "side": 1,
+      "message": "Offline discussion started about the wording how to distinguish Dual Core and Secure Enclave. If anything better comes up this will be updated.",
+      "parentUuid": "71087101_6dfa2fe2",
+      "range": {
+        "startLine": 32,
+        "startChar": 3,
+        "endLine": 34,
+        "endChar": 18
+      },
+      "revId": "4166bb60b03502809929a7f2a688cc88a39bef9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7d6540e5_a68c9518",
         "filename": "docs/design_documents/secure_enclave_solution.rst",
         "patchSetId": 5
@@ -60,6 +84,30 @@
       "writtenOn": "2020-11-17T09:12:20Z",
       "side": 1,
       "message": "Could you please put a description of term \"Secure Enclave\" at the beginning of this document?\nIt can be more clear if the document can clarify that \"Secure Enclave\" specially refers to \"Musca-B1 Secure Enclave\" in this document. Otherwise, some descriptions may be confusing since TF-M may be ported to other secure enclave like platform later.",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 16
+      },
+      "revId": "4166bb60b03502809929a7f2a688cc88a39bef9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c09da42_730216f7",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-11-18T16:17:50Z",
+      "side": 1,
+      "message": "The goal is to create a general secure enclave solution, so this is not tied to Musca-B1. Offline thread started to review the naming.",
+      "parentUuid": "7d6540e5_a68c9518",
       "range": {
         "startLine": 40,
         "startChar": 2,
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "2f2d98c5_0bba6e2b",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-11-18T16:17:50Z",
+      "side": 1,
+      "message": "A few lines added to clarify this.",
+      "parentUuid": "64a37ab5_63838048",
+      "range": {
+        "startLine": 89,
+        "startChar": 67,
+        "endLine": 91,
+        "endChar": 39
+      },
+      "revId": "4166bb60b03502809929a7f2a688cc88a39bef9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fcea597c_ed00c0a1",
         "filename": "docs/design_documents/secure_enclave_solution.rst",
         "patchSetId": 5
@@ -118,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "cc9cd591_41cc3bf1",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-11-18T16:17:50Z",
+      "side": 1,
+      "message": "This is the non-secure mailbox, but it is running on Host\u0027s secure side. Anyhow, some clarification added.",
+      "parentUuid": "fcea597c_ed00c0a1",
+      "range": {
+        "startLine": 95,
+        "startChar": 36,
+        "endLine": 95,
+        "endChar": 76
+      },
+      "revId": "4166bb60b03502809929a7f2a688cc88a39bef9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a63e70ae_e9efd4cc",
         "filename": "docs/design_documents/secure_enclave_solution.rst",
         "patchSetId": 5
@@ -129,6 +225,30 @@
       "writtenOn": "2020-11-16T15:15:32Z",
       "side": 1,
       "message": "Are these platform services like resetting the platform ?",
+      "range": {
+        "startLine": 107,
+        "startChar": 68,
+        "endLine": 107,
+        "endChar": 73
+      },
+      "revId": "4166bb60b03502809929a7f2a688cc88a39bef9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c21e96ca_3d2136c0",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-11-18T16:17:50Z",
+      "side": 1,
+      "message": "System Reset was missing here, that is a separate service, I added it.\nIOCTL is a platform specific thing, and provides an easy way to add lightweight secure side functionality. For example to configure the GPIOs on Musca boards you need access to the SCC, so it requires secure side software, and it is done with IOCTL.",
+      "parentUuid": "a63e70ae_e9efd4cc",
       "range": {
         "startLine": 107,
         "startChar": 68,
@@ -176,6 +296,30 @@
       "side": 1,
       "message": "It more relies on how the SE deals with the pointers: the ordering of copy and validation, whether pointers are embedded. It may need further description here if SE has a different behavior compared to current TF-M default process.",
       "parentUuid": "6e090079_cb0be5ca",
+      "range": {
+        "startLine": 114,
+        "startChar": 21,
+        "endLine": 115,
+        "endChar": 38
+      },
+      "revId": "4166bb60b03502809929a7f2a688cc88a39bef9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0551fbcd_b3d2a2b0",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-11-18T16:17:50Z",
+      "side": 1,
+      "message": "Added a small note that to omit the copy security questions shall be addressed, and especially the IOVEC verification shall be done Hosts SPM.",
+      "parentUuid": "e8178287_f567698a",
       "range": {
         "startLine": 114,
         "startChar": 21,
