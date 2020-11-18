@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77c3f467_66d3636b",
+        "filename": "docs/contributing/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-11-18T18:06:04Z",
+      "side": 1,
+      "message": "Missing white space.",
+      "range": {
+        "startLine": 31,
+        "startChar": 51,
+        "endLine": 31,
+        "endChar": 53
+      },
+      "revId": "4b709ad9c29b786ffa7244e2fd6fa36fd324c95a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b8a6c9c_9bc600ef",
+        "filename": "docs/contributing/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000018
+      },
+      "writtenOn": "2020-11-18T18:06:04Z",
+      "side": 1,
+      "message": "Is this fully aligned with \"semantic versioning\"? I yes, I suggest adding a link to https://semver.org/spec/v2.0.0.html\nIf not, then perhaps the text could express the differences.",
+      "revId": "4b709ad9c29b786ffa7244e2fd6fa36fd324c95a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
