@@ -34,3 +34,8 @@ target_link_libraries(tfm_sprt
     PRIVATE
         platform_s_uart
 )
+
+target_compile_definitions(tfm_partition_defs
+    INTERFACE
+        TFM_PARTITION_LOG_LEVEL=${TFM_PARTITION_LOG_LEVEL}
+)
