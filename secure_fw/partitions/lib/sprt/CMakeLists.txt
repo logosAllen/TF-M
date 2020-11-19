@@ -21,6 +21,12 @@ target_sources(tfm_sprt
         ./crt_memmove.c
         ./crt_memset.c
         ./service_api.c
+        ../../protected_storage/tfm_ps_secure_api.c
+        ../../audit_logging/tfm_audit_secure_api.c
+        ../../initial_attestation/tfm_attest_secure_api.c
+        ../../internal_trusted_storage/tfm_its_secure_api.c
+        ../../crypto/tfm_crypto_secure_api.c
+        ../../platform/tfm_platform_secure_api.c
 )
 
 target_link_libraries(tfm_sprt
