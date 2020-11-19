@@ -23,12 +23,12 @@ extern const struct memory_region_limits memory_regions;
 
 struct mpu_armv8m_dev_t dev_mpu_s = { MPU_BASE };
 
-#ifdef CONFIG_TFM_ENABLE_MEMORY_PROTECT
+#ifdef CONFIG_TFM_ENABLE_MEMORY_PROTECT && (TFM_LVL == 2)
 #define PARTITION_REGION_PERIPH_START   6
 #define PARTITION_REGION_PERIPH_MAX_NUM 2
 
 uint32_t periph_num_count = 0;
-#endif /* CONFIG_TFM_ENABLE_MEMORY_PROTECT */
+#endif /* CONFIG_TFM_ENABLE_MEMORY_PROTECT && (TFM_LVL == 2) */
 
 enum tfm_plat_err_t tfm_spm_hal_init_isolation_hw(void)
 {
@@ -48,16 +48,15 @@ enum tfm_plat_err_t tfm_spm_hal_configure_default_isolation(
                   const struct tfm_spm_partition_platform_data_t *platform_data)
 {
     bool privileged = tfm_is_partition_privileged(partition_idx);
-#if defined(CONFIG_TFM_ENABLE_MEMORY_PROTECT) && (TFM_LVL != 1)
-    struct mpu_armv8m_region_cfg_t region_cfg;
-#endif
 
     if (!platform_data) {
         return TFM_PLAT_ERR_INVALID_INPUT;
     }
 
-#if defined(CONFIG_TFM_ENABLE_MEMORY_PROTECT) && (TFM_LVL != 1)
+#if defined(CONFIG_TFM_ENABLE_MEMORY_PROTECT) && (TFM_LVL == 2)
     if (!privileged) {
+        struct mpu_armv8m_region_cfg_t region_cfg;
+
         region_cfg.region_nr = PARTITION_REGION_PERIPH_START + periph_num_count;
         periph_num_count++;
         if (periph_num_count >= PARTITION_REGION_PERIPH_MAX_NUM) {
@@ -79,7 +78,7 @@ enum tfm_plat_err_t tfm_spm_hal_configure_default_isolation(
         mpu_armv8m_enable(&dev_mpu_s, PRIVILEGED_DEFAULT_ENABLE,
                           HARDFAULT_NMI_ENABLE);
     }
-#endif /* defined(CONFIG_TFM_ENABLE_MEMORY_PROTECT) && (TFM_LVL != 1) */
+#endif /* defined(CONFIG_TFM_ENABLE_MEMORY_PROTECT) && (TFM_LVL == 2) */
 
     if (platform_data->periph_ppc_bank != PPC_SP_DO_NOT_CONFIGURE) {
         ppc_configure_to_secure(platform_data->periph_ppc_bank,

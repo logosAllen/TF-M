@@ -60,14 +60,14 @@ enum tfm_hal_status_t tfm_hal_memory_has_access(uintptr_t base,
  *         The boundary protects the private data of the running partition.
  *         The boundary is updated with SPM switching partition in level 3.
  *
- * \param[in] start     start address of the partition boundary.
- * \param[in] end       end address of the partition boundary.
+ * \param[in] p_memory          Pointer of the next partition's memory data.
+ * \param[in] p_platform        Pointer of the next partition's mmio data.
  *
  * \return TFM_HAL_SUCCESS - the isolation boundary has been set up.
  *         TFM_HAL_ERROR_GENERIC - failed to set up the isolation boundary.
  */
-enum tfm_hal_status_t tfm_hal_mpu_update_partition_boundary(uintptr_t start,
-                                                            uintptr_t end);
+enum tfm_hal_status_t tfm_hal_mpu_update_partition_boundary(void *p_memory,
+                                                            void *p_platform);
 #endif
 
 #ifdef __cplusplus

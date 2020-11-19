@@ -105,15 +105,15 @@ struct partition_t {
     void *p_platform;
     void *p_interrupts;
     void *p_metadata;
+    void *p_memory;
     struct tfm_core_thread_t sp_thread;
     struct tfm_event_t event;
     struct tfm_list_node_t msg_list;
     uint32_t signals_allowed;
     uint32_t signals_waiting;
     uint32_t signals_asserted;
-    /** A list of platform_data pointers */
+    /** A list of platform_data pointers, kept for isolation level < 3 */
     const struct tfm_spm_partition_platform_data_t **platform_data_list;
-    const struct tfm_spm_partition_memory_data_t *memory_data;
 };
 
 struct spm_partition_db_t {

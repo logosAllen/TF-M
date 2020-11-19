@@ -652,7 +652,7 @@ uint32_t tfm_spm_init(void)
     for (i = 0; i < g_spm_partition_db.partition_count; i++) {
         partition = &g_spm_partition_db.partitions[i];
 
-        if (!partition || !partition->memory_data || !partition->p_static) {
+        if (!partition || !partition->p_memory || !partition->p_static) {
             tfm_core_panic();
         }
 
@@ -782,8 +782,8 @@ void tfm_pendsv_do_schedule(struct tfm_arch_ctx_t *p_actx)
         if (is_privileged == TFM_PARTITION_UNPRIVILEGED_MODE) {
             /* FIXME: only MPU-based implementations are supported currently */
             if (tfm_hal_mpu_update_partition_boundary(
-                                      p_next_partition->memory_data->data_start,
-                                      p_next_partition->memory_data->data_limit)
+                                           p_next_partition->p_memory,
+                                           p_next_partition->platform_data_list)
                                                            != TFM_HAL_SUCCESS) {
                 tfm_core_panic();
             }
@@ -1032,7 +1032,10 @@ enum spm_err_t tfm_spm_db_init(void)
         g_spm_partition_db.partitions[i].p_static = &static_data_list[i];
         g_spm_partition_db.partitions[i].platform_data_list =
                                                      platform_data_list_list[i];
-        g_spm_partition_db.partitions[i].memory_data = &memory_data_list[i];
+        g_spm_partition_db.partitions[i].p_memory =
+                                                   (void *)&memory_data_list[i];
+        g_spm_partition_db.partitions[i].p_platform =
+                                             (void *)platform_data_list_list[i];
     }
     g_spm_partition_db.is_init = 1;
 

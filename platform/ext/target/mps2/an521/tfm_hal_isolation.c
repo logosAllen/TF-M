@@ -11,6 +11,7 @@
 #include "region.h"
 #include "target_cfg.h"
 #include "tfm_hal_isolation.h"
+#include "tfm_spm_hal.h"
 
 #ifdef CONFIG_TFM_ENABLE_MEMORY_PROTECT
 #if TFM_LVL == 3
@@ -196,17 +197,25 @@ enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void)
 }
 
 #if TFM_LVL == 3
-enum tfm_hal_status_t tfm_hal_mpu_update_partition_boundary(uintptr_t start,
-                                                            uintptr_t end)
+enum tfm_hal_status_t tfm_hal_mpu_update_partition_boundary(void *p_memory,
+                                                            void *p_platform)
 {
+    struct tfm_spm_partition_memory_data_t *memory_data;
+    struct tfm_spm_partition_platform_data_t **platform_data;
     struct mpu_armv8m_region_cfg_t cfg;
     enum mpu_armv8m_error_t mpu_err;
     struct mpu_armv8m_dev_t dev_mpu_s = { MPU_BASE };
+    uint32_t region_cnt = g_static_region_cnt;
 
-    /* Partition boundary regions is right after static regions */
-    cfg.region_nr = g_static_region_cnt;
-    cfg.region_base = start;
-    cfg.region_limit = end;
+    memory_data = (struct tfm_spm_partition_memory_data_t *)p_memory;
+    platform_data = (struct tfm_spm_partition_platform_data_t **)p_platform;
+
+    /* Update data region boundary.
+     * Partition boundary regions is right after static regions.
+     */
+    cfg.region_nr = region_cnt++;
+    cfg.region_base = memory_data->data_start;
+    cfg.region_limit = memory_data->data_limit;
     cfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
     cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_UNPRIV;
     cfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;
@@ -214,6 +223,24 @@ enum tfm_hal_status_t tfm_hal_mpu_update_partition_boundary(uintptr_t start,
     mpu_err = mpu_armv8m_region_enable(&dev_mpu_s, &cfg);
     if (mpu_err != MPU_ARMV8M_OK) {
         return TFM_HAL_ERROR_GENERIC;
+    }
+
+    /* Updata mmio region boundary. */
+    if (platform_data != NULL) {
+        while ((*platform_data) != NULL) {
+            cfg.region_nr = region_cnt++;
+            cfg.region_base = (*platform_data)->periph_start;
+            cfg.region_limit = (*platform_data)->periph_limit;
+            cfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_DEVICE_IDX;
+            cfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_UNPRIV;
+            cfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;
+            cfg.attr_sh = MPU_ARMV8M_SH_NONE;
+            mpu_err = mpu_armv8m_region_enable(&dev_mpu_s, &cfg);
+            if (mpu_err != MPU_ARMV8M_OK) {
+                return TFM_HAL_ERROR_GENERIC;
+            }
+            ++platform_data;
+        }
     }
     return TFM_HAL_SUCCESS;
 }
