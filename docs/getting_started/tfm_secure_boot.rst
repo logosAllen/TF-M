@@ -248,6 +248,8 @@ modes are supported by which platforms:
 +---------------------+-----------------+---------------+----------+----------------+--------------+
 | AN524               | Yes             | No            | No       | Yes            | No           |
 +---------------------+-----------------+---------------+----------+----------------+--------------+
+| AN547               | No              | Yes           | Yes      | Yes            | No           |
++---------------------+-----------------+---------------+----------+----------------+--------------+
 | PSoC64              | Yes             | No            | No       | No             | No           |
 +---------------------+-----------------+---------------+----------+----------------+--------------+
 | SSE-200_AWS         | Yes             | Yes           | Yes      | Yes            | No           |
@@ -793,4 +795,4 @@ RAM loading is enabled, notice that image with higher version number
 
 --------------
 
-*Copyright (c) 2018-2020, Arm Limited. All rights reserved.*
+*Copyright (c) 2018-2021, Arm Limited. All rights reserved.*
