@@ -36,6 +36,15 @@ fih_int fih_cfi_get_and_increment(void)
     return saved;
 }
 
+/* Increment the CFI counter with a user-provided value. It is the user
+ * responsibility to decrement the counter (with FIH_CFI_DECREMENT) to get back
+ * its original value before returning.
+ */
+void fih_cfi_increment(unsigned int inc_value)
+{
+    _fih_cfi_ctr = fih_int_encode(fih_int_decode(_fih_cfi_ctr) + inc_value);
+}
+
 /* Validate that the saved precall value is the same as the value of the global
  * counter. For this to be the case, a fih_ret must have been called between
  * these functions being executed. If the values aren't the same then panic.
