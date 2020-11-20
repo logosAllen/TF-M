@@ -86,6 +86,30 @@
       "revId": "013d17af51f06707f5134d96b6529ac6541de92d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7d2a4a4_7891d31f",
+        "filename": "docs/contributing/release_process.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-11-20T10:22:43Z",
+      "side": 1,
+      "message": "Hmm, reading from mailing list, we haven\u0027t discussed this aspect of the versioning yet. One question that comes to my mind:\n\nwhen we backport a patch, does this end up being on maintainence branch ? In this case, the backported patch needs to be referred by a tag else we would have unnamed HEAD for this maintenance branch. \n\nHence I think the policy should be, only critical patches will be backported (as this involves creating maintenance branch) and we would need to version it with the new version number, as we can never name a tag and a branch with the same name).",
+      "parentUuid": "7964fdb7_64a262ca",
+      "range": {
+        "startLine": 42,
+        "startChar": 52,
+        "endLine": 43,
+        "endChar": 55
+      },
+      "revId": "013d17af51f06707f5134d96b6529ac6541de92d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
