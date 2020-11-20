@@ -279,6 +279,7 @@ extern fih_int _fih_cfi_ctr;
 fih_int fih_cfi_get_and_increment(void);
 void fih_cfi_validate(fih_int saved);
 void fih_cfi_decrement(void);
+void fih_cfi_increment(unsigned int x);
 
 /* Label for interacting with FIH testing tool. Can be parsed from the elf file
  * after compilation. Does not require debug symbols.
@@ -363,10 +364,33 @@ void fih_cfi_decrement(void);
 
 #define FIH_CFI_PRERET \
         fih_cfi_decrement()
+
+/* The following macros are intended to adjust the CFI counters manually,
+ * to make it possible to increment and decrement it within a function scope.
+ * The goal is to protect against skipping longer section within a function
+ * scope. A function might make several important config steps from a system
+ * security point of view and skipping neither of these steps is not allowed
+ * to be unnoticed.
+ *
+ * Usage:
+ *   - At the beginning of a function increment the global CFI counter with a
+ *     certain amount of number: FIH_CFI_INCREMENT(2). This call increments the
+ *     CFI counter by two.
+ *   - Within the function use the FIH_CFI_DECREMENT macro when an important
+ *     step is executed. This call decreases the CFI counter by one.
+ *   - Make sure that the same amount of FIH_CFI_DECREMENT call is executed in
+ *     the function, regardless of the execution flow, with which the counter
+ *     was increased at the beginning of the function. Consider the failure
+ *     branches as well. Otherwise the cfi_validate fails.
+ */
+#define FIH_CFI_INCREMENT(x) fih_cfi_increment(x)
+#define FIH_CFI_DECREMENT    fih_cfi_decrement()
 #else
 #define FIH_CFI_PRECALL_BLOCK
 #define FIH_CFI_POSTCALL_BLOCK
 #define FIH_CFI_PRERET
+#define FIH_CFI_INCREMENT
+#define FIH_CFI_DECREMENT
 #endif  /* FIH_ENABLE_CFI */
 
 #ifdef __cplusplus
