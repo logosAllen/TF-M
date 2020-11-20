@@ -110,6 +110,30 @@
       "revId": "013d17af51f06707f5134d96b6529ac6541de92d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a0938b7_026a47db",
+        "filename": "docs/contributing/release_process.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-11-20T10:31:10Z",
+      "side": 1,
+      "message": "to elaborate, assume this scenario:\n\nv1.1.0 (tag) ------  v1.2.0 (tag)\n\nIf we wanted to back port a fix\n\nv1.1.0 (tag) -------- v1.2 (tag)\n   \\--v1.1.0 (branch with backported fixes)\n\nThis is ambiguous in git as we have name collision for branch and tag.\nSo every time we backport a fix we have to tag it with new version number.\n\nv1.1.0 (tag) -------- v1.2 (tag)\n   \\--v1.1.1 (branch with backported fixes)\n\nHence the rationale for the policy.",
+      "parentUuid": "b7d2a4a4_7891d31f",
+      "range": {
+        "startLine": 42,
+        "startChar": 52,
+        "endLine": 43,
+        "endChar": 55
+      },
+      "revId": "013d17af51f06707f5134d96b6529ac6541de92d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
