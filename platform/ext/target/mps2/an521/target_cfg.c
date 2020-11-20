@@ -410,6 +410,7 @@ fih_int mpc_init_cfg(void)
 {
     int32_t ret = ARM_DRIVER_OK;
     fih_int fih_rc = FIH_FAILURE;
+    FIH_CFI_INCREMENT(3);
 
     ret = Driver_SRAM1_MPC.Initialize();
     if (ret != ARM_DRIVER_OK) {
@@ -450,18 +451,26 @@ fih_int mpc_init_cfg(void)
         goto Done;
     }
 
+    FIH_CFI_DECREMENT;
+
     /* Lock down the MPC configuration */
     ret = Driver_SRAM1_MPC.LockDown();
     if (ret != ARM_DRIVER_OK) {
         fih_rc = fih_int_encode(ret);
+        FIH_CFI_DECREMENT;
         goto Done;
     }
+
+    FIH_CFI_DECREMENT;
 
     ret = Driver_SRAM2_MPC.LockDown();
     if (ret != ARM_DRIVER_OK) {
         fih_rc = fih_int_encode(ret);
+        FIH_CFI_DECREMENT;
         goto Done;
     }
+
+    FIH_CFI_DECREMENT;
 
     /* Add barriers to assure the MPC configuration is done before continue
      * the execution.
