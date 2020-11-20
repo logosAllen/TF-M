@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a229830_461556b6",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-11-20T02:09:37Z",
+      "side": 1,
+      "message": "Not sure if this is the best place to configure SPM and partition log level.\nThe configuration is set to platform_s, instead of directly to SPM/SPs. Thus it relies platform_s to pass those configurations to SPM/SP libraries. It does work as those flags are PUBLIC.\nI\u0027m just wondering if those configurations can be put somewhere more close to SPM/SP libraries.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 58
+      },
+      "revId": "07f14ecb9d2b4f0c93a00057df83960a60c36cb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
