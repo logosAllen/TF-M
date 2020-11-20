@@ -241,12 +241,44 @@ __Vectors_Size  EQU     __Vectors_End - __Vectors
 __ramVectors
                 DS8     __Vectors_Size
 
+; The CPU VTOR register
+CY_CPU_VTOR_ADDR    EQU 0xE000ED08
+
 ; Reset Handler
                 SECTION  .text:CODE:REORDER:NOROOT(2)
                 EXTERN   Cy_SystemInitFpuEnable
                 PUBWEAK  Reset_Handler
 
 Reset_Handler
+                ; Disable global interrupts
+                CPSID   I
+
+#ifdef RAM_VECTORS_SUPPORT
+                ; Copy vectors from ROM to RAM
+                LDR     r1, =__vector_table
+                LDR     r0, =__ramVectors
+                LDR     r2, =__Vectors_Size
+intvec_copy
+                LDR     r3, [r1]
+                STR     r3, [r0]
+                ADDS    r0, r0, #4
+                ADDS    r1, r1, #4
+                SUBS    r2, r2, #4
+                CMP     r2, #0
+                BNE     intvec_copy
+
+                ; Update Vector Table Offset Register
+                LDR     r0, =__ramVectors       ; RAM vector
+#else
+                LDR     r0, =__vector_table     ; ROM vector
+#endif
+                LDR     r1, =CY_CPU_VTOR_ADDR
+                STR     r0, [r1]
+                dsb
+
+                ; Enable global interrupts
+                CPSIE   I
+
                 LDR     R0, =Cy_SystemInitFpuEnable
                 BLX     R0
                 LDR     R0, =SystemInit
