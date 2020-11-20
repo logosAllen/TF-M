@@ -62,6 +62,30 @@
       "revId": "013d17af51f06707f5134d96b6529ac6541de92d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7964fdb7_64a262ca",
+        "filename": "docs/contributing/release_process.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-11-20T10:08:26Z",
+      "side": 1,
+      "message": "That is intentionally left open, since the discussion is still ongoing on the mailing list. I am not trying to determine the project\u0027s versioning scheme just implement what has been discussed up to the time of the release.  That can also be updated in the future when we agree weather that behavior is acceptable.\n\nThe message I was trying to convey is that there is no limit to what patches can be backported, they can be trivial or critical safety patches, but only the critical ones warrant a version bump. \n\nWould you like me to re-word it as such?",
+      "parentUuid": "4d817efe_5370f4d5",
+      "range": {
+        "startLine": 42,
+        "startChar": 52,
+        "endLine": 43,
+        "endChar": 55
+      },
+      "revId": "013d17af51f06707f5134d96b6529ac6541de92d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
