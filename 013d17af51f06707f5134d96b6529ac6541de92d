@@ -134,6 +134,30 @@
       "revId": "013d17af51f06707f5134d96b6529ac6541de92d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d99fa94_ee57b485",
+        "filename": "docs/contributing/release_process.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-11-20T10:52:13Z",
+      "side": 1,
+      "message": "That makes sense. I will reword it to state that only critical patches will be backported under the new scheme.",
+      "parentUuid": "4a0938b7_026a47db",
+      "range": {
+        "startLine": 42,
+        "startChar": 52,
+        "endLine": 43,
+        "endChar": 55
+      },
+      "revId": "013d17af51f06707f5134d96b6529ac6541de92d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
