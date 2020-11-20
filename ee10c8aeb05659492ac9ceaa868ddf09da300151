@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "342edd1f_6685a6a3",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 15
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-11-20T15:24:50Z",
+      "side": 1,
+      "message": "This flag is more about to forward the PSA RoT messages, and actually it is not mandatory to have SE on the other side. So I think this name shall be independent from SE.\nAnd having SE in the cmake cache message seems fine for me as current TF-M implementation only supports SE as the destination.",
+      "parentUuid": "ebf21de6_7700fb7b",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 20
+      },
+      "revId": "ee10c8aeb05659492ac9ceaa868ddf09da300151",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "61f73b5f_9cfe77b8",
         "filename": "platform/ext/target/musca_b1/config.cmake",
         "patchSetId": 15
@@ -36,6 +60,30 @@
       "writtenOn": "2020-11-17T09:32:09Z",
       "side": 1,
       "message": "The ordering of including config files are adjusted. `FORCE` is unnecessary now.",
+      "range": {
+        "startLine": 8,
+        "startChar": 139,
+        "endLine": 8,
+        "endChar": 144
+      },
+      "revId": "ee10c8aeb05659492ac9ceaa868ddf09da300151",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10b8c19c_a7e7438c",
+        "filename": "platform/ext/target/musca_b1/config.cmake",
+        "patchSetId": 15
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-11-20T15:24:50Z",
+      "side": 1,
+      "message": "Done with the rebasing",
+      "parentUuid": "61f73b5f_9cfe77b8",
       "range": {
         "startLine": 8,
         "startChar": 139,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "50c18bc7_aa377e17",
+        "filename": "platform/ext/target/musca_b1/config.cmake",
+        "patchSetId": 15
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-11-20T15:24:50Z",
+      "side": 1,
+      "message": "Basically I agree, but it is not so straightforward for me how it could be done in the best way. I would propose to do this in a next phase.",
+      "parentUuid": "0fef5223_6ee5f66c",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 24
+      },
+      "revId": "ee10c8aeb05659492ac9ceaa868ddf09da300151",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3de4e5b9_22b943e9",
         "filename": "platform/ext/target/musca_b1/config.cmake",
         "patchSetId": 15
@@ -88,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "d7835749_bd610c7b",
+        "filename": "platform/ext/target/musca_b1/config.cmake",
+        "patchSetId": 15
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-11-20T15:24:50Z",
+      "side": 1,
+      "message": "If FORWARD_PSA_MSG is set only a subset of the configurations are valid. As mention for other comments, I would propose to merge in this form and refactor later.",
+      "parentUuid": "3de4e5b9_22b943e9",
+      "revId": "ee10c8aeb05659492ac9ceaa868ddf09da300151",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3dbe66d9_4505ee5a",
         "filename": "platform/ext/target/musca_b1/partition/flash_layout.h",
         "patchSetId": 15
@@ -99,6 +189,30 @@
       "writtenOn": "2020-11-16T15:53:15Z",
       "side": 1,
       "message": "Not sure why this info should be present for the proxy partition.",
+      "range": {
+        "startLine": 296,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 6
+      },
+      "revId": "ee10c8aeb05659492ac9ceaa868ddf09da300151",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51714f58_578caedf",
+        "filename": "platform/ext/target/musca_b1/partition/flash_layout.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-11-20T15:24:50Z",
+      "side": 1,
+      "message": "Deleted with the rebase.",
+      "parentUuid": "3dbe66d9_4505ee5a",
       "range": {
         "startLine": 296,
         "startChar": 0,
