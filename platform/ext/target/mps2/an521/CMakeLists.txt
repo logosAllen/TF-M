@@ -95,6 +95,7 @@ target_sources(platform_s
         native_drivers/ppc_sse200_drv.c
         spm_hal.c
         tfm_hal_isolation.c
+        tfm_hal_interrupt.c
         target_cfg.c
         native_drivers/ppc_sse200_drv.c
         native_drivers/arm_uart_drv.c
