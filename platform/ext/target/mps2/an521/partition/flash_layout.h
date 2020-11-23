@@ -29,7 +29,8 @@
  * 0x0030_0000 Protected Storage Area (20 KB)
  * 0x0030_5000 Internal Trusted Storage Area (16 KB)
  * 0x0030_9000 NV counters area (4 KB)
- * 0x0030_A000 Unused (984 KB)
+ * 0x0030_A000 Reboot-Persistent Data (256 bytes)
+ * 0x0030_A100 Unused
  *
  * Flash layout on MPS2 AN521 with BL2 (single image boot):
  *
@@ -44,7 +45,8 @@
  * 0x0038_0000 Protected Storage Area (20 KB)
  * 0x0038_5000 Internal Trusted Storage Area (16 KB)
  * 0x0038_9000 NV counters area (4 KB)
- * 0x0038_A000 Unused (472 KB)
+ * 0x0038_A000 Reboot-Persistent Data (256 bytes)
+ * 0x0038_A100 Unused
  *
  * Flash layout on MPS2 AN521, if BL2 not defined:
  *
@@ -153,6 +155,10 @@
 #define FLASH_NV_COUNTERS_AREA_OFFSET   (FLASH_ITS_AREA_OFFSET + \
                                          FLASH_ITS_AREA_SIZE)
 #define FLASH_NV_COUNTERS_AREA_SIZE     (FLASH_AREA_IMAGE_SECTOR_SIZE)
+
+#define REBOOT_PERSISTENT_AREA_OFFSET   (FLASH_NV_COUNTERS_AREA_OFFSET + \
+                                         FLASH_NV_COUNTERS_AREA_SIZE)
+#define REBOOT_PERSISTENT_AREA_SIZE     (0x100)
 
 /* Offset and size definition in flash area used by assemble.py */
 #define SECURE_IMAGE_OFFSET             (0x0)

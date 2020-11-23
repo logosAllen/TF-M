@@ -74,3 +74,9 @@ tfm_invalid_config(TFM_PARTITION_FIRMWARE_UPDATE AND NOT MCUBOOT_DATA_SHARING)
 
 get_property(TFM_FIH_PROFILE_LIST CACHE TFM_FIH_PROFILE PROPERTY STRINGS)
 tfm_invalid_config(NOT TFM_FIH_PROFILE IN_LIST TFM_FIH_PROFILE_LIST)
+
+######################### Tests ################################################
+
+tfm_invalid_config(TFM_BL2_TEST AND NOT BL2)
+tfm_invalid_config(TFM_BL2_TEST AND NOT (TFM_PLATFORM STREQUAL "mps2/an521"))
+tfm_invalid_config(TFM_BL2_TEST AND NOT (MCUBOOT_UPGRADE_STRATEGY STREQUAL DIRECT_XIP))

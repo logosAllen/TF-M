@@ -157,6 +157,17 @@ SECTIONS
     Image$$TFM_PSA_ROT_LINKER$$Base = ADDR(.TFM_PSA_ROT_LINKER);
     Image$$TFM_PSA_ROT_LINKER$$Limit = ADDR(.TFM_PSA_ROT_LINKER) + SIZEOF(.TFM_PSA_ROT_LINKER);
 
+#ifdef TFM_BL2_TEST
+    .TFM_BL2_TEST_IMAGE : ALIGN(32)
+    {
+        *:stub_image.o(.text*)
+        *:stub_image.o(.rodata*)
+        . = ALIGN(32);
+    } > FLASH
+    Image$$TFM_BL2_TEST_IMAGE$$RO$$Base  = ADDR(.TFM_BL2_TEST_IMAGE);
+    Image$$TFM_BL2_TEST_IMAGE$$RO$$Limit = ADDR(.TFM_BL2_TEST_IMAGE) + SIZEOF(.TFM_BL2_TEST_IMAGE);
+#endif /* TFM_BL2_TEST */
+
     /**** PSA RoT RO part (CODE + RODATA) end here */
     Image$$TFM_PSA_CODE_END$$Base = .;
 
