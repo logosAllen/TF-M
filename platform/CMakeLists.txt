@@ -67,8 +67,6 @@ target_link_libraries(platform_s
 )
 
 target_compile_definitions(platform_s
-    PUBLIC
-        TFM_SPM_LOG_LEVEL=${TFM_SPM_LOG_LEVEL}
     PRIVATE
         $<$<BOOL:${SYMMETRIC_INITIAL_ATTESTATION}>:SYMMETRIC_INITIAL_ATTESTATION>
 )

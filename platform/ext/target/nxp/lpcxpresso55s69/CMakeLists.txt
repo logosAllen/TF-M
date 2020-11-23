@@ -127,6 +127,11 @@ target_compile_options(platform_s
         ${COMPILER_CMSE_FLAG}
 )
 
+target_link_libraries(platform_s
+    PRIVATE
+        tfm_spm
+)
+
 # GNU ld has some strange behaviour to do with weak functions, and does not deal
 # well with strong functions in static libraries overriding weak functions in
 # object files. For this reason, the file hardware_init is linked directly to
