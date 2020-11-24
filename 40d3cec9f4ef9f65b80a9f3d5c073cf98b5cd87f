@@ -46,6 +46,30 @@
       "revId": "40d3cec9f4ef9f65b80a9f3d5c073cf98b5cd87f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f086ef2_ff132e69",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-11-24T09:53:15Z",
+      "side": 1,
+      "message": "If this is related to the tests, would this be better defined somewhere inside tf-m-tests? Not sure from the name if it\u0027s that or a feature of the isolation code, in which case this is fine",
+      "parentUuid": "d7aeeb21_29074a44",
+      "range": {
+        "startLine": 50,
+        "startChar": 54,
+        "endLine": 50,
+        "endChar": 92
+      },
+      "revId": "40d3cec9f4ef9f65b80a9f3d5c073cf98b5cd87f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
