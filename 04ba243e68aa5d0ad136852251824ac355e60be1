@@ -22,6 +22,29 @@
       "revId": "04ba243e68aa5d0ad136852251824ac355e60be1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d84f5a9d_7263a934",
+        "filename": "secure_fw/partitions/lib/sprt/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2020-11-24T09:35:23Z",
+      "side": 1,
+      "message": "This isn\u0027t very user-friendly -- someone adding a new partition would have to work out that they need to modify a completely separate CMakeLists to build their code. Can this somehow be kept contained to the partition\u0027s CMakeLists?",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 48
+      },
+      "revId": "04ba243e68aa5d0ad136852251824ac355e60be1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
