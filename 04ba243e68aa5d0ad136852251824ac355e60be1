@@ -45,6 +45,30 @@
       "revId": "04ba243e68aa5d0ad136852251824ac355e60be1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e923660_656b50a6",
+        "filename": "secure_fw/partitions/lib/sprt/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-11-24T09:39:10Z",
+      "side": 1,
+      "message": "I agree. It can be more reasonable to setup its own secure API in a SP CMake files.",
+      "parentUuid": "d84f5a9d_7263a934",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 48
+      },
+      "revId": "04ba243e68aa5d0ad136852251824ac355e60be1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
