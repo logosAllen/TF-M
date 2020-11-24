@@ -94,6 +94,30 @@
       "revId": "40d3cec9f4ef9f65b80a9f3d5c073cf98b5cd87f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8634be5_51a6a83f",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-11-24T11:22:44Z",
+      "side": 1,
+      "message": "I think the best things to do would be to add it to the definitions for the particular test suite _and_ and test services it requires. I don\u0027t think it\u0027s needed to add it to test_config.cmake, as we can use this expression to map directly from the isolation level to whether it needs to be on or off.",
+      "parentUuid": "3126f1a8_2fedbf3c",
+      "range": {
+        "startLine": 50,
+        "startChar": 54,
+        "endLine": 50,
+        "endChar": 92
+      },
+      "revId": "40d3cec9f4ef9f65b80a9f3d5c073cf98b5cd87f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
