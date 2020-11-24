@@ -26,9 +26,8 @@ install(TARGETS psa_api_ns
 
 # export veneer lib
 if (NOT TFM_MULTI_CORE_TOPOLOGY)
-    install(TARGETS tfm_s_veneers
-            ARCHIVE
-            DESTINATION ${CMAKE_BINARY_DIR}/install/export/tfm/lib)
+    install(FILES       ${CMAKE_BINARY_DIR}/secure_fw/s_veneers.o
+            DESTINATION ${EXPORT_LIB_DIR})
 endif()
 
 ####################### export headers #########################################
