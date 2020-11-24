@@ -70,6 +70,30 @@
       "revId": "40d3cec9f4ef9f65b80a9f3d5c073cf98b5cd87f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3126f1a8_2fedbf3c",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-11-24T10:07:59Z",
+      "side": 1,
+      "message": "It\u0027s for test code only.\nI guess something similiar to psa_interface in the tests is needed, and test_config.cmake as well.",
+      "parentUuid": "8f086ef2_ff132e69",
+      "range": {
+        "startLine": 50,
+        "startChar": 54,
+        "endLine": 50,
+        "endChar": 92
+      },
+      "revId": "40d3cec9f4ef9f65b80a9f3d5c073cf98b5cd87f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
