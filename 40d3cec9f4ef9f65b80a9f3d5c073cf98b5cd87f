@@ -22,6 +22,30 @@
       "revId": "40d3cec9f4ef9f65b80a9f3d5c073cf98b5cd87f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7aeeb21_29074a44",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-11-24T09:50:52Z",
+      "side": 1,
+      "message": "Yes, only define TFM_IPC_ISOLATION_2_TEST_READ_ONLY_MEM to enable this test before.",
+      "parentUuid": "5e09ce48_846e7dd1",
+      "range": {
+        "startLine": 50,
+        "startChar": 54,
+        "endLine": 50,
+        "endChar": 92
+      },
+      "revId": "40d3cec9f4ef9f65b80a9f3d5c073cf98b5cd87f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
