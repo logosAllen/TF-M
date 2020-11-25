@@ -55,6 +55,7 @@ target_compile_definitions(psa_interface
         $<$<OR:$<VERSION_GREATER:${TFM_ISOLATION_LEVEL},1>,$<STREQUAL:"${TEST_PSA_API}","IPC">>:CONFIG_TFM_ENABLE_MEMORY_PROTECT>
         $<$<BOOL:${TFM_MULTI_CORE_TOPOLOGY}>:TFM_MULTI_CORE_TOPOLOGY>
         $<$<BOOL:${TFM_MULTI_CORE_MULTI_CLIENT_CALL}>:TFM_MULTI_CORE_MULTI_CLIENT_CALL>
+        $<$<BOOL:${TFM_MULTI_CORE_NS_OS}>:TFM_MULTI_CORE_NS_OS>
 )
 
 ###################### PSA api (S lib) #########################################
@@ -96,7 +97,7 @@ if (${TFM_PSA_API})
             src/multi_core/tfm_ns_mailbox.c
             src/multi_core/tfm_multi_core_ns_api.c
             src/multi_core/tfm_multi_core_psa_ns_api.c
-            src/multi_core/tfm_ns_mailbox_rtos_api.c
+            $<$<BOOL:${TFM_MULTI_CORE_NS_OS}>:src/multi_core/tfm_ns_mailbox_rtos_api.c>
         )
     else()
         target_sources(psa_api_ns PRIVATE
