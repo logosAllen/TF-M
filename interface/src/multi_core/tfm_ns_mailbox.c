@@ -80,7 +80,7 @@ static inline void clear_queue_slot_woken(uint8_t idx)
     }
 }
 
-#ifdef TFM_MULTI_CORE_MULTI_CLIENT_CALL
+#ifdef TFM_MULTI_CORE_NS_OS
 /*
  * When NSPE mailbox only covers a single non-secure core, spinlock only
  * requires to disable IRQ.
@@ -98,15 +98,15 @@ static inline void ns_mailbox_spin_unlock(void)
 {
     __enable_irq();
 }
-#else /* TFM_MULTI_CORE_MULTI_CLIENT_CALL */
+#else /* TFM_MULTI_CORE_NS_OS */
 /*
- * Local spinlock is implemented as a dummy one when multiple PSA client call
- * feature is disabled, since interrupt is not enabled.
+ * Local spinlock is implemented as a dummy one when integrating with NS bare
+ * metal environment since interrupt is not enabled.
  */
 #define ns_mailbox_spin_lock()   do {} while (0)
 
 #define ns_mailbox_spin_unlock() do {} while (0)
-#endif /* TFM_MULTI_CORE_MULTI_CLIENT_CALL */
+#endif /* TFM_MULTI_CORE_NS_OS */
 
 static uint8_t acquire_empty_slot(struct ns_mailbox_queue_t *queue)
 {
@@ -306,7 +306,7 @@ int32_t tfm_ns_mailbox_client_call(uint32_t call_type,
     return ret;
 }
 
-#ifdef TFM_MULTI_CORE_MULTI_CLIENT_CALL
+#ifdef TFM_MULTI_CORE_NS_OS
 int32_t tfm_ns_mailbox_wake_reply_owner_isr(void)
 {
     uint8_t idx;
@@ -409,7 +409,7 @@ static int32_t mailbox_wait_reply(uint8_t idx)
          * An alternative is to let NS thread allocate its own is_woken flag.
          * But a spinlock-like mechanism is still required.
          */
-#ifdef TFM_MULTI_CORE_MULTI_CLIENT_CALL
+#ifdef TFM_MULTI_CORE_NS_OS
         ns_mailbox_spin_lock();
         if (is_queue_slot_woken(idx)) {
             clear_queue_slot_woken(idx);
