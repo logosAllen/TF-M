@@ -8,14 +8,6 @@
 #define _TFM_MAILBOX_CONFIG_
 
 /*
- * Parsed from build configuration
- *
- * \note Don't modify this definition in this file. Change the build flag and
- *       re-build TF-M SPE side to update the definition.
- */
-#cmakedefine TFM_MULTI_CORE_MULTI_CLIENT_CALL
-
-/*
  * Get number of mailbox queue slots from build configuration
  *
  * \note Don't modify this value in this file. Change the build configuration
@@ -25,10 +17,6 @@
 
 #ifndef NUM_MAILBOX_QUEUE_SLOT
 #define NUM_MAILBOX_QUEUE_SLOT              1
-#endif
-
-#if !defined(TFM_MULTI_CORE_MULTI_CLIENT_CALL) && (NUM_MAILBOX_QUEUE_SLOT > 1)
-#error "Error: Invalid NUM_MAILBOX_QUEUE_SLOT. It should be set to 1 when TFM_MULTI_CORE_MULTI_CLIENT_CALL is OFF"
 #endif
 
 #if (NUM_MAILBOX_QUEUE_SLOT < 1)

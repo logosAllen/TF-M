@@ -16,6 +16,13 @@ if (TFM_MULTI_CORE_TOPOLOGY)
     # The platform target is created in this directory/file so that it has the
     # same settings as the main ns target.
     add_library(platform_ns STATIC)
+
+    if (NS)
+        # Enable TFM_MULTI_CORE_NS_OS when building with tf-m-tests NS App.
+        # This flag should be configured in NS App side. Configure it hear
+        # since it is difficult to pass the value from NS app now.
+        set(TFM_MULTI_CORE_NS_OS ON)
+    endif()
 endif()
 
 ###################### PSA interface (header only) #############################
@@ -54,6 +61,7 @@ target_compile_definitions(psa_interface
         $<$<BOOL:${TFM_ISOLATION_LEVEL}>:TFM_LVL=${TFM_ISOLATION_LEVEL}>
         $<$<OR:$<VERSION_GREATER:${TFM_ISOLATION_LEVEL},1>,$<STREQUAL:"${TEST_PSA_API}","IPC">>:CONFIG_TFM_ENABLE_MEMORY_PROTECT>
         $<$<BOOL:${TFM_MULTI_CORE_TOPOLOGY}>:TFM_MULTI_CORE_TOPOLOGY>
+        $<$<BOOL:${TFM_MULTI_CORE_NS_OS}>:TFM_MULTI_CORE_NS_OS>
 )
 
 ###################### PSA api (S lib) #########################################
@@ -95,7 +103,7 @@ if (${TFM_PSA_API})
             src/multi_core/tfm_ns_mailbox.c
             src/multi_core/tfm_multi_core_ns_api.c
             src/multi_core/tfm_multi_core_psa_ns_api.c
-            src/multi_core/tfm_ns_mailbox_rtos_api.c
+            $<$<BOOL:${TFM_MULTI_CORE_NS_OS}>:src/multi_core/tfm_ns_mailbox_rtos_api.c>
         )
     else()
         target_sources(psa_api_ns PRIVATE
