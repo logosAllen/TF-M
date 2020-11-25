@@ -127,6 +127,7 @@ void tfm_ns_mailbox_hal_enter_critical_isr(void);
  */
 void tfm_ns_mailbox_hal_exit_critical_isr(void);
 
+#ifdef TFM_MULTI_CORE_NS_OS
 /**
  * \brief Initialize the multi-core lock for synchronizing PSA client call(s)
  *        The actual implementation depends on the non-secure use scenario.
@@ -154,7 +155,6 @@ int32_t tfm_ns_mailbox_os_lock_acquire(void);
  */
 int32_t tfm_ns_mailbox_os_lock_release(void);
 
-#ifdef TFM_MULTI_CORE_MULTI_CLIENT_CALL
 /**
  * \brief Get the handle of the current non-secure task executing mailbox
  *        functionalities
@@ -191,16 +191,31 @@ void tfm_ns_mailbox_os_wait_reply(void);
  * \param[in] task_handle       The handle to the task to be woken up.
  */
 void tfm_ns_mailbox_os_wake_task_isr(const void *task_handle);
-#else /* TFM_MULTI_CORE_MULTI_CLIENT_CALL */
+#else /* TFM_MULTI_CORE_NS_OS */
 #define tfm_ns_mailbox_os_wait_reply()         do {} while (0)
+
+#define tfm_ns_mailbox_os_wake_task_isr(task)  do {} while (0)
+
+static inline int32_t tfm_ns_mailbox_os_lock_init(void)
+{
+    return MAILBOX_SUCCESS;
+}
+
+static inline int32_t tfm_ns_mailbox_os_lock_acquire(void)
+{
+    return MAILBOX_SUCCESS;
+}
+
+static inline int32_t tfm_ns_mailbox_os_lock_release(void)
+{
+    return MAILBOX_SUCCESS;
+}
 
 static inline const void *tfm_ns_mailbox_os_get_task_handle(void)
 {
     return NULL;
 }
-
-#define tfm_ns_mailbox_os_wake_task_isr(task)  do {} while (0)
-#endif /* TFM_MULTI_CORE_MULTI_CLIENT_CALL */
+#endif /* TFM_MULTI_CORE_NS_OS */
 
 #ifdef TFM_MULTI_CORE_TEST
 /**
