@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fe039284_dd0b4533",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-11-26T05:52:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "34ab46c2_c60597aa",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "cf4f5bc865a253938353c3bca4aac488843d04ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e7b3e7d_90cb8187",
         "filename": "secure_fw/partitions/lib/sprt/include/tfm_sp_log.h",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "cf4f5bc865a253938353c3bca4aac488843d04ed",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dafb4258_0709f886",
+        "filename": "secure_fw/partitions/lib/sprt/include/tfm_sp_log.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-11-26T05:52:44Z",
+      "side": 1,
+      "message": "Related with the last patch.",
+      "parentUuid": "8e7b3e7d_90cb8187",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "cf4f5bc865a253938353c3bca4aac488843d04ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
