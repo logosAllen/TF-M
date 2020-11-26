@@ -40,6 +40,7 @@ if (TFM_MULTI_CORE_TOPOLOGY)
     target_include_directories(psa_interface
         INTERFACE
             ${CMAKE_CURRENT_SOURCE_DIR}/include/multi_core
+            ${CMAKE_SOURCE_DIR}/platform/ext/cmsis
     )
 endif()
 
@@ -62,6 +63,7 @@ target_compile_definitions(psa_interface
         $<$<OR:$<VERSION_GREATER:${TFM_ISOLATION_LEVEL},1>,$<STREQUAL:"${TEST_PSA_API}","IPC">>:CONFIG_TFM_ENABLE_MEMORY_PROTECT>
         $<$<BOOL:${TFM_MULTI_CORE_TOPOLOGY}>:TFM_MULTI_CORE_TOPOLOGY>
         $<$<BOOL:${TFM_MULTI_CORE_NS_OS}>:TFM_MULTI_CORE_NS_OS>
+        $<$<BOOL:${TFM_MULTI_CORE_NS_OS_MAILBOX_THREAD}>:TFM_MULTI_CORE_NS_OS_MAILBOX_THREAD>
 )
 
 ###################### PSA api (S lib) #########################################
@@ -94,16 +96,22 @@ if (${TFM_PSA_API})
     )
 
     if (TFM_MULTI_CORE_TOPOLOGY)
+        if (TEST_NS)
+            set(TFM_MULTI_CORE_TEST ON)
+        endif()
+
         configure_file(include/multi_core/tfm_mailbox_config.h.in
                        ${CMAKE_CURRENT_SOURCE_DIR}/include/multi_core/tfm_mailbox_config.h
                        NEWLINE_STYLE UNIX
         )
 
         target_sources(psa_api_ns PRIVATE
-            src/multi_core/tfm_ns_mailbox.c
             src/multi_core/tfm_multi_core_ns_api.c
             src/multi_core/tfm_multi_core_psa_ns_api.c
             $<$<BOOL:${TFM_MULTI_CORE_NS_OS}>:src/multi_core/tfm_ns_mailbox_rtos_api.c>
+            $<$<NOT:$<BOOL:${TFM_MULTI_CORE_NS_OS_MAILBOX_THREAD}>>:src/multi_core/tfm_ns_mailbox.c>
+            $<$<BOOL:${TFM_MULTI_CORE_NS_OS_MAILBOX_THREAD}>:src/multi_core/tfm_ns_mailbox_thread.c>
+            $<$<BOOL:${TFM_MULTI_CORE_TEST}>:src/multi_core/tfm_ns_mailbox_test.c>
         )
     else()
         target_sources(psa_api_ns PRIVATE
