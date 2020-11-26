@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aabdcfc5_8a8b6f21",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-11-26T20:27:31Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 15,
+        "startChar": 32,
+        "endLine": 15,
+        "endChar": 46
+      },
+      "revId": "986a9fdd12ce901398235c63a3680c2b6aa1fa7f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85e98287_29beb891",
+        "filename": "interface/src/tfm_ns_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-11-26T20:27:31Z",
+      "side": 1,
+      "message": "Curious why \"const\" is removed when there aren\u0027t any other changes to this function.",
+      "range": {
+        "startLine": 105,
+        "startChar": 34,
+        "endLine": 105,
+        "endChar": 66
+      },
+      "revId": "986a9fdd12ce901398235c63a3680c2b6aa1fa7f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd324129_103d63b0",
+        "filename": "interface/src/tfm_ns_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-11-26T20:27:31Z",
+      "side": 1,
+      "message": "Missing unlock call?",
+      "range": {
+        "startLine": 308,
+        "startChar": 8,
+        "endLine": 308,
+        "endChar": 18
+      },
+      "revId": "986a9fdd12ce901398235c63a3680c2b6aa1fa7f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d639e0ba_877d2a58",
+        "filename": "interface/src/tfm_ns_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-11-26T20:27:31Z",
+      "side": 1,
+      "message": "Rather than casting away the cost here, perhaps \"const\" should be removed from the definition of the owner element?",
+      "range": {
+        "startLine": 369,
+        "startChar": 18,
+        "endLine": 369,
+        "endChar": 26
+      },
+      "revId": "986a9fdd12ce901398235c63a3680c2b6aa1fa7f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
