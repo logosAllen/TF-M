@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "633645e1_3a711f73",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-11-26T20:46:43Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 17,
+        "startChar": 28,
+        "endLine": 17,
+        "endChar": 38
+      },
+      "revId": "606bc09b8ee47b5ba7e53f6d25876e3941f28e1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0ed3a90_f4f50136",
+        "filename": "interface/include/tfm_ns_mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-11-26T20:46:43Z",
+      "side": 1,
+      "message": "there is no longer a \"specified mailbox message\"",
+      "range": {
+        "startLine": 178,
+        "startChar": 23,
+        "endLine": 178,
+        "endChar": 52
+      },
+      "revId": "606bc09b8ee47b5ba7e53f6d25876e3941f28e1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "482bdb24_083934a8",
+        "filename": "interface/src/tfm_ns_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-11-26T20:46:43Z",
+      "side": 1,
+      "message": "This is impossible, by the looks of it. Elsewhere, you\u0027ve removed parameter checks from static functions...",
+      "range": {
+        "startLine": 373,
+        "startChar": 4,
+        "endLine": 373,
+        "endChar": 40
+      },
+      "revId": "606bc09b8ee47b5ba7e53f6d25876e3941f28e1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c6f70d9_06841dca",
+        "filename": "interface/src/tfm_ns_mailbox_rtos_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-11-26T20:46:43Z",
+      "side": 1,
+      "message": "Not sure what this comment means.\nIf there are specific requirements for particular RTOSes, shouldn\u0027t we get that from the OS wrapper?",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 18,
+        "endChar": 15
+      },
+      "revId": "606bc09b8ee47b5ba7e53f6d25876e3941f28e1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
