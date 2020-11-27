@@ -109,6 +109,11 @@ target_compile_options(platform_s
         ${COMPILER_CMSE_FLAG}
 )
 
+target_link_libraries(platform_s
+    PRIVATE
+        tfm_fih
+)
+
 #========================= Platform Non-Secure ================================#
 
 target_sources(platform_ns
@@ -133,6 +138,11 @@ target_include_directories(platform_ns
         native_drivers/timer_cmsdk
 )
 
+target_link_libraries(platform_ns
+    PRIVATE
+        tfm_fih # To expand include path
+)
+
 #========================= Platform BL2 =======================================#
 
 if(BL2)
@@ -155,5 +165,10 @@ if(BL2)
             .
             ${PLATFORM_DIR}/..
             native_drivers
+    )
+
+    target_link_libraries(platform_bl2
+        PRIVATE
+            tfm_fih # To expand include path
     )
 endif()
