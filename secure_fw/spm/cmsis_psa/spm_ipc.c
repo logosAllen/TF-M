@@ -644,6 +644,7 @@ uint32_t tfm_spm_init(void)
     struct partition_t *partition;
     struct tfm_core_thread_t *pth, *p_ns_entry_thread = NULL;
     const struct tfm_spm_partition_platform_data_t **platform_data_p;
+    fih_int fih_rc = FIH_FAILURE;
 
     tfm_pool_init(conn_handle_pool,
                   POOL_BUFFER_SIZE(conn_handle_pool),
@@ -672,8 +673,9 @@ uint32_t tfm_spm_init(void)
         platform_data_p = partition->platform_data_list;
         if (platform_data_p != NULL) {
             while ((*platform_data_p) != NULL) {
-                if (tfm_spm_hal_configure_default_isolation(i,
-                            *platform_data_p) != TFM_PLAT_ERR_SUCCESS) {
+                FIH_CALL(tfm_spm_hal_configure_default_isolation, fih_rc,
+                         i, *platform_data_p);
+                if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
                     tfm_core_panic();
                 }
                 ++platform_data_p;
