@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "78b4ffa9_f48a52cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-11-27T05:36:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "633645e1_3a711f73",
+      "range": {
+        "startLine": 17,
+        "startChar": 28,
+        "endLine": 17,
+        "endChar": 38
+      },
+      "revId": "606bc09b8ee47b5ba7e53f6d25876e3941f28e1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0ed3a90_f4f50136",
         "filename": "interface/include/tfm_ns_mailbox.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "606bc09b8ee47b5ba7e53f6d25876e3941f28e1b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb354883_7a78b73f",
+        "filename": "interface/include/tfm_ns_mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-11-27T05:36:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f0ed3a90_f4f50136",
+      "range": {
+        "startLine": 178,
+        "startChar": 23,
+        "endLine": 178,
+        "endChar": 52
+      },
+      "revId": "606bc09b8ee47b5ba7e53f6d25876e3941f28e1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b34a2b74_ea4aa9be",
+        "filename": "interface/src/tfm_ns_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-11-27T05:36:06Z",
+      "side": 1,
+      "message": "Sometimes I set up a strict coding rule for myself. Sometimes I found it was too difficult to follow. :)",
+      "parentUuid": "482bdb24_083934a8",
+      "range": {
+        "startLine": 373,
+        "startChar": 4,
+        "endLine": 373,
+        "endChar": 40
+      },
+      "revId": "606bc09b8ee47b5ba7e53f6d25876e3941f28e1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4c6f70d9_06841dca",
         "filename": "interface/src/tfm_ns_mailbox_rtos_api.c",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2020-11-26T20:46:43Z",
       "side": 1,
       "message": "Not sure what this comment means.\nIf there are specific requirements for particular RTOSes, shouldn\u0027t we get that from the OS wrapper?",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 18,
+        "endChar": 15
+      },
+      "revId": "606bc09b8ee47b5ba7e53f6d25876e3941f28e1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e416d8e1_9b4a7801",
+        "filename": "interface/src/tfm_ns_mailbox_rtos_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-11-27T05:36:06Z",
+      "side": 1,
+      "message": "Yep. It can be a bit confusing here.\nThis flag is mailbox dedicated thread flag. It is RTOS specific.\n\nThis file is also supposed to be RTOS specific. I just implement it as reference one now. So this flag is either a general one here.\n\nI will make a more specific description here.",
+      "parentUuid": "4c6f70d9_06841dca",
       "range": {
         "startLine": 17,
         "startChar": 3,
