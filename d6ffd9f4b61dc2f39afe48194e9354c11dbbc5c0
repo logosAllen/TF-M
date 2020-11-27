@@ -22,6 +22,30 @@
       "revId": "d6ffd9f4b61dc2f39afe48194e9354c11dbbc5c0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee5d3b03_496e26db",
+        "filename": "interface/src/tfm_ns_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-11-27T05:43:10Z",
+      "side": 1,
+      "message": "It does be ugly.\nWhat about defining a static inline function to wrap the block?",
+      "parentUuid": "bc76c213_2b252ff4",
+      "range": {
+        "startLine": 412,
+        "startChar": 0,
+        "endLine": 428,
+        "endChar": 6
+      },
+      "revId": "d6ffd9f4b61dc2f39afe48194e9354c11dbbc5c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
