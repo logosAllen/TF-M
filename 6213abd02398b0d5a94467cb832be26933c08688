@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56f9faaa_338141f6",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-11-27T04:22:47Z",
+      "side": 1,
+      "message": "Why does platform_s require to link SPM?",
+      "range": {
+        "startLine": 132,
+        "startChar": 8,
+        "endLine": 132,
+        "endChar": 15
+      },
+      "revId": "6213abd02398b0d5a94467cb832be26933c08688",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
