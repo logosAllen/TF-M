@@ -15,6 +15,16 @@
 #endif
 #include "tfm_plat_defs.h"
 
+#ifdef TFM_FIH_PROFILE_ON
+#include "fault_injection_hardening.h"
+#endif
+
+#ifdef TFM_FIH_PROFILE_ON
+typedef fih_int tfm_plat_err_or_fih_int;
+#else
+typedef enum tfm_plat_err_t tfm_plat_err_or_fih_int;
+#endif
+
 /**
  * \brief Holds peripheral specific data fields required to manage the
  *        peripherals isolation
@@ -65,7 +75,21 @@ struct tfm_spm_partition_memory_data_t
  *
  * \return Returns values as specified by the \ref tfm_plat_err_t
  */
-enum tfm_plat_err_t tfm_spm_hal_init_isolation_hw(void);
+tfm_plat_err_or_fih_int tfm_spm_hal_init_isolation_hw(void);
+
+#ifdef TFM_FIH_PROFILE_ON
+/**
+ * \brief This function verifies the settings of HW used for memory isolation,
+ *        to make sure that important settings was not skipped due to fault
+ *        injection attacks.
+ *
+ * This function is called during TF-M core late startup, before passing
+ * execution to non-secure code.
+ *
+ * \return Returns values as specified by the \ref fih_int.
+ */
+fih_int tfm_spm_hal_verify_isolation_hw(void);
+#endif /* TFM_FIH_PROFILE_ON */
 
 #ifdef CONFIG_TFM_ENABLE_MEMORY_PROTECT
 /**
@@ -75,7 +99,7 @@ enum tfm_plat_err_t tfm_spm_hal_init_isolation_hw(void);
  *
  * \return Returns values as specified by the \ref tfm_plat_err_t
  */
-enum tfm_plat_err_t tfm_spm_hal_setup_isolation_hw(void);
+tfm_plat_err_or_fih_int tfm_spm_hal_setup_isolation_hw(void);
 #endif /* CONFIG_TFM_ENABLE_MEMORY_PROTECT */
 
 /**
@@ -92,7 +116,7 @@ enum tfm_plat_err_t tfm_spm_hal_setup_isolation_hw(void);
  *
  * \return Returns values as specified by the \ref tfm_plat_err_t
  */
-enum tfm_plat_err_t tfm_spm_hal_configure_default_isolation(
+tfm_plat_err_or_fih_int tfm_spm_hal_configure_default_isolation(
                  uint32_t partition_idx,
                  const struct tfm_spm_partition_platform_data_t *platform_data);
 /**
@@ -108,7 +132,7 @@ enum tfm_plat_err_t tfm_spm_hal_configure_default_isolation(
  *
  * \return Returns values as specified by the \ref tfm_plat_err_t
  */
-enum tfm_plat_err_t tfm_spm_hal_init_debug(void);
+tfm_plat_err_or_fih_int tfm_spm_hal_init_debug(void);
 
 /**
  * \brief Enables the fault handlers and sets priorities.
