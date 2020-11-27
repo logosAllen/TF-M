@@ -129,6 +129,24 @@
     },
     {
       "key": {
+        "uuid": "86eec8e6_e6b7ec39",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_sp_log_raw.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-11-27T08:18:48Z",
+      "side": 1,
+      "message": "Yes. At least.",
+      "parentUuid": "a831c4eb_15ac2d41",
+      "revId": "0ffef519af67c1c2d2410c52d5a0ff5070d8f61b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b5e594c1_17344d96",
         "filename": "secure_fw/partitions/lib/sprt/tfm_sp_log_raw.c",
         "patchSetId": 5
@@ -164,6 +182,30 @@
       "side": 1,
       "message": "*fmt is a formatted string of \"printf\", length of it is not fixed and not known.",
       "parentUuid": "b5e594c1_17344d96",
+      "range": {
+        "startLine": 106,
+        "startChar": 20,
+        "endLine": 106,
+        "endChar": 28
+      },
+      "revId": "0ffef519af67c1c2d2410c52d5a0ff5070d8f61b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0068ac10_b580c0c2",
+        "filename": "secure_fw/partitions/lib/sprt/tfm_sp_log_raw.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-11-27T08:18:48Z",
+      "side": 1,
+      "message": "I understand. But I\u0027d prefer more protection in trusted firmware.\nIMO, some risks may exist in such an implementation. Please mitigate them or prove that it is unnecessary to worry about those threats.",
+      "parentUuid": "5034b48d_4fed4d0a",
       "range": {
         "startLine": 106,
         "startChar": 20,
