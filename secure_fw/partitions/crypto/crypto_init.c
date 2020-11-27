@@ -100,6 +100,15 @@ static psa_status_t tfm_crypto_alloc_scratch(size_t requested_size, void **buf)
     return PSA_SUCCESS;
 }
 
+static psa_status_t tfm_crypto_clear_scratch_bysize(size_t requested_size)
+{
+    scratch.alloc_index -= requested_size;
+    (void)tfm_memset(scratch.buf[scratch.alloc_index], 0, requested_size);
+
+    return PSA_SUCCESS;
+}
+
+
 static psa_status_t tfm_crypto_clear_scratch(void)
 {
     scratch.alloc_index = 0;
@@ -118,6 +127,7 @@ static psa_status_t tfm_crypto_call_sfn(psa_msg_t *msg,
     psa_invec in_vec[PSA_MAX_IOVEC] = { {NULL, 0} };
     psa_outvec out_vec[PSA_MAX_IOVEC] = { {NULL, 0} };
     void *alloc_buf_ptr = NULL;
+    size_t alloc_start = 0, alloc_size = 0;
 
     /* Check the number of in_vec filled */
     while ((in_len > 0) && (msg->in_size[in_len - 1] == 0)) {
@@ -132,12 +142,14 @@ static psa_status_t tfm_crypto_call_sfn(psa_msg_t *msg,
     in_vec[0].base = iov;
     in_vec[0].len = sizeof(struct tfm_crypto_pack_iovec);
 
+    alloc_start = scratch.alloc_index;
     /* Alloc/read from the second element as the first is read when parsing */
     for (i = 1; i < in_len; i++) {
         /* Allocate necessary space in the internal scratch */
         status = tfm_crypto_alloc_scratch(msg->in_size[i], &alloc_buf_ptr);
         if (status != PSA_SUCCESS) {
-            (void)tfm_crypto_clear_scratch();
+            alloc_size = scratch.alloc_index - alloc_start;
+            (void)tfm_crypto_clear_scratch_bysize(alloc_size);
             return status;
         }
         /* Read from the IPC framework inputs into the scratch */
@@ -156,7 +168,8 @@ static psa_status_t tfm_crypto_call_sfn(psa_msg_t *msg,
         /* Allocate necessary space for the output in the internal scratch */
         status = tfm_crypto_alloc_scratch(msg->out_size[i], &alloc_buf_ptr);
         if (status != PSA_SUCCESS) {
-            (void)tfm_crypto_clear_scratch();
+            alloc_size = scratch.alloc_index - alloc_start;
+            (void)tfm_crypto_clear_scratch_bysize(alloc_size);
             return status;
         }
         /* Populate the fields of the output to the secure function */
