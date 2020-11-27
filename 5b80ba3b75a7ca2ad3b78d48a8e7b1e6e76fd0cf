@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb2dfc92_ebb17cd0",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-11-27T11:22:31Z",
+      "side": 1,
+      "message": "sorry for nitpicking:\n\nI really like this table view. There is only \u0027get\u0027 calls to set a certain config options. Inserting a get_property in the middle is decrease the readability at least for me.  \n\nCan you move the \u0027set_property\u0027 calls (later might be more) in a distinct block at the end of the file?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 103
+      },
+      "revId": "5b80ba3b75a7ca2ad3b78d48a8e7b1e6e76fd0cf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
