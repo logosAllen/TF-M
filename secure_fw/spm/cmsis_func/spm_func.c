@@ -1231,7 +1231,7 @@ static void tfm_spm_partition_err_handler(
                                 SPM_PARTITION_STATE_CLOSED);
 }
 
-enum spm_err_t tfm_spm_partition_init(void)
+fih_int tfm_spm_partition_init(void)
 {
     struct spm_partition_desc_t *part;
     struct tfm_sfn_req_s desc;
@@ -1239,6 +1239,7 @@ enum spm_err_t tfm_spm_partition_init(void)
     int32_t fail_cnt = 0;
     uint32_t idx;
     const struct tfm_spm_partition_platform_data_t **platform_data_p;
+    fih_int fih_rc = FIH_FAILURE;
 
     /* Call the init function for each partition */
     for (idx = 0; idx < g_spm_partition_db.partition_count; ++idx) {
@@ -1246,8 +1247,9 @@ enum spm_err_t tfm_spm_partition_init(void)
         platform_data_p = part->platform_data_list;
         if (platform_data_p != NULL) {
             while ((*platform_data_p) != NULL) {
-                if (tfm_spm_hal_configure_default_isolation(idx,
-                            *platform_data_p) != TFM_PLAT_ERR_SUCCESS) {
+                FIH_CALL(tfm_spm_hal_configure_default_isolation, fih_rc,
+                         idx, *platform_data_p);
+                if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
                     fail_cnt++;
                 }
                 ++platform_data_p;
@@ -1277,9 +1279,9 @@ enum spm_err_t tfm_spm_partition_init(void)
     tfm_spm_secure_api_init_done();
 
     if (fail_cnt == 0) {
-        return SPM_ERR_OK;
+        FIH_RET(fih_rc);
     } else {
-        return SPM_ERR_PARTITION_NOT_AVAILABLE;
+        FIH_RET(fih_int_encode(SPM_ERR_PARTITION_NOT_AVAILABLE));
     }
 }
 
