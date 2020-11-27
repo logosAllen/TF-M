@@ -16,6 +16,7 @@
 #include "tfm_secure_api.h"
 #include "tfm_thread.h"
 #include "psa/service.h"
+#include "fault_injection_hardening.h"
 
 #define TFM_VERSION_POLICY_RELAXED      0
 #define TFM_VERSION_POLICY_STRICT       1

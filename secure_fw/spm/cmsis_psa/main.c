@@ -15,6 +15,7 @@
 #include "tfm_spm_hal.h"
 #include "tfm_spm_log.h"
 #include "tfm_version.h"
+#include "fault_injection_hardening.h"
 
 /*
  * Avoids the semihosting issue
@@ -32,44 +33,43 @@ __asm("  .global __ARM_use_no_argv\n");
 
 REGION_DECLARE(Image$$, ARM_LIB_STACK_MSP,  $$ZI$$Base);
 
-static int32_t tfm_core_init(void)
+fih_int tfm_core_init(void)
 {
     size_t i;
     enum tfm_hal_status_t hal_status = TFM_HAL_ERROR_GENERIC;
     enum tfm_plat_err_t plat_err = TFM_PLAT_ERR_SYSTEM_ERR;
     enum irq_target_state_t irq_target_state = TFM_IRQ_TARGET_STATE_SECURE;
+    fih_int fih_rc = FIH_FAILURE;
 
     /* Enables fault handlers */
     plat_err = tfm_spm_hal_enable_fault_handlers();
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
-        return TFM_ERROR_GENERIC;
+        FIH_RET(fih_int_encode(TFM_ERROR_GENERIC));
     }
 
     /* Configures the system reset request properties */
     plat_err = tfm_spm_hal_system_reset_cfg();
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
-        return TFM_ERROR_GENERIC;
+        FIH_RET(fih_int_encode(TFM_ERROR_GENERIC));
     }
-
     /* Configures debug authentication */
-    plat_err = tfm_spm_hal_init_debug();
-    if (plat_err != TFM_PLAT_ERR_SUCCESS) {
-        return TFM_ERROR_GENERIC;
+    FIH_CALL(tfm_spm_hal_init_debug, fih_rc);
+    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
+        FIH_RET(fih_rc);
     }
 
-    /*
-     * Access to any peripheral should be performed after programming
+    /* Access to any peripheral should be performed after programming
      * the necessary security components such as PPC/SAU.
      */
-    hal_status = tfm_hal_set_up_static_boundaries();
-    if (hal_status != TFM_HAL_SUCCESS) {
-        return TFM_ERROR_GENERIC;
+    FIH_CALL(tfm_hal_set_up_static_boundaries, fih_rc);
+    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
+        FIH_PANIC;
     }
 
     /* Performs platform specific initialization */
     hal_status = tfm_hal_platform_init();
     if (hal_status != TFM_HAL_SUCCESS) {
-        return TFM_ERROR_GENERIC;
+        FIH_RET(fih_int_encode(TFM_ERROR_GENERIC));
     }
 
     /* Configures architecture-specific coprocessors */
@@ -88,7 +88,7 @@ static int32_t tfm_core_init(void)
      */
     plat_err = tfm_spm_hal_nvic_interrupt_target_state_cfg();
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
-        return TFM_ERROR_GENERIC;
+        FIH_RET(fih_int_encode(TFM_ERROR_GENERIC));
     }
 
     for (i = 0; i < tfm_core_irq_signals_count; ++i) {
@@ -96,34 +96,39 @@ static int32_t tfm_core_init(void)
                                           tfm_core_irq_signals[i].irq_line,
                                           tfm_core_irq_signals[i].irq_priority);
         if (plat_err != TFM_PLAT_ERR_SUCCESS) {
-            return TFM_ERROR_GENERIC;
+            FIH_RET(fih_int_encode(TFM_ERROR_GENERIC));
         }
         irq_target_state = tfm_spm_hal_set_irq_target_state(
                                           tfm_core_irq_signals[i].irq_line,
                                           TFM_IRQ_TARGET_STATE_SECURE);
         if (irq_target_state != TFM_IRQ_TARGET_STATE_SECURE) {
-            return TFM_ERROR_GENERIC;
+            FIH_RET(fih_int_encode(TFM_ERROR_GENERIC));
         }
     }
 
     /* Enable secure peripherals interrupts */
     plat_err = tfm_spm_hal_nvic_interrupt_enable();
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
-        return TFM_ERROR_GENERIC;
+        FIH_RET(fih_int_encode(TFM_ERROR_GENERIC));
     }
 
-    return TFM_SUCCESS;
+    FIH_RET(FIH_SUCCESS);
 }
 
 int main(void)
 {
+    fih_int fih_rc = FIH_SUCCESS;
+
     /* set Main Stack Pointer limit */
     tfm_arch_init_secure_msp((uint32_t)&REGION_NAME(Image$$, ARM_LIB_STACK_MSP,
                                                $$ZI$$Base));
 
-    if (tfm_core_init() != TFM_SUCCESS) {
+    FIH_CALL(tfm_core_init, fih_rc);
+    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
         tfm_core_panic();
+        FIH_PANIC;
     }
+
     /* Print the TF-M version */
     SPMLOG_INFMSG("\033[1;34mBooting TFM v"VERSION_FULLSTR"\033[0m\r\n");
 
