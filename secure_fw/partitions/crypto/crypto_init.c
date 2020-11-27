@@ -102,9 +102,9 @@ static psa_status_t tfm_crypto_alloc_scratch(size_t requested_size, void **buf)
 
 static psa_status_t tfm_crypto_clear_scratch(void)
 {
-    scratch.alloc_index = 0;
     scratch.owner = 0;
-    (void)tfm_memset(scratch.buf, 0, sizeof(scratch.buf));
+    (void)tfm_memset(scratch.buf, 0, scratch.alloc_index);
+    scratch.alloc_index = 0;
 
     return PSA_SUCCESS;
 }
