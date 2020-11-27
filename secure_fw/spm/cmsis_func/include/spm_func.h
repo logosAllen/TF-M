@@ -12,6 +12,7 @@
 #include "spm_partition_defs.h"
 #include "tfm_arch.h"
 #include "psa/client.h"
+#include "fault_injection_hardening.h"
 
 #define SPM_PARTITION_STATE_UNINIT       0
 #define SPM_PARTITION_STATE_IDLE         1
@@ -239,7 +240,7 @@ void tfm_spm_partition_set_caller_client_id(uint32_t partition_idx,
  *
  * \return Error code \ref spm_err_t
  */
-enum spm_err_t tfm_spm_partition_init(void);
+fih_int tfm_spm_partition_init(void);
 
 /**
  * \brief Clears the context info from the database for a partition.
