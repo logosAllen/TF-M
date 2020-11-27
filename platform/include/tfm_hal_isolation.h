@@ -12,9 +12,20 @@
 #include <stdint.h>
 #include "tfm_hal_defs.h"
 
+#ifdef TFM_FIH_PROFILE_ON
+#include "fault_injection_hardening.h"
+#endif
+
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+#ifdef TFM_FIH_PROFILE_ON
+typedef fih_int tfm_hal_status_or_fih_int;
+#else
+typedef enum tfm_hal_status_t tfm_hal_status_or_fih_int;
+#endif
+
 
 /* Memory access attributes */
 #define TFM_HAL_ACCESS_EXECUTABLE       (1UL << 0)
@@ -32,7 +43,8 @@ extern "C" {
  * \return TFM_HAL_SUCCESS - the isolation boundaries have been set up.
  *         TFM_HAL_ERROR_GENERIC - failed to set up the isolation boundaries.
  */
-enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void);
+tfm_hal_status_or_fih_int tfm_hal_set_up_static_boundaries(void);
+
 
 /**
  * \brief  This API checks if the memory region defined by base and size
@@ -66,8 +78,8 @@ enum tfm_hal_status_t tfm_hal_memory_has_access(uintptr_t base,
  * \return TFM_HAL_SUCCESS - the isolation boundary has been set up.
  *         TFM_HAL_ERROR_GENERIC - failed to set up the isolation boundary.
  */
-enum tfm_hal_status_t tfm_hal_mpu_update_partition_boundary(uintptr_t start,
-                                                            uintptr_t end);
+tfm_hal_status_or_fih_int tfm_hal_mpu_update_partition_boundary(uintptr_t start,
+                                                                uintptr_t end);
 #endif
 
 #ifdef __cplusplus
