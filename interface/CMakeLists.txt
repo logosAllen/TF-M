@@ -87,6 +87,11 @@ if (${TFM_PSA_API})
     )
 
     if (TFM_MULTI_CORE_TOPOLOGY)
+        configure_file(include/multi_core/tfm_mailbox_config.h.in
+                       ${CMAKE_CURRENT_SOURCE_DIR}/include/multi_core/tfm_mailbox_config.h
+                       NEWLINE_STYLE UNIX
+        )
+
         target_sources(psa_api_ns PRIVATE
             src/multi_core/tfm_ns_mailbox.c
             src/multi_core/tfm_multi_core_ns_api.c
