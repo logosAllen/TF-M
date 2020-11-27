@@ -57,7 +57,7 @@ target_link_libraries(platform_s
         platform_region_defs
     PRIVATE
         psa_interface
-        tfm_secure_api
+        tfm_utilities
         tfm_arch
 )
 

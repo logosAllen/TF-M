@@ -36,7 +36,7 @@ target_include_directories(tfm_partition_crypto
 # Linking to external interfaces
 target_link_libraries(tfm_partition_crypto
     PRIVATE
-        tfm_secure_api
+        tfm_utilities
         platform_s
         crypto_service_mbedcrypto
         psa_interface
@@ -76,7 +76,7 @@ message(STATUS "---------- Display crypto configuration - stop ---------------")
 
 ############################ Secure API ########################################
 
-target_sources(tfm_secure_api
+target_sources(tfm_sprt
     PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/tfm_crypto_secure_api.c
 )
@@ -86,12 +86,6 @@ target_sources(tfm_secure_api
 set_source_files_properties(tfm_partition_crypto_secure_api.c
     PROPERTIES
         COMPILE_FLAGS -Wno-implicit-function-declaration
-)
-
-# Pick up configuration definitions
-target_link_libraries(tfm_secure_api
-    PRIVATE
-        tfm_partition_crypto
 )
 
 ############################ Partition Defs ####################################
@@ -168,7 +162,7 @@ target_compile_options(crypto_service_mbedcrypto
 target_link_libraries(crypto_service_mbedcrypto
     PRIVATE
         psa_interface
-        tfm_secure_api
+        tfm_utilities
         platform_s
     PUBLIC
         crypto_service_mbedcrypto_config

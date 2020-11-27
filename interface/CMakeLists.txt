@@ -52,7 +52,7 @@ target_compile_definitions(psa_interface
 
 ###################### PSA api (S lib) #########################################
 
-target_sources(tfm_secure_api
+target_sources(tfm_sprt
     INTERFACE
         $<$<BOOL:${TFM_PSA_API}>:${CMAKE_CURRENT_SOURCE_DIR}/src/psa/psa_client.c>
         $<$<BOOL:${TFM_PSA_API}>:${CMAKE_CURRENT_SOURCE_DIR}/src/psa/psa_service.c>

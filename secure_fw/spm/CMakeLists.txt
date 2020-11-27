@@ -71,7 +71,7 @@ target_link_libraries(tfm_spm
         psa_interface
         platform_s
         tfm_boot_status
-        tfm_secure_api
+        tfm_utilities
         tfm_partitions
         $<$<STREQUAL:${TEST_PSA_API},IPC>:driver_partition>
         $<$<STREQUAL:${TEST_PSA_API},IPC>:client_partition>
@@ -125,20 +125,6 @@ target_include_directories(tfm_boot_status
 target_include_directories(tfm_utilities
     INTERFACE
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-)
-
-############################ Secure API ########################################
-
-target_link_libraries(tfm_secure_api
-    PRIVATE
-        tfm_partitions
-)
-
-target_include_directories(tfm_secure_api
-    PUBLIC
-        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-        $<$<BOOL:${TFM_PSA_API}>:${CMAKE_CURRENT_SOURCE_DIR}/model_ipc/include>
-        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/arch/include>
 )
 
 ############################# Secure veneers ###################################
