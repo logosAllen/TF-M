@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9acbaa6d_50eeaa02",
+        "filename": "lib/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-11-27T07:20:19Z",
+      "side": 1,
+      "message": "My understanding is that in the CMake version 3.19 this issue should have been fixed. So why not add the CMAKE_VERSION check here? If it is a version above the one that this isssue has been fixed, then just still set GIT_SUBMODULES to \"\".",
+      "revId": "db08f2ff2af1d003cece933ac360a47d63e231d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
