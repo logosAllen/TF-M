@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6f69026_1d669a0c",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-01T09:14:59Z",
+      "side": 1,
+      "message": "It will fail in SE side.\nWhen all the client ID is set to negative in forwarded message, all the requests to PSA RoT will be allowed to access non-secure memory areas only. Therefore, all the requests from APP RoT on Host will fail in memory access check and trigger security error in SE SPM.\n\nCould you please clarify the description here? It is the opposite to the implementation in source code.",
+      "range": {
+        "startLine": 105,
+        "startChar": 45,
+        "endLine": 106,
+        "endChar": 44
+      },
+      "revId": "8282d2c37ccfa041e5c685c7979b918ff79d0752",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
