@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56ec35c6_d95c43e6",
+        "filename": "bl2/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 19
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-01T08:41:54Z",
+      "side": 1,
+      "message": "MCUBOOT_KEY_NS is probably imprecise here.\n\nMCUBOOT_KEY_*S* is of course necessary for signing SE image.\nBut it may require two pairs of keys to sign image(s) on Host. When multiple images feature is enabled in BL2, NS key signs the non-secure image and the other pair signs the secure image on Host. The the two images are combined together.",
+      "range": {
+        "startLine": 206,
+        "startChar": 50,
+        "endLine": 206,
+        "endChar": 64
+      },
+      "revId": "7485a9aa2af7c1810e20080cf32844a3dc473626",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
