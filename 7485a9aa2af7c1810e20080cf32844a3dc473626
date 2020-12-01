@@ -70,6 +70,30 @@
       "revId": "7485a9aa2af7c1810e20080cf32844a3dc473626",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "575c21d5_2b51922a",
+        "filename": "bl2/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 19
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-01T09:00:34Z",
+      "side": 1,
+      "message": "Sorry about that I may mislead you.\n\nIt can be selected in BL2 whether a whole image (S + NS) are signed or S/NS images are signed separately. It makes sense if your usage scenario only requires a singe image even thought the MCUBOOT_KEY_NS is still a bit confusing.",
+      "parentUuid": "10e2eb29_d96433e3",
+      "range": {
+        "startLine": 206,
+        "startChar": 50,
+        "endLine": 206,
+        "endChar": 64
+      },
+      "revId": "7485a9aa2af7c1810e20080cf32844a3dc473626",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
