@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b3dce06_d1710fd1",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 17
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-01T08:54:39Z",
+      "side": 0,
+      "message": "May I know why this condition check is removed?",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 55
+      },
+      "revId": "ed481447ed7ed4042d49caab42ae7a58e2230c94",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
