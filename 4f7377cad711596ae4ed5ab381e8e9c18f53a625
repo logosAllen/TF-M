@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42ba8665_9d35dafb",
+        "filename": "docs/design_documents/tfm_etss_design_document.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-01T07:46:36Z",
+      "side": 1,
+      "message": "Trailing whites",
+      "range": {
+        "startLine": 2,
+        "startChar": 68,
+        "endLine": 2,
+        "endChar": 70
+      },
+      "revId": "4f7377cad711596ae4ed5ab381e8e9c18f53a625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb4dd943_421a8805",
+        "filename": "docs/design_documents/tfm_etss_design_document.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-01T07:46:36Z",
+      "side": 1,
+      "message": "As commented above, authentication encryption and rollback protection are explicitly enabled by TF-M PS secure service. It can the same as that in ETSS. So I wonder if ETSS has other secure features to implement higher level of security?",
+      "range": {
+        "startLine": 18,
+        "startChar": 708,
+        "endLine": 18,
+        "endChar": 760
+      },
+      "revId": "4f7377cad711596ae4ed5ab381e8e9c18f53a625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ac1a0d5_295353d8",
+        "filename": "docs/design_documents/tfm_etss_design_document.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-01T07:46:36Z",
+      "side": 1,
+      "message": "I\u0027d like to have further discussion about the description.\n\nIMO, the unauthorized modification to PS can be prevented by the protection of cryptography key. As long as the cryptography key is not leaked, malicious application is able to modify the encrypted data stored in PS.\n\nTF-M PS secure service links data to its owner\u0027s Client ID. It will validate whether the caller\u0027s Client ID fits data\u0027s metadata.\n\nIt does be possible that the data in PS can be cloned. But similar to the case above, the confidentiality of data will still be protected as long as the cryptography key is not leaked.\n\nTo protect the cloned data from tampering and roll-back attack, the data is protected with authenticated tags.\n\nTherefore, IMO those functionalities in PS are the same as those provided by ETSS. I\u0027m afraid that I have a different opinion on the description of the PS secure service here. Could you please add more details about the vulnerabilities mentioned?",
+      "range": {
+        "startLine": 18,
+        "startChar": 256,
+        "endLine": 18,
+        "endChar": 326
+      },
+      "revId": "4f7377cad711596ae4ed5ab381e8e9c18f53a625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33cd993d_c23581b0",
+        "filename": "docs/design_documents/tfm_etss_design_document.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-01T07:46:36Z",
+      "side": 1,
+      "message": "Whitespaces",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 4
+      },
+      "revId": "4f7377cad711596ae4ed5ab381e8e9c18f53a625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "690f88b1_16682adc",
+        "filename": "docs/design_documents/tfm_etss_design_document.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-01T07:46:36Z",
+      "side": 1,
+      "message": "According to ETSS figure, there is a secure engine. I suppose that Macronix flash can automatically executes HW cryptography when reading/storing data, without help of TF-M Crypto service. May I know why Macronix flash still relies on TF-M Crypto service?",
+      "range": {
+        "startLine": 37,
+        "startChar": 555,
+        "endLine": 37,
+        "endChar": 597
+      },
+      "revId": "4f7377cad711596ae4ed5ab381e8e9c18f53a625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95dbc6b3_05420d7d",
+        "filename": "docs/design_documents/tfm_etss_design_document.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-01T07:46:36Z",
+      "side": 1,
+      "message": "ETSS should be Macronix specific Secure Service while include/psa only contains PSA APIs defined by PSA specifics.\nI\u0027d like to suggest to add a specific folder under \"interface/include\" to collect Macronix ETSS header files.",
+      "range": {
+        "startLine": 47,
+        "startChar": 16,
+        "endLine": 47,
+        "endChar": 85
+      },
+      "revId": "4f7377cad711596ae4ed5ab381e8e9c18f53a625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1473e5eb_2310d64a",
+        "filename": "docs/design_documents/tfm_etss_design_document.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-01T07:46:36Z",
+      "side": 1,
+      "message": "IMHO, an alternative is to re-use PS API. Macronix flash can be implemented as the underlying flash below PS, to replace the default one.\n\nAccording to ETTS work flow, the implementation inside ETSS is quite similar to TF-M PS implementation. Therefore PS can take the role of ETSS.\n\nFurthermore, if Macronix flash enables internal HW secure engine, we can rely on ITS API instead.",
+      "range": {
+        "startLine": 65,
+        "startChar": 20,
+        "endLine": 65,
+        "endChar": 70
+      },
+      "revId": "4f7377cad711596ae4ed5ab381e8e9c18f53a625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7af7fa00_dd27a728",
+        "filename": "docs/design_documents/tfm_etss_design_document.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-01T07:46:36Z",
+      "side": 1,
+      "message": "trailing whites.",
+      "range": {
+        "startLine": 100,
+        "startChar": 362,
+        "endLine": 100,
+        "endChar": 368
+      },
+      "revId": "4f7377cad711596ae4ed5ab381e8e9c18f53a625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
