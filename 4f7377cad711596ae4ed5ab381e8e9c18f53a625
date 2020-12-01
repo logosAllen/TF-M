@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1f1b5f56_73251382",
+        "filename": "docs/design_documents/tfm_etss_design_document.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2020-12-01T14:52:02Z",
+      "side": 1,
+      "message": "I guess, this Secure Flash is used mainly for flash-less platforms. They do not have internal flash or enough OTP to implement NV counters, so you may not achieve a roll-back protection for SW PS.",
+      "parentUuid": "2ac1a0d5_295353d8",
+      "range": {
+        "startLine": 18,
+        "startChar": 256,
+        "endLine": 18,
+        "endChar": 326
+      },
+      "revId": "4f7377cad711596ae4ed5ab381e8e9c18f53a625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "33cd993d_c23581b0",
         "filename": "docs/design_documents/tfm_etss_design_document.rst",
         "patchSetId": 3
@@ -223,6 +247,30 @@
       "side": 1,
       "message": "\u003e we can rely on ITS API instead\n\nAgreed. Unless there is a good case for the PS API.",
       "parentUuid": "1473e5eb_2310d64a",
+      "range": {
+        "startLine": 65,
+        "startChar": 20,
+        "endLine": 65,
+        "endChar": 70
+      },
+      "revId": "4f7377cad711596ae4ed5ab381e8e9c18f53a625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11c7c7c0_c34efe20",
+        "filename": "docs/design_documents/tfm_etss_design_document.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2020-12-01T14:52:02Z",
+      "side": 1,
+      "message": "What to do if a platform has both Secure and \"normal\" Non-Secure Flash. \nHow to differentiate them?",
+      "parentUuid": "ec41ccc7_86f2bdbc",
       "range": {
         "startLine": 65,
         "startChar": 20,
