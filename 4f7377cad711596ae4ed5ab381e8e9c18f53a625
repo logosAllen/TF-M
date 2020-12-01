@@ -71,6 +71,54 @@
     },
     {
       "key": {
+        "uuid": "903ed34b_3ac6280b",
+        "filename": "docs/design_documents/tfm_etss_design_document.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-12-01T12:51:09Z",
+      "side": 1,
+      "message": "(Assuming the Macronix product works with a similar concept to secure flash of other vendors like Micron and Semper)\n\nPS achieves most of the properties except for a few important exceptions: 1) it cannot prevent physical modification of the external flash 2) it cannot prevent unauthorised physical readout of the external flash, and 3) it works without needing internal flash on the MCU (requires OTP memory instead for key derivation parameters)",
+      "parentUuid": "2ac1a0d5_295353d8",
+      "range": {
+        "startLine": 18,
+        "startChar": 256,
+        "endLine": 18,
+        "endChar": 326
+      },
+      "revId": "4f7377cad711596ae4ed5ab381e8e9c18f53a625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e3462e4_fe77ef47",
+        "filename": "docs/design_documents/tfm_etss_design_document.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-12-01T12:51:09Z",
+      "side": 1,
+      "message": "As far as I understand things, the type of flash that Poppy refers to offer hardware based replay protection and have a secure pairing key to prevent unauthorised reads/writes. It can also prevent some forms of physical attack on the flash device. These types of flash devices are particularly useful for MCUs and SoCs that do not have any internal flash. Unfortunately, PS has a dependency on ITS but internal flash may not be available on the MCU.\n\nFrom my point of view, it seems like it is better to extend, modify and enhance PS to support such devices, rather than introduce a new secure partition.",
+      "parentUuid": "bb4dd943_421a8805",
+      "range": {
+        "startLine": 18,
+        "startChar": 708,
+        "endLine": 18,
+        "endChar": 760
+      },
+      "revId": "4f7377cad711596ae4ed5ab381e8e9c18f53a625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "33cd993d_c23581b0",
         "filename": "docs/design_documents/tfm_etss_design_document.rst",
         "patchSetId": 3
