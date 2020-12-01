@@ -94,6 +94,30 @@
       "revId": "7485a9aa2af7c1810e20080cf32844a3dc473626",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "550f391e_05ee5a7e",
+        "filename": "bl2/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 19
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-12-01T09:08:33Z",
+      "side": 1,
+      "message": "I agree that MCUBOOT_KEY_NS is confusing, might worth to later add a third key to TF-M, and use that for signing in this case.\nUnfortunately using two images for host cannot work currently in this case, as there is only one mcuboot instance running on SE, and this one loading SE and Host images. And as I mentioned earlier only 2 images can be used with the current mcuboot integration.",
+      "parentUuid": "575c21d5_2b51922a",
+      "range": {
+        "startLine": 206,
+        "startChar": 50,
+        "endLine": 206,
+        "endChar": 64
+      },
+      "revId": "7485a9aa2af7c1810e20080cf32844a3dc473626",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
