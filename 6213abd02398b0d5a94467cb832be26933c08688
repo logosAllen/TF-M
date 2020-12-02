@@ -46,6 +46,30 @@
       "revId": "6213abd02398b0d5a94467cb832be26933c08688",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4ad58c3_89908ac0",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-02T06:59:25Z",
+      "side": 1,
+      "message": "Then secure log should be built as a library and platform_s links to that library, instead of the whole SPM library.",
+      "parentUuid": "fa935738_ae957ff1",
+      "range": {
+        "startLine": 132,
+        "startChar": 8,
+        "endLine": 132,
+        "endChar": 15
+      },
+      "revId": "6213abd02398b0d5a94467cb832be26933c08688",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
