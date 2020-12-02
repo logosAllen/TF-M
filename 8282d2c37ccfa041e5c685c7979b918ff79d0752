@@ -22,6 +22,30 @@
       "revId": "8282d2c37ccfa041e5c685c7979b918ff79d0752",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faec0242_48e38020",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-12-02T16:25:22Z",
+      "side": 1,
+      "message": "I think there is no contradiction here, as APP RoT running on Host is treated as NS from SE\u0027s point of view. I do not know what could be added to make it more clear, I think it is just confusing that the Secure side of Host is Non-secure when looked from SE.",
+      "parentUuid": "e6f69026_1d669a0c",
+      "range": {
+        "startLine": 105,
+        "startChar": 45,
+        "endLine": 106,
+        "endChar": 44
+      },
+      "revId": "8282d2c37ccfa041e5c685c7979b918ff79d0752",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
