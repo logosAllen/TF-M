@@ -143,6 +143,54 @@
     },
     {
       "key": {
+        "uuid": "49c0510b_945ddb92",
+        "filename": "docs/design_documents/tfm_etss_design_document.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-02T02:52:49Z",
+      "side": 1,
+      "message": "Agree. I guess the basic functionalities in ETSS are the same as those in PS.\n\nThe extended features can be supported by adding more validation steps in PS/ITS operations. Alternatively, those features can be implemented in the specific Flash driver and can be transparent to data owner.",
+      "parentUuid": "4e3462e4_fe77ef47",
+      "range": {
+        "startLine": 18,
+        "startChar": 708,
+        "endLine": 18,
+        "endChar": 760
+      },
+      "revId": "4f7377cad711596ae4ed5ab381e8e9c18f53a625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e75013c_0020f904",
+        "filename": "docs/design_documents/tfm_etss_design_document.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-02T02:52:49Z",
+      "side": 1,
+      "message": "Got it. Thanks, Adrian and Andrej.",
+      "parentUuid": "1f1b5f56_73251382",
+      "range": {
+        "startLine": 18,
+        "startChar": 256,
+        "endLine": 18,
+        "endChar": 326
+      },
+      "revId": "4f7377cad711596ae4ed5ab381e8e9c18f53a625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "33cd993d_c23581b0",
         "filename": "docs/design_documents/tfm_etss_design_document.rst",
         "patchSetId": 3
@@ -271,6 +319,30 @@
       "side": 1,
       "message": "What to do if a platform has both Secure and \"normal\" Non-Secure Flash. \nHow to differentiate them?",
       "parentUuid": "ec41ccc7_86f2bdbc",
+      "range": {
+        "startLine": 65,
+        "startChar": 20,
+        "endLine": 65,
+        "endChar": 70
+      },
+      "revId": "4f7377cad711596ae4ed5ab381e8e9c18f53a625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "288ae212_2e9081a1",
+        "filename": "docs/design_documents/tfm_etss_design_document.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-02T02:52:49Z",
+      "side": 1,
+      "message": "Poppy, could you please help clarify the flow of ETSS?\n\nSince there is a HW secure engine inside the Secure Flash as shown in ETSS.png, the underlying HW protection can be transparent to SW and therefore ITS API fits well.\nHowever, if TF-M Crypto service does be necessary still according to etss_set_service_flowchart.png below, probably PS can be a better choice.\n\nBut anyway, it can be general and easier for developers to invoke ITS/PS API. The underlying Flash technology can be transparent to developers.\n\nITS and PS in TF-M defines underlying Flash respectively now. Therefore they can be distinguished if Secure and \"Normal\" Flash belong to different Secure Storage RoT services.\nIf Secure and \"Normal\" Flash are both under ITS or PS, I guess it won\u0027t be difficult to add new features to support multiple flash devices. It can be done inside RoT service or in platform specific Flash drivers.",
+      "parentUuid": "11c7c7c0_c34efe20",
       "range": {
         "startLine": 65,
         "startChar": 20,
