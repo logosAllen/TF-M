@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "20e26265_e6e0fc6c",
+        "filename": "docs/design_documents/tfm_etss_design_document.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-12-02T19:33:08Z",
+      "side": 1,
+      "message": "I also believe this can be a driver backend to PS partition.",
+      "parentUuid": "49c0510b_945ddb92",
+      "range": {
+        "startLine": 18,
+        "startChar": 708,
+        "endLine": 18,
+        "endChar": 760
+      },
+      "revId": "4f7377cad711596ae4ed5ab381e8e9c18f53a625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "33cd993d_c23581b0",
         "filename": "docs/design_documents/tfm_etss_design_document.rst",
         "patchSetId": 3
@@ -225,6 +249,30 @@
       "writtenOn": "2020-12-01T07:46:36Z",
       "side": 1,
       "message": "According to ETSS figure, there is a secure engine. I suppose that Macronix flash can automatically executes HW cryptography when reading/storing data, without help of TF-M Crypto service. May I know why Macronix flash still relies on TF-M Crypto service?",
+      "range": {
+        "startLine": 37,
+        "startChar": 555,
+        "endLine": 37,
+        "endChar": 597
+      },
+      "revId": "4f7377cad711596ae4ed5ab381e8e9c18f53a625",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96ab6452_decd7424",
+        "filename": "docs/design_documents/tfm_etss_design_document.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2020-12-02T19:33:08Z",
+      "side": 1,
+      "message": "It\u0027s not transparent. TF-M Crypto is used to establish a cryptographic channel between the MCU and this special external flash device. The channel is based on the some preshared \u0027binded secret keys\u0027. Typically each command is authenticated using such a key. The flash device then checks that the commands are authenticated with the correct pre-shared key.  \n\nThe purpose is to prevent physical man-in-the-middle on the external bus or flash replacement. Other devices like eMMC RPMB or flash with RPMC tend to have a counter that can be included to also provide replay protection.",
+      "parentUuid": "690f88b1_16682adc",
       "range": {
         "startLine": 37,
         "startChar": 555,
