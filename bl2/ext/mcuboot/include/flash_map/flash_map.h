@@ -91,6 +91,11 @@ struct flash_area {
     uint16_t pad16;
 
     /**
+     * Pointer to driver
+     */
+    const void *fa_driver;
+
+    /**
      * This area's offset, relative to the beginning of its flash
      * device's storage.
      */
@@ -120,6 +125,12 @@ struct flash_sector {
      */
     uint32_t fs_size;
 };
+
+/**
+ * @brief Macro retrieving driver from struct flash area
+ *
+ */
+#define DRV_FLASH_AREA(area) ((ARM_DRIVER_FLASH *)area->fa_driver)
 
 /*
  * Start using flash area.
