@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "1a29f0cc_bef5e490",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-12-03T02:22:30Z",
+      "side": 1,
+      "message": "I\u0027m asking to reply me in the comment, not to update the commit message",
+      "parentUuid": "78859973_4c6bf4fe",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 22
+      },
+      "revId": "55d3ddd687c3750715a6506d6a2e062897821898",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "345b2c6c_b3863b82",
         "filename": "secure_fw/spm/CMakeLists.txt",
         "patchSetId": 1
