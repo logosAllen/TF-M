@@ -46,6 +46,30 @@
       "revId": "07f14ecb9d2b4f0c93a00057df83960a60c36cb2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10c63964_cad0fc4f",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-12-03T03:46:27Z",
+      "side": 1,
+      "message": "I think it should be the platform to decide to log level.\nSo SPM_LOG_LEVEL being here is OK while SP_LOG_LEVEL, maybe tfm_partition_defs is better.",
+      "parentUuid": "4bdf9daf_442ae6f3",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 58
+      },
+      "revId": "07f14ecb9d2b4f0c93a00057df83960a60c36cb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
