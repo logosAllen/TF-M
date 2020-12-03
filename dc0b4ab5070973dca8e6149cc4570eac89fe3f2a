@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "1fb0746e_742654a2",
+        "filename": "secure_fw/spm/cmsis_func/spm_func.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-03T13:04:06Z",
+      "side": 1,
+      "message": "I had a try but still think the current change may be more straightforward.\n\ntfm_copy_iovec_paramters() requires both source and destination to be structure iovec_args_t. But however the source in this function is an array: args in tfm_sfn_req_s. It has to be re-structed into iovec_args_t before calling tfm_copy_iovec_paramters().\n\nTherefore probably it is better to keep this block actually. :)",
+      "parentUuid": "c2e9b79f_ad5edf67",
+      "revId": "dc0b4ab5070973dca8e6149cc4570eac89fe3f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f6c41c06_b661cd39",
         "filename": "secure_fw/spm/cmsis_func/spm_func.c",
         "patchSetId": 1
