@@ -88,7 +88,12 @@ struct flash_area {
      */
     uint8_t fa_device_id;
 
-    uint16_t pad16;
+    /**
+     * driver number in flash_driver_list
+     */
+    uint8_t fa_num;
+
+    uint8_t pad8;
 
     /**
      * This area's offset, relative to the beginning of its flash
@@ -120,6 +125,23 @@ struct flash_sector {
      */
     uint32_t fs_size;
 };
+
+/**
+ * @brief Structure for Flash Driver List
+ * it provides for a given device id :
+ * - the driver
+ * - the device base address
+ *
+ */
+typedef struct _flash_driver_list {
+    /* Pointer to driver */
+    void      *driver;
+    /* unique device ID */
+    uint8_t               dev_id;
+    /* Device Base Address */
+    uint32_t              dev_base;
+} const flash_driver_list;
+
 
 /*
  * Start using flash area.

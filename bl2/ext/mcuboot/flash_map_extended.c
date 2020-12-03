@@ -19,19 +19,30 @@
 #include "flash_map/flash_map.h"
 #include "flash_map_backend/flash_map_backend.h"
 #include "bootutil/bootutil_log.h"
-
+/* When flash_layout does not define FTL_DRIVER_NUM */
+/* a single flash_list is defined */
+#if !defined(FLASH_DRIVER_LIST_CNT)
+#define FLASH_DRIVER_LIST_CNT (1)
+#endif
 /* Flash device name must be specified by target */
-extern ARM_DRIVER_FLASH FLASH_DEV_NAME;
+extern flash_driver_list flash_list[FLASH_DRIVER_LIST_CNT];
+/*  macro to access driver from flash_list */
+#define DRIVER_LIST(num) ((ARM_DRIVER_FLASH *)flash_list[num].driver)
+
+
 
 int flash_device_base(uint8_t fd_id, uintptr_t *ret)
 {
-    if (fd_id != FLASH_DEVICE_ID) {
-        BOOT_LOG_ERR("invalid flash ID %d; expected %d",
-                     fd_id, FLASH_DEVICE_ID);
-        return -1;
+    int i;
+    BOOT_LOG_DBG("fd id %d", fd_id);
+
+    for (i = 0; i < FLASH_DRIVER_LIST_CNT; i++) {
+        if (fd_id == flash_list[i].dev_id) {
+            *ret = flash_list[i].dev_base;
+            return 0;
+        }
     }
-    *ret = FLASH_DEVICE_BASE;
-    return 0;
+    return -1;
 }
 
 /*
@@ -73,11 +84,9 @@ int flash_area_id_to_image_slot(int area_id)
     return flash_area_id_to_multi_image_slot(0, area_id);
 }
 
-uint8_t flash_area_erased_val(const struct flash_area *fap)
+uint8_t flash_area_erased_val(const struct flash_area *fa)
 {
-    (void)fap;
-
-    return FLASH_DEV_NAME.GetInfo()->erased_value;
+    return DRIVER_LIST(fa->fa_num)->GetInfo()->erased_value;
 }
 
 int flash_area_read_is_empty(const struct flash_area *fa, uint32_t off,
@@ -90,7 +99,7 @@ int flash_area_read_is_empty(const struct flash_area *fa, uint32_t off,
     BOOT_LOG_DBG("read_is_empty area=%d, off=%#x, len=%#x",
                  fa->fa_id, off, len);
 
-    rc = FLASH_DEV_NAME.ReadData(fa->fa_off + off, dst, len);
+    rc = DRIVER_LIST(fa->fa_num)->ReadData(fa->fa_off + off, dst, len);
     if (rc) {
         return -1;
     }
