@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1761913e_75a848e2",
+        "filename": "cmake/Common/StripUnsharedCode.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-12-03T03:25:55Z",
+      "side": 1,
+      "message": "If the program is not found, the variable GNUARM_STRIP is set as \"GNUARM_STRIP-NOFOUND\". It will not set a variable named GNUARM_STRIP-NOTFOUND. I tested in cmake version 3.17, it works as described above.",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 16
+      },
+      "revId": "7e21a7db055a94d58d448fb6236a64078208afcc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
