@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "aa298510_06455ae4",
+        "filename": "cmake/install.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-12-03T09:07:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dcd9313c_c06aa5d9",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 10
+      },
+      "revId": "25066cc04ba896bf9e39004f64d9257f26450876",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2e1a7ee_682e9dd7",
         "filename": "platform/CMakeLists.txt",
         "patchSetId": 1
@@ -93,6 +117,30 @@
       "revId": "25066cc04ba896bf9e39004f64d9257f26450876",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4979f35c_b0df9cbe",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-12-03T09:07:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "36db50e6_720dfdba",
+      "range": {
+        "startLine": 26,
+        "startChar": 44,
+        "endLine": 26,
+        "endChar": 50
+      },
+      "revId": "25066cc04ba896bf9e39004f64d9257f26450876",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
