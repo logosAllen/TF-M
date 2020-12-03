@@ -88,6 +88,23 @@
     },
     {
       "key": {
+        "uuid": "a9ddecbb_aeffce64",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-12-03T10:05:32Z",
+      "side": 1,
+      "message": "I suggest add the configuration check in the set_config.cmake. If the cache entry TFM_CODE_SHARING is set as OFF while the TFM_CODE_SHARING_PATH is set as not empty, then report an error message.",
+      "revId": "7e21a7db055a94d58d448fb6236a64078208afcc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0ac873d6_d470d5b6",
         "filename": "toolchain_GNUARM.cmake",
         "patchSetId": 6
