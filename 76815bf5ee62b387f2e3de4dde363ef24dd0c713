@@ -166,6 +166,30 @@
       "revId": "76815bf5ee62b387f2e3de4dde363ef24dd0c713",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2723309c_5565c024",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-12-03T07:08:51Z",
+      "side": 1,
+      "message": "And, suggest to turn off logs for release builds - just as MCUBoot logs - in the release.cmake an minsizerel.cmake.",
+      "parentUuid": "85c0f345_7f495162",
+      "range": {
+        "startLine": 30,
+        "startChar": 40,
+        "endLine": 30,
+        "endChar": 41
+      },
+      "revId": "76815bf5ee62b387f2e3de4dde363ef24dd0c713",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
