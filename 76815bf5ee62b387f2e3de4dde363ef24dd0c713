@@ -46,6 +46,30 @@
       "revId": "76815bf5ee62b387f2e3de4dde363ef24dd0c713",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dcacacbd_d8a7718b",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-12-03T02:45:57Z",
+      "side": 1,
+      "message": "I don\u0027t think so. TFM_PARTITION_LOG_LEVEL_XX is defined in c header file.\nCMake is not able to reference those.",
+      "parentUuid": "a8af9118_c2e618bb",
+      "range": {
+        "startLine": 30,
+        "startChar": 40,
+        "endLine": 30,
+        "endChar": 41
+      },
+      "revId": "76815bf5ee62b387f2e3de4dde363ef24dd0c713",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
