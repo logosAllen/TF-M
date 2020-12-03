@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d3e148e6_6f4464e2",
+        "filename": "cmake/Common/WeakenSymbols.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-12-03T06:57:33Z",
+      "side": 1,
+      "message": "This variable should be empty. The value of OBJCOPY should be \"OBJCOPY-NOTFOUND\".",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 21
+      },
+      "revId": "48653f29a1fc189cbf8007ff802a938deeadd1b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}

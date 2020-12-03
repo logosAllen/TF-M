@@ -22,6 +22,29 @@
       "revId": "7e21a7db055a94d58d448fb6236a64078208afcc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "392a14f4_40c68f42",
+        "filename": "cmake/Common/WeakenSymbols.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-12-03T06:57:33Z",
+      "side": 1,
+      "message": "As the variable LIB_LIST is a list, its content should be \"mbedcrypto;tfm_partition_crypto;tfm_partition_audit;tfm_partition_attestation;tfm_partition_ps;tfm_partition_its;tfm_partition_platform;platform_s;tfm_sprt;tfm_spm\". So no need to replace \" \" with \";\" here.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 45
+      },
+      "revId": "7e21a7db055a94d58d448fb6236a64078208afcc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
