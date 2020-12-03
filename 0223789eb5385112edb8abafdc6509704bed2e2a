@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97f23fc1_968945f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-12-03T10:11:44Z",
+      "side": 1,
+      "message": "My understanding is that the keyword \"static\" restricts the effect scope within the file it is defined. So it still works even though two difference files contain the same symbol. Not sure whether changing it from file scopt to globle scrope will bring any other impact.",
+      "revId": "0223789eb5385112edb8abafdc6509704bed2e2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
