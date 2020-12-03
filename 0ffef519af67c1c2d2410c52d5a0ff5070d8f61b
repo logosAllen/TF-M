@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "ec7fad0b_dffb27db",
+        "filename": "secure_fw/partitions/lib/sprt/include/tfm_sp_log.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-12-03T02:29:32Z",
+      "side": 1,
+      "message": "The tfm_sp_log.h is kind of wrapper of tfm_sp_log_raw.\nSo if tfm_sp_log had a alternative, here, we could have a alternative LOG_INFFMT as well.\nAnd then the user such as crypto, does not need to change its code.\nThe purpose is to make the low level log implementation agnostic to log users.",
+      "parentUuid": "ed47532e_293d3e65",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 54
+      },
+      "revId": "0ffef519af67c1c2d2410c52d5a0ff5070d8f61b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "da3624b9_fe0fcb53",
         "filename": "secure_fw/partitions/lib/sprt/include/tfm_sp_log_raw.h",
         "patchSetId": 5
