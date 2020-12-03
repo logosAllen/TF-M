@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf5e4436_b4190d8e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-12-03T12:01:43Z",
+      "side": 1,
+      "message": "This sentence is a bit too hard. The library mode already disables interrupts when doing this validation hence NS world will not be able to pre-empt it. So it is already taking care of the TOCTOU aspect. There are some theritical cases where other agents with access to NSPE can cause this corruption. So this patch is  hardening against that.",
+      "revId": "dc0b4ab5070973dca8e6149cc4570eac89fe3f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7276f2b_35429b63",
+        "filename": "secure_fw/spm/cmsis_func/spm_func.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-12-03T12:01:43Z",
+      "side": 1,
+      "message": "Reuse tfm_copy_iovec_parameters() got this functionaliyt. Perhaps embed iovec_args in this struct.",
+      "revId": "dc0b4ab5070973dca8e6149cc4570eac89fe3f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6c41c06_b661cd39",
+        "filename": "secure_fw/spm/cmsis_func/spm_func.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-12-03T12:01:43Z",
+      "side": 1,
+      "message": "This loop can be more efficient is a struct copy is done rather by field. But is unrelated to this change and needs to be a different patch.",
+      "revId": "dc0b4ab5070973dca8e6149cc4570eac89fe3f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93de31dd_04bc3ccd",
+        "filename": "secure_fw/spm/cmsis_func/spm_func.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-12-03T12:01:43Z",
+      "side": 1,
+      "message": "Another optimization could be to copy IOVECs to runtime_data before validation then on success we can avoid another memcpy. If validation fails then the runtime data can be invalidated. So the extra overhead would be only for the failure path.",
+      "revId": "dc0b4ab5070973dca8e6149cc4570eac89fe3f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
