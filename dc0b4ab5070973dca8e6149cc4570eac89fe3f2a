@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "22b48b16_4130807e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-03T12:36:50Z",
+      "side": 1,
+      "message": "Will improve the imprecise description :)",
+      "parentUuid": "cf5e4436_b4190d8e",
+      "revId": "dc0b4ab5070973dca8e6149cc4570eac89fe3f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d7276f2b_35429b63",
         "filename": "secure_fw/spm/cmsis_func/spm_func.c",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2020-12-03T12:01:43Z",
       "side": 1,
       "message": "Reuse tfm_copy_iovec_parameters() got this functionaliyt. Perhaps embed iovec_args in this struct.",
+      "revId": "dc0b4ab5070973dca8e6149cc4570eac89fe3f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2e9b79f_ad5edf67",
+        "filename": "secure_fw/spm/cmsis_func/spm_func.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-03T12:36:50Z",
+      "side": 1,
+      "message": "I had the same idea but changed my mind because of the tricky orig_outvec.\nBut you are correct that it is more convenient if orig_outvec is handled separately.",
+      "parentUuid": "d7276f2b_35429b63",
       "revId": "dc0b4ab5070973dca8e6149cc4570eac89fe3f2a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "ddfd315e_ac146048",
+        "filename": "secure_fw/spm/cmsis_func/spm_func.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-03T12:36:50Z",
+      "side": 1,
+      "message": "It can be enhanced later.",
+      "parentUuid": "f6c41c06_b661cd39",
+      "revId": "dc0b4ab5070973dca8e6149cc4570eac89fe3f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "93de31dd_04bc3ccd",
         "filename": "secure_fw/spm/cmsis_func/spm_func.c",
         "patchSetId": 1
@@ -64,6 +118,24 @@
       "writtenOn": "2020-12-03T12:01:43Z",
       "side": 1,
       "message": "Another optimization could be to copy IOVECs to runtime_data before validation then on success we can avoid another memcpy. If validation fails then the runtime data can be invalidated. So the extra overhead would be only for the failure path.",
+      "revId": "dc0b4ab5070973dca8e6149cc4570eac89fe3f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50015e86_47fd630b",
+        "filename": "secure_fw/spm/cmsis_func/spm_func.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-03T12:36:50Z",
+      "side": 1,
+      "message": "Yes and I tried a bit. But it requires some more complex changes to re-order the steps.\nI\u0027d like to make this patch as a small and quick one to improve the protection, to prevent other security process. I will optimize the footprint and latency later.",
+      "parentUuid": "93de31dd_04bc3ccd",
       "revId": "dc0b4ab5070973dca8e6149cc4570eac89fe3f2a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
