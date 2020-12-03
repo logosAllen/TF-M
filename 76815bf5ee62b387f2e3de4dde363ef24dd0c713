@@ -70,6 +70,30 @@
       "revId": "76815bf5ee62b387f2e3de4dde363ef24dd0c713",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20a6b629_84c13fb6",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-03T02:54:07Z",
+      "side": 1,
+      "message": "I asked because it is difficult to link number \"2\" to the specific \"DEBUG\" or \"INFO\" level.\nIt would be nice to add another layer to translate the string into the definition in TF-M C code.",
+      "parentUuid": "dcacacbd_d8a7718b",
+      "range": {
+        "startLine": 30,
+        "startChar": 40,
+        "endLine": 30,
+        "endChar": 41
+      },
+      "revId": "76815bf5ee62b387f2e3de4dde363ef24dd0c713",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
