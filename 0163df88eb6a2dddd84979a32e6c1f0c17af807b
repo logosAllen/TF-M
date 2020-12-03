@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ad015e98_146e4f3b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-12-03T15:10:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59a417e8_67401ac7",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 50
+      },
+      "revId": "0163df88eb6a2dddd84979a32e6c1f0c17af807b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b86bb441_f652623f",
         "filename": "platform/ext/target/musca_b1_secure_enclave/boot_hal.c",
         "patchSetId": 16
@@ -45,6 +69,30 @@
       "revId": "0163df88eb6a2dddd84979a32e6c1f0c17af807b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0e36d3d_08e430b5",
+        "filename": "platform/ext/target/musca_b1_secure_enclave/boot_hal.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-12-03T15:10:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b86bb441_f652623f",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 51
+      },
+      "revId": "0163df88eb6a2dddd84979a32e6c1f0c17af807b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
