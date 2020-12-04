@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ce3b3fe_efc52233",
+        "filename": "secure_fw/spm/cmsis_func/spm_func.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-12-04T09:07:06Z",
+      "side": 1,
+      "message": "I guess this function is doing the same thing as before except its input is the local copy.\nWorth to move the function descriptions here, as its declaration in header has been removed.",
+      "revId": "24daac7e1820997be7e53ecbec76ed203ab8a583",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
