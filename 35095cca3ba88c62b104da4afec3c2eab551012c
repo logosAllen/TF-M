@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b9b8b29_2524587e",
+        "filename": "platform/ext/common/template/nv_counters.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-04T02:58:08Z",
+      "side": 1,
+      "message": "I guess a single output message can be put in a single line even though it is over 80 chars.",
+      "range": {
+        "startLine": 48,
+        "startChar": 12,
+        "endLine": 49,
+        "endChar": 15
+      },
+      "revId": "35095cca3ba88c62b104da4afec3c2eab551012c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
