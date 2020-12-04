@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "786a4272_b39e38f5",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-12-04T08:24:12Z",
+      "side": 1,
+      "message": "Necesssary to add \"(SE)\" as SE is referenced below.",
+      "revId": "7126ecc6fb04d24cdf77b742c422f1ec7d3ef893",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "815cc387_d1baeec5",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-12-04T08:24:12Z",
+      "side": 1,
+      "message": "I\u0027d suggest to move this note to Requirements, the reason is that when I first read this, I had this question: does this mean the host would provide secure services other than PSA RoT services? And the below section had the answer.",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 7
+      },
+      "revId": "7126ecc6fb04d24cdf77b742c422f1ec7d3ef893",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24809324_40b31b25",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-12-04T08:24:12Z",
+      "side": 1,
+      "message": "nit: prefer something like: provided by the same core or...",
+      "range": {
+        "startLine": 46,
+        "startChar": 32,
+        "endLine": 46,
+        "endChar": 42
+      },
+      "revId": "7126ecc6fb04d24cdf77b742c422f1ec7d3ef893",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "965d7808_c2c16ba5",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-12-04T08:24:12Z",
+      "side": 1,
+      "message": "v6-m, v7-m?",
+      "range": {
+        "startLine": 61,
+        "startChar": 61,
+        "endLine": 61,
+        "endChar": 71
+      },
+      "revId": "7126ecc6fb04d24cdf77b742c422f1ec7d3ef893",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a0f8e08_2f9a06e4",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-12-04T08:24:12Z",
+      "side": 1,
+      "message": "nit: are treated.",
+      "range": {
+        "startLine": 67,
+        "startChar": 26,
+        "endLine": 67,
+        "endChar": 33
+      },
+      "revId": "7126ecc6fb04d24cdf77b742c422f1ec7d3ef893",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3ba97d4_a82b35bf",
+        "filename": "docs/design_documents/secure_enclave_solution.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-12-04T08:24:12Z",
+      "side": 1,
+      "message": "Sorry, what does this mean? THe proxy parition claims all the PSA RoT services in manifest?",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 68
+      },
+      "revId": "7126ecc6fb04d24cdf77b742c422f1ec7d3ef893",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
