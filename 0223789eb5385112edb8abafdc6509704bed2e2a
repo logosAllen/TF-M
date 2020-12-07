@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d70d3c94_34eb1254",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-12-07T15:28:34Z",
+      "side": 1,
+      "message": "No other impact.",
+      "parentUuid": "97f23fc1_968945f9",
+      "revId": "0223789eb5385112edb8abafdc6509704bed2e2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a74631b_c46937f1",
         "filename": "lib/ext/mbedcrypto/0008-Enable-crypto-code-sharing-between-independent-binar.patch",
         "patchSetId": 6
@@ -30,6 +48,30 @@
       "writtenOn": "2020-12-04T03:04:24Z",
       "side": 1,
       "message": "remove the spaces",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 1
+      },
+      "revId": "0223789eb5385112edb8abafdc6509704bed2e2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b67e9072_d8e92968",
+        "filename": "lib/ext/mbedcrypto/0008-Enable-crypto-code-sharing-between-independent-binar.patch",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-12-07T15:28:34Z",
+      "side": 1,
+      "message": "It is added by git when creating the patch. do not want to manuall modify",
+      "parentUuid": "5a74631b_c46937f1",
       "range": {
         "startLine": 30,
         "startChar": 0,
