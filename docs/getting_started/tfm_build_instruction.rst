@@ -492,6 +492,29 @@ For required versions of the dependencies, refer to ``config/config_default.cmak
 .. _sphinx-build: https://www.sphinx-doc.org/en/master/man/sphinx-build.html
 .. _Doxygen: https://www.doxygen.nl
 
+TF-M Tests
+==========
+
+If dependency auto downloading is used, the TF-M build system downloads the
+tf-m-tests repo with a fixed version specified by ``TFM_TEST_REPO_VERSION`` in
+``config/config_default.cmake``. The version can a release tag or a commit hash.
+
+The version should be updated whenever there are dependency changes between the
+TF-M repo and the test repo and whenever there is a significant change in test
+repo.
+
+To update the version, a patch updating ``TFM_TEST_REPO_VERSION`` is required.
+It could be maintainer's call to decide whether to accept the patch.
+For dependency changes, it should be always accepted.
+For others, it should be decided case by case whether it's a significant change
+in the test repo.
+New release tags and bug fixes should always be considered as significant
+changes.
+
+Developers who want a different version of tf-m-tests rather than the one
+specified by ``TFM_TEST_REPO_VERSION`` can override ``TFM_TEST_REPO_PATH`` to a
+local copy with the desired version.
+
 Example: building TF-M for AN521 platform with local Mbed Crypto
 ================================================================
 
