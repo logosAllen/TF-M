@@ -9,37 +9,51 @@
  * \file its_flash_nor.h
  *
  * \brief Implementations of the flash interface functions for a NOR flash
- *        device. See its_flash.h for full documentation of functions.
+ *        device. See flash_fs/its_flash_fs.h for full documentation
+ *        of functions.
  */
 
-#include "its_flash.h"
+#ifndef __ITS_FLASH_NOR_H__
+#define __ITS_FLASH_NOR_H__
+
+#include "flash_fs/its_flash_fs.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /**
  * \brief Initialize the Flash Interface.
  */
-psa_status_t its_flash_nor_init(const struct its_flash_info_t *info);
+psa_status_t its_flash_nor_init(const struct its_flash_fs_config_t *cfg);
 
 /**
  * \brief Reads block data from the position specified by block ID and offset.
  */
-psa_status_t its_flash_nor_read(const struct its_flash_info_t *info,
+psa_status_t its_flash_nor_read(const struct its_flash_fs_config_t *cfg,
                                 uint32_t block_id, uint8_t *buff, size_t offset,
                                 size_t size);
 
 /**
  * \brief Writes block data to the position specified by block ID and offset.
  */
-psa_status_t its_flash_nor_write(const struct its_flash_info_t *info,
+psa_status_t its_flash_nor_write(const struct its_flash_fs_config_t *cfg,
                                  uint32_t block_id, const uint8_t *buff,
                                  size_t offset, size_t size);
 
 /**
  * \brief Flushes modifications to a block to flash.
  */
-psa_status_t its_flash_nor_flush(const struct its_flash_info_t *info);
+psa_status_t its_flash_nor_flush(const struct its_flash_fs_config_t *cfg);
 
 /**
  * \brief Erases block ID data.
  */
-psa_status_t its_flash_nor_erase(const struct its_flash_info_t *info,
+psa_status_t its_flash_nor_erase(const struct its_flash_fs_config_t *cfg,
                                  uint32_t block_id);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* __ITS_FLASH_NOR_H__ */

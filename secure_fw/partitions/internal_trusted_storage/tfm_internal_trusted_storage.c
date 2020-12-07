@@ -7,6 +7,8 @@
 
 #include "tfm_internal_trusted_storage.h"
 
+#include "tfm_hal_its.h"
+#include "tfm_hal_ps.h"
 #include "flash/its_flash.h"
 #include "flash_fs/its_flash_fs.h"
 #include "psa_manifest/pid.h"
@@ -14,6 +16,10 @@
 #include "tfm_its_defs.h"
 #include "tfm_its_req_mngr.h"
 #include "its_utils.h"
+
+#ifdef TFM_PARTITION_PROTECTED_STORAGE
+#include "ps_object_defs.h"
+#endif
 
 #ifndef ITS_BUF_SIZE
 /* By default, set the ITS buffer size to the max asset size so that all
@@ -32,12 +38,41 @@ static uint8_t asset_data[ITS_UTILS_ALIGN(ITS_BUF_SIZE,
 static uint8_t g_fid[ITS_FILE_ID_SIZE];
 static struct its_file_info_t g_file_info;
 
+static struct its_flash_fs_config_t fs_cfg_its = {
+    .init = ITS_FLASH_INIT,
+    .read = ITS_FLASH_READ,
+    .write = ITS_FLASH_WRITE,
+    .flush = ITS_FLASH_FLUSH,
+    .erase = ITS_FLASH_ERASE,
+    .flash_dev = (void *)&ITS_FLASH_DEV,
+    .program_unit = ITS_FLASH_ALIGNMENT,
+    .max_file_size = ITS_UTILS_ALIGN(ITS_MAX_ASSET_SIZE, ITS_FLASH_ALIGNMENT),
+    .max_num_files = ITS_NUM_ASSETS + 1,
+};
 static its_flash_fs_ctx_t fs_ctx_its;
+
+#ifdef TFM_PARTITION_PROTECTED_STORAGE
+static struct its_flash_fs_config_t fs_cfg_ps = {
+    .init = PS_FLASH_INIT,
+    .read = PS_FLASH_READ,
+    .write = PS_FLASH_WRITE,
+    .flush = PS_FLASH_FLUSH,
+    .erase = PS_FLASH_ERASE,
+    .flash_dev = (void *)&PS_FLASH_DEV,
+    .program_unit = PS_FLASH_ALIGNMENT,
+    .max_file_size = ITS_UTILS_ALIGN(PS_MAX_OBJECT_SIZE, PS_FLASH_ALIGNMENT),
+    .max_num_files = PS_MAX_NUM_OBJECTS,
+};
 static its_flash_fs_ctx_t fs_ctx_ps;
+#endif
 
 static its_flash_fs_ctx_t *get_fs_ctx(int32_t client_id)
 {
+#ifdef TFM_PARTITION_PROTECTED_STORAGE
     return (client_id == TFM_SP_PS) ? &fs_ctx_ps : &fs_ctx_its;
+#else
+    return &fs_ctx_its;
+#endif
 }
 
 /**
@@ -55,13 +90,48 @@ static void tfm_its_get_fid(int32_t client_id,
     tfm_memcpy(fid + sizeof(client_id), (const void *)&uid, sizeof(uid));
 }
 
+static void init_fs_cfg(void) {
+    size_t its_flash_area_size;
+    uint8_t its_sectors_per_block;
+
+    /* Retreive flash properties from the ITS flash device */
+    fs_cfg_its.sector_size = TFM_HAL_ITS_FLASH_DEV.GetInfo()->sector_size;
+    fs_cfg_its.erase_val = TFM_HAL_ITS_FLASH_DEV.GetInfo()->erased_value;
+
+    /* Retreive FS parameters from the ITS HAL */
+    tfm_hal_its_fs_info(&fs_cfg_its.flash_area_addr, &its_flash_area_size,
+                        &its_sectors_per_block);
+
+    /* Derive block_size and num_blocks from the HAL parameters */
+    fs_cfg_its.block_size = fs_cfg_its.sector_size * its_sectors_per_block;
+    fs_cfg_its.num_blocks = its_flash_area_size / fs_cfg_its.block_size;
+
+#ifdef TFM_PARTITION_PROTECTED_STORAGE
+    size_t ps_flash_area_size;
+    uint8_t ps_sectors_per_block;
+
+    /* Retreive flash properties from the PS flash device */
+    fs_cfg_ps.sector_size = TFM_HAL_PS_FLASH_DEV.GetInfo()->sector_size;
+    fs_cfg_ps.erase_val = TFM_HAL_PS_FLASH_DEV.GetInfo()->erased_value;
+
+    /* Retreive FS parameters from the PS HAL */
+    tfm_hal_ps_fs_info(&fs_cfg_ps.flash_area_addr, &ps_flash_area_size,
+                        &ps_sectors_per_block);
+
+    /* Derive block_size and num_blocks from the HAL parameters */
+    fs_cfg_ps.block_size = fs_cfg_ps.sector_size * ps_sectors_per_block;
+    fs_cfg_ps.num_blocks = ps_flash_area_size / fs_cfg_ps.block_size;
+#endif
+}
+
 psa_status_t tfm_its_init(void)
 {
     psa_status_t status;
 
+    init_fs_cfg();
+
     /* Initialise the ITS context */
-    status = its_flash_fs_prepare(&fs_ctx_its,
-                                  its_flash_get_info(ITS_FLASH_ID_INTERNAL));
+    status = its_flash_fs_prepare(&fs_ctx_its, &fs_cfg_its);
 #ifdef ITS_CREATE_FLASH_LAYOUT
     /* If ITS_CREATE_FLASH_LAYOUT is set, it indicates that it is required to
      * create a ITS flash layout. ITS service will generate an empty and valid
@@ -84,15 +154,13 @@ psa_status_t tfm_its_init(void)
         }
 
         /* Attempt to initialise again */
-        status = its_flash_fs_prepare(&fs_ctx_its,
-                                     its_flash_get_info(ITS_FLASH_ID_INTERNAL));
+        status = its_flash_fs_prepare(&fs_ctx_its, &fs_cfg_its);
     }
 #endif /* ITS_CREATE_FLASH_LAYOUT */
 
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
     /* Initialise the PS context */
-    status = its_flash_fs_prepare(&fs_ctx_ps,
-                                  its_flash_get_info(ITS_FLASH_ID_EXTERNAL));
+    status = its_flash_fs_prepare(&fs_ctx_ps, &fs_cfg_ps);
 #ifdef PS_CREATE_FLASH_LAYOUT
     /* If PS_CREATE_FLASH_LAYOUT is set, it indicates that it is required to
      * create a PS flash layout. PS service will generate an empty and valid
@@ -115,8 +183,7 @@ psa_status_t tfm_its_init(void)
         }
 
         /* Attempt to initialise again */
-        status = its_flash_fs_prepare(&fs_ctx_ps,
-                                     its_flash_get_info(ITS_FLASH_ID_EXTERNAL));
+        status = its_flash_fs_prepare(&fs_ctx_ps, &fs_cfg_ps);
     }
 #endif /* PS_CREATE_FLASH_LAYOUT */
 
