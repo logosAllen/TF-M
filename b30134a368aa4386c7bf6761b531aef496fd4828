@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "b9d93c51_938466e0",
+        "filename": "docs/reference/services/tfm_psa_proxy_integration_guide.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-12-07T12:12:40Z",
+      "side": 1,
+      "message": "I also think PSA Client call parameters is better, changed it.",
+      "parentUuid": "7ca41812_f315174c",
+      "range": {
+        "startLine": 14,
+        "startChar": 25,
+        "endLine": 14,
+        "endChar": 28
+      },
+      "revId": "b30134a368aa4386c7bf6761b531aef496fd4828",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7692435c_c48bc907",
         "filename": "docs/reference/services/tfm_psa_proxy_integration_guide.rst",
         "patchSetId": 19
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "ad29d199_5999bfe9",
+        "filename": "docs/reference/services/tfm_psa_proxy_integration_guide.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-12-07T12:12:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7692435c_c48bc907",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 10
+      },
+      "revId": "b30134a368aa4386c7bf6761b531aef496fd4828",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7337433f_cfec6106",
         "filename": "docs/reference/services/tfm_psa_proxy_integration_guide.rst",
         "patchSetId": 19
@@ -107,6 +155,30 @@
       "writtenOn": "2020-12-07T07:00:19Z",
       "side": 1,
       "message": "So PS ID is forwarded as is, while the SE is expecting negative IDs, would this (the positive PS ID) cause any errors in mail box? Or does the mail box validate client IDs?",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 47
+      },
+      "revId": "b30134a368aa4386c7bf6761b531aef496fd4828",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6439a649_00af954a",
+        "filename": "docs/reference/services/tfm_psa_proxy_integration_guide.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-12-07T12:12:40Z",
+      "side": 1,
+      "message": "So PS services are provided by SE currently, and client IDs are not checked nor used in mailbox currently. So it is needed to implement the client ID forwarding and the client ID transformation too.",
+      "parentUuid": "7337433f_cfec6106",
       "range": {
         "startLine": 29,
         "startChar": 6,
@@ -165,6 +237,54 @@
     },
     {
       "key": {
+        "uuid": "a66d24e1_0dae0d28",
+        "filename": "docs/reference/services/tfm_psa_proxy_integration_guide.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-12-07T12:12:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ec1d535_b64daf6b",
+      "range": {
+        "startLine": 33,
+        "startChar": 75,
+        "endLine": 33,
+        "endChar": 78
+      },
+      "revId": "b30134a368aa4386c7bf6761b531aef496fd4828",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9472642c_60ef506a",
+        "filename": "docs/reference/services/tfm_psa_proxy_integration_guide.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-12-07T12:12:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e25dd37_03233295",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 9
+      },
+      "revId": "b30134a368aa4386c7bf6761b531aef496fd4828",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fceb1a65_c1a60b06",
         "filename": "docs/reference/services/tfm_psa_proxy_integration_guide.rst",
         "patchSetId": 19
@@ -185,6 +305,30 @@
       "revId": "b30134a368aa4386c7bf6761b531aef496fd4828",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e042e8d_4b0cf81b",
+        "filename": "docs/reference/services/tfm_psa_proxy_integration_guide.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-12-07T12:12:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fceb1a65_c1a60b06",
+      "range": {
+        "startLine": 40,
+        "startChar": 12,
+        "endLine": 40,
+        "endChar": 23
+      },
+      "revId": "b30134a368aa4386c7bf6761b531aef496fd4828",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -211,6 +355,30 @@
     },
     {
       "key": {
+        "uuid": "dba7a879_9817d7d3",
+        "filename": "secure_fw/partitions/psa_proxy/CMakeLists.txt",
+        "patchSetId": 19
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-12-07T12:12:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bacd505_7627ef94",
+      "range": {
+        "startLine": 12,
+        "startChar": 31,
+        "endLine": 12,
+        "endChar": 36
+      },
+      "revId": "b30134a368aa4386c7bf6761b531aef496fd4828",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b1f28d9_b01bed74",
         "filename": "secure_fw/partitions/psa_proxy/CMakeLists.txt",
         "patchSetId": 19
@@ -231,6 +399,30 @@
       "revId": "b30134a368aa4386c7bf6761b531aef496fd4828",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66538549_62f7e050",
+        "filename": "secure_fw/partitions/psa_proxy/CMakeLists.txt",
+        "patchSetId": 19
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-12-07T12:12:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b1f28d9_b01bed74",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 43
+      },
+      "revId": "b30134a368aa4386c7bf6761b531aef496fd4828",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -257,6 +449,30 @@
     },
     {
       "key": {
+        "uuid": "055d5e28_975b786e",
+        "filename": "secure_fw/partitions/psa_proxy/CMakeLists.txt",
+        "patchSetId": 19
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-12-07T12:12:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f47b28c_25b277bc",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 44
+      },
+      "revId": "b30134a368aa4386c7bf6761b531aef496fd4828",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e127cb84_60e190bd",
         "filename": "secure_fw/partitions/psa_proxy/psa_proxy.c",
         "patchSetId": 19
@@ -268,6 +484,30 @@
       "writtenOn": "2020-12-07T07:00:19Z",
       "side": 1,
       "message": "What\u0027s this include for?\nI suppose this header should be used within the SPM only.",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "b30134a368aa4386c7bf6761b531aef496fd4828",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "935616b2_138f5faa",
+        "filename": "secure_fw/partitions/psa_proxy/psa_proxy.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-12-07T12:12:40Z",
+      "side": 1,
+      "message": "That is included to have TFM_CONN_HANDLE_MAX_NUM macro, but I agree this is a shortcut. So I removed the header, and added a local macro instead with a comment.",
+      "parentUuid": "e127cb84_60e190bd",
       "range": {
         "startLine": 11,
         "startChar": 10,
@@ -327,6 +567,30 @@
     },
     {
       "key": {
+        "uuid": "30a7021f_33a14f94",
+        "filename": "secure_fw/partitions/psa_proxy/psa_proxy.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-12-07T12:12:40Z",
+      "side": 1,
+      "message": "psa_panic() does not return, but I would also keep the break here.",
+      "parentUuid": "83be9a6e_f262ab75",
+      "range": {
+        "startLine": 173,
+        "startChar": 7,
+        "endLine": 173,
+        "endChar": 14
+      },
+      "revId": "b30134a368aa4386c7bf6761b531aef496fd4828",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7ac651d8_53c639a4",
         "filename": "secure_fw/partitions/psa_proxy/psa_proxy.c",
         "patchSetId": 19
@@ -347,6 +611,30 @@
       "revId": "b30134a368aa4386c7bf6761b531aef496fd4828",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ecaac39_a91c2995",
+        "filename": "secure_fw/partitions/psa_proxy/psa_proxy.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-12-07T12:12:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ac651d8_53c639a4",
+      "range": {
+        "startLine": 177,
+        "startChar": 71,
+        "endLine": 177,
+        "endChar": 86
+      },
+      "revId": "b30134a368aa4386c7bf6761b531aef496fd4828",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -373,6 +661,30 @@
     },
     {
       "key": {
+        "uuid": "c66a09e4_12372991",
+        "filename": "secure_fw/partitions/psa_proxy/psa_proxy.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-12-07T12:12:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c50748c_5fca7dab",
+      "range": {
+        "startLine": 197,
+        "startChar": 13,
+        "endLine": 197,
+        "endChar": 14
+      },
+      "revId": "b30134a368aa4386c7bf6761b531aef496fd4828",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "057d3476_5d98f68a",
         "filename": "secure_fw/partitions/psa_proxy/psa_proxy.c",
         "patchSetId": 19
@@ -384,6 +696,30 @@
       "writtenOn": "2020-12-07T07:00:19Z",
       "side": 1,
       "message": "I guess at this point, the SE has already bootup.\nSo this function should directly return, right?\nAnd I didn\u0027t find the implementation for B1-SE?",
+      "range": {
+        "startLine": 248,
+        "startChar": 8,
+        "endLine": 248,
+        "endChar": 44
+      },
+      "revId": "b30134a368aa4386c7bf6761b531aef496fd4828",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc193f8c_c508f974",
+        "filename": "secure_fw/partitions/psa_proxy/psa_proxy.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-12-07T12:12:40Z",
+      "side": 1,
+      "message": "That function is for synchronization with SE, comes from the mailbox interface.\nIn Musca-B1 case you are right, SE is already running at this point and ready to accept connections, so I only send a message to SE to let it know proxy is ready.\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/5663/21/platform/ext/target/musca_b1/mailbox/platform_multicore.c\n\nBut other platforms might implement different boot-up, so waiting might will be needed.",
+      "parentUuid": "057d3476_5d98f68a",
       "range": {
         "startLine": 248,
         "startChar": 8,
