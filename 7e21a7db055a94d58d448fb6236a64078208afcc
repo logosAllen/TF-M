@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3619d252_d21d5899",
+        "filename": "bl2/src/shared_symbol_template.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-12-07T15:31:38Z",
+      "side": 1,
+      "message": "Have you migth enabled encrypted image support by -DMCUBOOT_ENC_IMAGES\u003dON -DMCUBOOT_ENCRYPT_RSA\u003dON? \n\nSymbols are picked from MCUboot build with default settings. AES is not used there.",
+      "parentUuid": "8fd1a4de_ef3ac83b",
+      "revId": "7e21a7db055a94d58d448fb6236a64078208afcc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1761913e_75a848e2",
         "filename": "cmake/Common/StripUnsharedCode.cmake",
         "patchSetId": 6
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "9cc2d10b_80c596a4",
+        "filename": "cmake/Common/StripUnsharedCode.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-12-07T15:31:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1761913e_75a848e2",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 16
+      },
+      "revId": "7e21a7db055a94d58d448fb6236a64078208afcc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f3c9c0a_6cecd9b8",
         "filename": "cmake/Common/WeakenSymbols.cmake",
         "patchSetId": 6
@@ -53,6 +95,30 @@
       "writtenOn": "2020-12-03T07:51:48Z",
       "side": 1,
       "message": "If all the shared libraries are weak, then it will always use the symbols in the SPE libraries if exist. In this way, the code sharing actually does not save the memory, on the other hand, the share ram area is still used for the shared symbols. Not sure whether this is reasonable.",
+      "range": {
+        "startLine": 8,
+        "startChar": 79,
+        "endLine": 9,
+        "endChar": 75
+      },
+      "revId": "7e21a7db055a94d58d448fb6236a64078208afcc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99308a9d_85e4eebe",
+        "filename": "cmake/Common/WeakenSymbols.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-12-07T15:31:38Z",
+      "side": 1,
+      "message": "The symbols in the SPE libraries are not weak. This cause the symbol collison  when linking the shared code to SPE. This scripts gets a list of the libraries and a list of the symbols which are going to be shared. Iterates over the libraries and in a postbuild steps modifes the symbols in the original SPE libraries to be weak. In this way the symbols won\u0027t collide. But only those symbols changed to be weak which are in the to be shared list. Others are not touched.",
+      "parentUuid": "4f3c9c0a_6cecd9b8",
       "range": {
         "startLine": 8,
         "startChar": 79,
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "a9858969_c6c11d63",
+        "filename": "cmake/Common/WeakenSymbols.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-12-07T15:31:38Z",
+      "side": 1,
+      "message": "Unfortuntaly when calling the WeakenSymbols CMake scripts the semicolons is replaced with spaces. So the scripts gets a space separated list. Here needs to restore the original seperator to be able to handel the variable as a list.",
+      "parentUuid": "392a14f4_40c68f42",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 45
+      },
+      "revId": "7e21a7db055a94d58d448fb6236a64078208afcc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9ddecbb_aeffce64",
         "filename": "config/config_default.cmake",
         "patchSetId": 6
@@ -105,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "761596e1_495c9c0c",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-12-07T15:31:38Z",
+      "side": 1,
+      "message": "ACK, will do in other change.",
+      "parentUuid": "a9ddecbb_aeffce64",
+      "revId": "7e21a7db055a94d58d448fb6236a64078208afcc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0ac873d6_d470d5b6",
         "filename": "toolchain_GNUARM.cmake",
         "patchSetId": 6
@@ -116,6 +224,30 @@
       "writtenOn": "2020-12-03T09:36:02Z",
       "side": 1,
       "message": "I have an question here.\nThis line has set the target tfm_s to link the shared_code.axf which should only contains the symbols with absolute address that is used for share. But before calling the macro compiler_link_shared_code, the target tfm_s has already links in the libraries listed in LIB_LIST. It seems the symbols is linked in twice in the target tfm_s.\nCould you help explain it?",
+      "range": {
+        "startLine": 263,
+        "startChar": 4,
+        "endLine": 263,
+        "endChar": 84
+      },
+      "revId": "7e21a7db055a94d58d448fb6236a64078208afcc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cd9a76b_efd32a57",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-12-07T15:31:38Z",
+      "side": 1,
+      "message": "Yes, you are right, they are passed to the linker twice. To avoid the collison the compiler_weaken_symbol() is called, which modifies the original libraries (prior the linking) to mark the shared symbols to be weak. In this way the linker will prefer the symbols from the shared_code.axf rather picking them from the original libraries.",
+      "parentUuid": "0ac873d6_d470d5b6",
       "range": {
         "startLine": 263,
         "startChar": 4,
