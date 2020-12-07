@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2021, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -157,3 +157,10 @@ if(BL2)
             native_drivers
     )
 endif()
+
+#========================= Crypto =============================================#
+
+target_sources(tfm_partition_crypto
+    PRIVATE
+        ${CMAKE_SOURCE_DIR}/platform/ext/common/template/crypto_nv_seed.c
+)
