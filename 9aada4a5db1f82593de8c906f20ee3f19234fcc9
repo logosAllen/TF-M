@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46729df8_f3d0e2a4",
+        "filename": "cmake/install.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-12-07T09:31:03Z",
+      "side": 1,
+      "message": "Should probably be something like ([\\\\/\\\\\\]) with a capture group in the replace to deal with windows-style \\ paths",
+      "range": {
+        "startLine": 11,
+        "startChar": 29,
+        "endLine": 11,
+        "endChar": 32
+      },
+      "revId": "9aada4a5db1f82593de8c906f20ee3f19234fcc9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
