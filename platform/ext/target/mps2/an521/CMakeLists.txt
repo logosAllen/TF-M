@@ -157,3 +157,10 @@ if(BL2)
             native_drivers
     )
 endif()
+
+#========================= Crypto =============================================#
+
+target_sources(tfm_psa_rot_partition_crypto
+    PRIVATE
+        ${CMAKE_SOURCE_DIR}/platform/ext/common/template/crypto_nv_seed.c
+)
