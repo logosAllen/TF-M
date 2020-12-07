@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3250767_51e5a659",
+        "filename": "secure_fw/spm/cmsis_func/spm_func.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-12-07T01:09:21Z",
+      "side": 1,
+      "message": "Hmmm...the prototype of the functions is actually changed, so you can not literally move the descriptions here.\nargs-\u003eiovec_ptr.",
+      "range": {
+        "startLine": 421,
+        "startChar": 14,
+        "endLine": 421,
+        "endChar": 29
+      },
+      "revId": "c34a3271f9b7cde2d64fc3c17c4742984f185acc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
