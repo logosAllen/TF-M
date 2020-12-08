@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48917715_dcd39464",
+        "filename": "platform/ext/target/musca_b1_secure_enclave/config.cmake",
+        "patchSetId": 19
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-12-08T07:17:54Z",
+      "side": 1,
+      "message": "What about TEST_S and TEST_NS? I guess they shouldn\u0027t be enabled on SE.\nAnd isolation level? I guess the SE is one security domain should force level 1.",
+      "revId": "b90c00f64ab734fc4e6681c2894f0e148113ff2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
