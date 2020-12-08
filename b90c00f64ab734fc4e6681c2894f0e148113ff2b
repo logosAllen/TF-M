@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "21a9c886_74316695",
+        "filename": "docs/introduction/readme.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-08T09:39:10Z",
+      "side": 1,
+      "message": "Can we prevent the technical details here? It is unnecessary to specify the difference here.",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 19
+      },
+      "revId": "b90c00f64ab734fc4e6681c2894f0e148113ff2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "48917715_dcd39464",
         "filename": "platform/ext/target/musca_b1_secure_enclave/config.cmake",
         "patchSetId": 19
@@ -49,6 +72,41 @@
       "side": 1,
       "message": "I guess you can just \"FORCE\" these configurations here, as you did for the others here.",
       "parentUuid": "58a13423_70a16d1d",
+      "revId": "b90c00f64ab734fc4e6681c2894f0e148113ff2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52408d6d_9a97e4e3",
+        "filename": "platform/ext/target/musca_b1_secure_enclave/config.cmake",
+        "patchSetId": 19
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-08T09:39:10Z",
+      "side": 1,
+      "message": "I guess probably all \"FORCE\" are unnecessary here since platform specific config is included prior to the default one.",
+      "parentUuid": "144e0947_9ca30e4c",
+      "revId": "b90c00f64ab734fc4e6681c2894f0e148113ff2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe0933aa_6b7e375a",
+        "filename": "platform/ext/target/musca_b1_secure_enclave/preload_ns.cmake",
+        "patchSetId": 19
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-08T09:39:10Z",
+      "side": 1,
+      "message": "I guess it can be improved later in TF-M that if NS is not selected, preload_ns can be ignored.",
       "revId": "b90c00f64ab734fc4e6681c2894f0e148113ff2b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
