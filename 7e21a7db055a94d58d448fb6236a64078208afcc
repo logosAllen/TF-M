@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "10c9611d_66276a5b",
+        "filename": "bl2/src/shared_symbol_template.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-12-08T05:48:32Z",
+      "side": 1,
+      "message": "NO, I just build the system by running\ncmake -S . -B cmake_build -DTFM_PLATFORM\u003dmusca_b1\n\nAfter the build finished, I run the command\narm-none-eabi-nm ./install/outputs/MUSCA_B1/bl2.axf | grep -E \u0027*mbedtls*\u0027| grep -E \u0027T\u0027\n\nThe result is listed below:\n1a0056c8 T mbedtls_aes_crypt_ecb\n1a005678 T mbedtls_aes_free\n1a005658 T mbedtls_aes_init\n1a005684 T mbedtls_aes_setkey_enc\n1a002610 T mbedtls_asn1_get_len\n1a0026c8 T mbedtls_asn1_get_mpi\n1a0026a0 T mbedtls_asn1_get_tag\n1a002d78 T mbedtls_calloc\n1a0051dc T mbedtls_ctr_drbg_free\n1a0051c8 T mbedtls_ctr_drbg_init\n1a00535c T mbedtls_ctr_drbg_random\n1a005268 T mbedtls_ctr_drbg_random_with_add\n1a0051f8 T mbedtls_ctr_drbg_seed\n1a0054e0 T mbedtls_entropy_free\n1a005500 T mbedtls_entropy_func\n1a00548c T mbedtls_entropy_init\n1a002d84 T mbedtls_free\n1a005720 T mbedtls_hardware_poll\n1a002d14 T mbedtls_memory_buffer_alloc_init\n1a00438c T mbedtls_mng_lcsGet\n1a004350 T mbedtls_mng_otpWordRead\n1a002864 T mbedtls_mpi_bitlen\n1a00295c T mbedtls_mpi_cmp_mpi\n1a002794 T mbedtls_mpi_copy\n1a00276c T mbedtls_mpi_free\n1a002828 T mbedtls_mpi_lset\n1a0028cc T mbedtls_mpi_read_binary\n1a0028c0 T mbedtls_mpi_size\n1a002d90 T mbedtls_platform_set_calloc_free\n1a002da4 T mbedtls_platform_zeroize\n1a002f5c T mbedtls_rsa_check_pubkey\n1a0031c4 T mbedtls_rsa_free\n1a003250 T mbedtls_rsa_import\n1a002edc T mbedtls_rsa_init\n1a002fc8 T mbedtls_rsa_public\n1a003330 T mbedtls_sha256_finish_ret\n1a0032ec T mbedtls_sha256_free\n1a0032c4 T mbedtls_sha256_init\n1a005608 T mbedtls_sha256_ret\n1a0032f8 T mbedtls_sha256_starts_ret\n1a003320 T mbedtls_sha256_update_ret\n1a003f28 T mbedtls_sha_finish_internal\n1a003f00 T mbedtls_sha_starts_internal\n1a003f84 T mbedtls_sha_update_internal\n1a003eec T mbedtls_zeroize_internal\n\nIt seems there are lots global functions which are not listed in this file.",
+      "parentUuid": "3619d252_d21d5899",
+      "revId": "7e21a7db055a94d58d448fb6236a64078208afcc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1761913e_75a848e2",
         "filename": "cmake/Common/StripUnsharedCode.cmake",
         "patchSetId": 6
@@ -131,6 +149,30 @@
     },
     {
       "key": {
+        "uuid": "01916bd6_1bbf0a9d",
+        "filename": "cmake/Common/WeakenSymbols.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-12-08T05:48:32Z",
+      "side": 1,
+      "message": "Got it, the reason to make the symbols in the libraries to be weak is to avoid link time conflict so that the the symbol in the .a is abandoned by the link tool if that symbol is in the shared.axf.\nFair enough.",
+      "parentUuid": "99308a9d_85e4eebe",
+      "range": {
+        "startLine": 8,
+        "startChar": 79,
+        "endLine": 9,
+        "endChar": 75
+      },
+      "revId": "7e21a7db055a94d58d448fb6236a64078208afcc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "392a14f4_40c68f42",
         "filename": "cmake/Common/WeakenSymbols.cmake",
         "patchSetId": 6
@@ -166,6 +208,30 @@
       "side": 1,
       "message": "Unfortuntaly when calling the WeakenSymbols CMake scripts the semicolons is replaced with spaces. So the scripts gets a space separated list. Here needs to restore the original seperator to be able to handel the variable as a list.",
       "parentUuid": "392a14f4_40c68f42",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 45
+      },
+      "revId": "7e21a7db055a94d58d448fb6236a64078208afcc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a9172a49_872e30ca",
+        "filename": "cmake/Common/WeakenSymbols.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-12-08T05:48:32Z",
+      "side": 1,
+      "message": "ACK",
+      "parentUuid": "a9858969_c6c11d63",
       "range": {
         "startLine": 42,
         "startChar": 0,
@@ -257,6 +323,30 @@
       "revId": "7e21a7db055a94d58d448fb6236a64078208afcc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f16dfcef_3a6884c9",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-12-08T05:48:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8cd9a76b_efd32a57",
+      "range": {
+        "startLine": 263,
+        "startChar": 4,
+        "endLine": 263,
+        "endChar": 84
+      },
+      "revId": "7e21a7db055a94d58d448fb6236a64078208afcc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
