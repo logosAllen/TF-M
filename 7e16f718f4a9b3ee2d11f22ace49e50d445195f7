@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66b37c01_4de40db1",
+        "filename": "platform/ext/target/nordic_nrf/common/core/plat_test.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000441
+      },
+      "writtenOn": "2020-12-08T10:59:12Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the interrupt for TIMER1 be also enabled in NVIC here? Or is it enabled in some other place that I could not find?",
+      "revId": "7e16f718f4a9b3ee2d11f22ace49e50d445195f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20280b91_2fb613d0",
+        "filename": "platform/ext/target/nordic_nrf/common/core/plat_test.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000441
+      },
+      "writtenOn": "2020-12-08T10:59:12Z",
+      "side": 1,
+      "message": "I just realized that this won\u0027t build for TFM_IRQ_TEST\u003dON, as this symbol will be defined twice then (see https://review.trustedfirmware.org/plugins/gitiles/TF-M/tf-m-tests/+/refs/heads/master/test/suites/core/non_secure/core_ns_positive_testsuite.c#493).\nPerhaps those added functions should be conditionally compiled only for PSA tests?",
+      "revId": "7e16f718f4a9b3ee2d11f22ace49e50d445195f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
