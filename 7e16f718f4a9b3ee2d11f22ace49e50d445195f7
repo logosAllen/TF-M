@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "ca64d450_002e4c14",
+        "filename": "platform/ext/target/nordic_nrf/common/core/plat_test.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000441
+      },
+      "writtenOn": "2020-12-08T12:21:18Z",
+      "side": 1,
+      "message": "nrf_timer_int_enable() only enables the interrupt to be generated on a given event, but you need to also enable the interrupt to be handled by NVIC, so you need to call NVIC_EnableIRQ(TIMER1_IRQn).",
+      "parentUuid": "943f6bff_e7c63287",
+      "revId": "7e16f718f4a9b3ee2d11f22ace49e50d445195f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "20280b91_2fb613d0",
         "filename": "platform/ext/target/nordic_nrf/common/core/plat_test.c",
         "patchSetId": 3
