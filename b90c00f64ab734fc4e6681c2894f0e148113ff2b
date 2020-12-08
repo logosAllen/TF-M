@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9b7d2a7b_0d74b520",
+        "filename": "docs/introduction/readme.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-12-08T11:50:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21a9c886_74316695",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 19
+      },
+      "revId": "b90c00f64ab734fc4e6681c2894f0e148113ff2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb6ef466_a53ec4a0",
         "filename": "platform/ext/target/musca_b1_secure_enclave/CMakeLists.txt",
         "patchSetId": 19
@@ -36,6 +60,30 @@
       "writtenOn": "2020-12-08T09:43:44Z",
       "side": 1,
       "message": "It can be wrapped by if (NS) to get rid of setting up unused platform_ns",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 0
+      },
+      "revId": "b90c00f64ab734fc4e6681c2894f0e148113ff2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59274594_faad5be8",
+        "filename": "platform/ext/target/musca_b1_secure_enclave/CMakeLists.txt",
+        "patchSetId": 19
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-12-08T11:50:30Z",
+      "side": 1,
+      "message": "It is similar to preload_ns.cmake, this is now required by TF-M\u0027s cmake config but otherwise should be deleted.",
+      "parentUuid": "cb6ef466_a53ec4a0",
       "range": {
         "startLine": 85,
         "startChar": 1,
@@ -155,6 +203,24 @@
     },
     {
       "key": {
+        "uuid": "a7ef985c_396c1494",
+        "filename": "platform/ext/target/musca_b1_secure_enclave/config.cmake",
+        "patchSetId": 19
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-12-08T11:50:30Z",
+      "side": 1,
+      "message": "I checked and FORCE overwrites the cli parameters, so I add TEST_S, TEST_NS and isolation level default.",
+      "parentUuid": "b2b01281_137b2b28",
+      "revId": "b90c00f64ab734fc4e6681c2894f0e148113ff2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fe0933aa_6b7e375a",
         "filename": "platform/ext/target/musca_b1_secure_enclave/preload_ns.cmake",
         "patchSetId": 19
@@ -166,6 +232,24 @@
       "writtenOn": "2020-12-08T09:39:10Z",
       "side": 1,
       "message": "I guess it can be improved later in TF-M that if NS is not selected, preload_ns can be ignored.",
+      "revId": "b90c00f64ab734fc4e6681c2894f0e148113ff2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b60a43ce_73b3ecaa",
+        "filename": "platform/ext/target/musca_b1_secure_enclave/preload_ns.cmake",
+        "patchSetId": 19
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000292
+      },
+      "writtenOn": "2020-12-08T11:50:30Z",
+      "side": 1,
+      "message": "Yes, that would be great if this file could be deleted.",
+      "parentUuid": "fe0933aa_6b7e375a",
       "revId": "b90c00f64ab734fc4e6681c2894f0e148113ff2b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
