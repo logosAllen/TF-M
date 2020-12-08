@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "6ccc0b29_7af11484",
+        "filename": "bl2/src/shared_symbol_template.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-12-08T13:35:02Z",
+      "side": 1,
+      "message": "These *_aes_* symbols just present on Musca-B1, because it relies on the CC312 HW + SW stack for crypto.  I have added only those symbols which are present in the executable regardless of the MCUboot build config. So this is just a minimal set. It can be extended depending on the MCUboot config (encrypted images support, crypto accelerator, etc).\n\nThe expectation is that end-user is going to customize this file to share the most symbol what is possible.",
+      "parentUuid": "10c9611d_66276a5b",
+      "revId": "7e21a7db055a94d58d448fb6236a64078208afcc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1761913e_75a848e2",
         "filename": "cmake/Common/StripUnsharedCode.cmake",
         "patchSetId": 6
