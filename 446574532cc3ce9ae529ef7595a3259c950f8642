@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a08b8d3_79c3724b",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-12-08T09:38:37Z",
+      "side": 0,
+      "message": "I guess a more clever way is to make the tfm_secure_api `INTERFACE`.\nAnd then tfm_sprt link it `PRIVATE`ly.",
+      "range": {
+        "startLine": 12,
+        "startChar": 27,
+        "endLine": 12,
+        "endChar": 33
+      },
+      "revId": "446574532cc3ce9ae529ef7595a3259c950f8642",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
