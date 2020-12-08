@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd82937b_9419f91a",
+        "filename": "docs/reference/security_advisories/index.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-12-08T15:07:27Z",
+      "side": 0,
+      "message": "I there a reason for removing this index file? It will orphan \ndocs/reference/security_advisories/stack_seal_vulnerability.rst document ( will not include it in the documentation)\n\nShould the new file added inside this directory?",
+      "revId": "8501b37db8e038ce39eb7f1039a514edea92c96e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
