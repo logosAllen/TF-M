@@ -137,6 +137,24 @@
     },
     {
       "key": {
+        "uuid": "b2b01281_137b2b28",
+        "filename": "platform/ext/target/musca_b1_secure_enclave/config.cmake",
+        "patchSetId": 19
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-08T09:55:59Z",
+      "side": 1,
+      "message": "Those variables are set as CACHE. Thus it won\u0027t configured again in default config if it already exists in platform specific config.",
+      "parentUuid": "751d32cd_debc4816",
+      "revId": "b90c00f64ab734fc4e6681c2894f0e148113ff2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fe0933aa_6b7e375a",
         "filename": "platform/ext/target/musca_b1_secure_enclave/preload_ns.cmake",
         "patchSetId": 19
