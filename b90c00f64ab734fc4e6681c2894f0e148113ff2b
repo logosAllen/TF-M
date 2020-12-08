@@ -119,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "751d32cd_debc4816",
+        "filename": "platform/ext/target/musca_b1_secure_enclave/config.cmake",
+        "patchSetId": 19
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-12-08T09:53:29Z",
+      "side": 1,
+      "message": "Hmmm, what about user configurations in command line options? I think they have the priorities?\nIf so, then FORCE can prevent unintentional mistakes.",
+      "parentUuid": "52408d6d_9a97e4e3",
+      "revId": "b90c00f64ab734fc4e6681c2894f0e148113ff2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fe0933aa_6b7e375a",
         "filename": "platform/ext/target/musca_b1_secure_enclave/preload_ns.cmake",
         "patchSetId": 19
