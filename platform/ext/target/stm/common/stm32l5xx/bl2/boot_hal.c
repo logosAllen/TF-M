@@ -27,8 +27,23 @@
 #include "cmsis.h"
 #include "Driver_Flash.h"
 #include "region_defs.h"
-
+#if defined(FLASH_DRIVER_LIST_CNT) && (FLASH_DRIVER_LIST_CNT == 2)
+#include "flash_map/flash_map.h"
+#endif /*  defined(FLASH_DRIVER_LIST_CNT) && (FLASH_DRIVER_LIST_CNT == 2) */
 extern ARM_DRIVER_FLASH FLASH_DEV_NAME;
+#if defined(FLASH_DRIVER_LIST_CNT) && (FLASH_DRIVER_LIST_CNT == 2)
+extern ARM_DRIVER_FLASH OSPI_FLASH_DEV_NAME;
+flash_driver_list flash_list[FLASH_DRIVER_LIST_CNT] = {
+    {
+    .driver =  (void *)&FLASH_DEV_NAME,
+    .dev_id = FLASH_DEVICE_ID,
+    .dev_base = FLASH_DEVICE_BASE},
+    {
+    .driver =  (void *)&OSPI_FLASH_DEV_NAME,
+    .dev_id = OCTOSPI_FLASH_DEV_ID,
+    .dev_base = OSPI_FLASH_BASE_ADDRESS}
+};
+#endif /*  defined(FLASH_DRIVER_LIST_CNT) && (FLASH_DRIVER_LIST_CNT == 2) */
 /* Place code in a specific section */
 #if defined(__ICCARM__)
 #pragma default_function_attributes = @ ".BL2_NoHdp_Code"
@@ -196,7 +211,13 @@ int32_t boot_platform_init(void)
     BOOT_LOG_ERR("Error while initializing Flash Interface");
     Error_Handler();
   }
-
+#if defined(FLASH_DRIVER_LIST_CNT) && (FLASH_DRIVER_LIST_CNT == 2)
+  if (OSPI_FLASH_DEV_NAME.Initialize(NULL) != ARM_DRIVER_OK)
+  {
+    BOOT_LOG_ERR("Error while initializing ospi Flash Interface");
+    Error_Handler();
+  }
+#endif
   return 0;
 }
 
