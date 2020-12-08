@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "5ad702f6_ad1b8482",
+        "filename": "docs/reference/services/tfm_psa_proxy_integration_guide.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-12-08T02:56:09Z",
+      "side": 1,
+      "message": "Yeah, I saw the PS is in SE as well. This makes things much easier. PS is ARoT though.\nThat\u0027s something to improve as SE is supposed to provide PRoT only.",
+      "parentUuid": "6439a649_00af954a",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 47
+      },
+      "revId": "b30134a368aa4386c7bf6761b531aef496fd4828",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ec1d535_b64daf6b",
         "filename": "docs/reference/services/tfm_psa_proxy_integration_guide.rst",
         "patchSetId": 19
@@ -729,6 +753,30 @@
       "revId": "b30134a368aa4386c7bf6761b531aef496fd4828",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4d13031_503439d6",
+        "filename": "secure_fw/partitions/psa_proxy/psa_proxy.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-12-08T02:56:09Z",
+      "side": 1,
+      "message": "Oh, it\u0027s in the next patch, no wonder I didn\u0027t find it.",
+      "parentUuid": "dc193f8c_c508f974",
+      "range": {
+        "startLine": 248,
+        "startChar": 8,
+        "endLine": 248,
+        "endChar": 44
+      },
+      "revId": "b30134a368aa4386c7bf6761b531aef496fd4828",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
