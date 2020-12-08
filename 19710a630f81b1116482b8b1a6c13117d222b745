@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5918b5a_b6d0b9b4",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-08T09:23:26Z",
+      "side": 1,
+      "message": "Just out of curious, why ${CMAKE_CURRENT_SOURCE_DIR} is required here but not in other lines below, such as line 48?",
+      "range": {
+        "startLine": 46,
+        "startChar": 52,
+        "endLine": 46,
+        "endChar": 76
+      },
+      "revId": "19710a630f81b1116482b8b1a6c13117d222b745",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
