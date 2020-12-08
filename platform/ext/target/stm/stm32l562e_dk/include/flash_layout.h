@@ -58,6 +58,31 @@
 /* Flash layout info for BL2 bootloader */
 #define FLASH_BASE_ADDRESS              (0x0c000000) /* same as FLASH0_BASE_S */
 
+#define OSPI_FLASH_TOTAL_SIZE           (0x4000000)  /* 64 MB same as MX25LM51245G_FLASH_SIZE */
+#define OSPI_FLASH_BASE_ADDRESS         (0x90000000) /* same as OCTOSPI1_BASE in stm32l562xx.h */
+/* FLASH_DRIVER_LIST_CNT 2 activate external flash support for slot 2/3 */
+#define FLASH_DRIVER_LIST_CNT (2)
+#if defined(FLASH_DRIVER_LIST_CNT) && (FLASH_DRIVER_LIST_CNT == 2)
+
+#define OCTOSPI_FLASH_DEV_ID           (FLASH_DEVICE_ID+1)
+#define NUM_FLASH                             (0) /* index in flash_list */
+#define NUM_OCTOSPI_FLASH                     (1) /* index in flash_list */
+
+/* The following define populates flash_map array */
+/* Config for Area Using Internal flash driver */
+#define FLASH_DEVICE_AREA_0_ID          (FLASH_DEVICE_ID)
+#define FLASH_NUM_AREA_0                (NUM_FLASH)
+#define FLASH_DEVICE_AREA_1_ID          (FLASH_DEVICE_ID)
+#define FLASH_NUM_AREA_1                (NUM_FLASH)
+#define FLASH_DEVICE_AREA_SCRATCH_ID    (FLASH_DEVICE_ID)
+#define FLASH_NUM_AREA_SCRATCH          (NUM_FLASH)
+/* Config for Area Using External flash driver */
+#define FLASH_DEVICE_AREA_2_ID          (OCTOSPI_FLASH_DEV_ID)
+#define FLASH_NUM_AREA_2                (NUM_OCTOSPI_FLASH)
+#define FLASH_DEVICE_AREA_3_ID          (OCTOSPI_FLASH_DEV_ID)
+#define FLASH_NUM_AREA_3                (NUM_OCTOSPI_FLASH)
+#endif /* defined(FLASH_DRIVER_LIST_CNT) && (FLASH_DRIVER_LIST_CNT == 2) */
+
 /* Offset and size definitions of the flash partitions that are handled by the
  * bootloader. The image swapping is done between IMAGE_0 and IMAGE_1, SCRATCH
  * is used as a temporary storage during image swapping.
@@ -65,12 +90,21 @@
 
 /* area for BL2 code protected by hdp */
 #define FLASH_AREA_BL2_OFFSET           (0x0)
+#if defined(FLASH_DRIVER_LIST_CNT) && (FLASH_DRIVER_LIST_CNT == 2)
+#define FLASH_AREA_BL2_SIZE             (0x10800)
+#else
 #define FLASH_AREA_BL2_SIZE             (0xd800)
+#endif
 /* HDP area end at this address */
 #define FLASH_BL2_HDP_END               (FLASH_AREA_BL2_OFFSET+FLASH_AREA_BL2_SIZE-1)
+
 /* area for BL2 code not protected by hdp */
 #define FLASH_AREA_BL2_NOHDP_OFFSET     (FLASH_AREA_BL2_OFFSET+FLASH_AREA_BL2_SIZE)
+#if defined(FLASH_DRIVER_LIST_CNT) && (FLASH_DRIVER_LIST_CNT == 2)
+#define FLASH_AREA_BL2_NOHDP_SIZE       (0x1800)
+#else
 #define FLASH_AREA_BL2_NOHDP_SIZE       (0x800)
+#endif
 
 /* scratch area */
 #define FLASH_AREA_SCRATCH_OFFSET       (FLASH_AREA_BL2_NOHDP_OFFSET+FLASH_AREA_BL2_NOHDP_SIZE)
@@ -93,6 +127,7 @@
 
 #define FLASH_S_PARTITION_SIZE          (0x38000) /* S partition */
 #define FLASH_NS_PARTITION_SIZE         (0x2A000) /* NS partition */
+
 #define FLASH_PARTITION_SIZE (FLASH_S_PARTITION_SIZE+FLASH_NS_PARTITION_SIZE)
 /* Secure image primary slot */
 #define FLASH_AREA_0_ID                 (1)
@@ -101,10 +136,12 @@
 #else
 /* Non Volatile Counters definitions */
 #define FLASH_NV_COUNTERS_SECTOR_SIZE      (0x1000)
+#if defined(FLASH_DRIVER_LIST_CNT) && (FLASH_DRIVER_LIST_CNT == 2)
+#define FLASH_NV_COUNTERS_AREA_OFFSET   (FLASH_AREA_SCRATCH_OFFSET+FLASH_AREA_SCRATCH_OFFSET)
+#else
 /* fix me with overwrite scratch is not required */
 #define FLASH_NV_COUNTERS_AREA_OFFSET   (FLASH_AREA_SCRATCH_OFFSET)
-
-/* fix me with test config PS and ITS in RAM */
+#endif /* defined(FLASH_DRIVER_LIST_CNT) && (FLASH_DRIVER_LIST_CNT == 2) */
 /* Secure Storage (PS) Service definitions */
 #define FLASH_PS_AREA_SIZE             (0x2000)
 #define FLASH_PS_AREA_OFFSET           (FLASH_NV_COUNTERS_AREA_OFFSET+FLASH_NV_COUNTERS_SECTOR_SIZE)
@@ -113,8 +150,14 @@
 #define FLASH_ITS_AREA_OFFSET           (FLASH_PS_AREA_OFFSET+FLASH_PS_AREA_SIZE)
 #define FLASH_ITS_AREA_SIZE             (0x2000)   /* 8 KB */
 
+#if defined(FLASH_DRIVER_LIST_CNT) && (FLASH_DRIVER_LIST_CNT == 2)
+#define FLASH_S_PARTITION_SIZE          (0x38000) /* S partition */
+#define FLASH_NS_PARTITION_SIZE         (0x2A000) /* NS partition */
+#else
 #define FLASH_S_PARTITION_SIZE          (0x2D000) /* S partition */
 #define FLASH_NS_PARTITION_SIZE         (0x9000) /* NS partition */
+#endif /* defined(FLASH_DRIVER_LIST_CNT) && (FLASH_DRIVER_LIST_CNT == 2) */
+
 #define FLASH_PARTITION_SIZE (FLASH_S_PARTITION_SIZE+FLASH_NS_PARTITION_SIZE)
 /* Secure image primary slot */
 #define FLASH_AREA_0_ID                 (1)
@@ -127,11 +170,20 @@
 #define FLASH_AREA_1_SIZE               (FLASH_NS_PARTITION_SIZE)
 /* Secure image secondary slot */
 #define FLASH_AREA_2_ID                 (FLASH_AREA_1_ID + 1)
+#if defined(FLASH_DRIVER_LIST_CNT) && (FLASH_DRIVER_LIST_CNT == 2)
+#define FLASH_AREA_2_OFFSET             (0x000000000)
+#else
 #define FLASH_AREA_2_OFFSET             (FLASH_AREA_1_OFFSET + FLASH_AREA_1_SIZE)
+#endif
 #define FLASH_AREA_2_SIZE               (FLASH_S_PARTITION_SIZE)
 /* Non-secure image secondary slot */
 #define FLASH_AREA_3_ID                 (FLASH_AREA_2_ID + 1)
+#if defined(FLASH_DRIVER_LIST_CNT) && (FLASH_DRIVER_LIST_CNT == 2)
+/* Add 0x8000 to fix tools issue on external flash */
+#define FLASH_AREA_3_OFFSET             (FLASH_AREA_2_OFFSET + FLASH_AREA_2_SIZE + 0x8000)
+#else
 #define FLASH_AREA_3_OFFSET             (FLASH_AREA_2_OFFSET + FLASH_AREA_2_SIZE)
+#endif /* defined(FLASH_DRIVER_LIST_CNT) && (FLASH_DRIVER_LIST_CNT == 2) */
 #define FLASH_AREA_3_SIZE               (FLASH_NS_PARTITION_SIZE)
 
 #define FLASH_AREA_SCRATCH_ID           (FLASH_AREA_3_ID + 1)
@@ -153,6 +205,10 @@
 #define NON_SECURE_IMAGE_OFFSET         (SECURE_IMAGE_OFFSET + SECURE_IMAGE_MAX_SIZE)
 #define NON_SECURE_IMAGE_MAX_SIZE       FLASH_NS_PARTITION_SIZE
 
+#if defined(FLASH_DRIVER_LIST_CNT) && (FLASH_DRIVER_LIST_CNT == 2)
+/* Flash device name used by  BL2 */
+#define OSPI_FLASH_DEV_NAME   TFM_Driver_OSPI_FLASH0
+#endif
 /* Flash device name used by BL2 and NV Counter
   * Name is defined in flash driver file: Driver_Flash.c
   */
