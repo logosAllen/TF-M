@@ -22,6 +22,29 @@
       "revId": "744db26b0be71ed2911db18720d15a7ef807086d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fce33701_e6ad60b7",
+        "filename": "cmake/install.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-12-09T04:05:44Z",
+      "side": 1,
+      "message": "As the lib here contains the libpsa_api_ns.a and also the s_veneers.o where the content is not psa api. So I am not sure whether the name \"psa_api\" is OK.\n\nAnother comment no related to this patch. As the libpsa_api_ns.a has already contained the symbols of the veneer functions(the target psa_api_ns linked in the target tfm_s_veneers indirectly). For the RTX RTOS, the library libpsa_api_ns.a is good enough to use for the nonsecure application(the s_veneers.o is not required). For other RTOSs, as we discussed before, the libpsa_api_ns.a is not good to use. Based on that. I propose making the psa_ns_api library as RTOS independent and add a subdirectory which contains the RTOSs specific inplementation. Current we can just create the RTX. The tree would looks like\ntfm/lib\n----libpsa_api_ns.a\n----RTOSs\n    ----RTX\n        ----os_wrapper_rtx.lib\n In this case, the s_venners.o is not required to install.",
+      "range": {
+        "startLine": 21,
+        "startChar": 51,
+        "endLine": 21,
+        "endChar": 58
+      },
+      "revId": "744db26b0be71ed2911db18720d15a7ef807086d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
