@@ -11,8 +11,10 @@ add_custom_target(docs)
 
 find_package(Python3)
 find_package(Sphinx)
-find_package(PythonModules COMPONENTS m2r sphinx-rtd-theme sphinxcontrib.plantuml)
-find_package(PlantUML)
+find_package(PY_SPHINXCONTRIB.PLANTUML)
+find_package(PY_SPHINX-RTD-THEME)
+find_package(PY_M2R)
+find_package(Plantuml)
 find_package(Doxygen 1.8.0)
 find_package(LATEX COMPONENTS PDFLATEX)
 
