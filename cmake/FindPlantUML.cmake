@@ -64,4 +64,4 @@ endif()
 
 #Set "standard" find module return values
 include(FindPackageHandleStandardArgs)
-find_package_handle_standard_args(Plantuml REQUIRED_VARS PLANTUML_JAR_PATH PLANTUML_VERSION VERSION_VAR PLANTUML_VERSION)
+find_package_handle_standard_args(PlantUML FOUND_VAR PlantUML_FOUND REQUIRED_VARS PLANTUML_JAR_PATH PLANTUML_VERSION VERSION_VAR PLANTUML_VERSION)
