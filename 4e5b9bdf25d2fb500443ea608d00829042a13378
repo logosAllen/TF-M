@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "235d7f32_01474505",
+        "filename": "platform/ext/common/tfm_hal_sp_logdev_periph.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2020-12-09T02:44:00Z",
+      "side": 1,
+      "message": "There is one statement in the design doc to mention the concern about this.\nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/docs/design_documents/tfm_log_system_design_document.rst#n201 \nSo sounds like the concern is not strong enough. Let\u0027s try the SVC mechanism, then.",
+      "parentUuid": "ea4d23fa_14ed8983",
+      "revId": "4e5b9bdf25d2fb500443ea608d00829042a13378",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61e4ebd0_fb9d5f62",
         "filename": "secure_fw/partitions/lib/sprt/CMakeLists.txt",
         "patchSetId": 6
