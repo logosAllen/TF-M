@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a8718a8_4140bd10",
+        "filename": "bl2/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-12-09T02:34:47Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 111,
+        "startChar": 114,
+        "endLine": 111,
+        "endChar": 119
+      },
+      "revId": "453cc1bc9e822a4a5f7531337eb367bd4c3a3e92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7002335f_81460524",
+        "filename": "lib/ext/mbedcrypto/0005-Enable-crypto-code-sharing-between-independent-binar.patch",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-12-09T02:34:47Z",
+      "side": 1,
+      "message": "Hi Tamas,\n\nGood patch! just one minor point.\nSeems the patch name missing some characters \u0027xxx-binar\u0027 should be \u0027xxx-binaries\u0027.\nIs there some restrictions to the file name length?",
+      "revId": "453cc1bc9e822a4a5f7531337eb367bd4c3a3e92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
