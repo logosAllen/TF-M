@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "643943f0_a51f7ef6",
+        "filename": "cmake/install.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-09T01:49:58Z",
+      "side": 1,
+      "message": "TBH, I\u0027m not so sure about this change. 😉\n\nThe exported files are not only PSA API related, but also TF-M specific files. So IMO, tf-m prefix can be more general.",
+      "range": {
+        "startLine": 19,
+        "startChar": 51,
+        "endLine": 19,
+        "endChar": 58
+      },
+      "revId": "744db26b0be71ed2911db18720d15a7ef807086d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
