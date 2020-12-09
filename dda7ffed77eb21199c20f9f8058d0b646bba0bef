@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c35f6dc_1582dfc7",
+        "filename": "cmake/install.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-12-09T04:12:35Z",
+      "side": 1,
+      "message": "The key to be exported also depends on the image number.\nIf the image number equals \u00271\u0027 that means the secure and nonsecure image are combined into one image firstly and then be signed with one key(${MCUBOOT_KEY_S}).\nElse, the ${MCUBOOT_KEY_NS} is used to sign the nonsecure image.\nSo I think the image number should be check to decide which key should be installed.",
+      "range": {
+        "startLine": 200,
+        "startChar": 20,
+        "endLine": 200,
+        "endChar": 34
+      },
+      "revId": "dda7ffed77eb21199c20f9f8058d0b646bba0bef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
