@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2018-2019, Arm Limited. All rights reserved.
+# Copyright (c) 2018-2021, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -31,8 +31,6 @@
 #   PLANTUML_FOUND          = Was the .jar file found and sucesfuly executed.
 #
 
-include(Common/Utils)
-
 find_package(Java 1.8 COMPONENTS Runtime)
 if(Java_Runtime_FOUND)
 	#Check if the jar file is at the user defined location.
@@ -46,7 +44,13 @@ if(Java_Runtime_FOUND)
 	if (NOT DEFINED PLANTUML_JAR_PATH)
 		message(STATUS "PLANTUML_JAR_PATH variable is missing, PlantUML jar location is unknown.")
 	else()
-		win_fix_dir_sep(PATH PLANTUML_JAR_PATH)
+
+		# For some reason sphinx won't allow windows-style paths in its config
+		# file, so replace them with unix-style. Replaces any instance of a
+		# backslash followed by a single alphanumeric char with a forward slash,
+		# so as to avoid replacing escaped special chars i.e. "Program\ Files".
+		string(REGEX REPLACE "\\\\([a-zA-Z0-9])" "/\\1" PLANTUML_JAR_PATH ${PLANTUML_JAR_PATH})
+
 		#Get plantuml version
 		execute_process(COMMAND "${Java_JAVA_EXECUTABLE}" "-jar" "${PLANTUML_JAR_PATH}" "-version" OUTPUT_VARIABLE _PLANTUML_VERSION OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
 		#Parse plantuml output
