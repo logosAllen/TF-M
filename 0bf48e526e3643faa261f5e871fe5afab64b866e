@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3df58ae_2c3876d7",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-12-09T02:45:21Z",
+      "side": 1,
+      "message": "Hi Tamas,\n\njust think of that Mark has pushes some patches to add secure enclave and chang the platform name from \u0027musca_b1\u0027 to \u0027musca_b1/sse_200\u0027\nMaybe need to do some alignment here. So put a note here.",
+      "range": {
+        "startLine": 57,
+        "startChar": 47,
+        "endLine": 57,
+        "endChar": 55
+      },
+      "revId": "0bf48e526e3643faa261f5e871fe5afab64b866e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
