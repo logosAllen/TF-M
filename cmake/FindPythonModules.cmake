@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2019, Arm Limited. All rights reserved.
+# Copyright (c) 2019-2020, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -36,8 +36,6 @@ if(NOT DEFINED PYTHON_EXECUTABLE)
 	message(FATAL_ERROR "FindPythonModules: mandatory parameter PYTHON_EXECUTABLE is missing.")
 endif()
 
-include(Common/Utils)
-
 foreach(_mod ${PythonModules_FIND_COMPONENTS})
 	string(TOUPPER ${_mod} _mod_upper)
 	string(REPLACE "-" "_" _modname "${_mod}")
@@ -51,8 +49,6 @@ foreach(_mod ${PythonModules_FIND_COMPONENTS})
 			OUTPUT_STRIP_TRAILING_WHITESPACE)
 		#If suceeded
 		if(NOT ${_mod}_status)
-			#Avoid trouble with directory separator on windows.
-			win_fix_dir_sep(PATH ${_mod}_path)
 			set("PY_${_mod_upper}" "${${_mod}_path}" CACHE STRING
 				"Location of Python module ${_mod}")
 		endif()
