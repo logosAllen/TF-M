@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92a851af_5006d599",
+        "filename": "platform/ext/target/stm/common/stm32l5xx/bl2/boot_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-12-10T02:58:34Z",
+      "side": 1,
+      "message": "it is same with line 33, suggest you put in common part instead of defining twice.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 39
+      },
+      "revId": "3b7e268aacaf72f480e26bd2cfb8103f8d955760",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0083d42_c188e11c",
+        "filename": "platform/ext/target/stm/stm32l562e_dk/include/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-12-10T02:58:34Z",
+      "side": 1,
+      "message": "it\u0027s the same for different conditions.",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 75
+      },
+      "revId": "3b7e268aacaf72f480e26bd2cfb8103f8d955760",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9821a7a9_4e14ffc2",
+        "filename": "platform/ext/target/stm/stm32l562e_dk/include/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-12-10T02:58:34Z",
+      "side": 1,
+      "message": "it is a common define, suggest put it in common part.",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 40
+      },
+      "revId": "3b7e268aacaf72f480e26bd2cfb8103f8d955760",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d28c841_98d905b4",
+        "filename": "platform/ext/target/stm/stm32l562e_dk/include/stm32l562e_discovery_ospi.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-12-10T02:58:34Z",
+      "side": 1,
+      "message": "delete the spaces here.",
+      "revId": "3b7e268aacaf72f480e26bd2cfb8103f8d955760",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
