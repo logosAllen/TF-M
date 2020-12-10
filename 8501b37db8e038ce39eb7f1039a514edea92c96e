@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "858e38e1_9144d509",
+        "filename": "cmake/FindPythonModules.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-12-10T15:24:26Z",
+      "side": 0,
+      "message": "Won\u0027t that affect documentation building in Windows? Have we tested that?",
+      "range": {
+        "startLine": 54,
+        "startChar": 1,
+        "endLine": 55,
+        "endChar": 37
+      },
+      "revId": "8501b37db8e038ce39eb7f1039a514edea92c96e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
