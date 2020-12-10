@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "951466f7_891893d7",
+        "filename": "bl2/ext/mcuboot/include/flash_map/flash_map.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-12-10T13:42:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b77d7488_d99f703f",
+      "range": {
+        "startLine": 140,
+        "startChar": 14,
+        "endLine": 140,
+        "endChar": 26
+      },
+      "revId": "1957a817f315916787526799d4f07860289aaec3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0154949_39de6145",
         "filename": "bl2/ext/mcuboot/include/flash_map/flash_map.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "1957a817f315916787526799d4f07860289aaec3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a576514_1ec7aaca",
+        "filename": "bl2/ext/mcuboot/include/flash_map/flash_map.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-12-10T13:42:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d0154949_39de6145",
+      "range": {
+        "startLine": 142,
+        "startChar": 15,
+        "endLine": 142,
+        "endChar": 26
+      },
+      "revId": "1957a817f315916787526799d4f07860289aaec3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "af92ed82_2fdf7d7e",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-12-10T13:42:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c078e04f_b64f1993",
+      "range": {
+        "startLine": 107,
+        "startChar": 50,
+        "endLine": 107,
+        "endChar": 51
+      },
+      "revId": "1957a817f315916787526799d4f07860289aaec3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a162619a_677587b1",
         "filename": "bl2/src/flash_map.c",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "1957a817f315916787526799d4f07860289aaec3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1348a0c_d7fc68f1",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-12-10T13:42:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a162619a_677587b1",
+      "range": {
+        "startLine": 124,
+        "startChar": 77,
+        "endLine": 124,
+        "endChar": 78
+      },
+      "revId": "1957a817f315916787526799d4f07860289aaec3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
