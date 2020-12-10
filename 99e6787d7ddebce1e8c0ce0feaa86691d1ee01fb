@@ -16,6 +16,24 @@
       "revId": "99e6787d7ddebce1e8c0ce0feaa86691d1ee01fb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e143889a_1ad197cb",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-12-10T08:37:54Z",
+      "side": 1,
+      "message": "There is indeed HAL dependency, which results in a build error on unsupported platforms. The goal is to give a clearer error message at the very early build stage.\n\nError message without this extra check:\n\n  Error: L6218E: Undefined symbol tfm_spm_hal_verify_isolation_hw (referred from main.o).\n\nError message with this extra check:\n\n  CMake Error at config/check_config.cmake:18 (message):\n    INVALID CONFIG: NOT TFM_FIH_PROFILE \u003d OFF AND NOT TFM_PLATFORM in\n    TFM_FIH_PLATFORM_LISTS\n  Call Stack (most recent call first):\n    config/check_config.cmake:57 (tfm_invalid_config)\n    CMakeLists.txt:69 (include)\n\nFor me the later is easier to understand.",
+      "parentUuid": "f69ad4ca_406bb6e0",
+      "revId": "99e6787d7ddebce1e8c0ce0feaa86691d1ee01fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
