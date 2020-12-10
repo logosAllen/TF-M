@@ -70,6 +70,30 @@
       "revId": "9aada4a5db1f82593de8c906f20ee3f19234fcc9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "88a19101_d6a1420e",
+        "filename": "cmake/install.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-12-10T15:00:49Z",
+      "side": 1,
+      "message": "You can use a standard \\1  or \\2 etc, except that with escaping they become \\\\1 and \\\\2. If you check toolchain_ARMCLANG.cmake:182 you can see them being used.\n\nThis current solution is probably fine, but with regex like that I\u0027d say a comment above is worthwhile\n\n# Replaces all \"..\"-style reverse relative paths fully with the string \"EXTERNAL/\" to make installation paths resolvable.",
+      "parentUuid": "7cd54b12_c6495b98",
+      "range": {
+        "startLine": 11,
+        "startChar": 29,
+        "endLine": 11,
+        "endChar": 32
+      },
+      "revId": "9aada4a5db1f82593de8c906f20ee3f19234fcc9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
