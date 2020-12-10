@@ -14,7 +14,7 @@ __WEAK enum tfm_hal_status_t tfm_hal_platform_init(void)
 {
     __enable_irq();
     stdio_init();
-
+    spm_stdio_init();
     return TFM_HAL_SUCCESS;
 }
 

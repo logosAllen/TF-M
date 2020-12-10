@@ -24,6 +24,7 @@
 
 #define TFM_DRIVER_STDIO    Driver_USART0
 #define NS_DRIVER_STDIO     Driver_USART0
+#define TFM_DRIVER_STDIO_SPM    Driver_USART1
 
 /**
  * \brief Defines the word offsets of Slave Peripheral Protection Controller

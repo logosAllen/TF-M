@@ -35,4 +35,20 @@ void stdio_uninit(void);
  */
 int stdio_output_string(const unsigned char *str, uint32_t len);
 
+/**
+ * \brief SPM output buffer by STDIO.
+ */
+int spm_stdio_output_string(const unsigned char *str, uint32_t len);
+
+/**
+ * \brief SPM initializes the STDIO.
+ *
+ */
+void spm_stdio_init(void);
+
+/**
+ * \brief SPM uninitializes the STDIO.
+ */
+void spm_stdio_uninit(void);
+
 #endif /* __UART_STDOUT_H__ */
