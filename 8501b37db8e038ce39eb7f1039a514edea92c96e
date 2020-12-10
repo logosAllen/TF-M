@@ -34,6 +34,24 @@
       "revId": "8501b37db8e038ce39eb7f1039a514edea92c96e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5de5bc8_e8a00904",
+        "filename": "docs/reference/security_advisories/index.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2020-12-10T17:27:56Z",
+      "side": 0,
+      "message": "The toctree directive with the :glob: will include all .rst files in that folder. Removing that index will make all the documents here to be ignored.\n\nWe currently only have one so the expected message you will be seeing is\n\nstack_seal_vulnerability.rst: WARNING: document isn\u0027t included in any toctree",
+      "parentUuid": "31f30656_d491b6f0",
+      "revId": "8501b37db8e038ce39eb7f1039a514edea92c96e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
