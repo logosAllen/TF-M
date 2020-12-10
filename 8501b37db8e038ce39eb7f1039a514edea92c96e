@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0e20fa1_e7615d48",
+        "filename": "secure_fw/partitions/crypto/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-12-10T15:25:13Z",
+      "side": 0,
+      "message": "Are you sure that removing this is correct? This isn\u0027t designed to be a \"real\" link (the linker doesn\u0027t combine both of these), but just to make sure the all of the compile definitions from the crypto partition are the same for the API. Might be okay to remove, but need to triple-check that the interface and the crypto partition are in sync. Things like this were the cause of some quite nasty bugs while I was doing the initial implementation",
+      "revId": "8501b37db8e038ce39eb7f1039a514edea92c96e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
