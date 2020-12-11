@@ -20,13 +20,13 @@ The prerequisites before going to the review stage:
 
 The review guidelines consist of these items:
 
-- `Exceptions`_.
-- `Non-source items`_.
-- `Namespace`_.
-- `Assembler code`_.
-- `Include`_.
-- `Auto-doc`_.
-- `Commit Message`_.
+1. `Exceptions`_.
+2. `Non-source files`_.
+3. `Namespace`_.
+4. `Assembler code`_.
+5. `Include`_.
+6. `Auto-doc`_.
+7. `Commit Message`_.
 
 .. note::
   Each guideline item is assigned with a unique symbol in the format ``Rx.y``,
@@ -42,7 +42,11 @@ styles:
 .. important::
   - R1.1 ``ext`` and its subfolders.
 
-Non-source items
+Putting this 'Exceptions' as the first section could let the reviewer skip the
+following sections when the file being reviewing belongs to the case defined
+in this section.
+
+Non-source files
 ================
 For all non-source files such as build system files or configuration files:
 
@@ -71,7 +75,8 @@ For the sources out of the above prerequisites (R3.1 and R3.2):
     into a phrase can represent the functionalities implemented. One word
     naming is allowed if the namespace can represent the functionality
     perfectly.
-  - R3.5 Assign a namespace for private symbols is NOT recommended.
+  - R3.5 Assign a namespace for private symbols is recommended. Follow the
+    existing private namespace if there is one inside the module.
   - R3.6 Do not assign characters out of alphabets as the leading character.
 
 Examples:
@@ -89,8 +94,8 @@ Examples:
   /* R3.4 FILE: s/spm/common/spm.c, 'spm\_' as the namespace */
   void spm_init(void);
 
-  /* R3.5 FILE: s/spm/common/main.c */
-  static void init_functions(void);
+  /* R3.5 FILE: s/spm/common/main.c - 'prv\_' as the private namespace */
+  static void prv_init_functions(void);
 
   /* R3.6 Not permitted: */
   /* static uint32_t __count; */
@@ -120,72 +125,63 @@ Examples:
 Include
 =======
 This chapter describes the placement of the headers and including. There are
-two types of headers: The ``interface`` headers contain symbols to be shared
-between modules and the ``private`` headers contain symbols only for internal
-usage.
+two types of headers:
 
 .. important::
-  - R5.1 Put the ``interface header`` of one module in the ``include`` folder
-    under the root of this module. Deeper sub-folders can not have ``include``
-    folders, which means only one ``include`` is allowed for one module.
+  - The ``interface`` defines the symbols to be implemented by other targets.
+  - The ``include`` defines the symbols implemented for other targets' usage.
 
-  - R5.2 Creating sub-folders under ``include`` to represent the more granular
-    scope of the interfaces is allowed.
+A ``target`` mentioned in the above statement indicates the processed output of
+one module, typically a library or an archived object file.
 
-  - R5.3 ``private header`` can be put at the same place with the implementation
-    sources for the private symbols contained in the header. It also can be put
-    at the place where the sources need it. The latter is useful when some
-    "private header" contains abstracted interfaces, but these interfaces are
-    not public interfaces so it won't be put under "include" folder.
+.. important::
+  - R5.1 The ``interface`` headers must not be put inside the implementing
+    target.
 
-  - R5.4 Use <> when including public headers.
+  - R5.2 The ``include`` headers must not be put inside the target who is
+    referencing them.
 
-  - R5.5 Use "" when including private headers.
+  - R5.3 The headers can be put into a dedicated folder. And hierarchy is
+    allowed inside this folder.
 
-  - R5.6 The module's ``include`` folder needs to be added into referencing
-    module's header searching path.
+  - R5.4 The sources inside one target can be placed in different subfolders
+    to represent more granular modulization. The above rules are still valid
+    for this internal modulization case, just the 'target' there may be
+    replaced by 'subfolders'.
 
-  - R5.7 The module's ``include`` folder and the root folder needs to be added
-    into its own header searching path and apply a hierarchy including with
-    folder name.
+  - R5.5 Use ``<>`` when including toolchain headers or headers out of
+    referencing target (aka public headers).
 
-  - R5.8 Path hierarchy including is allowed since there are sub-folders under
-    ``include`` folder and the module folder.
+  - R5.6 Use ``""`` when including headers inside referencing target (aka
+    private headers).
 
-  - R5.9 The including statement group order: the beginning group contains
-    toolchain headers, then follows the public headers group and finally the
-    private headers group.
+  - R5.7 Path hierarchy including is allowed since there are subfolders under
+    the header folder.
 
-  - R5.10 The including statement order inside a group: Compare the include
-    statement as strings and sort by the string comparison result.
+  - R5.8 The including header first sorted by categories: the first-ordered
+    category is ``toolchain headers``, then follows the ``public headers`` and
+    finally the ``private headers``.
 
-  - R5.11 The header for the referenced symbol or definition must be included
-    even this header is included inside one of the existing included headers.
-    This improves portability in case the existing header implementation
-    changed.
+  - R5.9 The including statement order inside a category are sorted by the
+    string comparison.
+
+  - R5.10 The header for the referenced symbol or definition must be included
+    even the developer is aware that this header is included by other existing
+    headers.
 
 Examples:
 
 .. code-block:: c
 
-  /*
-   * The structure:
-   *   module_a/include/func1.h
-   *   module_a/include/func2/fmain.h
-   *   module_a/func1.c
-   *   module_a/func2/fmain.c
-   *   module_b/include/funcx.h
-   *   module_b/include/funcy/fmain.h
-   *   module_b/funcx.c
-   *   module_b/funcxi.h
-   *   module_b/funcy/fmain.c
-   *   module_b/funcy/fsub.c
-   *   module_b/funcy/fsub.h
-   * Here takes module_b/funcx.c as example:
-   */
+  /* First the toolchain headers */
+  #include <stdio.h>
+
+  /* Then public headers */
   #include <func1.h>
   #include <func2/fmain.h>
   #include <funcx.h>
+
+  /* Finaaly the private headers */
   #include "funcxi.h"
   #include "funcy/fsub.h"
 
