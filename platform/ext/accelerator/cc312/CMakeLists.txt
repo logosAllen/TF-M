@@ -68,7 +68,7 @@ if(BL2)
     )
 
     target_link_libraries(cc312_cdmpu
-        PRIVATE
+        INTERFACE
             bl2_mbedcrypto
     )
 
@@ -93,8 +93,8 @@ if(BL2)
 
     target_include_directories(cc312_cdmpu
         BEFORE
-        PUBLIC
-        ${CC312_PATH}/shared/hw/include/${TFM_PLATFORM}
+        INTERFACE
+            ${CC312_PATH}/shared/hw/include/${TFM_PLATFORM}
     )
 endif()
 
