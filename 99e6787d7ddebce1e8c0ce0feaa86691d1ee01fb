@@ -34,6 +34,24 @@
       "revId": "99e6787d7ddebce1e8c0ce0feaa86691d1ee01fb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f971189d_bb4715fe",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-12-11T09:52:36Z",
+      "side": 1,
+      "message": "Hmm, ok, I wonder whether this is setting a precedance for other features. If we go down this route, then maintaining this centralized list for features needs to be accounted for.",
+      "parentUuid": "e143889a_1ad197cb",
+      "revId": "99e6787d7ddebce1e8c0ce0feaa86691d1ee01fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
