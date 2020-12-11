@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15db46bd_5cedcb2d",
+        "filename": "cmake/install.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-12-11T02:14:06Z",
+      "side": 1,
+      "message": "As the TFM_INSTALL_PATH is a CACHE variable which means the user can set it in the command line. So in case the use set it with a value in which a space is included, such as -DTFM_INSTALL_PATH\u003d\"tfm install\", it will report error. The best way is to use \"${TFM_INSTALL_PATH}\" instead of ${TFM_INSTALL_PATH} which should be a common coding style in cmake I think.",
+      "revId": "7ba80f6f0f1ebeedad57d7b8d0f5add2345aa0a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
