@@ -14,6 +14,7 @@
 extern "C" {
 #endif
 
+#ifdef TFM_PARTITION_PROTECTED_STORAGE
 /**
  * \brief Retrieve the filesystem config for PS.
  *
@@ -28,6 +29,10 @@ extern "C" {
  * content of the parameters unchanged.
  */
 void tfm_hal_ps_fs_info(uint32_t *flash_area_addr, size_t *flash_area_size);
+#else /* TFM_PARTITION_PROTECTED_STORAGE */
+/* An empty function if Protected Storage is unavailable */
+#define tfm_hal_ps_fs_info(addr, size)
+#endif /* TFM_PARTITION_PROTECTED_STORAGE */
 
 #ifdef __cplusplus
 }
