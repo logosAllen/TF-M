@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c38b8606_d0051953",
+        "filename": "bl2/ext/mcuboot/flash_map_extended.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-12-11T14:51:52Z",
+      "side": 1,
+      "message": "Please add an extra new line after this include.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 34
+      },
+      "revId": "5363918c3813a1fd3435a94cb177b406c7a835e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11342b83_7879b23e",
+        "filename": "bl2/ext/mcuboot/flash_map_extended.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-12-11T14:51:52Z",
+      "side": 1,
+      "message": "I think this comment can be deleted.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 51
+      },
+      "revId": "5363918c3813a1fd3435a94cb177b406c7a835e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d93f6e03_0bdfead3",
+        "filename": "bl2/ext/mcuboot/flash_map_extended.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-12-11T14:51:52Z",
+      "side": 1,
+      "message": "I think it should be moved to a common header file (flash_map.h ?), it is also defined in flash_map.c.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 69
+      },
+      "revId": "5363918c3813a1fd3435a94cb177b406c7a835e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36dbec34_776d0258",
+        "filename": "bl2/ext/mcuboot/include/flash_map/flash_map.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-12-11T14:51:52Z",
+      "side": 1,
+      "message": "I wouldn\u0027t add this extra member to this structure. Please read the\ncomment in the structure\u0027s doxygen header, the fa_device_id should\nbe used to determine the belonging flash driver.\nBy doing so, it wouldn\u0027t be necessary to define a driver number for each\nflash area.",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 17
+      },
+      "revId": "5363918c3813a1fd3435a94cb177b406c7a835e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a57dfe7f_dbd7ca84",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-12-11T14:51:52Z",
+      "side": 1,
+      "message": "Please add an extra new line after this include.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 25
+      },
+      "revId": "5363918c3813a1fd3435a94cb177b406c7a835e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcb1fec1_f3b68bcf",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-12-11T14:51:52Z",
+      "side": 1,
+      "message": "(void *)",
+      "range": {
+        "startLine": 33,
+        "startChar": 15,
+        "endLine": 33,
+        "endChar": 20
+      },
+      "revId": "5363918c3813a1fd3435a94cb177b406c7a835e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "875e0c67_f3df0213",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2020-12-11T14:51:52Z",
+      "side": 1,
+      "message": "Please add an extra line for better readability.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 54
+      },
+      "revId": "5363918c3813a1fd3435a94cb177b406c7a835e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
