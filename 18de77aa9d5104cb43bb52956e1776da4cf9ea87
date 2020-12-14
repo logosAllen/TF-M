@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cac9ca65_1ac6d57b",
+        "filename": "lib/fih/src/fault_injection_hardening.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-12-14T20:35:45Z",
+      "side": 1,
+      "message": "Is there a reason these aren\u0027t const?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 43
+      },
+      "revId": "18de77aa9d5104cb43bb52956e1776da4cf9ea87",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
