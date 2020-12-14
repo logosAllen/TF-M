@@ -46,6 +46,30 @@
       "revId": "bc2357179ec65451e6ba0cbc474fe9854e7e322e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51c8fa49_c05e15f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2020-12-14T07:38:24Z",
+      "side": 1,
+      "message": "Thanks for adding the description.\nJust our of curious, it seems the function tfm_hal_ps_fs_info is only called by its_flash_get_info in case ITS_FLASH_ID_EXTERNAL. And the its_flash_get_info(ITS_FLASH_ID_EXTERNAL) is only enabled when TFM_PARTITION_PROTECTED_STORAGE is define in file tfm_internal_trusted_storage.c. So I did not figure out the case in which the tfm_hal_ps_fs_info is called while PS partition is OFF.",
+      "parentUuid": "55bd539e_6ce4d123",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 20
+      },
+      "revId": "bc2357179ec65451e6ba0cbc474fe9854e7e322e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
