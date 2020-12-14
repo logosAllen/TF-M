@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1bf6cb12_333533a6",
+        "filename": "cmake/install.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-14T07:21:41Z",
+      "side": 1,
+      "message": "Sorry about nitpicking.\n\nI have bad taste but I still prefer the current naming 😊\nThe prefix PSA_API can be confusing since TF-M implementation is installed, instead of pure PSA API definitions.",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "5ce008fa55405aa3a22560cfbfc0c9f4218a6b30",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
