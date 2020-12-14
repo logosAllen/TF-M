@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4222cec_b19b4908",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-12-14T11:07:31Z",
+      "side": 1,
+      "message": "Which part needs this? For full decoupling I think this shouldn\u0027t be needed",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 2
+      },
+      "revId": "b6371c3bb148f37d2b12d999a0d83984027cce04",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58886771_603cf0f2",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-12-14T11:07:31Z",
+      "side": 1,
+      "message": "Should this be removed?\n\nI think this was mainly used for compile definitions.",
+      "range": {
+        "startLine": 91,
+        "startChar": 8,
+        "endLine": 91,
+        "endChar": 24
+      },
+      "revId": "b6371c3bb148f37d2b12d999a0d83984027cce04",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99b524e3_2465dd98",
+        "filename": "platform/ext/target/cypress/psoc64/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2020-12-14T11:07:31Z",
+      "side": 1,
+      "message": "Might change this to make sure it\u0027s been installed to `${TFM_INSTALL_DIR}`, and then we can pick these up in `app/CMakeLists.txt`",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 1
+      },
+      "revId": "b6371c3bb148f37d2b12d999a0d83984027cce04",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
