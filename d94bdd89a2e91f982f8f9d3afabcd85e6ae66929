@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "29814b79_5b605884",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-12-14T04:25:41Z",
+      "side": 1,
+      "message": "Here I saw we referenced \u0027alloc_index\u0027, which is an internal member never being exposed by external since this patch. Here we already implement abstracted interfaces for it; so I assume the modularization is already working.\n\nSo the \u0027public\u0027 here actually means \u0027out of this module\u0027, \u0027external\u0027 may be more precisely.",
+      "parentUuid": "5565f6da_12c572e2",
+      "range": {
+        "startLine": 145,
+        "startChar": 18,
+        "endLine": 145,
+        "endChar": 25
+      },
+      "revId": "d94bdd89a2e91f982f8f9d3afabcd85e6ae66929",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dfbb5faa_b44dbeaa",
         "filename": "secure_fw/partitions/crypto/crypto_init.c",
         "patchSetId": 1
