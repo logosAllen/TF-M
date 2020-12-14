@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "ace83542_57d05921",
+        "filename": "bl2/ext/mcuboot/flash_map_extended.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-12-14T11:36:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "11342b83_7879b23e",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 51
+      },
+      "revId": "5363918c3813a1fd3435a94cb177b406c7a835e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d93f6e03_0bdfead3",
         "filename": "bl2/ext/mcuboot/flash_map_extended.c",
         "patchSetId": 3
@@ -68,6 +92,30 @@
       "revId": "5363918c3813a1fd3435a94cb177b406c7a835e9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82581457_ec1c5d27",
+        "filename": "bl2/ext/mcuboot/flash_map_extended.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-12-14T11:36:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d93f6e03_0bdfead3",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 69
+      },
+      "revId": "5363918c3813a1fd3435a94cb177b406c7a835e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -106,6 +154,30 @@
       "side": 1,
       "message": "I think fa_num here is to track the driver. The fa_device_id just specifies the device, as the doexygen header says.\nA filed is necessary to link a Flash device to a Flash driver.\n\nBut IMO there can be other implementations. For example, directly define a pointer to the corresponding driver structure. Thus we can get rid of the driver list.\n\nThe platform Flash device init just needs to set the driver pointer to the platform own flash driver.\nIf the pointer is NULL, FLASH_DEV_NAME is called as current code does.\nIt may simplify the changes.\n\nPlease ignore me if the comment above makes no sense. :)",
       "parentUuid": "36dbec34_776d0258",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 17
+      },
+      "revId": "5363918c3813a1fd3435a94cb177b406c7a835e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "383417f2_9582c3d2",
+        "filename": "bl2/ext/mcuboot/include/flash_map/flash_map.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2020-12-14T11:36:25Z",
+      "side": 1,
+      "message": "As proposed above a pointer to driver is a solution, but in flash_map_extended.c, the function flash_device_base(uint8_t fd_id, uintptr_t *ret) is used to get base address according to a device id. A table defined in flash_map_extended.c is not possible, the number of device may fluctuates according to configuration. One solution is to define it as weak, so that it can be re-defined by a platform, I rework the patch in that direction and wait for your comment. Best Regards",
+      "parentUuid": "de5be984_0ffc15e0",
       "range": {
         "startLine": 91,
         "startChar": 0,
