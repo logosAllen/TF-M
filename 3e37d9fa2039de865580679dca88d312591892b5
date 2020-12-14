@@ -22,6 +22,30 @@
       "revId": "3e37d9fa2039de865580679dca88d312591892b5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7772eb8_3cdd6d84",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-14T14:36:08Z",
+      "side": 0,
+      "message": "Sorry for confusing you.\n\nThe NS interface is moved to tf-m-tests to build NS interface in NS.\nPlease check https://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/7554",
+      "parentUuid": "f5443ac5_9d34f61e",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 5
+      },
+      "revId": "3e37d9fa2039de865580679dca88d312591892b5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
