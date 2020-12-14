@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "de5be984_0ffc15e0",
+        "filename": "bl2/ext/mcuboot/include/flash_map/flash_map.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-14T07:06:46Z",
+      "side": 1,
+      "message": "I think fa_num here is to track the driver. The fa_device_id just specifies the device, as the doexygen header says.\nA filed is necessary to link a Flash device to a Flash driver.\n\nBut IMO there can be other implementations. For example, directly define a pointer to the corresponding driver structure. Thus we can get rid of the driver list.\n\nThe platform Flash device init just needs to set the driver pointer to the platform own flash driver.\nIf the pointer is NULL, FLASH_DEV_NAME is called as current code does.\nIt may simplify the changes.\n\nPlease ignore me if the comment above makes no sense. :)",
+      "parentUuid": "36dbec34_776d0258",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 17
+      },
+      "revId": "5363918c3813a1fd3435a94cb177b406c7a835e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a57dfe7f_dbd7ca84",
         "filename": "bl2/src/flash_map.c",
         "patchSetId": 3
