@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "712b2dae_21fd6bb9",
+        "filename": "docs/design_documents/tfm_physical_attack_mitigation.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-15T07:57:25Z",
+      "side": 1,
+      "message": "Probably it is unnecessary to emphasize the first 3 no matter whether they are really easy for anyone or not. It can be much more complex than above descriptions to perform certain attacks. It may cause imprecise impression about the priority of FI mitigation in TF-M.\n\nThis sentence actually has the same meaning as the following ones do. I\u0027d like to skip it as the following sentences provide more detailed descriptions.",
+      "range": {
+        "startLine": 72,
+        "startChar": 57,
+        "endLine": 73,
+        "endChar": 72
+      },
+      "revId": "8e108ab156bb37b710ee9b20cc16c1ac6c002ec9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4d2a1354_d6cd4754",
         "filename": "docs/design_documents/tfm_physical_attack_mitigation.rst",
         "patchSetId": 5
@@ -88,6 +111,23 @@
         "endLine": 103,
         "endChar": 74
       },
+      "revId": "8e108ab156bb37b710ee9b20cc16c1ac6c002ec9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c41bbc5_f9f4a083",
+        "filename": "docs/design_documents/tfm_physical_attack_mitigation.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-15T07:57:25Z",
+      "side": 1,
+      "message": "From the perspective of TF-M, probably we shall point out that \"Protection is required at both hardware and software levels.\"\nSoftware protection cannot prevent the FI attack alone.",
       "revId": "8e108ab156bb37b710ee9b20cc16c1ac6c002ec9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -209,6 +249,30 @@
     },
     {
       "key": {
+        "uuid": "af4fc3bf_63f5a646",
+        "filename": "docs/design_documents/tfm_physical_attack_mitigation.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-15T07:57:25Z",
+      "side": 1,
+      "message": "I\u0027d prefer \"security model\", which matches PSA spec description.\nThreat model focuses on very specific threats on data flows.",
+      "parentUuid": "084b4ed9_a07da0f6",
+      "range": {
+        "startLine": 182,
+        "startChar": 47,
+        "endLine": 182,
+        "endChar": 53
+      },
+      "revId": "8e108ab156bb37b710ee9b20cc16c1ac6c002ec9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03e9fe97_6b9267c4",
         "filename": "docs/design_documents/tfm_physical_attack_mitigation.rst",
         "patchSetId": 5
@@ -226,6 +290,23 @@
         "endLine": 209,
         "endChar": 64
       },
+      "revId": "8e108ab156bb37b710ee9b20cc16c1ac6c002ec9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "866c9e4b_703c8c14",
+        "filename": "docs/design_documents/tfm_physical_attack_mitigation.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-15T07:57:25Z",
+      "side": 1,
+      "message": "by default",
       "revId": "8e108ab156bb37b710ee9b20cc16c1ac6c002ec9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -342,6 +423,23 @@
         "endLine": 250,
         "endChar": 27
       },
+      "revId": "8e108ab156bb37b710ee9b20cc16c1ac6c002ec9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51a0d1c5_501c3399",
+        "filename": "docs/design_documents/tfm_physical_attack_mitigation.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-15T07:57:25Z",
+      "side": 1,
+      "message": "Hmmm, not sure about the relationship of this section with FI.\nThe following requirements look like very generic ones. Is there anY specific requirement to mitigate FI?",
       "revId": "8e108ab156bb37b710ee9b20cc16c1ac6c002ec9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -549,6 +647,23 @@
         "endLine": 278,
         "endChar": 49
       },
+      "revId": "8e108ab156bb37b710ee9b20cc16c1ac6c002ec9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f4f240c_bbb20ebb",
+        "filename": "docs/design_documents/tfm_physical_attack_mitigation.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-15T07:57:25Z",
+      "side": 1,
+      "message": "May I know which of the capabilities listed above is the most significant? It looks like the attack has to master quite a lot of skills.\n\nPerhaps the above list can be divided and described according to the following sections.",
       "revId": "8e108ab156bb37b710ee9b20cc16c1ac6c002ec9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
