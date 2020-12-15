@@ -93,6 +93,30 @@
       "revId": "88708aec015da2117095096819a90d5a2d9f730d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ede520f_ad0a4945",
+        "filename": "secure_fw/spm/cmsis_func/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-15T08:03:23Z",
+      "side": 1,
+      "message": "Thanks for the explanation.\nI think then another patch should be proposed together to clean up tfm_spm_hal_init_isolation_hw() and tfm_spm_hal_setup_isolation_hw(). Otherwise, those APIs and their platform implementations will become orphan code.",
+      "parentUuid": "588382d3_954dd44a",
+      "range": {
+        "startLine": 65,
+        "startChar": 17,
+        "endLine": 65,
+        "endChar": 49
+      },
+      "revId": "88708aec015da2117095096819a90d5a2d9f730d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
