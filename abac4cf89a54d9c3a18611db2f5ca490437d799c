@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cd8941f_ee5e9605",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-12-15T19:55:57Z",
+      "side": 1,
+      "message": "You need a prefix on the commit message. See docs/contributing/code_review_guide.rst R7.1.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "abac4cf89a54d9c3a18611db2f5ca490437d799c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69ca3bbe_616075c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-12-15T19:55:57Z",
+      "side": 1,
+      "message": "Please include the actual error message, as well as the command that produces it (you probably need to provide the actual command, too, rather than the template that you\u0027ve included here). Doing so will help people who hit the bug find this patch.",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 35
+      },
+      "revId": "abac4cf89a54d9c3a18611db2f5ca490437d799c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1cfade6_16623528",
+        "filename": "cmake/install.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-12-15T19:55:57Z",
+      "side": 1,
+      "message": "How is the audit log partition going to work on PSoC64 without these files?",
+      "range": {
+        "startLine": 105,
+        "startChar": 3,
+        "endLine": 105,
+        "endChar": 58
+      },
+      "revId": "abac4cf89a54d9c3a18611db2f5ca490437d799c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f07e565_7d1f04f8",
+        "filename": "platform/ext/target/cypress/psoc64/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-12-15T19:55:57Z",
+      "side": 1,
+      "message": "\"DESTINATION\" should be indented to match \"FILES\" (see the previous file).",
+      "range": {
+        "startLine": 225,
+        "startChar": 4,
+        "endLine": 225,
+        "endChar": 38
+      },
+      "revId": "abac4cf89a54d9c3a18611db2f5ca490437d799c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "018f81f3_ec87b75d",
+        "filename": "platform/ext/target/cypress/psoc64/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-12-15T19:55:57Z",
+      "side": 1,
+      "message": "This file doesn\u0027t exist",
+      "range": {
+        "startLine": 233,
+        "startChar": 16,
+        "endLine": 233,
+        "endChar": 43
+      },
+      "revId": "abac4cf89a54d9c3a18611db2f5ca490437d799c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe71ff18_2a8180ad",
+        "filename": "platform/ext/target/cypress/psoc64/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-12-15T19:55:57Z",
+      "side": 1,
+      "message": "As this is the only place this variable is used, it\u0027s probably better if it includes \"/policy\" and is called EXPORT_POLICY_DIR",
+      "range": {
+        "startLine": 237,
+        "startChar": 18,
+        "endLine": 237,
+        "endChar": 32
+      },
+      "revId": "abac4cf89a54d9c3a18611db2f5ca490437d799c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
