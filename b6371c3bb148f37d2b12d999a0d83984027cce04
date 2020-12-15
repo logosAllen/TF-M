@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "b9b68844_8f229dd3",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-15T07:09:25Z",
+      "side": 1,
+      "message": "Tried and find out it has to be included otherwise build will fail.\n\nSome platform drivers use PSA IOVEC definitions to implement Platform SP HAL. IMO, those drivers should be included in platform_s only but actually they are also built in platform_ns, might because platform NS and S code are combined in the same file.\n\nThus, for example, psa/client.h is also required in platform_ns build.",
+      "parentUuid": "fc10f1ca_40b92d74",
+      "range": {
+        "startLine": 91,
+        "startChar": 8,
+        "endLine": 91,
+        "endChar": 24
+      },
+      "revId": "b6371c3bb148f37d2b12d999a0d83984027cce04",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "99b524e3_2465dd98",
         "filename": "platform/ext/target/cypress/psoc64/CMakeLists.txt",
         "patchSetId": 1
