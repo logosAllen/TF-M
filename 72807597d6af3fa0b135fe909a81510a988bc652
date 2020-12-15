@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09e1afa3_74be1164",
+        "filename": "platform/include/tfm_hal_its.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2020-12-15T20:47:55Z",
+      "side": 1,
+      "message": "This begs the question of what happens if they don\u0027t match.\nI wonder if it would make sense to check that this is true somewhere, perhaps in init_fs_cfg()?",
+      "range": {
+        "startLine": 27,
+        "startChar": 61,
+        "endLine": 28,
+        "endChar": 78
+      },
+      "revId": "72807597d6af3fa0b135fe909a81510a988bc652",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
