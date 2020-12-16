@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "d7e2b6ea_f227e355",
+        "filename": "docs/contributing/code_review_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-12-16T07:09:05Z",
+      "side": 1,
+      "message": "One item less now.",
+      "parentUuid": "df40daba_ab8e4f4b",
+      "range": {
+        "startLine": 170,
+        "startChar": 11,
+        "endLine": 170,
+        "endChar": 12
+      },
+      "revId": "edd39610459b4618e16f2270c78d5751172788fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "283283ec_d3050970",
         "filename": "docs/contributing/code_review_guide.rst",
         "patchSetId": 2
@@ -114,6 +138,30 @@
       "revId": "edd39610459b4618e16f2270c78d5751172788fb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74a64665_2e2a169e",
+        "filename": "docs/contributing/code_review_guide.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-12-16T07:09:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "283283ec_d3050970",
+      "range": {
+        "startLine": 184,
+        "startChar": 5,
+        "endLine": 184,
+        "endChar": 12
+      },
+      "revId": "edd39610459b4618e16f2270c78d5751172788fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
