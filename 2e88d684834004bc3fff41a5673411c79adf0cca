@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "76eb1161_ac2468c8",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-16T06:16:11Z",
+      "side": 1,
+      "message": "Can I suggest to organize those fields into a structure and pass the structure pointer as a parameter in this API?\n\nEach time more Flash attributes are required later, the APIs have to be updated.\nIf a structure pointer is passed as the parameter, the APIs can be constant even if Flash attributes change.",
+      "range": {
+        "startLine": 582,
+        "startChar": 9,
+        "endLine": 582,
+        "endChar": 28
+      },
+      "revId": "2e88d684834004bc3fff41a5673411c79adf0cca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2275e48a_6629352f",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-16T06:16:11Z",
+      "side": 1,
+      "message": "nit: Can \"uintptr_t *\" be more proper?\nflash_area_addr is a pointer to an address (a pointer).",
+      "range": {
+        "startLine": 582,
+        "startChar": 29,
+        "endLine": 582,
+        "endChar": 39
+      },
+      "revId": "2e88d684834004bc3fff41a5673411c79adf0cca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
