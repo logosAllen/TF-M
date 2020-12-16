@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45d011ac_5480e92b",
+        "filename": "lib/fih/src/fault_injection_hardening_random_delay.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2020-12-16T16:53:07Z",
+      "side": 1,
+      "message": "Need to refactor!\nDoes not work for several reasons:\n- When SPM code calls psa_generate_random (e.g. inside FIH_CALL), which is a PSA API then SPM crashes (tested with library model only). A workaround could be to directly call the implementation in mbedtls: mbedcrypto__psa_generate_random(). Build system adds this prefix to avoid symbol collision. But still does not enough.\n- The FIH code try to generate random number prior the crypto partiton even initialize the underlying HW with calling crypto_init(). In the bootloader there is a platfrom specfic HAL call: boot_hal.h: boot_platform_init(). In case of MCUBoot the initialization of crypto HW is done here. Is there similar in runtime secure firmware?",
+      "range": {
+        "startLine": 40,
+        "startChar": 10,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "06606533ddec14f69b061173e9de9f07600d96ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
