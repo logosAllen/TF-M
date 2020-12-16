@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "7c17f432_74299023",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-16T07:24:33Z",
+      "side": 1,
+      "message": "It is a bit confusing here.\n\nAs CMSIS document says, ARM_DRIVER_FLASH indicates the driver of the flash. TFM_HAL_ITS_FALSH_DEV looks like a definition of a Flash device. The relationship between device and driver can become complex if various flash layouts are supported later.\n\nBesides, in the code implementation, ITS calls the operations defined in TFM_HAL_ITS_FLASH_DEV. It should be a role of driver structure, instead of device structure.\n\nCan I suggest to rename TFM_HAL_ITS_FLASH_DEV to TFM_HAL_ITS_FLASH_DRIVER?",
+      "range": {
+        "startLine": 494,
+        "startChar": 0,
+        "endLine": 494,
+        "endChar": 21
+      },
+      "revId": "2e88d684834004bc3fff41a5673411c79adf0cca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b89fe86_bfa3912e",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-16T07:24:33Z",
+      "side": 1,
+      "message": "Similar to TFM_HAL_ITS_FLASH_DEV, it probably should be renamed to TFM_HAL_PS_FLASH_DRIVER",
+      "range": {
+        "startLine": 522,
+        "startChar": 0,
+        "endLine": 522,
+        "endChar": 20
+      },
+      "revId": "2e88d684834004bc3fff41a5673411c79adf0cca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "76eb1161_ac2468c8",
         "filename": "docs/design_documents/hardware_abstraction_layer.rst",
         "patchSetId": 3
