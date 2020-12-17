@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "630d706d_72bc3637",
+        "filename": "secure_fw/partitions/psa_proxy/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-12-17T03:09:36Z",
+      "side": 1,
+      "message": "just curious about it, since we change the secure api source into tfm_sprt library, do we need to link it with tfm_partition_psa_proxy library?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 45
+      },
+      "revId": "73946a89d4e1b839878f0599516dc5ae6e01efe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
