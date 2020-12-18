@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "bac49ba1_b691e4db",
+        "filename": "docs/reference/security.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000056
+      },
+      "writtenOn": "2020-12-18T10:03:48Z",
+      "side": 1,
+      "message": "We could retroactively fix the release notes. Although not ideal, it is not an exception. You can submit a patch to add attribution for TFMV-1 in release notes.",
+      "parentUuid": "9ce9e0c6_1bbf64fc",
+      "range": {
+        "startLine": 41,
+        "startChar": 10,
+        "endLine": 41,
+        "endChar": 61
+      },
+      "revId": "607b0c1f3690348aea2a88b6c57637b1ea24f7a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7e7be9ad_a99362ed",
         "filename": "docs/reference/security.rst",
         "patchSetId": 4
