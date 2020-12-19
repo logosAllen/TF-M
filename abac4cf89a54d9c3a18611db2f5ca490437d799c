@@ -118,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "a3ae7f71_1e4567d4",
+        "filename": "cmake/install.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000078
+      },
+      "writtenOn": "2020-12-19T02:17:21Z",
+      "side": 1,
+      "message": "\"tfm_audit_func_api.c  can\u0027t be built as it includes \"tfm_veneers.h\", which doesn\u0027t exist in IPC mode.\"",
+      "parentUuid": "9e50b106_28f43af4",
+      "range": {
+        "startLine": 105,
+        "startChar": 3,
+        "endLine": 105,
+        "endChar": 58
+      },
+      "revId": "abac4cf89a54d9c3a18611db2f5ca490437d799c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "94e729ac_f617b1ff",
         "filename": "cmake/install.cmake",
         "patchSetId": 1
