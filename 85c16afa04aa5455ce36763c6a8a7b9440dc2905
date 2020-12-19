@@ -22,6 +22,30 @@
       "revId": "85c16afa04aa5455ce36763c6a8a7b9440dc2905",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4b611cb_7b3cdace",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000078
+      },
+      "writtenOn": "2020-12-19T00:21:13Z",
+      "side": 1,
+      "message": "Most values in the shared data are the same, just assign the different ones before calling the configuration function.\nNo need to assign values after data is separated.",
+      "parentUuid": "ffdfeddb_e5a6dcb3",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 37
+      },
+      "revId": "85c16afa04aa5455ce36763c6a8a7b9440dc2905",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
