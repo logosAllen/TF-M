@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4ea1a6b_92f0f916",
+        "filename": "cmake/install.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-21T06:14:52Z",
+      "side": 1,
+      "message": "I get your point now.\nBut I\u0027d prefer to fix this issue by disabling audit logging in IPC model. This explicit setting may be lost during new build system development.",
+      "range": {
+        "startLine": 105,
+        "startChar": 26,
+        "endLine": 105,
+        "endChar": 58
+      },
+      "revId": "1031811617250c2f6714607cee90af6cb543d14d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
