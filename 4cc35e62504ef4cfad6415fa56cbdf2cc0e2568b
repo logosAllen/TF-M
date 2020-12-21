@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80a1e5f6_3a568471",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000078
+      },
+      "writtenOn": "2020-12-21T18:34:40Z",
+      "side": 1,
+      "message": "\u003ctf-m\u003e/secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.h:154:9: warning: logical not is only applied to the left hand side of this bitwise operator [-Wlogical-not-parentheses]\n    if (!ctrl.b.nPRIV \u0026 CONTROL_nPRIV_Msk) {\n        ^             ~",
+      "revId": "4cc35e62504ef4cfad6415fa56cbdf2cc0e2568b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
