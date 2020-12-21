@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2025ea1b_024da2a9",
+        "filename": "docs/reference/security.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-21T08:49:54Z",
+      "side": 1,
+      "message": "I\u0027d suggest to mention this later when we clarify the usage of phabricator.\nMailing list can be a better tool to broadcast issues, than pharicator.\n\nBesides, as all the issues will be tracked at the bottom, it is unnecessary to keep another list in TF-M and bring more maintainance cost.",
+      "range": {
+        "startLine": 13,
+        "startChar": 28,
+        "endLine": 13,
+        "endChar": 79
+      },
+      "revId": "b6d8f4a1fcfaa7bd307fd201fffa5d2138c1b291",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
