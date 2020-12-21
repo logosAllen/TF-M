@@ -100,6 +100,8 @@ target_sources(platform_s
         target_cfg.c
         ${PLATFORM_DIR}/ext/common/uart_stdout.c
         ${PLATFORM_DIR}/ext/common/template/attest_hal.c
+        ${PLATFORM_DIR}/ext/common/template/boot_seed.c
+        ${PLATFORM_DIR}/ext/common/template/device_id.c
         ${PLATFORM_DIR}/ext/common/tfm_platform.c
         ${PLATFORM_DIR}/ext/common/template/tfm_initial_attestation_key_material.c
         ${PLATFORM_DIR}/ext/common/template/tfm_rotpk.c
