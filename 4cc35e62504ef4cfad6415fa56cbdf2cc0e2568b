@@ -16,6 +16,24 @@
       "revId": "4cc35e62504ef4cfad6415fa56cbdf2cc0e2568b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b290dccf_8f4d4f00",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-22T02:02:53Z",
+      "side": 1,
+      "message": "Sorry. Mixed single bit and bit mask.",
+      "parentUuid": "80a1e5f6_3a568471",
+      "revId": "4cc35e62504ef4cfad6415fa56cbdf2cc0e2568b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
