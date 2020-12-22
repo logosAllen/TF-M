@@ -11,6 +11,8 @@
 #include <stdint.h>
 #include <stddef.h>
 
+int tfm_output_unpriv_string(const unsigned char *str, size_t len);
+
 /**
  * \brief HAL API for SP log system
  *
