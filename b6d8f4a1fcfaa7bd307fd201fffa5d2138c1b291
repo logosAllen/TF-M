@@ -22,6 +22,30 @@
       "revId": "b6d8f4a1fcfaa7bd307fd201fffa5d2138c1b291",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "148147a2_c9db2b21",
+        "filename": "docs/reference/security.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2020-12-22T03:30:33Z",
+      "side": 1,
+      "message": "The discussion can be happen later, not sure if you got the schedule for the purpose?\nI would like to keep the existing process with it and push forward this change. The new security issues from contributor need a ticket as https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/docs/contributing/contributing.rst#n18\n\nWe can update doc after the decision from discussion later together with the docs/contributing/contributing.rst. Does this make sense?",
+      "parentUuid": "2025ea1b_024da2a9",
+      "range": {
+        "startLine": 13,
+        "startChar": 28,
+        "endLine": 13,
+        "endChar": 79
+      },
+      "revId": "b6d8f4a1fcfaa7bd307fd201fffa5d2138c1b291",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
