@@ -22,6 +22,30 @@
       "revId": "8a7a551c48145b6e2e94aefdc79cb29c97aeaa5c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db4ec4d5_ade5cafa",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-24T07:24:25Z",
+      "side": 0,
+      "message": "This branch belongs to Library model. Multi-core topology is always disabled in Library model and therefore it is unnecessary to cover NOT TFM_MULTI_CORE_TOPOLOGY here.",
+      "parentUuid": "291b341c_a3638922",
+      "range": {
+        "startLine": 105,
+        "startChar": 12,
+        "endLine": 105,
+        "endChar": 35
+      },
+      "revId": "8a7a551c48145b6e2e94aefdc79cb29c97aeaa5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
