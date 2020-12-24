@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aeb2d8c6_f3d7e906",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-12-24T07:09:49Z",
+      "side": 1,
+      "message": "If the next patch fix this, can that patch go prior to this one so that the dummy interface would not be needed here?",
+      "range": {
+        "startLine": 57,
+        "startChar": 16,
+        "endLine": 57,
+        "endChar": 33
+      },
+      "revId": "9109b3ad771042fabb2e3a7555ad6a2b8d716e2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
