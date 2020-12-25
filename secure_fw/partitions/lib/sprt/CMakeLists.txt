@@ -24,8 +24,10 @@ target_sources(tfm_sprt
 )
 
 target_link_libraries(tfm_sprt
-    platform_s
-    psa_interface
-    tfm_boot_status
-    tfm_secure_api
+    PUBLIC
+        psa_interface
+        tfm_boot_status
+        tfm_secure_api
+    PRIVATE
+        platform_sprtl
 )

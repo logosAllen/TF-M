@@ -82,6 +82,14 @@ target_include_directories(platform_s
         ${PLATFORM_DIR}/..
 )
 
+target_include_directories(platform_sprtl
+    PUBLIC
+        .
+        native_drivers
+        retarget
+        cmsis_core
+)
+
 target_sources(platform_s
     PRIVATE
         cmsis_drivers/Driver_Flash.c
@@ -102,6 +110,12 @@ target_sources(platform_s
         ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_isolation_mpu_v8m.c
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
+)
+
+target_sources(platform_sprtl
+    PRIVATE
+        cmsis_drivers/Driver_USART.c
+        native_drivers/arm_uart_drv.c
 )
 
 target_compile_options(platform_s

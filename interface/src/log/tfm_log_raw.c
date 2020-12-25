@@ -9,7 +9,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "log/tfm_log_raw.h"
-#include "common/uart_stdout.h"
+#include "uart_stdout.h"
 
 #define PRINT_BUFF_SIZE 32
 #define NUM_BUFF_SIZE 12
