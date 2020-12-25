@@ -91,6 +91,30 @@
       "revId": "2e88d684834004bc3fff41a5673411c79adf0cca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22a7f45f_c3ffd246",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2020-12-25T02:17:30Z",
+      "side": 1,
+      "message": "There were some conversations between Chris and me when he made the ITS/PS HAL proposal:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/3521\nI tried the dig out why the final decision was like this, but unfortunately failed - the conversation was a little fragmented. Looks like the main argument was where to put the structure definition.",
+      "parentUuid": "76eb1161_ac2468c8",
+      "range": {
+        "startLine": 582,
+        "startChar": 9,
+        "endLine": 582,
+        "endChar": 28
+      },
+      "revId": "2e88d684834004bc3fff41a5673411c79adf0cca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
