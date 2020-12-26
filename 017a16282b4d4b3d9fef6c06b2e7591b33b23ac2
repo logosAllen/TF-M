@@ -65,6 +65,24 @@
     },
     {
       "key": {
+        "uuid": "c3507035_854eea37",
+        "filename": "docs/contributing/code_review_guide.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-12-26T13:18:42Z",
+      "side": 1,
+      "message": "While viewing the source, see a statck symbol would help reader know that this symbol is just inside this file, which avoids free \"Find declaration\" operations.",
+      "parentUuid": "f59abebc_24915e7b",
+      "revId": "017a16282b4d4b3d9fef6c06b2e7591b33b23ac2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b1c66b44_096b74e2",
         "filename": "docs/contributing/code_review_guide.rst",
         "patchSetId": 3
@@ -99,6 +117,30 @@
       "writtenOn": "2020-12-24T08:16:39Z",
       "side": 1,
       "message": "standalone means this file can work without other files. Probably it is not your point.",
+      "range": {
+        "startLine": 80,
+        "startChar": 59,
+        "endLine": 80,
+        "endChar": 69
+      },
+      "revId": "017a16282b4d4b3d9fef6c06b2e7591b33b23ac2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc414cec_dccd9f71",
+        "filename": "docs/contributing/code_review_guide.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-12-26T13:18:42Z",
+      "side": 1,
+      "message": "Then \"single\" should work.",
+      "parentUuid": "0b5cafc6_f596dafa",
       "range": {
         "startLine": 80,
         "startChar": 59,
@@ -231,6 +273,24 @@
       "writtenOn": "2020-12-24T08:16:39Z",
       "side": 1,
       "message": "It can be quite confusing and complex above. Sorry but I cannot get the point to assign two include folders.\nI\u0027m not sure whether it is so critical to distinguish header files.",
+      "revId": "017a16282b4d4b3d9fef6c06b2e7591b33b23ac2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32142f39_729138a5",
+        "filename": "docs/contributing/code_review_guide.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-12-26T13:18:42Z",
+      "side": 1,
+      "message": "It is useful for understanding the headers files for HAL and header files for exporting.\n\nWe can compile spm into a .a with header files defined by itself, and let others implment the symbols without rebuild spm.a if hal.a changed something.\n\nBut we have to rebuild an API client if this API is provided and implemented by the other .a and this depended sources get changed.",
+      "parentUuid": "22855637_d3cbf28c",
       "revId": "017a16282b4d4b3d9fef6c06b2e7591b33b23ac2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
