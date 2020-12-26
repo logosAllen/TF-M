@@ -176,6 +176,30 @@
     },
     {
       "key": {
+        "uuid": "aaa53b1e_27fe85c6",
+        "filename": "docs/contributing/code_review_guide.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-12-26T13:23:03Z",
+      "side": 1,
+      "message": "It is for user code view usage:\n\nvoid subsequenc_api()\n{\n       prv_global \u003d 1; /* user would know there is a static global in this file */\n       prv_easy_thing(); /* user would know there is a static function above */\n}\n\nIt looks overkill for the first time but it would help the code reading quite a lot.",
+      "parentUuid": "27cfe866_3db33794",
+      "range": {
+        "startLine": 99,
+        "startChar": 14,
+        "endLine": 99,
+        "endChar": 18
+      },
+      "revId": "017a16282b4d4b3d9fef6c06b2e7591b33b23ac2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "732fca6e_f3f6ef7c",
         "filename": "docs/contributing/code_review_guide.rst",
         "patchSetId": 3
