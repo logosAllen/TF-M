@@ -149,6 +149,24 @@
       "revId": "c56e021ce06c0939ade696109305e6f6b1caf630",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8dcff82_126a832b",
+        "filename": "secure_fw/partitions/lib/sprt/sprt_partition_metadata_indicator.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2020-12-28T04:55:50Z",
+      "side": 1,
+      "message": "More important, it would be easier to place sprt_partition_metadata_indicator.o into fixed place instead of assign attribute into one symbol. Put a symbol into specfic position is a LINKER function, and we dont want to invovle linker function into source with __section() keyword.\nThis also bring trouble especially when we assign attribute to a function symbol - even here we are using data symbol, let\u0027s get ride of such customzied usage at the beginning.",
+      "parentUuid": "2d0071a2_4c7556fc",
+      "revId": "c56e021ce06c0939ade696109305e6f6b1caf630",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
