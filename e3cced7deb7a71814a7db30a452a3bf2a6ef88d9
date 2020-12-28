@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbd509fe_0ee42f6e",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-28T08:35:03Z",
+      "side": 1,
+      "message": "Are the following changes related to this patch?",
+      "revId": "e3cced7deb7a71814a7db30a452a3bf2a6ef88d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "671683fc_34e49871",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_spm_db_ipc.inc.template",
+        "patchSetId": 8
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-28T08:35:03Z",
+      "side": 1,
+      "message": "\"manifest.manifest.name.lower()}}_stack + {{manifest.manifest.stack_size}}\" can be more reasonable since stack[size] is invalid in theory.",
+      "range": {
+        "startLine": 226,
+        "startChar": 43,
+        "endLine": 226,
+        "endChar": 118
+      },
+      "revId": "e3cced7deb7a71814a7db30a452a3bf2a6ef88d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
