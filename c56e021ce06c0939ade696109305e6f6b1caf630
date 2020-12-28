@@ -114,6 +114,23 @@
       "revId": "c56e021ce06c0939ade696109305e6f6b1caf630",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3349d1ab_c53f13ea",
+        "filename": "secure_fw/partitions/lib/sprt/sprt_partition_metadata_indicator.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-28T03:55:26Z",
+      "side": 1,
+      "message": "Is there a better way to define this address?\nIt doesn\u0027t look very elegant to assign a dedicated file for just a variable.",
+      "revId": "c56e021ce06c0939ade696109305e6f6b1caf630",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
