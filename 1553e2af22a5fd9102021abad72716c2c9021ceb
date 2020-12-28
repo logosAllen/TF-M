@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "66c312e6_238dc720",
+        "filename": "secure_fw/partitions/audit_logging/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-28T09:02:59Z",
+      "side": 1,
+      "message": "One of common coding rules: avoid adding the code if the corresponding feature won\u0027t be enabled.\n\nThis block can be added in future when audit logging is enabled in IPC model.",
+      "parentUuid": "19194238_62bc5b9e",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 33
+      },
+      "revId": "1553e2af22a5fd9102021abad72716c2c9021ceb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c95c497b_1d707bfc",
         "filename": "secure_fw/partitions/psa_proxy/CMakeLists.txt",
         "patchSetId": 3
