@@ -248,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "ef30a013_ec3bcc4b",
+        "filename": "docs/contributing/code_review_guide.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-28T07:11:51Z",
+      "side": 1,
+      "message": "I\u0027d suggest to not \"try\" it.\nIt is very easy to add such a rule in documents but it can bring cost and trouble to actual daily development.\n\nThe more practical process is to try it in development and check the effect. If it works well, then put it into document.",
+      "parentUuid": "c6c3b5df_fe99b477",
+      "range": {
+        "startLine": 99,
+        "startChar": 14,
+        "endLine": 99,
+        "endChar": 18
+      },
+      "revId": "017a16282b4d4b3d9fef6c06b2e7591b33b23ac2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "732fca6e_f3f6ef7c",
         "filename": "docs/contributing/code_review_guide.rst",
         "patchSetId": 3
