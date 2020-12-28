@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "19194238_62bc5b9e",
+        "filename": "secure_fw/partitions/audit_logging/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-12-28T09:00:03Z",
+      "side": 1,
+      "message": "This block should be removed if AUDIT LOGGING partition will NEVER be enabled in IPC model in future. I am not sure about that.",
+      "parentUuid": "63792bed_0ec887b0",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 33
+      },
+      "revId": "1553e2af22a5fd9102021abad72716c2c9021ceb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c95c497b_1d707bfc",
         "filename": "secure_fw/partitions/psa_proxy/CMakeLists.txt",
         "patchSetId": 3
