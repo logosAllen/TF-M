@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9334b9b4_eb0eb53f",
+        "filename": "cmake/install.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-29T09:33:16Z",
+      "side": 1,
+      "message": "Is this intentional? TFM_PSA_API should be kept I guess.",
+      "range": {
+        "startLine": 119,
+        "startChar": 7,
+        "endLine": 119,
+        "endChar": 20
+      },
+      "revId": "37de942b2fe66d75cf881b4ed8aa8381e82f2415",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3c71499_a6a26d33",
+        "filename": "cmake/install.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-29T09:33:16Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 132,
+        "startChar": 8,
+        "endLine": 132,
+        "endChar": 21
+      },
+      "revId": "37de942b2fe66d75cf881b4ed8aa8381e82f2415",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
