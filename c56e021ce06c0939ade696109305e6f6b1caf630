@@ -167,6 +167,29 @@
       "revId": "c56e021ce06c0939ade696109305e6f6b1caf630",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3be8736a_8fc3ccb5",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_multi_core_mem_check.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2020-12-29T06:05:11Z",
+      "side": 1,
+      "message": "It looks this section always exists in linker script. Thus it is always required to check permission to this section.\nPlease note that the following code checks the access permission, rather than setting MPU for this section as other single-Armv8-M based platform do.",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 22
+      },
+      "revId": "c56e021ce06c0939ade696109305e6f6b1caf630",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
