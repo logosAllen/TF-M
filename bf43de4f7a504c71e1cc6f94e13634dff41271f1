@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2dfeb6da_81eff0bb",
+        "filename": "platform/ext/target/mps2/an521/spm_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-12-30T08:53:25Z",
+      "side": 1,
+      "message": "It seems that periph_region_num + common_region_num \u003d 8,\ncould we define a region maxinum number, then we will not forget to modify the PARTITION_REGION_PERIPH_MAX_NUM next time?",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 39
+      },
+      "revId": "bf43de4f7a504c71e1cc6f94e13634dff41271f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
