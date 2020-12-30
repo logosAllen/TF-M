@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3d59b2c2_23e311f9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-12-30T07:44:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "675062e9_15130d83",
+      "range": {
+        "startLine": 7,
+        "startChar": 16,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "898ecb579dc75b019b72c362126df316ab381abc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "48bae20a_b1cf66c5",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "898ecb579dc75b019b72c362126df316ab381abc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31ef103d_c52e4469",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2020-12-30T07:44:07Z",
+      "side": 1,
+      "message": "For isolation APIs, yes.",
+      "parentUuid": "48bae20a_b1cf66c5",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "898ecb579dc75b019b72c362126df316ab381abc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
