@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "70c821bf_7cd8c65f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-12-30T08:39:41Z",
+      "side": 1,
+      "message": "It uses switch. Default value is OFF.",
+      "parentUuid": "cb5355de_498dddb9",
+      "range": {
+        "startLine": 7,
+        "startChar": 34,
+        "endLine": 7,
+        "endChar": 52
+      },
+      "revId": "c56e021ce06c0939ade696109305e6f6b1caf630",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "01a953f6_fdc183b4",
         "filename": "/COMMIT_MSG",
         "patchSetId": 9
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "0f2032cf_77eb7bc7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-12-30T08:39:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "01a953f6_fdc183b4",
+      "range": {
+        "startLine": 10,
+        "startChar": 63,
+        "endLine": 10,
+        "endChar": 68
+      },
+      "revId": "c56e021ce06c0939ade696109305e6f6b1caf630",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77f3d127_4a315cd8",
         "filename": "/COMMIT_MSG",
         "patchSetId": 9
@@ -59,6 +107,30 @@
       "writtenOn": "2020-12-25T03:49:03Z",
       "side": 1,
       "message": "I thought it is only writable by SPM and RO for SPRT?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 39
+      },
+      "revId": "c56e021ce06c0939ade696109305e6f6b1caf630",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6482414f_c4cc7930",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-12-30T08:39:41Z",
+      "side": 1,
+      "message": "Yes,updated by SPM, and SPRT just get it.",
+      "parentUuid": "77f3d127_4a315cd8",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "4dbaf0c1_e046c912",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-12-30T08:39:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "03fe979e_d2c145ff",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 19
+      },
+      "revId": "c56e021ce06c0939ade696109305e6f6b1caf630",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "090c4a7a_0fb76dde",
         "filename": "platform/ext/target/mps2/an521/tfm_hal_isolation.c",
         "patchSetId": 9
@@ -105,6 +201,30 @@
       "writtenOn": "2020-12-25T03:49:03Z",
       "side": 1,
       "message": "Suggest to set to RO.",
+      "range": {
+        "startLine": 114,
+        "startChar": 8,
+        "endLine": 114,
+        "endChar": 36
+      },
+      "revId": "c56e021ce06c0939ade696109305e6f6b1caf630",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04597383_84bb09b4",
+        "filename": "platform/ext/target/mps2/an521/tfm_hal_isolation.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-12-30T08:39:41Z",
+      "side": 1,
+      "message": "As discussed, no need to set to RO. In isolation 3, even you get another partition metadata pointer address, you can not modify it since one partition can not access another partition is isolation level 3.",
+      "parentUuid": "090c4a7a_0fb76dde",
       "range": {
         "startLine": 114,
         "startChar": 8,
@@ -181,6 +301,30 @@
       "writtenOn": "2020-12-29T06:05:11Z",
       "side": 1,
       "message": "It looks this section always exists in linker script. Thus it is always required to check permission to this section.\nPlease note that the following code checks the access permission, rather than setting MPU for this section as other single-Armv8-M based platform do.",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 22
+      },
+      "revId": "c56e021ce06c0939ade696109305e6f6b1caf630",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfa744a6_3471d3b0",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_multi_core_mem_check.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2020-12-30T08:39:41Z",
+      "side": 1,
+      "message": "will add if condition in linker script.",
+      "parentUuid": "3be8736a_8fc3ccb5",
       "range": {
         "startLine": 154,
         "startChar": 0,
