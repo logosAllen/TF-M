@@ -15,6 +15,16 @@
 #include "tfm_wait.h"
 #include "tfm_nspm.h"
 
+psa_status_t psa_call_programmer_error(bool ns_caller,
+                                              psa_status_t error_status)
+{
+    if (ns_caller) {
+        return error_status;
+    } else {
+        tfm_core_panic();
+    }
+}
+
 uint32_t tfm_spm_client_psa_framework_version(void)
 {
     return PSA_FRAMEWORK_VERSION;
@@ -56,7 +66,8 @@ psa_status_t tfm_spm_client_psa_connect(uint32_t sid, uint32_t version,
     /* It is a fatal error if the RoT Service does not exist on the platform */
     service = tfm_spm_get_service_by_sid(sid);
     if (!service) {
-        tfm_core_panic();
+        return psa_call_programmer_error(ns_caller,
+                                         PSA_ERROR_CONNECTION_REFUSED);
     }
 
     if (ns_caller) {
@@ -70,7 +81,8 @@ psa_status_t tfm_spm_client_psa_connect(uint32_t sid, uint32_t version,
      * Service.
      */
     if (tfm_spm_check_authorization(sid, service, ns_caller) != IPC_SUCCESS) {
-        tfm_core_panic();
+        return psa_call_programmer_error(ns_caller,
+                                         PSA_ERROR_CONNECTION_REFUSED);
     }
 
     /*
@@ -87,7 +99,8 @@ psa_status_t tfm_spm_client_psa_connect(uint32_t sid, uint32_t version,
      * supported on the platform.
      */
     if (tfm_spm_check_client_version(service, version) != IPC_SUCCESS) {
-        tfm_core_panic();
+        return psa_call_programmer_error(ns_caller,
+                                         PSA_ERROR_CONNECTION_REFUSED);
     }
 
     msg = tfm_spm_get_msg_buffer_from_conn_handle(connect_handle);
@@ -127,7 +140,7 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle, int32_t type,
     if ((in_num > PSA_MAX_IOVEC) ||
         (out_num > PSA_MAX_IOVEC) ||
         (in_num + out_num > PSA_MAX_IOVEC)) {
-        tfm_core_panic();
+        return psa_call_programmer_error(ns_caller, PSA_ERROR_PROGRAMMER_ERROR);
     }
 
     if (ns_caller) {
@@ -139,8 +152,9 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle, int32_t type,
     conn_handle = tfm_spm_to_handle_instance(handle);
     /* It is a fatal error if an invalid handle was passed. */
     if (tfm_spm_validate_conn_handle(conn_handle, client_id) != IPC_SUCCESS) {
-        tfm_core_panic();
+        return psa_call_programmer_error(ns_caller, PSA_ERROR_PROGRAMMER_ERROR);
     }
+
     service = conn_handle->service;
     if (!service) {
         /* FixMe: Need to implement one mechanism to resolve this failure. */
@@ -149,7 +163,7 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle, int32_t type,
 
     /* It is a fatal error if the connection is currently handling a request. */
     if (conn_handle->status == TFM_HANDLE_STATUS_ACTIVE) {
-        tfm_core_panic();
+        return psa_call_programmer_error(ns_caller, PSA_ERROR_PROGRAMMER_ERROR);
     }
 
     /*
@@ -167,7 +181,7 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle, int32_t type,
      */
     if (tfm_memory_check(inptr, in_num * sizeof(psa_invec), ns_caller,
         TFM_MEMORY_ACCESS_RO, privileged) != IPC_SUCCESS) {
-        tfm_core_panic();
+        return psa_call_programmer_error(ns_caller, PSA_ERROR_PROGRAMMER_ERROR);
     }
 
     /*
@@ -177,7 +191,7 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle, int32_t type,
      */
     if (tfm_memory_check(outptr, out_num * sizeof(psa_outvec), ns_caller,
         TFM_MEMORY_ACCESS_RW, privileged) != IPC_SUCCESS) {
-        tfm_core_panic();
+        return psa_call_programmer_error(ns_caller, PSA_ERROR_PROGRAMMER_ERROR);
     }
 
     spm_memset(invecs, 0, sizeof(invecs));
@@ -194,7 +208,8 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle, int32_t type,
     for (i = 0; i < in_num; i++) {
         if (tfm_memory_check(invecs[i].base, invecs[i].len, ns_caller,
             TFM_MEMORY_ACCESS_RO, privileged) != IPC_SUCCESS) {
-            tfm_core_panic();
+            return psa_call_programmer_error(ns_caller,
+                                             PSA_ERROR_PROGRAMMER_ERROR);
         }
     }
 
@@ -209,7 +224,8 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle, int32_t type,
                   (char *) invecs[i].base ||
                   (char *) invecs[j].base >=
                   (char *) invecs[i].base + invecs[i].len)) {
-                tfm_core_panic();
+                return psa_call_programmer_error(ns_caller,
+                                                 PSA_ERROR_PROGRAMMER_ERROR);
             }
         }
     }
@@ -221,7 +237,8 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle, int32_t type,
     for (i = 0; i < out_num; i++) {
         if (tfm_memory_check(outvecs[i].base, outvecs[i].len,
             ns_caller, TFM_MEMORY_ACCESS_RW, privileged) != IPC_SUCCESS) {
-            tfm_core_panic();
+            return psa_call_programmer_error(ns_caller,
+                                             PSA_ERROR_PROGRAMMER_ERROR);
         }
     }
 
@@ -232,7 +249,7 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle, int32_t type,
     msg = tfm_spm_get_msg_buffer_from_conn_handle(conn_handle);
     if (!msg) {
         /* FixMe: Need to implement one mechanism to resolve this failure. */
-        tfm_core_panic();
+        return psa_call_programmer_error(ns_caller, PSA_ERROR_PROGRAMMER_ERROR);
     }
 
     tfm_spm_fill_msg(msg, service, handle, type, client_id,
@@ -273,8 +290,13 @@ void tfm_spm_client_psa_close(psa_handle_t handle, bool ns_caller)
      * null handle.
      */
     if (tfm_spm_validate_conn_handle(conn_handle, client_id) != IPC_SUCCESS) {
-        tfm_core_panic();
+        if (ns_caller) {
+            return;
+        } else {
+            tfm_core_panic();
+        }
     }
+
     service = conn_handle->service;
     if (!service) {
         /* FixMe: Need to implement one mechanism to resolve this failure. */
@@ -289,7 +311,11 @@ void tfm_spm_client_psa_close(psa_handle_t handle, bool ns_caller)
 
     /* It is a fatal error if the connection is currently handling a request. */
     if (conn_handle->status == TFM_HANDLE_STATUS_ACTIVE) {
-        tfm_core_panic();
+        if (ns_caller) {
+            return;
+        } else {
+            tfm_core_panic();
+        }
     }
 
     /* No input or output needed for close message */
