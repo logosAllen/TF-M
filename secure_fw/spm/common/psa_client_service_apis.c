@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2020-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -85,7 +85,7 @@ psa_status_t tfm_spm_psa_call(uint32_t *args, bool ns_caller, uint32_t lr)
     if (tfm_memory_check((const void *)args[1],
         sizeof(struct tfm_control_parameter_t), ns_caller,
         TFM_MEMORY_ACCESS_RW, privileged) != IPC_SUCCESS) {
-        tfm_core_panic();
+        TFM_PROGRAMMER_ERROR(ns_caller, PSA_ERROR_PROGRAMMER_ERROR);
     }
 
     spm_memcpy(&ctrl_param, (const void *)args[1], sizeof(ctrl_param));
@@ -98,7 +98,7 @@ psa_status_t tfm_spm_psa_call(uint32_t *args, bool ns_caller, uint32_t lr)
 
     /* The request type must be zero or positive. */
     if (type < 0) {
-        tfm_core_panic();
+        TFM_PROGRAMMER_ERROR(ns_caller, PSA_ERROR_PROGRAMMER_ERROR);
     }
 
     return tfm_spm_client_psa_call(handle, type, inptr, in_num, outptr, out_num,
