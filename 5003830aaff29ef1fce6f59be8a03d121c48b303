@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ee1b122_a70ec8a0",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-04T08:36:31Z",
+      "side": 1,
+      "message": "(Please correct me if I misunderstood it)\nIt looks like this feature is only enabled in IPC model.\nI\u0027d suggest to add a configuration check entry between TFM_SP_META_PTR_ENABLE and TFM_PSA_API in check_config.cmake.",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 26
+      },
+      "revId": "5003830aaff29ef1fce6f59be8a03d121c48b303",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
