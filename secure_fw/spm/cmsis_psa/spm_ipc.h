@@ -518,4 +518,19 @@ int32_t get_irq_line_for_signal(int32_t partition_id,
                                 psa_signal_t signal,
                                 IRQn_Type *irq_line);
 
+/**
+ * \brief Return error code or panic the caller according to the ns_caller when
+ *        the caller causes a programmer error.
+ *
+ * \param[in] ns_caller         If 'true', call from non-secure client.
+ *                              Otherwise from secure client.
+ * \param[in] error_status      Error code defined by the specification.
+ *
+ * \retval  ns_caller == 1  Return the error status.
+ *          ns_caller == 0  Panic the caller.
+ */
+
+psa_status_t psa_call_programmer_error(bool ns_caller,
+                                              psa_status_t error_status);
+
 #endif /* __SPM_IPC_H__ */
