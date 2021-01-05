@@ -117,6 +117,30 @@
       "revId": "7b22f6a6bd376add7a7ec211c9c6a9e45a723631",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66a89eaa_a1451c22",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/partition/region_defs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-05T09:42:09Z",
+      "side": 1,
+      "message": "ACK. Since it is a Nordic dedicated definition, it looks fine to me.",
+      "parentUuid": "cb9c4487_b94e0ce4",
+      "range": {
+        "startLine": 172,
+        "startChar": 8,
+        "endLine": 172,
+        "endChar": 16
+      },
+      "revId": "7b22f6a6bd376add7a7ec211c9c6a9e45a723631",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
