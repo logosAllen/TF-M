@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1f79085b_6aba6c52",
+        "filename": "platform/include/tfm_hal_its.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-01-05T18:46:39Z",
+      "side": 1,
+      "message": "Added a check to init_fs_cfg (without the check the runtime value is simply ignored as program unit is configured using the compile time value).",
+      "parentUuid": "09e1afa3_74be1164",
+      "range": {
+        "startLine": 27,
+        "startChar": 61,
+        "endLine": 28,
+        "endChar": 78
+      },
+      "revId": "72807597d6af3fa0b135fe909a81510a988bc652",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc95490a_bb83fb87",
         "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash.h",
         "patchSetId": 1
@@ -65,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "9d50a8b9_07ee880b",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-01-05T18:46:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "529a17a0_d7b0dbf1",
+      "range": {
+        "startLine": 47,
+        "startChar": 5,
+        "endLine": 47,
+        "endChar": 9
+      },
+      "revId": "72807597d6af3fa0b135fe909a81510a988bc652",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c56d40be_43561647",
         "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash.h",
         "patchSetId": 1
@@ -79,6 +127,24 @@
       "revId": "72807597d6af3fa0b135fe909a81510a988bc652",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a8436e6_b429aa10",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-01-05T18:46:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c56d40be_43561647",
+      "revId": "72807597d6af3fa0b135fe909a81510a988bc652",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +171,30 @@
     },
     {
       "key": {
+        "uuid": "38662d07_19320b67",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-01-05T18:46:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49b15fde_9b319c7e",
+      "range": {
+        "startLine": 105,
+        "startChar": 5,
+        "endLine": 105,
+        "endChar": 9
+      },
+      "revId": "72807597d6af3fa0b135fe909a81510a988bc652",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a124053_1f597360",
         "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.c",
         "patchSetId": 1
@@ -128,6 +218,30 @@
     },
     {
       "key": {
+        "uuid": "c5a7af7c_c318b73d",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-01-05T18:46:39Z",
+      "side": 1,
+      "message": "Just some code duplication with another static function -- its_num_active_dblocks() in its_flash_fs_mblock.c. It\u0027s an existing issue, I just reordered these functions as they are called earlier in the file now.",
+      "parentUuid": "2a124053_1f597360",
+      "range": {
+        "startLine": 58,
+        "startChar": 3,
+        "endLine": 58,
+        "endChar": 8
+      },
+      "revId": "72807597d6af3fa0b135fe909a81510a988bc652",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ba0c4ba_2f2a2c8e",
         "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.h",
         "patchSetId": 1
@@ -142,6 +256,24 @@
       "revId": "72807597d6af3fa0b135fe909a81510a988bc652",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30fd522a_0615fec4",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-01-05T18:46:39Z",
+      "side": 1,
+      "message": "I\u0027d prefer not to as it isn\u0027t related to the flag definitions above",
+      "parentUuid": "3ba0c4ba_2f2a2c8e",
+      "revId": "72807597d6af3fa0b135fe909a81510a988bc652",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -162,6 +294,24 @@
     },
     {
       "key": {
+        "uuid": "4af6f2f8_54b754bb",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-01-05T18:46:39Z",
+      "side": 1,
+      "message": "Yes this improves things a lot, thanks for the suggestion 😊",
+      "parentUuid": "7879ddc4_446d0a99",
+      "revId": "72807597d6af3fa0b135fe909a81510a988bc652",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aca5f162_8e40724b",
         "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
         "patchSetId": 1
@@ -173,6 +323,30 @@
       "writtenOn": "2020-12-15T22:04:54Z",
       "side": 1,
       "message": "Curious about the typecast here (and below) - isn\u0027t everything being cast a pointer already?",
+      "range": {
+        "startLine": 47,
+        "startChar": 17,
+        "endLine": 47,
+        "endChar": 25
+      },
+      "revId": "72807597d6af3fa0b135fe909a81510a988bc652",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56cc326d_3ae9f252",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-01-05T18:46:39Z",
+      "side": 1,
+      "message": "It\u0027s just to suppress warnings about discarding const qualifiers where the dev is const.",
+      "parentUuid": "aca5f162_8e40724b",
       "range": {
         "startLine": 47,
         "startChar": 17,
