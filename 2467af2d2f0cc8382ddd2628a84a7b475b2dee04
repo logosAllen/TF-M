@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "3c12d6da_1e20b087",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-05T08:55:55Z",
+      "side": 1,
+      "message": "psa-arch-tests",
+      "range": {
+        "startLine": 7,
+        "startChar": 58,
+        "endLine": 7,
+        "endChar": 67
+      },
+      "revId": "2467af2d2f0cc8382ddd2628a84a7b475b2dee04",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d9fed053_a0a9a83e",
         "filename": "platform/ext/target/nordic_nrf/common/core/CMakeLists.txt",
         "patchSetId": 6
