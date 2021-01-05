@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "8d875c80_11ba7ad5",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/partition/region_defs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-01-05T09:39:08Z",
+      "side": 1,
+      "message": "no problem, changed to psa-arch-tests.",
+      "parentUuid": "561b8cf1_e6c544a4",
+      "range": {
+        "startLine": 171,
+        "startChar": 16,
+        "endLine": 171,
+        "endChar": 25
+      },
+      "revId": "7b22f6a6bd376add7a7ec211c9c6a9e45a723631",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d2bd243_97bbc733",
         "filename": "platform/ext/target/nordic_nrf/common/nrf5340/partition/region_defs.h",
         "patchSetId": 7
