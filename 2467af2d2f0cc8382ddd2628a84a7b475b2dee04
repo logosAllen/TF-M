@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d9fed053_a0a9a83e",
+        "filename": "platform/ext/target/nordic_nrf/common/core/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-05T08:22:53Z",
+      "side": 1,
+      "message": "Why not ${CMAKE_SOURCE_DIR}?",
+      "range": {
+        "startLine": 95,
+        "startChar": 8,
+        "endLine": 95,
+        "endChar": 26
+      },
+      "revId": "2467af2d2f0cc8382ddd2628a84a7b475b2dee04",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ab1b791b_5de287cd",
         "filename": "platform/ext/target/nordic_nrf/common/core/nrfx/hal/nrf_power.h",
         "patchSetId": 6
