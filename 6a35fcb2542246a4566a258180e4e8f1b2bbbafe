@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8ab94a52_9fb1ac25",
+        "filename": "interface/include/multi_core/tfm_mailbox_config.h.in",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-05T07:11:40Z",
+      "side": 1,
+      "message": "Hmmm, it is a grammar problem.\nIs \"\u003e\u003d\" a verb or an adj?",
+      "parentUuid": "bc9d2c0e_7768eafe",
+      "revId": "6a35fcb2542246a4566a258180e4e8f1b2bbbafe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bdb0e79d_344a1781",
         "filename": "platform/ext/target/cypress/psoc64/Device/Config/device_cfg.h",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2021-01-04T23:23:42Z",
       "side": 1,
       "message": "Happy New Year~",
+      "revId": "6a35fcb2542246a4566a258180e4e8f1b2bbbafe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65da2f2a_12796f8f",
+        "filename": "platform/ext/target/cypress/psoc64/Device/Config/device_cfg.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-05T07:11:40Z",
+      "side": 1,
+      "message": "I uploaded this change in the last day of 2020. So the copyright year is 2020.\nIt is related to previous comment. If \"\u003e\u003d\" is an adj, I have to update this patch and the copyright year. So I\u0027d insist that \"\u003e\u003d\" can be a verb.",
+      "parentUuid": "bdb0e79d_344a1781",
       "revId": "6a35fcb2542246a4566a258180e4e8f1b2bbbafe",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
