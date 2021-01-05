@@ -356,6 +356,30 @@
       "revId": "72807597d6af3fa0b135fe909a81510a988bc652",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eb44b2e_67124250",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-01-05T18:55:14Z",
+      "side": 1,
+      "message": "Hmmm. Is the element ever changed? Can it be const? Actually, can this struct be declared const?",
+      "parentUuid": "56cc326d_3ae9f252",
+      "range": {
+        "startLine": 47,
+        "startChar": 17,
+        "endLine": 47,
+        "endChar": 25
+      },
+      "revId": "72807597d6af3fa0b135fe909a81510a988bc652",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
