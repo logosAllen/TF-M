@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aff4889d_484b098c",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/partition/region_defs.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-01-05T10:09:36Z",
+      "side": 1,
+      "message": "I wonder if this definition could be placed elsewhere.\nRationale: region_defs.h should contain region definitions\nthat are defined as (base address, size).\n\nDefining only the size means that the base address is defined\nelsewhere (or resolved by a different logic elsewhere) and\nthis makes it hard to find out the details of it.\n\nI would prefer if region_defs.h could contain the full\ndefinition of the PSA test scratch area, or, alternatively,\nskip it (and let it be defined by the logic that choses, now,\nthe base address).\n\nAm I missing something? Do we absolutely need to have the\nthe scratch area size defined here?",
+      "revId": "103ace86ed13bc5c51085fcff8c0e891e27d0af7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
