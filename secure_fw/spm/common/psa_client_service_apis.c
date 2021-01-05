@@ -591,20 +591,14 @@ void tfm_spm_psa_eoi(uint32_t *args)
     TFM_CORE_ASSERT(args != NULL);
     irq_signal = (psa_signal_t)args[0];
 
-    /* It is a fatal error if passed signal indicates more than one signals. */
-    if (!tfm_is_one_bit_set(irq_signal)) {
+    ret = tfm_spm_validate_irq_signal(irq_signal, &irq_line);
+    /* It is a fatal error if passed signal is not an interrupt signal. */
+    if (ret != IPC_SUCCESS) {
         tfm_core_panic();
     }
 
     partition = tfm_spm_get_running_partition();
     if (!partition) {
-        tfm_core_panic();
-    }
-
-    ret = get_irq_line_for_signal(partition->static_data->partition_id,
-                                  irq_signal, &irq_line);
-    /* It is a fatal error if passed signal is not an interrupt signal. */
-    if (ret != IPC_SUCCESS) {
         tfm_core_panic();
     }
 

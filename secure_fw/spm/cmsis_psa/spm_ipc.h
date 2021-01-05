@@ -518,4 +518,18 @@ int32_t get_irq_line_for_signal(int32_t partition_id,
                                 psa_signal_t signal,
                                 IRQn_Type *irq_line);
 
+/**
+ * \brief   Validate irq signal by:
+ *            - Checking if it has one single bit.
+ *            - Checking if it belongs to the current calling partition.
+ *
+ * \param[in]  irq_signal    The irq signal to be validated.
+ * \param[out] irq_num       The corresponding irq number if the signal is valid
+ *
+ * \retval IPC_SUCCESS       The irq signal is valid.
+ * \retval IPC_ERROR_GENERIC The irq signal is invalid.
+ */
+int32_t tfm_spm_validate_irq_signal(psa_signal_t irq_signal,
+                                    IRQn_Type *irq_line);
+
 #endif /* __SPM_IPC_H__ */

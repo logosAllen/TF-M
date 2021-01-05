@@ -894,15 +894,11 @@ int32_t get_irq_line_for_signal(int32_t partition_id,
     return IPC_ERROR_GENERIC;
 }
 
-void tfm_spm_enable_irq(uint32_t *args)
+int32_t tfm_spm_validate_irq_signal(psa_signal_t irq_signal,
+                                    IRQn_Type *irq_line)
 {
-    struct tfm_state_context_t *svc_ctx = (struct tfm_state_context_t *)args;
-    psa_signal_t irq_signal = svc_ctx->r0;
-    IRQn_Type irq_line = (IRQn_Type) 0;
-    int32_t ret;
     struct partition_t *partition = NULL;
 
-    /* It is a fatal error if passed signal indicates more than one signals. */
     if (!tfm_is_one_bit_set(irq_signal)) {
         tfm_core_panic();
     }
@@ -912,8 +908,19 @@ void tfm_spm_enable_irq(uint32_t *args)
         tfm_core_panic();
     }
 
-    ret = get_irq_line_for_signal(partition->static_data->partition_id,
-                                  irq_signal, &irq_line);
+    return get_irq_line_for_signal(partition->static_data->partition_id,
+                                   irq_signal,
+                                   irq_line);
+}
+
+void tfm_spm_enable_irq(uint32_t *args)
+{
+    struct tfm_state_context_t *svc_ctx = (struct tfm_state_context_t *)args;
+    psa_signal_t irq_signal = svc_ctx->r0;
+    IRQn_Type irq_line = (IRQn_Type) 0;
+    int32_t ret;
+
+    ret = tfm_spm_validate_irq_signal(irq_signal, &irq_line);
     /* It is a fatal error if passed signal is not an interrupt signal. */
     if (ret != IPC_SUCCESS) {
         tfm_core_panic();
@@ -928,20 +935,8 @@ void tfm_spm_disable_irq(uint32_t *args)
     psa_signal_t irq_signal = svc_ctx->r0;
     IRQn_Type irq_line = (IRQn_Type) 0;
     int32_t ret;
-    struct partition_t *partition = NULL;
 
-    /* It is a fatal error if passed signal indicates more than one signals. */
-    if (!tfm_is_one_bit_set(irq_signal)) {
-        tfm_core_panic();
-    }
-
-    partition = tfm_spm_get_running_partition();
-    if (!partition) {
-        tfm_core_panic();
-    }
-
-    ret = get_irq_line_for_signal(partition->static_data->partition_id,
-                                  irq_signal, &irq_line);
+    ret = tfm_spm_validate_irq_signal(irq_signal, &irq_line);
     /* It is a fatal error if passed signal is not an interrupt signal. */
     if (ret != IPC_SUCCESS) {
         tfm_core_panic();
