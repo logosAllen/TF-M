@@ -14,6 +14,8 @@
 #include "spm_func.h"
 #endif
 #include "tfm_core_utils.h"
+#include "tfm_hal_defs.h"
+#include "tfm_hal_interrupt.h"
 #include "tfm_hal_platform.h"
 #include "tfm_internal_defines.h"
 #include "tfm_rpc.h"
@@ -619,4 +621,85 @@ void tfm_spm_psa_panic(void)
      * partition panics.
      */
     tfm_hal_system_reset();
+}
+
+uint32_t tfm_spm_irq_is_enabled(uint32_t *args)
+{
+    psa_signal_t irq_signal;
+    IRQn_Type irq_line;
+
+    irq_signal = (psa_signal_t)args[0];
+
+    if (tfm_spm_validate_irq_signal(irq_signal, &irq_line) != IPC_SUCCESS) {
+        tfm_core_panic();
+    }
+
+    return tfm_hal_irq_is_enabled((uint32_t)irq_line);
+}
+
+void tfm_spm_irq_enable(uint32_t *args)
+{
+    psa_signal_t irq_signal;
+    IRQn_Type irq_line;
+
+    irq_signal = (psa_signal_t)args[0];
+
+    if (tfm_spm_validate_irq_signal(irq_signal, &irq_line) != IPC_SUCCESS) {
+        tfm_core_panic();
+    }
+
+    if (tfm_hal_irq_enable((uint32_t)irq_line) != TFM_HAL_SUCCESS) {
+        tfm_core_panic();
+    }
+}
+
+psa_irq_status_t tfm_spm_irq_disable(uint32_t *args)
+{
+    psa_signal_t irq_signal;
+    IRQn_Type irq_line;
+    psa_irq_status_t status;
+
+    irq_signal = (psa_signal_t)args[0];
+
+    if (tfm_spm_validate_irq_signal(irq_signal, &irq_line) != IPC_SUCCESS) {
+        tfm_core_panic();
+    }
+
+    status = (psa_irq_status_t)tfm_hal_irq_is_enabled((uint32_t)irq_line);
+    if (status == 1) {
+        /* The irq is enabled, disable it */
+        if (tfm_hal_irq_disable((uint32_t)irq_line) != TFM_HAL_SUCCESS) {
+            tfm_core_panic();
+        }
+    }
+
+    return status;
+}
+
+void tfm_spm_irq_restore(uint32_t *args)
+{
+    psa_signal_t irq_signal;
+    IRQn_Type irq_line;
+    psa_irq_status_t saved_status;
+    enum tfm_hal_status_t hal_status;
+
+    irq_signal = (psa_signal_t)args[0];
+    saved_status = (psa_irq_status_t)args[1];
+    hal_status = TFM_HAL_ERROR_GENERIC;
+
+    if (tfm_spm_validate_irq_signal(irq_signal, &irq_line) != IPC_SUCCESS) {
+        tfm_core_panic();
+    }
+
+    if (saved_status == 0) {
+        hal_status = tfm_hal_irq_disable((uint32_t)irq_line);
+    } else if (saved_status == 1) {
+        hal_status = tfm_hal_irq_enable((uint32_t)irq_line);
+    } else {
+        tfm_core_panic();
+    }
+
+    if (hal_status != TFM_HAL_SUCCESS) {
+        tfm_core_panic();
+    }
 }
