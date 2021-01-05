@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b27539a_3a76942b",
+        "filename": "platform/ext/common/gcc/tfm_isolation_l3.ld.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-01-05T02:45:30Z",
+      "side": 1,
+      "message": "why the section name here is ER_UNPRIV_CODE, not the TFM_UNPRIV_CODE.",
+      "range": {
+        "startLine": 171,
+        "startChar": 5,
+        "endLine": 171,
+        "endChar": 19
+      },
+      "revId": "2a4a70eb4f1b8f029b2eb53275f15c3168986c78",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
