@@ -16,6 +16,24 @@
       "revId": "19704b6ff0b4e59505509213f832caff365bac03",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "566371f1_f3c7a546",
+        "filename": "platform/ext/common/tfm_hal_sp_logdev_periph.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-01-06T10:00:06Z",
+      "side": 1,
+      "message": "I think this file is for peripheral based log.",
+      "parentUuid": "898d7b78_1ed90b3b",
+      "revId": "19704b6ff0b4e59505509213f832caff365bac03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
