@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d990abf_e90a9ef3",
+        "filename": "docs/design_documents/hardware_abstraction_layer.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-06T02:36:15Z",
+      "side": 1,
+      "message": "nitpick: it looks like this structure is more about Flash device characters. ITS/PS builds up FS according to Flash device HW settings. Platform Flash driver is unable to provide FS information in advance.\nSo can I suggest to rename it as \"tfm_hal_its_dev_info_t\"?",
+      "range": {
+        "startLine": 576,
+        "startChar": 12,
+        "endLine": 576,
+        "endChar": 14
+      },
+      "revId": "ec1bb9c9a97cf221e749a1f99f2352820772bf5e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
