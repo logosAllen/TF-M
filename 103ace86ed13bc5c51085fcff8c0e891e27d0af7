@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7b2c8e16_08e021e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-01-06T15:10:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f645c2a_21f1bd3d",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 29
+      },
+      "revId": "103ace86ed13bc5c51085fcff8c0e891e27d0af7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e57038d2_7c34e3b1",
         "filename": "platform/ext/target/nordic_nrf/common/core/plat_test.c",
         "patchSetId": 8
@@ -36,6 +60,30 @@
       "writtenOn": "2021-01-06T02:41:58Z",
       "side": 1,
       "message": "seems these functions are not used by nordic platform, are these apis for future used? If so, suggest to declare then in .h file or set the attribute to \u0027static\u0027 for local file usage.",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 33
+      },
+      "revId": "103ace86ed13bc5c51085fcff8c0e891e27d0af7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "622d199d_e831af1e",
+        "filename": "platform/ext/target/nordic_nrf/common/core/plat_test.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-01-06T15:10:58Z",
+      "side": 1,
+      "message": "They are used by the nrf platform in psa-arch-tests, and are declared there.\n\nhttps://github.com/ARM-software/psa-arch-tests/blob/master/api-tests/platform/targets/tgt_dev_apis_tfm_nrf/nspe/pal_driver_intf.c#L26",
+      "parentUuid": "e57038d2_7c34e3b1",
       "range": {
         "startLine": 153,
         "startChar": 0,
