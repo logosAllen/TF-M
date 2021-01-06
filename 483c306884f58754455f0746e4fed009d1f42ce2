@@ -16,6 +16,24 @@
       "revId": "483c306884f58754455f0746e4fed009d1f42ce2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ada683cf_7e338bd0",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-01-06T05:40:58Z",
+      "side": 1,
+      "message": "I think it is lost when doing rebase, will add it.",
+      "parentUuid": "7957dd5e_97389483",
+      "revId": "483c306884f58754455f0746e4fed009d1f42ce2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
