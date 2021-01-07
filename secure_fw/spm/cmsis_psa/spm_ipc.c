@@ -663,9 +663,9 @@ uint32_t tfm_spm_init(void)
         }
 
         /* Check if the PSA framework version matches. */
-        if (partition->static_data->psa_framework_version !=
+        if (partition->static_data->psa_framework_version >
             PSA_FRAMEWORK_VERSION) {
-            ERROR_MSG("Warning: PSA Framework Verison does not match!");
+            ERROR_MSG("Warning: Partition requires higher framework version!");
             continue;
         }
 
