@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c77be41_c16bb223",
+        "filename": "platform/ext/common/tfm_hal_sp_logdev.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-01-07T09:17:56Z",
+      "side": 1,
+      "message": "I think this function can be \"static\" within tfm_hal_sp_logdev_periph.c:\n - The declaration here being removed\n - Add \"static\" qualifier to tfm_hal_sp_logdev_periph.c",
+      "range": {
+        "startLine": 14,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 28
+      },
+      "revId": "1f76d1e4f6478a023cf76ce89ee71c2a71b7e586",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef52ee27_1522c546",
+        "filename": "platform/ext/common/tfm_hal_sp_logdev_periph.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-01-07T09:17:56Z",
+      "side": 1,
+      "message": "Another alternative is to put it into tfm_hal_output_sp_log directly. Of course then tfm_hal_output_sp_log needs to be \"naked\".\nKeeping this function is OK. So...let\u0027s keep it here first.",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 28
+      },
+      "revId": "1f76d1e4f6478a023cf76ce89ee71c2a71b7e586",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
