@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "34c89125_597d6af5",
+        "filename": "platform/ext/target/nuvoton/m2351/bsp/Library/StdDriver/src/can.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-07T08:45:56Z",
+      "side": 1,
+      "message": "It is a change to M2351. I\u0027d suggest to make this change in another patch.\nAlternatively, move the bsp/Library to a common shared folder so both M2351 and M2354 can get updated.",
+      "revId": "6b823a2f9d844c1fb29a6fa1709382d49b964fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa0de543_d3b035fa",
         "filename": "platform/ext/target/nuvoton/m2354/CMakeLists.txt",
         "patchSetId": 1
@@ -19,6 +36,23 @@
         "endLine": 23,
         "endChar": 13
       },
+      "revId": "6b823a2f9d844c1fb29a6fa1709382d49b964fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d882d35_eb849ed6",
+        "filename": "platform/ext/target/nuvoton/m2354/bsp/Library/StdDriver/inc/acmp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-07T08:45:56Z",
+      "side": 1,
+      "message": "It looks like a lot of files are shared between M2351 and M2354 in bsp/Library.\nCan those common files be put in a common folder to be shared by M2351 and M2354, to decrease the code size?\n\nPlease take a look at the following examples:\n- https://review.trustedfirmware.org/plugins/gitiles/TF-M/trusted-firmware-m/+/refs/heads/master/platform/ext/target/musca_b1/\n- https://review.trustedfirmware.org/plugins/gitiles/TF-M/trusted-firmware-m/+/refs/heads/master/platform/ext/target/stm/",
       "revId": "6b823a2f9d844c1fb29a6fa1709382d49b964fca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
