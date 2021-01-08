@@ -65,6 +65,30 @@
     },
     {
       "key": {
+        "uuid": "2f5b08dd_071eb760",
+        "filename": "platform/ext/target/mps2/an521/tfm_hal_isolation.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-01-08T02:19:18Z",
+      "side": 1,
+      "message": "Yes, which makes the patch diff looks nice, otherwsie thre would be couple of #ifdefxxx here.\n\nAs we would have a coming MMIO patches to change this part, it would be okay to do it like this at current.\n\nI want to remove this index inside the structure -- as there is a struct array already, why we need an extra member to indicate which MPU region index should be there? Just use the array index \u0027i\u0027 would be enough.",
+      "parentUuid": "48edfb0a_33fc5865",
+      "range": {
+        "startLine": 67,
+        "startChar": 40,
+        "endLine": 67,
+        "endChar": 41
+      },
+      "revId": "95f04cdffe8cfbfad55ee3404a11446fd8072e6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ef519060_4a56f3e9",
         "filename": "platform/ext/target/mps2/an539/tfm_hal_isolation.c",
         "patchSetId": 12
