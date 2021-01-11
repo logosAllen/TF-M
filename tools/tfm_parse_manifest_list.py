@@ -175,6 +175,45 @@ def gen_files(context, gen_file_lists):
 
     print ("Generation of files done")
 
+def process_stateless_services(partitions, static_handle_maxnum):
+    stateless_services = []
+
+    # Collect all stateless services first.
+    for a_partition in partitions:
+        if a_partition['attr']['tfm_partition_ipc']:
+            for a_service in a_partition['manifest']['services']:
+                if 'connection_based' in a_service and a_service['connection_based'] is False:
+                    stateless_services.append(a_service)
+
+    if len(stateless_services) == 0:
+        return []
+
+    # As valid handle value starts from 1, its index in list is "handle - 1".
+    if len(stateless_services) > static_handle_maxnum:
+        raise Exception("Stateless service numbers range exceed.")
+
+    # Allocate a static handle indexed service list
+    reordered_stateless_list = [None]*static_handle_maxnum
+    for a_service in stateless_services:
+        if a_service['stateless_handle'] != "auto":
+            try:
+                if reordered_stateless_list[a_service['stateless_handle']-1] is not None:
+                    raise Exception("Duplicated stateless service handle.")
+                reordered_stateless_list[a_service['stateless_handle']-1] = a_service
+            except IndexError:
+                raise Exception("Stateless service index out of range.")
+            # Remove recorded node from the existing list
+            stateless_services.remove(a_service)
+
+    for i in range(0, static_handle_maxnum):
+        if reordered_stateless_list[i] == None:
+            reordered_stateless_list[i] = stateless_services.pop(0)
+            reordered_stateless_list[i]['stateless_handle'] = i + 1
+        if len(stateless_services) == 0:
+            break
+
+    return reordered_stateless_list
+
 def parse_args():
     parser = argparse.ArgumentParser(description='Parse secure partition manifest list and generate files listed by the file list',
                                      epilog='Note that environment variables in template files will be replaced with their values')
@@ -251,10 +290,11 @@ def main():
     utilities = {}
     context = {}
 
-    utilities['donotedit_warning']=donotedit_warning
+    utilities['donotedit_warning'] = donotedit_warning
 
     context['partitions'] = partition_db
     context['utilities'] = utilities
+    context['stateless_services'] = process_stateless_services(partition_db, 32)
 
     gen_files(context, gen_file_list)
 
