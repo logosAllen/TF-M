@@ -435,6 +435,10 @@ void tfm_spm_disable_irq(uint32_t *args);
  *                              Or from secure client.
  *
  * \retval void                 Success.
+ *
+ * Notes:
+ *  For architecture v8.1m and later, will use hardware re-entrant detection.
+ *  Otherwise will use the software solution to validate the caller.
  */
 void tfm_spm_validate_caller(struct partition_t *p_cur_sp, uint32_t *p_ctx,
                              uint32_t exc_return, bool ns_caller);
