@@ -18,6 +18,7 @@
 #include "tfm_secure_api.h"
 #include "tfm_memory_utils.h"
 #include "tfm_hal_defs.h"
+#include "tfm_hal_interrupt.h"
 #include "tfm_hal_isolation.h"
 #include "spm_ipc.h"
 #include "tfm_peripherals_def.h"
@@ -688,6 +689,16 @@ uint32_t tfm_spm_init(void)
                 partition->p_static->pid) {
                 partition->signals_allowed |=
                                         tfm_core_irq_signals[j].signal_value;
+                if (partition->static_data->psa_framework_version == 0x0100 &&
+                    tfm_hal_irq_enable(tfm_core_irq_signals[j].irq_line)
+                                                           != TFM_HAL_SUCCESS) {
+                    tfm_core_panic();
+                } else if (partition->static_data->psa_framework_version
+                            == 0x0101 &&
+                           tfm_hal_irq_disable(tfm_core_irq_signals[j].irq_line)
+                                                           != TFM_HAL_SUCCESS) {
+                    tfm_core_panic();
+                }
             }
         }
 
