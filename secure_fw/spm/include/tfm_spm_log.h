@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2020-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -26,12 +26,12 @@
 #define TFM_SPM_LOG_LEVEL_SILENCE  0  /* All log APIs are suppressed */
 
 #ifndef TFM_SPM_LOG_LEVEL
-#error "TFM_SPM_LOG_LEVEL not defined!"
+#error TFM_SPM_LOG_LEVEL not defined!
 #endif
 
 #if (TFM_SPM_LOG_LEVEL > TFM_SPM_LOG_LEVEL_DEBUG || \
      TFM_SPM_LOG_LEVEL < TFM_SPM_LOG_LEVEL_SILENCE)
-#error "Incorrect TFM_SPM_LOG_LEVEL value!"
+#error Incorrect TFM_SPM_LOG_LEVEL value!
 #endif
 
 #if (TFM_SPM_LOG_LEVEL == TFM_SPM_LOG_LEVEL_DEBUG)
