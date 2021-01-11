@@ -123,6 +123,11 @@ target_include_directories(tfm_arch
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/cmsis_psa/arch>
 )
 
+target_compile_definitions(tfm_arch
+    INTERFACE
+        $<$<BOOL:${SOFTWARE_REENTRANT_DETECTION}>:SOFTWARE_REENTRANT_DETECTION>
+)
+
 ############################ Boot Status #######################################
 
 target_include_directories(tfm_boot_status

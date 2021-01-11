@@ -442,6 +442,7 @@ void tfm_spm_enable_irq(uint32_t *args);
  */
 void tfm_spm_disable_irq(uint32_t *args);
 
+#ifndef SOFTWARE_REENTRANT_DETECTION
 /**
  * \brief Validate the whether NS caller re-enter.
  *
@@ -455,6 +456,7 @@ void tfm_spm_disable_irq(uint32_t *args);
  */
 void tfm_spm_validate_caller(struct partition_t *p_cur_sp, uint32_t *p_ctx,
                              uint32_t exc_return, bool ns_caller);
+#endif
 
 /**
  * \brief Converts a handle instance into a corresponded user handle.

@@ -54,7 +54,9 @@ static int32_t SVC_Handler_IPC(tfm_svc_number_t svc_num, uint32_t *ctx,
         tfm_core_panic();
     }
 
+#ifndef SOFTWARE_REENTRANT_DETECTION
     tfm_spm_validate_caller(partition, ctx, lr, ns_caller);
+#endif
 
     switch (svc_num) {
     case TFM_SVC_PSA_FRAMEWORK_VERSION:

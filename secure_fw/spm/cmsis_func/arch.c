@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -268,7 +268,7 @@ void tfm_arch_set_secure_exception_priorities(void)
 #error Function based model works on V8M series only.
 #endif
 
-void tfm_arch_configure_coprocessors(void)
+void tfm_arch_config(void)
 {
 #if defined (__FPU_PRESENT) && (__FPU_PRESENT == 1U)
     /* Configure Secure access to the FPU only if the secure image is being
