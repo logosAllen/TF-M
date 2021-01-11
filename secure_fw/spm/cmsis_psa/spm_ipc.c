@@ -938,6 +938,7 @@ void tfm_spm_disable_irq(uint32_t *args)
 void tfm_spm_validate_caller(struct partition_t *p_cur_sp, uint32_t *p_ctx,
                              uint32_t exc_return, bool ns_caller)
 {
+#if !defined(__ARM_ARCH_8_1M_MAIN__)
     uintptr_t stacked_ctx_pos;
 
     if (ns_caller) {
@@ -974,6 +975,7 @@ void tfm_spm_validate_caller(struct partition_t *p_cur_sp, uint32_t *p_ctx,
     } else if (p_cur_sp->p_static->pid <= 0) {
         tfm_core_panic();
     }
+#endif
 }
 
 void tfm_spm_request_handler(const struct tfm_state_context_t *svc_ctx)
