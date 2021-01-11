@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -1149,7 +1149,7 @@ psa_status_t psa_aead_encrypt(psa_key_handle_t handle,
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
-    size_t idx = 0;
+    size_t idx;
     psa_invec in_vec[] = {
         {.base = &iov, .len = sizeof(struct tfm_crypto_pack_iovec)},
         {.base = plaintext, .len = plaintext_length},
@@ -1223,7 +1223,7 @@ psa_status_t psa_aead_decrypt(psa_key_handle_t handle,
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
-    size_t idx = 0;
+    size_t idx;
     psa_invec in_vec[] = {
         {.base = &iov, .len = sizeof(struct tfm_crypto_pack_iovec)},
         {.base = ciphertext, .len = ciphertext_length},
