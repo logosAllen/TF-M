@@ -175,6 +175,53 @@ def gen_files(context, gen_file_lists):
 
     print ("Generation of files done")
 
+def process_stateless_services(partitions, static_handle_max_num):
+    stateless_services = []
+
+    # Collect all stateless services first.
+    for partition in partitions:
+        # Skip the FF-M 1.0 partitions
+        if partition['manifest']['psa_framework_version'] < 1.1:
+            continue
+        if partition['attr']['tfm_partition_ipc']:
+            for service in partition['manifest']['services']:
+                if 'connection_based' not in service:
+                    raise Exception("'connection_based' is mandatory in FF-M 1.1 service!")
+                if service['connection_based'] is False:
+                    stateless_services.append(service)
+
+    if len(stateless_services) == 0:
+        return []
+
+    # As valid handle value starts from 1, its index in list is "handle - 1".
+    if len(stateless_services) > static_handle_max_num:
+        raise Exception("Stateless service numbers range exceed.")
+
+    # Allocate an empty static handle indexed service list
+    reordered_stateless_list = [None] * static_handle_max_num
+
+    # Fill in services with specified stateless handle
+    for service in stateless_services:
+        if service['stateless_handle'] != "auto":
+            try:
+                if reordered_stateless_list[service['stateless_handle']-1] is not None:
+                    raise Exception("Duplicated stateless service handle.")
+                reordered_stateless_list[service['stateless_handle']-1] = service
+            except IndexError:
+                raise Exception("Stateless service index out of range.")
+            # Remove recorded node from the existing list
+            stateless_services.remove(service)
+
+    # Auto-allocate stateless handle
+    for i in range(0, static_handle_max_num):
+        if reordered_stateless_list[i] == None:
+            reordered_stateless_list[i] = stateless_services.pop(0)
+            reordered_stateless_list[i]['stateless_handle'] = i + 1
+        if len(stateless_services) == 0:
+            break
+
+    return reordered_stateless_list
+
 def parse_args():
     parser = argparse.ArgumentParser(description='Parse secure partition manifest list and generate files listed by the file list',
                                      epilog='Note that environment variables in template files will be replaced with their values')
@@ -251,10 +298,11 @@ def main():
     utilities = {}
     context = {}
 
-    utilities['donotedit_warning']=donotedit_warning
+    utilities['donotedit_warning'] = donotedit_warning
 
     context['partitions'] = partition_db
     context['utilities'] = utilities
+    context['stateless_services'] = process_stateless_services(partition_db, 32)
 
     gen_files(context, gen_file_list)
 
