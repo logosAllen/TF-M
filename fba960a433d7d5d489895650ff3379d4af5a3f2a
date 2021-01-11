@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "497e75a6_ff7f4573",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-11T08:07:46Z",
+      "side": 1,
+      "message": "IMHO, let\u0027s make the title more specific.\nThe main purpose is to support NV seed entropy based on MbedTLS in Crypto service.\nAN521 is an example using default implementation.",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 45
+      },
+      "revId": "fba960a433d7d5d489895650ff3379d4af5a3f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33a464bd_1099490d",
+        "filename": "platform/ext/common/template/crypto_nv_seed.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-11T08:07:46Z",
+      "side": 1,
+      "message": "It can be removed. If platform specific CMakefile includes this file, it does mean those two flags are selected in the MbedTLS config file.",
+      "range": {
+        "startLine": 12,
+        "startChar": 1,
+        "endLine": 12,
+        "endChar": 77
+      },
+      "revId": "fba960a433d7d5d489895650ff3379d4af5a3f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db7233ac_1cf4e377",
+        "filename": "platform/ext/common/template/crypto_nv_seed.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-11T08:07:46Z",
+      "side": 1,
+      "message": "Any chance that this ID can conflict with others?",
+      "range": {
+        "startLine": 14,
+        "startChar": 24,
+        "endLine": 14,
+        "endChar": 25
+      },
+      "revId": "fba960a433d7d5d489895650ff3379d4af5a3f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c738ceaa_abc5572e",
+        "filename": "platform/ext/common/template/crypto_nv_seed.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-11T08:07:46Z",
+      "side": 1,
+      "message": "extra space",
+      "range": {
+        "startLine": 27,
+        "startChar": 67,
+        "endLine": 27,
+        "endChar": 68
+      },
+      "revId": "fba960a433d7d5d489895650ff3379d4af5a3f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01f98bac_831ee986",
+        "filename": "platform/ext/common/template/crypto_nv_seed.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-11T08:07:46Z",
+      "side": 1,
+      "message": "extra space.",
+      "range": {
+        "startLine": 40,
+        "startChar": 68,
+        "endLine": 40,
+        "endChar": 69
+      },
+      "revId": "fba960a433d7d5d489895650ff3379d4af5a3f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f7a1d16_f06964e7",
+        "filename": "platform/ext/common/template/crypto_nv_seed.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-11T08:07:46Z",
+      "side": 1,
+      "message": "This status should be defined as \"int\" type as the above APIs all return \"int\".",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 17
+      },
+      "revId": "fba960a433d7d5d489895650ff3379d4af5a3f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a89d799_14ff66d3",
+        "filename": "platform/ext/target/mps2/an521/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-11T08:07:46Z",
+      "side": 1,
+      "message": "Why it is only enabled in IPC model?",
+      "range": {
+        "startLine": 10,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 14
+      },
+      "revId": "fba960a433d7d5d489895650ff3379d4af5a3f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f80c9aa_66dcc15e",
+        "filename": "platform/ext/target/mps2/an521/mbedtls_an521_conf.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-11T08:07:46Z",
+      "side": 1,
+      "message": "It can be moved to the common nv seed header file and thus platforms don\u0027t need to define those if they just use TF-M default implementation.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 6
+      },
+      "revId": "fba960a433d7d5d489895650ff3379d4af5a3f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11280e64_8506abea",
+        "filename": "platform/include/tfm_plat_crypto_nv_seed.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-11T08:07:46Z",
+      "side": 1,
+      "message": "It would be more comprehensive to put a default definition here:\n\n#ifnedf MBEDTLS_PLATFORM_NV_SEED_READ\n#define MBEDTLS_PLATFORM_NV_SEED_READ  tfm_plat_crypto_nv_seed_read\n#endif\n\nIt is used when platforms decided to use TF-M default implementation and therefore platform doesn\u0027t need to define its own config file.",
+      "revId": "fba960a433d7d5d489895650ff3379d4af5a3f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22d56eae_3326d73f",
+        "filename": "platform/include/tfm_plat_crypto_nv_seed.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-11T08:07:46Z",
+      "side": 1,
+      "message": "It can be removed.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 77
+      },
+      "revId": "fba960a433d7d5d489895650ff3379d4af5a3f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
