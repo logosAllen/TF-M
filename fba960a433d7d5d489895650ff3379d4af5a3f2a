@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "196767c8_cced4a53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-01-11T09:32:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "497e75a6_ff7f4573",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 45
+      },
+      "revId": "fba960a433d7d5d489895650ff3379d4af5a3f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33a464bd_1099490d",
         "filename": "platform/ext/common/template/crypto_nv_seed.c",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "693bff99_9573246e",
+        "filename": "platform/ext/common/template/crypto_nv_seed.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-01-11T09:32:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "33a464bd_1099490d",
+      "range": {
+        "startLine": 12,
+        "startChar": 1,
+        "endLine": 12,
+        "endChar": 77
+      },
+      "revId": "fba960a433d7d5d489895650ff3379d4af5a3f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db7233ac_1cf4e377",
         "filename": "platform/ext/common/template/crypto_nv_seed.c",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2021-01-11T08:07:46Z",
       "side": 1,
       "message": "Any chance that this ID can conflict with others?",
+      "range": {
+        "startLine": 14,
+        "startChar": 24,
+        "endLine": 14,
+        "endChar": 25
+      },
+      "revId": "fba960a433d7d5d489895650ff3379d4af5a3f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abd433b6_ec4c0f75",
+        "filename": "platform/ext/common/template/crypto_nv_seed.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-01-11T09:32:59Z",
+      "side": 1,
+      "message": "currently, no. Not sure in the future.",
+      "parentUuid": "db7233ac_1cf4e377",
       "range": {
         "startLine": 14,
         "startChar": 24,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "aa92316f_cc5d0979",
+        "filename": "platform/ext/common/template/crypto_nv_seed.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-01-11T09:32:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c738ceaa_abc5572e",
+      "range": {
+        "startLine": 27,
+        "startChar": 67,
+        "endLine": 27,
+        "endChar": 68
+      },
+      "revId": "fba960a433d7d5d489895650ff3379d4af5a3f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01f98bac_831ee986",
         "filename": "platform/ext/common/template/crypto_nv_seed.c",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "fba960a433d7d5d489895650ff3379d4af5a3f2a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a290d09e_90adefd6",
+        "filename": "platform/ext/common/template/crypto_nv_seed.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-01-11T09:32:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "01f98bac_831ee986",
+      "range": {
+        "startLine": 40,
+        "startChar": 68,
+        "endLine": 40,
+        "endChar": 69
+      },
+      "revId": "fba960a433d7d5d489895650ff3379d4af5a3f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "ed67bbf9_2c11e36b",
+        "filename": "platform/ext/common/template/crypto_nv_seed.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-01-11T09:32:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8f7a1d16_f06964e7",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 17
+      },
+      "revId": "fba960a433d7d5d489895650ff3379d4af5a3f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a89d799_14ff66d3",
         "filename": "platform/ext/target/mps2/an521/config.cmake",
         "patchSetId": 1
@@ -151,6 +295,30 @@
       "writtenOn": "2021-01-11T08:07:46Z",
       "side": 1,
       "message": "Why it is only enabled in IPC model?",
+      "range": {
+        "startLine": 10,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 14
+      },
+      "revId": "fba960a433d7d5d489895650ff3379d4af5a3f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03cb6470_77ba87c6",
+        "filename": "platform/ext/target/mps2/an521/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-01-11T09:32:59Z",
+      "side": 1,
+      "message": "In library model,it is not allowed one partition call another partition during partition init process.",
+      "parentUuid": "8a89d799_14ff66d3",
       "range": {
         "startLine": 10,
         "startChar": 3,
@@ -183,6 +351,30 @@
       "revId": "fba960a433d7d5d489895650ff3379d4af5a3f2a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62491314_2a00185d",
+        "filename": "platform/ext/target/mps2/an521/mbedtls_an521_conf.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-01-11T09:32:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8f80c9aa_66dcc15e",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 6
+      },
+      "revId": "fba960a433d7d5d489895650ff3379d4af5a3f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -223,6 +415,48 @@
       "revId": "fba960a433d7d5d489895650ff3379d4af5a3f2a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67d38061_53473279",
+        "filename": "platform/include/tfm_plat_crypto_nv_seed.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-01-11T09:32:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "11280e64_8506abea",
+      "revId": "fba960a433d7d5d489895650ff3379d4af5a3f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86b0f439_32da5b22",
+        "filename": "platform/include/tfm_plat_crypto_nv_seed.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-01-11T09:32:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "22d56eae_3326d73f",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 77
+      },
+      "revId": "fba960a433d7d5d489895650ff3379d4af5a3f2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
