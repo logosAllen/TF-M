@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -43,6 +43,8 @@ typedef enum {
     TFM_SVC_PSA_LIFECYCLE,
 #endif
     TFM_SVC_OUTPUT_UNPRIV_STRING,
+    /* Secure Partition API for FLIH */
+    TFM_SVC_PSA_RESET_SIGNAL,
     TFM_SVC_PLATFORM_BASE = 50 /* leave room for additional Core handlers */
 } tfm_svc_number_t;
 

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -46,8 +46,15 @@ extern "C" {
 /* An IPC message type that indicates the end of a connection. */
 #define PSA_IPC_DISCONNECT      (-2)
 
+/* FLIH return types */
+#define PSA_FLIH_NO_SIGNAL      ((psa_flih_result_t) 0)
+#define PSA_FLIH_SIGNAL         ((psa_flih_result_t) 1)
+
 /* Store a set of one or more Secure Partition signals */
 typedef uint32_t psa_signal_t;
+
+/* The type of the return value from an FLIH function */
+typedef uint32_t psa_flih_result_t;
 
 /**
  * Describe a message received by an RoT Service after calling \ref psa_get().
@@ -249,6 +256,7 @@ void psa_clear(void);
  * \arg                           irq_signal is not an interrupt signal.
  * \arg                           irq_signal indicates more than one signal.
  * \arg                           irq_signal is not currently asserted.
+ *                                the interrupt is not using SLIH.
  */
 void psa_eoi(psa_signal_t irq_signal);
 
@@ -259,6 +267,24 @@ void psa_eoi(psa_signal_t irq_signal);
  * \retval "Does not return"
  */
 void psa_panic(void);
+
+/**
+ * \brief Reset the signal for an interrupt that is using FLIH handling.
+ *
+ * \param[in] irq_signal    The interrupt signal to be reset.
+ *                          This must have a single bit set, corresponding to a
+ *                          currently asserted signal for an interrupt that is
+ *                          defined to use FLIH handling.
+ *
+ * \retval void
+ * \retval "Programmer Error" if one or more of the following are true:
+ *                            - \ref irq_signal is not a signal for an interrupt
+ *                              that is specified with FLIH handling in the
+ *                              Secure Partition manifest.
+ *                            - \ref irq_signal indicates more than one signal.
+ *                            - \ref irq_signal is not currently asserted.
+ */
+void psa_reset_signal(psa_signal_t irq_signal);
 
 #ifdef __cplusplus
 }

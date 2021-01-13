@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2020-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -264,5 +264,20 @@ void tfm_spm_psa_eoi(uint32_t *args);
  * \retval "Does not return"
  */
 void tfm_spm_psa_panic(void);
+
+/**
+ * \brief SVC handler for \ref psa_reset_signal.
+ *
+ * \param[in] args           Include all input arguments: irq_signal.
+ *
+ * \retval void
+ * \retval "Does not return" if one or more of the following are true:
+ *                            - irq_signal is not a signal for an interrupt
+ *                              that is specified with FLIH handling in the
+ *                              Secure Partition manifest.
+ *                            - irq_signal indicates more than one signal.
+ *                            - irq_signal is not currently asserted.
+ */
+void tfm_spm_psa_reset_signal(uint32_t *args);
 
 #endif /* __PSA_CLIENT_SERVICE_APIS_H__ */
