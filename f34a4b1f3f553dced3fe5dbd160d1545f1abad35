@@ -140,6 +140,29 @@
     },
     {
       "key": {
+        "uuid": "cf8d9e26_6b88f2e6",
+        "filename": "secure_fw/spm/common/spm_psa_client_call.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-01-13T09:22:52Z",
+      "side": 1,
+      "message": "Suggest to move it to utils.* and rename to tfm_programmer_error.",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 38
+      },
+      "revId": "f34a4b1f3f553dced3fe5dbd160d1545f1abad35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "47910aa4_5be4622c",
         "filename": "secure_fw/spm/common/spm_psa_client_call.c",
         "patchSetId": 3
@@ -156,6 +179,29 @@
         "startChar": 39,
         "endLine": 19,
         "endChar": 46
+      },
+      "revId": "f34a4b1f3f553dced3fe5dbd160d1545f1abad35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91a20c33_508ec7c9",
+        "filename": "secure_fw/spm/common/spm_psa_client_call.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-01-13T09:22:52Z",
+      "side": 1,
+      "message": "Better to abract this too.\nProbabaly a Macro: TFM_PROGRAMMER_ERROR_NO_CODE.\nAnd then change the tfm_programmer_error to Macro as well.",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 5
       },
       "revId": "f34a4b1f3f553dced3fe5dbd160d1545f1abad35",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
