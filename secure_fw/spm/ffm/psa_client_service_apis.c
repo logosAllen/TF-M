@@ -593,6 +593,12 @@ void tfm_spm_psa_eoi(uint32_t *args)
         tfm_core_panic();
     }
 
+    /*
+     * FIXME:
+     * if (the interrupt of the signal is not using SLIH)
+     *      Programmer_Error
+     */
+
     /* It is a fatal error if passed signal is not currently asserted */
     if ((partition->signals_asserted & irq_signal) == 0) {
         tfm_core_panic();
@@ -617,7 +623,7 @@ void tfm_spm_irq_enable(uint32_t *args)
 {
     struct partition_t *partition;
     psa_signal_t irq_signal;
-    uint32_t irq_line;
+    int32_t irq_line;
 
     irq_signal = (psa_signal_t)args[0];
 
@@ -638,7 +644,7 @@ psa_irq_status_t tfm_spm_irq_disable(uint32_t *args)
 {
     struct partition_t *partition;
     psa_signal_t irq_signal;
-    uint32_t irq_line;
+    int32_t irq_line;
 
     irq_signal = (psa_signal_t)args[0];
 
@@ -655,4 +661,37 @@ psa_irq_status_t tfm_spm_irq_disable(uint32_t *args)
     tfm_spm_hal_disable_irq((IRQn_Type)irq_line);
 
     return 1;
+}
+
+void tfm_spm_psa_reset_signal(uint32_t *args)
+{
+    psa_signal_t irq_signal;
+    int32_t irq_line;
+    struct partition_t *partition;
+
+    TFM_CORE_ASSERT(args != NULL);
+    irq_signal = (psa_signal_t)args[0];
+
+    partition = tfm_spm_get_running_partition();
+    if (!partition) {
+        tfm_core_panic();
+    }
+
+    irq_line = get_irq_line_for_signal(partition->p_static->pid, irq_signal);
+    if (irq_line < 0) {
+        tfm_core_panic();
+    }
+
+    /*
+     * FIXME:
+     * if (the interrupt of the signal is not using FLIH)
+     *      Programmer_Error
+     */
+
+    if ((partition->signals_asserted & irq_signal) == 0) {
+        /* The signal is not asserted */
+        tfm_core_panic();
+    }
+
+    partition->signals_asserted &= ~irq_signal;
 }

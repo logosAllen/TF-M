@@ -51,7 +51,8 @@ typedef enum {
     /* Secure Partition API for interrupt control */
     TFM_SVC_PSA_IRQ_ENABLE,
     TFM_SVC_PSA_IRQ_DISABLE,
-
+    /* Secure Partition API for FLIH */
+    TFM_SVC_PSA_RESET_SIGNAL,
     TFM_SVC_PLATFORM_BASE = 50 /* leave room for additional Core handlers */
 } tfm_svc_number_t;
 
