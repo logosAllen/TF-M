@@ -163,6 +163,30 @@
     },
     {
       "key": {
+        "uuid": "2c4855e2_5ece9a88",
+        "filename": "secure_fw/spm/common/spm_psa_client_call.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-01-13T09:30:57Z",
+      "side": 1,
+      "message": "It IS FF-M related which is not like a uitl.\n\nAnd using a MACRO should be good enough!",
+      "parentUuid": "cf8d9e26_6b88f2e6",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 38
+      },
+      "revId": "f34a4b1f3f553dced3fe5dbd160d1545f1abad35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "47910aa4_5be4622c",
         "filename": "secure_fw/spm/common/spm_psa_client_call.c",
         "patchSetId": 3
@@ -202,6 +226,53 @@
         "startChar": 0,
         "endLine": 298,
         "endChar": 5
+      },
+      "revId": "f34a4b1f3f553dced3fe5dbd160d1545f1abad35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f50c4d9d_14bf4a89",
+        "filename": "secure_fw/spm/common/spm_psa_client_call.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-01-13T09:30:57Z",
+      "side": 1,
+      "message": "As this function does not return anything, we can just tfm_core_panic() here.",
+      "parentUuid": "91a20c33_508ec7c9",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 5
+      },
+      "revId": "f34a4b1f3f553dced3fe5dbd160d1545f1abad35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6567f94b_98ab4cac",
+        "filename": "secure_fw/spm/common/spm_psa_client_call.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-01-13T09:30:57Z",
+      "side": 1,
+      "message": "dito.",
+      "range": {
+        "startLine": 314,
+        "startChar": 12,
+        "endLine": 314,
+        "endChar": 21
       },
       "revId": "f34a4b1f3f553dced3fe5dbd160d1545f1abad35",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
