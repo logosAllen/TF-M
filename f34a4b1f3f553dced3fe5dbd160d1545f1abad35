@@ -187,6 +187,30 @@
     },
     {
       "key": {
+        "uuid": "38775143_01dd7e8c",
+        "filename": "secure_fw/spm/common/spm_psa_client_call.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-01-13T09:39:51Z",
+      "side": 1,
+      "message": "Then can the declaration be moved to spm_psa_client_call.h?\nThe function name should be prefixed with \"psa\" as it\u0027s not a PSA API.",
+      "parentUuid": "2c4855e2_5ece9a88",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 38
+      },
+      "revId": "f34a4b1f3f553dced3fe5dbd160d1545f1abad35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "47910aa4_5be4622c",
         "filename": "secure_fw/spm/common/spm_psa_client_call.c",
         "patchSetId": 3
@@ -245,6 +269,30 @@
       "side": 1,
       "message": "As this function does not return anything, we can just tfm_core_panic() here.",
       "parentUuid": "91a20c33_508ec7c9",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 5
+      },
+      "revId": "f34a4b1f3f553dced3fe5dbd160d1545f1abad35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b8b233b_8366f93a",
+        "filename": "secure_fw/spm/common/spm_psa_client_call.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-01-13T09:39:51Z",
+      "side": 1,
+      "message": "These are one of the PROGRAMMER_ERROR defined by PSA. For NS caller, should return - this is what this patch is intended for.",
+      "parentUuid": "f50c4d9d_14bf4a89",
       "range": {
         "startLine": 293,
         "startChar": 0,
