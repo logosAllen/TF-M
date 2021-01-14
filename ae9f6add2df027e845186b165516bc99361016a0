@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "fe5b3454_5273179b",
+        "filename": "secure_fw/spm/cmsis_func/spm_func.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-01-14T09:59:18Z",
+      "side": 1,
+      "message": "Good. Looking forward to the new interrupt HAL.",
+      "parentUuid": "314883a5_110b6e1f",
+      "range": {
+        "startLine": 602,
+        "startChar": 4,
+        "endLine": 602,
+        "endChar": 27
+      },
+      "revId": "ae9f6add2df027e845186b165516bc99361016a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c544184b_cf2d24d2",
         "filename": "secure_fw/spm/cmsis_func/spm_func.c",
         "patchSetId": 2
