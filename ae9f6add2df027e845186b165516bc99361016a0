@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df5bb616_f6e592e5",
+        "filename": "secure_fw/spm/cmsis_func/spm_func.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-01-14T09:14:38Z",
+      "side": 1,
+      "message": "There is a type cast from \u0027uint32_t\u0027 to \u0027enum IRQn_Type\u0027, will there be some potential problems if platforms implement \u0027enum IRQn_Type\u0027 differently?\n(short-enums)",
+      "range": {
+        "startLine": 602,
+        "startChar": 4,
+        "endLine": 602,
+        "endChar": 27
+      },
+      "revId": "ae9f6add2df027e845186b165516bc99361016a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c544184b_cf2d24d2",
+        "filename": "secure_fw/spm/cmsis_func/spm_func.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-01-14T09:14:38Z",
+      "side": 1,
+      "message": "May need a (int32_t) type cast?",
+      "range": {
+        "startLine": 1093,
+        "startChar": 19,
+        "endLine": 1093,
+        "endChar": 20
+      },
+      "revId": "ae9f6add2df027e845186b165516bc99361016a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ca99b5e_fdb77d78",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-01-14T09:14:38Z",
+      "side": 1,
+      "message": "need type cast? It is a \"uint32_t\" type but the function requires a signed number.",
+      "range": {
+        "startLine": 889,
+        "startChar": 18,
+        "endLine": 889,
+        "endChar": 19
+      },
+      "revId": "ae9f6add2df027e845186b165516bc99361016a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
