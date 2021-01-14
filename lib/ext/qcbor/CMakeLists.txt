@@ -22,6 +22,7 @@ target_include_directories(tfm_qcbor
     PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/inc>
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/util>
+        $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/secure_fw/partition/initial_attestation/>
 )
 
 target_link_libraries(tfm_qcbor
