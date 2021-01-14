@@ -46,6 +46,30 @@
       "revId": "3f114e490a58a2f5e8fe77bc5e26890691c7c25f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d36f6f9_6439f11b",
+        "filename": "platform/ext/common/armclang/tfm_common_s.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-01-14T11:23:51Z",
+      "side": 0,
+      "message": "Yeah, the problem is that we can\u0027t remove anything that is used by level 3 to separate code from other partitions. Would like to remove the macros, but not confident that they aren\u0027t needed for level 3, so will add them back.",
+      "parentUuid": "ac4f6003_a9ae45a5",
+      "range": {
+        "startLine": 63,
+        "startChar": 8,
+        "endLine": 63,
+        "endChar": 44
+      },
+      "revId": "3f114e490a58a2f5e8fe77bc5e26890691c7c25f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
