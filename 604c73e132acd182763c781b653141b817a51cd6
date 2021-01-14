@@ -69,6 +69,30 @@
       "revId": "604c73e132acd182763c781b653141b817a51cd6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65f43fde_a931bc6b",
+        "filename": "tools/tfm_manifest_list.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-01-14T03:16:25Z",
+      "side": 1,
+      "message": "Well, actually, \"linker_pattern\" is not used at all for L1 \u0026 L2, but again, L3 still needs them. So still worth to make the change I mentioned above.",
+      "parentUuid": "bf53e1d7_43eb2b2e",
+      "range": {
+        "startLine": 118,
+        "startChar": 9,
+        "endLine": 118,
+        "endChar": 20
+      },
+      "revId": "604c73e132acd182763c781b653141b817a51cd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
