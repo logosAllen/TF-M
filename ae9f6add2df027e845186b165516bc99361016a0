@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "314883a5_110b6e1f",
+        "filename": "secure_fw/spm/cmsis_func/spm_func.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-01-14T09:49:48Z",
+      "side": 1,
+      "message": "Since the size of uint32_t is equal or larger then enum/short-enums.\nIf the irq_line here exceedes the size of the enum, that\u0027s an error.\nThere was the same cast in the original impl as well.\nAnd the new interrupt hal takes uint32_t as input. So if we change to the new API later, there wouldn\u0027t be a cast.\nAnd it became the HAL API\u0027s responsibility to check the validness of the irq number.",
+      "parentUuid": "df5bb616_f6e592e5",
+      "range": {
+        "startLine": 602,
+        "startChar": 4,
+        "endLine": 602,
+        "endChar": 27
+      },
+      "revId": "ae9f6add2df027e845186b165516bc99361016a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c544184b_cf2d24d2",
         "filename": "secure_fw/spm/cmsis_func/spm_func.c",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2021-01-14T09:14:38Z",
       "side": 1,
       "message": "May need a (int32_t) type cast?",
+      "range": {
+        "startLine": 1093,
+        "startChar": 19,
+        "endLine": 1093,
+        "endChar": 20
+      },
+      "revId": "ae9f6add2df027e845186b165516bc99361016a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "882ff33f_acb406b5",
+        "filename": "secure_fw/spm/cmsis_func/spm_func.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-01-14T09:49:48Z",
+      "side": 1,
+      "message": "Looks like the compilier is not complaining.\nSo I think the cast is done automatically.\nAnd I don\u0027t think this would cause any issues. Because the max supported irq number wouldn\u0027t exceeds the max value of int32_t.",
+      "parentUuid": "c544184b_cf2d24d2",
       "range": {
         "startLine": 1093,
         "startChar": 19,
