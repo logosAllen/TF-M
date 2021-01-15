@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb6463f1_07e676b3",
+        "filename": "secure_fw/spm/common/spm_psa_client_call.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-01-15T03:31:20Z",
+      "side": 1,
+      "message": "Using do..while(0) to construct expression logic is better.\n#define TFM_PROGRAMMER_ERROR(ns_caller, error_status) \\\n    do {                      \\\n        XXXXX                 \\ \n    } while(0)",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "1fac2ab75a1aea888a281182d14b9a0a5895c257",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
