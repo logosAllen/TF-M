@@ -16,6 +16,24 @@
       "revId": "c9c3169d0bebd625e869f678640d4cb76fd2c66b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37861c44_aa690534",
+        "filename": "lib/ext/qcbor/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-01-15T12:16:07Z",
+      "side": 1,
+      "message": "generically in cmake, it could be useful to produce a static library (of say an interface), that wasn\u0027t linked to anything itself but was for redistribution later. This would actually be used in TF-M for the ns interface library.\n\nBut in general, you\u0027re completely correct, it would be better to have the default be excluded from ALL and then deliberately added when they are needed. `make`, for example, operates like this because the `all` target has no default value.\n\nThe main reason that it isn\u0027t done more widely in TF-M is probably just that I missed this option until near the end of the buildsystem rewrite, and then it just got applied retroactively to the few libraries where it makes a difference (because in most cases all of the targets get used.)",
+      "parentUuid": "ff5f19c7_cb0b09a2",
+      "revId": "c9c3169d0bebd625e869f678640d4cb76fd2c66b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
