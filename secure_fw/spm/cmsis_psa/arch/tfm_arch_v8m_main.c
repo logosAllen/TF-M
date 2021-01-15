@@ -14,6 +14,7 @@
 #include "tfm_secure_api.h"
 #include "spm_ipc.h"
 #include "tfm/tfm_core_svc.h"
+#include "tfm_spm_log.h"
 
 #if !defined(__ARM_ARCH_8M_MAIN__) && !defined(__ARM_ARCH_8_1M_MAIN__)
 #error "Unsupported ARM Architecture."
@@ -77,12 +78,98 @@ void tfm_arch_init_actx(struct tfm_arch_ctx_t *p_actx,
     p_actx->lr = EXC_RETURN_THREAD_S_PSP;
 }
 
+static uint32_t EXC_RETURN; /* EXC_RETURN value in LR. */
+static uint32_t MSP_S; /* Secure MSP. */
+static uint32_t PSP_S; /* Secure PSP. */
+static uint32_t MSP_NS; /* Non-secure MSP. */
+static uint32_t PSP_NS; /* Non-secure PSP. */
+static uint32_t SPSEL; /* Whether the exception frame is on the PSP. */
+static uint32_t MODE; /* Whether the interrupt comes from thread mode. */
+static uint32_t S_STK; /* Whether the exception frame is on a secure stack. */
+static uint32_t *EXC_FRAME; /* Exception frame on stack. */
+static uint32_t SOURCE_LR; /* Link Register value when the error happened. */
+static uint32_t SOURCE_PC; /* Program Counter value when the error happened. */
+static uint32_t CFSR; /* Configurable Fault Status Register. */
+static uint32_t BFAR; /* Bus Fault address register. */
+static uint32_t BFARVALID; /* Whether BFAR contains a valid address. */
+static uint32_t MMFAR; /* MemManage Fault address register. */
+static uint32_t MMARVALID; /* Whether MMFAR contains a valid address */
+
+/* Store context for an exception. */
+void store_context(uint32_t LR_in, uint32_t MSP_in, uint32_t PSP_in)
+{
+    EXC_RETURN = LR_in;
+    MSP_S = MSP_in;
+    PSP_S = PSP_in;
+    MSP_NS = __TZ_get_MSP_NS();
+    PSP_NS = __TZ_get_PSP_NS();
+    SPSEL = EXC_RETURN & EXC_RETURN_SPSEL;
+    MODE = EXC_RETURN & EXC_RETURN_MODE;
+    S_STK = EXC_RETURN & EXC_RETURN_S;
+    EXC_FRAME = (uint32_t *)(SPSEL && MODE ? (S_STK ? PSP_S : PSP_NS)
+                                           : (S_STK ? MSP_S : MSP_NS));
+    SOURCE_LR = EXC_FRAME[5];
+    SOURCE_PC = EXC_FRAME[6];
+    CFSR = SCB->CFSR;
+    BFAR = SCB->BFAR;
+    BFARVALID = CFSR & SCB_CFSR_BFARVALID_Msk;
+    MMFAR = SCB->MMFAR;
+    MMARVALID = CFSR & SCB_CFSR_MMARVALID_Msk;
+}
+
+/* Collect and store context for an exception. Must be called first in the naked
+ * exception handler.
+ */
+#define STORE_CONTEXT()                          \
+    __ASM volatile(                              \
+    "MOV     r0, lr                         \n"  \
+    "MRS     r1, MSP                        \n"  \
+    "MRS     r2, PSP                        \n"  \
+    "BL      store_context                  \n"  \
+    )
+
+/* Print the stored exception context. */
+void print_error_context()
+{
+    SPMLOG_DBGMSG("Here is some context for the exception:\n");
+    SPMLOG_DBGMSGVAL("    EXC_RETURN (LR): ", EXC_RETURN);
+    if (S_STK)
+        SPMLOG_DBGMSG("    Exception came from secure FW");
+    else
+        SPMLOG_DBGMSG("    Exception came from non-secure FW");
+    if (MODE)
+        SPMLOG_DBGMSG(" in thread mode.\n");
+    else
+        SPMLOG_DBGMSG(" in handler mode.\n");
+    SPMLOG_DBGMSGVAL("    MSP_S:  ", MSP_S);
+    SPMLOG_DBGMSGVAL("    PSP_S:  ", PSP_S);
+    SPMLOG_DBGMSGVAL("    MSP_NS: ", MSP_NS);
+    SPMLOG_DBGMSGVAL("    PSP_NS: ", PSP_NS);
+    SPMLOG_DBGMSGVAL("    Exception frame at: ", (uint32_t)EXC_FRAME);
+    SPMLOG_DBGMSGVAL("        R0:  ", EXC_FRAME[0]);
+    SPMLOG_DBGMSGVAL("        R1:  ", EXC_FRAME[1]);
+    SPMLOG_DBGMSGVAL("        R2:  ", EXC_FRAME[2]);
+    SPMLOG_DBGMSGVAL("        R3:  ", EXC_FRAME[3]);
+    SPMLOG_DBGMSGVAL("        R12: ", EXC_FRAME[4]);
+    SPMLOG_DBGMSGVAL("        LR:  ", SOURCE_LR);
+    SPMLOG_DBGMSGVAL("        PC:  ", SOURCE_PC);
+    SPMLOG_DBGMSGVAL("    CFSR: ", CFSR);
+    if (BFARVALID)
+        SPMLOG_DBGMSGVAL("    BFAR: ", BFAR);
+    if (MMARVALID)
+        SPMLOG_DBGMSGVAL("    MMFAR: ", MMFAR);
+}
+
 /**
  * \brief Overwrites default Secure fault handler.
  */
 void SecureFault_Handler(void)
 {
-    ERROR_MSG("Oops... Secure fault!!! You're not going anywhere!");
+    STORE_CONTEXT(); /* Must be called first. */
+    SPMLOG_DBGMSG("Oops... Secure fault!!! You're not going anywhere!\n");
+    SPMLOG_DBGMSG("FATAL ERROR\n");
+    print_error_context();
+
     /* A SecureFault may indicate corruption of secure state, so it is essential
      * that Non-secure code does not regain control after one is raised.
      * Returning from this exception could allow a pending NS exception to be
@@ -116,6 +203,11 @@ __attribute__((naked)) void SVC_Handler(void)
 /* Reserved for future usage */
 __attribute__((naked)) void HardFault_Handler(void)
 {
+    STORE_CONTEXT(); /* Must be called first. */
+    SPMLOG_DBGMSG("HardFault!\n");
+    SPMLOG_DBGMSG("FATAL ERROR\n");
+    print_error_context();
+
     /* A HardFault may indicate corruption of secure state, so it is essential
      * that Non-secure code does not regain control after one is raised.
      * Returning from this exception could allow a pending NS exception to be
@@ -126,6 +218,11 @@ __attribute__((naked)) void HardFault_Handler(void)
 
 __attribute__((naked)) void MemManage_Handler(void)
 {
+    STORE_CONTEXT(); /* Must be called first. */
+    SPMLOG_DBGMSG("MemManage fault!\n");
+    SPMLOG_DBGMSG("FATAL ERROR\n");
+    print_error_context();
+
     /* A MemManage fault may indicate corruption of secure state, so it is
      * essential that Non-secure code does not regain control after one is
      * raised. Returning from this exception could allow a pending NS exception
@@ -136,6 +233,11 @@ __attribute__((naked)) void MemManage_Handler(void)
 
 __attribute__((naked)) void BusFault_Handler(void)
 {
+    STORE_CONTEXT(); /* Must be called first. */
+    SPMLOG_DBGMSG("BusFault!\n");
+    SPMLOG_DBGMSG("FATAL ERROR\n");
+    print_error_context();
+
     /* A BusFault may indicate corruption of secure state, so it is essential
      * that Non-secure code does not regain control after one is raised.
      * Returning from this exception could allow a pending NS exception to be
@@ -146,6 +248,10 @@ __attribute__((naked)) void BusFault_Handler(void)
 
 __attribute__((naked)) void UsageFault_Handler(void)
 {
+    STORE_CONTEXT(); /* Must be called first. */
+    SPMLOG_DBGMSG("UsageFault!\n");
+    SPMLOG_DBGMSG("FATAL ERROR\n");
+    print_error_context();
     __ASM volatile("b    .");
 }
 
