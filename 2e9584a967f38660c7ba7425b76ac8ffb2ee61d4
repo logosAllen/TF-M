@@ -46,6 +46,30 @@
       "revId": "2e9584a967f38660c7ba7425b76ac8ffb2ee61d4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "778dafc3_6287c188",
+        "filename": "platform/ext/common/tfm_hal_sp_logdev_periph.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-01-15T01:58:34Z",
+      "side": 1,
+      "message": "Thanks, I choose to stay the same, keep a dedicated function.",
+      "parentUuid": "a6432018_e2b06be4",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 1
+      },
+      "revId": "2e9584a967f38660c7ba7425b76ac8ffb2ee61d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
