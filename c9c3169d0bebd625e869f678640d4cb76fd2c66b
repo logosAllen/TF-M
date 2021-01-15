@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff5f19c7_cb0b09a2",
+        "filename": "lib/ext/qcbor/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000491
+      },
+      "writtenOn": "2021-01-15T09:53:54Z",
+      "side": 1,
+      "message": "Is there any reason why this is not done for all libraries (EXCLUDE_FROM_ALL)?\n\nWhat is the point of adding libraries which is not used by any executable to the build?\nIts a genuine question, I\u0027m don\u0027t have any experience with this build system 😊",
+      "revId": "c9c3169d0bebd625e869f678640d4cb76fd2c66b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
