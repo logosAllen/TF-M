@@ -120,7 +120,8 @@ static int32_t SVC_Handler_IPC(tfm_svc_number_t svc_num, uint32_t *ctx,
     return PSA_SUCCESS;
 }
 
-uint32_t tfm_core_svc_handler(uint32_t *svc_args, uint32_t exc_return)
+
+uint32_t tfm_core_svc_handler(uint32_t *svc_args, uint32_t exc_return, uint32_t *svc_args_msp)
 {
     tfm_svc_number_t svc_number = TFM_SVC_PSA_FRAMEWORK_VERSION;
     /*
@@ -132,7 +133,11 @@ uint32_t tfm_core_svc_handler(uint32_t *svc_args, uint32_t exc_return)
         /* SV called directly from secure context. Check instruction for
          * svc_number
          */
-        svc_number = ((tfm_svc_number_t *)svc_args[6])[-2];
+        if (!(exc_return & EXC_RETURN_MODE)) {
+            svc_number = ((tfm_svc_number_t *)svc_args_msp[6])[-2];
+        } else {
+            svc_number = ((tfm_svc_number_t *)svc_args[6])[-2];
+        }
     } else {
         /* Secure SV executing with NS return.
          * NS cannot directly trigger S SVC so this should not happen. This is
