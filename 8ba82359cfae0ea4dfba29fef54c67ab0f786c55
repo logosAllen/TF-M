@@ -69,6 +69,30 @@
       "revId": "8ba82359cfae0ea4dfba29fef54c67ab0f786c55",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db0aaaa4_2bafa91b",
+        "filename": "platform/include/tfm_plat_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-01-15T09:28:52Z",
+      "side": 1,
+      "message": "Yep, you\u0027re right there is an underscore missing. The reason it\u0027s like this is that the \"type\" field is either \"PSA-ROT\" or \"APP-ROT\", and this way it aligns exactly the same as the NAME field",
+      "parentUuid": "90d335b9_ab274b4e",
+      "range": {
+        "startLine": 44,
+        "startChar": 46,
+        "endLine": 44,
+        "endChar": 64
+      },
+      "revId": "8ba82359cfae0ea4dfba29fef54c67ab0f786c55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
