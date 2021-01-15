@@ -163,7 +163,7 @@ void SecureFault_Handler(void)
 }
 
 #if defined(__ICCARM__)
-uint32_t tfm_core_svc_handler(uint32_t *svc_args, uint32_t exc_return);
+uint32_t tfm_core_svc_handler(uint32_t *svc_args, uint32_t exc_return, uint32_t *svc_args_msp);
 #pragma required = tfm_core_svc_handler
 #endif
 

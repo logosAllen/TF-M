@@ -17,6 +17,6 @@
  *
  * \returns                     EXC_RETURN value indicates where to return.
  */
-uint32_t tfm_core_svc_handler(uint32_t *svc_args, uint32_t exc_return);
+uint32_t tfm_core_svc_handler(uint32_t *svc_args, uint32_t exc_return, uint32_t *svc_args_msp);
 
 #endif
