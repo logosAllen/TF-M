@@ -77,6 +77,75 @@ void tfm_arch_init_actx(struct tfm_arch_ctx_t *p_actx,
     p_actx->lr = EXC_RETURN_THREAD_S_PSP;
 }
 
+// /* Bit positions for entries in EXC_RETURN. */
+// #define EXC_RETURN_ES_Pos 0    /* Whether interrupt comes from secure code. */
+// #define EXC_RETURN_SPSEL_Pos 2 /* Whether the exception frame is on the PSP. */
+// #define EXC_RETURN_MODE_Pos 3  /* Whether the interrupt comes from thread mode. */
+// #define EXC_RETURN_Ftype_Pos 4 /* Whether the non-FPU exception frame was stored, as opposed to the extended FPU frame. */
+// #define EXC_RETURN_S_Pos 6     /* Whether the exception frame is on a secure stack. */
+
+void inspect_error(uint32_t LR_in, uint32_t MSP_in, uint32_t PSP_in)
+{
+    /* Store values in volatile variables so they can easily be inspected in a
+     * debugger. */
+    static volatile uint32_t EXC_RETURN;
+    static volatile uint32_t MSP_S;
+    static volatile uint32_t PSP_S;
+    static volatile uint32_t MSP_NS;
+    static volatile uint32_t PSP_NS;
+    static volatile uint32_t SPSEL;
+    static volatile uint32_t S_STK;
+    static volatile uint32_t ES;
+    static volatile uint32_t *EXC_FRAME; /* Exception frame on stack. */
+    static volatile uint32_t SOURCE_PC; /* Program Counter value when the error happened. */
+    static volatile uint32_t CFSR; /* Configurable Fault Status Register. */
+    static volatile uint32_t BFAR; /* Bus Fault address register. */
+    static volatile uint32_t BFARVALID; /* Whether BFAR contains a valid address. */
+    static volatile uint32_t MMFAR; /* MemManage Fault address register. */
+    static volatile uint32_t MMARVALID; /* Whether MMFAR contains a valid address */
+
+    EXC_RETURN = LR_in;
+    MSP_S = MSP_in;
+    PSP_S = PSP_in;
+    MSP_NS = __TZ_get_MSP_NS();
+    PSP_NS = __TZ_get_PSP_NS();
+    SPSEL = EXC_RETURN & EXC_RETURN_SPSEL;
+    S_STK = EXC_RETURN & EXC_RETURN_S;
+    ES = EXC_RETURN & EXC_RETURN_ES;
+    EXC_FRAME = (uint32_t *)(SPSEL ? (S_STK ? PSP_S : PSP_NS)
+                                   : (S_STK ? MSP_S : MSP_NS));
+    SOURCE_PC = EXC_FRAME[6];
+    CFSR = SCB->CFSR;
+    BFAR = SCB->BFAR;
+    BFARVALID = CFSR & SCB_CFSR_BFARVALID_Msk;
+    MMFAR = SCB->MMFAR;
+    MMARVALID = CFSR & SCB_CFSR_MMARVALID_Msk;
+
+    (void)EXC_RETURN;
+    (void)MSP_S;
+    (void)PSP_S;
+    (void)MSP_NS;
+    (void)PSP_NS;
+    (void)SPSEL;
+    (void)S_STK;
+    (void)ES;
+    (void)EXC_FRAME;
+    (void)SOURCE_PC;
+    (void)CFSR;
+    (void)BFAR;
+    (void)BFARVALID;
+    (void)MMFAR;
+    (void)MMARVALID;
+}
+
+#define INSPECT_ERROR()                          \
+    __ASM volatile(                              \
+    "MOV     r0, lr                         \n"  \
+    "MRS     r1, MSP                        \n"  \
+    "MRS     r2, PSP                        \n"  \
+    "BL      inspect_error                  \n"  \
+    )
+
 /**
  * \brief Overwrites default Secure fault handler.
  */
@@ -116,6 +185,8 @@ __attribute__((naked)) void SVC_Handler(void)
 /* Reserved for future usage */
 __attribute__((naked)) void HardFault_Handler(void)
 {
+    INSPECT_ERROR();
+
     /* A HardFault may indicate corruption of secure state, so it is essential
      * that Non-secure code does not regain control after one is raised.
      * Returning from this exception could allow a pending NS exception to be
@@ -126,6 +197,8 @@ __attribute__((naked)) void HardFault_Handler(void)
 
 __attribute__((naked)) void MemManage_Handler(void)
 {
+    INSPECT_ERROR();
+
     /* A MemManage fault may indicate corruption of secure state, so it is
      * essential that Non-secure code does not regain control after one is
      * raised. Returning from this exception could allow a pending NS exception
@@ -136,6 +209,8 @@ __attribute__((naked)) void MemManage_Handler(void)
 
 __attribute__((naked)) void BusFault_Handler(void)
 {
+    INSPECT_ERROR();
+
     /* A BusFault may indicate corruption of secure state, so it is essential
      * that Non-secure code does not regain control after one is raised.
      * Returning from this exception could allow a pending NS exception to be
@@ -146,6 +221,7 @@ __attribute__((naked)) void BusFault_Handler(void)
 
 __attribute__((naked)) void UsageFault_Handler(void)
 {
+    INSPECT_ERROR();
     __ASM volatile("b    .");
 }
 
