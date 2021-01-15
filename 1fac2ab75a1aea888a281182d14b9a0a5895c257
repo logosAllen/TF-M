@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "fa26b526_fffede0a",
+        "filename": "secure_fw/spm/common/spm_psa_client_call.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-01-15T04:29:55Z",
+      "side": 1,
+      "message": "I tried TFM_PROGRAMMER_ERROR(ns_caller, ); worked as well.\nDouble check?",
+      "range": {
+        "startLine": 294,
+        "startChar": 8,
+        "endLine": 294,
+        "endChar": 28
+      },
+      "revId": "1fac2ab75a1aea888a281182d14b9a0a5895c257",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb6463f1_07e676b3",
         "filename": "secure_fw/spm/common/spm_psa_client_call.h",
         "patchSetId": 4
