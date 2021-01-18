@@ -34,6 +34,24 @@
       "revId": "c9c3169d0bebd625e869f678640d4cb76fd2c66b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4ad9158_4bf1b43e",
+        "filename": "lib/ext/qcbor/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-18T02:13:19Z",
+      "side": 1,
+      "message": "From the perspective of PSA, some RoT services, such as Initial Attestation, can be considered as \"mandatory\".\nSo by default TF-M enables Initial Attestation. Disabling Initial Attestation can be a rare case and therefore it was not tried previously.",
+      "parentUuid": "37861c44_aa690534",
+      "revId": "c9c3169d0bebd625e869f678640d4cb76fd2c66b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
