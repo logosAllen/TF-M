@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "adc70f11_47d01a8e",
+        "filename": "secure_fw/spm/common/psa_client_service_apis.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2021-01-19T03:07:12Z",
+      "side": 1,
+      "message": "Should we update it?\nLooks like it is not a fatal error if the caller is from ns.\nSame for others.",
+      "range": {
+        "startLine": 82,
+        "startChar": 43,
+        "endLine": 83,
+        "endChar": 62
+      },
+      "revId": "90b986aeeaf326e6132d971b5e4b671044354938",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "20bc207c_33be76b6",
         "filename": "secure_fw/spm/common/spm_psa_client_call.h",
         "patchSetId": 7
