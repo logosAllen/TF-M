@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a6d7c22e_e3704d1e",
+        "filename": "platform/ext/target/nuvoton/m2351/bsp/Library/StdDriver/src/can.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2021-01-19T02:36:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "34c89125_597d6af5",
+      "revId": "6b823a2f9d844c1fb29a6fa1709382d49b964fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa0de543_d3b035fa",
         "filename": "platform/ext/target/nuvoton/m2354/CMakeLists.txt",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "f8a242ae_c5f66ac1",
+        "filename": "platform/ext/target/nuvoton/m2354/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2021-01-19T02:36:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aa0de543_d3b035fa",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 13
+      },
+      "revId": "6b823a2f9d844c1fb29a6fa1709382d49b964fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d882d35_eb849ed6",
         "filename": "platform/ext/target/nuvoton/m2354/bsp/Library/StdDriver/inc/acmp.h",
         "patchSetId": 1
@@ -53,6 +95,24 @@
       "writtenOn": "2021-01-07T08:45:56Z",
       "side": 1,
       "message": "It looks like a lot of files are shared between M2351 and M2354 in bsp/Library.\nCan those common files be put in a common folder to be shared by M2351 and M2354, to decrease the code size?\n\nPlease take a look at the following examples:\n- https://review.trustedfirmware.org/plugins/gitiles/TF-M/trusted-firmware-m/+/refs/heads/master/platform/ext/target/musca_b1/\n- https://review.trustedfirmware.org/plugins/gitiles/TF-M/trusted-firmware-m/+/refs/heads/master/platform/ext/target/stm/",
+      "revId": "6b823a2f9d844c1fb29a6fa1709382d49b964fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "767a9d98_bd879d56",
+        "filename": "platform/ext/target/nuvoton/m2354/bsp/Library/StdDriver/inc/acmp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2021-01-19T02:36:51Z",
+      "side": 1,
+      "message": "M2354 and M2351 still have many differences and they have their own board supporting package. We still want to keep some rule of our BSP on TF-M. This will help us to sync BSP version used in TF-M with our latest BSP.",
+      "parentUuid": "4d882d35_eb849ed6",
       "revId": "6b823a2f9d844c1fb29a6fa1709382d49b964fca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "8cf94663_5a319506",
+        "filename": "platform/ext/target/nuvoton/m2354/bsp/Library/StdDriver/src/retarget.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2021-01-19T02:36:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c2e8fc2a_7ab87d6c",
+      "range": {
+        "startLine": 532,
+        "startChar": 99,
+        "endLine": 532,
+        "endChar": 110
+      },
+      "revId": "6b823a2f9d844c1fb29a6fa1709382d49b964fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "431f1856_49cfd31d",
         "filename": "platform/ext/target/nuvoton/m2354/device/source/armclang/m2354_s.sct",
         "patchSetId": 1
@@ -102,6 +186,30 @@
       "revId": "6b823a2f9d844c1fb29a6fa1709382d49b964fca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d62f3ce4_191b196a",
+        "filename": "platform/ext/target/nuvoton/m2354/device/source/armclang/m2354_s.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2021-01-19T02:36:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "431f1856_49cfd31d",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "6b823a2f9d844c1fb29a6fa1709382d49b964fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -128,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "a377d474_e75b9c3d",
+        "filename": "platform/ext/target/nuvoton/m2354/device/source/armclang/m2354_s.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2021-01-19T02:36:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7b5e6533_1aa96705",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 33
+      },
+      "revId": "6b823a2f9d844c1fb29a6fa1709382d49b964fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e334220_3973adbf",
         "filename": "platform/ext/target/nuvoton/m2354/device/source/armclang/m2354_s.sct",
         "patchSetId": 1
@@ -148,6 +280,30 @@
       "revId": "6b823a2f9d844c1fb29a6fa1709382d49b964fca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1418a4e4_70fd08ed",
+        "filename": "platform/ext/target/nuvoton/m2354/device/source/armclang/m2354_s.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2021-01-19T02:36:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2e334220_3973adbf",
+      "range": {
+        "startLine": 36,
+        "startChar": 9,
+        "endLine": 36,
+        "endChar": 19
+      },
+      "revId": "6b823a2f9d844c1fb29a6fa1709382d49b964fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -174,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "39c2801b_672ffc6d",
+        "filename": "platform/ext/target/nuvoton/m2354/device/source/armclang/m2354_s.sct",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2021-01-19T02:36:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2c5eac28_a4f56c4d",
+      "range": {
+        "startLine": 227,
+        "startChar": 4,
+        "endLine": 228,
+        "endChar": 5
+      },
+      "revId": "6b823a2f9d844c1fb29a6fa1709382d49b964fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb5e3f37_03536165",
         "filename": "platform/ext/target/nuvoton/m2354/device/source/armclang/startup_cmsdk_m2354_bl2.s",
         "patchSetId": 1
@@ -194,6 +374,30 @@
       "revId": "6b823a2f9d844c1fb29a6fa1709382d49b964fca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f45f7b31_6fbfe01c",
+        "filename": "platform/ext/target/nuvoton/m2354/device/source/armclang/startup_cmsdk_m2354_bl2.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2021-01-19T02:36:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eb5e3f37_03536165",
+      "range": {
+        "startLine": 435,
+        "startChar": 0,
+        "endLine": 435,
+        "endChar": 16
+      },
+      "revId": "6b823a2f9d844c1fb29a6fa1709382d49b964fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -220,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "7375850f_f38fc856",
+        "filename": "platform/ext/target/nuvoton/m2354/device/source/armclang/startup_cmsdk_m2354_bl2.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2021-01-19T02:36:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f8c5b934_47128241",
+      "range": {
+        "startLine": 439,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 20
+      },
+      "revId": "6b823a2f9d844c1fb29a6fa1709382d49b964fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57bcd6e7_d84a04cc",
         "filename": "platform/ext/target/nuvoton/m2354/device/source/armclang/startup_cmsdk_m2354_ns.s",
         "patchSetId": 1
@@ -240,6 +468,30 @@
       "revId": "6b823a2f9d844c1fb29a6fa1709382d49b964fca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a197ec41_7abfd7c0",
+        "filename": "platform/ext/target/nuvoton/m2354/device/source/armclang/startup_cmsdk_m2354_ns.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2021-01-19T02:36:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "57bcd6e7_d84a04cc",
+      "range": {
+        "startLine": 428,
+        "startChar": 0,
+        "endLine": 428,
+        "endChar": 16
+      },
+      "revId": "6b823a2f9d844c1fb29a6fa1709382d49b964fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -266,6 +518,30 @@
     },
     {
       "key": {
+        "uuid": "c240a2c4_5a0e58a9",
+        "filename": "platform/ext/target/nuvoton/m2354/device/source/armclang/startup_cmsdk_m2354_s.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2021-01-19T02:36:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "be5c6bc6_97fd1578",
+      "range": {
+        "startLine": 436,
+        "startChar": 0,
+        "endLine": 436,
+        "endChar": 16
+      },
+      "revId": "6b823a2f9d844c1fb29a6fa1709382d49b964fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "789776ac_f926301c",
         "filename": "platform/ext/target/nuvoton/m2354/device/source/gcc/startup_cmsdk_m2354_bl2.S",
         "patchSetId": 1
@@ -286,6 +562,30 @@
       "revId": "6b823a2f9d844c1fb29a6fa1709382d49b964fca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "084e197a_796ad90c",
+        "filename": "platform/ext/target/nuvoton/m2354/device/source/gcc/startup_cmsdk_m2354_bl2.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2021-01-19T02:36:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "789776ac_f926301c",
+      "range": {
+        "startLine": 434,
+        "startChar": 0,
+        "endLine": 434,
+        "endChar": 4
+      },
+      "revId": "6b823a2f9d844c1fb29a6fa1709382d49b964fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -312,6 +612,30 @@
     },
     {
       "key": {
+        "uuid": "c33a223c_e8960eb7",
+        "filename": "platform/ext/target/nuvoton/m2354/device/source/gcc/startup_cmsdk_m2354_ns.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2021-01-19T02:36:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3f2ae2df_3ea9345e",
+      "range": {
+        "startLine": 435,
+        "startChar": 0,
+        "endLine": 435,
+        "endChar": 4
+      },
+      "revId": "6b823a2f9d844c1fb29a6fa1709382d49b964fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99c5fe1c_07c48ffb",
         "filename": "platform/ext/target/nuvoton/m2354/device/source/gcc/startup_cmsdk_m2354_s.S",
         "patchSetId": 1
@@ -329,6 +653,24 @@
     },
     {
       "key": {
+        "uuid": "9f962aee_5eb49e3e",
+        "filename": "platform/ext/target/nuvoton/m2354/device/source/gcc/startup_cmsdk_m2354_s.S",
+        "patchSetId": 1
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2021-01-19T02:36:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "99c5fe1c_07c48ffb",
+      "revId": "6b823a2f9d844c1fb29a6fa1709382d49b964fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d2423cf_7ee86b19",
         "filename": "platform/ext/target/nuvoton/m2354/device/source/system_core_init.c",
         "patchSetId": 1
@@ -343,6 +685,24 @@
       "revId": "6b823a2f9d844c1fb29a6fa1709382d49b964fca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8487fc65_d056bb66",
+        "filename": "platform/ext/target/nuvoton/m2354/device/source/system_core_init.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2021-01-19T02:36:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8d2423cf_7ee86b19",
+      "revId": "6b823a2f9d844c1fb29a6fa1709382d49b964fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -369,6 +729,30 @@
     },
     {
       "key": {
+        "uuid": "08c2d850_52390f63",
+        "filename": "platform/ext/target/nuvoton/m2354/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2021-01-19T02:36:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6a46b7b4_4e3081b5",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 34
+      },
+      "revId": "6b823a2f9d844c1fb29a6fa1709382d49b964fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a943e2e_76b24c00",
         "filename": "platform/ext/target/nuvoton/m2354/tfm_hal_isolation.c",
         "patchSetId": 1
@@ -389,6 +773,30 @@
       "revId": "6b823a2f9d844c1fb29a6fa1709382d49b964fca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fedf9ec5_dfd272f7",
+        "filename": "platform/ext/target/nuvoton/m2354/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000445
+      },
+      "writtenOn": "2021-01-19T02:36:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7a943e2e_76b24c00",
+      "range": {
+        "startLine": 30,
+        "startChar": 24,
+        "endLine": 30,
+        "endChar": 39
+      },
+      "revId": "6b823a2f9d844c1fb29a6fa1709382d49b964fca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
