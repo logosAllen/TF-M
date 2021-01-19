@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d9a92d6d_15ccc6b9",
+        "filename": "platform/ext/target/mps2/an521/partition/flash_layout.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-01-19T08:21:00Z",
+      "side": 1,
+      "message": "May not related to this patch, there are multiple definititions of \"PROGRAM_UNIT\".\nI guess this shouldn\u0027t happen?",
+      "range": {
+        "startLine": 208,
+        "startChar": 39,
+        "endLine": 208,
+        "endChar": 44
+      },
+      "revId": "1d56d45012fbadb4a0ce8c6a32dc271b3bdb45ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
