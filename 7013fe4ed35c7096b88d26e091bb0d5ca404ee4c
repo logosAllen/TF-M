@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d1a59a8_ccb3b2dc",
+        "filename": "platform/ext/common/tfm_hal_memory_symbols.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2021-01-19T03:02:01Z",
+      "side": 1,
+      "message": "I am not find the description about how to define or enable this macro.\nIt will be better if add that in commit message.",
+      "range": {
+        "startLine": 11,
+        "startChar": 7,
+        "endLine": 11,
+        "endChar": 29
+      },
+      "revId": "7013fe4ed35c7096b88d26e091bb0d5ca404ee4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75c9b043_ba798752",
+        "filename": "platform/ext/common/tfm_hal_memory_symbols.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2021-01-19T03:02:01Z",
+      "side": 1,
+      "message": "Read write or read only for this memory info?",
+      "range": {
+        "startLine": 16,
+        "startChar": 57,
+        "endLine": 16,
+        "endChar": 59
+      },
+      "revId": "7013fe4ed35c7096b88d26e091bb0d5ca404ee4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bca5429_3f142317",
+        "filename": "platform/include/tfm_hal_memory_symbols.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2021-01-19T03:02:01Z",
+      "side": 1,
+      "message": "It belongs to the HAL scope, so we can add \u0027HAL\u0027 prefix to make it more accurate.",
+      "range": {
+        "startLine": 8,
+        "startChar": 8,
+        "endLine": 8,
+        "endChar": 28
+      },
+      "revId": "7013fe4ed35c7096b88d26e091bb0d5ca404ee4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2172ff45_b713f2f5",
+        "filename": "platform/include/tfm_hal_memory_symbols.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000026
+      },
+      "writtenOn": "2021-01-19T03:02:01Z",
+      "side": 1,
+      "message": "I think we should the related header file for it to follow the coding rule.",
+      "range": {
+        "startLine": 12,
+        "startChar": 7,
+        "endLine": 12,
+        "endChar": 17
+      },
+      "revId": "7013fe4ed35c7096b88d26e091bb0d5ca404ee4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
