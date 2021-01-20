@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b71e38e8_990b2ca2",
+        "filename": "platform/ext/target/cypress/psoc64/Device/Source/iar/psoc6_ns.icf",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000078
+      },
+      "writtenOn": "2021-01-20T19:29:38Z",
+      "side": 1,
+      "message": "First, this is not an error.\n\nIn the ARMClang patch (https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/7647),\nthe TFM_RAM_CODE is before ER_DATA.\n\nThe considerations are:\na) if the ARM_LIB_STACK flooded into the previous block, the H.W. should trigger HardFualt. However, if 1st level security failed, the pollution to ER_DATA might still survive (not whole ER_DATA is used), but TFM_RAM_CODE would crash system to unknown condition.\nb) the (a) leads to security concern: If the hacker had succeed to cause ARM_LIB_STACK overflow, it\u0027s easier to manipulate CODE than DATA (ER_DATA).\n\nI\u0027m not an expert in any field. If there is any other consideration to put TFM_RAM_CODE here, I would like to learn it~  Thanks.",
+      "revId": "dfde2802752f3b417d2ad29a52c9d6ab28a1f64c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0783abb6_0e46d61f",
+        "filename": "platform/ext/target/cypress/psoc64/Device/Source/iar/startup_psoc64_ns.s",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1000078
+      },
+      "writtenOn": "2021-01-20T19:29:38Z",
+      "side": 1,
+      "message": "Looks like this #ifdef conditional statement should be before line 255 (to include the \"Copy\" description \u0026 the R0..R2 assignment)",
+      "revId": "dfde2802752f3b417d2ad29a52c9d6ab28a1f64c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
