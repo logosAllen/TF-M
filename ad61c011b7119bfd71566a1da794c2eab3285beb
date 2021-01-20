@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54cb8b57_8106b858",
+        "filename": "docs/design_documents/tfm_fwu_service.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1000083
+      },
+      "writtenOn": "2021-01-20T18:24:31Z",
+      "side": 1,
+      "message": "If a silicon manufacturer wants to implement the APIs in the non-secure world, then what is the best approach? One possible idea is to implement the functions fully within the veneer library. The advantage is that you do not need to link a different object file, it could be the same build method regardless of the world where the implementation runs.",
+      "revId": "ad61c011b7119bfd71566a1da794c2eab3285beb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
