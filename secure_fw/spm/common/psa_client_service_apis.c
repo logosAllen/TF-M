@@ -15,7 +15,7 @@
 #endif
 #include "tfm_core_utils.h"
 #include "tfm_hal_platform.h"
-#include "tfm_internal_defines.h"
+#include "internal_errors.h"
 #include "tfm_rpc.h"
 #include "tfm_spm_hal.h"
 
@@ -84,8 +84,8 @@ psa_status_t tfm_spm_psa_call(uint32_t *args, bool ns_caller, uint32_t lr)
      */
     if (tfm_memory_check((const void *)args[1],
         sizeof(struct tfm_control_parameter_t), ns_caller,
-        TFM_MEMORY_ACCESS_RW, privileged) != IPC_SUCCESS) {
-        TFM_PROGRAMMER_ERROR(ns_caller, PSA_ERROR_PROGRAMMER_ERROR);
+        TFM_MEMORY_ACCESS_RW, privileged) != CORE_SUCCESS) {
+        tfm_core_panic();
     }
 
     spm_memcpy(&ctrl_param, (const void *)args[1], sizeof(ctrl_param));
@@ -199,7 +199,7 @@ psa_status_t tfm_spm_psa_get(uint32_t *args)
      * input msg pointer is not a valid memory reference or not read-write.
      */
     if (tfm_memory_check(msg, sizeof(psa_msg_t), false, TFM_MEMORY_ACCESS_RW,
-        privileged) != IPC_SUCCESS) {
+        privileged) != CORE_SUCCESS) {
         tfm_core_panic();
     }
 
@@ -314,7 +314,7 @@ size_t tfm_spm_psa_read(uint32_t *args)
      * if the memory reference for buffer is invalid or not read-write.
      */
     if (tfm_memory_check(buffer, num_bytes, false,
-        TFM_MEMORY_ACCESS_RW, privileged) != IPC_SUCCESS) {
+        TFM_MEMORY_ACCESS_RW, privileged) != CORE_SUCCESS) {
         tfm_core_panic();
     }
 
@@ -441,7 +441,7 @@ void tfm_spm_psa_write(uint32_t *args)
      * if the memory reference for buffer is invalid or not readable.
      */
     if (tfm_memory_check(buffer, num_bytes, false,
-        TFM_MEMORY_ACCESS_RO, privileged) != IPC_SUCCESS) {
+        TFM_MEMORY_ACCESS_RO, privileged) != CORE_SUCCESS) {
         tfm_core_panic();
     }
 
@@ -604,7 +604,7 @@ void tfm_spm_psa_eoi(uint32_t *args)
     ret = get_irq_line_for_signal(partition->p_static->pid,
                                   irq_signal, &irq_line);
     /* It is a fatal error if passed signal is not an interrupt signal. */
-    if (ret != IPC_SUCCESS) {
+    if (ret != CORE_SUCCESS) {
         tfm_core_panic();
     }
 
