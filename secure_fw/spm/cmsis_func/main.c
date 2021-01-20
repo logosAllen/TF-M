@@ -6,7 +6,7 @@
  */
 
 #include "arch.h"
-#include "common/tfm_boot_data.h"
+#include "ffm/tfm_boot_data.h"
 #include "region.h"
 #include "spm_func.h"
 #include "tfm_hal_defs.h"
