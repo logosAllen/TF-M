@@ -46,6 +46,30 @@
       "revId": "6877f96324b8f27241fcc21d07db8ceab7fd483b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71e53d0e_f9a357df",
+        "filename": "platform/ext/target/cypress/psoc64/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-01-20T09:43:34Z",
+      "side": 1,
+      "message": "If the policy_multi_CM0_CM4_tfm_dev_certs.json is used for signing the image for the bootloader, then yes that would be right. \n\nI don\u0027t think the variables will have been set yet when this file is run, so it\u0027s probably a good idea to replace line 220 and 221 with:\n\nset(INSTALL_INTERFACE_INC_DIR  ${TFM_INSTALL_PATH}/interface/include)\nset(INSTALL_INTERFACE_SRC_DIR  ${TFM_INSTALL_PATH}/interface/src)\nset(INSTALL_IMAGE_SIGINING_DIR ${TFM_INSTALL_PATH}/image_signing)\n\nfor flash_layout.h and region_def.h, I\u0027d suggest\nset(INSTALL_MEMORY_LAYOUT_DIR ${TFM_INSTALL_PATH}/memory_layout)\n\nAnd then use those variables instead of EXPORT_TFM_DIR/",
+      "parentUuid": "c531eed8_7530231b",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 1
+      },
+      "revId": "6877f96324b8f27241fcc21d07db8ceab7fd483b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
