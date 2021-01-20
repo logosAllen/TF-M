@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00392d24_9d9b9127",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-20T06:21:51Z",
+      "side": 1,
+      "message": "It is absolutely right that NS may rely on S image.\n\nHowever, I\u0027m not so sure that S has to depend on NS. In a common use case, NS and S are from independent vendors and separately updated. A Secure image may be used in a kind of products running diverse NS application. S side vendors may have no idea about NS applications.\n\nPerhaps this assumption is a bit strong and specific. Need @sherry\u0027s input here.",
+      "range": {
+        "startLine": 10,
+        "startChar": 29,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "4800372e25e39333b741aeae649663b95f6ef6ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
