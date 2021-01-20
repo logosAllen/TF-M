@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fc43433f_794497bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-01-20T07:15:27Z",
+      "side": 1,
+      "message": "The secure image can also has the requirement of the mininal version of the nonsecure in multiple-image case. It is not mendantory. The script provides the \u0027-d\u0027 option to set where there dependency exists when making a secure or nonsecure image. In our build system, it hardcode the dependency option setting. I think the best way is to make this option as a cache entry so that the user can decide the option.",
+      "parentUuid": "00392d24_9d9b9127",
+      "range": {
+        "startLine": 10,
+        "startChar": 29,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "4800372e25e39333b741aeae649663b95f6ef6ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1cdfbd58_2b8ee671",
         "filename": "config/config_default.cmake",
         "patchSetId": 1
