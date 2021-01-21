@@ -20,6 +20,7 @@
 #include <Driver_USART.h>
 #include <RTE_Device.h>
 #include <nrfx_uarte.h>
+#include <string.h>
 
 #ifndef ARG_UNUSED
 #define ARG_UNUSED(arg)  (void)arg
@@ -104,6 +105,9 @@ static int32_t ARM_USARTx_PowerControl(ARM_POWER_STATE state,
     }
 }
 
+#define MIN(a,b) ((a <= b) ? a : b);
+#define CEIL_DIV(a,b) ((a + b - 1)/b)
+
 static int32_t ARM_USARTx_Send(const void *data, uint32_t num,
                                UARTx_Resources *uart_resources)
 {
@@ -111,11 +115,27 @@ static int32_t ARM_USARTx_Send(const void *data, uint32_t num,
         return ARM_DRIVER_ERROR;
     }
 
-    nrfx_err_t err_code = nrfx_uarte_tx(&uart_resources->uarte, data, num);
-    if (err_code == NRFX_ERROR_BUSY) {
-        return ARM_DRIVER_ERROR_BUSY;
-    } else if (err_code != NRFX_SUCCESS) {
-        return ARM_DRIVER_ERROR;
+    if (!nrfx_is_in_ram(data))
+    {
+        const uint32_t buf_size = 64;
+        uint8_t ram_buf[buf_size];
+
+        for (int i = 0; i < CEIL_DIV(num, buf_size); i++)
+        {
+            uint32_t len = MIN((num - i*buf_size), buf_size);
+            memcpy(ram_buf, data + i*buf_size, len);
+            int32_t cmsis_err = ARM_USARTx_Send(ram_buf, len, uart_resources);
+            if (cmsis_err != ARM_DRIVER_OK) {
+                return ARM_DRIVER_ERROR;
+            }
+        }
+    } else {
+        nrfx_err_t err_code = nrfx_uarte_tx(&uart_resources->uarte, data, num);
+        if (err_code == NRFX_ERROR_BUSY) {
+            return ARM_DRIVER_ERROR_BUSY;
+        } else if (err_code != NRFX_SUCCESS) {
+            return ARM_DRIVER_ERROR;
+        }
     }
 
     uart_resources->tx_count = num;
