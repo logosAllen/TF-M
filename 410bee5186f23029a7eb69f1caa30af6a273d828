@@ -22,6 +22,30 @@
       "revId": "410bee5186f23029a7eb69f1caa30af6a273d828",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19014ef6_82e7e723",
+        "filename": "interface/include/tfm_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-01-21T07:43:57Z",
+      "side": 0,
+      "message": "To fix the warning:\n/home/shawn/samba_share/trusted-firmware-m/interface/include/tfm_api.h:132:5: warning: \u0027\\return\u0027 command used in a comment that is attached to a function returning void [-Wdocumentation]\n * \\return void",
+      "parentUuid": "532f37e4_32b7afac",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 15
+      },
+      "revId": "410bee5186f23029a7eb69f1caa30af6a273d828",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
