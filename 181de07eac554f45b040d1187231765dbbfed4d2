@@ -2,6 +2,86 @@
   "comments": [
     {
       "key": {
+        "uuid": "73963901_0da6d3df",
+        "filename": "secure_fw/partitions/internal_trusted_storage/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-01-21T03:54:16Z",
+      "side": 1,
+      "message": "These three files should not be included into this library at the same time. One of them should be included depends on the configuration.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "181de07eac554f45b040d1187231765dbbfed4d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "975aa96e_2da6d9cf",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-01-21T03:54:16Z",
+      "side": 1,
+      "message": "Can you explain why which flash(the nor one or the nand one) is used is decided by the TFM_HAL_ITS_PROGRAM_UNIT?",
+      "revId": "181de07eac554f45b040d1187231765dbbfed4d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a207de4c_b7e3509f",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash_nand.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-01-21T03:54:16Z",
+      "side": 1,
+      "message": "The flash_nand does not use the CMSIS flash driver, is it because the nand flash driver does not match the flash driver defined in CMSIS? Why not use a wrapper to convert the nand flash driver to CMSIS flash driver so that the two type flash can be handled in the same way in its_flash.h.",
+      "range": {
+        "startLine": 51,
+        "startChar": 11,
+        "endLine": 51,
+        "endChar": 32
+      },
+      "revId": "181de07eac554f45b040d1187231765dbbfed4d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22f32f48_5c60db33",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-01-21T03:54:16Z",
+      "side": 1,
+      "message": "In this case, there maybe occur an warning as \u0027clint_id\u0027 is not used.",
+      "revId": "181de07eac554f45b040d1187231765dbbfed4d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "64d3c47b_cf08d51b",
         "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
         "patchSetId": 6
