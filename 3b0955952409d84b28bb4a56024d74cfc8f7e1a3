@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f225c225_08d6566a",
+        "filename": "secure_fw/spm/cmsis_psa/internal_errors.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-21T07:14:21Z",
+      "side": 1,
+      "message": "What does this definition mean? -1 \u003d 0 - 1?\nI guess the MIN_INT32 + 1 is a more common definition. It is also about the type issue.",
+      "range": {
+        "startLine": 13,
+        "startChar": 43,
+        "endLine": 13,
+        "endChar": 55
+      },
+      "revId": "3b0955952409d84b28bb4a56024d74cfc8f7e1a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16f93bb7_b6cbd9bc",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_pools.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-21T07:14:21Z",
+      "side": 1,
+      "message": "IMHO, SPM_XXX is much more clear to me.",
+      "range": {
+        "startLine": 81,
+        "startChar": 11,
+        "endLine": 81,
+        "endChar": 15
+      },
+      "revId": "3b0955952409d84b28bb4a56024d74cfc8f7e1a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "335f6c4b_f1e0e059",
+        "filename": "secure_fw/spm/include/ffm/impl_error_base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-21T07:14:21Z",
+      "side": 1,
+      "message": "SPM_SUCCESS looks more specific than \"IMPL\"",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 31
+      },
+      "revId": "3b0955952409d84b28bb4a56024d74cfc8f7e1a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
