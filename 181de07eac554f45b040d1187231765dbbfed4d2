@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0adbcd58_782f19d3",
+        "filename": "secure_fw/partitions/internal_trusted_storage/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-01-21T21:21:58Z",
+      "side": 1,
+      "message": "Ideally not, but the TFM_HAL_[ITS/PS]_PROGRAM_UNIT definition that\u0027s used to choose between them is only in the source and not available to CMake. The only impact will be slightly longer compile times though, the dead code will be dropped by the linker.",
+      "parentUuid": "73963901_0da6d3df",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "181de07eac554f45b040d1187231765dbbfed4d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "975aa96e_2da6d9cf",
         "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash.h",
         "patchSetId": 6
@@ -36,6 +60,24 @@
       "writtenOn": "2021-01-21T03:54:16Z",
       "side": 1,
       "message": "Can you explain why which flash(the nor one or the nand one) is used is decided by the TFM_HAL_ITS_PROGRAM_UNIT?",
+      "revId": "181de07eac554f45b040d1187231765dbbfed4d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60e08feb_f2b1d928",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-01-21T21:21:58Z",
+      "side": 1,
+      "message": "NAND flash has a program unit equal to the page size (typically something like 512B), while for NOR flash the program unit is the word size (typically 1-16B). So the code assumes anything over 16B program unit is NAND flash.\n\nThere\u0027s more details on the original design of the NAND flash support in docs/design_documents/tfm_its_512_flash.rst",
+      "parentUuid": "975aa96e_2da6d9cf",
       "revId": "181de07eac554f45b040d1187231765dbbfed4d2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "f9221459_e5d39ded",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash_nand.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-01-21T21:21:58Z",
+      "side": 1,
+      "message": "The its_flash_nand_dev_t type contains the CMSIS flash driver as the `driver` member. The platform CMSIS flash driver implementations don\u0027t do any buffering, and reject writes of less than the program unit, so we had to wrap them with this implementation to add that feature.\n\nI guess we could have instead wrapped the platform CMSIS flash driver implementation with another CMSIS flash driver implementation that does the buffering on top. Just the design choice at the time was to handle this inside the service. One concern is that we have to allocate a static buffer, which is best done using the partition\u0027s own data to avoid any issue with isolation between partitions.",
+      "parentUuid": "a207de4c_b7e3509f",
+      "range": {
+        "startLine": 51,
+        "startChar": 11,
+        "endLine": 51,
+        "endChar": 32
+      },
+      "revId": "181de07eac554f45b040d1187231765dbbfed4d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "22f32f48_5c60db33",
         "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
         "patchSetId": 6
@@ -79,6 +145,24 @@
       "revId": "181de07eac554f45b040d1187231765dbbfed4d2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb262c95_eb6d8fc4",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-01-21T21:21:58Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "22f32f48_5c60db33",
+      "revId": "181de07eac554f45b040d1187231765dbbfed4d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "5a6467ad_a0adf484",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-01-21T21:21:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64d3c47b_cf08d51b",
+      "range": {
+        "startLine": 89,
+        "startChar": 37,
+        "endLine": 89,
+        "endChar": 39
+      },
+      "revId": "181de07eac554f45b040d1187231765dbbfed4d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed801825_c5a15391",
         "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
         "patchSetId": 6
@@ -125,6 +233,30 @@
       "revId": "181de07eac554f45b040d1187231765dbbfed4d2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de3a42da_ce9ed97d",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-01-21T21:21:58Z",
+      "side": 1,
+      "message": "at least I misspelled it consistently 😆",
+      "parentUuid": "ed801825_c5a15391",
+      "range": {
+        "startLine": 98,
+        "startChar": 7,
+        "endLine": 98,
+        "endChar": 16
+      },
+      "revId": "181de07eac554f45b040d1187231765dbbfed4d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
