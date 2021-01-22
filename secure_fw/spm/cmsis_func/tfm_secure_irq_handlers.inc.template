@@ -31,12 +31,17 @@ const struct tfm_core_irq_signal_data_t tfm_core_irq_signals[] = {
             {% else %}
 #error "Interrupt source isn't provided for 'irqs' in partition {{partition.manifest.name}}"
             {% endif %}
+            {% if partition.manifest.psa_framework_version == 1.0 %}
+                {% set irq_data.signal = handler.signal %}
+            {% else %}
+#error "Library model not support Firmware Framework 1.1"
+            {% endif %}
             {% if handler.tfm_irq_priority %}
                 {% set irq_data.priority = handler.tfm_irq_priority %}
             {% else %}
                 {% set irq_data.priority = "TFM_DEFAULT_SECURE_IRQ_PRIOTITY" %}
             {% endif %}
-    {{ _irq_record(partition.manifest.name, handler.signal, irq_data.line, irq_data.priority) }}
+    {{ _irq_record(partition.manifest.name, irq_data.signal, irq_data.line, irq_data.priority) }}
         {% endfor %}
         {% if partition.attr.conditional %}
 #endif /* {{partition.attr.conditional}} */
@@ -61,7 +66,13 @@ extern void priv_irq_handler_main(uint32_t partition_id,
 #ifdef {{partition.attr.conditional}}
         {% endif %}
         {% for handler in partition.manifest.irqs %}
-extern void {{handler.signal}}_isr(void);
+            {% set irq_data = namespace() %}
+            {% if partition.manifest.psa_framework_version == 1.0 %}
+                {% set irq_data.signal = handler.signal %}
+            {% else %}
+                {% set irq_data.signal = handler.name %}
+            {% endif %}
+extern void {{irq_data.signal}}_isr(void);
         {% endfor %}
         {% if partition.attr.conditional %}
 #endif /* {{partition.attr.conditional}} */
@@ -77,6 +88,12 @@ extern void {{handler.signal}}_isr(void);
 #ifdef {{partition.attr.conditional}}
         {% endif %}
         {% for handler in partition.manifest.irqs %}
+            {% set irq_data = namespace() %}
+            {% if partition.manifest.psa_framework_version == 1.0 %}
+                {% set irq_data.signal = handler.signal %}
+            {% else %}
+                {% set irq_data.signal = handler.name %}
+            {% endif %}
             {% if handler.source is number %}
 void irq_{{handler.source}}_Handler(void)
             {% elif handler.source %}
@@ -87,8 +104,8 @@ void {{handler.source}}_Handler(void)
 {
             {% if handler.source %}
     priv_irq_handler_main({{partition.manifest.name}},
-                          (uint32_t){{handler.signal}}_isr,
-                          {{handler.signal}},
+                          (uint32_t){{irq_data.signal}}_isr,
+                          {{irq_data.signal}},
                           {{handler.source}});
             {% else %}
 #error "Interrupt source isn't provided for 'irqs' in partition {{partition.manifest.name}}"
