@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "95e94b28_344e2085",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-01-22T11:42:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cdfbd58_2b8ee671",
+      "range": {
+        "startLine": 65,
+        "startChar": 170,
+        "endLine": 65,
+        "endChar": 182
+      },
+      "revId": "4800372e25e39333b741aeae649663b95f6ef6ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f15477e6_53c205fa",
         "filename": "config/config_default.cmake",
         "patchSetId": 1
@@ -115,6 +139,30 @@
       "revId": "4800372e25e39333b741aeae649663b95f6ef6ae",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92499dd2_a938befb",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-01-22T11:42:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f15477e6_53c205fa",
+      "range": {
+        "startLine": 66,
+        "startChar": 167,
+        "endLine": 66,
+        "endChar": 178
+      },
+      "revId": "4800372e25e39333b741aeae649663b95f6ef6ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
