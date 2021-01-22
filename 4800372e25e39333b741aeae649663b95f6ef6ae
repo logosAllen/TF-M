@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "66d7dc9c_67c16461",
+        "filename": "bl2/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-01-22T11:54:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bec483ff_cf624db7",
+      "range": {
+        "startLine": 224,
+        "startChar": 12,
+        "endLine": 225,
+        "endChar": 53
+      },
+      "revId": "4800372e25e39333b741aeae649663b95f6ef6ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cdfbd58_2b8ee671",
         "filename": "config/config_default.cmake",
         "patchSetId": 1
