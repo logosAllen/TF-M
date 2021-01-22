@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82026f22_dce75165",
+        "filename": "secure_fw/spm/cmsis_psa/internal_errors.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-22T02:41:25Z",
+      "side": 1,
+      "message": "Any special reason for not using (int32_t)-1 directly?",
+      "range": {
+        "startLine": 14,
+        "startChar": 46,
+        "endLine": 14,
+        "endChar": 70
+      },
+      "revId": "090331f5926ba86684a03e6c58b56e1661bec846",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
