@@ -11,6 +11,13 @@ set(TFM_VERSION 1.2.0)
 
 ############################ CONFIGURATION #####################################
 
+if ("${TFM_PLATFORM}" STREQUAL "" AND NOT ("${TFM_EXT_PLATFORM}" STREQUAL ""))
+    file(RELATIVE_PATH TFM_PLATFORM_REL
+        "${CMAKE_CURRENT_SOURCE_DIR}/platform/ext/target"
+        ${TFM_EXT_PLATFORM})
+    set(TFM_PLATFORM "${TFM_PLATFORM_REL}" CACHE STRING "Target platform set via TFM_EX_PLATFORM")
+endif()
+
 # Some compiler flags depend on the CPU / platform config. This include should
 # be run before the toolchain file so the compiler can be configured properly.
 if (NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/platform/ext/target/${TFM_PLATFORM}/preload.cmake)

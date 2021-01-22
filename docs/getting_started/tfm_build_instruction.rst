@@ -69,7 +69,8 @@ Required cmake parameters for building TF-M
 | Parameter            | Description                                           |
 +======================+=======================================================+
 | TFM_PLATFORM         | The target platform as a path from the base directory |
-|                      | ``/platform/ext/target``                              |
+| or TFM_EXT_PLATFORM  | ``/platform/ext/target`` if set via TFM_PLATFORM, or  |
+|                      | as an absolute path if set via TFM_EXT_PLATFORM.      |
 +----------------------+-------------------------------------------------------+
 | TFM_TOOLCHAIN_FILE   | The path to the toolchain file that corresponds to    |
 |                      | the desired compiler.                                 |
