@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9954983a_57d4863f",
+        "filename": "interface/include/firmware_update.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-01-22T12:18:21Z",
+      "side": 1,
+      "message": "Does this refer to the \"specific image ID\" in the comment below?",
+      "revId": "9b687ef0fa282bfefb518da195a742bb6ff23248",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2961060a_d51027e9",
+        "filename": "interface/include/firmware_update.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-01-22T12:18:21Z",
+      "side": 1,
+      "message": "I believe UUID refers to 128 bit numbers that conform to https://tools.ietf.org/html/rfc4122.\n\nSo \"image_id\" is probably better.",
+      "revId": "9b687ef0fa282bfefb518da195a742bb6ff23248",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "291e0985_1927bbf2",
+        "filename": "interface/include/firmware_update.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-01-22T12:18:21Z",
+      "side": 1,
+      "message": "I suggest calling this \"image_id\" (also elsewhere), since the type is just a part of it.",
+      "revId": "9b687ef0fa282bfefb518da195a742bb6ff23248",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33701036_543d3615",
+        "filename": "interface/include/firmware_update.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-01-22T12:18:21Z",
+      "side": 1,
+      "message": "I suggest adding a comment telling where to find the possible states.",
+      "revId": "9b687ef0fa282bfefb518da195a742bb6ff23248",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "364d565a_065a7876",
+        "filename": "interface/include/firmware_update.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-01-22T12:18:21Z",
+      "side": 1,
+      "message": "Does this mean the offset of this block, or the offset of the image as a whole?",
+      "revId": "9b687ef0fa282bfefb518da195a742bb6ff23248",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
