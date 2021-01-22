@@ -33,12 +33,17 @@ const struct tfm_core_irq_signal_data_t tfm_core_irq_signals[] = {
             {% else %}
 #error "Interrupt source isn't provided for 'irqs' in partition {{partition.manifest.name}}"
             {% endif %}
+            {% if partition.manifest.psa_framework_version == 1.0 %}
+                {% set irq_data.signal = handler.signal %}
+            {% else %}
+                {% set irq_data.signal = handler.name + "_SIGNAL" %}
+            {% endif %}
             {% if handler.tfm_irq_priority %}
                 {% set irq_data.priority = handler.tfm_irq_priority %}
             {% else %}
-                {% set irq_data.priority = "TFM_DEFAULT_SECURE_IRQ_PRIOTITY" %}
+                {% set irq_data.priority = "TFM_DEFAULT_SECURE_IRQ_PRIORITY" %}
             {% endif %}
-    {{ _irq_record(partition.manifest.name, handler.signal, irq_data.line, irq_data.priority) }}
+    {{ _irq_record(partition.manifest.name, irq_data.signal, irq_data.line, irq_data.priority) }}
         {% endfor %}
         {% if partition.attr.conditional %}
 #endif /* {{partition.attr.conditional}} */
@@ -58,6 +63,12 @@ const size_t tfm_core_irq_signals_count = (sizeof(tfm_core_irq_signals) /
 #ifdef {{partition.attr.conditional}}
         {% endif %}
         {% for handler in partition.manifest.irqs %}
+            {% set irq_data = namespace() %}
+            {% if partition.manifest.psa_framework_version == 1.0 %}
+                {% set irq_data.signal = handler.signal %}
+            {% else %}
+                {% set irq_data.signal = handler.name + "_SIGNAL" %}
+            {% endif %}
             {% if handler.source is number %}
 void irq_{{handler.source}}_Handler(void)
             {% elif handler.source %}
@@ -67,7 +78,15 @@ void {{handler.source}}_Handler(void)
             {% endif %}
 {
             {% if handler.source %}
+                {% if partition.manifest.psa_framework_version == 1.0 %}
     tfm_set_irq_signal({{partition.manifest.name}}, {{handler.signal}}, {{handler.source}});
+                {% else %}
+                    {% if handler.handling == "SLIH" %}
+    tfm_set_irq_signal({{partition.manifest.name}}, {{irq_data.signal}}, {{handler.source}});
+                    {% elif handler.handling == "FLIH" %}
+    {{handler.name|lower}}_flih();
+                    {% endif %}
+                {% endif %}
             {% else %}
 #error "Interrupt source isn't provided for 'irqs' in partition {{partition.manifest.name}}"
             {% endif %}

@@ -58,6 +58,7 @@ void tfm_set_irq_signal(uint32_t partition_id, psa_signal_t signal,
 #endif
 
 static uint32_t loop_index;
+typedef uint32_t psa_flih_result_t;
 
 /*
  * A handle instance psa_handle_t allocated inside SPM is actually a memory
@@ -921,6 +922,11 @@ void tfm_set_irq_signal(uint32_t partition_id, psa_signal_t signal,
     notify_with_signal(partition_id, signal);
 
     __enable_irq();
+}
+
+psa_flih_result_t spm_core_irq_test_1_timer_0_irq_flih(void)
+{
+    /* To be implemented. */
 }
 
 int32_t get_irq_line_for_signal(int32_t partition_id, psa_signal_t signal)
