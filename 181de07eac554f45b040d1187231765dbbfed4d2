@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "a4c45565_1aa0ccb1",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-01-22T02:50:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "60e08feb_f2b1d928",
+      "revId": "181de07eac554f45b040d1187231765dbbfed4d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a207de4c_b7e3509f",
         "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash_nand.c",
         "patchSetId": 6
@@ -128,6 +146,30 @@
       "revId": "181de07eac554f45b040d1187231765dbbfed4d2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ad351e7_fffc19b2",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash/its_flash_nand.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-01-22T02:50:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f9221459_e5d39ded",
+      "range": {
+        "startLine": 51,
+        "startChar": 11,
+        "endLine": 51,
+        "endChar": 32
+      },
+      "revId": "181de07eac554f45b040d1187231765dbbfed4d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
