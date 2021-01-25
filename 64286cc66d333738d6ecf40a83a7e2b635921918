@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d1cf797b_3d8475a6",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-01-25T13:13:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "799d8451_af74cf77",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "64286cc66d333738d6ecf40a83a7e2b635921918",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57088e97_66cc18dc",
         "filename": "secure_fw/spm/cmsis_func/main.c",
         "patchSetId": 6
