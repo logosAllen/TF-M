@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -54,6 +54,8 @@ uint32_t tfm_plat_test_get_userled_mask(void)
     return USERLED_MASK;
 }
 
+#if DOMAIN_NS == 0
+
 void tfm_plat_test_secure_timer_start(void)
 {
     systimer_armv8_m_init(&SYSTIMER0_ARMV8_M_DEV_S);
@@ -67,6 +69,8 @@ void tfm_plat_test_secure_timer_stop(void)
     systimer_armv8_m_clear_autoinc_interrupt(&SYSTIMER0_ARMV8_M_DEV_S);
 }
 
+#else /* DOMAIN_NS == 0 */
+
 void tfm_plat_test_non_secure_timer_start(void)
 {
     systimer_armv8_m_init(&SYSTIMER1_ARMV8_M_DEV_NS);
@@ -79,3 +83,5 @@ void tfm_plat_test_non_secure_timer_stop(void)
     systimer_armv8_m_uninit(&SYSTIMER1_ARMV8_M_DEV_NS);
     systimer_armv8_m_clear_autoinc_interrupt(&SYSTIMER1_ARMV8_M_DEV_NS);
 }
+
+#endif /* DOMAIN_NS == 0 */
