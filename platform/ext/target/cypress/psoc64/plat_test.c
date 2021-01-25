@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2021, Arm Limited. All rights reserved.
  * Copyright (c) 2019-2020, Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -12,6 +12,8 @@
 #include "device_definition.h"
 #include "tfm_plat_defs.h"
 #include "tfm_plat_test.h"
+
+#if DOMAIN_NS == 0
 
 void tfm_plat_test_secure_timer_start(void)
 {
@@ -50,6 +52,8 @@ void tfm_plat_test_secure_timer_stop(void)
     );
 }
 
+#else /* DOMAIN_NS == 0 */
+
 void tfm_plat_test_non_secure_timer_start(void)
 {
     cy_en_tcpwm_status_t rc;
@@ -86,3 +90,5 @@ void tfm_plat_test_non_secure_timer_stop(void)
         CY_TCPWM0_TIMER1_DEV_NS.tcpwm_counter_num
     );
 }
+
+#endif /* DOMAIN_NS == 0 */

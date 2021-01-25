@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2020 Nordic Semiconductor ASA. All rights reserved.
+ * Copyright (c) 2021, Arm Limited. All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -103,6 +104,8 @@ static void timer_start(NRF_TIMER_Type * TIMER)
     nrf_timer_task_trigger(TIMER, NRF_TIMER_TASK_START);
 }
 
+#if DOMAIN_NS == 0
+
 void tfm_plat_test_secure_timer_start(void)
 {
     timer_init(NRF_TIMER0, TIMER_RELOAD_VALUE);
@@ -113,6 +116,8 @@ void tfm_plat_test_secure_timer_stop(void)
 {
     timer_stop(NRF_TIMER0);
 }
+
+#else /* DOMAIN_NS == 0 */
 
 void tfm_plat_test_non_secure_timer_start(void)
 {
@@ -152,6 +157,8 @@ void TIMER1_Handler(void)
     }
 }
 #endif
+
+#endif /* DOMAIN_NS == 0 */
 
 uint32_t pal_nvmem_get_addr(void)
 {
