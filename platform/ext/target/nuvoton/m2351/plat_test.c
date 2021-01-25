@@ -63,6 +63,8 @@ uint32_t tfm_plat_test_get_userled_mask(void)
     return USERLED_MASK;
 }
 
+#if DOMAIN_NS == 1U
+
 void tfm_plat_test_non_secure_timer_start(void)
 {
     if(!timer_cmsdk_is_initialized(&CMSDK_TIMER2_DEV_NS)) {
@@ -81,6 +83,8 @@ void tfm_plat_test_non_secure_timer_stop(void)
     timer_cmsdk_clear_interrupt(&CMSDK_TIMER2_DEV_NS);
 }
 
+#else /* DOMAIN_NS == 1U */
+
 void tfm_plat_test_secure_timer_start(void)
 {
     if (!timer_cmsdk_is_initialized(&CMSDK_TIMER0_DEV_S)) {
@@ -97,3 +101,5 @@ void tfm_plat_test_secure_timer_stop(void)
     timer_cmsdk_disable_interrupt(&CMSDK_TIMER0_DEV_S);
     timer_cmsdk_clear_interrupt(&CMSDK_TIMER0_DEV_S);
 }
+
+#endif /* DOMAIN_NS == 1U */

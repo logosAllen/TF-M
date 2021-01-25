@@ -55,6 +55,8 @@ uint32_t tfm_plat_test_get_userled_mask(void)
     return USERLED_MASK;
 }
 
+#if DOMAIN_NS == 0
+
 void tfm_plat_test_secure_timer_start(void)
 {
     syscounter_armv8_m_cntrl_init(&SYSCOUNTER_CNTRL_ARMV8_M_DEV_S);
@@ -74,6 +76,8 @@ void tfm_plat_test_secure_timer_stop(void)
     systimer_armv8_m_clear_autoinc_interrupt(&SYSTIMER0_ARMV8_M_DEV_S);
 }
 
+#else /* DOMAIN_NS == 0 */
+
 void tfm_plat_test_non_secure_timer_start(void)
 {
     systimer_armv8_m_init(&SYSTIMER1_ARMV8_M_DEV_NS);
@@ -90,3 +94,5 @@ void tfm_plat_test_non_secure_timer_stop(void)
     systimer_armv8_m_uninit(&SYSTIMER1_ARMV8_M_DEV_NS);
     systimer_armv8_m_clear_autoinc_interrupt(&SYSTIMER1_ARMV8_M_DEV_NS);
 }
+
+#endif /* DOMAIN_NS == 0 */
