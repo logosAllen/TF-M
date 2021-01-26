@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c86132b_764bbc60",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-01-26T09:33:52Z",
+      "side": 1,
+      "message": "I\u0027d go with TFM_PLATFORM_RELATIVE_PATH. We\u0027re not limited to the 80 char lines in cmake and it\u0027s much more descriptive",
+      "range": {
+        "startLine": 15,
+        "startChar": 23,
+        "endLine": 15,
+        "endChar": 39
+      },
+      "revId": "73b51a68a876ff850123f9782509199aad63d4dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
