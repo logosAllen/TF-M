@@ -53,6 +53,7 @@ target_sources(tfm_sprt
         ../internal_trusted_storage/tfm_its_secure_api.c
         ../platform/tfm_platform_secure_api.c
         ../protected_storage/tfm_ps_secure_api.c
+        ../tfm_ffm11_partition/tfm_ffm11_partition_secure_api.c
 )
 
 # The veneers give warnings about not being properly declared so they get hidden
