@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b982e3bb_d68df307",
+        "filename": "platform/ext/target/nordic_nrf/common/core/cmsis_drivers/Driver_USART.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000441
+      },
+      "writtenOn": "2021-01-26T12:15:29Z",
+      "side": 1,
+      "message": "This should be `return cmsis_err;`.",
+      "revId": "a50777ea6f2c5916b052957d2911ca9425f8fe1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
