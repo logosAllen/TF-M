@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd7df1b0_7f4b3d3c",
+        "filename": "platform/ext/common/template/crypto_nv_seed.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-26T09:43:05Z",
+      "side": 1,
+      "message": "Similar to the seed value below, the NV seed ID can be platform specific and can be moved to a separated file with the seed value below.",
+      "range": {
+        "startLine": 12,
+        "startChar": 8,
+        "endLine": 12,
+        "endChar": 23
+      },
+      "revId": "46fda23a63af0678a0a39c19a068c547841aab74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "301622b7_5133dc66",
+        "filename": "platform/ext/common/template/crypto_nv_seed.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-26T09:43:05Z",
+      "side": 1,
+      "message": "Is it reasonable to put the dummy seed into a separated file?\nDevelopers may re-use the operations but use their platform own seed value. They can more easily build NV seed by including this file and their seed file.",
+      "range": {
+        "startLine": 14,
+        "startChar": 21,
+        "endLine": 14,
+        "endChar": 31
+      },
+      "revId": "46fda23a63af0678a0a39c19a068c547841aab74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b753515_25292698",
+        "filename": "platform/ext/common/template/crypto_nv_seed.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-26T09:43:05Z",
+      "side": 1,
+      "message": "According to PSA Secure Storage API spec, PSA_ERROR_INVALID_ARGUMENT doesn\u0027t cover the case that data_length !\u003d buf_len.\n\nIMO, it is a valid case that the buf length is longer than data length. It can be unnecessary to specially compare data_length and buf_len.\nThe caller of NV seed APIs shall take care of the buffer length and make sure the buffer size is large enough.",
+      "range": {
+        "startLine": 33,
+        "startChar": 15,
+        "endLine": 33,
+        "endChar": 41
+      },
+      "revId": "46fda23a63af0678a0a39c19a068c547841aab74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c137a861_f5d65877",
+        "filename": "platform/ext/common/template/crypto_nv_seed.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-26T09:43:05Z",
+      "side": 1,
+      "message": "Is it specified in manifest that Crypto SP relies on ITS SP.",
+      "range": {
+        "startLine": 43,
+        "startChar": 13,
+        "endLine": 43,
+        "endChar": 24
+      },
+      "revId": "46fda23a63af0678a0a39c19a068c547841aab74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63f2ad95_3c420114",
+        "filename": "platform/ext/target/mps2/an521/config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-26T09:43:05Z",
+      "side": 1,
+      "message": "What about Library model?",
+      "range": {
+        "startLine": 10,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 14
+      },
+      "revId": "46fda23a63af0678a0a39c19a068c547841aab74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0457ffd_5c41fbd3",
+        "filename": "platform/include/tfm_plat_crypto_nv_seed.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-26T09:43:05Z",
+      "side": 1,
+      "message": "I\u0027d like to define some macros to represent SUCCESS and errors.\nFor example:\n\n#define TFM_CRYPTO_NV_SEED_SUCCESS    0",
+      "revId": "46fda23a63af0678a0a39c19a068c547841aab74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "443159c2_30c04292",
+        "filename": "platform/include/tfm_plat_crypto_nv_seed.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-26T09:43:05Z",
+      "side": 1,
+      "message": "Probably *const* unsigned char *buf",
+      "revId": "46fda23a63af0678a0a39c19a068c547841aab74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
