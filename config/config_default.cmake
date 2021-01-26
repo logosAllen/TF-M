@@ -130,6 +130,8 @@ set(TFM_PARTITION_PLATFORM              ON          CACHE BOOL      "Enable Plat
 
 set(TFM_PARTITION_AUDIT_LOG             ON          CACHE BOOL      "Enable Audit Log partition")
 
+set(TFM_PARTITION_FFM11                 ON          CACHE BOOL      "Enable PSA-FFM1.1 partition")
+
 set(FORWARD_PROT_MSG                    OFF         CACHE BOOL      "Whether to forward all PSA RoT messages to a Secure Enclave")
 
 ################################## Tests #######################################
