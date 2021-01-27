@@ -17,6 +17,10 @@
  */
 static void *ns_lock_handle = NULL;
 
+static void tfm_ns_interface_fatal_error(void) {
+    while (1);
+}
+
 __attribute__((weak))
 int32_t tfm_ns_interface_dispatch(veneer_fn fn,
                                   uint32_t arg0, uint32_t arg1,
@@ -27,13 +31,13 @@ int32_t tfm_ns_interface_dispatch(veneer_fn fn,
     /* TFM request protected by NS lock */
     if (os_wrapper_mutex_acquire(ns_lock_handle, OS_WRAPPER_WAIT_FOREVER)
             != OS_WRAPPER_SUCCESS) {
-        return (int32_t)TFM_ERROR_GENERIC;
+        tfm_ns_interface_fatal_error();
     }
 
     result = fn(arg0, arg1, arg2, arg3);
 
     if (os_wrapper_mutex_release(ns_lock_handle) != OS_WRAPPER_SUCCESS) {
-        return (int32_t)TFM_ERROR_GENERIC;
+        tfm_ns_interface_fatal_error();
     }
 
     return result;
