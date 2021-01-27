@@ -44,6 +44,39 @@ struct tfm_arch_ctx_t {
 };
 
 /**
+ * \brief Check whether the exception was triggered in thread or handler mode.
+ *
+ * \param[in] lr            LR register containing the EXC_RETURN value.
+ *
+ * \retval true             The exception will return to thread mode.
+ */
+__STATIC_INLINE bool is_return_thread_mode(uint32_t lr)
+{
+#if defined(__ARM_ARCH_7M__) || defined(__ARM_ARCH_7EM__)
+    return !((lr == EXC_RETURN_HANDLER) || (lr == EXC_RETURN_HANDLER_FPU));
+#else
+    return !(lr == EXC_RETURN_HANDLER);
+#endif
+}
+
+/**
+ * \brief Check whether the PSP or MSP is used to restore stack frame on
+ *        exception return.
+ *
+ * \param[in] lr            LR register containing the EXC_RETURN value.
+ *
+ * \retval true             The exception frame is on the PSP
+ */
+__STATIC_INLINE bool is_return_psp(uint32_t lr)
+{
+#if defined(__ARM_ARCH_7M__) || defined(__ARM_ARCH_7EM__)
+    return ((lr == EXC_RETURN_THREAD_PSP) || (lr == EXC_RETURN_THREAD_PSP_FPU));
+#else
+    return (lr == EXC_RETURN_THREAD_PSP);
+#endif
+}
+
+/**
  * \brief Check whether Secure or Non-secure stack is used to restore stack
  *        frame on exception return.
  *
@@ -57,6 +90,21 @@ __STATIC_INLINE bool is_return_secure_stack(uint32_t lr)
     (void)lr;
 
     return true;
+}
+
+/**
+ * \brief Get a pointer to the current exception frame
+ *
+ * \param[in] lr            LR register containing the EXC_RETURN value.
+ * \param[in] msp           The MSP at the start of the exception handler.
+ * \param[in] psp           The PSP at the start of the exception handler.
+ *
+ * \return  A pointer to the current exception frame.
+ */
+__STATIC_INLINE
+uint32_t *get_exception_frame(uint32_t lr, uint32_t msp, uint32_t psp)
+{
+    return (uint32_t *)(is_return_psp(lr) ? psp : msp);
 }
 
 #if defined(__ARM_ARCH_7M__) || defined(__ARM_ARCH_7EM__)
