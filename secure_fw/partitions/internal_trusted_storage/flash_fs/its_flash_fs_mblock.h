@@ -11,6 +11,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "flash/its_flash.h"
 
 #include "its_flash_fs.h"
 #include "its_utils.h"
@@ -61,6 +62,9 @@ extern "C" {
                                  *   been swapped \
                                  */
 
+#if !defined(ITS_FLASH_MAX_ALIGNMENT)
+#error "ITS_FLASH_MAX_ALIGNMENT must be defined"
+#endif
 struct its_metadata_block_header_t {
     _T1
 #if ((ITS_FLASH_MAX_ALIGNMENT) > 4)

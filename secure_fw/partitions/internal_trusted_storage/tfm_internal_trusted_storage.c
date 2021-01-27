@@ -7,9 +7,6 @@
 
 #include "tfm_internal_trusted_storage.h"
 
-#include "tfm_hal_its.h"
-#include "tfm_hal_ps.h"
-#include "flash/its_flash.h"
 #include "flash_fs/its_flash_fs.h"
 #include "psa_manifest/pid.h"
 #include "tfm_memory_utils.h"
