@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8bd5c0cc_e1cfb23b",
+        "filename": "platform/ext/accelerator/stm/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-01-27T07:44:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "acda0a6c_a4a0ee89",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 1
+      },
+      "revId": "98de3b55a5cfbf466e2588df25153e7657b55dba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebf719c9_29d760ba",
         "filename": "platform/ext/accelerator/stm/CMakeLists.txt",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "f6d969c4_26d58980",
+        "filename": "platform/ext/accelerator/stm/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-01-27T07:44:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ebf719c9_29d760ba",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 123
+      },
+      "revId": "98de3b55a5cfbf466e2588df25153e7657b55dba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75ca0387_1025eb97",
         "filename": "platform/ext/accelerator/stm/CMakeLists.txt",
         "patchSetId": 3
@@ -62,6 +110,24 @@
       "revId": "98de3b55a5cfbf466e2588df25153e7657b55dba",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a7b172f_ef11c072",
+        "filename": "platform/ext/accelerator/stm/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-01-27T07:44:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "75ca0387_1025eb97",
+      "revId": "98de3b55a5cfbf466e2588df25153e7657b55dba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "fa74026f_9d0168f1",
+        "filename": "platform/ext/target/stm/common/stm32l5xx/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-01-27T07:44:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d1813f4c_27ed20f5",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 1
+      },
+      "revId": "98de3b55a5cfbf466e2588df25153e7657b55dba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68a1f5f7_00ffc49e",
         "filename": "platform/ext/target/stm/common/stm32l5xx/accelerator/stm.c",
         "patchSetId": 3
@@ -108,6 +198,30 @@
       "revId": "98de3b55a5cfbf466e2588df25153e7657b55dba",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07770774_ef15232f",
+        "filename": "platform/ext/target/stm/common/stm32l5xx/accelerator/stm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-01-27T07:44:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "68a1f5f7_00ffc49e",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 1
+      },
+      "revId": "98de3b55a5cfbf466e2588df25153e7657b55dba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "8a07a37f_b6b4d37d",
+        "filename": "platform/ext/target/stm/nucleo_l552ze_q/accelerator/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-01-27T07:44:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eb12e9a3_6c6454fc",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 1
+      },
+      "revId": "98de3b55a5cfbf466e2588df25153e7657b55dba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff5d5807_0e6b6145",
         "filename": "platform/ext/target/stm/nucleo_l552ze_q/accelerator/CMakeLists.txt",
         "patchSetId": 3
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "0ba3d1c4_badc6c8f",
+        "filename": "platform/ext/target/stm/nucleo_l552ze_q/accelerator/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-01-27T07:44:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ff5d5807_0e6b6145",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 4
+      },
+      "revId": "98de3b55a5cfbf466e2588df25153e7657b55dba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6985c918_b4a21468",
         "filename": "platform/ext/target/stm/nucleo_l552ze_q/accelerator/CMakeLists.txt",
         "patchSetId": 3
@@ -177,6 +339,30 @@
       "revId": "98de3b55a5cfbf466e2588df25153e7657b55dba",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddaee11c_7b8e8a83",
+        "filename": "platform/ext/target/stm/nucleo_l552ze_q/accelerator/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-01-27T07:44:02Z",
+      "side": 1,
+      "message": "Ack, thanks",
+      "parentUuid": "6985c918_b4a21468",
+      "range": {
+        "startLine": 81,
+        "startChar": 13,
+        "endLine": 81,
+        "endChar": 32
+      },
+      "revId": "98de3b55a5cfbf466e2588df25153e7657b55dba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -226,6 +412,30 @@
     },
     {
       "key": {
+        "uuid": "e2a87304_a37c59e5",
+        "filename": "platform/ext/target/stm/nucleo_l552ze_q/accelerator/mbedtls_accelerator_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-01-27T07:44:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a814b8b2_5833cf4d",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 1
+      },
+      "revId": "98de3b55a5cfbf466e2588df25153e7657b55dba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "192b2ac0_5ac0d687",
         "filename": "platform/ext/target/stm/nucleo_l552ze_q/config.cmake",
         "patchSetId": 3
@@ -246,6 +456,30 @@
       "revId": "98de3b55a5cfbf466e2588df25153e7657b55dba",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cbac1ca_d61febf7",
+        "filename": "platform/ext/target/stm/nucleo_l552ze_q/config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-01-27T07:44:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "192b2ac0_5ac0d687",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 1
+      },
+      "revId": "98de3b55a5cfbf466e2588df25153e7657b55dba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -272,6 +506,30 @@
     },
     {
       "key": {
+        "uuid": "1c3e1254_bbe7b321",
+        "filename": "platform/ext/target/stm/nucleo_l552ze_q/preload.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-01-27T07:44:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dbb1b045_63735fba",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 1
+      },
+      "revId": "98de3b55a5cfbf466e2588df25153e7657b55dba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16e38e52_d6dca0d6",
         "filename": "platform/ext/target/stm/stm32l562e_dk/accelerator/CMakeLists.txt",
         "patchSetId": 3
@@ -292,6 +550,30 @@
       "revId": "98de3b55a5cfbf466e2588df25153e7657b55dba",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9ac7763_74a347ff",
+        "filename": "platform/ext/target/stm/stm32l562e_dk/accelerator/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-01-27T07:44:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "16e38e52_d6dca0d6",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 4
+      },
+      "revId": "98de3b55a5cfbf466e2588df25153e7657b55dba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -318,6 +600,30 @@
     },
     {
       "key": {
+        "uuid": "3f61bcd3_0239125a",
+        "filename": "platform/ext/target/stm/stm32l562e_dk/accelerator/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-01-27T07:44:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a1433ea4_7f6d0bbe",
+      "range": {
+        "startLine": 92,
+        "startChar": 13,
+        "endLine": 92,
+        "endChar": 32
+      },
+      "revId": "98de3b55a5cfbf466e2588df25153e7657b55dba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7aebd5fc_8827e462",
         "filename": "platform/ext/target/stm/stm32l562e_dk/accelerator/CMakeLists.txt",
         "patchSetId": 3
@@ -338,6 +644,30 @@
       "revId": "98de3b55a5cfbf466e2588df25153e7657b55dba",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c291e5aa_e0a22c93",
+        "filename": "platform/ext/target/stm/stm32l562e_dk/accelerator/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-01-27T07:44:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7aebd5fc_8827e462",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 4
+      },
+      "revId": "98de3b55a5cfbf466e2588df25153e7657b55dba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -364,6 +694,30 @@
     },
     {
       "key": {
+        "uuid": "4970f043_c1970d9c",
+        "filename": "platform/ext/target/stm/stm32l562e_dk/accelerator/mbedtls_accelerator_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-01-27T07:44:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bd94b9b6_351134b9",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 1
+      },
+      "revId": "98de3b55a5cfbf466e2588df25153e7657b55dba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fdbddc8_1a3ed7bf",
         "filename": "platform/ext/target/stm/stm32l562e_dk/accelerator/mbedtls_accelerator_config.h",
         "patchSetId": 3
@@ -375,6 +729,24 @@
       "writtenOn": "2021-01-26T14:55:55Z",
       "side": 1,
       "message": "Since this seems to be copied from the CC312, might just be worth double-checking that it covers all the features of the STM accelerator; the CC312 one was set up to exactly match its featureset, so there might be some features that aren\u0027t mentioned.",
+      "revId": "98de3b55a5cfbf466e2588df25153e7657b55dba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6af0d168_bb3a49e5",
+        "filename": "platform/ext/target/stm/stm32l562e_dk/accelerator/mbedtls_accelerator_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-01-27T07:44:02Z",
+      "side": 1,
+      "message": "I have activated, the option beeing tested successfully.  other algo are supported for stm32l562dk, but not yet activated, I shall update later for the full support.",
+      "parentUuid": "3fdbddc8_1a3ed7bf",
       "revId": "98de3b55a5cfbf466e2588df25153e7657b55dba",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -404,6 +776,30 @@
     },
     {
       "key": {
+        "uuid": "f52f1f42_0694d353",
+        "filename": "platform/ext/target/stm/stm32l562e_dk/config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-01-27T07:44:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d0c3a4df_0baf4a4b",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 1
+      },
+      "revId": "98de3b55a5cfbf466e2588df25153e7657b55dba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39a1f3c5_c2dbfd5a",
         "filename": "platform/ext/target/stm/stm32l562e_dk/config.cmake",
         "patchSetId": 3
@@ -427,6 +823,30 @@
     },
     {
       "key": {
+        "uuid": "97d4bbb1_e6052943",
+        "filename": "platform/ext/target/stm/stm32l562e_dk/config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-01-27T07:44:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "39a1f3c5_c2dbfd5a",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 6
+      },
+      "revId": "98de3b55a5cfbf466e2588df25153e7657b55dba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04b65697_aff0b9c5",
         "filename": "platform/ext/target/stm/stm32l562e_dk/preload.cmake",
         "patchSetId": 3
@@ -447,6 +867,30 @@
       "revId": "98de3b55a5cfbf466e2588df25153e7657b55dba",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08e87377_3474a95b",
+        "filename": "platform/ext/target/stm/stm32l562e_dk/preload.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-01-27T07:44:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "04b65697_aff0b9c5",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 1
+      },
+      "revId": "98de3b55a5cfbf466e2588df25153e7657b55dba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
