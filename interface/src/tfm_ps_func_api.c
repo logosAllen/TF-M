@@ -17,26 +17,28 @@ psa_status_t psa_ps_set(psa_storage_uid_t uid,
                         const void *p_data,
                         psa_storage_create_flags_t create_flags)
 {
-    psa_status_t status;
+    int32_t status;
     psa_invec in_vec[] = {
         { .base = &uid,   .len = sizeof(uid) },
         { .base = p_data, .len = data_length },
         { .base = &create_flags, .len = sizeof(create_flags) }
     };
 
-    status = tfm_ns_interface_dispatch(
+    if (tfm_ns_interface_dispatch(
                                   (veneer_fn)tfm_tfm_ps_set_req_veneer,
                                   (uint32_t)in_vec,  IOVEC_LEN(in_vec),
-                                  (uint32_t)NULL, 0);
+                                  (uint32_t)NULL, 0, &status) != TFM_SUCCESS ) {
+        while (1);
+    }
 
     /* A parameter with a buffer pointer pointer that has data length longer
      * than maximum permitted is treated as a secure violation.
      * TF-M framework rejects the request with TFM_ERROR_INVALID_PARAMETER.
      */
-    if (status == (psa_status_t)TFM_ERROR_INVALID_PARAMETER) {
+    if (status == (int32_t)TFM_ERROR_INVALID_PARAMETER) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
-    return status;
+    return (psa_status_t)status;
 }
 
 psa_status_t psa_ps_get(psa_storage_uid_t uid,
@@ -45,7 +47,7 @@ psa_status_t psa_ps_get(psa_storage_uid_t uid,
                         void *p_data,
                         size_t *p_data_length)
 {
-    psa_status_t status;
+    int32_t status;
     psa_invec in_vec[] = {
         { .base = &uid, .len = sizeof(uid) },
         { .base = &data_offset, .len = sizeof(data_offset) }
@@ -59,20 +61,23 @@ psa_status_t psa_ps_get(psa_storage_uid_t uid,
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
-    status = tfm_ns_interface_dispatch(
+    if (tfm_ns_interface_dispatch(
                                   (veneer_fn)tfm_tfm_ps_get_req_veneer,
                                   (uint32_t)in_vec,  IOVEC_LEN(in_vec),
-                                  (uint32_t)out_vec, IOVEC_LEN(out_vec));
+                                  (uint32_t)out_vec, IOVEC_LEN(out_vec),
+                                  &status) != TFM_SUCCESS) {
+        while (1);
+    }
 
     *p_data_length = out_vec[0].len;
 
-    return status;
+    return (psa_status_t)status;
 }
 
 psa_status_t psa_ps_get_info(psa_storage_uid_t uid,
                              struct psa_storage_info_t *p_info)
 {
-    psa_status_t status;
+    int32_t status;
     psa_invec in_vec[] = {
         { .base = &uid, .len = sizeof(uid) }
     };
@@ -81,27 +86,33 @@ psa_status_t psa_ps_get_info(psa_storage_uid_t uid,
         { .base = p_info, .len = sizeof(*p_info) }
     };
 
-    status = tfm_ns_interface_dispatch(
+    if (tfm_ns_interface_dispatch(
                                   (veneer_fn)tfm_tfm_ps_get_info_req_veneer,
                                   (uint32_t)in_vec,  IOVEC_LEN(in_vec),
-                                  (uint32_t)out_vec, IOVEC_LEN(out_vec));
+                                  (uint32_t)out_vec, IOVEC_LEN(out_vec),
+                                  &status) != TFM_SUCCESS) {
+        while (1);
+    }
 
-    return status;
+    return (psa_status_t)status;
 }
 
 psa_status_t psa_ps_remove(psa_storage_uid_t uid)
 {
-    psa_status_t status;
+    int32_t status;
     psa_invec in_vec[] = {
         { .base = &uid, .len = sizeof(uid) }
     };
 
-    status = tfm_ns_interface_dispatch(
+    if (tfm_ns_interface_dispatch(
                                   (veneer_fn)tfm_tfm_ps_remove_req_veneer,
                                   (uint32_t)in_vec,  IOVEC_LEN(in_vec),
-                                  (uint32_t)NULL, 0);
+                                  (uint32_t)NULL, 0,
+                                  &status) != TFM_SUCCESS) {
+        while (1);
+    }
 
-    return status;
+    return (psa_status_t)status;
 }
 
 psa_status_t psa_ps_create(psa_storage_uid_t uid,
@@ -137,10 +148,13 @@ uint32_t psa_ps_get_support(void)
         { .base = &support_flags, .len = sizeof(support_flags) }
     };
 
-    (void)tfm_ns_interface_dispatch(
+    if (tfm_ns_interface_dispatch(
                                (veneer_fn)tfm_tfm_ps_get_support_req_veneer,
                                (uint32_t)NULL,  0,
-                               (uint32_t)out_vec, IOVEC_LEN(out_vec));
+                               (uint32_t)out_vec, IOVEC_LEN(out_vec),
+                               NULL) != TFM_SUCCESS) {
+        while (1);
+    }
 
     return support_flags;
 }

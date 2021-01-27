@@ -30,22 +30,26 @@ psa_initial_attest_get_token(const uint8_t *auth_challenge,
         {token_buf, token_buf_size}
     };
 
-    res = tfm_ns_interface_dispatch(
+    if (tfm_ns_interface_dispatch(
                                (veneer_fn)tfm_initial_attest_get_token_veneer,
                                (uint32_t)in_vec,  IOVEC_LEN(in_vec),
-                               (uint32_t)out_vec, IOVEC_LEN(out_vec));
+                               (uint32_t)out_vec, IOVEC_LEN(out_vec),
+                               &res) != TFM_SUCCESS) {
+        while (1);
+    }
 
     if (res == (int32_t)PSA_SUCCESS) {
         *token_size = out_vec[0].len;
     }
 
-    return res;
+    return (psa_status_t)res;
 }
 
 psa_status_t
 psa_initial_attest_get_token_size(size_t  challenge_size,
                                   size_t *token_size)
 {
+    int32_t res;
     psa_invec in_vec[] = {
         {&challenge_size, sizeof(challenge_size)}
     };
@@ -53,10 +57,15 @@ psa_initial_attest_get_token_size(size_t  challenge_size,
         {token_size, sizeof(size_t)}
     };
 
-    return tfm_ns_interface_dispatch(
+    if (tfm_ns_interface_dispatch(
                             (veneer_fn)tfm_initial_attest_get_token_size_veneer,
                             (uint32_t)in_vec,  IOVEC_LEN(in_vec),
-                            (uint32_t)out_vec, IOVEC_LEN(out_vec));
+                            (uint32_t)out_vec, IOVEC_LEN(out_vec),
+                            &res) != TFM_SUCCESS) {
+        while (1);
+    }
+
+    return (psa_status_t)res;
 }
 
 psa_status_t
@@ -73,10 +82,13 @@ tfm_initial_attest_get_public_key(uint8_t          *public_key,
         {.base = public_key_len,      .len = sizeof(*public_key_len)}
     };
 
-    res = tfm_ns_interface_dispatch(
+    if (tfm_ns_interface_dispatch(
                         (veneer_fn)tfm_initial_attest_get_public_key_veneer,
                         (uint32_t)NULL,  0,
-                        (uint32_t)out_vec, IOVEC_LEN(out_vec));
+                        (uint32_t)out_vec, IOVEC_LEN(out_vec),
+                        &res) != TFM_SUCCESS) {
+        while (1);
+    }
 
-    return (psa_status_t) res;
+    return (psa_status_t)res;
 }
