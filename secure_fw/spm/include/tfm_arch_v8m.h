@@ -70,6 +70,32 @@ struct tfm_arch_ctx_t {
 #define TFM_NS_EXC_ENABLE()     __TZ_set_PRIMASK_NS(0)
 
 /**
+ * \brief Check whether the exception was triggered in thread or handler mode.
+ *
+ * \param[in] lr            LR register containing the EXC_RETURN value.
+ *
+ * \retval true             The exception will return to thread mode.
+ */
+__STATIC_INLINE bool is_return_thread_mode(uint32_t lr)
+{
+    return (lr & EXC_RETURN_MODE);
+}
+
+/**
+ * \brief Check whether the PSP or MSP is used to restore stack frame on
+ *        exception return.
+ *
+ * \param[in] lr            LR register containing the EXC_RETURN value.
+ *
+ * \retval true             The exception frame is on the PSP
+ */
+__STATIC_INLINE bool is_return_psp(uint32_t lr)
+{
+    /* PSP is used only if SPSEL is set, and we came from thread mode. */
+    return ((lr & EXC_RETURN_SPSEL) && is_return_thread_mode(lr));
+}
+
+/**
  * \brief Check whether Secure or Non-secure stack is used to restore stack
  *        frame on exception return.
  *
@@ -83,6 +109,27 @@ struct tfm_arch_ctx_t {
 __STATIC_INLINE bool is_return_secure_stack(uint32_t lr)
 {
     return (lr & EXC_RETURN_SECURE_STACK);
+}
+
+/**
+ * \brief Get a pointer to the current exception frame
+ *
+ * \note This function must be called in a secure exception handler.
+ *
+ * \param[in] lr            LR register containing the EXC_RETURN value.
+ * \param[in] msp           The MSP at the start of the exception handler.
+ * \param[in] psp           The PSP at the start of the exception handler.
+ *
+ * \return  A pointer to the current exception frame.
+ */
+__STATIC_INLINE
+uint32_t *get_exception_frame(uint32_t lr, uint32_t msp, uint32_t psp)
+{
+    bool is_psp = is_return_psp(lr);
+
+    return (uint32_t *)(is_return_secure_stack(lr)
+                        ? (is_psp ? psp : msp)
+                        : (is_psp ? __TZ_get_PSP_NS() : __TZ_get_MSP_NS()));
 }
 
 /**
