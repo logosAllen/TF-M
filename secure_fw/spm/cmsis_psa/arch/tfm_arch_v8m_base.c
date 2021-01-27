@@ -85,27 +85,6 @@ void tfm_arch_init_actx(struct tfm_arch_ctx_t *p_actx,
     p_actx->lr = EXC_RETURN_THREAD_S_PSP;
 }
 
-/**
- * \brief Overwrites default Hard fault handler.
- *
- * In case of a baseline implementation fault conditions that would generate a
- * SecureFault in a mainline implementation instead generate a Secure HardFault.
- */
-void HardFault_Handler(void)
-{
-    /* In a baseline implementation there is no way, to find out whether this is
-     * a hard fault triggered directly, or another fault that has been
-     * escalated.
-     */
-    /* A HardFault may indicate corruption of secure state, so it is essential
-     * that Non-secure code does not regain control after one is raised.
-     * Returning from this exception could allow a pending NS exception to be
-     * taken, so the current solution is not to return.
-     */
-    while (1) {
-        ;
-    }
-}
 
 #if defined(__ICCARM__)
 uint32_t tfm_core_svc_handler(uint32_t *svc_args, uint32_t exc_return);
@@ -174,4 +153,56 @@ void tfm_arch_configure_coprocessors(void)
 /* There is no FPCA in baseline. */
 void tfm_arch_clear_fp_status(void)
 {
+}
+
+
+/**
+ * In case of a baseline implementation fault conditions that would generate a
+ * SecureFault in a mainline implementation instead generate a Secure HardFault.
+ */
+__attribute__((naked)) void HardFault_Handler(void)
+{
+    ERROR(ERR_TYPE_HARDFAULT);
+
+    /* In a baseline implementation there is no way, to find out whether this is
+     * a hard fault triggered directly, or another fault that has been
+     * escalated.
+     */
+    /* A HardFault may indicate corruption of secure state, so it is essential
+     * that Non-secure code does not regain control after one is raised.
+     * Returning from this exception could allow a pending NS exception to be
+     * taken, so the current solution is not to return.
+     */
+
+    __ASM volatile("b    .");
+}
+
+__attribute__((naked)) void MemManage_Handler(void)
+{
+    ERROR(ERR_TYPE_MEMFAULT);
+
+    /* A MemManage fault may indicate corruption of secure state, so it is
+     * essential that Non-secure code does not regain control after one is
+     * raised. Returning from this exception could allow a pending NS exception
+     * to be taken, so the current solution is not to return.
+     */
+    __ASM volatile("b    .");
+}
+
+__attribute__((naked)) void BusFault_Handler(void)
+{
+    ERROR(ERR_TYPE_BUSFAULT);
+
+    /* A BusFault may indicate corruption of secure state, so it is essential
+     * that Non-secure code does not regain control after one is raised.
+     * Returning from this exception could allow a pending NS exception to be
+     * taken, so the current solution is not to return.
+     */
+    __ASM volatile("b    .");
+}
+
+__attribute__((naked)) void UsageFault_Handler(void)
+{
+    ERROR(ERR_TYPE_USAGEFAULT);
+    __ASM volatile("b    .");
 }
