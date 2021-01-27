@@ -11,20 +11,26 @@
 
 #define ARRAY_SIZE(arr) (sizeof(arr)/sizeof(arr[0]))
 
-#define API_DISPATCH(sfn_name)                                    \
-    tfm_ns_interface_dispatch((veneer_fn)tfm_##sfn_name##_veneer, \
+#define API_DISPATCH(sfn_name, p_res)                             \
+    tfm_ns_interface_dispatch(                                    \
+        (veneer_fn)tfm_##sfn_name##_veneer,                       \
         (uint32_t)in_vec, (uint32_t)ARRAY_SIZE(in_vec),           \
-        (uint32_t)out_vec, (uint32_t)ARRAY_SIZE(out_vec))
+        (uint32_t)out_vec, (uint32_t)ARRAY_SIZE(out_vec),         \
+        p_res)
 
-#define API_DISPATCH_NO_INVEC(sfn_name)                           \
-    tfm_ns_interface_dispatch((veneer_fn)tfm_##sfn_name##_veneer, \
+#define API_DISPATCH_NO_INVEC(sfn_name, p_res)                    \
+    tfm_ns_interface_dispatch(                                    \
+        (veneer_fn)tfm_##sfn_name##_veneer,                       \
         (uint32_t)NULL, 0,                                        \
-        (uint32_t)out_vec, (uint32_t)ARRAY_SIZE(out_vec))
+        (uint32_t)out_vec, (uint32_t)ARRAY_SIZE(out_vec),         \
+        p_res)
 
-#define API_DISPATCH_NO_OUTVEC(sfn_name)                          \
-    tfm_ns_interface_dispatch((veneer_fn)tfm_##sfn_name##_veneer, \
+#define API_DISPATCH_NO_OUTVEC(sfn_name, p_res)                   \
+    tfm_ns_interface_dispatch(                                    \
+        (veneer_fn)tfm_##sfn_name##_veneer,                       \
         (uint32_t)in_vec, (uint32_t)ARRAY_SIZE(in_vec),           \
-        (uint32_t)NULL, 0)
+        (uint32_t)NULL, 0,                                        \
+        p_res)
 
 psa_status_t psa_audit_retrieve_record(const uint32_t record_index,
                                        const uint32_t buffer_size,
@@ -33,7 +39,7 @@ psa_status_t psa_audit_retrieve_record(const uint32_t record_index,
                                        uint8_t *buffer,
                                        uint32_t *record_size)
 {
-    psa_status_t status;
+    int32_t status;
     psa_invec in_vec[] = {
         {.base = &record_index, .len = sizeof(uint32_t)},
         {.base = token, .len = token_size},
@@ -42,30 +48,34 @@ psa_status_t psa_audit_retrieve_record(const uint32_t record_index,
         {.base = buffer, .len = buffer_size},
     };
 
-    status = API_DISPATCH(audit_core_retrieve_record);
+    if (API_DISPATCH(audit_core_retrieve_record, &status) != TFM_SUCCESS) {
+        return PSA_ERROR_GENERIC_ERROR;
+    }
 
     *record_size = out_vec[0].len;
 
-    return status;
+    return (psa_status_t)status;
 }
 
 psa_status_t psa_audit_get_info(uint32_t *num_records, uint32_t *size)
 {
-    psa_status_t status;
+    int32_t status;
     psa_outvec out_vec[] = {
         {.base = num_records, .len = sizeof(uint32_t)},
         {.base = size, .len = sizeof(uint32_t)},
     };
 
-    status = API_DISPATCH_NO_INVEC(audit_core_get_info);
+    if (API_DISPATCH_NO_INVEC(audit_core_get_info, &status) != TFM_SUCCESS) {
+        return PSA_ERROR_GENERIC_ERROR;
+    }
 
-    return status;
+    return (psa_status_t)status;
 }
 
 psa_status_t psa_audit_get_record_info(const uint32_t record_index,
                                        uint32_t *size)
 {
-    psa_status_t status;
+    int32_t status;
     psa_invec in_vec[] = {
         {.base = &record_index, .len = sizeof(uint32_t)},
     };
@@ -73,24 +83,28 @@ psa_status_t psa_audit_get_record_info(const uint32_t record_index,
         {.base = size, .len = sizeof(uint32_t)},
     };
 
-    status = API_DISPATCH(audit_core_get_record_info);
+    if (API_DISPATCH(audit_core_get_record_info, &status) != TFM_SUCCESS) {
+        return PSA_ERROR_GENERIC_ERROR;
+    }
 
-    return status;
+    return (psa_status_t)status;
 }
 
 psa_status_t psa_audit_delete_record(const uint32_t record_index,
                                      const uint8_t *token,
                                      const uint32_t token_size)
 {
-    psa_status_t status;
+    int32_t status;
     psa_invec in_vec[] = {
         {.base = &record_index, .len = sizeof(uint32_t)},
         {.base = token, .len = token_size},
     };
 
-    status = API_DISPATCH_NO_OUTVEC(audit_core_delete_record);
+    if (API_DISPATCH_NO_OUTVEC(audit_core_delete_record, &status) != TFM_SUCCESS) {
+        return PSA_ERROR_GENERIC_ERROR;
+    }
 
-    return status;
+    return (psa_status_t)status;
 }
 
 psa_status_t psa_audit_add_record(const struct psa_audit_record *record)

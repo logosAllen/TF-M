@@ -20,7 +20,8 @@ static void *ns_lock_handle = NULL;
 __attribute__((weak))
 int32_t tfm_ns_interface_dispatch(veneer_fn fn,
                                   uint32_t arg0, uint32_t arg1,
-                                  uint32_t arg2, uint32_t arg3)
+                                  uint32_t arg2, uint32_t arg3,
+                                  int32_t *res)
 {
     int32_t result;
 
@@ -31,12 +32,15 @@ int32_t tfm_ns_interface_dispatch(veneer_fn fn,
     }
 
     result = fn(arg0, arg1, arg2, arg3);
+    if (res) {
+        *res = result;
+    }
 
     if (os_wrapper_mutex_release(ns_lock_handle) != OS_WRAPPER_SUCCESS) {
         return (int32_t)TFM_ERROR_GENERIC;
     }
 
-    return result;
+    return TFM_SUCCESS;
 }
 
 __attribute__((weak))

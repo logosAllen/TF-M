@@ -12,18 +12,26 @@
 
 enum tfm_platform_err_t tfm_platform_system_reset(void)
 {
-    return (enum tfm_platform_err_t) tfm_ns_interface_dispatch(
+    int32_t res;
+
+    if (tfm_ns_interface_dispatch(
                                 (veneer_fn)tfm_platform_sp_system_reset_veneer,
                                 0,
                                 0,
                                 0,
-                                0);
+                                0,
+                                &res) != TFM_SUCCESS) {
+        return TFM_PLATFORM_ERR_SYSTEM_ERROR;
+    }
+
+    return (enum tfm_platform_err_t)res;
 }
 
 enum tfm_platform_err_t
 tfm_platform_ioctl(tfm_platform_ioctl_req_t request,
                    psa_invec *input, psa_outvec *output)
 {
+    int32_t res;
     tfm_platform_ioctl_req_t req = request;
     struct psa_invec in_vec[2];
     size_t inlen, outlen;
@@ -44,9 +52,14 @@ tfm_platform_ioctl(tfm_platform_ioctl_req_t request,
         outlen = 0;
     }
 
-    return (enum tfm_platform_err_t) tfm_ns_interface_dispatch(
+    if (tfm_ns_interface_dispatch(
                                 (veneer_fn)tfm_platform_sp_ioctl_veneer,
                                 (uint32_t)in_vec, (uint32_t)inlen,
-                                (uint32_t)output, (uint32_t)outlen);
+                                (uint32_t)output, (uint32_t)outlen,
+                                &res) != TFM_SUCCESS) {
+        return TFM_PLATFORM_ERR_SYSTEM_ERROR;
+    }
+
+    return (enum tfm_platform_err_t)res;
 }
 
