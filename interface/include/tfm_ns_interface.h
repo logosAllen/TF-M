@@ -29,12 +29,15 @@ typedef int32_t (*veneer_fn) (uint32_t arg0, uint32_t arg1,
  * \param[in] arg1 Argument 1
  * \param[in] arg2 Argument 2
  * \param[in] arg3 Argument 3
+ * \param[out] res The return value of the \ref fn function
  *
- * \return Returns the same return value of the requested veneer function
+ * \return TFM_SUCCESS       The veneer function is called successfully
+ * \return TFM_ERROR_GENERIC Acquiring or releasing the mutex failed
  */
 int32_t tfm_ns_interface_dispatch(veneer_fn fn,
                                   uint32_t arg0, uint32_t arg1,
-                                  uint32_t arg2, uint32_t arg3);
+                                  uint32_t arg2, uint32_t arg3,
+                                  int32_t *res);
 
 /**
  * \brief NS interface, Initialise the NS interface
