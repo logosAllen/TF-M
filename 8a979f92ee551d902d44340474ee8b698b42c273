@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6719db5c_119291a0",
+        "filename": "interface/src/tfm_audit_func_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-01-28T09:00:00Z",
+      "side": 1,
+      "message": "Aggree, different APIs could handle differently with the errors.",
+      "parentUuid": "79fb8919_487820c6",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 5
+      },
+      "revId": "8a979f92ee551d902d44340474ee8b698b42c273",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2c41f472_fdccb8df",
         "filename": "interface/src/tfm_ns_interface.c",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2021-01-28T08:18:22Z",
       "side": 1,
       "message": "res should be validated at the beginning",
+      "revId": "8a979f92ee551d902d44340474ee8b698b42c273",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "949b2a1a_5fb1c3b6",
+        "filename": "interface/src/tfm_ns_interface.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-01-28T09:00:00Z",
+      "side": 1,
+      "message": "The intention is \u0027res\u0027 could be NULL.\nBecause some \u0027fn\u0027 actually does not return any value.\nThen the caller API returns void as well, it could call tfm_ns_interface_dispatch with NULL.",
+      "parentUuid": "2c41f472_fdccb8df",
       "revId": "8a979f92ee551d902d44340474ee8b698b42c273",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -88,6 +130,30 @@
     },
     {
       "key": {
+        "uuid": "e69372b5_cad1b85d",
+        "filename": "interface/src/tfm_ps_func_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-01-28T09:00:00Z",
+      "side": 1,
+      "message": "Well, I\u0027d thought if mutex operation fails, that\u0027s an fatal error, they system should panic.\nAnd for some of the APIs, it\u0027s not very easy to expose this error because their return values do not have any error code.\nBut I think for the other APIs, an error could be returned.\nI guess case by case analyse is required.",
+      "parentUuid": "d19498a9_9a0df231",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 18
+      },
+      "revId": "8a979f92ee551d902d44340474ee8b698b42c273",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "65bb20ca_13ba946f",
         "filename": "interface/src/tfm_psa_ns_api.c",
         "patchSetId": 1
@@ -99,6 +165,30 @@
       "writtenOn": "2021-01-28T08:18:22Z",
       "side": 1,
       "message": "I\u0027d suggest to discuss whether it is essential to block the execution here. Is it OK to return a mapped PSA error instead?",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "8a979f92ee551d902d44340474ee8b698b42c273",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e91fc23a_c51d393b",
+        "filename": "interface/src/tfm_psa_ns_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-01-28T09:00:00Z",
+      "side": 1,
+      "message": "Right, I think part of the APIs in this file could return some error codes.\nBut for this one and psa_version, they have no error codes defined for the APIs, very tricky indeed.\nFor psa_connect, we could return PSA_ERROR_CONNECTION_REFUSED.\nFor psa_call, could return PSA_ERROR_PROGRAMMER_ERROR.\nI actually forget to check result for psa_close(). But for that one, I believe we could return directly just like the current implementation.",
+      "parentUuid": "65bb20ca_13ba946f",
       "range": {
         "startLine": 25,
         "startChar": 8,
