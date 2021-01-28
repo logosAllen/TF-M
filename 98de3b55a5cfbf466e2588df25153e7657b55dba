@@ -777,6 +777,24 @@
     },
     {
       "key": {
+        "uuid": "08dbe3ee_2ef0cc23",
+        "filename": "platform/ext/target/stm/stm32l562e_dk/accelerator/mbedtls_accelerator_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-01-28T12:13:57Z",
+      "side": 1,
+      "message": "Excellent, as long as it\u0027s known about that\u0027s fine",
+      "parentUuid": "6af0d168_bb3a49e5",
+      "revId": "98de3b55a5cfbf466e2588df25153e7657b55dba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d0c3a4df_0baf4a4b",
         "filename": "platform/ext/target/stm/stm32l562e_dk/config.cmake",
         "patchSetId": 3
