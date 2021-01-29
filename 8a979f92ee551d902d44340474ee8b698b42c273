@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "880258ec_b52b6ac4",
+        "filename": "interface/src/tfm_ns_interface.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-29T02:37:31Z",
+      "side": 1,
+      "message": "Make sense.\nThen I\u0027d like to ask\n- If some fn() don\u0027t return anything, why define a \"result\" to collect its return?\n- Why fn() has to return an int32_t instead of psa_status_t directly?",
+      "parentUuid": "949b2a1a_5fb1c3b6",
+      "revId": "8a979f92ee551d902d44340474ee8b698b42c273",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1bd01a15_297b4dd7",
         "filename": "interface/src/tfm_platform_func_api.c",
         "patchSetId": 1
@@ -154,6 +172,30 @@
     },
     {
       "key": {
+        "uuid": "14650239_840d4c98",
+        "filename": "interface/src/tfm_ps_func_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-29T02:37:31Z",
+      "side": 1,
+      "message": "I\u0027d suggest to keep the original behavior and let the caller decide.",
+      "parentUuid": "e69372b5_cad1b85d",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 18
+      },
+      "revId": "8a979f92ee551d902d44340474ee8b698b42c273",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "65bb20ca_13ba946f",
         "filename": "interface/src/tfm_psa_ns_api.c",
         "patchSetId": 1
@@ -189,6 +231,30 @@
       "side": 1,
       "message": "Right, I think part of the APIs in this file could return some error codes.\nBut for this one and psa_version, they have no error codes defined for the APIs, very tricky indeed.\nFor psa_connect, we could return PSA_ERROR_CONNECTION_REFUSED.\nFor psa_call, could return PSA_ERROR_PROGRAMMER_ERROR.\nI actually forget to check result for psa_close(). But for that one, I believe we could return directly just like the current implementation.",
       "parentUuid": "65bb20ca_13ba946f",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "8a979f92ee551d902d44340474ee8b698b42c273",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94fe698f_cdcffe76",
+        "filename": "interface/src/tfm_psa_ns_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-01-29T02:37:31Z",
+      "side": 1,
+      "message": "For psa_framework_version(), I\u0027d prefer to returning a 0x0 as an valid version, other than dead looping here without any return.\nShall we ask Andrew about this corner case?",
+      "parentUuid": "e91fc23a_c51d393b",
       "range": {
         "startLine": 25,
         "startChar": 8,
