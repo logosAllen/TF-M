@@ -16,6 +16,52 @@
       "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ed65125_453eb051",
+        "filename": "secure_fw/spm/include/tfm_fatal_error.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-01-31T04:03:00Z",
+      "side": 1,
+      "message": "Are these still useful in one header? They are processed in the tfm_fatal_error.c by internal functions. So they can even be defined as static members inside tfm_fatal_error.c.",
+      "range": {
+        "startLine": 35,
+        "startChar": 16,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d5ff55e_8c13922f",
+        "filename": "secure_fw/spm/include/tfm_fatal_error.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-01-31T04:03:00Z",
+      "side": 1,
+      "message": "The preprocesor name ERROR sounds a bit common, do you think if it would clash with others from toolchain?\n\nwould \u0027EXCEPTION_INFO\u0027 or similiars make more sense?",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 86,
+        "endChar": 13
+      },
+      "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
