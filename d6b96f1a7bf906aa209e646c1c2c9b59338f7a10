@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "f932afac_47685b8d",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-02-01T12:02:19Z",
+      "side": 1,
+      "message": "Ok, thanks. Which values specifically are uncertain for those errors? Just the stack frame?",
+      "parentUuid": "9943234d_5e6bd66e",
+      "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bf24fa63_71a1e03e",
         "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
         "patchSetId": 15
@@ -66,6 +84,24 @@
       "writtenOn": "2021-02-01T08:28:03Z",
       "side": 1,
       "message": "You should probably reset the error bits, here because the are sticky (unless you do this later)",
+      "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fe6725f_dc924bfe",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-02-01T12:02:19Z",
+      "side": 1,
+      "message": "Which bits? Should I set the entire CFSR/HFSR/SFSR registers to 0? What about BFAR/MMFAR/SFAR?",
+      "parentUuid": "bf24fa63_71a1e03e",
       "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
