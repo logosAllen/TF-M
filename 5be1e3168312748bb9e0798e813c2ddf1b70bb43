@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2e88a62_5b0feedd",
+        "filename": "secure_fw/spm/cmsis_psa/internal_errors.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-02-01T08:43:37Z",
+      "side": 1,
+      "message": "what\u0027s the difference between \"\" and \u003c\u003e?",
+      "range": {
+        "startLine": 11,
+        "startChar": 9,
+        "endLine": 11,
+        "endChar": 10
+      },
+      "revId": "5be1e3168312748bb9e0798e813c2ddf1b70bb43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c62e0c16_d07f43e8",
+        "filename": "secure_fw/spm/cmsis_psa/internal_errors.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-02-01T08:43:37Z",
+      "side": 1,
+      "message": "But SPM_ERROR_BASE is still required from ffm/spm_error_base.h.",
+      "range": {
+        "startLine": 14,
+        "startChar": 30,
+        "endLine": 14,
+        "endChar": 67
+      },
+      "revId": "5be1e3168312748bb9e0798e813c2ddf1b70bb43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d12b4341_e794ab45",
+        "filename": "secure_fw/spm/ffm/spm_psa_client_call.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-02-01T08:43:37Z",
+      "side": 1,
+      "message": "why not \"internal_errors.h\" here?",
+      "range": {
+        "startLine": 16,
+        "startChar": 10,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "5be1e3168312748bb9e0798e813c2ddf1b70bb43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
