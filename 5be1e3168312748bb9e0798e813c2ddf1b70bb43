@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "929dd017_c6ca50f7",
+        "filename": "secure_fw/spm/cmsis_psa/internal_errors.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-02-01T08:58:44Z",
+      "side": 1,
+      "message": "Ah yes, even we got a tfm folder name here but it is internal headers, should use \u003c\u003e",
+      "parentUuid": "c2e88a62_5b0feedd",
+      "range": {
+        "startLine": 11,
+        "startChar": 9,
+        "endLine": 11,
+        "endChar": 10
+      },
+      "revId": "5be1e3168312748bb9e0798e813c2ddf1b70bb43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c62e0c16_d07f43e8",
         "filename": "secure_fw/spm/cmsis_psa/internal_errors.h",
         "patchSetId": 10
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "83374d95_1276046e",
+        "filename": "secure_fw/spm/cmsis_psa/internal_errors.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-02-01T08:58:44Z",
+      "side": 1,
+      "message": "The purpose is to make this file, internal_errors.h, self-contain. A spm implementation layer source just includes this \"internal_errors.h\" and it could use SPM_SUCCESS as an return result without include \"\"tfm/spm_error_base.h\" again.\n\nThe source, does not need to reference SPM_ERROR_BASE, so there is no reason for a source including \"tfm/spm_error_base.h\".",
+      "parentUuid": "c62e0c16_d07f43e8",
+      "range": {
+        "startLine": 14,
+        "startChar": 30,
+        "endLine": 14,
+        "endChar": 67
+      },
+      "revId": "5be1e3168312748bb9e0798e813c2ddf1b70bb43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d12b4341_e794ab45",
         "filename": "secure_fw/spm/ffm/spm_psa_client_call.c",
         "patchSetId": 10
@@ -59,6 +107,30 @@
       "writtenOn": "2021-02-01T08:43:37Z",
       "side": 1,
       "message": "why not \"internal_errors.h\" here?",
+      "range": {
+        "startLine": 16,
+        "startChar": 10,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "5be1e3168312748bb9e0798e813c2ddf1b70bb43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cee043c8_415bf50b",
+        "filename": "secure_fw/spm/ffm/spm_psa_client_call.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-02-01T08:58:44Z",
+      "side": 1,
+      "message": "This is ffm - the common logic, it cares only SPM_SUCCESS or others. This would decouple the symbol dependecies between this common logic and implementations. Which means, this ffm can compile standalone into a library, won\u0027t be affected by implementation source change.\n\nIf we include internal_errors.h, which means there are source dependencies; everytime implementation changes internal_errors.h, ffm common logic got to re-build.",
+      "parentUuid": "d12b4341_e794ab45",
       "range": {
         "startLine": 16,
         "startChar": 10,
