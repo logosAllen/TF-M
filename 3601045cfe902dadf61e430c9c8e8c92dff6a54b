@@ -46,6 +46,30 @@
       "revId": "3601045cfe902dadf61e430c9c8e8c92dff6a54b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f2b42ae_6ad0e180",
+        "filename": "secure_fw/spm/include/ffm/lists.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-02-01T09:06:07Z",
+      "side": 1,
+      "message": "IMHO, it is unnecessary to add an additional filed just because of a special init state.\nEven in this case, it still can be considered as a ring as both tail and header points to NULL.",
+      "parentUuid": "5718ab2d_de69fdf3",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "3601045cfe902dadf61e430c9c8e8c92dff6a54b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
