@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "9d5fb7fb_716bdf91",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-02-01T14:13:20Z",
+      "side": 1,
+      "message": "Correct. If you get a Stacking Error on a MemManage, or BusFault, you cannot rely on the processor having stacked the ESF. So the stacking frame contents (r0-r3, r12, LR,  return address, xPSR) should be presented with a warning: \"May be non valid\", or similar.",
+      "parentUuid": "f932afac_47685b8d",
+      "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bf24fa63_71a1e03e",
         "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
         "patchSetId": 15
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "Which bits? Should I set the entire CFSR/HFSR/SFSR registers to 0? What about BFAR/MMFAR/SFAR?",
       "parentUuid": "bf24fa63_71a1e03e",
+      "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98ba66d7_0d097fc0",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-02-01T14:13:20Z",
+      "side": 1,
+      "message": "CFSR, SFSR bits are sticky. I think you need to write 1 to clear (but please, check the Zephyr implementation or the ARM manual :) )",
+      "parentUuid": "6fe6725f_dc924bfe",
       "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -149,6 +185,23 @@
         "endLine": 35,
         "endChar": 25
       },
+      "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deeb372b_8917bd47",
+        "filename": "secure_fw/spm/include/tfm_fatal_error.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-02-01T14:13:20Z",
+      "side": 1,
+      "message": "Maybe I missed some details here, but what if the error occurs in Non-Secure - then MSP, and PSP don\u0027t really give all the useful information.",
       "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
