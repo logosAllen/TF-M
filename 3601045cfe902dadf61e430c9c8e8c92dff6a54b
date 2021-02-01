@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a9e72d9_bda1b33d",
+        "filename": "secure_fw/spm/include/ffm/lists.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-02-01T08:46:07Z",
+      "side": 1,
+      "message": "bidirectional list is always a ring. It is unnecessary to add additional \"RING\" in naming.",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "3601045cfe902dadf61e430c9c8e8c92dff6a54b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
