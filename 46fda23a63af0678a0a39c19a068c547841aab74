@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e49b7158_0e1a6d48",
+        "filename": "platform/ext/common/template/crypto_nv_seed.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-02-01T09:16:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dd7df1b0_7f4b3d3c",
+      "range": {
+        "startLine": 12,
+        "startChar": 8,
+        "endLine": 12,
+        "endChar": 23
+      },
+      "revId": "46fda23a63af0678a0a39c19a068c547841aab74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "301622b7_5133dc66",
         "filename": "platform/ext/common/template/crypto_nv_seed.c",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "4278b3b7_d331a5cd",
+        "filename": "platform/ext/common/template/crypto_nv_seed.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-02-01T09:16:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "301622b7_5133dc66",
+      "range": {
+        "startLine": 14,
+        "startChar": 21,
+        "endLine": 14,
+        "endChar": 31
+      },
+      "revId": "46fda23a63af0678a0a39c19a068c547841aab74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b753515_25292698",
         "filename": "platform/ext/common/template/crypto_nv_seed.c",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2021-01-26T09:43:05Z",
       "side": 1,
       "message": "According to PSA Secure Storage API spec, PSA_ERROR_INVALID_ARGUMENT doesn\u0027t cover the case that data_length !\u003d buf_len.\n\nIMO, it is a valid case that the buf length is longer than data length. It can be unnecessary to specially compare data_length and buf_len.\nThe caller of NV seed APIs shall take care of the buffer length and make sure the buffer size is large enough.",
+      "range": {
+        "startLine": 33,
+        "startChar": 15,
+        "endLine": 33,
+        "endChar": 41
+      },
+      "revId": "46fda23a63af0678a0a39c19a068c547841aab74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5579b98_0a07a8e6",
+        "filename": "platform/ext/common/template/crypto_nv_seed.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-02-01T09:16:25Z",
+      "side": 1,
+      "message": "agree, will remove the length check.",
+      "parentUuid": "3b753515_25292698",
       "range": {
         "startLine": 33,
         "startChar": 15,
@@ -94,6 +166,23 @@
     },
     {
       "key": {
+        "uuid": "3e58308a_5b51f238",
+        "filename": "platform/ext/common/template/crypto_nv_seed.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-02-01T09:16:25Z",
+      "side": 1,
+      "message": "yes, in tfm_crypto.yaml file, specify that crypto depends on its:\n\n\"dependencies\": [\n    \"TFM_ITS_SET\",\n    \"TFM_ITS_GET\",\n    \"TFM_ITS_GET_INFO\",\n    \"TFM_ITS_REMOVE\",\n  ]",
+      "revId": "46fda23a63af0678a0a39c19a068c547841aab74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "63f2ad95_3c420114",
         "filename": "platform/ext/target/mps2/an521/config.cmake",
         "patchSetId": 2
@@ -105,6 +194,30 @@
       "writtenOn": "2021-01-26T09:43:05Z",
       "side": 1,
       "message": "What about Library model?",
+      "range": {
+        "startLine": 10,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 14
+      },
+      "revId": "46fda23a63af0678a0a39c19a068c547841aab74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebd82730_572e80e2",
+        "filename": "platform/ext/target/mps2/an521/config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-02-01T09:16:25Z",
+      "side": 1,
+      "message": "In library model,it is not allowed one partition call another partition during partition init process.",
+      "parentUuid": "63f2ad95_3c420114",
       "range": {
         "startLine": 10,
         "startChar": 3,
@@ -134,6 +247,24 @@
     },
     {
       "key": {
+        "uuid": "78fe385e_fa7a16c7",
+        "filename": "platform/include/tfm_plat_crypto_nv_seed.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-02-01T09:16:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e0457ffd_5c41fbd3",
+      "revId": "46fda23a63af0678a0a39c19a068c547841aab74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "443159c2_30c04292",
         "filename": "platform/include/tfm_plat_crypto_nv_seed.h",
         "patchSetId": 2
@@ -148,6 +279,24 @@
       "revId": "46fda23a63af0678a0a39c19a068c547841aab74",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4240e1df_cf9a34f6",
+        "filename": "platform/include/tfm_plat_crypto_nv_seed.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-02-01T09:16:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "443159c2_30c04292",
+      "revId": "46fda23a63af0678a0a39c19a068c547841aab74",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
