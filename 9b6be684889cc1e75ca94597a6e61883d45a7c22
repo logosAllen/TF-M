@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "147f48c8_ecf98ced",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-02-02T06:14:21Z",
+      "side": 1,
+      "message": "It looks like lr is a dummy argument and this function always return 0. Do I misunderstand anything?\nThose EXC_RETURN_XXX are all constants according to the CMSIS code.",
+      "range": {
+        "startLine": 46,
+        "startChar": 43,
+        "endLine": 46,
+        "endChar": 54
+      },
+      "revId": "9b6be684889cc1e75ca94597a6e61883d45a7c22",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
