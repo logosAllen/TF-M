@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "3b9b3dff_38f1ede9",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-02-02T10:14:50Z",
+      "side": 1,
+      "message": "Most of the values are captured before the printing starts. I can capture more of it, e.g. memcpy the entire exception frame. Anyway, if someone wants to avoid the printing, they can breakpoint before it or disable it, and inspect the memory \"manually\". I could add a printed warning saying something like \"These values cannot be guaranteed to be uncorrupted by the printing. Note that the values can also be read using a debugger.\"",
+      "parentUuid": "a6bff89f_6aea935e",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 17
+      },
+      "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3a8d23e6_7e22da97",
         "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
         "patchSetId": 15
@@ -162,6 +186,24 @@
     },
     {
       "key": {
+        "uuid": "316af90a_1593b780",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-02-02T10:14:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d5fb7fb_716bdf91",
+      "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bf24fa63_71a1e03e",
         "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
         "patchSetId": 15
@@ -212,6 +254,24 @@
       "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d4c6946_55f0bc6c",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-02-02T10:14:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98ba66d7_0d097fc0",
+      "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     },
     {
       "key": {
@@ -279,6 +339,24 @@
     },
     {
       "key": {
+        "uuid": "b35e92d0_fe562de9",
+        "filename": "secure_fw/spm/include/tfm_fatal_error.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-02-02T10:14:50Z",
+      "side": 1,
+      "message": "You\u0027re right. Note that the exception frame is still taken from the correct stack. The MSP and PSP are passed here so we can get the correct values before the stack is pushed by calling functions. This is also why the handlers must be naked. I (re-)added printing of MSP_NS and PSP_NS.",
+      "parentUuid": "deeb372b_8917bd47",
+      "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d5ff55e_8c13922f",
         "filename": "secure_fw/spm/include/tfm_fatal_error.h",
         "patchSetId": 15
@@ -323,6 +401,30 @@
       "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7213a750_6efa77a8",
+        "filename": "secure_fw/spm/include/tfm_fatal_error.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-02-02T10:14:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc13f790_58b26b23",
+      "range": {
+        "startLine": 86,
+        "startChar": 8,
+        "endLine": 86,
+        "endChar": 13
+      },
+      "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
