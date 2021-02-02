@@ -94,6 +94,30 @@
       "revId": "c13a849c977bfaf51da11ea5cf677d4c035b487b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3219cc9_5f088a25",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-02-02T09:54:38Z",
+      "side": 1,
+      "message": "Thanks, that\u0027s what I was looking for. (BTW in the version I have it\u0027s \"B3.9. Exception numbers and exception priority numbers\")",
+      "parentUuid": "5b43f834_ed779e3a",
+      "range": {
+        "startLine": 181,
+        "startChar": 28,
+        "endLine": 181,
+        "endChar": 45
+      },
+      "revId": "c13a849c977bfaf51da11ea5cf677d4c035b487b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
