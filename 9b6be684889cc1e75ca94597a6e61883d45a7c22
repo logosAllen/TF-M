@@ -46,6 +46,30 @@
       "revId": "9b6be684889cc1e75ca94597a6e61883d45a7c22",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bbf22e3_3427de1e",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-02-02T10:15:44Z",
+      "side": 1,
+      "message": "Thanks a lot! Fixed",
+      "parentUuid": "a345c602_36da5f60",
+      "range": {
+        "startLine": 46,
+        "startChar": 43,
+        "endLine": 46,
+        "endChar": 54
+      },
+      "revId": "9b6be684889cc1e75ca94597a6e61883d45a7c22",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
