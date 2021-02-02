@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "71945e29_7a63ee37",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-02-02T08:52:44Z",
+      "side": 1,
+      "message": "I guess if the interrupt stack is separated from thread mode (partition) stack(s), there is no problem with it. MSPLIM should always guard for stack overflows on the interrupt stack, so corruptions would be at least detected.\n\nBut maybe I am missing something else, though; David, please, elaborate, what specific scenarios you are concerned about.",
+      "parentUuid": "a9c7a3d3_de0df2c4",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 17
+      },
+      "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3a8d23e6_7e22da97",
         "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
         "patchSetId": 15
