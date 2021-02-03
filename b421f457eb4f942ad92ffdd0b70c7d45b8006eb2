@@ -52,6 +52,24 @@
       "revId": "b421f457eb4f942ad92ffdd0b70c7d45b8006eb2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30cfcc33_ac461114",
+        "filename": "docs/design_documents/add_secureFlash_support_in_tfm_design_proposal.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000468
+      },
+      "writtenOn": "2021-02-03T03:27:41Z",
+      "side": 1,
+      "message": "I would like to add some explanation. Currently PS service enable encryption and\nauthentication to detect tampering with the content in external storage device,PS service encrypts the asset\u0027s data then stores this ciphertext in external Flash.Then each read of a certain asset stored in external Flash,the same ciphertext is transferred via the bus.\nWhen using secure Flash, the data is stored in secure Flash array(which cannot be accessed physically)in plaintext, each read of a certain asset, secure Flash will encrypt data with new random number,so the ciphertext conveyed over bus each time varies,this will make it harder for attacker to decipher.",
+      "parentUuid": "06a31d0e_e2ed59e4",
+      "revId": "b421f457eb4f942ad92ffdd0b70c7d45b8006eb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
