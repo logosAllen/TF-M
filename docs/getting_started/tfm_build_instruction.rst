@@ -257,8 +257,7 @@ Example: building TF-M for AN521 platform using GCC:
 ====================================================
 .. code-block:: bash
 
-    cd <base folder>
-    cd trusted-firmware-m
+    cd <TF-M base folder>
     cmake -S . -B cmake_build -DTFM_PLATFORM=mps2/an521 -DTFM_TOOLCHAIN_FILE=toolchain_GNUARM.cmake
     cmake --build cmake_build -- install
 
@@ -266,8 +265,7 @@ Alternately using traditional cmake syntax
 
 .. code-block:: bash
 
-    cd <base folder>
-    cd trusted-firmware-m
+    cd <TF-M base folder>
     mkdir cmake_build
     cd cmake_build
     cmake .. -DTFM_PLATFORM=mps2/an521 -DTFM_TOOLCHAIN_FILE=../toolchain_GNUARM.cmake
@@ -292,8 +290,7 @@ features are enabled.
 
 .. code-block:: bash
 
-    cd <base folder>
-    cd trusted-firmware-m
+    cd <TF-M base folder>
     cmake -S . -B cmake_build -DTFM_PLATFORM=mps2/an521 -DTFM_TOOLCHAIN_FILE=toolchain_GNUARM.cmake -DTEST_S=ON -DTEST_NS=ON
     cmake --build cmake_build -- install
 
@@ -301,8 +298,7 @@ Alternately using traditional cmake syntax
 
 .. code-block:: bash
 
-    cd <base folder>
-    cd trusted-firmware-m
+    cd <TF-M base folder>
     mkdir cmake_build
     cd cmake_build
     cmake .. -DTFM_PLATFORM=mps2/an521 -DTFM_TOOLCHAIN_FILE=../toolchain_GNUARM.cmake -DTEST_S=ON -DTEST_NS=ON
@@ -330,8 +326,7 @@ tests for the Crypto service:
 
 .. code-block:: bash
 
-    cd <base folder>
-    cd trusted-firmware-m
+    cd <TF-M base folder>
     cmake -S . -B cmake_build -DTFM_PLATFORM=mps2/an521 -DTFM_TOOLCHAIN_FILE=toolchain_GNUARM.cmake -DTEST_PSA_API=CRYPTO
     cmake --build cmake_build -- install
 
@@ -339,8 +334,7 @@ Alternately using traditional cmake syntax
 
 .. code-block:: bash
 
-    cd <base folder>
-    cd trusted-firmware-m
+    cd <TF-M base folder>
     mkdir cmake_build
     cd cmake_build
     cmake .. -DTFM_PLATFORM=mps2/an521 -DTFM_TOOLCHAIN_FILE=../toolchain_GNUARM.cmake -DTEST_PSA_API=CRYPTO
@@ -358,8 +352,7 @@ compliance test. This support is controlled by the TEST_PSA_API variable:
 
 .. code-block:: bash
 
-    cd <base folder>
-    cd trusted-firmware-m
+    cd <TF-M base folder>
     cmake -S . -B cmake_build -DTFM_PLATFORM=mps2/an521 -DTFM_TOOLCHAIN_FILE=toolchain_GNUARM.cmake -DTEST_PSA_API=IPC -DTFM_PSA_API=ON
     cmake --build cmake_build -- install
 
@@ -367,8 +360,7 @@ Alternately using traditional cmake syntax
 
 .. code-block:: bash
 
-    cd <base folder>
-    cd trusted-firmware-m
+    cd <TF-M base folder>
     mkdir cmake_build
     cd cmake_build
     cmake .. -DTFM_PLATFORM=mps2/an521 -DTFM_TOOLCHAIN_FILE=../toolchain_GNUARM.cmake -DTEST_PSA_API=IPC -DTFM_PSA_API=ON
@@ -542,8 +534,7 @@ With new cmake syntax
 
 .. code-block:: bash
 
-    cd <base folder>
-    cd trusted-firmware-m
+    cd <TF-M base folder>
     cmake -S . -B cmake_build -DTFM_PLATFORM=mps2/an521 -DTFM_TOOLCHAIN_FILE=toolchain_GNUARM.cmake -DMBEDCRYPTO_PATH=<Mbed Crypto base folder>/mbedtls
     cmake --build cmake_build -- install
 
@@ -551,8 +542,7 @@ Alternately using traditional cmake syntax
 
 .. code-block:: bash
 
-    cd <base folder>
-    cd trusted-firmware-m
+    cd <TF-M base folder>
     mkdir cmake_build
     cd cmake_build
     cmake .. -DTFM_PLATFORM=mps2/an521 -DTFM_TOOLCHAIN_FILE=../toolchain_GNUARM.cmake -DMBEDCRYPTO_PATH=<Mbed Crypto base folder>/mbedtls
