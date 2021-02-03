@@ -16,6 +16,24 @@
       "revId": "b3f6059f908cae44dfe9db65b55a4db586f54f94",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef724e9c_ec94f22b",
+        "filename": "platform/ext/target/cypress/psoc64/Device/Source/armclang/psoc6_ns.sct",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000078
+      },
+      "writtenOn": "2021-02-03T01:59:09Z",
+      "side": 1,
+      "message": "I was wrong. The target is to remove the define of RAM_VECTOR_SUPPORT, which was removed already",
+      "parentUuid": "e59e3d7c_36f95d71",
+      "revId": "b3f6059f908cae44dfe9db65b55a4db586f54f94",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
