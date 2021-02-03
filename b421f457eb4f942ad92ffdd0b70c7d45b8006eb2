@@ -70,6 +70,24 @@
       "revId": "b421f457eb4f942ad92ffdd0b70c7d45b8006eb2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53d9261e_0b97fdfa",
+        "filename": "docs/design_documents/add_secureFlash_support_in_tfm_design_proposal.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-02-03T05:06:29Z",
+      "side": 1,
+      "message": "Thx! As the comment says, each transfer through the peripheral is encrypted with a new random number. May I know how this number is updated and how device sync up the new number with CPU?",
+      "parentUuid": "30cfcc33_ac461114",
+      "revId": "b421f457eb4f942ad92ffdd0b70c7d45b8006eb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
