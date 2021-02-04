@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e90ae295_e637332f",
+        "filename": "secure_fw/spm/cmsis_psa/internal_errors.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-02-04T06:42:46Z",
+      "side": 1,
+      "message": "Well, remove this line then.",
+      "parentUuid": "f56c660f_7be9892a",
+      "range": {
+        "startLine": 13,
+        "startChar": 42,
+        "endLine": 13,
+        "endChar": 54
+      },
+      "revId": "5aadcc5535e42a9997581f3ad8d8d5dbf218fa18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "78d3be99_5497bd6b",
         "filename": "secure_fw/spm/ffm/psa_client_service_apis.c",
         "patchSetId": 12
@@ -36,6 +60,30 @@
       "writtenOn": "2021-02-04T06:38:08Z",
       "side": 1,
       "message": "Why \"ffm/spm_error_base.h\" is not included instead?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 28
+      },
+      "revId": "5aadcc5535e42a9997581f3ad8d8d5dbf218fa18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b65485b8_23176e59",
+        "filename": "secure_fw/spm/ffm/psa_client_service_apis.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-02-04T06:42:46Z",
+      "side": 1,
+      "message": "Good spot.",
+      "parentUuid": "78d3be99_5497bd6b",
       "range": {
         "startLine": 18,
         "startChar": 0,
