@@ -94,6 +94,30 @@
       "revId": "3601045cfe902dadf61e430c9c8e8c92dff6a54b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "821f6480_711daa7a",
+        "filename": "secure_fw/spm/include/ffm/lists.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-02-04T08:13:28Z",
+      "side": 1,
+      "message": "What I mean is that:\n\nNULL \u003c- NODE1 \u003c-\u003e NODE2 -\u003e NULL;\n\nvs\n\n NODE1 \u003c-\u003e NODE2 \u003c-+\n   ^               |\n   |               |\n   +---------------+\n\nThe first scenario can be used, for example, a thread list with priority, user can roaming inside this list freely; the ring is used for nodes with the same priority.\n\nWhen user want to reference the fist case (soon when we need to invovle thread priority dynamic changing), we need another MACRO to tell that you are using a bi-dir list, but it is not in a ring.",
+      "parentUuid": "c303f8c7_1e25a30e",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "3601045cfe902dadf61e430c9c8e8c92dff6a54b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
