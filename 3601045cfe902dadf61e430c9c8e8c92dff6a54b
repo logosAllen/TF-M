@@ -142,6 +142,30 @@
       "revId": "3601045cfe902dadf61e430c9c8e8c92dff6a54b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e547256c_2bfcdc83",
+        "filename": "secure_fw/spm/include/ffm/lists.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-02-05T01:43:34Z",
+      "side": 1,
+      "message": "Using dummy avoids extra checking \u0027if (!head)\u0027 but needs extra bytes and extra reference:     while (head-\u003enext !\u003d NULL) instead of while(head !\u003d NULL)\n\nWell, is this discussion necessary? Looks off track.",
+      "parentUuid": "a2def3f3_0154188c",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "3601045cfe902dadf61e430c9c8e8c92dff6a54b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
