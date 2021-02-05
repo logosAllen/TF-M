@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ebf5694_fe9b2453",
+        "filename": "platform/ext/common/template/crypto_nv_seed.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-02-05T06:50:20Z",
+      "side": 1,
+      "message": "It may bring in a compiling issue if the seed ID and buffer are defined in a header file.\n\nAssumed that a platform defines its own ID and buffer in its own \"tfm_plat_crypto_nv_seed.h\". During compiling this file, how can build distinguish which tfm_plat_crypto_nv_seed.h should be included?\n\nPlease check other templates for reference, for example attes_hal.c and tfm_initial_attestation_key_material.c",
+      "range": {
+        "startLine": 10,
+        "startChar": 9,
+        "endLine": 10,
+        "endChar": 36
+      },
+      "revId": "02af71269b2d29f6f80bdf07a1e0fcefe050658b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
