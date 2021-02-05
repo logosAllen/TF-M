@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "faa7cd7c_dc8caae3",
+        "filename": "platform/ext/target/cypress/psoc64/Device/Source/iar/startup_psoc64_ns.s",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000078
+      },
+      "writtenOn": "2021-02-05T08:11:14Z",
+      "side": 1,
+      "message": "I think this comment should be with \"__vector_table\".",
+      "revId": "692be9fe692494576c7417839656c10d822f12be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9db1846c_d5310765",
+        "filename": "platform/ext/target/cypress/psoc64/Device/Source/iar/startup_psoc64_ns.s",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000078
+      },
+      "writtenOn": "2021-02-05T08:11:14Z",
+      "side": 1,
+      "message": "Pretty sure that this instruction should be\nSUBS R2, R2, #4\n\nPlease double verify.",
+      "revId": "692be9fe692494576c7417839656c10d822f12be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1ba6d52_33713d50",
+        "filename": "platform/ext/target/cypress/psoc64/Device/Source/iar/startup_psoc64_s.s",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000078
+      },
+      "writtenOn": "2021-02-05T08:11:14Z",
+      "side": 1,
+      "message": "Same: should sub #4.",
+      "revId": "692be9fe692494576c7417839656c10d822f12be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7bb133c_ada9d41f",
+        "filename": "platform/ext/target/cypress/psoc64/Device/Source/iar/startup_psoc64_s.s",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000078
+      },
+      "writtenOn": "2021-02-05T08:11:14Z",
+      "side": 1,
+      "message": "Please remove the trailing \"*/\", which seems to be the C style ending comment.",
+      "revId": "692be9fe692494576c7417839656c10d822f12be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    }
+  ]
+}
