@@ -166,6 +166,30 @@
       "revId": "3601045cfe902dadf61e430c9c8e8c92dff6a54b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e51fa3c8_a6aa756c",
+        "filename": "secure_fw/spm/include/ffm/lists.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-02-05T02:19:38Z",
+      "side": 1,
+      "message": "I mean RING is very confusing. Bidirectional list is treated as a ring by default. If there is a special case, probably it is more clear to describe it in the definition comment.\n\nThe extra dummy node won\u0027t cost too much memory. It can only contain two pointers. Besides, I guess SPM allocates few lists so it won\u0027t cost too much.",
+      "parentUuid": "e547256c_2bfcdc83",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "3601045cfe902dadf61e430c9c8e8c92dff6a54b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
