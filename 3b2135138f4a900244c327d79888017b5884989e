@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fa4ebd41_a7a891f3",
+        "filename": "platform/ext/common/template/crypto_nv_seed.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-02-05T02:52:05Z",
+      "side": 1,
+      "message": "It is defined in crypto_nv_seed_material.h, if it is not defined, then will give build error. will not cause security issue when running.\nSo, I think it is not necessary to check.\nSame for MBEDTLS_ENTROPY_BLOCK_SIZE.",
+      "parentUuid": "93830a86_708f9634",
+      "revId": "3b2135138f4a900244c327d79888017b5884989e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6bd1f0f3_3cfd3374",
         "filename": "platform/ext/target/mps2/an521/CMakeLists.txt",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2021-02-03T09:29:56Z",
       "side": 1,
       "message": "Is TFM_PSA_API condition check required here?",
+      "revId": "3b2135138f4a900244c327d79888017b5884989e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9b687b3_ea73fa85",
+        "filename": "platform/ext/target/mps2/an521/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-02-05T02:52:05Z",
+      "side": 1,
+      "message": "Good idea!",
+      "parentUuid": "6bd1f0f3_3cfd3374",
       "revId": "3b2135138f4a900244c327d79888017b5884989e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "5866241c_2de7bbbe",
+        "filename": "platform/include/tfm_plat_crypto_nv_seed.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-02-05T02:52:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "44cc16f6_b4ad2176",
+      "range": {
+        "startLine": 26,
+        "startChar": 18,
+        "endLine": 26,
+        "endChar": 19
+      },
+      "revId": "3b2135138f4a900244c327d79888017b5884989e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac516fa4_de4180e8",
         "filename": "platform/include/tfm_plat_crypto_nv_seed.h",
         "patchSetId": 3
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "a59eb335_b6f9d2d6",
+        "filename": "platform/include/tfm_plat_crypto_nv_seed.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-02-05T02:52:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ac516fa4_de4180e8",
+      "range": {
+        "startLine": 36,
+        "startChar": 18,
+        "endLine": 36,
+        "endChar": 19
+      },
+      "revId": "3b2135138f4a900244c327d79888017b5884989e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "211b80af_eb93c4c1",
         "filename": "platform/include/tfm_plat_crypto_nv_seed.h",
         "patchSetId": 3
@@ -102,6 +186,30 @@
       "revId": "3b2135138f4a900244c327d79888017b5884989e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b77e0cdb_203577a1",
+        "filename": "platform/include/tfm_plat_crypto_nv_seed.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-02-05T02:52:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "211b80af_eb93c4c1",
+      "range": {
+        "startLine": 43,
+        "startChar": 18,
+        "endLine": 43,
+        "endChar": 19
+      },
+      "revId": "3b2135138f4a900244c327d79888017b5884989e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
