@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "479576d7_39467e7f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-02-05T08:50:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a7aacb37_acf15927",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 68
+      },
+      "revId": "72b0d409966bac607b5404aa9c3fdcb8733680b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74fc533d_08f0501d",
         "filename": "platform/ext/target/mps2/fvp_sse300/config.cmake",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c7d8f429_605bd83a",
+        "filename": "platform/ext/target/mps2/fvp_sse300/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-02-05T08:50:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "74fc533d_08f0501d",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 95
+      },
+      "revId": "72b0d409966bac607b5404aa9c3fdcb8733680b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb3e1a4e_338f89e9",
         "filename": "secure_fw/spm/cmsis_func/arch.c",
         "patchSetId": 1
@@ -59,6 +107,24 @@
       "writtenOn": "2021-02-04T08:01:36Z",
       "side": 1,
       "message": "The original name seems reasonable to me. May I know why it is changed?",
+      "revId": "72b0d409966bac607b5404aa9c3fdcb8733680b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b9785e2_870cd2a2",
+        "filename": "secure_fw/spm/cmsis_func/arch.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-02-05T08:50:39Z",
+      "side": 1,
+      "message": "Since I add the software re-enter detection register setting in this function. I think the original name \u0027xxx_coprocessors\u0027 is not appropriate now.",
+      "parentUuid": "bb3e1a4e_338f89e9",
       "revId": "72b0d409966bac607b5404aa9c3fdcb8733680b7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
@@ -85,6 +151,30 @@
       "revId": "72b0d409966bac607b5404aa9c3fdcb8733680b7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5de8e71b_021f8e41",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-02-05T08:50:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0a6d7005_add89ce5",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 36
+      },
+      "revId": "72b0d409966bac607b5404aa9c3fdcb8733680b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": false
     }
   ]
 }
