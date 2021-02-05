@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2013-2018 ARM Limited. All rights reserved.
+ * Copyright (c) 2013-2021 ARM Limited. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -92,7 +92,7 @@ static ARM_FLASH_INFO ARM_FLASH0_DEV_DATA = {
     .sector_size  = FLASH0_PAGE_SIZE,
     .page_size    = FLASH0_PAGE_SIZE,
     .program_unit = FLASH0_PAGE_SIZE,
-    .erased_value = 0x00};
+    .erased_value = 0xFF};
 
 static struct arm_flash_dev_t ARM_FLASH0_DEV = {
 #if (__DOMAIN_NS == 1)
