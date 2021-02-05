@@ -16,6 +16,24 @@
       "revId": "27c62f1c447162a2953d057238c87cdc77f1ddaf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5299d85a_47bf75c2",
+        "filename": "platform/ext/target/nxp/common/CMSIS_Driver/Driver_Flash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-02-05T17:51:33Z",
+      "side": 1,
+      "message": "Ah that\u0027s a bit of a problem, because there are assumptions inside the filesystem that the erase value is 0xFF (hence the check I added). I\u0027ll see how easy it is to change the filesystem to support erase values other than 0xFF.",
+      "parentUuid": "14c8c970_44792841",
+      "revId": "27c62f1c447162a2953d057238c87cdc77f1ddaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
+      "unresolved": true
     }
   ]
 }
