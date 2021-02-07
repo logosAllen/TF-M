@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "502d8998_24eace3f",
+        "filename": "platform/ext/target/nuvoton/m2354/README.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-02-07T08:49:00Z",
+      "side": 1,
+      "message": "It is changed into TFM_TOOLCHAIN_FILE.",
+      "range": {
+        "startLine": 16,
+        "startChar": 14,
+        "endLine": 16,
+        "endChar": 34
+      },
+      "revId": "24e14cada92ff77da4851195f3dbf6fe0dac37b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c95cf2ba_4692b39c",
+        "filename": "platform/ext/target/nuvoton/m2354/README.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-02-07T08:49:00Z",
+      "side": 1,
+      "message": "remove the extra space at the end.",
+      "revId": "24e14cada92ff77da4851195f3dbf6fe0dac37b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2767f189_e7cd460c",
+        "filename": "platform/ext/target/nuvoton/m2354/README.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-02-07T08:49:00Z",
+      "side": 1,
+      "message": "2021",
+      "range": {
+        "startLine": 49,
+        "startChar": 15,
+        "endLine": 49,
+        "endChar": 19
+      },
+      "revId": "24e14cada92ff77da4851195f3dbf6fe0dac37b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "376ae145_93e594b7",
+        "filename": "platform/ext/target/nuvoton/m2354/tfm_hal_isolation.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-02-07T08:49:00Z",
+      "side": 1,
+      "message": "please update it since we add support \u0027TFM_SP_META_PTR_ENABLE\u0027, refer to m2351/tfm_hal_isolation.c",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 0
+      },
+      "revId": "24e14cada92ff77da4851195f3dbf6fe0dac37b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
