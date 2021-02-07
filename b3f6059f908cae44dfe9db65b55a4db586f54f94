@@ -1,6 +1,24 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ea1b631_37567006",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-02-07T03:16:16Z",
+      "side": 1,
+      "message": "Verified on PSoC 64 with Armclang 6.14",
+      "revId": "b3f6059f908cae44dfe9db65b55a4db586f54f94",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "e59e3d7c_36f95d71",
         "filename": "platform/ext/target/cypress/psoc64/Device/Source/armclang/psoc6_ns.sct",
@@ -14,10 +32,10 @@
       "side": 1,
       "message": "Target: remove the inclusion of region_defs.h",
       "revId": "b3f6059f908cae44dfe9db65b55a4db586f54f94",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "ef724e9c_ec94f22b",
         "filename": "platform/ext/target/cypress/psoc64/Device/Source/armclang/psoc6_ns.sct",
@@ -32,10 +50,10 @@
       "message": "I was wrong. The target is to remove the define of RAM_VECTOR_SUPPORT, which was removed already",
       "parentUuid": "e59e3d7c_36f95d71",
       "revId": "b3f6059f908cae44dfe9db65b55a4db586f54f94",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": false
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "ce71d442_409969c6",
         "filename": "platform/ext/target/cypress/psoc64/Device/Source/armclang/psoc6_ns.sct",
@@ -50,8 +68,7 @@
       "message": "Done",
       "parentUuid": "ef724e9c_ec94f22b",
       "revId": "b3f6059f908cae44dfe9db65b55a4db586f54f94",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": false
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
