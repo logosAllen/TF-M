@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ce5e6a3_3b43f325",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-02-07T05:21:16Z",
+      "side": 1,
+      "message": "As I mentioned I did a search and replace so year is not cared in this patch.\n\nHmmm, good question for tfm -- as the intention is going to make ffm logic common for other implemenations so \u0027tfm\u0027 is removed from prefix, also it can avoid invovling \u0027tfm_\u0027 into platform sources which makes the platform source tfm-specific.\n\nBut the problem is now the sources is tfm-specific already.\n\nMy choice is not mentioning \u0027tfm_\u0027 in the ffm common loigc, but in the adapter layer naming -- if we define a specific data structure under cmsis_psa folder, we need to mention tfm_ to indicate this is a tfm implemetatation for ffm.",
+      "parentUuid": "ce7f57f5_bfff5098",
+      "revId": "fbd2348ee32322d25b4b7c6a624a4fd4628eccb8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53d26c2f_c43e317b",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-02-07T04:50:41Z",
       "side": 1,
       "message": "Nitpick: This { seems to follow a different coding style from other structure definitions.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 1
+      },
+      "revId": "fbd2348ee32322d25b4b7c6a624a4fd4628eccb8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce789ff6_cbf4c40f",
+        "filename": "platform/ext/target/cypress/psoc64/target_cfg.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-02-07T05:21:16Z",
+      "side": 1,
+      "message": "you mean we got a _t here? I saw memory_region_limits is quite plain, without \u0027_t\u0027 suffix.",
+      "parentUuid": "53d26c2f_c43e317b",
       "range": {
         "startLine": 40,
         "startChar": 0,
