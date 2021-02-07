@@ -1,6 +1,24 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b8b1f1d_ca2ddaa2",
+        "filename": "platform/ext/target/cypress/psoc64/Device/Source/iar/startup_psoc64_ns.s",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000078
+      },
+      "writtenOn": "2021-02-07T07:13:42Z",
+      "side": 1,
+      "message": "Also, you should need not to include \"region_defs.h\" in assembly code after 7136 is merged\n(https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/7136)",
+      "revId": "692be9fe692494576c7417839656c10d822f12be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "faa7cd7c_dc8caae3",
         "filename": "platform/ext/target/cypress/psoc64/Device/Source/iar/startup_psoc64_ns.s",
@@ -14,10 +32,10 @@
       "side": 1,
       "message": "I think this comment should be with \"__vector_table\".",
       "revId": "692be9fe692494576c7417839656c10d822f12be",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "9db1846c_d5310765",
         "filename": "platform/ext/target/cypress/psoc64/Device/Source/iar/startup_psoc64_ns.s",
@@ -31,10 +49,27 @@
       "side": 1,
       "message": "Pretty sure that this instruction should be\nSUBS R2, R2, #4\n\nPlease double verify.",
       "revId": "692be9fe692494576c7417839656c10d822f12be",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c00f5e79_eec5695e",
+        "filename": "platform/ext/target/cypress/psoc64/Device/Source/iar/startup_psoc64_s.s",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000078
+      },
+      "writtenOn": "2021-02-07T07:13:42Z",
+      "side": 1,
+      "message": "Same reason as described in NS assembly code",
+      "revId": "692be9fe692494576c7417839656c10d822f12be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "d1ba6d52_33713d50",
         "filename": "platform/ext/target/cypress/psoc64/Device/Source/iar/startup_psoc64_s.s",
@@ -48,10 +83,10 @@
       "side": 1,
       "message": "Same: should sub #4.",
       "revId": "692be9fe692494576c7417839656c10d822f12be",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "c7bb133c_ada9d41f",
         "filename": "platform/ext/target/cypress/psoc64/Device/Source/iar/startup_psoc64_s.s",
@@ -65,8 +100,7 @@
       "side": 1,
       "message": "Please remove the trailing \"*/\", which seems to be the C style ending comment.",
       "revId": "692be9fe692494576c7417839656c10d822f12be",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
