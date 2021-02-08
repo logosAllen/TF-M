@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1f3848b_60b76ba9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-02-08T08:15:48Z",
+      "side": 1,
+      "message": "\u003e Patch Set 4:\n\u003e \n\u003e \u003e Patch Set 4:\n\u003e \u003e \n\u003e \u003e (2 comments)\n\u003e \u003e \n\u003e \u003e We don\u0027t need it in that case. It\u0027s just easier to maintain nordic_nrf_s.ld when it\u0027s as close as possible to tfm_common_s.ld.\n\u003e \n\u003e Hi, did your asnwers here resolve Daivd\u0027s comment? I saw two \u0027ACK\u0027 in the comment - I am assuming ACK means \u0027would update\u0027, if it is not please tell me.\n\nSorry, I meant I would rather keep the patch as is, so when I diff nordic_nrf_s.ld against tfm_common_s.ld there\u0027s no noise from these differences.",
+      "revId": "505a38085ea622d5ead4c57278dd9da419f3e084",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
