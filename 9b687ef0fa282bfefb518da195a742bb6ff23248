@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "9954983a_57d4863f",
         "filename": "interface/include/firmware_update.h",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "Does this refer to the \"specific image ID\" in the comment below?",
       "revId": "9b687ef0fa282bfefb518da195a742bb6ff23248",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "d05d1774_fe803866",
         "filename": "interface/include/firmware_update.h",
@@ -32,10 +33,10 @@
       "message": "Yes, exactly.",
       "parentUuid": "9954983a_57d4863f",
       "revId": "9b687ef0fa282bfefb518da195a742bb6ff23248",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "e16a0189_da79b001",
         "filename": "interface/include/firmware_update.h",
@@ -50,10 +51,28 @@
       "message": "Ok, you should align the name of the #define with the comment then IMO.",
       "parentUuid": "d05d1774_fe803866",
       "revId": "9b687ef0fa282bfefb518da195a742bb6ff23248",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f4f3025_c8dafb09",
+        "filename": "interface/include/firmware_update.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-02-08T09:02:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e16a0189_da79b001",
+      "revId": "9b687ef0fa282bfefb518da195a742bb6ff23248",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "2961060a_d51027e9",
         "filename": "interface/include/firmware_update.h",
@@ -67,10 +86,10 @@
       "side": 1,
       "message": "I believe UUID refers to 128 bit numbers that conform to https://tools.ietf.org/html/rfc4122.\n\nSo \"image_id\" is probably better.",
       "revId": "9b687ef0fa282bfefb518da195a742bb6ff23248",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "d8eddb66_0b8c55a1",
         "filename": "interface/include/firmware_update.h",
@@ -85,10 +104,10 @@
       "message": "Thanks for your comment here.\nOption 1: define the image ID as a uint32 and rename \u0027uuid\u0027 to \u0027image_id\u0027.\nOption 2: define the image ID as a UUID(128 bytes) following https://tools.ietf.org/html/rfc4122?\nI prefer the option 1 as I think the functionality of the image ID is to provide the image\u0027s information on vendor/type which should be very limited for a embeded device.\nHow do you think about that?",
       "parentUuid": "2961060a_d51027e9",
       "revId": "9b687ef0fa282bfefb518da195a742bb6ff23248",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "5bf78196_e516645a",
         "filename": "interface/include/firmware_update.h",
@@ -103,10 +122,10 @@
       "message": "I agree.",
       "parentUuid": "d8eddb66_0b8c55a1",
       "revId": "9b687ef0fa282bfefb518da195a742bb6ff23248",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": false
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "291e0985_1927bbf2",
         "filename": "interface/include/firmware_update.h",
@@ -120,10 +139,10 @@
       "side": 1,
       "message": "I suggest calling this \"image_id\" (also elsewhere), since the type is just a part of it.",
       "revId": "9b687ef0fa282bfefb518da195a742bb6ff23248",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "c5f8d209_cbb5e85a",
         "filename": "interface/include/firmware_update.h",
@@ -138,10 +157,10 @@
       "message": "Make sense.",
       "parentUuid": "291e0985_1927bbf2",
       "revId": "9b687ef0fa282bfefb518da195a742bb6ff23248",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "681c011e_b6b1dc20",
         "filename": "interface/include/firmware_update.h",
@@ -156,10 +175,10 @@
       "message": "Ack",
       "parentUuid": "c5f8d209_cbb5e85a",
       "revId": "9b687ef0fa282bfefb518da195a742bb6ff23248",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": false
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "33701036_543d3615",
         "filename": "interface/include/firmware_update.h",
@@ -173,10 +192,10 @@
       "side": 1,
       "message": "I suggest adding a comment telling where to find the possible states.",
       "revId": "9b687ef0fa282bfefb518da195a742bb6ff23248",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "09a74215_419ee11b",
         "filename": "interface/include/firmware_update.h",
@@ -191,10 +210,10 @@
       "message": "Make sense. I will add it.",
       "parentUuid": "33701036_543d3615",
       "revId": "9b687ef0fa282bfefb518da195a742bb6ff23248",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "fe714efb_b2a00c2b",
         "filename": "interface/include/firmware_update.h",
@@ -209,10 +228,10 @@
       "message": "Ack",
       "parentUuid": "09a74215_419ee11b",
       "revId": "9b687ef0fa282bfefb518da195a742bb6ff23248",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": false
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "364d565a_065a7876",
         "filename": "interface/include/firmware_update.h",
@@ -226,10 +245,10 @@
       "side": 1,
       "message": "Does this mean the offset of this block, or the offset of the image as a whole?",
       "revId": "9b687ef0fa282bfefb518da195a742bb6ff23248",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "70bd6f65_57aecad6",
         "filename": "interface/include/firmware_update.h",
@@ -244,10 +263,10 @@
       "message": "It means the offset of this block in the whole image. The offset of the first block is \u00270\u0027.",
       "parentUuid": "364d565a_065a7876",
       "revId": "9b687ef0fa282bfefb518da195a742bb6ff23248",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "0052ac4a_9b9aee19",
         "filename": "interface/include/firmware_update.h",
@@ -262,10 +281,28 @@
       "message": "Thanks, I suggest clarifying the text and/or renaming image_offset to block_offset.",
       "parentUuid": "70bd6f65_57aecad6",
       "revId": "9b687ef0fa282bfefb518da195a742bb6ff23248",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ccdf4a4_ae6e8294",
+        "filename": "interface/include/firmware_update.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-02-08T09:02:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0052ac4a_9b9aee19",
+      "revId": "9b687ef0fa282bfefb518da195a742bb6ff23248",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "7e38c173_a064e537",
         "filename": "interface/include/firmware_update.h",
@@ -279,10 +316,28 @@
       "side": 1,
       "message": "should be param[out] IIUC.",
       "revId": "9b687ef0fa282bfefb518da195a742bb6ff23248",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e05134_a3e30377",
+        "filename": "interface/include/firmware_update.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-02-08T09:02:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7e38c173_a064e537",
+      "revId": "9b687ef0fa282bfefb518da195a742bb6ff23248",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "fb2d1e0b_39d1079b",
         "filename": "interface/include/firmware_update.h",
@@ -296,10 +351,28 @@
       "side": 1,
       "message": "should be param[out] IIUC.",
       "revId": "9b687ef0fa282bfefb518da195a742bb6ff23248",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddd67de9_5b6c4485",
+        "filename": "interface/include/firmware_update.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-02-08T09:02:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fb2d1e0b_39d1079b",
+      "revId": "9b687ef0fa282bfefb518da195a742bb6ff23248",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "c95ced43_0e31c9a2",
         "filename": "interface/include/firmware_update.h",
@@ -313,8 +386,25 @@
       "side": 1,
       "message": "Which return code is given if the authenticity/integrity checks fail?",
       "revId": "9b687ef0fa282bfefb518da195a742bb6ff23248",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "992faac3_7b5c9c92",
+        "filename": "interface/include/firmware_update.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-02-08T09:02:20Z",
+      "side": 1,
+      "message": "Added the corresponding error code is PSA_ERROR_INVALID_SIGNATURE.",
+      "parentUuid": "c95ced43_0e31c9a2",
+      "revId": "9b687ef0fa282bfefb518da195a742bb6ff23248",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
