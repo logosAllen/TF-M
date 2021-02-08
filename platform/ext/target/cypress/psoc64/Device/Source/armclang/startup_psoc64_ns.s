@@ -1,6 +1,6 @@
 ;/*
 ; * Copyright (c) 2009-2020 ARM Limited. All rights reserved.
-; * Copyright (c) 2019-2020, Cypress Semiconductor Corporation. All rights reserved.
+; * Copyright (c) 2019-2021, Cypress Semiconductor Corporation. All rights reserved.
 ; *
 ; * SPDX-License-Identifier: Apache-2.0
 ; *
@@ -29,8 +29,6 @@
 ; The CPU VTOR register
 CY_CPU_VTOR_ADDR EQU    0xE000ED08
 
-; Vector Table Mapped to Address 0 at Reset
-
                 AREA    RESET, DATA, READONLY
                 EXPORT  __Vectors
                 EXPORT  __Vectors_End
@@ -39,6 +37,7 @@ CY_CPU_VTOR_ADDR EQU    0xE000ED08
                 IMPORT  Cy_SysIpcPipeIsrCm4
                 IMPORT  Cy_Flash_ResumeIrqHandler
 
+; Vector Table Mapped to Address 0 at Reset
 __Vectors       DCD     |Image$$ARM_LIB_STACK$$ZI$$Limit|     ; Top of Stack
                 DCD     Reset_Handler             ; Reset Handler
                 DCD     NMI_Handler               ; NMI Handler
@@ -255,7 +254,7 @@ Vectors_Copy
                 STR R3, [R0]
                 ADDS R0, R0, #4
                 ADDS R1, R1, #4
-                SUBS R2, R2, #1
+                SUBS R2, R2, #4
                 CMP R2, #0
                 BNE Vectors_Copy
                 LDR     R0, =__ramVectors
