@@ -22,6 +22,29 @@
       },
       "revId": "97cb0c4dc24f9faab325c4f01596653f49a1d48e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "261b27cd_9edd31f6",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-02-08T09:56:35Z",
+      "side": 1,
+      "message": "As we are using static assignment for these members, they can\u0027t be empty so these checking can be removed.",
+      "range": {
+        "startLine": 657,
+        "startChar": 27,
+        "endLine": 657,
+        "endChar": 36
+      },
+      "revId": "97cb0c4dc24f9faab325c4f01596653f49a1d48e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
