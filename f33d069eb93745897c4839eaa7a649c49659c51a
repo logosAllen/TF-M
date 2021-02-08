@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afca2bdd_f88bf66c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-02-08T10:03:29Z",
+      "side": 1,
+      "message": "Hi Kevin, I\u0027ve updated this patch to remove the assumptions that erase_val\u003d0xFF in ITS, and deleted the check for the same. This should fix the issue on the NXP platform, though the patch needs some more verification before merging since it is a reasonably significant change to ITS.",
+      "revId": "f33d069eb93745897c4839eaa7a649c49659c51a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
