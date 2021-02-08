@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "c8f60654_b2e90777",
         "filename": "docs/design_documents/tfm_fwu_service.rst",
@@ -14,10 +15,28 @@
       "side": 1,
       "message": "nit: can it be possible to add this information in tabular format?",
       "revId": "ad61c011b7119bfd71566a1da794c2eab3285beb",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12fcfd57_1beb2ea6",
+        "filename": "docs/design_documents/tfm_fwu_service.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-02-08T09:02:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c8f60654_b2e90777",
+      "revId": "ad61c011b7119bfd71566a1da794c2eab3285beb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "9ae36489_719c9f2e",
         "filename": "docs/design_documents/tfm_fwu_service.rst",
@@ -37,10 +56,34 @@
         "endChar": 70
       },
       "revId": "ad61c011b7119bfd71566a1da794c2eab3285beb",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73cc854a_82ec201b",
+        "filename": "docs/design_documents/tfm_fwu_service.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-02-08T09:02:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9ae36489_719c9f2e",
+      "range": {
+        "startLine": 47,
+        "startChar": 45,
+        "endLine": 47,
+        "endChar": 70
+      },
+      "revId": "ad61c011b7119bfd71566a1da794c2eab3285beb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "98fd82df_a05b3877",
         "filename": "docs/design_documents/tfm_fwu_service.rst",
@@ -54,10 +97,28 @@
       "side": 1,
       "message": "It will be good if you add expected return values for all below function and their meanings.",
       "revId": "ad61c011b7119bfd71566a1da794c2eab3285beb",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b0cf60e_fb33c9d4",
+        "filename": "docs/design_documents/tfm_fwu_service.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-02-08T09:02:45Z",
+      "side": 1,
+      "message": "Make sense.",
+      "parentUuid": "98fd82df_a05b3877",
+      "revId": "ad61c011b7119bfd71566a1da794c2eab3285beb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "54cb8b57_8106b858",
         "filename": "docs/design_documents/tfm_fwu_service.rst",
@@ -71,10 +132,10 @@
       "side": 1,
       "message": "If a silicon manufacturer wants to implement the APIs in the non-secure world, then what is the best approach? One possible idea is to implement the functions fully within the veneer library. The advantage is that you do not need to link a different object file, it could be the same build method regardless of the world where the implementation runs.",
       "revId": "ad61c011b7119bfd71566a1da794c2eab3285beb",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "94a4e115_d3e245cb",
         "filename": "docs/design_documents/tfm_fwu_service.rst",
@@ -89,8 +150,7 @@
       "message": "Veneer library contains all the symbols which begins with \u0027SG\u0027 instruction and it is used for the nonsecure to call the secure functions. If the Firmware Update APIs are implemented in the nonsecure side, the nonsecure side does not need to call secure world functions via the veneer functions so the veneer library is no longer needed.\n\nThe implementation in the library in this patch set can to refered to when implementing the APIs in the nonsecure world. For example, the nonsecure implementation can directly map the functions in tfm_fwu_req_mngr.c/h to the Firmware Update APIs and port their specific bootloader to the bootloader abstraction layer defined in tfm_bootloader_fwu_abstraction.h.",
       "parentUuid": "54cb8b57_8106b858",
       "revId": "ad61c011b7119bfd71566a1da794c2eab3285beb",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
