@@ -170,6 +170,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f040f1f_71967456",
+        "filename": "platform/ext/target/cypress/psoc64/target_cfg.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-02-08T02:58:36Z",
+      "side": 1,
+      "message": "Well, i\u0027d supposed wont update them in this patch as I just did search and replace.",
+      "parentUuid": "63aac54a_4c64f04a",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "fbd2348ee32322d25b4b7c6a624a4fd4628eccb8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "53d26c2f_c43e317b",
         "filename": "platform/ext/target/cypress/psoc64/target_cfg.h",
         "patchSetId": 3
