@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25394dca_1db52454",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-02-08T09:27:17Z",
+      "side": 1,
+      "message": "This block shall be moved after line 659. It requires checks of those two fields.",
+      "range": {
+        "startLine": 652,
+        "startChar": 8,
+        "endLine": 653,
+        "endChar": 76
+      },
+      "revId": "97cb0c4dc24f9faab325c4f01596653f49a1d48e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
