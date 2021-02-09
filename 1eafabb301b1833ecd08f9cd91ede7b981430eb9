@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87c304d5_3b969a8e",
+        "filename": "interface/include/firmware_update.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-02-09T06:00:15Z",
+      "side": 1,
+      "message": "Will fix it in next patch set.",
+      "parentUuid": "c2299674_6dcbf4fa",
+      "range": {
+        "startLine": 84,
+        "startChar": 58,
+        "endLine": 84,
+        "endChar": 63
+      },
+      "revId": "1eafabb301b1833ecd08f9cd91ede7b981430eb9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5550978c_cd6c9613",
         "filename": "interface/include/firmware_update.h",
         "patchSetId": 2
@@ -60,6 +84,30 @@
       "writtenOn": "2021-02-09T05:06:41Z",
       "side": 1,
       "message": "I can not find the incoming source for \u0027image_id\u0027, which makes the API set looks orphan. What I mean is, we should get the image_id somewhere:\n\nimage_id \u003d retrieve_image_id();\n\ntfm_fwu_query(image_id, \u0026info);\ntfm_fwu_write(...);\ntfm_fwu_install(...);\ntfm_fwu_request_reboot(...);\n...\ntfm_fwu_accept();\n\nMaybe a function is not required, some comments are still good enough for example: image_id comes from server via protocol.",
+      "range": {
+        "startLine": 149,
+        "startChar": 13,
+        "endLine": 149,
+        "endChar": 28
+      },
+      "revId": "1eafabb301b1833ecd08f9cd91ede7b981430eb9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f07ca5d2_ad2b5fec",
+        "filename": "interface/include/firmware_update.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-02-09T06:00:15Z",
+      "side": 1,
+      "message": "Hi Ken,\n\nThanks for your review!\n\nThe image ID structure is defined at https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/7881/2/interface/include/firmware_update.h#55\nThe macro FWU_CALCULATE_IMAGE_ID is defined to calculate the image ID based on slot, image type and specific image ID(which is missed in this patch. I will add it later).The service user should calculate the image ID by calling this macro. So in this patch set, the slot, image type and the specific image ID are all from the user(nonsecure side).\n\n\nAdding a function to get the image ID from the secure side can also be considered as an option. The key point is that the input arguments of the function, for example retrieve_image_id as you commented, should specify which image is being retrieved. One possible solution is the component ID and the slot ID. The component ID indicates which part of the whole images, like the secure image or the nonsecure image. The slot ID indicates which slot(the active one or the staging one).\n\nretrieve_image_id(component, slot)\n\nSo this service should retrieve the image ID from the image itself.\n\nHow do you think about it?",
+      "parentUuid": "5550978c_cd6c9613",
       "range": {
         "startLine": 149,
         "startChar": 13,
