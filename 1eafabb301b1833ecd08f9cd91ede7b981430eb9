@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "acf7b694_c96db31f",
+        "filename": "bl2/src/shared_data.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-02-09T06:03:02Z",
+      "side": 1,
+      "message": "This file is part of the boot loader in TF-M. I will fix the it as\n/*\n * TODO:\n */\nin next patch set.",
+      "parentUuid": "e8272df3_df46d4b7",
+      "range": {
+        "startLine": 116,
+        "startChar": 6,
+        "endLine": 116,
+        "endChar": 10
+      },
+      "revId": "1eafabb301b1833ecd08f9cd91ede7b981430eb9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c2299674_6dcbf4fa",
         "filename": "interface/include/firmware_update.h",
         "patchSetId": 2
