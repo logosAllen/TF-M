@@ -90,6 +90,17 @@ __STATIC_INLINE bool is_stack_alloc_fp_space(uint32_t lr)
 }
 #endif
 
+#define __get_PSPLIM()            (0U)
+
+__STATIC_FORCEINLINE void __set_PSPLIM(uint32_t ProcStackPtrLimit)
+{
+    /*
+     * Defined as an empty function now.
+     * The PSP limit value can be used in more strict memory check.
+     */
+    (void)ProcStackPtrLimit;
+}
+
 /**
  * \brief Set PSP limit value.
  *
@@ -97,11 +108,7 @@ __STATIC_INLINE bool is_stack_alloc_fp_space(uint32_t lr)
  */
 __STATIC_INLINE void tfm_arch_set_psplim(uint32_t psplim)
 {
-    /*
-     * Defined as an empty function now.
-     * The PSP limit value can be used in more strict memory check.
-     */
-    (void)psplim;
+    __set_PSPLIM(psplim);
 }
 
 /**

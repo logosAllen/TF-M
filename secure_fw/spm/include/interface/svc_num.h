@@ -43,5 +43,7 @@
 #endif
 #define TFM_SVC_NUMBER_DIVIDER          (0x7F)
 /********************* SVC for interrupt handling *****************************/
+#define TFM_SVC_FLIH_ENTER              (0x80)
+#define TFM_SVC_FLIH_RETURN             (0x81)
 
 #endif /* __SVC_NUM_H__ */

@@ -135,8 +135,45 @@ __attribute__((naked)) void SVC_Handler(void)
     "SUBS    r1, #2                         \n" /* SVC instruction address */
     "LDRB    r1, [r1]                       \n" /* SVC number */
     "POP     {r2, r3}                       \n"
+#if TFM_LVL != 1
+    "is_flih_enter:                         \n"
+    "MOVS    r3, %0                         \n"
+    "CMP     r1, r3                         \n"
+    "BNE     is_flih_return                 \n"
+    "PUSH    {r4-r7}                        \n"
+    "MOV     r4, r8                         \n"
+    "MOV     r5, r9                         \n"
+    "MOV     r6, r10                        \n"
+    "MOV     r7, r11                        \n"
+    "PUSH    {r4-r7}                        \n"
+    "PUSH    {r2, r3}                       \n" /* save LR for FLIH_RETURN */
+    "MOVS    r4, #0                         \n" /* clear r4-r11 */
+    "MOVS    r5, #0                         \n"
+    "MOVS    r6, #0                         \n"
+    "MOVS    r7, #0                         \n"
+    "MOV     r8, r4                         \n"
+    "MOV     r9, r4                         \n"
+    "MOV     r10, r4                        \n"
+    "MOV     r11, r4                        \n"
+    "B       handler                        \n"
+    "is_flih_return:                        \n"
+    "MOVS    r3, %1                         \n"
+    "CMP     r1, r3                         \n"
+    "BNE     handler                        \n"
+    "POP     {r2, r3}                       \n" /* R2 is FLIH_ENTER saved LR */
+    /* TO-DO: how to check if there are valid context stored on stack?? */
+    "POP     {r4-r7}                        \n"
+    "MOV     r8, r4                         \n"
+    "MOV     r9, r5                         \n"
+    "MOV     r10, r6                        \n"
+    "MOV     r11, r7                        \n"
+    "POP     {r4-r7}                        \n"
+    "handler:                               \n"
+#endif
     "BL      tfm_core_svc_handler           \n"
     "BX      r0                             \n"
+    : : "I" (TFM_SVC_FLIH_ENTER),
+        "I" (TFM_SVC_FLIH_RETURN)
     );
 }
 

@@ -151,6 +151,10 @@ uint32_t *tfm_core_get_svc_args(uint32_t *msp, uint32_t *psp,
 uint32_t tfm_core_svc_handler(uint32_t *svc_args, uint8_t svc_number,
                               uint32_t exc_return)
 {
+    psa_flih_result_t flih_result = PSA_FLIH_NO_SIGNAL;
+    psa_signal_t signal = 0;
+    uint32_t pid = 0;
+
     if (((!(exc_return & EXC_RETURN_MODE)) /* Handler Mode (ISR) */
                                       && (svc_number <= TFM_SVC_NUMBER_DIVIDER))
         || ((exc_return & EXC_RETURN_MODE) /* Thread Mode */
@@ -165,6 +169,23 @@ uint32_t tfm_core_svc_handler(uint32_t *svc_args, uint8_t svc_number,
         break;
     case TFM_SVC_GET_BOOT_DATA:
         tfm_core_get_boot_data_handler(svc_args);
+        break;
+    case TFM_SVC_FLIH_ENTER:
+        exc_return = EXC_RETURN_THREAD_S_PSP; /* TO-DO: move to assembly */
+        break;
+    case TFM_SVC_FLIH_RETURN:
+        flih_result = svc_args[0];
+        if (flih_result == PSA_FLIH_SIGNAL) {
+            signal = svc_args[1];
+            pid = svc_args[2];
+            notify_with_signal(pid, signal);
+        } else if (flih_result != PSA_FLIH_NO_SIGNAL) {
+            /*
+             * Nothing needed to do for PSA_FLIH_NO_SIGNAL
+             * But if the flih_result is invalid, should panic.
+             */
+            tfm_core_panic();
+        }
         break;
     default:
         svc_args[0] = SVC_Handler_IPC(svc_number, svc_args, exc_return);

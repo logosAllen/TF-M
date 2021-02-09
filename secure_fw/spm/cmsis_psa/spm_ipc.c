@@ -47,6 +47,9 @@ TFM_POOL_DECLARE(conn_handle_pool, sizeof(struct tfm_conn_handle_t),
 void tfm_set_irq_signal(uint32_t partition_id, psa_signal_t signal,
                         uint32_t irq_line);
 
+void tfm_flih_handler(uint32_t partition_id, psa_signal_t signal,
+                      uint32_t irq_line, psa_flih_func flih_func);
+
 #include "tfm_secure_irq_handlers_ipc.inc"
 
 /* Partition static data region */
@@ -997,6 +1000,102 @@ void tfm_set_irq_signal(uint32_t partition_id, psa_signal_t signal,
 {
     tfm_spm_hal_disable_irq(irq_line);
     notify_with_signal(partition_id, signal);
+}
+
+#if TFM_LVL != 1
+__attribute__((naked))
+static void tfm_flih_enter(void) {
+    __ASM volatile("SVC %0           \n"
+                   "BX LR            \n"
+                   : : "I" (TFM_SVC_FLIH_ENTER));
+}
+
+extern void tfm_flih_wrapper(psa_flih_func flih_func, psa_signal_t signal,
+                             uint32_t pid);
+#endif
+
+void tfm_flih_handler(uint32_t partition_id, psa_signal_t signal,
+                      uint32_t irq_line, psa_flih_func flih_func) {
+#if TFM_LVL == 1
+    (void)irq_line;
+
+    psa_flih_result_t flih_result = flih_func();
+    if (flih_result == PSA_FLIH_SIGNAL) {
+        notify_with_signal(partition_id, signal);
+    }
+#else
+    struct tfm_core_thread_t *thread;
+    struct partition_t *partition;
+    struct tfm_state_context_t *p_stat_ctx;
+    uint32_t saved_psp, saved_psplim;
+    uintptr_t saved_flih_ctx;
+    psa_flih_result_t flih_result;
+#if 0
+    if (tfm_is_partition_privileged(partition_id)) {
+        flih_result = flih_func();
+        if (flih_result == PSA_FLIH_SIGNAL) {
+            notify_with_signal(partition_id, signal);
+        }
+
+        return;
+    }
+#endif
+    partition = tfm_spm_get_partition_by_id(partition_id);
+    thread = &partition->sp_thread;
+    saved_psp = __get_PSP();
+    saved_psplim = __get_PSPLIM();
+
+    __disable_irq();
+    /* Critical section for flih_ctx */
+    if (saved_psp < thread->stk_top && saved_psp > thread->stk_btm) {
+        /* The stack to be used for FLIH is currently being used */
+        p_stat_ctx = (struct tfm_state_context_t *)
+                   (saved_psp < thread->flih_ctx? saved_psp : thread->flih_ctx);
+    } else {
+        p_stat_ctx = (struct tfm_state_context_t *)(thread->flih_ctx);
+    }
+    p_stat_ctx --; /* TO-DO: check if exceeds limit */
+    saved_flih_ctx = thread->flih_ctx; /* A FLIH could be interrupted */
+    thread->flih_ctx = p_stat_ctx;
+    __enable_irq();
+
+    spm_memset(p_stat_ctx, 0, sizeof(struct tfm_state_context_t));
+
+    /* tfm_arch_init_state_ctx - start */
+    p_stat_ctx->r0 = (uint32_t)flih_func;
+    p_stat_ctx->r1 = (uint32_t)signal;
+    p_stat_ctx->r2 = (uint32_t)partition_id;
+    p_stat_ctx->ra = (uint32_t)tfm_flih_wrapper;
+    /*
+     * Prevent thread exits:
+     * Only T32 is supported, so bit[0] must be 1. Clear the bit[0] of LR to
+     * trigger a fault.
+     */
+    p_stat_ctx->lr = ((uint32_t)tfm_flih_wrapper) & (~1UL);
+    p_stat_ctx->xpsr = XPSR_T32;
+    /* tfm_arch_init_state_ctx - end */
+
+    __set_PSP(p_stat_ctx);
+    __set_PSPLIM(thread->stk_btm);
+
+    tfm_update_isolation_boundary(partition);
+
+    tfm_flih_enter(); /* TO-DO: return result here */
+
+    /* De-privileged FLIH has been called, restore context */
+    __set_PSP(saved_psp);
+    __set_PSPLIM(saved_psplim);
+
+    partition = TFM_GET_CONTAINER_PTR(tfm_core_thrd_get_curr(),
+                                      struct partition_t,
+                                      sp_thread);
+    tfm_update_isolation_boundary(partition);
+
+    /* TO-DO eoi?? */
+    __disable_irq();
+    thread->flih_ctx = saved_flih_ctx;
+    __enable_irq();
+#endif
 }
 
 int32_t get_irq_line_for_signal(int32_t partition_id, psa_signal_t signal)

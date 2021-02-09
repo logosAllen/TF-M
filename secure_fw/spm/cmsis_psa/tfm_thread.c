@@ -73,6 +73,7 @@ void tfm_core_thrd_init(struct tfm_core_thread_t *pth,
     pth->param = param;
     pth->stk_btm = stk_btm;
     pth->stk_top = stk_top;
+    pth->flih_ctx = stk_top;
 }
 
 void tfm_core_thrd_set_retval(struct tfm_core_thread_t *pth, uint32_t retval)
@@ -167,6 +168,8 @@ void tfm_core_thrd_switch_context(struct tfm_arch_ctx_t *p_actx,
      */
     spm_memcpy(&prev->arch_ctx, p_actx, sizeof(*p_actx));
     spm_memcpy(p_actx, &next->arch_ctx, sizeof(next->arch_ctx));
+
+    prev->flih_ctx = prev->arch_ctx.sp;
 
     /* Update current thread indicator */
     CURR_THRD = next;

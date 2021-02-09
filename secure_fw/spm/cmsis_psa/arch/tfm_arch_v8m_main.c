@@ -108,13 +108,42 @@ __attribute__((naked)) void SVC_Handler(void)
     "MRS     r0, MSP                        \n"
     "MRS     r1, PSP                        \n"
     "MOV     r2, lr                         \n"
-    "PUSH    {r2, r3}                       \n"
+    "PUSH    {r2, r3}                       \n" /* dummy R3 for 8B alignment */
     "BL      tfm_core_get_svc_args          \n"
     "LDR     r1, [r0, #24]                  \n" /* ReturnAddress */
     "LDRB    r1, [r1, #-2]                  \n" /* SVC number */
     "POP     {r2, r3}                       \n"
+#if TFM_LVL != 1
+    "is_flih_enter:                         \n"
+    "MOV     r3, %0                         \n"
+    "CMP     r1, r3                         \n"
+    "IT      ne                             \n"
+    "BNE     is_flih_return                 \n"
+    "PUSH    {r4-r11}                       \n"
+    "PUSH    {r2, r3}                       \n" /* save LR for FLIH_RETURN */
+    "MOV     r4, #0                         \n" /* clear r4-r11 */
+    "MOV     r5, #0                         \n"
+    "MOV     r6, #0                         \n"
+    "MOV     r7, #0                         \n"
+    "MOV     r8, #0                         \n"
+    "MOV     r9, #0                         \n"
+    "MOV     r10, #0                        \n"
+    "MOV     r11, #0                        \n"
+    "B       handler                        \n"
+    "is_flih_return:                        \n"
+    "MOV     r3, %1                         \n"
+    "CMP     r1, r3                         \n"
+    "IT      ne                             \n"
+    "BNE     handler                        \n"
+    "POP     {r2, r3}                       \n" /* R2 is FLIH_ENTER saved LR */
+    /* TO-DO: how to check if there are valid context stored on stack?? */
+    "POP     {r4-r11}                       \n"
+    "handler:                               \n"
+#endif
     "BL      tfm_core_svc_handler           \n"
     "BX      r0                             \n"
+    : : "I" (TFM_SVC_FLIH_ENTER),
+        "I" (TFM_SVC_FLIH_RETURN)
     );
 }
 
