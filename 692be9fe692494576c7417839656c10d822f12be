@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f1f75c8_50c4d425",
+        "filename": "platform/ext/target/cypress/psoc64/Device/Source/iar/startup_psoc64_ns.s",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000078
+      },
+      "writtenOn": "2021-02-09T21:24:21Z",
+      "side": 1,
+      "message": "IAR part in 7136 has been removed, this one (8002) is the key role for IAR.\nAlso, 7137 has been merged.",
+      "parentUuid": "efdade03_7c7b56d6",
+      "revId": "692be9fe692494576c7417839656c10d822f12be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "faa7cd7c_dc8caae3",
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "I agree, I just copied the code from ARMCLANG, and it seems wrong there too.\nI will sort this out.",
       "parentUuid": "9db1846c_d5310765",
+      "revId": "692be9fe692494576c7417839656c10d822f12be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6488b56e_aa8dff66",
+        "filename": "platform/ext/target/cypress/psoc64/Device/Source/iar/startup_psoc64_ns.s",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1000078
+      },
+      "writtenOn": "2021-02-09T21:24:21Z",
+      "side": 1,
+      "message": "I had verified that the fix of ARMCLANG works.\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/8306",
+      "parentUuid": "def9316e_45eb049b",
       "revId": "692be9fe692494576c7417839656c10d822f12be",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
