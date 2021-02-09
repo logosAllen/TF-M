@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8272df3_df46d4b7",
+        "filename": "bl2/src/shared_data.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-02-09T05:06:41Z",
+      "side": 1,
+      "message": "Not sure if it is required by RTOS style, but here the // is a C++ style comment.",
+      "range": {
+        "startLine": 116,
+        "startChar": 6,
+        "endLine": 116,
+        "endChar": 10
+      },
+      "revId": "1eafabb301b1833ecd08f9cd91ede7b981430eb9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2299674_6dcbf4fa",
+        "filename": "interface/include/firmware_update.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-02-09T05:06:41Z",
+      "side": 1,
+      "message": "type only?",
+      "range": {
+        "startLine": 84,
+        "startChar": 58,
+        "endLine": 84,
+        "endChar": 63
+      },
+      "revId": "1eafabb301b1833ecd08f9cd91ede7b981430eb9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5550978c_cd6c9613",
+        "filename": "interface/include/firmware_update.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-02-09T05:06:41Z",
+      "side": 1,
+      "message": "I can not find the incoming source for \u0027image_id\u0027, which makes the API set looks orphan. What I mean is, we should get the image_id somewhere:\n\nimage_id \u003d retrieve_image_id();\n\ntfm_fwu_query(image_id, \u0026info);\ntfm_fwu_write(...);\ntfm_fwu_install(...);\ntfm_fwu_request_reboot(...);\n...\ntfm_fwu_accept();\n\nMaybe a function is not required, some comments are still good enough for example: image_id comes from server via protocol.",
+      "range": {
+        "startLine": 149,
+        "startChar": 13,
+        "endLine": 149,
+        "endChar": 28
+      },
+      "revId": "1eafabb301b1833ecd08f9cd91ede7b981430eb9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
