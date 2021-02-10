@@ -46,6 +46,47 @@
       },
       "revId": "c30f2761a26ac01ea9833f6abbd617eb19d3656b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0600c3a_91a52f3b",
+        "filename": "platform/ext/common/template/crypto_nv_seed.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-02-10T06:31:50Z",
+      "side": 1,
+      "message": "Actually it is a good point.",
+      "parentUuid": "0848ba2e_ef349a7c",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 44
+      },
+      "revId": "c30f2761a26ac01ea9833f6abbd617eb19d3656b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e77ed70_225a1883",
+        "filename": "platform/ext/common/template/crypto_nv_seed_material.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-02-10T06:31:50Z",
+      "side": 1,
+      "message": "const",
+      "revId": "c30f2761a26ac01ea9833f6abbd617eb19d3656b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
