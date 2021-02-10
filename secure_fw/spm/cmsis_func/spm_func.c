@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include <arm_cmse.h>
+#include "bitops.h"
 #include "tfm_nspm.h"
 #include "tfm_api.h"
 #include "tfm_arch.h"
@@ -54,6 +55,8 @@ static uint32_t *tfm_secure_stack_seal =
     ((uint32_t *)&REGION_NAME(Image$$, TFM_SECURE_STACK, $$ZI$$Limit)[-1]) - 2;
 
 REGION_DECLARE_T(Image$$, ARM_LIB_STACK_SEAL, $$ZI$$Base, uint32_t);
+
+#define IS_ONE_BIT_ONLY(n) ((n) && !((n) & ((n)-1)))
 
 /*
  * Function to seal the psp stacks for Function model of TF-M.
@@ -1087,7 +1090,7 @@ static int32_t get_irq_line_for_signal(int32_t partition_id,
 {
     size_t i;
 
-    if (!tfm_is_one_bit_set(signal)) {
+    if (!IS_ONE_BIT_ONLY((uint32_t)signal)) {
         return -1;
     }
 
