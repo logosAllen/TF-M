@@ -86,6 +86,7 @@ target_link_libraries(tfm_spm
         $<$<STREQUAL:${TEST_PSA_API},IPC>:driver_partition>
         $<$<STREQUAL:${TEST_PSA_API},IPC>:client_partition>
         $<$<STREQUAL:${TEST_PSA_API},IPC>:server_partition>
+        $<$<NOT:$<BOOL:${TFM_PSA_API}>>:tfm_fih>
 )
 
 target_compile_definitions(tfm_spm
