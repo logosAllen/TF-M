@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "930d9ed5_5251d028",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000097
+      },
+      "writtenOn": "2021-02-15T15:21:29Z",
+      "side": 1,
+      "message": "Out of curiosity, is that boundary checked in a previous method call?",
+      "range": {
+        "startLine": 162,
+        "startChar": 34,
+        "endLine": 162,
+        "endChar": 40
+      },
+      "revId": "fd338558a12b218fcd4a605b6d87db8a9d881bb1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
