@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6971f931_725542ef",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-02-16T09:47:17Z",
+      "side": 1,
+      "message": "please move this down one line to group it with the tf-m headers rather than the std lib ones",
+      "revId": "93b1cb7429e688a136f81f7f5dbe533d7fd07796",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99d84315_e0dcf5f5",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-02-16T09:47:17Z",
+      "side": 1,
+      "message": "I would move this up to line 45, to avoid breaking up the struct definition",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 6
+      },
+      "revId": "93b1cb7429e688a136f81f7f5dbe533d7fd07796",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f322c274_b60ebdab",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-02-16T09:47:17Z",
+      "side": 0,
+      "message": "You should be able to drop this part of the patch now, as I\u0027ve fixed the issue with multiple inclusions of its_flash.h in https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/commit/?id\u003da0a801d174f0a3bec295b3c03ca684d2d543c4f3",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 28
+      },
+      "revId": "fd338558a12b218fcd4a605b6d87db8a9d881bb1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
