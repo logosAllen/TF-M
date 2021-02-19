@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "28e0f666_025d9c68",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-02-19T09:49:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21421b9e_9a4fb39e",
+      "range": {
+        "startLine": 7,
+        "startChar": 35,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "6f85e05bc9166a0996578c182a9631b8ba51b7be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bcd7931a_62ee34e5",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -54,6 +78,24 @@
       "writtenOn": "2021-02-19T06:27:17Z",
       "side": 1,
       "message": "I\u0027m getting an error when trying to build:\nCMake Error at /home/kevinp01/workspace/tfm/build_tfm/musca-s1/clang/apiipc/debug/lib/ext/psa_arch_tests-src/api-tests/CMakeLists.txt:119 (message):\n  [PSA] : Error: Unspported value for -DTARGET\u003d, supported targets are :\n  common;tgt_dev_apis_stdc;tgt_dev_apis_tfm_an521;tgt_dev_apis_tfm_an524;tgt_dev_apis_tfm_an539;tgt_dev_apis_tfm_musca_a;tgt_dev_apis_tfm_musca_b1;tgt_dev_apis_tfm_musca_s1;tgt_dev_apis_tfm_psoc64;tgt_ff_tfm_an521;tgt_ff_tfm_musca_a;tgt_ff_tfm_musca_b1.\n\nWhat am I missing?",
+      "revId": "6f85e05bc9166a0996578c182a9631b8ba51b7be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93d3602d_22e38308",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-02-19T09:49:31Z",
+      "side": 1,
+      "message": "For some reason the version of the git repo for psa_arch_tests that is automatically cloned when running cmake isn\u0027t up-to-date, I had to manually clone the repo and specify the path in the cmake command in order to have the latest master, which does have tgt_ff_tfm_musca_s1 in its list of supported targets.",
+      "parentUuid": "92fa884c_5b98c285",
       "revId": "6f85e05bc9166a0996578c182a9631b8ba51b7be",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
