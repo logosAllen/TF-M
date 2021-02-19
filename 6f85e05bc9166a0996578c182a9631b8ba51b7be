@@ -98,6 +98,24 @@
       "parentUuid": "92fa884c_5b98c285",
       "revId": "6f85e05bc9166a0996578c182a9631b8ba51b7be",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40d4b14b_a8ce8a15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-02-19T09:51:35Z",
+      "side": 1,
+      "message": "It\u0027s set in `config/config_default.cmake:165` - if the patch needs a later version of the PSA tests then you\u0027ll need to update that as well.",
+      "parentUuid": "93d3602d_22e38308",
+      "revId": "6f85e05bc9166a0996578c182a9631b8ba51b7be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
