@@ -152,6 +152,24 @@
       "parentUuid": "7bb7856a_6231cfdf",
       "revId": "6f85e05bc9166a0996578c182a9631b8ba51b7be",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feed4f77_8f766c7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-02-19T14:28:24Z",
+      "side": 1,
+      "message": "If we need a commit that\u0027s not in the 1.1 version, it\u0027s perfectly reasonable to just use a hash (unless the tests team are willing to tag something especially for us).\n\nIn general, we try to keep it to release tags where possible, particularly for TF-M releases, but fall back to commit hashes whenever the tags aren\u0027t available rather than losing compatibility.",
+      "parentUuid": "9c8a42ce_57d7bfab",
+      "revId": "6f85e05bc9166a0996578c182a9631b8ba51b7be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
