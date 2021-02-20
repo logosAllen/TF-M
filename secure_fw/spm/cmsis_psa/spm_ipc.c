@@ -749,10 +749,10 @@ uint32_t tfm_spm_init(void)
      */
     tfm_core_thrd_start_scheduler(p_ns_entry_thread);
 
-    return p_ns_entry_thread->arch_ctx.lr;
+    return ((struct tfm_arch_ctx_t *)p_ns_entry_thread->ctx_ptr)->lr;
 }
 
-void tfm_pendsv_do_schedule(struct tfm_arch_ctx_t *p_actx)
+void tfm_pendsv_do_schedule(uintptr_t *p_ctx)
 {
 #if TFM_LVL != 1
     struct partition_t *p_next_partition;
@@ -792,7 +792,7 @@ void tfm_pendsv_do_schedule(struct tfm_arch_ctx_t *p_actx)
 #endif /* TFM_LVL == 3 */
 #endif /* TFM_LVL != 1 */
 
-        tfm_core_thrd_switch_context(p_actx, pth_curr, pth_next);
+        tfm_core_thrd_switch_context(p_ctx, pth_curr, pth_next);
     }
 
     /*

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -105,8 +105,9 @@ uint32_t tfm_core_thrd_start(struct tfm_core_thread_t *pth)
     }
 
     /* Thread management runs in handler mode; set context for thread mode. */
-    tfm_arch_init_context(&pth->arch_ctx, pth->param, (uintptr_t)pth->pfn,
-                          pth->stk_btm, pth->stk_top);
+    tfm_arch_init_context(pth->param, (uintptr_t)pth->pfn,
+                          pth->stk_btm, pth->stk_top,
+                          &pth->ctx_ptr);
 
     /* Insert a new thread with priority */
     insert_by_prior(&LIST_HEAD, pth);
@@ -141,28 +142,29 @@ void tfm_core_thrd_start_scheduler(struct tfm_core_thread_t *pth)
      */
     TFM_CORE_ASSERT(CURR_THRD == NULL);
     TFM_CORE_ASSERT(pth != NULL);
-    TFM_CORE_ASSERT(pth->arch_ctx.sp != 0);
+    TFM_CORE_ASSERT(((struct tfm_arch_ctx_t *)pth->ctx_ptr)->sp != 0);
 
-    tfm_arch_update_ctx(&pth->arch_ctx);
+    tfm_arch_update_ctx((struct tfm_arch_ctx_t *)pth->ctx_ptr);
 
     CURR_THRD = pth;
 
     tfm_core_thrd_activate_schedule();
 }
 
-void tfm_core_thrd_switch_context(struct tfm_arch_ctx_t *p_actx,
-                                  struct tfm_core_thread_t *prev,
+void tfm_core_thrd_switch_context(uintptr_t *p_ctx,
+                                  struct tfm_core_thread_t *curr,
                                   struct tfm_core_thread_t *next)
 {
-    TFM_CORE_ASSERT(prev != NULL);
+    TFM_CORE_ASSERT(p_ctx != NULL);
+    TFM_CORE_ASSERT(curr != NULL);
     TFM_CORE_ASSERT(next != NULL);
 
     /*
      * First, update latest context into the current thread context.
      * Then, update background context with next thread's context.
      */
-    spm_memcpy(&prev->arch_ctx, p_actx, sizeof(*p_actx));
-    spm_memcpy(p_actx, &next->arch_ctx, sizeof(next->arch_ctx));
+    curr->ctx_ptr = *p_ctx;
+    *p_ctx = next->ctx_ptr;
 
     /* Update current thread indicator */
     CURR_THRD = next;

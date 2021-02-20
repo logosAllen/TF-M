@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -37,7 +37,14 @@
 /* Thread entry function type */
 typedef void *(*tfm_core_thrd_entry_t)(void *);
 
-/* Thread context */
+/* Thread struct */
+/* The layout of thread context - ctx_ptr:
+ * +-----------------+
+ * | tfm_arch_ctx_t  |
+ * |-----------------|
+ * | tfm_state_ctx_t |
+ * +-----------------+
+ */
 struct tfm_core_thread_t {
     tfm_core_thrd_entry_t pfn;          /* entry function               */
     void            *param;             /* entry parameter              */
@@ -46,7 +53,7 @@ struct tfm_core_thread_t {
     uint32_t        prior;              /* priority                     */
     uint32_t        state;              /* state                        */
 
-    struct tfm_arch_ctx_t    arch_ctx;  /* State context                */
+    uintptr_t       ctx_ptr;            /* Thread context pointer       */
     struct tfm_core_thread_t *next;     /* next thread in list          */
 };
 
@@ -146,7 +153,7 @@ uint32_t __STATIC_INLINE tfm_core_thrd_get_state(struct tfm_core_thread_t *pth)
 void __STATIC_INLINE tfm_core_thrd_set_retval(struct tfm_core_thread_t *pth,
                                               uint32_t retval)
 {
-    TFM_STATE_RET_VAL(&pth->arch_ctx) = retval;
+    TFM_STATE_RET_VAL(pth->ctx_ptr) = retval;
 }
 
 /*
@@ -202,18 +209,18 @@ void tfm_core_thrd_start_scheduler(struct tfm_core_thread_t *pth);
 void tfm_core_thrd_activate_schedule(void);
 
 /*
- * Save current architecture context into 'prev' thread and switch to 'next'.
+ * Save current runtime context into 'curr' thread and switch to 'next'.
  *
  * Parameters :
- *  p_actx      -     latest caller context
- *  prev        -     previous thread to be switched out
+ *  p_ctx      -      address of pointer to context of the running thread
+ *  curr        -     current running thread to be switched out
  *  next        -     thread to be run
  *
  * Notes :
  *  This function could be called multiple times before scheduling.
  */
-void tfm_core_thrd_switch_context(struct tfm_arch_ctx_t *p_actx,
-                                  struct tfm_core_thread_t *prev,
+void tfm_core_thrd_switch_context(uintptr_t *p_ctx,
+                                  struct tfm_core_thread_t *curr,
                                   struct tfm_core_thread_t *next);
 
 #endif

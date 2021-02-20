@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -54,26 +54,36 @@ __attribute__((naked)) void PendSV_Handler(void)
     __ASM volatile(
         "mrs     r0, psp                    \n"
         "mrs     r1, psplim                 \n"
-        "push    {r0, r1, r2, lr}           \n"
-        "push    {r4-r7}                    \n"
+        "subs    r3, r0, #4                 \n"
+        "mov     r2, lr                     \n"
+        "str     r2, [r3]                   \n"
+        "subs    r3, #12                    \n" /* Make room for the next stm */
+        "stm     r3!, {r0, r1, r2}          \n" /* r3 is added by 12 bytes */
+        "subs    r3, #28                    \n" /* Extra 12 bytes is needed
+                                                 * 12 bytes + 16 bytes */
+        "stm     r3!, {r4-r7}               \n"
         "mov     r4, r8                     \n"
         "mov     r5, r9                     \n"
         "mov     r6, r10                    \n"
         "mov     r7, r11                    \n"
-        "push    {r4-r7}                    \n"
+        "subs    r3, #32                    \n" /* Extra 16 bytes included */
+        "stm     r3!,  {r4-r7}              \n"
+        "subs    r3, #16                    \n" /* Make R3 points to the top */
+        "push    {r3}                       \n"
         "mov     r0, sp                     \n"
-        "bl      tfm_pendsv_do_schedule     \n"
-        "pop     {r4-r7}                    \n"
+        "bl      tfm_pendsv_do_schedule     \n" /* Updates the ctx ptr */
+        "pop     {r3}                       \n"
+        "ldm     r3!, {r4-r7}               \n"
         "mov     r8, r4                     \n"
         "mov     r9, r5                     \n"
         "mov     r10, r6                    \n"
         "mov     r11, r7                    \n"
-        "pop     {r4-r7}                    \n"
-        "pop     {r0-r3}                    \n"
-        "mov     lr, r3                     \n"
+        "ldm     r3!, {r4-r7}               \n"
+        "ldm     r3!, {r0-r2}               \n"
         "msr     psp, r0                    \n"
         "msr     psplim, r1                 \n"
-        "bx      lr                         \n"
+        "ldr     r0, [r3]                   \n"
+        "bx      r0                         \n"
     );
 }
 

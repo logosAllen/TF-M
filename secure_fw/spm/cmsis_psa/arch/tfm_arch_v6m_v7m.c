@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -53,22 +53,31 @@ __attribute__((naked)) void PendSV_Handler(void)
 {
     __ASM volatile(
         "MRS     r0, psp                    \n"
-        "PUSH    {r0, lr}                   \n"
-        "PUSH    {r4-r7}                    \n"
+        "MOV     r1, lr                     \n"
+        "MOV     r3, r0                     \n"
+        "SUBS    r3, #8                     \n" /* Make room on the stack */
+        "STM     r3!, {r0, r1}              \n" /* r3 is added by 12 bytes */
+        "SUBS    r3, #24                    \n" /* Extra 8 bytes is needed
+                                                 * 8 bytes + 16 bytes */
+        "STM     r3!, {r4-r7}               \n"
         "MOV     r4, r8                     \n"
         "MOV     r5, r9                     \n"
         "MOV     r6, r10                    \n"
         "MOV     r7, r11                    \n"
-        "PUSH    {r4-r7}                    \n"
+        "SUBS    r3, #32                    \n" /* Extra 16 bytes included */
+        "STM     r3!, {r4-r7}               \n"
+        "SUBS    r3, #16                    \n" /* Make R3 points to the top */
+        "PUSH    {r3}                       \n"
         "MOV     r0, sp                     \n"
-        "BL      tfm_pendsv_do_schedule     \n"
-        "POP     {r4-r7}                    \n"
+        "BL      tfm_pendsv_do_schedule     \n" /* Updates the ctx ptr */
+        "POP     {r3}                       \n"
+        "LDM     r3!, {r4-r7}               \n"
         "MOV     r8, r4                     \n"
         "MOV     r9, r5                     \n"
         "MOV     r10, r6                    \n"
         "MOV     r11, r7                    \n"
-        "POP     {r4-r7}                    \n"
-        "POP     {r0, r1}                   \n"
+        "LDM     r3!, {r4-r7}               \n"
+        "LDM     r3!, {r0, r1}               \n"
         "MOV     lr, r1                     \n"
         "MSR     psp, r0                    \n"
         "BX      lr                         \n"
