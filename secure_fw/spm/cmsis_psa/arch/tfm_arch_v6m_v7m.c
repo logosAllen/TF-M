@@ -53,26 +53,31 @@ extern void tfm_pendsv_do_schedule(void);
 __attribute__((naked)) void PendSV_Handler(void)
 {
     __ASM volatile(
-        "MRS     r0, psp                    \n"
-        "PUSH    {r0, lr}                   \n"
-        "PUSH    {r4-r7}                    \n"
+        "MRS     r1, psp                    \n"
+        "MOV     r2, lr                     \n"
+        "MOV     r0, r1                     \n"
+        "SUBS    r0, #8                     \n" /* Make room on the stack */
+        "STM     r0!, {r1, r2}              \n" /* r0 is added by 12 bytes */
+        "SUBS    r0, #24                    \n" /* Extra 8 bytes is needed
+                                                 * 8 bytes + 16 bytes */
+        "STM     r0!, {r4-r7}               \n"
         "MOV     r4, r8                     \n"
         "MOV     r5, r9                     \n"
         "MOV     r6, r10                    \n"
         "MOV     r7, r11                    \n"
-        "PUSH    {r4-r7}                    \n"
-        "MOV     r0, sp                     \n"
-        "BL      tfm_pendsv_do_schedule     \n"
-        "POP     {r4-r7}                    \n"
+        "SUBS    r0, #32                    \n" /* Extra 16 bytes included */
+        "STM     r0!, {r4-r7}               \n"
+        "SUBS    r0, #16                    \n" /* Make r0 points to the top */
+        "BL      tfm_pendsv_do_schedule     \n" /* Updates the ctx ptr */
+        "LDM     r0!, {r4-r7}               \n"
         "MOV     r8, r4                     \n"
         "MOV     r9, r5                     \n"
         "MOV     r10, r6                    \n"
         "MOV     r11, r7                    \n"
-        "POP     {r4-r7}                    \n"
-        "POP     {r0, r1}                   \n"
-        "MOV     lr, r1                     \n"
-        "MSR     psp, r0                    \n"
-        "BX      lr                         \n"
+        "LDM     r0!, {r4-r7}               \n"
+        "LDM     r0!, {r1, r2}               \n"
+        "MSR     psp, r1                    \n"
+        "BX      r2                         \n"
     );
 }
 

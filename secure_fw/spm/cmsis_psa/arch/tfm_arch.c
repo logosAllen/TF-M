@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -38,12 +38,12 @@ static void tfm_arch_init_state_ctx(struct tfm_state_context_t *p_stat_ctx,
     p_stat_ctx->xpsr = XPSR_T32;
 }
 
-void tfm_arch_init_context(struct tfm_arch_ctx_t *p_actx,
-                           void *param, uintptr_t pfn,
-                           uintptr_t stk_btm, uintptr_t stk_top)
+uintptr_t tfm_arch_init_context(void *param, uintptr_t pfn,
+                                uintptr_t stk_btm, uintptr_t stk_top)
 {
     struct tfm_state_context_t *p_stat_ctx=
             (struct tfm_state_context_t *)tfm_arch_seal_thread_stack(stk_top);
+    struct tfm_arch_ctx_t *p_arch_ctx;
 
     /*
      * Shift back SP to leave space for holding common state context
@@ -55,7 +55,12 @@ void tfm_arch_init_context(struct tfm_arch_ctx_t *p_actx,
     spm_memset(p_stat_ctx, 0, sizeof(*p_stat_ctx));
     tfm_arch_init_state_ctx(p_stat_ctx, param, pfn);
 
+    p_arch_ctx = (struct tfm_arch_ctx_t *)((uint32_t)p_stat_ctx
+                                               - sizeof(struct tfm_arch_ctx_t));
+
     /* Then the architecture-specific context. */
-    spm_memset(p_actx, 0, sizeof(*p_actx));
-    tfm_arch_init_actx(p_actx, (uint32_t)p_stat_ctx, (uint32_t)stk_btm);
+    spm_memset(p_arch_ctx, 0, sizeof(struct tfm_arch_ctx_t));
+    tfm_arch_init_actx(p_arch_ctx, (uint32_t)p_stat_ctx, (uint32_t)stk_btm);
+
+    return (uintptr_t)p_arch_ctx;
 }
