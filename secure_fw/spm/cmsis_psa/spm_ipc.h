@@ -381,13 +381,15 @@ int32_t tfm_memory_check(const void *buffer, size_t len, bool ns_caller,
  * PendSV specified function.
  *
  * Parameters :
- *  p_actx        -    Architecture context storage pointer
+ *  tx_ptr Context pointer for the current thread
+ * Return:
+ *  Context pointer to the next thread
  *
  * Notes:
  *  This is a staging API. Scheduler should be called in SPM finally and
  *  this function will be obsoleted later.
  */
-void tfm_pendsv_do_schedule(struct tfm_arch_ctx_t *p_actx);
+uintptr_t tfm_pendsv_do_schedule(uintptr_t ctx_ptr);
 
 /**
  * \brief                      SPM initialization implementation

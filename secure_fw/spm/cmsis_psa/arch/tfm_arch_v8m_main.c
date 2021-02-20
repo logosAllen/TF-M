@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -55,16 +55,16 @@
 __attribute__((naked)) void PendSV_Handler(void)
 {
     __ASM volatile(
-        "mrs     r0, psp                    \n"
-        "mrs     r1, psplim                 \n"
-        "push    {r0, r1, r2, lr}           \n"
-        "push    {r4-r11}                   \n"
-        "mov     r0, sp                     \n"
-        "bl      tfm_pendsv_do_schedule     \n"
-        "pop     {r4-r11}                   \n"
-        "pop     {r0, r1, r2, lr}           \n"
-        "msr     psp, r0                    \n"
-        "msr     psplim, r1                 \n"
+        "mrs     r1, psp                    \n"
+        "mrs     r2, psplim                 \n"
+        "mov     r0, r1                     \n"
+        "stmdb   r0!, {r1, r2, r3, lr}      \n"
+        "stmdb   r0!, {r4-r11}              \n"
+        "bl      tfm_pendsv_do_schedule     \n" /* Updates the ctx ptr */
+        "ldm     r0!, {r4-r11}              \n"
+        "ldm     r0!, {r1, r2, r3, lr}      \n"
+        "msr     psp, r1                    \n"
+        "msr     psplim, r2                 \n"
         "bx      lr                         \n"
     );
 }

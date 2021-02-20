@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -38,7 +38,7 @@ struct tfm_state_context_t {
     uint32_t    xpsr;
 };
 
-#define TFM_STATE_RET_VAL(ctx) (((struct tfm_state_context_t *)((ctx)->sp))->r0)
+#define TFM_STATE_RET_VAL(ctx) (((struct tfm_state_context_t *)(((struct tfm_arch_ctx_t *)(ctx))->sp))->r0)
 
 __attribute__ ((always_inline))
 __STATIC_INLINE void tfm_arch_trigger_pendsv(void)
@@ -103,7 +103,6 @@ void tfm_arch_configure_coprocessors(void);
  */
 void tfm_arch_clear_fp_status(void);
 
-void tfm_arch_init_context(struct tfm_arch_ctx_t *p_actx,
-                           void *param, uintptr_t pfn,
-                           uintptr_t stk_btm, uintptr_t stk_top);
+uintptr_t tfm_arch_init_context(void *param, uintptr_t pfn,
+                                uintptr_t stk_btm, uintptr_t stk_top);
 #endif
