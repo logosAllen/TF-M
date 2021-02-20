@@ -749,10 +749,10 @@ uint32_t tfm_spm_init(void)
      */
     tfm_core_thrd_start_scheduler(p_ns_entry_thread);
 
-    return p_ns_entry_thread->arch_ctx.lr;
+    return ((struct tfm_arch_ctx_t *)p_ns_entry_thread->ctx_ptr)->lr;
 }
 
-void tfm_pendsv_do_schedule(struct tfm_arch_ctx_t *p_actx)
+uintptr_t tfm_pendsv_do_schedule(uintptr_t curr_ctx)
 {
 #if TFM_LVL != 1
     struct partition_t *p_next_partition;
@@ -760,6 +760,7 @@ void tfm_pendsv_do_schedule(struct tfm_arch_ctx_t *p_actx)
 #endif
     struct tfm_core_thread_t *pth_next = tfm_core_thrd_get_next_thread();
     struct tfm_core_thread_t *pth_curr = tfm_core_thrd_get_curr_thread();
+    uintptr_t next_ctx = curr_ctx;
 
     if (pth_next != NULL && pth_curr != pth_next) {
 #if TFM_LVL != 1
@@ -792,7 +793,7 @@ void tfm_pendsv_do_schedule(struct tfm_arch_ctx_t *p_actx)
 #endif /* TFM_LVL == 3 */
 #endif /* TFM_LVL != 1 */
 
-        tfm_core_thrd_switch_context(p_actx, pth_curr, pth_next);
+        next_ctx = tfm_core_thrd_switch_context(curr_ctx, pth_curr, pth_next);
     }
 
     /*
@@ -800,6 +801,8 @@ void tfm_pendsv_do_schedule(struct tfm_arch_ctx_t *p_actx)
      * Empty operation on single Armv8-M platform.
      */
     tfm_rpc_client_call_handler();
+
+    return next_ctx;
 }
 
 void update_caller_outvec_len(struct tfm_msg_body_t *msg)
