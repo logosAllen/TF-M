@@ -16,6 +16,24 @@
       "message": "Sorry for CR-1 if I misunderstand anything.\nIt looks like the change to Nordic file is irrelevant according to the commit message. Furthermore, that change doesn\u0027t seem to be so critical.",
       "revId": "7d707409e5561231cf40ca1030db34005c68cd3a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30d244f0_93e45f83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-02-22T09:18:32Z",
+      "side": 1,
+      "message": "I\u0027ve updated the commit message to log that change and explain why it\u0027s done. Ideally this option should also be added to config_default.cmake but that needs a patch to the test repo as well, which make the bugfix a bit trickier.",
+      "parentUuid": "fb253778_5d1fc33c",
+      "revId": "7d707409e5561231cf40ca1030db34005c68cd3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
