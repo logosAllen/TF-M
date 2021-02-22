@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db438f50_160cac11",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-02-22T09:56:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ce003170_9be89c3d",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 123
+      },
+      "revId": "c12fddb4f173b48859fd0a73ebfa6f6fa9eb3c70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44afdb16_d7a00ee5",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-02-22T08:41:20Z",
       "side": 1,
       "message": "Please to change to $\u003cSTREQUAL: ${A}, B\u003e to align with other codes.",
+      "range": {
+        "startLine": 70,
+        "startChar": 59,
+        "endLine": 70,
+        "endChar": 93
+      },
+      "revId": "c12fddb4f173b48859fd0a73ebfa6f6fa9eb3c70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f99cb9a_71b8b9d5",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-02-22T09:56:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "44afdb16_d7a00ee5",
       "range": {
         "startLine": 70,
         "startChar": 59,
@@ -110,6 +158,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fac0ec4_6fab2966",
+        "filename": "secure_fw/include/tfm/tfm_core_svc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-02-22T09:56:59Z",
+      "side": 1,
+      "message": "If removed this header file, will come out an error \"\u0027TFM_SVC_OUTPUT_UNPRIV_STRING\u0027 undeclared\" in debug build type.",
+      "parentUuid": "2c107a24_d5c56b0f",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 24
+      },
+      "revId": "c12fddb4f173b48859fd0a73ebfa6f6fa9eb3c70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e509a082_1cecce29",
@@ -146,6 +218,30 @@
       "writtenOn": "2021-02-22T08:41:20Z",
       "side": 1,
       "message": "This change is not necessary",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 24
+      },
+      "revId": "c12fddb4f173b48859fd0a73ebfa6f6fa9eb3c70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24e58188_56bb4f18",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000138
+      },
+      "writtenOn": "2021-02-22T09:56:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "45671dbc_b34308c5",
       "range": {
         "startLine": 19,
         "startChar": 0,
