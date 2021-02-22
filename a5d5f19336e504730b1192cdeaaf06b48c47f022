@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8770051d_63f059bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-02-22T15:04:35Z",
+      "side": 1,
+      "message": "Can I ask you to share the test result with different log level setting, besides the default logging setting verified in CI?",
+      "revId": "a5d5f19336e504730b1192cdeaaf06b48c47f022",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "919e3ca6_94f756b0",
+        "filename": "secure_fw/include/tfm/tfm_core_svc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-02-22T15:04:35Z",
+      "side": 1,
+      "message": "Why this header file is required here now?",
+      "range": {
+        "startLine": 12,
+        "startChar": 10,
+        "endLine": 12,
+        "endChar": 21
+      },
+      "revId": "a5d5f19336e504730b1192cdeaaf06b48c47f022",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
