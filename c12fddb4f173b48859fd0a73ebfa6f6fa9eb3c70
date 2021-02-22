@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce003170_9be89c3d",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-02-22T08:41:20Z",
+      "side": 1,
+      "message": "Suggest to use the form of $\u003cSTREQUAL: ${A}, B\u003e, as most of other codes are using this style.",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 123
+      },
+      "revId": "c12fddb4f173b48859fd0a73ebfa6f6fa9eb3c70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44afdb16_d7a00ee5",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-02-22T08:41:20Z",
+      "side": 1,
+      "message": "Please to change to $\u003cSTREQUAL: ${A}, B\u003e to align with other codes.",
+      "range": {
+        "startLine": 70,
+        "startChar": 59,
+        "endLine": 70,
+        "endChar": 93
+      },
+      "revId": "c12fddb4f173b48859fd0a73ebfa6f6fa9eb3c70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b030b360_e8a65406",
         "filename": "secure_fw/include/tfm/tfm_core_svc.h",
         "patchSetId": 2
@@ -36,6 +82,75 @@
         "startChar": 22,
         "endLine": 2,
         "endChar": 26
+      },
+      "revId": "c12fddb4f173b48859fd0a73ebfa6f6fa9eb3c70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c107a24_d5c56b0f",
+        "filename": "secure_fw/include/tfm/tfm_core_svc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-02-22T08:41:20Z",
+      "side": 1,
+      "message": "This is not necessary.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 24
+      },
+      "revId": "c12fddb4f173b48859fd0a73ebfa6f6fa9eb3c70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e509a082_1cecce29",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-02-22T08:41:20Z",
+      "side": 1,
+      "message": "Suggest to use the form of $\u003cSTREQUAL: ${A}, B\u003e, as most of other codes are using this style.",
+      "range": {
+        "startLine": 37,
+        "startChar": 27,
+        "endLine": 37,
+        "endChar": 77
+      },
+      "revId": "c12fddb4f173b48859fd0a73ebfa6f6fa9eb3c70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45671dbc_b34308c5",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-02-22T08:41:20Z",
+      "side": 1,
+      "message": "This change is not necessary",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 24
       },
       "revId": "c12fddb4f173b48859fd0a73ebfa6f6fa9eb3c70",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
