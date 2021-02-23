@@ -88,6 +88,24 @@
       "parentUuid": "29496f2b_04d38b29",
       "revId": "7d707409e5561231cf40ca1030db34005c68cd3a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7ba530f_49823a4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-02-23T01:50:35Z",
+      "side": 1,
+      "message": "Give CR-1 since Nordic 9160 also requires the same change (https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/platform/ext/target/nordic_nrf/common/nrf9160/config.cmake#n10).\n\nBesides, if Nordic files are touched, Nordic maintainers should be asked for review before merge, according to TF-M review process.\n\nTherefore, I\u0027d like to strongly suggest to split the patch to speed up Musca-B1 merge.",
+      "parentUuid": "2407f97c_9428c7b5",
+      "revId": "7d707409e5561231cf40ca1030db34005c68cd3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
