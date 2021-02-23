@@ -22,6 +22,30 @@
       },
       "revId": "5fb0b551d93a83df5aaa0b2d43e54f01c75d8a06",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46e8ff4c_5a715ea4",
+        "filename": "secure_fw/spm/ffm/utilities.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-02-23T05:35:59Z",
+      "side": 1,
+      "message": "Not a important one -- my plan is to remove this file in the next patch.",
+      "parentUuid": "b0067ba2_b5178b26",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "5fb0b551d93a83df5aaa0b2d43e54f01c75d8a06",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
