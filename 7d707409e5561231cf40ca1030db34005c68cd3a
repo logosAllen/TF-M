@@ -70,6 +70,24 @@
       "parentUuid": "cc30324c_b4c39d8d",
       "revId": "7d707409e5561231cf40ca1030db34005c68cd3a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2407f97c_9428c7b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2021-02-23T01:23:24Z",
+      "side": 1,
+      "message": "The changes are fine to me. The different opinion seems from the commit msg, right?\nI would prefer to not split, maybe good to have a compromise or change the title could be something like update PSA_API_TEST_TARGET.\n\nAll the psa arch test for Musca B1 is not able to build by CI, I would like this fix can be merge soon.\nThis hot fix is necessary to proceed the automation test of Musca B1 on LAVA.\n\nThanks",
+      "parentUuid": "29496f2b_04d38b29",
+      "revId": "7d707409e5561231cf40ca1030db34005c68cd3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
