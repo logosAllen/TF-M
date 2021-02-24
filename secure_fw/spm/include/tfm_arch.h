@@ -103,7 +103,10 @@ void tfm_arch_configure_coprocessors(void);
  */
 void tfm_arch_clear_fp_status(void);
 
+void tfm_arch_init_state_ctx(struct tfm_state_context_t *p_stat_ctx,
+                             uintptr_t pfn, void *params[4]);
+
 void tfm_arch_init_context(struct tfm_arch_ctx_t *p_actx,
-                           void *param, uintptr_t pfn,
+                           uintptr_t pfn, void *params[4],
                            uintptr_t stk_btm, uintptr_t stk_top);
 #endif

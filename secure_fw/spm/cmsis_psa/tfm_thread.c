@@ -96,6 +96,8 @@ void tfm_core_thrd_init(struct tfm_core_thread_t *pth,
 
 uint32_t tfm_core_thrd_start(struct tfm_core_thread_t *pth)
 {
+    void *params[4] = {0};
+
     /* Validate parameters before really start */
     if ((pth->state != THRD_STATE_CREATING) ||
         (pth->pfn == NULL)                  ||
@@ -104,8 +106,10 @@ uint32_t tfm_core_thrd_start(struct tfm_core_thread_t *pth)
         return THRD_ERR_INVALID_PARAM;
     }
 
+    params[0] = (void *)pth->param;
+
     /* Thread management runs in handler mode; set context for thread mode. */
-    tfm_arch_init_context(&pth->arch_ctx, pth->param, (uintptr_t)pth->pfn,
+    tfm_arch_init_context(&pth->arch_ctx, (uintptr_t)pth->pfn, params,
                           pth->stk_btm, pth->stk_top);
 
     /* Insert a new thread with priority */

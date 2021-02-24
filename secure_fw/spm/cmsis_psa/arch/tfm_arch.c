@@ -40,11 +40,15 @@ void tfm_disable_irq(psa_signal_t irq_signal)
           : : "I" (TFM_SVC_DISABLE_IRQ));
 }
 
-static void tfm_arch_init_state_ctx(struct tfm_state_context_t *p_stat_ctx,
-                                    void *param, uintptr_t pfn)
+void tfm_arch_init_state_ctx(struct tfm_state_context_t *p_stat_ctx,
+                             uintptr_t pfn, void *params[4])
 {
-    p_stat_ctx->r0 = (uint32_t)param;
+    p_stat_ctx->r0 = (uint32_t)params[0];
+    p_stat_ctx->r1 = (uint32_t)params[1];
+    p_stat_ctx->r2 = (uint32_t)params[2];
+    p_stat_ctx->r3 = (uint32_t)params[3];
     p_stat_ctx->ra = (uint32_t)pfn;
+
     /*
      * Prevent thread exits:
      * Only T32 is supported, so bit[0] must be 1. Clear the bit[0] of LR to
@@ -55,7 +59,7 @@ static void tfm_arch_init_state_ctx(struct tfm_state_context_t *p_stat_ctx,
 }
 
 void tfm_arch_init_context(struct tfm_arch_ctx_t *p_actx,
-                           void *param, uintptr_t pfn,
+                           uintptr_t pfn, void *params[4],
                            uintptr_t stk_btm, uintptr_t stk_top)
 {
     struct tfm_state_context_t *p_stat_ctx=
@@ -69,7 +73,7 @@ void tfm_arch_init_context(struct tfm_arch_ctx_t *p_actx,
 
     /* First the common state context - ZERO it before usage. */
     spm_memset(p_stat_ctx, 0, sizeof(*p_stat_ctx));
-    tfm_arch_init_state_ctx(p_stat_ctx, param, pfn);
+    tfm_arch_init_state_ctx(p_stat_ctx, pfn, params);
 
     /* Then the architecture-specific context. */
     spm_memset(p_actx, 0, sizeof(*p_actx));
