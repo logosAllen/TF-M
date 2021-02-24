@@ -7,6 +7,7 @@
 #ifndef __TFM_WAIT_H__
 #define __TFM_WAIT_H__
 
+#include <stdbool.h>
 #include <stddef.h>
 
 #include "cmsis_compiler.h"
@@ -48,10 +49,11 @@ void tfm_event_wait(struct tfm_event_t *pevnt);
  * Parameters :
  *  pevnt      -    The pointer of event object allocated by the caller
  *  retval     -    Value to be returned to owner
+ *  schedule   -    Activate scheduler or not
  *
  * Notes:
  *  Wake up the blocked thread and set parameter 'retval' as the return value.
  */
-void tfm_event_wake(struct tfm_event_t *pevnt, uint32_t retval);
+void tfm_event_wake(struct tfm_event_t *pevnt, uint32_t retval, bool schedule);
 
 #endif

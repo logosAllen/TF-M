@@ -17,7 +17,7 @@ void tfm_event_wait(struct tfm_event_t *pevnt)
     tfm_core_thrd_activate_schedule();
 }
 
-void tfm_event_wake(struct tfm_event_t *pevnt, uint32_t retval)
+void tfm_event_wake(struct tfm_event_t *pevnt, uint32_t retval, bool schedule)
 {
     TFM_CORE_ASSERT(pevnt && pevnt->magic == TFM_EVENT_MAGIC);
 
@@ -25,6 +25,8 @@ void tfm_event_wake(struct tfm_event_t *pevnt, uint32_t retval)
         tfm_core_thrd_set_state(pevnt->owner, THRD_STATE_RUNNING);
         tfm_core_thrd_set_retval(pevnt->owner, retval);
         pevnt->owner = NULL;
-        tfm_core_thrd_activate_schedule();
+        if (schedule) {
+            tfm_core_thrd_activate_schedule();
+        }
     }
 }

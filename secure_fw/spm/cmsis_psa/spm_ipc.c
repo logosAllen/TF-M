@@ -566,7 +566,8 @@ int32_t tfm_spm_send_event(struct tfm_spm_service_t *service,
     partition->signals_asserted |= service->service_db->signal;
 
     tfm_event_wake(&partition->event,
-                   (partition->signals_asserted & partition->signals_waiting));
+                   (partition->signals_asserted & partition->signals_waiting),
+                   true);
 
     /*
      * If it is a NS request via RPC, it is unnecessary to block current
@@ -856,7 +857,8 @@ void notify_with_signal(int32_t partition_id, psa_signal_t signal)
      * before wake it up with tfm_event_signal().
      */
     tfm_event_wake(&partition->event,
-                   partition->signals_asserted & partition->signals_waiting);
+                   partition->signals_asserted & partition->signals_waiting,
+                   true);
 }
 
 /**

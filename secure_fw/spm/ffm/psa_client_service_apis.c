@@ -549,7 +549,7 @@ void tfm_spm_psa_reply(uint32_t *args)
     if (is_tfm_rpc_msg(msg)) {
         tfm_rpc_client_call_reply(msg, ret);
     } else {
-        tfm_event_wake(&msg->ack_evnt, ret);
+        tfm_event_wake(&msg->ack_evnt, ret, true);
     }
 }
 
