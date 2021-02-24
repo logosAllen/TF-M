@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07fe64a5_6d55d53a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000094
+      },
+      "writtenOn": "2021-02-24T15:23:48Z",
+      "side": 1,
+      "message": "Just cherry-picked https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/8289 and tested the IAR build with this change, which appears to build and run OK.",
+      "revId": "faf921b7d82b3cf247c026996a2bad66169359f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
