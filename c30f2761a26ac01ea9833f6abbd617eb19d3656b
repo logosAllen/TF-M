@@ -72,6 +72,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab5790e3_9f61ebe6",
+        "filename": "platform/ext/common/template/crypto_nv_seed.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-02-24T08:45:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c0600c3a_91a52f3b",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 44
+      },
+      "revId": "c30f2761a26ac01ea9833f6abbd617eb19d3656b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e77ed70_225a1883",
@@ -85,6 +109,24 @@
       "writtenOn": "2021-02-10T06:31:50Z",
       "side": 1,
       "message": "const",
+      "revId": "c30f2761a26ac01ea9833f6abbd617eb19d3656b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f416629c_1a106fa9",
+        "filename": "platform/ext/common/template/crypto_nv_seed_material.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-02-24T08:45:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3e77ed70_225a1883",
       "revId": "c30f2761a26ac01ea9833f6abbd617eb19d3656b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
