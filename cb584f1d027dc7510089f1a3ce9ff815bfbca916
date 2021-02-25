@@ -46,6 +46,76 @@
       },
       "revId": "cb584f1d027dc7510089f1a3ce9ff815bfbca916",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b6f7ab0_4fb4a513",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-02-25T14:25:53Z",
+      "side": 1,
+      "message": "I guess the check is always needed.\nBut adding the allow list would make the check code much better looking.",
+      "parentUuid": "34886890_fd63f512",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 6
+      },
+      "revId": "cb584f1d027dc7510089f1a3ce9ff815bfbca916",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66218cee_971fbfb8",
+        "filename": "lib/fih/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-02-25T14:25:53Z",
+      "side": 1,
+      "message": "Is this the first time this expression is used?\nWhat the idea behind it to use it?\nI mean, without it everything should still works fine?",
+      "range": {
+        "startLine": 19,
+        "startChar": 10,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "cb584f1d027dc7510089f1a3ce9ff815bfbca916",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e426fd81_638e6bd7",
+        "filename": "lib/fih/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-02-25T14:25:53Z",
+      "side": 1,
+      "message": "Can this be simplified to something like \u003cIN_LIST: ${TFM_FHI_PROFILE}, ${FIH_PROFILES}\u003e, if the allowed profile list is introduced. - https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/8538/1/config/config_default.cmake#176",
+      "range": {
+        "startLine": 30,
+        "startChar": 10,
+        "endLine": 30,
+        "endChar": 124
+      },
+      "revId": "cb584f1d027dc7510089f1a3ce9ff815bfbca916",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
