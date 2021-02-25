@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef7d2922_f473e2b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-02-25T04:52:54Z",
+      "side": 1,
+      "message": "You don\u0027t need to do this.\n\nTo skip the scheduler, you just need to do it in PendSV:\n\ntest lr, #Is_Secure\nite  eq\nbxne lr\n",
+      "revId": "202e440e3b7000f77bac1bf0b5ba5767fa5b6a5c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
