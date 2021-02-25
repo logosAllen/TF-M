@@ -168,9 +168,7 @@ void tfm_core_get_boot_data_handler(uint32_t args[])
     }
 #else
     partition = tfm_spm_get_running_partition();
-    if (!partition) {
-        tfm_core_panic();
-    }
+
     privileged =
         tfm_spm_partition_get_privileged_mode(partition->p_static->flags);
 

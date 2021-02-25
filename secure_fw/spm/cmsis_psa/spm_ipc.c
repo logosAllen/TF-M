@@ -384,7 +384,9 @@ struct partition_t *tfm_spm_get_running_partition(void)
     struct tfm_core_thread_t *pth = tfm_core_thrd_get_curr_thread();
     struct partition_t *partition;
 
+    TFM_CORE_ASSERT(pth != NULL);
     partition = TFM_GET_CONTAINER_PTR(pth, struct partition_t, sp_thread);
+    TFM_CORE_ASSERT(partition != NULL);
 
     return partition;
 }

@@ -73,9 +73,7 @@ psa_status_t tfm_spm_psa_call(uint32_t *args, bool ns_caller, uint32_t lr)
     handle = (psa_handle_t)args[0];
 
     partition = tfm_spm_get_running_partition();
-    if (!partition) {
-        tfm_core_panic();
-    }
+
     privileged = tfm_spm_partition_get_privileged_mode(
         partition->p_static->flags);
 
@@ -135,9 +133,6 @@ psa_signal_t tfm_spm_psa_wait(uint32_t *args)
     timeout &= PSA_TIMEOUT_MASK;
 
     partition = tfm_spm_get_running_partition();
-    if (!partition) {
-        tfm_core_panic();
-    }
 
     /*
      * It is a PROGRAMMER ERROR if the signal_mask does not include any assigned
@@ -189,9 +184,7 @@ psa_status_t tfm_spm_psa_get(uint32_t *args)
     }
 
     partition = tfm_spm_get_running_partition();
-    if (!partition) {
-        tfm_core_panic();
-    }
+
     privileged = tfm_spm_partition_get_privileged_mode(
         partition->p_static->flags);
 
@@ -568,9 +561,6 @@ void tfm_spm_psa_clear(void)
     struct partition_t *partition = NULL;
 
     partition = tfm_spm_get_running_partition();
-    if (!partition) {
-        tfm_core_panic();
-    }
 
     /*
      * It is a fatal error if the Secure Partition's doorbell signal is not
@@ -592,9 +582,6 @@ void tfm_spm_psa_eoi(uint32_t *args)
     irq_signal = (psa_signal_t)args[0];
 
     partition = tfm_spm_get_running_partition();
-    if (!partition) {
-        tfm_core_panic();
-    }
 
     irq_line = get_irq_line_for_signal(partition->p_static->pid, irq_signal);
     /* It is a fatal error if passed signal is not an interrupt signal. */
