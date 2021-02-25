@@ -1,6 +1,24 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "850e51eb_9712e44c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-02-25T06:34:29Z",
+      "side": 1,
+      "message": "An one-size-fits-all solution may split the plat_test.c into ns_plat_test.c and secure_plat_test.c, to eliminate the dependency on the NS/S configuration flags, although it seems a bit ugly and overkilling.",
+      "revId": "eb18d03d23f1ae7405448a2e8a089d62ebcd2e41",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "4af03058_c6b7215f",
         "filename": "platform/ext/target/cypress/psoc64/plat_test.c",
@@ -14,8 +32,7 @@
       "side": 1,
       "message": "This isn\u0027t defined by the latest trusted-firmware-m build system anymore.\nAny suggestions - should we add it to the CMake definition just for plat_test.c?",
       "revId": "eb18d03d23f1ae7405448a2e8a089d62ebcd2e41",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
