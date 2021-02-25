@@ -16,6 +16,24 @@
       "message": "This changes the prototype of thread function with 4 params:\n\nvoid thread_fn(void* a1, void *a2, void *a3, void *a4); is this what you are expecting?",
       "revId": "12f217dc550a92a46dec2c97d6a723a0ad802282",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a31bcbdb_cef1fcfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-02-25T05:32:39Z",
+      "side": 1,
+      "message": "No, 4 params is the maximum.",
+      "parentUuid": "630a26a2_d3020c8a",
+      "revId": "12f217dc550a92a46dec2c97d6a723a0ad802282",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
