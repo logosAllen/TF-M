@@ -191,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b143aa9_7a10d2c3",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-02-25T10:02:44Z",
+      "side": 1,
+      "message": "My original consideration is that MCUboot provides two interfaces just like boot_write_magic?\n  . boot_get_secondary_image_hash(uint8_t *hash_result, size_t buf_size, size_t *hash_size);\n  . boot_get_secondary_image_version(struct *image_version);\n\nBut the problem is that:\nThe image hash here is based on the whole fap area, not the header+image+protected_tlv based which is stored in TLV area. The reason is that I want to use this hash information to verify the whole image which is downloaded from the network.",
+      "parentUuid": "8ac7065d_3a59bb84",
+      "range": {
+        "startLine": 287,
+        "startChar": 0,
+        "endLine": 393,
+        "endChar": 1
+      },
+      "revId": "1eafabb301b1833ecd08f9cd91ede7b981430eb9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b086c9a3_113c3fb2",
         "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
         "patchSetId": 2
@@ -202,6 +226,30 @@
       "writtenOn": "2021-02-24T08:25:34Z",
       "side": 1,
       "message": "Have you checked the tlv.c file in MCUboot?  It\u0027s API could be used to process TLV data in TF-M as well. IT is not an immediate action rather could be a long term enhancement.",
+      "range": {
+        "startLine": 431,
+        "startChar": 0,
+        "endLine": 447,
+        "endChar": 74
+      },
+      "revId": "1eafabb301b1833ecd08f9cd91ede7b981430eb9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c88c8400_cc153919",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-02-25T10:02:44Z",
+      "side": 1,
+      "message": "I checked the tlv.c and the two APIs(bootutil_tlv_iter_begin and bootutil_tlv_iter_next) in it are not suitable for interating the shared date TLV area as they refers to the image header: defination of the tlv inter is very encoupled with mcuboot.\n\nstruct image_tlv_iter {\n    const struct image_header *hdr;\n    const struct flash_area *fap;\n    uint16_t type;\n    bool prot;\n    uint32_t prot_end;\n    uint32_t tlv_off;\n    uint32_t tlv_end;\n};",
+      "parentUuid": "b086c9a3_113c3fb2",
       "range": {
         "startLine": 431,
         "startChar": 0,
