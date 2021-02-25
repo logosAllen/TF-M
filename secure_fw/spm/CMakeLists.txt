@@ -123,6 +123,11 @@ target_include_directories(tfm_arch
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/cmsis_psa/arch>
 )
 
+target_compile_definitions(tfm_arch
+    INTERFACE
+        $<$<AND:$<BOOL:${TFM_PXN_ENABLE}>,$<STREQUAL:${CMAKE_SYSTEM_ARCHITECTURE},armv8.1-m.main>>:TFM_PXN_ENABLE>
+)
+
 ############################ Boot Status #######################################
 
 target_include_directories(tfm_boot_status
