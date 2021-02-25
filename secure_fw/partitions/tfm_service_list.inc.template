@@ -92,4 +92,16 @@ struct tfm_spm_service_t service[] =
 {% endfor %}
 };
 
+struct stateless_service_tracking_t stateless_service_ref[] = {
+    {% for x in stateless_services %}
+    {{'{'}}
+            {% if x is not none %}
+        .sid = {{x.sid}},
+            {% else %}
+        .sid = 0,
+            {% endif %}
+    {{'}'}},
+    {% endfor %}
+};
+
 #endif /* __TFM_SERVICE_LIST_INC__ */
