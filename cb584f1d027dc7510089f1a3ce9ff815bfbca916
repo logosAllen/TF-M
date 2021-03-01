@@ -72,6 +72,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49716040_56b74304",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-01T09:05:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b6f7ab0_4fb4a513",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 6
+      },
+      "revId": "cb584f1d027dc7510089f1a3ce9ff815bfbca916",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66218cee_971fbfb8",
@@ -97,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "945f1e2a_97a286e5",
+        "filename": "lib/fih/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-01T09:05:34Z",
+      "side": 1,
+      "message": "I guess it just provides some more hints for developers. Not sure about the actual usage. @Raef, any comment?",
+      "parentUuid": "66218cee_971fbfb8",
+      "range": {
+        "startLine": 19,
+        "startChar": 10,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "cb584f1d027dc7510089f1a3ce9ff815bfbca916",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e426fd81_638e6bd7",
         "filename": "lib/fih/CMakeLists.txt",
         "patchSetId": 1
@@ -108,6 +156,30 @@
       "writtenOn": "2021-02-25T14:25:53Z",
       "side": 1,
       "message": "Can this be simplified to something like \u003cIN_LIST: ${TFM_FHI_PROFILE}, ${FIH_PROFILES}\u003e, if the allowed profile list is introduced. - https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/8538/1/config/config_default.cmake#176",
+      "range": {
+        "startLine": 30,
+        "startChar": 10,
+        "endLine": 30,
+        "endChar": 124
+      },
+      "revId": "cb584f1d027dc7510089f1a3ce9ff815bfbca916",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e439c3cc_ba70f498",
+        "filename": "lib/fih/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-01T09:05:34Z",
+      "side": 1,
+      "message": "Probably not.\nEven after the list is supported, it needs special implementation here since OFF is one of the valid list option but it only cares about LOW/MEDIUM/HIGH.",
+      "parentUuid": "e426fd81_638e6bd7",
       "range": {
         "startLine": 30,
         "startChar": 10,
