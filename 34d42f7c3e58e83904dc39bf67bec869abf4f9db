@@ -202,6 +202,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26b556f0_932cd7d2",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-01T10:15:26Z",
+      "side": 1,
+      "message": "If there is no baseline, why you highlight __ARM_ARCH_8_1M_*MAIN*__?\nOr do you mean armv8.1-m baseline doesn\u0027t support re-entry check?",
+      "parentUuid": "4690cab4_92faf713",
+      "range": {
+        "startLine": 941,
+        "startChar": 13,
+        "endLine": 941,
+        "endChar": 35
+      },
+      "revId": "34d42f7c3e58e83904dc39bf67bec869abf4f9db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c4887ee_4b922f85",
         "filename": "secure_fw/spm/include/tfm_arch.h",
         "patchSetId": 5
