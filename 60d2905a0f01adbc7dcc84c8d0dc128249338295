@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "ef6857bf_76731925",
         "filename": "platform/ext/target/stm/common/stm32l5xx/CMakeLists.txt",
@@ -20,10 +21,34 @@
         "endChar": 1
       },
       "revId": "60d2905a0f01adbc7dcc84c8d0dc128249338295",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aedc9a2_0d4001d8",
+        "filename": "platform/ext/target/stm/common/stm32l5xx/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-03-01T17:13:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ef6857bf_76731925",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 1
+      },
+      "revId": "60d2905a0f01adbc7dcc84c8d0dc128249338295",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "59550f3d_1aec0d63",
         "filename": "platform/ext/target/stm/common/stm32l5xx/stm32l5xx_hal/Src/stm32l5xx_hal_hash.c",
@@ -37,10 +62,28 @@
       "side": 1,
       "message": "remove the extra spaces",
       "revId": "60d2905a0f01adbc7dcc84c8d0dc128249338295",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39fbe6fe_3678c947",
+        "filename": "platform/ext/target/stm/common/stm32l5xx/stm32l5xx_hal/Src/stm32l5xx_hal_hash.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-03-01T17:13:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "59550f3d_1aec0d63",
+      "revId": "60d2905a0f01adbc7dcc84c8d0dc128249338295",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "6e24d337_05465c1e",
         "filename": "platform/ext/target/stm/common/stm32l5xx/stm32l5xx_hal/Src/stm32l5xx_hal_hash_ex.c",
@@ -54,10 +97,28 @@
       "side": 1,
       "message": "remove the extra spaces",
       "revId": "60d2905a0f01adbc7dcc84c8d0dc128249338295",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "875d01a3_9a613c9a",
+        "filename": "platform/ext/target/stm/common/stm32l5xx/stm32l5xx_hal/Src/stm32l5xx_hal_hash_ex.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-03-01T17:13:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6e24d337_05465c1e",
+      "revId": "60d2905a0f01adbc7dcc84c8d0dc128249338295",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "aa2c9575_b83c7077",
         "filename": "platform/ext/target/stm/stm32l562e_dk/preload.cmake",
@@ -71,8 +132,25 @@
       "side": 1,
       "message": "Hi, since you add stm crypto hardware accelerator, could update the platform/ext/readme.rst file about the \u0027CRYPTO_HW_ACCELERATOR_TYPE\u0027 description?",
       "revId": "60d2905a0f01adbc7dcc84c8d0dc128249338295",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "387b43a4_56a3bd0e",
+        "filename": "platform/ext/target/stm/stm32l562e_dk/preload.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-03-01T17:13:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aa2c9575_b83c7077",
+      "revId": "60d2905a0f01adbc7dcc84c8d0dc128249338295",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
