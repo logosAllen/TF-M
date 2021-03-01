@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22a9bff1_a1e20816",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-03-01T13:17:12Z",
+      "side": 1,
+      "message": "tested on stm32l562e_dk which requires ITS_FLASH_MAX_ALIGNMENT\u003d8 it fixes the issue raised in\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/8164",
+      "revId": "2d9ff866e57fd97be510503daf05978ac9b11b0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
