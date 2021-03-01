@@ -215,6 +215,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7c4815d_369d0982",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-03-01T09:56:10Z",
+      "side": 1,
+      "message": "Might new interfaces are not needed. Hash info can be passed through shared memory, just like now with the primary slot (if I\u0027m not mistaken). But instead of calculating the secondary image hash value in TF-M runtime, I was thought that MCUboot could calculate (if enabled by build time) it at boot time and save the info to shared memory.\n\nSorry I did not get why the whole fap area is covered by the hash value.",
+      "parentUuid": "2b143aa9_7a10d2c3",
+      "range": {
+        "startLine": 287,
+        "startChar": 0,
+        "endLine": 393,
+        "endChar": 1
+      },
+      "revId": "1eafabb301b1833ecd08f9cd91ede7b981430eb9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b086c9a3_113c3fb2",
         "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
         "patchSetId": 2
@@ -250,6 +274,30 @@
       "side": 1,
       "message": "I checked the tlv.c and the two APIs(bootutil_tlv_iter_begin and bootutil_tlv_iter_next) in it are not suitable for interating the shared date TLV area as they refers to the image header: defination of the tlv inter is very encoupled with mcuboot.\n\nstruct image_tlv_iter {\n    const struct image_header *hdr;\n    const struct flash_area *fap;\n    uint16_t type;\n    bool prot;\n    uint32_t prot_end;\n    uint32_t tlv_off;\n    uint32_t tlv_end;\n};",
       "parentUuid": "b086c9a3_113c3fb2",
+      "range": {
+        "startLine": 431,
+        "startChar": 0,
+        "endLine": 447,
+        "endChar": 74
+      },
+      "revId": "1eafabb301b1833ecd08f9cd91ede7b981430eb9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59f3c82a_e076e567",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-03-01T09:56:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c88c8400_cc153919",
       "range": {
         "startLine": 431,
         "startChar": 0,
