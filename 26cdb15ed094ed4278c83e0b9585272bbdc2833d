@@ -33,6 +33,23 @@
       "message": "Besides, we are discussing on a new version to co-work with new MbedTLS version.",
       "revId": "26cdb15ed094ed4278c83e0b9585272bbdc2833d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55d1a1e0_206fb49f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000035
+      },
+      "writtenOn": "2021-03-02T02:47:17Z",
+      "side": 1,
+      "message": "AFAIK, Open CI has issues of supporting ACK test so far?\n@Karl\nIf it\u0027s true, then how could we verify this path (and further patches related to ACK test update)?",
+      "revId": "26cdb15ed094ed4278c83e0b9585272bbdc2833d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
