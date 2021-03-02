@@ -70,6 +70,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afc97f59_40bae9d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-03-02T13:56:14Z",
+      "side": 1,
+      "message": "Ran the PSA arch tests on both musca_s1 and FVP AN521, both with the new hash (8644bd00 - as highlighted in Summer Qin\u0027s comment) and with the one on the current master. PSA IPC tests are not shown, but they all pass when the patch is rebased on 1.2 (those tests are broken on master). Overall the new version doesn\u0027t seem to affect the tests, if anything there are less failures. Hope that\u0027s what you were looking for.\n\n8644bd00 - musca_s1\n\nSTORAGE\nTOTAL TESTS     : 17\nTOTAL PASSED    : 3\nTOTAL SIM ERROR : 0\nTOTAL FAILED    : 8\nTOTAL SKIPPED   : 6\n\nCRYPTO\nTOTAL TESTS     : 61\nTOTAL PASSED    : 43\nTOTAL SIM ERROR : 1\nTOTAL FAILED    : 17\nTOTAL SKIPPED   : 0\n\nINITIAL_ATTESTATION\nTOTAL TESTS     : 1\nTOTAL PASSED    : 1\nTOTAL SIM ERROR : 0\nTOTAL FAILED    : 0\nTOTAL SKIPPED   : 0\n\nmaster - musca_s1\n\nSTORAGE\nTOTAL TESTS     : 17\nTOTAL PASSED    : 3\nTOTAL SIM ERROR : 0\nTOTAL FAILED    : 8\nTOTAL SKIPPED   : 6\n\nCRYPTO\nTOTAL TESTS     : 61\nTOTAL PASSED    : 41\nTOTAL SIM ERROR : 1\nTOTAL FAILED    : 19\nTOTAL SKIPPED   : 0\n\nINITIAL_ATTESTATION\nTOTAL TESTS     : 1\nTOTAL PASSED    : 1\nTOTAL SIM ERROR : 0\nTOTAL FAILED    : 0\nTOTAL SKIPPED   : 0\n\n8644bd00 - an521\n\nSTORAGE\nTOTAL TESTS     : 17\nTOTAL PASSED    : 11\nTOTAL SIM ERROR : 0\nTOTAL FAILED    : 0\nTOTAL SKIPPED   : 6\n\nCRYPTO\nTOTAL TESTS     : 61\nTOTAL PASSED    : 45\nTOTAL SIM ERROR : 0\nTOTAL FAILED    : 15\nTOTAL SKIPPED   : 1\n\nINITIAL_ATTESTATION\nTOTAL TESTS     : 1\nTOTAL PASSED    : 1\nTOTAL SIM ERROR : 0\nTOTAL FAILED    : 0\nTOTAL SKIPPED   : 0\n\nmaster - an521\n\nSTORAGE\nTOTAL TESTS     : 17\nTOTAL PASSED    : 11\nTOTAL SIM ERROR : 0\nTOTAL FAILED    : 0\nTOTAL SKIPPED   : 6\n\nCRYPTO\nTOTAL TESTS     : 61\nTOTAL PASSED    : 43\nTOTAL SIM ERROR : 0\nTOTAL FAILED    : 17\nTOTAL SKIPPED   : 1\n\nINITIAL_ATTESTATION\nTOTAL TESTS     : 1\nTOTAL PASSED    : 1\nTOTAL SIM ERROR : 0\nTOTAL FAILED    : 0\nTOTAL SKIPPED   : 0",
+      "parentUuid": "c2c728a6_035d0000",
+      "revId": "26cdb15ed094ed4278c83e0b9585272bbdc2833d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19f64e1b_9a9b590d",
@@ -83,6 +101,30 @@
       "writtenOn": "2021-03-02T07:37:33Z",
       "side": 1,
       "message": "seems the commit id is not correct. \u00278644bd00\u0027 is \u0027musca_s1 support\u0027.\nPlease double check it.",
+      "range": {
+        "startLine": 166,
+        "startChar": 41,
+        "endLine": 166,
+        "endChar": 48
+      },
+      "revId": "26cdb15ed094ed4278c83e0b9585272bbdc2833d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96b5c922_ce97ec1e",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000496
+      },
+      "writtenOn": "2021-03-02T13:56:14Z",
+      "side": 1,
+      "message": "Hadn\u0027t noticed the last commit. Thanks",
+      "parentUuid": "19f64e1b_9a9b590d",
       "range": {
         "startLine": 166,
         "startChar": 41,
