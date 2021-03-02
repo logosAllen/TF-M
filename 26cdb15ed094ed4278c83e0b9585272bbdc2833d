@@ -16,6 +16,23 @@
       "message": "Put -1 at first to avoid merging it immediately (sorry for doing so).\n\nThe PSA ACK test is directly updated in this patch. Has this new version been tested with other platforms? Has it also been verified with Secure Partitions?\nCould you please share some test logs, at least including some platforms and key partitions?",
       "revId": "26cdb15ed094ed4278c83e0b9585272bbdc2833d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e352c20_726aee90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-02T01:33:59Z",
+      "side": 1,
+      "message": "Besides, we are discussing on a new version to co-work with new MbedTLS version.",
+      "revId": "26cdb15ed094ed4278c83e0b9585272bbdc2833d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
