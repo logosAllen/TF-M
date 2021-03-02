@@ -226,6 +226,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c1112c2_7a9b1085",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-02T02:16:36Z",
+      "side": 1,
+      "message": "Sorry I mis-leaded Summer yesterday -- there are lines for v8.0 baseline and mainline, the subsequent features mostly happen on mainline, but the TRD feature here do support in a baseline implement.\nIn short, there are baselines under 8.1 version.",
+      "parentUuid": "26b556f0_932cd7d2",
+      "range": {
+        "startLine": 941,
+        "startChar": 13,
+        "endLine": 941,
+        "endChar": 35
+      },
+      "revId": "34d42f7c3e58e83904dc39bf67bec869abf4f9db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c4887ee_4b922f85",
         "filename": "secure_fw/spm/include/tfm_arch.h",
         "patchSetId": 5
