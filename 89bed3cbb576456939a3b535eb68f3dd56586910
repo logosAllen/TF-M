@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61d7a07e_0d7bbd53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-02T03:40:29Z",
+      "side": 1,
+      "message": "Looks good.\n\nwith this patch, the structure \u0027tfm_arch_ctx_t\u0027 is unnecessary -- the only usge for this strucutre is to calculatating the offset to state context; so you can use a marco for this size.\n\nAnd mention one line somewhere:\n\nBe careful when updating calle registers - the position in the caller stack is differrent under each architectures!",
+      "revId": "89bed3cbb576456939a3b535eb68f3dd56586910",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20f5e92b_cd7d8c17",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-02T03:40:29Z",
+      "side": 1,
+      "message": "Now you pushed all context into each thread\u0027s context; then you dont need to swap them by giving a background context to tfm_pendsv_do_schedule().\n\nYou just need to get the new stack pointer, and then do poping.\n\nwhich means you dont need to give r0 as input here -- just get the returned context of the next thread.",
+      "range": {
+        "startLine": 64,
+        "startChar": 21,
+        "endLine": 64,
+        "endChar": 44
+      },
+      "revId": "89bed3cbb576456939a3b535eb68f3dd56586910",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27470939_2021c1ee",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-02T03:40:29Z",
+      "side": 1,
+      "message": "\u0027void *\u0027 or \u0027uintptr_t\u0027, instead of \u0027uintptr_t *\u0027.\n\nvoid * for a pointer;\nuintptr_t for a pointer number.\n\nBut here indicates it is a uintptr type pointer.",
+      "range": {
+        "startLine": 755,
+        "startChar": 28,
+        "endLine": 755,
+        "endChar": 38
+      },
+      "revId": "89bed3cbb576456939a3b535eb68f3dd56586910",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de1cea7a_927138c4",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_thread.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-02T03:40:29Z",
+      "side": 1,
+      "message": "Can we make this into the return value? To be pricisely you need to check if the container is NULL or not before you set the value.\n\nif (container !\u003d NULL) *container \u003d value;",
+      "range": {
+        "startLine": 110,
+        "startChar": 26,
+        "endLine": 110,
+        "endChar": 39
+      },
+      "revId": "89bed3cbb576456939a3b535eb68f3dd56586910",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2879e80_a6eb5740",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_thread.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-02T03:40:29Z",
+      "side": 1,
+      "message": "Remove the lines from 41 till 47. Unnecessary in a thread.h",
+      "range": {
+        "startLine": 41,
+        "startChar": 16,
+        "endLine": 41,
+        "endChar": 17
+      },
+      "revId": "89bed3cbb576456939a3b535eb68f3dd56586910",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
