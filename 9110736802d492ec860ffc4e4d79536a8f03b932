@@ -16,6 +16,52 @@
       "message": "Thank you for your effort \u0026 time to make IAR work on PSoC64.",
       "revId": "9110736802d492ec860ffc4e4d79536a8f03b932",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ed728d6_6b51ca05",
+        "filename": "platform/ext/common/iar/tfm_common_s.icf",
+        "patchSetId": 7
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-03-03T03:39:06Z",
+      "side": 1,
+      "message": "2021",
+      "range": {
+        "startLine": 3,
+        "startChar": 17,
+        "endLine": 3,
+        "endChar": 26
+      },
+      "revId": "9110736802d492ec860ffc4e4d79536a8f03b932",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ee7aef9_890eb159",
+        "filename": "platform/ext/target/cypress/psoc64/Device/Source/iar/startup_psoc64_s.s",
+        "patchSetId": 7
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-03-03T03:39:06Z",
+      "side": 1,
+      "message": "2021",
+      "range": {
+        "startLine": 4,
+        "startChar": 18,
+        "endLine": 4,
+        "endChar": 27
+      },
+      "revId": "9110736802d492ec860ffc4e4d79536a8f03b932",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
