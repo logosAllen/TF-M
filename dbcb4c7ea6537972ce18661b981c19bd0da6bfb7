@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5967daa5_0f20e450",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-03T10:30:35Z",
+      "side": 1,
+      "message": "May I know the benefit of moving the structure into the stack?\nIs the context placed at the fixed top of the stack, or dynamically located according SP?",
+      "revId": "dbcb4c7ea6537972ce18661b981c19bd0da6bfb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b69917e8_a3f9bb5f",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-03T10:30:35Z",
+      "side": 1,
+      "message": "It looks like SP register value doesn\u0027t change while storing the r1 and r2 into the stack.",
+      "revId": "dbcb4c7ea6537972ce18661b981c19bd0da6bfb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4669b87_3acfa81b",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-03T10:30:35Z",
+      "side": 1,
+      "message": "But the return type is uint32_t.",
+      "range": {
+        "startLine": 752,
+        "startChar": 10,
+        "endLine": 752,
+        "endChar": 37
+      },
+      "revId": "dbcb4c7ea6537972ce18661b981c19bd0da6bfb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27f627e4_7efa28d3",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-03T10:30:35Z",
+      "side": 1,
+      "message": "Why not defining a specific variable next_ctx_ptr to hold the next thread\u0027s context?",
+      "range": {
+        "startLine": 795,
+        "startChar": 8,
+        "endLine": 795,
+        "endChar": 15
+      },
+      "revId": "dbcb4c7ea6537972ce18661b981c19bd0da6bfb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
