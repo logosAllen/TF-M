@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62fb2ce7_a4341e55",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-03-03T09:52:36Z",
+      "side": 1,
+      "message": "The context pointer of the current thread has been updated, so it needs to be passed to the thread context.",
+      "parentUuid": "20f5e92b_cd7d8c17",
+      "range": {
+        "startLine": 64,
+        "startChar": 21,
+        "endLine": 64,
+        "endChar": 44
+      },
+      "revId": "89bed3cbb576456939a3b535eb68f3dd56586910",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27470939_2021c1ee",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-02T03:40:29Z",
       "side": 1,
       "message": "\u0027void *\u0027 or \u0027uintptr_t\u0027, instead of \u0027uintptr_t *\u0027.\n\nvoid * for a pointer;\nuintptr_t for a pointer number.\n\nBut here indicates it is a uintptr type pointer.",
+      "range": {
+        "startLine": 755,
+        "startChar": 28,
+        "endLine": 755,
+        "endChar": 38
+      },
+      "revId": "89bed3cbb576456939a3b535eb68f3dd56586910",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d972559f_c84c5669",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-03-03T09:52:36Z",
+      "side": 1,
+      "message": "Changed the API.",
+      "parentUuid": "27470939_2021c1ee",
       "range": {
         "startLine": 755,
         "startChar": 28,
@@ -87,6 +135,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff2cf9e3_e999c7fa",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_thread.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-03-03T09:52:36Z",
+      "side": 1,
+      "message": "Changed API.",
+      "parentUuid": "de1cea7a_927138c4",
+      "range": {
+        "startLine": 110,
+        "startChar": 26,
+        "endLine": 110,
+        "endChar": 39
+      },
+      "revId": "89bed3cbb576456939a3b535eb68f3dd56586910",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2879e80_a6eb5740",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-03-02T03:40:29Z",
       "side": 1,
       "message": "Remove the lines from 41 till 47. Unnecessary in a thread.h",
+      "range": {
+        "startLine": 41,
+        "startChar": 16,
+        "endLine": 41,
+        "endChar": 17
+      },
+      "revId": "89bed3cbb576456939a3b535eb68f3dd56586910",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21be5ef1_26770675",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_thread.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-03-03T09:52:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2879e80_a6eb5740",
       "range": {
         "startLine": 41,
         "startChar": 16,
