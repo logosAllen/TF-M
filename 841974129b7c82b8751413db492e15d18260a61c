@@ -34,6 +34,207 @@
       "parentUuid": "748ad4c8_8548a416",
       "revId": "841974129b7c82b8751413db492e15d18260a61c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c5714d0_c3fe205e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-03-04T03:19:32Z",
+      "side": 1,
+      "message": "It is okay for me, just some minor comments.",
+      "revId": "841974129b7c82b8751413db492e15d18260a61c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "500caa3d_70034395",
+        "filename": "platform/ext/target/stm/common/stm32l5xx/accelerator/stm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-03-04T03:19:32Z",
+      "side": 1,
+      "message": "is this correct? I think it should be stm",
+      "range": {
+        "startLine": 13,
+        "startChar": 25,
+        "endLine": 13,
+        "endChar": 31
+      },
+      "revId": "841974129b7c82b8751413db492e15d18260a61c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10736ee8_bb37a665",
+        "filename": "platform/ext/target/stm/common/stm32l5xx/accelerator/stm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-03-04T03:19:32Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 22,
+        "startChar": 25,
+        "endLine": 22,
+        "endChar": 30
+      },
+      "revId": "841974129b7c82b8751413db492e15d18260a61c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d891ed_04aa13df",
+        "filename": "platform/ext/target/stm/nucleo_l552ze_q/accelerator/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-03-04T03:19:32Z",
+      "side": 1,
+      "message": "align",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 1
+      },
+      "revId": "841974129b7c82b8751413db492e15d18260a61c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85958ba4_defb4493",
+        "filename": "platform/ext/target/stm/nucleo_l552ze_q/accelerator/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-03-04T03:19:32Z",
+      "side": 1,
+      "message": "align",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 8
+      },
+      "revId": "841974129b7c82b8751413db492e15d18260a61c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16bd884c_480f7040",
+        "filename": "platform/ext/target/stm/nucleo_l552ze_q/accelerator/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-03-04T03:19:32Z",
+      "side": 1,
+      "message": "align",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 4
+      },
+      "revId": "841974129b7c82b8751413db492e15d18260a61c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26c06493_974625cf",
+        "filename": "platform/ext/target/stm/stm32l562e_dk/accelerator/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-03-04T03:19:32Z",
+      "side": 1,
+      "message": "align",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 1
+      },
+      "revId": "841974129b7c82b8751413db492e15d18260a61c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6a63927_02153daa",
+        "filename": "platform/ext/target/stm/stm32l562e_dk/accelerator/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-03-04T03:19:32Z",
+      "side": 1,
+      "message": "align",
+      "range": {
+        "startLine": 92,
+        "startChar": 5,
+        "endLine": 92,
+        "endChar": 8
+      },
+      "revId": "841974129b7c82b8751413db492e15d18260a61c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c74f19c_20d48849",
+        "filename": "platform/ext/target/stm/stm32l562e_dk/accelerator/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-03-04T03:19:32Z",
+      "side": 1,
+      "message": "align",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 5
+      },
+      "revId": "841974129b7c82b8751413db492e15d18260a61c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
