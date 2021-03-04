@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "032b2a6a_38f984cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-04T13:00:40Z",
+      "side": 1,
+      "message": "It does be a common implementation. It is a bit different from what I thought. In kernel, the thread info is located at the top of thread\u0027s own stack. So I\u0027d like to confirm whether the thread context is fixed at the stack top or dynamically allocated according to the SP.",
+      "parentUuid": "00624bfd_c8bc3d8b",
+      "revId": "dbcb4c7ea6537972ce18661b981c19bd0da6bfb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b69917e8_a3f9bb5f",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "No, and it\u0027s not necessary to change. Later PSP will be updated to the SP of the next thread finally.\nWhat we need is only the address of the context.",
       "parentUuid": "b69917e8_a3f9bb5f",
+      "revId": "dbcb4c7ea6537972ce18661b981c19bd0da6bfb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e62f6dc_d34ca6fd",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-04T13:00:40Z",
+      "side": 1,
+      "message": "I mean, as the comment says, it makes room for the context. However, if the SP doesn\u0027t change, where does the room come from?\nIs it possible to put a diagram here to demonstrate the stack layout?",
+      "parentUuid": "98ec3aee_61162c33",
       "revId": "dbcb4c7ea6537972ce18661b981c19bd0da6bfb7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -118,6 +154,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbd9b6e8_deca9b8b",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-04T13:00:40Z",
+      "side": 1,
+      "message": "ACK. What a complex return.",
+      "parentUuid": "63bd9006_4c32a099",
+      "range": {
+        "startLine": 752,
+        "startChar": 10,
+        "endLine": 752,
+        "endChar": 37
+      },
+      "revId": "dbcb4c7ea6537972ce18661b981c19bd0da6bfb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27f627e4_7efa28d3",
@@ -155,6 +215,30 @@
       "side": 1,
       "message": "Well, I\u0027m kind of lazy and do not want introduce a new variable.\nSo this code is a little confusing?\nIf yes, then a new variable is necessary.",
       "parentUuid": "27f627e4_7efa28d3",
+      "range": {
+        "startLine": 795,
+        "startChar": 8,
+        "endLine": 795,
+        "endChar": 15
+      },
+      "revId": "dbcb4c7ea6537972ce18661b981c19bd0da6bfb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fe0ff21_eddb3d95",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-04T13:00:40Z",
+      "side": 1,
+      "message": "I think it is ok to assign a single variable to contain multiple usages.\nThe problem is the ctx variable itself is the input parameter. IMHO it will be better to assign a dedicated variable to hold the output.",
+      "parentUuid": "fca937cd_5c71fa91",
       "range": {
         "startLine": 795,
         "startChar": 8,
