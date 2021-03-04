@@ -53,6 +53,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "808cf8ee_1a6cdbcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-03-04T17:49:58Z",
+      "side": 1,
+      "message": "Thanks for the review",
+      "parentUuid": "5c5714d0_c3fe205e",
+      "revId": "841974129b7c82b8751413db492e15d18260a61c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "500caa3d_70034395",
@@ -66,6 +84,30 @@
       "writtenOn": "2021-03-04T03:19:32Z",
       "side": 1,
       "message": "is this correct? I think it should be stm",
+      "range": {
+        "startLine": 13,
+        "startChar": 25,
+        "endLine": 13,
+        "endChar": 31
+      },
+      "revId": "841974129b7c82b8751413db492e15d18260a61c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceb12041_2833401b",
+        "filename": "platform/ext/target/stm/common/stm32l5xx/accelerator/stm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-03-04T17:49:58Z",
+      "side": 1,
+      "message": "Ack, thanks",
+      "parentUuid": "500caa3d_70034395",
       "range": {
         "startLine": 13,
         "startChar": 25,
@@ -99,6 +141,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "999bde09_4d66f4d2",
+        "filename": "platform/ext/target/stm/common/stm32l5xx/accelerator/stm.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-03-04T17:49:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "10736ee8_bb37a665",
+      "range": {
+        "startLine": 22,
+        "startChar": 25,
+        "endLine": 22,
+        "endChar": 30
+      },
+      "revId": "841974129b7c82b8751413db492e15d18260a61c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77d891ed_04aa13df",
@@ -112,6 +178,30 @@
       "writtenOn": "2021-03-04T03:19:32Z",
       "side": 1,
       "message": "align",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 1
+      },
+      "revId": "841974129b7c82b8751413db492e15d18260a61c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1dd350b_cf029331",
+        "filename": "platform/ext/target/stm/nucleo_l552ze_q/accelerator/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-03-04T17:49:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "77d891ed_04aa13df",
       "range": {
         "startLine": 49,
         "startChar": 0,
@@ -145,6 +235,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3bba4d3_c6092149",
+        "filename": "platform/ext/target/stm/nucleo_l552ze_q/accelerator/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-03-04T17:49:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "85958ba4_defb4493",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 8
+      },
+      "revId": "841974129b7c82b8751413db492e15d18260a61c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16bd884c_480f7040",
@@ -158,6 +272,30 @@
       "writtenOn": "2021-03-04T03:19:32Z",
       "side": 1,
       "message": "align",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 4
+      },
+      "revId": "841974129b7c82b8751413db492e15d18260a61c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff46b9ac_2bbf21d8",
+        "filename": "platform/ext/target/stm/nucleo_l552ze_q/accelerator/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-03-04T17:49:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "16bd884c_480f7040",
       "range": {
         "startLine": 83,
         "startChar": 0,
@@ -191,6 +329,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1f2bd44_bdedee63",
+        "filename": "platform/ext/target/stm/stm32l562e_dk/accelerator/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-03-04T17:49:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "26c06493_974625cf",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 1
+      },
+      "revId": "841974129b7c82b8751413db492e15d18260a61c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6a63927_02153daa",
@@ -214,6 +376,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3a605bd_c0889747",
+        "filename": "platform/ext/target/stm/stm32l562e_dk/accelerator/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-03-04T17:49:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f6a63927_02153daa",
+      "range": {
+        "startLine": 92,
+        "startChar": 5,
+        "endLine": 92,
+        "endChar": 8
+      },
+      "revId": "841974129b7c82b8751413db492e15d18260a61c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c74f19c_20d48849",
@@ -227,6 +413,30 @@
       "writtenOn": "2021-03-04T03:19:32Z",
       "side": 1,
       "message": "align",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 5
+      },
+      "revId": "841974129b7c82b8751413db492e15d18260a61c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b926f23_2c484bba",
+        "filename": "platform/ext/target/stm/stm32l562e_dk/accelerator/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-03-04T17:49:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6c74f19c_20d48849",
       "range": {
         "startLine": 94,
         "startChar": 0,
