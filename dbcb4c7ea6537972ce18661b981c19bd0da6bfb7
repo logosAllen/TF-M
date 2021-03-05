@@ -54,6 +54,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91313cc4_7024475a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-03-05T03:56:14Z",
+      "side": 1,
+      "message": "Is top high or low address?\nIn our impl. there are two parts of context:\n1. Archtecture saved ones (r0-r4, ReturnAddress, LR, etc...)\n2. Callee-registers and thread context(psp, psplim, EXC_RETURN value, etc...)\nThe address of part #1 is unknown as it is stacked when exception happens at anytime.\nThe address of part #2 is unknown as well because they are pushed above part #1.",
+      "parentUuid": "032b2a6a_38f984cf",
+      "revId": "dbcb4c7ea6537972ce18661b981c19bd0da6bfb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b69917e8_a3f9bb5f",
@@ -103,6 +121,24 @@
       "side": 1,
       "message": "I mean, as the comment says, it makes room for the context. However, if the SP doesn\u0027t change, where does the room come from?\nIs it possible to put a diagram here to demonstrate the stack layout?",
       "parentUuid": "98ec3aee_61162c33",
+      "revId": "dbcb4c7ea6537972ce18661b981c19bd0da6bfb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a4a9327_7c1b6982",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-03-05T03:56:14Z",
+      "side": 1,
+      "message": "When the exception happens, the arthtechture has put caller-saved registers and other information such as LR to the stack and the SP points to the top (lower address). And callee registers (including psp, psmlimit and so on) are pushed above (lower address).\nThe room is on the stack, but we don\u0027t have to change the SP. For the assembly here, it does not use stack.\nAnd when the thread is scheduled back later, the psp will set to the right address (line #79)",
+      "parentUuid": "4e62f6dc_d34ca6fd",
       "revId": "dbcb4c7ea6537972ce18661b981c19bd0da6bfb7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -178,6 +214,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "522d270f_4910a510",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-03-05T03:56:14Z",
+      "side": 1,
+      "message": "Well, it is. 😉",
+      "parentUuid": "cbd9b6e8_deca9b8b",
+      "range": {
+        "startLine": 752,
+        "startChar": 10,
+        "endLine": 752,
+        "endChar": 37
+      },
+      "revId": "dbcb4c7ea6537972ce18661b981c19bd0da6bfb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27f627e4_7efa28d3",
@@ -239,6 +299,30 @@
       "side": 1,
       "message": "I think it is ok to assign a single variable to contain multiple usages.\nThe problem is the ctx variable itself is the input parameter. IMHO it will be better to assign a dedicated variable to hold the output.",
       "parentUuid": "fca937cd_5c71fa91",
+      "range": {
+        "startLine": 795,
+        "startChar": 8,
+        "endLine": 795,
+        "endChar": 15
+      },
+      "revId": "dbcb4c7ea6537972ce18661b981c19bd0da6bfb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d41d513f_b9ff11de",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-03-05T03:56:14Z",
+      "side": 1,
+      "message": "Hmmm, OK.",
+      "parentUuid": "4fe0ff21_eddb3d95",
       "range": {
         "startLine": 795,
         "startChar": 8,
