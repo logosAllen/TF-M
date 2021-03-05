@@ -15,6 +15,8 @@
 #include "tfm_nspm.h"
 #include "ffm/spm_error_base.h"
 
+extern struct stateless_service_tracking_t stateless_service_ref[];
+
 uint32_t tfm_spm_client_psa_framework_version(void)
 {
     return PSA_FRAMEWORK_VERSION;
@@ -141,13 +143,21 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle, int32_t type,
         client_id = tfm_spm_partition_get_running_partition_id();
     }
 
-    conn_handle = tfm_spm_to_handle_instance(handle);
+    /* allocate space from handle pool for static handle. */
+    if (IS_STATIC_HANDLE(handle)) {
+        service = stateless_service_ref[(uint32_t)handle-1].p_service;
+        conn_handle = tfm_spm_create_conn_handle(service, client_id);
+        handle = tfm_spm_to_user_handle(conn_handle);
+    } else {
+        conn_handle = tfm_spm_to_handle_instance(handle);
+        service = conn_handle->service;
+    }
+
     /* It is a PROGRAMMER ERROR if an invalid handle was passed. */
     if (tfm_spm_validate_conn_handle(conn_handle, client_id) != SPM_SUCCESS) {
         TFM_PROGRAMMER_ERROR(ns_caller, PSA_ERROR_PROGRAMMER_ERROR);
     }
 
-    service = conn_handle->service;
     if (!service) {
         /* FixMe: Need to implement one mechanism to resolve this failure. */
         tfm_core_panic();
