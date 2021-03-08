@@ -39,6 +39,30 @@
       },
       "revId": "f31b199c0ed6f05b5941c0f4f631d21845da6a7c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4e558f7_595cf04b",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-03-08T18:03:29Z",
+      "side": 1,
+      "message": "For the vast majority of flash devices, erase_val is 0xFF. During ITS init, if the active_swap_count of a meta block is equal to the erase_val, then it means that the metadata block has not been successfully written since it was last erased, so it is invalid. ITS erases the invalid block, putting all bits back to the erase value.",
+      "parentUuid": "64bd9ae5_9573e108",
+      "range": {
+        "startLine": 173,
+        "startChar": 34,
+        "endLine": 173,
+        "endChar": 39
+      },
+      "revId": "f31b199c0ed6f05b5941c0f4f631d21845da6a7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
