@@ -52,6 +52,20 @@
 __attribute__((naked)) void PendSV_Handler(void)
 {
     __ASM volatile(
+#ifndef __ICCARM__
+        ".syntax unified                    \n"
+#endif
+        "movs    r0, #0x40                  \n"
+        "mov     r1, lr                     \n"
+        "tst     r0, r1                     \n" /* Check if NS is interrupted */
+        "beq     exc_return                 \n" /* Do not schedule */
+        "ldr     r0, =0xe000ed08            \n" /* Get MSP bottom from VTOR */
+        "ldr     r0, [r0]                   \n"
+        "ldr     r0, [r0]                   \n"
+        "subs    r0, #8                     \n" /* The stack seal */
+        "mrs     r1, msp                    \n"
+        "cmp     r0, r1                     \n" /* If MSP has contents */
+        "bne     exc_return                 \n" /* Do not schedule if it has */
         "mrs     r0, psp                    \n"
         "mrs     r1, psplim                 \n"
         "push    {r0, r1, r2, lr}           \n"
@@ -73,6 +87,7 @@ __attribute__((naked)) void PendSV_Handler(void)
         "mov     lr, r3                     \n"
         "msr     psp, r0                    \n"
         "msr     psplim, r1                 \n"
+        "exc_return:                        \n"
         "bx      lr                         \n"
     );
 }

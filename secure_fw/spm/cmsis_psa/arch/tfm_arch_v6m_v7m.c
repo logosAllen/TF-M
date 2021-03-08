@@ -52,6 +52,20 @@ extern void tfm_pendsv_do_schedule(void);
 __attribute__((naked)) void PendSV_Handler(void)
 {
     __ASM volatile(
+#ifndef __ICCARM__
+        ".syntax unified                    \n"
+#endif
+        "MOVS    r0, #0x40                  \n"
+        "MOV     r1, lr                     \n"
+        "TST     r0, r1                     \n" /* Check if NS is interrupted */
+        "BEQ     exc_return                 \n" /* Do not schedule */
+        "LDR     r0, =0xe000ed08            \n" /* Get MSP bottom from VTOR */
+        "LDR     r0, [r0]                   \n"
+        "LDR     r0, [r0]                   \n"
+        "SUBS    r0, #8                     \n" /* The stack seal */
+        "MRS     r1, msp                    \n"
+        "CMP     r0, r1                     \n" /* If MSP has contents */
+        "BNE     exc_return                 \n" /* Do not schedule if it has */
         "MRS     r0, psp                    \n"
         "PUSH    {r0, lr}                   \n"
         "PUSH    {r4-r7}                    \n"
@@ -71,6 +85,7 @@ __attribute__((naked)) void PendSV_Handler(void)
         "POP     {r0, r1}                   \n"
         "MOV     lr, r1                     \n"
         "MSR     psp, r0                    \n"
+        "exc_return:                        \n"
         "BX      lr                         \n"
     );
 }

@@ -55,6 +55,17 @@
 __attribute__((naked)) void PendSV_Handler(void)
 {
     __ASM volatile(
+        "tst     lr, #0x40                  \n" /* Check if NS is interrupted */
+        "it      eq                         \n"
+        "bxeq    lr                         \n" /* Do not schedule */
+        "ldr     r0, =0xe000ed08            \n" /* Get MSP bottom from VTOR */
+        "ldr     r0, [r0]                   \n"
+        "ldr     r0, [r0]                   \n"
+        "sub     r0, #8                     \n" /* The stack seal */
+        "mrs     r1, msp                    \n"
+        "cmp     r0, r1                     \n" /* If MSP has contents */
+        "it      ne                         \n"
+        "bxne    lr                         \n" /* Do not schedule if it has */
         "mrs     r0, psp                    \n"
         "mrs     r1, psplim                 \n"
         "push    {r0, r1, r2, lr}           \n"
