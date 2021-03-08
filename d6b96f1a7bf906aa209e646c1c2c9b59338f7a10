@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "a9c7a3d3_de0df2c4",
         "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
@@ -20,10 +21,10 @@
         "endChar": 17
       },
       "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "71945e29_7a63ee37",
         "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
@@ -44,10 +45,10 @@
         "endChar": 17
       },
       "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "a6bff89f_6aea935e",
         "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
@@ -68,10 +69,10 @@
         "endChar": 17
       },
       "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "3b9b3dff_38f1ede9",
         "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
@@ -92,10 +93,10 @@
         "endChar": 17
       },
       "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "72c9b21e_55921b86",
         "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
@@ -116,10 +117,34 @@
         "endChar": 17
       },
       "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddef2e74_f01e4f17",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-03-08T19:33:53Z",
+      "side": 1,
+      "message": "I\u0027m sorry, I don\u0027t quite understand your concern, can you explain more? I refactored to a context structure. This structure is populated regardless of whether logging is enabled, so it is always available via a debugger.",
+      "parentUuid": "72c9b21e_55921b86",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 17
+      },
+      "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "3a8d23e6_7e22da97",
         "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
@@ -133,10 +158,10 @@
       "side": 1,
       "message": "Does displaying xPSR here also make sense?",
       "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "d3a07db1_6ca98ceb",
         "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
@@ -151,10 +176,10 @@
       "message": "Sure. I left it out because it\u0027s easily accessible in GDB with \u0027info registers\u0027, but it costs little to have it here as well.",
       "parentUuid": "3a8d23e6_7e22da97",
       "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "9943234d_5e6bd66e",
         "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
@@ -169,10 +194,10 @@
       "message": "I think you also need to warn that Stacking (MemManage or BusFault) Errors do not guarantee that the register content is correct. Rest of errors",
       "parentUuid": "d3a07db1_6ca98ceb",
       "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "f932afac_47685b8d",
         "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
@@ -187,10 +212,10 @@
       "message": "Ok, thanks. Which values specifically are uncertain for those errors? Just the stack frame?",
       "parentUuid": "9943234d_5e6bd66e",
       "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "9d5fb7fb_716bdf91",
         "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
@@ -205,10 +230,10 @@
       "message": "Correct. If you get a Stacking Error on a MemManage, or BusFault, you cannot rely on the processor having stacked the ESF. So the stacking frame contents (r0-r3, r12, LR,  return address, xPSR) should be presented with a warning: \"May be non valid\", or similar.",
       "parentUuid": "f932afac_47685b8d",
       "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "316af90a_1593b780",
         "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
@@ -223,10 +248,10 @@
       "message": "Done",
       "parentUuid": "9d5fb7fb_716bdf91",
       "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": false
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "bf24fa63_71a1e03e",
         "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
@@ -240,10 +265,10 @@
       "side": 1,
       "message": "You should probably reset the error bits, here because the are sticky (unless you do this later)",
       "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "6fe6725f_dc924bfe",
         "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
@@ -258,10 +283,10 @@
       "message": "Which bits? Should I set the entire CFSR/HFSR/SFSR registers to 0? What about BFAR/MMFAR/SFAR?",
       "parentUuid": "bf24fa63_71a1e03e",
       "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "98ba66d7_0d097fc0",
         "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
@@ -276,10 +301,10 @@
       "message": "CFSR, SFSR bits are sticky. I think you need to write 1 to clear (but please, check the Zephyr implementation or the ARM manual :) )",
       "parentUuid": "6fe6725f_dc924bfe",
       "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "4d4c6946_55f0bc6c",
         "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
@@ -294,10 +319,10 @@
       "message": "Done",
       "parentUuid": "98ba66d7_0d097fc0",
       "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": false
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "0ed65125_453eb051",
         "filename": "secure_fw/spm/include/tfm_fatal_error.h",
@@ -317,10 +342,10 @@
         "endChar": 25
       },
       "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "0ebb88f1_5e24c506",
         "filename": "secure_fw/spm/include/tfm_fatal_error.h",
@@ -341,10 +366,10 @@
         "endChar": 25
       },
       "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "deeb372b_8917bd47",
         "filename": "secure_fw/spm/include/tfm_fatal_error.h",
@@ -358,10 +383,10 @@
       "side": 1,
       "message": "Maybe I missed some details here, but what if the error occurs in Non-Secure - then MSP, and PSP don\u0027t really give all the useful information.",
       "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "b35e92d0_fe562de9",
         "filename": "secure_fw/spm/include/tfm_fatal_error.h",
@@ -376,10 +401,10 @@
       "message": "You\u0027re right. Note that the exception frame is still taken from the correct stack. The MSP and PSP are passed here so we can get the correct values before the stack is pushed by calling functions. This is also why the handlers must be naked. I (re-)added printing of MSP_NS and PSP_NS.",
       "parentUuid": "deeb372b_8917bd47",
       "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": false
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "9d5ff55e_8c13922f",
         "filename": "secure_fw/spm/include/tfm_fatal_error.h",
@@ -399,10 +424,10 @@
         "endChar": 13
       },
       "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "cc13f790_58b26b23",
         "filename": "secure_fw/spm/include/tfm_fatal_error.h",
@@ -423,10 +448,10 @@
         "endChar": 13
       },
       "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "7213a750_6efa77a8",
         "filename": "secure_fw/spm/include/tfm_fatal_error.h",
@@ -447,8 +472,7 @@
         "endChar": 13
       },
       "revId": "d6b96f1a7bf906aa209e646c1c2c9b59338f7a10",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": false
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

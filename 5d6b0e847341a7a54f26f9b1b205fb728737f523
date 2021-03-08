@@ -16,6 +16,24 @@
       "message": "Hi everyone,\nThis patch has been here for a while, may I ask that:\n- Is this feature being used frequenctly on specific platform?\n- Can we rely on LOG API to output the message, or we need to create specific switch for it?\n- If it is not decided to put these logic in SPM, is it possible to put it in the platform scope?",
       "revId": "5d6b0e847341a7a54f26f9b1b205fb728737f523",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db9de2d0_b5fbee38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-03-08T19:33:53Z",
+      "side": 1,
+      "message": "I added this feature because I wished for it many times during my work on TFM. It\u0027s not platform-specific, but rather arch-specific, and all arches are covered in this patch. I\u0027m sorry, I don\u0027t quite understand your question about LOG API, I just used what I thought was the standard for the SPM, but it can easily be changed to use any other API.",
+      "parentUuid": "3142e7da_18c4acd9",
+      "revId": "5d6b0e847341a7a54f26f9b1b205fb728737f523",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
