@@ -90,6 +90,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1ffea6a_2a1c910e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-03-08T03:51:59Z",
+      "side": 1,
+      "message": "Hi Kevin,\nCould you introduce a bit why you do this change? you just mention what you do to implement it. I want to know some background, like benefits or some security considerations : ) reply in comments is okay.",
+      "revId": "dbcb4c7ea6537972ce18661b981c19bd0da6bfb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b69917e8_a3f9bb5f",
@@ -346,6 +363,29 @@
         "startChar": 8,
         "endLine": 795,
         "endChar": 15
+      },
+      "revId": "dbcb4c7ea6537972ce18661b981c19bd0da6bfb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a98c67c_eee9700f",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-03-08T03:51:59Z",
+      "side": 1,
+      "message": "typo: ctx_ptr",
+      "range": {
+        "startLine": 384,
+        "startChar": 4,
+        "endLine": 384,
+        "endChar": 10
       },
       "revId": "dbcb4c7ea6537972ce18661b981c19bd0da6bfb7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
