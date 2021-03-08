@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3142e7da_18c4acd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-08T01:45:10Z",
+      "side": 1,
+      "message": "Hi everyone,\nThis patch has been here for a while, may I ask that:\n- Is this feature being used frequenctly on specific platform?\n- Can we rely on LOG API to output the message, or we need to create specific switch for it?\n- If it is not decided to put these logic in SPM, is it possible to put it in the platform scope?",
+      "revId": "5d6b0e847341a7a54f26f9b1b205fb728737f523",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
