@@ -59,12 +59,6 @@ psa_status_t tfm_spm_client_psa_connect(uint32_t sid, uint32_t version,
         TFM_PROGRAMMER_ERROR(ns_caller, PSA_ERROR_CONNECTION_REFUSED);
     }
 
-    if (ns_caller) {
-        client_id = tfm_nspm_get_current_client_id();
-    } else {
-        client_id = tfm_spm_partition_get_running_partition_id();
-    }
-
     /*
      * It is a PROGRAMMER ERROR if the caller is not authorized to access the RoT
      * Service.
@@ -74,20 +68,26 @@ psa_status_t tfm_spm_client_psa_connect(uint32_t sid, uint32_t version,
     }
 
     /*
+     * It is a PROGRAMMER ERROR if the version of the RoT Service requested is not
+     * supported on the platform.
+     */
+    if (tfm_spm_check_client_version(service, version) != SPM_SUCCESS) {
+        TFM_PROGRAMMER_ERROR(ns_caller, PSA_ERROR_CONNECTION_REFUSED);
+    }
+
+    if (ns_caller) {
+        client_id = tfm_nspm_get_current_client_id();
+    } else {
+        client_id = tfm_spm_partition_get_running_partition_id();
+    }
+
+    /*
      * Create connection handle here since it is possible to return the error
      * code to client when creation fails.
      */
     connect_handle = tfm_spm_create_conn_handle(service, client_id);
     if (!connect_handle) {
         return PSA_ERROR_CONNECTION_BUSY;
-    }
-
-    /*
-     * It is a PROGRAMMER ERROR if the version of the RoT Service requested is not
-     * supported on the platform.
-     */
-    if (tfm_spm_check_client_version(service, version) != SPM_SUCCESS) {
-        TFM_PROGRAMMER_ERROR(ns_caller, PSA_ERROR_CONNECTION_REFUSED);
     }
 
     msg = tfm_spm_get_msg_buffer_from_conn_handle(connect_handle);
