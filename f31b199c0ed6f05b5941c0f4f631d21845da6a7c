@@ -63,6 +63,30 @@
       },
       "revId": "f31b199c0ed6f05b5941c0f4f631d21845da6a7c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13321b52_5b5a4aa6",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-09T03:29:51Z",
+      "side": 1,
+      "message": "Thanks for the details. Sorry that I cannot understand the code very well.\n\nThe active_swap_count looks to set by checking if erase_val \u003d\u003d 0x00:\n```\nfs_ctx-\u003emeta_block_header.active_swap_count \u003d\n                                    (fs_ctx-\u003ecfg-\u003eerase_val \u003d\u003d 0x00U) ? 1U : 0U;\n```\n\nMore stupid questions:\n- Who is responsible to set erase_val? Platform specific flash driver?\n- What\u0027s the purpose of erase_val? Does ITS initialization override flash content with the erase_val?\n- erase_val \u003d\u003d 0xFF may not fit some devices but why erase_val \u003d\u003d 0x00 can work?",
+      "parentUuid": "e4e558f7_595cf04b",
+      "range": {
+        "startLine": 173,
+        "startChar": 34,
+        "endLine": 173,
+        "endChar": 39
+      },
+      "revId": "f31b199c0ed6f05b5941c0f4f631d21845da6a7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
