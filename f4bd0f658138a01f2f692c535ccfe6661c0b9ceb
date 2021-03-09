@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77d5fb73_ed12c26f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-09T06:34:44Z",
+      "side": 1,
+      "message": "Please also rename the fatal_errors into other words.",
+      "revId": "f4bd0f658138a01f2f692c535ccfe6661c0b9ceb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfd4b471_f2c549e5",
@@ -243,6 +260,52 @@
         "startChar": 7,
         "endLine": 24,
         "endChar": 21
+      },
+      "revId": "f4bd0f658138a01f2f692c535ccfe6661c0b9ceb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ac88375_e63ff6ed",
+        "filename": "secure_fw/spm/include/tfm_fatal_error.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-09T06:34:44Z",
+      "side": 1,
+      "message": "This whole structure can be moved into the .c file, as it is private defination actually.",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "f4bd0f658138a01f2f692c535ccfe6661c0b9ceb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e5dc950_4f3bb6a1",
+        "filename": "secure_fw/spm/include/tfm_fatal_error.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-09T06:34:44Z",
+      "side": 1,
+      "message": "I understand the comment line is long, which causes you can not make them with indentation -- you can put comment lines just above the member variables to show an better aligned visualization.",
+      "range": {
+        "startLine": 33,
+        "startChar": 20,
+        "endLine": 33,
+        "endChar": 60
       },
       "revId": "f4bd0f658138a01f2f692c535ccfe6661c0b9ceb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
