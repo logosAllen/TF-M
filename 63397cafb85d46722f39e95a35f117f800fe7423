@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb0486e7_bdfeef33",
+        "filename": "docs/design_documents/tfm_fwu_service.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-09T05:50:17Z",
+      "side": 1,
+      "message": "Can it be restructured as:\n\n- ``active_image``: Indicates image location.\n\n    - ``true``: the running image.\n    - ``false``: the image in the passive(or staging) slot.",
+      "range": {
+        "startLine": 226,
+        "startChar": 24,
+        "endLine": 226,
+        "endChar": 49
+      },
+      "revId": "63397cafb85d46722f39e95a35f117f800fe7423",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d36f056_c913406a",
+        "filename": "docs/design_documents/tfm_fwu_service.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-09T05:50:17Z",
+      "side": 1,
+      "message": "Take care of 80-char please",
+      "revId": "63397cafb85d46722f39e95a35f117f800fe7423",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
