@@ -1,0 +1,360 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58b389b0_b60f3f8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-09T06:30:31Z",
+      "side": 1,
+      "message": "Thank you very much. I have put a detail review on the patch (looks more comments are given).\n\nPlease help to update this patch and pass the CI.\n\nPlease note that I suggest to merge (or abadon) the previous patch, as the symobls you added is all private to this fatal_error.c, which can be represented as preprocessors for quick usage.",
+      "revId": "f4bd0f658138a01f2f692c535ccfe6661c0b9ceb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfd4b471_f2c549e5",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 19
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-09T06:30:31Z",
+      "side": 1,
+      "message": "Add a condtional flag here and make it default off. Your platform can override this switch to turn it on.\n\nYou can check config_default.cmake to find an example, such as:\n\nTFM_IRQ_TEST\n\nWe can name it as: TFM_EXCEPTION_INFO_DUMP or similiar words.\n\nThe word \u0027rudimentary\u0027 is not common used, you can keep it in commit message but please avoid it in the source itself.",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "f4bd0f658138a01f2f692c535ccfe6661c0b9ceb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d17f2fb_83ea7bfd",
+        "filename": "secure_fw/spm/cmsis_func/arch.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-09T06:30:31Z",
+      "side": 1,
+      "message": "Here we just dump the exception content, while fatal_error sounds like this is a file for processing fatal error which similiar to \u0027assert()\u0027, \u0027panic()\u0027, or \u0027fatal()\u0027.\n\nAs the tfm_ prefix indicates this is a tfm specific feature - this prefix is abused a bit so you can see it everywhere. Here I think this functionaliy is common for all secure software, so we can remove the tfm_ prefix here.\n\nWe can say it as \u0027exception_info.h\u0027 or similiars.",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 25
+      },
+      "revId": "f4bd0f658138a01f2f692c535ccfe6661c0b9ceb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "601c562e_074ceb0f",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-09T06:30:31Z",
+      "side": 1,
+      "message": "Would here report an error? I saw other places files are __naked, but in v6_v7m it is not naked. And here we changed into naked again.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 13
+      },
+      "revId": "f4bd0f658138a01f2f692c535ccfe6661c0b9ceb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ce60f5a_21dfa051",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-09T06:30:31Z",
+      "side": 1,
+      "message": "Same question with the one in the tfm_arch_v8m_base.c",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 13
+      },
+      "revId": "f4bd0f658138a01f2f692c535ccfe6661c0b9ceb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fbc70b1_36501980",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-09T06:30:31Z",
+      "side": 1,
+      "message": "static\n\nThis file is contional included by cmake flag, remember. So if no one wants to dump exception info, this file wont be compiled.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 6
+      },
+      "revId": "f4bd0f658138a01f2f692c535ccfe6661c0b9ceb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1baa2fd_2ca35840",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-09T06:30:31Z",
+      "side": 1,
+      "message": "static?",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 18
+      },
+      "revId": "f4bd0f658138a01f2f692c535ccfe6661c0b9ceb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76a3ec78_7c986419",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-09T06:30:31Z",
+      "side": 1,
+      "message": "use spm_memcpy. The reason is we dont want to SPM API rely on toolchain symbols much, as when high level isoaltion is applied, SPM is a runtime binary all rely on itself to avoid share memcpy with partitions.",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 10
+      },
+      "revId": "f4bd0f658138a01f2f692c535ccfe6661c0b9ceb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4286a9ba_de02f231",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_fatal_error.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-09T06:30:31Z",
+      "side": 1,
+      "message": "As the comment in the header file, please update this part.",
+      "range": {
+        "startLine": 35,
+        "startChar": 7,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "f4bd0f658138a01f2f692c535ccfe6661c0b9ceb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fec501ef_68ee46f6",
+        "filename": "secure_fw/spm/include/tfm_fatal_error.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-09T06:30:31Z",
+      "side": 1,
+      "message": "I believe stdint is good enough?",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 18
+      },
+      "revId": "f4bd0f658138a01f2f692c535ccfe6661c0b9ceb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95ef10e1_8b5ac3f3",
+        "filename": "secure_fw/spm/include/tfm_fatal_error.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-09T06:30:31Z",
+      "side": 1,
+      "message": "\u0027exception_info_t\u0027 should be good enough?",
+      "range": {
+        "startLine": 24,
+        "startChar": 7,
+        "endLine": 24,
+        "endChar": 21
+      },
+      "revId": "f4bd0f658138a01f2f692c535ccfe6661c0b9ceb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66def71a_ff4e6628",
+        "filename": "secure_fw/spm/include/tfm_fatal_error.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-09T06:30:31Z",
+      "side": 1,
+      "message": "Is this relationship correct?\n\nTHere would be someone using v8m.main but not using security extenstion.\n\nSo here should be:\n\n#ifdef FAULT_STATUS_PRESENT\n#endif\n/* remember to leave one empty line here for more visual */\n#ifdef TRUSTZONE_PRESENT\n#endif\n/* remember to leave one empty line here for more visual */",
+      "range": {
+        "startLine": 39,
+        "startChar": 11,
+        "endLine": 39,
+        "endChar": 28
+      },
+      "revId": "f4bd0f658138a01f2f692c535ccfe6661c0b9ceb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4851be9_fdc72a54",
+        "filename": "secure_fw/spm/include/tfm_fatal_error.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-09T06:30:31Z",
+      "side": 1,
+      "message": "Minor one: print is a word alway leads to \u0027printf\u0027 as when other dump method is supported, exception info is not only being printed by console, can we use other words like \u0027dump\u0027 or other words?",
+      "range": {
+        "startLine": 64,
+        "startChar": 5,
+        "endLine": 64,
+        "endChar": 16
+      },
+      "revId": "f4bd0f658138a01f2f692c535ccfe6661c0b9ceb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3c458cb_5338d212",
+        "filename": "secure_fw/spm/include/tfm_fatal_error.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-09T06:30:31Z",
+      "side": 1,
+      "message": "In general, we put things in header with this order:\n\npreprocessors....\n\ntypes...\n\nfunctions prototypes...\n\nplease help to adjust it.",
+      "revId": "f4bd0f658138a01f2f692c535ccfe6661c0b9ceb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f695df77_dfb226eb",
+        "filename": "secure_fw/spm/include/tfm_fatal_error.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-09T06:30:31Z",
+      "side": 1,
+      "message": "Here we need to define this value based on the configurations you provided in the build system (TFM configuration switches are TFM specific so it would be good to add a TFM_ for easy later on update, for example unify them into TFMCFG_ or something for easy scripting):\n\n#if TFM_EXCEPTION_INFO_DUMP \u003d\u003d 1 /* Rely on the value instead of using ifdef, this would reminder users defing this preprocessor or they would got a compile error */\n..... /* all you have now */\n#else\n#define EXCEPTION_INFO(exception_type)\n#endif",
+      "range": {
+        "startLine": 85,
+        "startChar": 8,
+        "endLine": 85,
+        "endChar": 22
+      },
+      "revId": "f4bd0f658138a01f2f692c535ccfe6661c0b9ceb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53150377_0e6cab64",
+        "filename": "secure_fw/spm/include/tfm_fatal_error.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-09T06:30:31Z",
+      "side": 1,
+      "message": "As you have put the preprocessor implementations above (STORE_CONTEXT and PRINT_EXECTIPON_INFO), you can just combine them instead of separating them, unless these are prepartions for incoming features and you explained them.",
+      "range": {
+        "startLine": 86,
+        "startChar": 10,
+        "endLine": 86,
+        "endChar": 18
+      },
+      "revId": "f4bd0f658138a01f2f692c535ccfe6661c0b9ceb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
