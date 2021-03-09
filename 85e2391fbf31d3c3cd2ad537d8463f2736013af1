@@ -1,0 +1,411 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f0057b8_6ad4a8ba",
+        "filename": "bl2/src/shared_data.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-09T05:35:10Z",
+      "side": 1,
+      "message": "nit: Please put standard C library include at the beginning of the include list.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e948f88_ad2f5aa1",
+        "filename": "bl2/src/shared_data.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-09T05:35:10Z",
+      "side": 1,
+      "message": "Probably it requires a MASK to make sure sw_module won\u0027t overflow after \u003c\u003c 6.",
+      "range": {
+        "startLine": 15,
+        "startChar": 43,
+        "endLine": 15,
+        "endChar": 52
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff7493cb_b4ef0e3c",
+        "filename": "bl2/src/shared_data.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-09T05:35:10Z",
+      "side": 1,
+      "message": "This shift can be represented by a MACRO as well.",
+      "range": {
+        "startLine": 15,
+        "startChar": 57,
+        "endLine": 15,
+        "endChar": 58
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cef6cc7e_efcdfab9",
+        "filename": "bl2/src/shared_data.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-09T05:35:10Z",
+      "side": 1,
+      "message": "If the tlv_magic is not expected, is it more safe to report an error?\nOr is it expected that this tlv_magic should not equal to SHARED_DATA_TLV_INFO_MAGIC?",
+      "range": {
+        "startLine": 42,
+        "startChar": 39,
+        "endLine": 42,
+        "endChar": 65
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79939278_a8eea758",
+        "filename": "bl2/src/shared_data.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-09T05:35:10Z",
+      "side": 1,
+      "message": "Probably check if (offset \u003c tlv_end) here?",
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1abbd697_51bd846f",
+        "filename": "bl2/src/shared_data.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-09T05:35:10Z",
+      "side": 1,
+      "message": "Can we combine those comparisons and set?",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 5
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "757ecb1e_fe7ec197",
+        "filename": "cmake/install.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-09T05:35:10Z",
+      "side": 1,
+      "message": "nit: add additional indentation before DESTINATION",
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c80486be_405af563",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-09T05:35:10Z",
+      "side": 1,
+      "message": "It is not recommended to add conditional check in this file since all these are default values.\nBut don\u0027t worry.\nYou can set it as ON here and add the same entry with OFF in config/tfm_ipc_config_default.cmake.",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 7
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d371ae47_99995a96",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-09T05:35:10Z",
+      "side": 1,
+      "message": "This condition check can be removed and copy line 171 with OFF value to config/tfm_ipc_config_default.cmake.",
+      "range": {
+        "startLine": 170,
+        "startChar": 3,
+        "endLine": 170,
+        "endChar": 32
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef3777bf_1fb4df13",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/mcuboot_utilities.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-09T05:35:10Z",
+      "side": 1,
+      "message": "Why ${CMAKE_BINARY_DIR} is included here?",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 26
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6904cc5_f19c5325",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-09T05:35:10Z",
+      "side": 1,
+      "message": "TFM_SUCCESS?",
+      "range": {
+        "startLine": 116,
+        "startChar": 44,
+        "endLine": 116,
+        "endChar": 55
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d93b120a_f943e0e7",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-09T05:35:10Z",
+      "side": 1,
+      "message": "To make it shorter, it can be simplified as \n\nif (convert_id_from_bl_to_mcuboot(bootloader_image_id, \u0026mcuboot_image_id)) {\n    ...\n}",
+      "range": {
+        "startLine": 128,
+        "startChar": 8,
+        "endLine": 128,
+        "endChar": 12
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f373b50_d2715bc3",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-09T05:35:10Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 132,
+        "startChar": 76,
+        "endLine": 133,
+        "endChar": 9
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b8a1b9e_90e29422",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-09T05:35:10Z",
+      "side": 1,
+      "message": ") {",
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9ac0b09_933c8950",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-09T05:35:10Z",
+      "side": 1,
+      "message": "it can be skipped here as it is already checked above",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 22
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "686d634a_ec02bfa2",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-09T05:35:10Z",
+      "side": 1,
+      "message": "Is it necessary to put it inside the loop?\nCheck the status each time after psa_hash_update()?",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 5
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f95d0af_9e3e8d4e",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-09T05:35:10Z",
+      "side": 1,
+      "message": "Can you please some simple API descriptions for the following APIs?",
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b00c389e_2df1f9d2",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-09T05:35:10Z",
+      "side": 1,
+      "message": "Add an empty line please.",
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92e64de4_a1ffa4aa",
+        "filename": "secure_fw/spm/include/tfm_boot_status.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-09T05:35:10Z",
+      "side": 1,
+      "message": "Similarly, we can define MASK and SHIFT macros",
+      "range": {
+        "startLine": 165,
+        "startChar": 57,
+        "endLine": 165,
+        "endChar": 58
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
