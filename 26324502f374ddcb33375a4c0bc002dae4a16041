@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd26e8bc_644219ef",
+        "filename": "cmake/install.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-09T05:45:47Z",
+      "side": 1,
+      "message": "Additional indentation please",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 8
+      },
+      "revId": "26324502f374ddcb33375a4c0bc002dae4a16041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4d128ac_38ce16db",
+        "filename": "secure_fw/partitions/firmware_update/tfm_firmware_update.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-09T05:45:47Z",
+      "side": 1,
+      "message": "Library model doesn\u0027t require query and reboot?",
+      "range": {
+        "startLine": 82,
+        "startChar": 15,
+        "endLine": 82,
+        "endChar": 28
+      },
+      "revId": "26324502f374ddcb33375a4c0bc002dae4a16041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62e682a2_d2f05462",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-09T05:45:47Z",
+      "side": 1,
+      "message": "Please use psa_panic() instead. Remove tfm_abort() then",
+      "range": {
+        "startLine": 460,
+        "startChar": 8,
+        "endLine": 460,
+        "endChar": 20
+      },
+      "revId": "26324502f374ddcb33375a4c0bc002dae4a16041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
