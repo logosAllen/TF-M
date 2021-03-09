@@ -198,6 +198,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03fc343b_def19129",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-09T02:55:28Z",
+      "side": 1,
+      "message": "I get your point now. I had an incorrect assumption that this implementation locates thread context at the top (lower address) of threat stack, as Kernel does.\nIt looks more reasonable to put stack above PSP as TF-M threads stack size may vary while Kernel stack size is always the same.\n\nI cannot find any obvious issue as the thread PSP won\u0027t change if it sleeps. The only question is, if a thread uses MSP, will its thread context be corrupted during sleeping? Or it it allowed to let a thread use MSP?",
+      "parentUuid": "9a4a9327_7c1b6982",
+      "revId": "dbcb4c7ea6537972ce18661b981c19bd0da6bfb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4669b87_3acfa81b",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
         "patchSetId": 2
