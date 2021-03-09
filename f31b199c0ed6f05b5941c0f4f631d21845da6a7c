@@ -87,6 +87,30 @@
       },
       "revId": "f31b199c0ed6f05b5941c0f4f631d21845da6a7c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30ac15bf_93c4c174",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-03-09T10:50:46Z",
+      "side": 1,
+      "message": "So when the filesystem is inited for the first time the flow is:\n-metadata blocks erased -\u003e active_swap_count contains erase_val\n-metadata blocks inited -\u003e active_swap_count set to 0 (or 1 if erase_val is 0x00, to avoid using the erase_val as a valid swap count)\n-then each block update, active_swap_count is incremented, avoiding ever using the erase_val as the swap count\n\nAfter a reboot, the active_swap_count could contain anything above, depending on when the reboot happened. ITS uses active_swap_count\u003d\u003derase_val as an indicator that no successful write has been done to a metadata block since it was last erased.\n\nThe erase value comes from the CMSIS Flash driver (TFM_HAL_ITS_FLASH_DRIVER.GetInfo()-\u003eerased_value), so it\u0027s set by each platform. It\u0027s a physical property of the flash device, the contents of each byte of a flash sector after it is erased (with the EraseSector() function).\n\nMost flash devices erase to all-bits-1 hence a 0xFF erase_val. The only TF-M platform that doesn\u0027t is the NXP one, which erases to all-bits-0 (erase_val\u003d\u003d0x00). This patch is intended to fix storage support for that platform. There\u0027s an NXP document here about it, since it is so unusual for a flash to erase to 0 https://community.nxp.com/t5/LPC-Microcontrollers-Knowledge/LPC55xx-Erased-Memory-State-0-or-1/ta-p/1135084",
+      "parentUuid": "13321b52_5b5a4aa6",
+      "range": {
+        "startLine": 173,
+        "startChar": 34,
+        "endLine": 173,
+        "endChar": 39
+      },
+      "revId": "f31b199c0ed6f05b5941c0f4f631d21845da6a7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
