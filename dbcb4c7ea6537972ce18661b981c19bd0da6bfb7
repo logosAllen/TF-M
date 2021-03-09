@@ -216,6 +216,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68a30380_1f4f9fa7",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-03-09T05:29:55Z",
+      "side": 1,
+      "message": "Secure Partition threads are NOT allowed to use MSP in the current design.",
+      "parentUuid": "03fc343b_def19129",
+      "revId": "dbcb4c7ea6537972ce18661b981c19bd0da6bfb7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4669b87_3acfa81b",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
         "patchSetId": 2
