@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0b81505_1aa8a8b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000530
+      },
+      "writtenOn": "2021-03-09T09:38:00Z",
+      "side": 1,
+      "message": "The implementation of the QSPI flash driver was copied from the Musca_a1 platform",
+      "parentUuid": "34f91977_d4e4b5c8",
+      "revId": "0b2365ade428916b2ada884e93cd9b5a5d89ca62",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cad6495_8e9f1ff2",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-03-08T14:41:40Z",
       "side": 1,
       "message": "one too many newlines",
+      "revId": "0b2365ade428916b2ada884e93cd9b5a5d89ca62",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afabce37_7b9e112e",
+        "filename": "platform/ext/target/musca_s1/Device/Config/device_cfg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000530
+      },
+      "writtenOn": "2021-03-09T09:38:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cad6495_8e9f1ff2",
       "revId": "0b2365ade428916b2ada884e93cd9b5a5d89ca62",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -58,6 +94,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b6514cf_25f3b824",
+        "filename": "platform/ext/target/musca_s1/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000530
+      },
+      "writtenOn": "2021-03-09T09:38:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07d1d3ed_619f34f2",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 3
+      },
+      "revId": "0b2365ade428916b2ada884e93cd9b5a5d89ca62",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f57717d_6365d46e",
@@ -71,6 +131,30 @@
       "writtenOn": "2021-03-08T14:41:40Z",
       "side": 1,
       "message": "0x0 for consistency",
+      "range": {
+        "startLine": 179,
+        "startChar": 38,
+        "endLine": 179,
+        "endChar": 39
+      },
+      "revId": "0b2365ade428916b2ada884e93cd9b5a5d89ca62",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21d9c0d7_9c643431",
+        "filename": "platform/ext/target/musca_s1/partition/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000530
+      },
+      "writtenOn": "2021-03-09T09:38:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f57717d_6365d46e",
       "range": {
         "startLine": 179,
         "startChar": 38,
