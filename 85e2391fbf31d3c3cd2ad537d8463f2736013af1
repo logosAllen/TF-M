@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8881fe7_41c0270f",
+        "filename": "bl2/src/shared_data.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-09T12:16:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f0057b8_6ad4a8ba",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e948f88_ad2f5aa1",
@@ -72,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7261ea7_5ea826f4",
+        "filename": "bl2/src/shared_data.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-09T12:16:07Z",
+      "side": 1,
+      "message": "add the uint16_t cast.\nThe shift is only used on this macro, so I do not perfer add another macro.",
+      "parentUuid": "ff7493cb_b4ef0e3c",
+      "range": {
+        "startLine": 15,
+        "startChar": 57,
+        "endLine": 15,
+        "endChar": 58
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cef6cc7e_efcdfab9",
         "filename": "bl2/src/shared_data.c",
         "patchSetId": 5
@@ -83,6 +131,30 @@
       "writtenOn": "2021-03-09T05:35:10Z",
       "side": 1,
       "message": "If the tlv_magic is not expected, is it more safe to report an error?\nOr is it expected that this tlv_magic should not equal to SHARED_DATA_TLV_INFO_MAGIC?",
+      "range": {
+        "startLine": 42,
+        "startChar": 39,
+        "endLine": 42,
+        "endChar": 65
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8349996a_e7163e7b",
+        "filename": "bl2/src/shared_data.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-09T12:16:07Z",
+      "side": 1,
+      "message": "This function will be removed after the mcuboot 1.7.2 has been integrated with tfm. The mcuboot repo provides the same interface. So I would like to keep it just as it is.",
+      "parentUuid": "cef6cc7e_efcdfab9",
       "range": {
         "startLine": 42,
         "startChar": 39,
@@ -150,6 +222,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "214935b9_03e232b1",
+        "filename": "cmake/install.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-09T12:16:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "757ecb1e_fe7ec197",
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c80486be_405af563",
@@ -163,6 +253,30 @@
       "writtenOn": "2021-03-09T05:35:10Z",
       "side": 1,
       "message": "It is not recommended to add conditional check in this file since all these are default values.\nBut don\u0027t worry.\nYou can set it as ON here and add the same entry with OFF in config/tfm_ipc_config_default.cmake.",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 7
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b17fd65_43165ce9",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-09T12:16:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c80486be_405af563",
       "range": {
         "startLine": 129,
         "startChar": 0,
@@ -198,6 +312,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10daf308_bb845568",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-09T12:16:07Z",
+      "side": 1,
+      "message": "Line 171 is not related to IPC mode or library mode. It is only impacted by whether the partition is turned on.",
+      "parentUuid": "d371ae47_99995a96",
+      "range": {
+        "startLine": 170,
+        "startChar": 3,
+        "endLine": 170,
+        "endChar": 32
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef3777bf_1fb4df13",
         "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/mcuboot_utilities.cmake",
         "patchSetId": 5
@@ -209,6 +347,30 @@
       "writtenOn": "2021-03-09T05:35:10Z",
       "side": 1,
       "message": "Why ${CMAKE_BINARY_DIR} is included here?",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 26
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "027ca258_571b47f3",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/mcuboot_utilities.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-09T12:16:07Z",
+      "side": 1,
+      "message": "Because the ./bl2/ext/mcuboot/mcuboot_config/mcuboot_config.h file is included by this partition. It is generated by cmake.",
+      "parentUuid": "ef3777bf_1fb4df13",
       "range": {
         "startLine": 20,
         "startChar": 10,
@@ -244,6 +406,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85a159be_f800909a",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-09T12:16:07Z",
+      "side": 1,
+      "message": "The APIs of the shim layer are defined with psa_status_t return value.",
+      "parentUuid": "b6904cc5_f19c5325",
+      "range": {
+        "startLine": 116,
+        "startChar": 44,
+        "endLine": 116,
+        "endChar": 55
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d93b120a_f943e0e7",
         "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
         "patchSetId": 5
@@ -255,6 +441,30 @@
       "writtenOn": "2021-03-09T05:35:10Z",
       "side": 1,
       "message": "To make it shorter, it can be simplified as \n\nif (convert_id_from_bl_to_mcuboot(bootloader_image_id, \u0026mcuboot_image_id)) {\n    ...\n}",
+      "range": {
+        "startLine": 128,
+        "startChar": 8,
+        "endLine": 128,
+        "endChar": 12
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "996ddea2_c722cfc6",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-09T12:16:07Z",
+      "side": 1,
+      "message": "Do you mean remove the space? It would be more than 80 characters.",
+      "parentUuid": "d93b120a_f943e0e7",
       "range": {
         "startLine": 128,
         "startChar": 8,
@@ -290,6 +500,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49b1a474_77f8c363",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-09T12:16:07Z",
+      "side": 1,
+      "message": "Do you mean remove the space? It would be more than 80 characters.",
+      "parentUuid": "1f373b50_d2715bc3",
+      "range": {
+        "startLine": 132,
+        "startChar": 76,
+        "endLine": 133,
+        "endChar": 9
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b8a1b9e_90e29422",
         "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
         "patchSetId": 5
@@ -301,6 +535,24 @@
       "writtenOn": "2021-03-09T05:35:10Z",
       "side": 1,
       "message": ") {",
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b131781d_841d683a",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-09T12:16:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b8a1b9e_90e29422",
       "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -328,6 +580,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "709b283b_3faae570",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-09T12:16:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9ac0b09_933c8950",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 22
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "686d634a_ec02bfa2",
@@ -341,6 +617,30 @@
       "writtenOn": "2021-03-09T05:35:10Z",
       "side": 1,
       "message": "Is it necessary to put it inside the loop?\nCheck the status each time after psa_hash_update()?",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 322,
+        "endChar": 5
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16c332ae_f0c2671a",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-09T12:16:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "686d634a_ec02bfa2",
       "range": {
         "startLine": 320,
         "startChar": 0,
@@ -385,6 +685,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85ab52a3_483d1f37",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-09T12:16:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b00c389e_2df1f9d2",
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92e64de4_a1ffa4aa",
@@ -398,6 +716,30 @@
       "writtenOn": "2021-03-09T05:35:10Z",
       "side": 1,
       "message": "Similarly, we can define MASK and SHIFT macros",
+      "range": {
+        "startLine": 165,
+        "startChar": 57,
+        "endLine": 165,
+        "endChar": 58
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf6396ff_f5c0f1ae",
+        "filename": "secure_fw/spm/include/tfm_boot_status.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-09T12:16:07Z",
+      "side": 1,
+      "message": "Similarly, I added the uint16_t cast and did not add another macro.",
+      "parentUuid": "92e64de4_a1ffa4aa",
       "range": {
         "startLine": 165,
         "startChar": 57,
