@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25c88d95_b7aacd64",
+        "filename": "interface/src/tfm_crypto_func_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2021-03-10T13:07:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7dbcdb06_c58b0424",
+      "revId": "7f3ae9b6bea2d1b70383f1810a3d79032a91b2a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc4db7c5_7c7ecf82",
         "filename": "secure_fw/partitions/crypto/crypto_key.c",
         "patchSetId": 1
@@ -48,6 +66,30 @@
       "writtenOn": "2021-03-10T07:37:23Z",
       "side": 1,
       "message": "May I know why you only set the \u0027encoded_key\u0027 init value here, while others are not?",
+      "range": {
+        "startLine": 228,
+        "startChar": 38,
+        "endLine": 228,
+        "endChar": 60
+      },
+      "revId": "7f3ae9b6bea2d1b70383f1810a3d79032a91b2a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d130a2a_f2a465da",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2021-03-10T13:07:39Z",
+      "side": 1,
+      "message": "Agree. No need to initialise and add complexity as it is already done in mbedtls source (psa_import_key).",
+      "parentUuid": "fc4db7c5_7c7ecf82",
       "range": {
         "startLine": 228,
         "startChar": 38,
@@ -83,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc861896_8637df77",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2021-03-10T13:07:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "65ca7694_9bb46c78",
+      "range": {
+        "startLine": 512,
+        "startChar": 0,
+        "endLine": 514,
+        "endChar": 18
+      },
+      "revId": "7f3ae9b6bea2d1b70383f1810a3d79032a91b2a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8fbc25b9_fba23904",
         "filename": "secure_fw/partitions/crypto/crypto_key.c",
         "patchSetId": 1
@@ -100,6 +166,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8324411b_c348d4f3",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2021-03-10T13:07:39Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "8fbc25b9_fba23904",
+      "revId": "7f3ae9b6bea2d1b70383f1810a3d79032a91b2a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ca7e430_989f31db",
         "filename": "secure_fw/partitions/crypto/crypto_key.c",
         "patchSetId": 1
@@ -111,6 +195,30 @@
       "writtenOn": "2021-03-09T18:39:52Z",
       "side": 1,
       "message": "since encoded key is an output for psa_generate_key(), is this needed?",
+      "range": {
+        "startLine": 668,
+        "startChar": 1,
+        "endLine": 670,
+        "endChar": 0
+      },
+      "revId": "7f3ae9b6bea2d1b70383f1810a3d79032a91b2a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74424657_1e6d9140",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2021-03-10T13:07:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3ca7e430_989f31db",
       "range": {
         "startLine": 668,
         "startChar": 1,
@@ -146,6 +254,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd1d902f_535fcbef",
+        "filename": "secure_fw/partitions/crypto/crypto_key_derivation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2021-03-10T13:07:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7db0bb8c_10754ec3",
+      "range": {
+        "startLine": 417,
+        "startChar": 0,
+        "endLine": 418,
+        "endChar": 59
+      },
+      "revId": "7f3ae9b6bea2d1b70383f1810a3d79032a91b2a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ac024db_87e23a03",
         "filename": "secure_fw/partitions/crypto/crypto_key_derivation.c",
         "patchSetId": 1
@@ -157,6 +289,24 @@
       "writtenOn": "2021-03-10T07:37:23Z",
       "side": 1,
       "message": "do we need to check the \u0027private_key\u0027 before we encode it?\ntfm_crypto_check_handle_owner(private_key, NULL);",
+      "revId": "7f3ae9b6bea2d1b70383f1810a3d79032a91b2a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4d72b05_9f79fed2",
+        "filename": "secure_fw/partitions/crypto/crypto_key_derivation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2021-03-10T13:07:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2ac024db_87e23a03",
       "revId": "7f3ae9b6bea2d1b70383f1810a3d79032a91b2a4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
