@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc4db7c5_7c7ecf82",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-03-10T07:37:23Z",
+      "side": 1,
+      "message": "May I know why you only set the \u0027encoded_key\u0027 init value here, while others are not?",
+      "range": {
+        "startLine": 228,
+        "startChar": 38,
+        "endLine": 228,
+        "endChar": 60
+      },
+      "revId": "7f3ae9b6bea2d1b70383f1810a3d79032a91b2a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65ca7694_9bb46c78",
         "filename": "secure_fw/partitions/crypto/crypto_key.c",
         "patchSetId": 1
@@ -54,6 +77,23 @@
         "endLine": 514,
         "endChar": 18
       },
+      "revId": "7f3ae9b6bea2d1b70383f1810a3d79032a91b2a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fbc25b9_fba23904",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-03-10T07:37:23Z",
+      "side": 1,
+      "message": "check the \u0027source_key_id\u0027 before we encode it",
       "revId": "7f3ae9b6bea2d1b70383f1810a3d79032a91b2a4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -100,6 +140,23 @@
         "endLine": 418,
         "endChar": 59
       },
+      "revId": "7f3ae9b6bea2d1b70383f1810a3d79032a91b2a4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ac024db_87e23a03",
+        "filename": "secure_fw/partitions/crypto/crypto_key_derivation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-03-10T07:37:23Z",
+      "side": 1,
+      "message": "do we need to check the \u0027private_key\u0027 before we encode it?\ntfm_crypto_check_handle_owner(private_key, NULL);",
       "revId": "7f3ae9b6bea2d1b70383f1810a3d79032a91b2a4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
