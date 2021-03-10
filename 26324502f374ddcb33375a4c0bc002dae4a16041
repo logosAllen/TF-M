@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9ddfe4a_455d5b82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-10T03:51:08Z",
+      "side": 1,
+      "message": "Comments are fixed at the master targeted patch https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/9087",
+      "revId": "26324502f374ddcb33375a4c0bc002dae4a16041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd26e8bc_644219ef",
@@ -14,6 +31,30 @@
       "writtenOn": "2021-03-09T05:45:47Z",
       "side": 1,
       "message": "Additional indentation please",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 8
+      },
+      "revId": "26324502f374ddcb33375a4c0bc002dae4a16041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a77e4bb_fdc50c80",
+        "filename": "cmake/install.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-10T03:51:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd26e8bc_644219ef",
       "range": {
         "startLine": 229,
         "startChar": 0,
@@ -49,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b63d05ac_6d93e608",
+        "filename": "secure_fw/partitions/firmware_update/tfm_firmware_update.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-10T03:51:08Z",
+      "side": 1,
+      "message": "In library mode, the functions are generated based on \"secure_functions\".",
+      "parentUuid": "b4d128ac_38ce16db",
+      "range": {
+        "startLine": 82,
+        "startChar": 15,
+        "endLine": 82,
+        "endChar": 28
+      },
+      "revId": "26324502f374ddcb33375a4c0bc002dae4a16041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62e682a2_d2f05462",
         "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
         "patchSetId": 5
@@ -60,6 +125,30 @@
       "writtenOn": "2021-03-09T05:45:47Z",
       "side": 1,
       "message": "Please use psa_panic() instead. Remove tfm_abort() then",
+      "range": {
+        "startLine": 460,
+        "startChar": 8,
+        "endLine": 460,
+        "endChar": 20
+      },
+      "revId": "26324502f374ddcb33375a4c0bc002dae4a16041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8e0ceb5_7e26016c",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-10T03:51:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62e682a2_d2f05462",
       "range": {
         "startLine": 460,
         "startChar": 8,
