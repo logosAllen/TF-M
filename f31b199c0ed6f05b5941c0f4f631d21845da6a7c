@@ -135,6 +135,30 @@
       },
       "revId": "f31b199c0ed6f05b5941c0f4f631d21845da6a7c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e728812a_a095e728",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-03-10T11:58:26Z",
+      "side": 1,
+      "message": "Yes the swap count is a uint8_t so will rollover after 255 updates have occurred. The its_mblock_latest_meta_block() function handles this by considering the edge cases where one metadata block\u0027s swap count has just rolled over and the other\u0027s has not, and so the smaller swap count is the newer one.",
+      "parentUuid": "001f6fe4_344d3332",
+      "range": {
+        "startLine": 173,
+        "startChar": 34,
+        "endLine": 173,
+        "endChar": 39
+      },
+      "revId": "f31b199c0ed6f05b5941c0f4f631d21845da6a7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
