@@ -111,6 +111,30 @@
       },
       "revId": "f31b199c0ed6f05b5941c0f4f631d21845da6a7c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "001f6fe4_344d3332",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-10T03:00:25Z",
+      "side": 1,
+      "message": "Thanks a lot! Got it! I thought there were various values in erase_val, besides 0xFF or 0x0.\n\nLast question: is it possible that active_swap_count keeps increasing and equals to 0xFF (or overflow to 0x0)?",
+      "parentUuid": "30ac15bf_93c4c174",
+      "range": {
+        "startLine": 173,
+        "startChar": 34,
+        "endLine": 173,
+        "endChar": 39
+      },
+      "revId": "f31b199c0ed6f05b5941c0f4f631d21845da6a7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
