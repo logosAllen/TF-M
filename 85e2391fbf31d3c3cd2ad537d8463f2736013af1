@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee12fb52_75e22b2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-10T03:49:22Z",
+      "side": 1,
+      "message": "Comments will be fixed at the master targed patch https://gerrit.oss.arm.com/c/iot-sw/tf-m/internal/tf-m/+/184926",
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f0057b8_6ad4a8ba",
@@ -808,6 +825,24 @@
       "writtenOn": "2021-03-09T05:35:10Z",
       "side": 1,
       "message": "Can you please some simple API descriptions for the following APIs?",
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3600025_e3be79dd",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-10T03:49:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f95d0af_9e3e8d4e",
       "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
