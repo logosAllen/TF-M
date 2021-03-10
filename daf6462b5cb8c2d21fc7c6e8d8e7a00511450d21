@@ -24,6 +24,47 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb11498f_f08d3e36",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-10T04:04:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d8e21d94_20578da3",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "daf6462b5cb8c2d21fc7c6e8d8e7a00511450d21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9ec0d0f_526b3081",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-10T04:04:51Z",
+      "side": 1,
+      "message": "Comments are fixed at https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/9084",
+      "revId": "daf6462b5cb8c2d21fc7c6e8d8e7a00511450d21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfed326b_b4e613e5",
@@ -37,6 +78,30 @@
       "writtenOn": "2021-03-08T06:30:04Z",
       "side": 1,
       "message": "Can I suggest to rename it as is_range_valid?",
+      "range": {
+        "startLine": 100,
+        "startChar": 12,
+        "endLine": 100,
+        "endChar": 30
+      },
+      "revId": "daf6462b5cb8c2d21fc7c6e8d8e7a00511450d21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "271392f8_be0d1719",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-10T04:04:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dfed326b_b4e613e5",
       "range": {
         "startLine": 100,
         "startChar": 12,
@@ -70,6 +135,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c502642_e42afe35",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-10T04:04:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8866f2c7_e716edc8",
+      "range": {
+        "startLine": 114,
+        "startChar": 24,
+        "endLine": 114,
+        "endChar": 33
+      },
+      "revId": "daf6462b5cb8c2d21fc7c6e8d8e7a00511450d21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2db5a775_aee387af",
@@ -83,6 +172,30 @@
       "writtenOn": "2021-03-08T06:30:04Z",
       "side": 1,
       "message": "A more reliable way is to return failure by default to prevent unexpected execution flow, for example, the check logic above is skipped by malicious agents.\n\nCan it be re-organized as:\n\n    if (area-\u003efa_size \u003c size) {  /* Not sure if \u003c or \u003c\u003d . */\n        return true;\n    }\n\n    return false;\n}",
+      "range": {
+        "startLine": 118,
+        "startChar": 11,
+        "endLine": 118,
+        "endChar": 15
+      },
+      "revId": "daf6462b5cb8c2d21fc7c6e8d8e7a00511450d21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67a1ae62_66727849",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-10T04:04:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2db5a775_aee387af",
       "range": {
         "startLine": 118,
         "startChar": 11,
