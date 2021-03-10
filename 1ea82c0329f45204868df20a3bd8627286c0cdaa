@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74a5e363_237970ee",
+        "filename": "secure_fw/spm/ffm/spm_psa_client_call.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-10T14:48:53Z",
+      "side": 0,
+      "message": "Any special reason to remove the check of msg?",
+      "range": {
+        "startLine": 94,
+        "startChar": 9,
+        "endLine": 94,
+        "endChar": 12
+      },
+      "revId": "1ea82c0329f45204868df20a3bd8627286c0cdaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
