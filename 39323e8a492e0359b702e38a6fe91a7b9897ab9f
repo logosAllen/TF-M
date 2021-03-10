@@ -16,6 +16,24 @@
       "message": "Might be a stupid question: Does inline functions have to be defined with declaration?\nAnother word, can we move the implementations to the fih.c?",
       "revId": "39323e8a492e0359b702e38a6fe91a7b9897ab9f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dda14e5_9552f6c3",
+        "filename": "lib/fih/inc/fih.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-03-10T16:04:36Z",
+      "side": 1,
+      "message": "You can\u0027t, because when you try to compile a second file that calls the inline function, it can\u0027t compile without knowing the definition so you\u0027ll get an error (since when compiling a single file, it only know about the header).",
+      "parentUuid": "f8b99f9c_a6deddae",
+      "revId": "39323e8a492e0359b702e38a6fe91a7b9897ab9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
