@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "015cb999_26c8cb12",
+        "filename": "docs/getting_started/tfm_integration_guide.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-10T14:44:26Z",
+      "side": 1,
+      "message": "I\u0027m fine with current implementation if no more clarification is required. :)",
+      "parentUuid": "dc11bca3_b35d4c9a",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 69
+      },
+      "revId": "548edd8510dfbbaab78ed9873418ad12dd2f5a55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29a52e2e_bef99982",
         "filename": "docs/getting_started/tfm_secure_boot.rst",
         "patchSetId": 5
@@ -159,6 +183,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98abfb6f_3c4c9343",
+        "filename": "platform/ext/target/mps3/an547/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-10T14:44:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "48dcca95_e272796c",
+      "range": {
+        "startLine": 89,
+        "startChar": 22,
+        "endLine": 89,
+        "endChar": 39
+      },
+      "revId": "548edd8510dfbbaab78ed9873418ad12dd2f5a55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ca5ced9_1041f4b6",
@@ -196,6 +244,30 @@
       "side": 1,
       "message": "Same as above, PPCs are subsystem specific.",
       "parentUuid": "3ca5ced9_1041f4b6",
+      "range": {
+        "startLine": 95,
+        "startChar": 23,
+        "endLine": 95,
+        "endChar": 37
+      },
+      "revId": "548edd8510dfbbaab78ed9873418ad12dd2f5a55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d76efc4_0de7d4bf",
+        "filename": "platform/ext/target/mps3/an547/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-10T14:44:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "51703da5_43e63250",
       "range": {
         "startLine": 95,
         "startChar": 23,
