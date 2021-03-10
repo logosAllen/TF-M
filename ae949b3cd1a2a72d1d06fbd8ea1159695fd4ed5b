@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "543fbaaf_21885f69",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-10T15:05:42Z",
+      "side": 1,
+      "message": "I\u0027m wondering if it is necessary to validate whether the service pointer at first.",
+      "range": {
+        "startLine": 558,
+        "startChar": 26,
+        "endLine": 558,
+        "endChar": 33
+      },
+      "revId": "ae949b3cd1a2a72d1d06fbd8ea1159695fd4ed5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9db2e4e6_31739a8b",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-10T15:05:42Z",
+      "side": 1,
+      "message": "It doesn\u0027t make sense to check service after its members are already fetched above.",
+      "range": {
+        "startLine": 560,
+        "startChar": 4,
+        "endLine": 560,
+        "endChar": 19
+      },
+      "revId": "ae949b3cd1a2a72d1d06fbd8ea1159695fd4ed5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
