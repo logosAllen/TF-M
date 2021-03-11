@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d4847f7a_46de490a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2021-03-11T09:20:41Z",
+      "side": 1,
+      "message": "Hello Summer, I see there is valid question raised by Ron on the pull request I have raised on mbedtls github. I feel it will require bit more delving and may be updates so I have confidence to put it in this tf-m release.",
+      "parentUuid": "09d0142c_c0da9b90",
+      "revId": "7941013f5e74977781449295b35b1824c26c240f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb2f5647_05691fe6",
         "filename": "secure_fw/partitions/crypto/crypto_key.c",
         "patchSetId": 2
@@ -48,6 +66,30 @@
       "writtenOn": "2021-03-11T06:27:38Z",
       "side": 1,
       "message": "I just wonder do we need to implement \u0027tfm_crypto_encode_id_and_owner\u0027 function?\nsince before we call \u0027tfm_crypto_encode_id_and_owner\u0027, we need to use \u0027tfm_crypto_check_handle_owner\u0027 to validate the key, then we can get the \u0027index\u0027.\nsimply, we can use \u0027mbedtls_svc_key_id_make\u0027 instead of \u0027tfm_crypto_encode_id_and_owner\u0027.\n\nJust like the implementation here : )",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 350,
+        "endChar": 74
+      },
+      "revId": "7941013f5e74977781449295b35b1824c26c240f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2986919_b1fe2ce9",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2021-03-11T09:20:41Z",
+      "side": 1,
+      "message": "Good point. The whole concept/implementation of handles probably needs to be removed as Jamie pointed out earlier that access control is now done by the mbedtls source itself. After confirming with mbedtls team ,it is planned for future update and when this handles will be removed we will require tfm_crypto_encode_id_and_owner.",
+      "parentUuid": "eb2f5647_05691fe6",
       "range": {
         "startLine": 345,
         "startChar": 0,
@@ -83,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0dccc386_54d17f61",
+        "filename": "secure_fw/partitions/crypto/crypto_spe.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2021-03-11T09:20:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4d890533_31597f74",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "7941013f5e74977781449295b35b1824c26c240f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f4cd2eb_b42fc8c1",
         "filename": "secure_fw/partitions/crypto/tfm_crypto.yaml",
         "patchSetId": 2
@@ -106,6 +172,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8e45ac2_9222b41f",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2021-03-11T09:20:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4f4cd2eb_b42fc8c1",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 25
+      },
+      "revId": "7941013f5e74977781449295b35b1824c26c240f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ed95fe1_a7f91028",
         "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_include.h",
         "patchSetId": 2
@@ -117,6 +207,24 @@
       "writtenOn": "2021-03-11T06:27:38Z",
       "side": 1,
       "message": "remove the change for this file sine you doesn\u0027t do any modification.",
+      "revId": "7941013f5e74977781449295b35b1824c26c240f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0521a8d_ba54ebd3",
+        "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_include.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2021-03-11T09:20:41Z",
+      "side": 1,
+      "message": "isn\u0027t adding an extra empty line for readability considered as change?",
+      "parentUuid": "2ed95fe1_a7f91028",
       "revId": "7941013f5e74977781449295b35b1824c26c240f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
