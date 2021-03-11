@@ -16,6 +16,91 @@
       "message": "Added missing UsageFault_Handler in arch.c",
       "revId": "f82796b4c6e11d17a97d3969f92a42a39ef890e5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4bdd9ab_c07f9d50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-03-11T16:23:35Z",
+      "side": 1,
+      "message": "Thanks for this work, Öyvind, I think it\u0027s a good enhancement for TF-M.\nI left some comments for you to look at.",
+      "revId": "f82796b4c6e11d17a97d3969f92a42a39ef890e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc725bff_9eca88fe",
+        "filename": "secure_fw/spm/cmsis_psa/exception_info.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-03-11T16:23:35Z",
+      "side": 1,
+      "message": "This is not perfect, but could perhaps be good for now: only stacking errors would have corrupted stack. Other types of MemManage, BusFaults won\u0027t have this problem.",
+      "revId": "f82796b4c6e11d17a97d3969f92a42a39ef890e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dd1b9cc_2cb5e625",
+        "filename": "secure_fw/spm/cmsis_psa/exception_info.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-03-11T16:23:35Z",
+      "side": 1,
+      "message": "Why could this not be a stack error as well?",
+      "revId": "f82796b4c6e11d17a97d3969f92a42a39ef890e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b557d1fb_3ff86f62",
+        "filename": "secure_fw/spm/include/exception_info.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-03-11T16:23:35Z",
+      "side": 1,
+      "message": "Could you please add a more descriptive comment here? \nE.g. \"This file may not be included in Non-Secure builds\"\n\nAnyways, I am not sure if this check is even needed; I guess everything below spm/include is supposed to be used by secure firmware.\n\nDoes this file get included by non-TrustZone-m builds (e.g. multi-core environments)? If so  , could it be that neither #if or #elseif are caught, so we would also need an #else?",
+      "revId": "f82796b4c6e11d17a97d3969f92a42a39ef890e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "440b69f0_775d2c7d",
+        "filename": "secure_fw/spm/include/exception_info.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-03-11T16:23:35Z",
+      "side": 1,
+      "message": "Is there a reason why these have ERR_TYPE prefix, while the argument down below is exception_type? It\u0027s better if the prefixes match.\n\nI would prefer EXCEPTION_TYPE_ as prefix, as these macros would never be confused with other kinds of error types in the Project: would definitely be associated with the Cortex-m exceptions.",
+      "revId": "f82796b4c6e11d17a97d3969f92a42a39ef890e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
