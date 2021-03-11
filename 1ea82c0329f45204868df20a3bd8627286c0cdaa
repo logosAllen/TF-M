@@ -22,6 +22,30 @@
       },
       "revId": "1ea82c0329f45204868df20a3bd8627286c0cdaa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddb21a2e_edc0c3b8",
+        "filename": "secure_fw/spm/ffm/spm_psa_client_call.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-03-11T02:30:46Z",
+      "side": 0,
+      "message": "The reason was the function will not fail:\nIt just \"return \u0026(conn_handle-\u003einternal_msg);\"\nBut I guess you wouldn\u0027t know that without looking at the implementation.\nSo I think I shouldn\u0027t directly remove the check.\nInstead, I should remove the funtion and put the implementation directly here.",
+      "parentUuid": "74a5e363_237970ee",
+      "range": {
+        "startLine": 94,
+        "startChar": 9,
+        "endLine": 94,
+        "endChar": 12
+      },
+      "revId": "1ea82c0329f45204868df20a3bd8627286c0cdaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
