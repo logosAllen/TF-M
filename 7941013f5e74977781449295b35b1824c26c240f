@@ -100,6 +100,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "297231f2_424380e3",
+        "filename": "secure_fw/partitions/crypto/crypto_key.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-03-11T10:48:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f2986919_b1fe2ce9",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 350,
+        "endChar": 74
+      },
+      "revId": "7941013f5e74977781449295b35b1824c26c240f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d890533_31597f74",
@@ -225,6 +249,24 @@
       "side": 1,
       "message": "isn\u0027t adding an extra empty line for readability considered as change?",
       "parentUuid": "2ed95fe1_a7f91028",
+      "revId": "7941013f5e74977781449295b35b1824c26c240f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e7e7ac6_6f6594a2",
+        "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_include.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-03-11T10:48:14Z",
+      "side": 1,
+      "message": "Sorry, misleading you.\nI think it is not necessary to just add one blank line here.\nIn previous patchset, you add \u0027#define PSA_ENCODED_KEY_INIT MBEDTLS_SVC_KEY_ID_INIT\u0027, so refine the readability by the way.\nHowever, now you remove the definition, it\u0027s not necessary now to only add one blank line here.\nIt will reduce the patch touched files : )",
+      "parentUuid": "e0521a8d_ba54ebd3",
       "revId": "7941013f5e74977781449295b35b1824c26c240f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
