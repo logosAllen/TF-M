@@ -52,6 +52,24 @@
       "parentUuid": "0dda14e5_9552f6c3",
       "revId": "39323e8a492e0359b702e38a6fe91a7b9897ab9f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f380e38_2ee8e701",
+        "filename": "lib/fih/inc/fih.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-03-11T08:51:12Z",
+      "side": 1,
+      "message": "Yeah it\u0027s the same idea. Note that `inline` functions will often not be inlined, but `always_inline` forces inlining, which makes them equivalent to macros\n\nThe main difference is that inline functions are more developer-friendly, as debuggers and other tools word better on them (as they are actual functions)",
+      "parentUuid": "88c7a7ad_492bbce1",
+      "revId": "39323e8a492e0359b702e38a6fe91a7b9897ab9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
