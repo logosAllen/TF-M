@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "24306f7c_172ded2a",
+        "filename": "secure_fw/spm/cmsis_psa/exception_info.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-03-12T08:33:01Z",
+      "side": 1,
+      "message": "Good point, but unless it\u0027s trivial to discern, I think it should be left out for now.",
+      "parentUuid": "fc725bff_9eca88fe",
+      "revId": "f82796b4c6e11d17a97d3969f92a42a39ef890e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0dd1b9cc_2cb5e625",
         "filename": "secure_fw/spm/cmsis_psa/exception_info.c",
         "patchSetId": 22
@@ -65,6 +83,24 @@
       "writtenOn": "2021-03-11T16:23:35Z",
       "side": 1,
       "message": "Why could this not be a stack error as well?",
+      "revId": "f82796b4c6e11d17a97d3969f92a42a39ef890e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a354b1f_1aec2151",
+        "filename": "secure_fw/spm/cmsis_psa/exception_info.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-03-12T08:33:01Z",
+      "side": 1,
+      "message": "Thanks, added.",
+      "parentUuid": "0dd1b9cc_2cb5e625",
       "revId": "f82796b4c6e11d17a97d3969f92a42a39ef890e5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -86,6 +122,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68cc7888_ca2f2fb8",
+        "filename": "secure_fw/spm/include/exception_info.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-03-12T08:33:01Z",
+      "side": 1,
+      "message": "It might be more confusing than useful. I removed the lines.",
+      "parentUuid": "b557d1fb_3ff86f62",
+      "revId": "f82796b4c6e11d17a97d3969f92a42a39ef890e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "440b69f0_775d2c7d",
@@ -99,6 +153,24 @@
       "writtenOn": "2021-03-11T16:23:35Z",
       "side": 1,
       "message": "Is there a reason why these have ERR_TYPE prefix, while the argument down below is exception_type? It\u0027s better if the prefixes match.\n\nI would prefer EXCEPTION_TYPE_ as prefix, as these macros would never be confused with other kinds of error types in the Project: would definitely be associated with the Cortex-m exceptions.",
+      "revId": "f82796b4c6e11d17a97d3969f92a42a39ef890e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9b32f2a_ca016646",
+        "filename": "secure_fw/spm/include/exception_info.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2021-03-12T08:33:01Z",
+      "side": 1,
+      "message": "No, just an oversight when renaming, thanks. Changed to EXCEPTION_TYPE_.",
+      "parentUuid": "440b69f0_775d2c7d",
       "revId": "f82796b4c6e11d17a97d3969f92a42a39ef890e5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
