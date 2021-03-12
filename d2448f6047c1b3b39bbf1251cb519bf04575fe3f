@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57dd14c6_70565cb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-12T08:32:32Z",
+      "side": 1,
+      "message": "I commented a long period change, we can update it later.",
+      "revId": "d2448f6047c1b3b39bbf1251cb519bf04575fe3f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "720fb1c8_97eaa5b6",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_secure_irq_handlers_ipc.inc.template",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-12T08:32:32Z",
+      "side": 1,
+      "message": "- Partition runtime instance is must known by interrupt handler.\n- Other settings can be known during building time.\n- Even the FLIH mode or SLIH mode can be known by build time.\n- FLIH uses:   spm_call_partition_flih(partition);\n- SLIH uses:   spm_set_partition_signal(partition, SINGAL_THIS_IRQ);\n- We need to set partition runtimely when partition is initialized:\n   if (partition-\u003estatic.irq)\n        tfm_spm_hal_init_irq(partition-\u003estatic.irq, partition);\n- So the partition-\u003estatic.irq here can be assigned as static data for partition while building:\n      struct partition_t *g_irq_xxx_partition_ptr;\n\t  ...\n      partition-\u003estatic.irq \u003d \u0026g_irq_xxx_partition_ptr;\n\t  ...\n\t  tfm_spm_hal_init_irq(void *irq_data, partition) { *(void **)irq_data \u003d partition;};\n\n- The build time symbols can be defined with agreed syntax to save 4 bytes for saving the signal, but it makes build system harder, platform and parttion needs to have agreed naming:\n    partition (when processing manifest), in a platform shared header, partition_irqs.h for example:\n\t\n\t#ifdef PARTITION_THIS_IRQ_SIGNAL\n\t#define SINGAL_THIS_IRQ PARTITION_THIS_IRQ_SIGNAL\n\t#endif /* No else, this would report an build error if platform irq switch is not enabled */\n\n\t#define SIGNAL_THIS_IRQ    xxxxxxxxx\n\n- If we use runtime, each partition handler needs one more 8 bytes word to save the signal, but this helps the modualzation much:\n      struct irq_data_t {\n\t      struct partition_t *owner_partition;\n\t\t  uint32_t   signal; /* also can be function addr for FLIH */\n\t  };\n\n\t  static irq_data_t g_irq_xxx_partition_ptr;\n\t  ...\n      partition-\u003estatic.irq \u003d \u0026g_irq_xxx_partition_ptr;\n\t  partition-\u003estatic.irq_signal \u003d PARTITION_THIS_IRQ_SIGNAL;\n\t  ...\n\t  tfm_spm_hal_init_irq(void *irq_data, partition, PARTITION_THIS_IRQ_SIGNAL) { struct irq_data_t *p \u003d irq_data; p-\u003eowner_partition \u003d partition; p-\u003esignal \u003d signal;};\n\n\u003d\u003d\u003d\u003d Practical Start \u003d\u003d\u003d\u003d\n\n- The platform needs to implement the corresponded IRQ handler as:\n\n#ifdef IRQ_EXAMPLE\nstatic irq_data_t example_irq_data;\nExample_IRQ_Handler()\n{\n    PARTITION_HANDLE_IRQ(EXAMPLE, example_irq_data.partition, example_irq_data);\n}\n#endif\n\nor\n\n#ifdef IRQ_17\nstatic irq_data_t irq_17_data;\nIRQ17_Handler()\n{\n    PARTITION_HANDLE_IRQ(17, example_irq_data.partition, example_irq_data);\n}\n#endif\n\n#define PARTITION_HANDLE_IRQ(n, x, y) PARTITION_HANDLE_IRQ_##n(x,y)\n\n- When tools found a partition is bound with irq data:\n\n   The PARTITION_HANDLE_IRQ_17 or PARTITION_HANDLE_IRQ_EXAMPLE needs to be defined and being spotted by platform source:\n\n    partition.static.irq_data \u003d  \u0026example_irq_data;\n\n    {% if (flih supported) %}\n    #define PARTITION_HANDLE_IRQ_EXAMPLE(partition, irq_data)\n         spm_call_partition_flih(partition, (pfn)flih)\n    #define PARTITION_HANDLE_IRQ_17(partition, irq_data)\n         spm_set_signal(partition, (signal)irq_data)\n\n- don\u0027t forget the HAL API:\n\n    tfm_hal_spm_init_interrupt(\u0026partition-\u003eirq_data, parition *partition, irq_signal_or_flih);",
+      "revId": "d2448f6047c1b3b39bbf1251cb519bf04575fe3f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
