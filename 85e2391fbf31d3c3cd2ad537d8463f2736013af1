@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9d5853c6_a51cfb82",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-12T10:11:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fbc37a80_55c8bd76",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 4
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ee12fb52_75e22b2e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -172,6 +196,30 @@
       "side": 1,
       "message": "Then it would be more perfect to add a \u0026 0xFFFF.\nIt will look like ((((uint16_t)((sw_module) \u0026 0xFFFF) \u003c\u003c 6) | (claim))\nLook stupid right? :)",
       "parentUuid": "b7261ea7_5ea826f4",
+      "range": {
+        "startLine": 15,
+        "startChar": 57,
+        "endLine": 15,
+        "endChar": 58
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8604845d_88dc0571",
+        "filename": "bl2/src/shared_data.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-12T10:11:14Z",
+      "side": 1,
+      "message": "I think \u0026 0xFFFF is not necessary after adding the uint16_t cast",
+      "parentUuid": "21725627_6e497176",
       "range": {
         "startLine": 15,
         "startChar": 57,
@@ -424,6 +472,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e8430ea_0439a0ac",
+        "filename": "config/config_default.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-12T10:11:14Z",
+      "side": 1,
+      "message": "It is a bit strange not allowing check here. But anyway I will fix it.",
+      "parentUuid": "c9c88737_2d6a4884",
+      "range": {
+        "startLine": 170,
+        "startChar": 3,
+        "endLine": 170,
+        "endChar": 32
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef3777bf_1fb4df13",
         "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/mcuboot_utilities.cmake",
         "patchSetId": 5
@@ -564,6 +636,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d10c8249_c7ca92ae",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-12T10:11:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "acc042bf_86e08927",
+      "range": {
+        "startLine": 116,
+        "startChar": 44,
+        "endLine": 116,
+        "endChar": 55
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d93b120a_f943e0e7",
@@ -625,6 +721,30 @@
       "side": 1,
       "message": "Remove \"!\u003d0\".\nLike what you implement in line 220.",
       "parentUuid": "996ddea2_c722cfc6",
+      "range": {
+        "startLine": 128,
+        "startChar": 8,
+        "endLine": 128,
+        "endChar": 12
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dca7b7c_2fe25a30",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-12T10:11:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ec7f2426_ca8645c5",
       "range": {
         "startLine": 128,
         "startChar": 8,
@@ -801,6 +921,30 @@
       "writtenOn": "2021-03-12T08:42:24Z",
       "side": 1,
       "message": "It would be more efficeint to not pad the images to the slot size. If image is much smaller than the slot size then transmitting the padding is waste of resource. \n\nI recommend to transmit only the signed image and write the magic value (which signals pending state to mcuboot) to the end of the slot with the public API. Also keep track the size of the image when it is written to secondary slot, and use that information when calculating the hash here.",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 24
+      },
+      "revId": "85e2391fbf31d3c3cd2ad537d8463f2736013af1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "498178db_02efa392",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-12T10:11:14Z",
+      "side": 1,
+      "message": "This cannot solve the issue like:\nAfter reboot, the image in the staging area is still a valid image(magic in header is hdr.ih_magic \u003d\u003d IMAGE_MAGIC) and copy_done is not set. This is the case that the former run image is not in the staging area while the new image is running. In this case, in psa_fwu_query, when calculating the image hash, there is no information about the image size downloaded as the image is not from downloading. It is from the former running area. So we cannot calculate the image hash based on the image size downloaded.",
+      "parentUuid": "d806ca9d_09576c07",
       "range": {
         "startLine": 299,
         "startChar": 0,
