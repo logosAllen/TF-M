@@ -22,6 +22,30 @@
       },
       "revId": "6906925e658a3dc68137c2eb65e7bd4fa9c01bd4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "744c4ea1_7fb8ff31",
+        "filename": "platform/ext/common/template/attest_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2021-03-12T15:14:52Z",
+      "side": 1,
+      "message": "Exactly, no changes other then splitting the contents. Please suggest to either use 2021 for all three files or leave as is.",
+      "parentUuid": "a8e16582_acb3741d",
+      "range": {
+        "startLine": 2,
+        "startChar": 22,
+        "endLine": 2,
+        "endChar": 26
+      },
+      "revId": "6906925e658a3dc68137c2eb65e7bd4fa9c01bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
