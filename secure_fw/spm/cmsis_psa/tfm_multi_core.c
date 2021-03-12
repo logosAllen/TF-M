@@ -1,14 +1,19 @@
 /*
- * Copyright (c) 2019-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2021, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
 #include "tfm_arch.h"
 #include "tfm_assert.h"
-#include "tfm_spe_mailbox.h"
 #include "tfm_spm_hal.h"
 #include "tfm_spm_log.h"
+
+#ifdef TFM_PLAT_SPECIFIC_MULTI_CORE_COMM
+    #include "tfm_plat_multi_core_comm.h"
+#else
+    #include "tfm_spe_mailbox.h"
+#endif
 
 #define DEFAULT_NS_CLIENT_ID            (-1)
 
@@ -27,7 +32,11 @@ void tfm_nspm_thread_entry(void)
     tfm_spm_hal_boot_ns_cpu(tfm_spm_hal_get_ns_VTOR());
     tfm_spm_hal_wait_for_ns_cpu_ready();
 
+#ifdef TFM_PLAT_SPECIFIC_MULTI_CORE_COMM
+    tfm_platform_inter_core_comm_init();
+#else
     tfm_mailbox_init();
+#endif
 
     /*
      * TODO
