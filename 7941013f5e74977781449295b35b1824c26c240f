@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b42c422_8b2300ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-03-12T07:13:37Z",
+      "side": 1,
+      "message": "I mean if we need this patch (https://github.com/ARMmbed/mbedtls/pull/4198) to pass psa arch test, then we had better to make it as one diff patch into tfm firstly. Since release time is near, we have not enough time to wait it be merged in mbedtls github.",
+      "parentUuid": "d4847f7a_46de490a",
+      "revId": "7941013f5e74977781449295b35b1824c26c240f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb2f5647_05691fe6",
         "filename": "secure_fw/partitions/crypto/crypto_key.c",
         "patchSetId": 2
@@ -285,6 +303,24 @@
       "side": 1,
       "message": "Hi Summer, I agree that this change (an empty line) is accidentally introduced by adding something and reverting back. But looking at the code layout, it does improve readability as it separates two different \"blocks\" of code (#define and #include). But still if it is violating any guidelines please let me know and I will remove it.",
       "parentUuid": "4e7e7ac6_6f6594a2",
+      "revId": "7941013f5e74977781449295b35b1824c26c240f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f587d273_e8954c99",
+        "filename": "secure_fw/partitions/crypto/tfm_mbedcrypto_include.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2021-03-12T07:13:37Z",
+      "side": 1,
+      "message": "Hmmm, it is okay for me if you want to do code style refinement.",
+      "parentUuid": "67eff53e_50406d5b",
       "revId": "7941013f5e74977781449295b35b1824c26c240f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
