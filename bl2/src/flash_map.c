@@ -13,6 +13,8 @@
 #include "bootutil/bootutil_log.h"
 #include "Driver_Flash.h"
 
+#ifdef DEFAULT_MCUBOOT_FLASH_MAP
+
 /* When undefined FLASH_DEV_NAME_0 or FLASH_DEVICE_ID_0 , default */
 #if !defined(FLASH_DEV_NAME_0) || !defined(FLASH_DEVICE_ID_0)
 #define FLASH_DEV_NAME_0  FLASH_DEV_NAME
@@ -94,6 +96,12 @@ static const struct flash_area flash_map[] = {
 
 static const int flash_map_entry_num = ARRAY_SIZE(flash_map);
 
+#else /* DEFAULT_MCUBOOT_FLASH_MAP */
+
+extern const struct flash_area flash_map[];
+extern const int flash_map_entry_num;
+
+#endif
 /*
  * Check the target address in the flash_area_xxx operation.
  */
