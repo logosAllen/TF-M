@@ -33,6 +33,24 @@
       "message": "Hi Michel,\n\nJust FYI.\nThe l3 linker scripts templates, although they are in the \"common\" folder, they are just examples.\nPlatforms do not need to follow exactly. You can have your own isolation set-up (having your own linker scripts and the correponding MPU settings).\nFor example, you could isolate privilege and unprivilege codes so that unprivilege execution can not execute privilege codes.",
       "revId": "e2bf853c5d71a0ebf4c44f0aa9e0bc70b115f293",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c1c0fb8_68b55a1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2021-03-12T11:53:44Z",
+      "side": 1,
+      "message": "OK understood",
+      "parentUuid": "4e8249c4_2be2726a",
+      "revId": "e2bf853c5d71a0ebf4c44f0aa9e0bc70b115f293",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
