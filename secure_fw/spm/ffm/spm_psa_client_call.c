@@ -147,6 +147,7 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle, int32_t type,
     if (IS_STATIC_HANDLE(handle)) {
         service = stateless_service_ref[(uint32_t)handle-1].p_service;
         conn_handle = tfm_spm_create_conn_handle(service, client_id);
+        conn_handle->rhandle = NULL;
         handle = tfm_spm_to_user_handle(conn_handle);
     } else {
         conn_handle = tfm_spm_to_handle_instance(handle);
