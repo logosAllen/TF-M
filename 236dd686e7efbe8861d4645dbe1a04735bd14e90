@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e49b7575_3dc45f48",
+        "filename": "interface/include/psa_manifest/sid.h.template",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-03-15T09:53:25Z",
+      "side": 1,
+      "message": "this attribute is only available for partitions of FF 1.1, would there be an error if the partition is FF 1.0?",
+      "range": {
+        "startLine": 30,
+        "startChar": 30,
+        "endLine": 30,
+        "endChar": 47
+      },
+      "revId": "236dd686e7efbe8861d4645dbe1a04735bd14e90",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
