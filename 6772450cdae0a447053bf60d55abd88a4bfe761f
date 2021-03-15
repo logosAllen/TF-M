@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a8b4e39_c3c7a5fc",
+        "filename": "secure_fw/partitions/tfm_service_list.inc.template",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-03-15T09:54:14Z",
+      "side": 1,
+      "message": "this attribute is only available for partitions of FF 1.1, would there be an error if the partition is FF 1.0?",
+      "range": {
+        "startLine": 41,
+        "startChar": 9,
+        "endLine": 41,
+        "endChar": 26
+      },
+      "revId": "6772450cdae0a447053bf60d55abd88a4bfe761f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
