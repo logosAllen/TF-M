@@ -16,6 +16,23 @@
       "message": "Hi All, Uploaded PS4 with below changes.\n1. Updated the header for cpp check issue and \n2. code formatting updates as per CI warnings as listed on https://ci.trustedfirmware.org/job/tf-m-checkpatch/1321/console   ",
       "revId": "c7eb43b02e35304faf0eee87977bf4ddc834816f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2e4ef31_f4b8e083",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-03-16T18:11:13Z",
+      "side": 1,
+      "message": "docs/design_documents/code_sharing.rst refers to `lib/ext/mbedcrypto/0005-Enable-crypto-code-sharing-between-independent-binar.patch`, which is renamed by this patch, so that reference needs to be updated. That document also mentions \" The mbedTLS library is API compatible with its current version\n(``v2.24.0``)\", which presumably should also be updated.\n\nAlso, I don\u0027t see anything documenting a minimum mbedtls version that is required, but that feels like something we should state somewhere...",
+      "revId": "c7eb43b02e35304faf0eee87977bf4ddc834816f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
