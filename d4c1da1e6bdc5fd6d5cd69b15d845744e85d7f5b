@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69992bdb_06adf7a9",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-03-16T09:38:12Z",
+      "side": 1,
+      "message": "Why does this condition check necessary? What are the two cases?",
+      "range": {
+        "startLine": 413,
+        "startChar": 0,
+        "endLine": 418,
+        "endChar": 12
+      },
+      "revId": "d4c1da1e6bdc5fd6d5cd69b15d845744e85d7f5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5882a8c_06460f3d",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-03-16T09:38:12Z",
+      "side": 1,
+      "message": "I assume this should result the same size like operation in line 417. Why unprotected TLVs are not included here? I assume unprotected TLVs also incuded when the `loaded_size` variable is increased druing the image programming to the secondary slot.",
+      "range": {
+        "startLine": 433,
+        "startChar": 0,
+        "endLine": 434,
+        "endChar": 48
+      },
+      "revId": "d4c1da1e6bdc5fd6d5cd69b15d845744e85d7f5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
