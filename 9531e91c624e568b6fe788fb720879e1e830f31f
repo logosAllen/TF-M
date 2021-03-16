@@ -164,6 +164,30 @@
       },
       "revId": "9531e91c624e568b6fe788fb720879e1e830f31f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c51301a_1b2779cc",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2021-03-16T04:43:03Z",
+      "side": 1,
+      "message": "CLIENT HANDLE is just a value, it is designed to hide secure information (such as handle instance memory address) from client side. This value is mapped from the handle instance memory address. You can treat it as a \u0027random\u0027 value in a range, and 32 is its minimal value.",
+      "parentUuid": "ad4710cb_04010337",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "9531e91c624e568b6fe788fb720879e1e830f31f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
