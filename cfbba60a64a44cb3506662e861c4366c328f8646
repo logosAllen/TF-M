@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f578196_1db09630",
+        "filename": "lib/fih/inc/fih.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-03-16T18:30:49Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 20,
+        "startChar": 19,
+        "endLine": 20,
+        "endChar": 28
+      },
+      "revId": "cfbba60a64a44cb3506662e861c4366c328f8646",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f823e041_a17ad87e",
+        "filename": "lib/fih/inc/fih.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-03-16T18:30:49Z",
+      "side": 1,
+      "message": "\"neither\" -\u003e \"none\" (Neither implies that there are exactly two)",
+      "range": {
+        "startLine": 39,
+        "startChar": 16,
+        "endLine": 39,
+        "endChar": 23
+      },
+      "revId": "cfbba60a64a44cb3506662e861c4366c328f8646",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf1d034d_ff191a22",
         "filename": "lib/fih/inc/fih.h",
         "patchSetId": 6
@@ -20,6 +66,70 @@
         "endLine": 121,
         "endChar": 15
       },
+      "revId": "cfbba60a64a44cb3506662e861c4366c328f8646",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31290d5a_b9e10006",
+        "filename": "lib/fih/inc/fih.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-03-16T18:30:49Z",
+      "side": 1,
+      "message": "Isn\u0027t this the \"no FI protection\" version? In which case volatile shouldn\u0027t be needed...",
+      "parentUuid": "cf1d034d_ff191a22",
+      "range": {
+        "startLine": 121,
+        "startChar": 8,
+        "endLine": 121,
+        "endChar": 15
+      },
+      "revId": "cfbba60a64a44cb3506662e861c4366c328f8646",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2609bb61_8bc2c87d",
+        "filename": "lib/fih/inc/fih.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-03-16T18:30:49Z",
+      "side": 1,
+      "message": "Isn\u0027t it reasonable for the masks to be equal but the values to be different? I\u0027m surprised that we don\u0027t just return rc1 in this case.\n\"fih_eq(fih_int_encode(1), fih_int_encode(2))\" looks like it it will panic at line 242, which feels a little unreasonable to me.",
+      "range": {
+        "startLine": 241,
+        "startChar": 8,
+        "endLine": 241,
+        "endChar": 18
+      },
+      "revId": "cfbba60a64a44cb3506662e861c4366c328f8646",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d029e01_ad574c43",
+        "filename": "lib/fih/inc/fih.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-03-16T18:30:49Z",
+      "side": 1,
+      "message": "Same here.",
       "revId": "cfbba60a64a44cb3506662e861c4366c328f8646",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
