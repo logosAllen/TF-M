@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "d3639702_ba30a858",
         "filename": "CMakeLists.txt",
@@ -20,10 +21,10 @@
         "endChar": 24
       },
       "revId": "18de77aa9d5104cb43bb52956e1776da4cf9ea87",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "63c15b8d_2568f93c",
         "filename": "CMakeLists.txt",
@@ -44,10 +45,10 @@
         "endChar": 24
       },
       "revId": "18de77aa9d5104cb43bb52956e1776da4cf9ea87",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "20c7763b_2b15926f",
         "filename": "lib/fih/CMakeLists.txt",
@@ -67,10 +68,10 @@
         "endChar": 65
       },
       "revId": "18de77aa9d5104cb43bb52956e1776da4cf9ea87",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "05880dc3_ca4599b5",
         "filename": "lib/fih/CMakeLists.txt",
@@ -91,10 +92,10 @@
         "endChar": 65
       },
       "revId": "18de77aa9d5104cb43bb52956e1776da4cf9ea87",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": false
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "cac9ca65_1ac6d57b",
         "filename": "lib/fih/src/fault_injection_hardening.c",
@@ -114,10 +115,10 @@
         "endChar": 43
       },
       "revId": "18de77aa9d5104cb43bb52956e1776da4cf9ea87",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "08563ed7_f027be96",
         "filename": "lib/fih/src/fault_injection_hardening.c",
@@ -138,8 +139,31 @@
         "endChar": 43
       },
       "revId": "18de77aa9d5104cb43bb52956e1776da4cf9ea87",
-      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda",
-      "unresolved": true
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bf42bcd_ddbccc07",
+        "filename": "lib/fih/src/fault_injection_hardening.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-03-16T13:33:14Z",
+      "side": 1,
+      "message": "I think these actually could be const. under the hood they\u0027re typedefed so that the underlying type is volatile, and const volatile is still unoptimizable",
+      "parentUuid": "08563ed7_f027be96",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 43
+      },
+      "revId": "18de77aa9d5104cb43bb52956e1776da4cf9ea87",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
