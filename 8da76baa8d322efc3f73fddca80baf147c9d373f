@@ -69,6 +69,30 @@
       },
       "revId": "8da76baa8d322efc3f73fddca80baf147c9d373f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99826b45_da323504",
+        "filename": "interface/src/tfm_firmware_update_func_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-16T07:17:38Z",
+      "side": 1,
+      "message": "As long as API definition doesn\u0027t change, the caller of API can be kept no matter how the API implementation varies.\n\nCan you specify which change is required if we enable psa_fuw_set_manifest(), assume we implement the error return in secure side?",
+      "parentUuid": "2261fc71_5acc1268",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 37
+      },
+      "revId": "8da76baa8d322efc3f73fddca80baf147c9d373f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
