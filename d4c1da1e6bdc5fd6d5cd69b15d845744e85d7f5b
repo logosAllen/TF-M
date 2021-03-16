@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4451de5a_eb296626",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-16T09:47:38Z",
+      "side": 1,
+      "message": "If the a image update process is in process, then the hash is based on the downloaded size.\nIf the image is not in a update process, there is not context in the mcuboot_ctx, so the loaded_size is unknown, so then the hash is to cover from image header to protected tlv.",
+      "parentUuid": "69992bdb_06adf7a9",
+      "range": {
+        "startLine": 413,
+        "startChar": 0,
+        "endLine": 418,
+        "endChar": 12
+      },
+      "revId": "d4c1da1e6bdc5fd6d5cd69b15d845744e85d7f5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5882a8c_06460f3d",
         "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
         "patchSetId": 7
@@ -37,6 +61,30 @@
       "writtenOn": "2021-03-16T09:38:12Z",
       "side": 1,
       "message": "I assume this should result the same size like operation in line 417. Why unprotected TLVs are not included here? I assume unprotected TLVs also incuded when the `loaded_size` variable is increased druing the image programming to the secondary slot.",
+      "range": {
+        "startLine": 433,
+        "startChar": 0,
+        "endLine": 434,
+        "endChar": 48
+      },
+      "revId": "d4c1da1e6bdc5fd6d5cd69b15d845744e85d7f5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d4e3f4_e91e360e",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-16T09:47:38Z",
+      "side": 1,
+      "message": "Because if the image is not in a firmware update process, there is no information of how much image data is downloaded. So there is not information of how long the unprotected tlv is.",
+      "parentUuid": "f5882a8c_06460f3d",
       "range": {
         "startLine": 433,
         "startChar": 0,
