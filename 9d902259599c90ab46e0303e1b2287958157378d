@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c2ef4e1e_449a8042",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2021-03-16T12:43:57Z",
+      "side": 1,
+      "message": "I\u0027m not an expert with CMake. When the files are not added to the top section (without $\u003c$\u003cBOOL:${PLATFORM_DUMMY_ATTEST_HAL}\u003e) then build in CI fails. So please help if changes to CMake are needed.",
+      "parentUuid": "f9de4d64_ab89c137",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 53,
+        "endChar": 79
+      },
+      "revId": "9d902259599c90ab46e0303e1b2287958157378d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d05517c_27835b4a",
         "filename": "platform/ext/target/nuvoton/m2354/CMakeLists.txt",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2021-03-16T11:28:29Z",
       "side": 1,
       "message": "Are not these files added in the platform/CMakeLists.txt file?",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 109,
+        "endChar": 57
+      },
+      "revId": "9d902259599c90ab46e0303e1b2287958157378d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "335fa19e_1ee5d008",
+        "filename": "platform/ext/target/nuvoton/m2354/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000193
+      },
+      "writtenOn": "2021-03-16T12:43:57Z",
+      "side": 1,
+      "message": "Again I\u0027m not an expert in CMake. The attest_hal.c was listed here and since now this file is split into 3 files there were added here too. Please help if changes are needed for CMake.",
+      "parentUuid": "9d05517c_27835b4a",
       "range": {
         "startLine": 101,
         "startChar": 8,
