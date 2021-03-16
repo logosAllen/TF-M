@@ -22,6 +22,30 @@
       },
       "revId": "6772450cdae0a447053bf60d55abd88a4bfe761f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e9414cb_7914c53d",
+        "filename": "secure_fw/partitions/tfm_service_list.inc.template",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-03-16T09:31:03Z",
+      "side": 1,
+      "message": "No. FF does not mention FF 1.0 can not have this attribute.\nThis attribute is only accessed in stateless service, it has no meaning in FF1.0 partitions.",
+      "parentUuid": "0a8b4e39_c3c7a5fc",
+      "range": {
+        "startLine": 41,
+        "startChar": 9,
+        "endLine": 41,
+        "endChar": 26
+      },
+      "revId": "6772450cdae0a447053bf60d55abd88a4bfe761f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
