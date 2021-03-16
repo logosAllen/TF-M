@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0543f207_a49ec316",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-03-16T09:22:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6a52c9d6_a45e2088",
+      "revId": "a56ec33d7aaaddab916efdd77117e8044c4f3042",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96a1caa4_b1633ecc",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-03-15T09:47:30Z",
       "side": 1,
       "message": "As this is a required attribute, there should a \"negetive\" branch",
+      "range": {
+        "startLine": 185,
+        "startChar": 20,
+        "endLine": 185,
+        "endChar": 36
+      },
+      "revId": "a56ec33d7aaaddab916efdd77117e8044c4f3042",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11159a7e_1f06ee65",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-03-16T09:22:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "96a1caa4_b1633ecc",
       "range": {
         "startLine": 185,
         "startChar": 20,
@@ -64,6 +106,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20a87f13_44a4e760",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-03-16T09:22:52Z",
+      "side": 1,
+      "message": "Make a list storing stateless services.\nLet element index equals its stateless handle value.",
+      "parentUuid": "7f2c4fd0_bfd86694",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 17
+      },
+      "revId": "a56ec33d7aaaddab916efdd77117e8044c4f3042",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f2e1a49_f450382d",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-03-15T09:47:30Z",
       "side": 1,
       "message": "Don\u0027t see where this is used",
+      "range": {
+        "startLine": 297,
+        "startChar": 13,
+        "endLine": 297,
+        "endChar": 31
+      },
+      "revId": "a56ec33d7aaaddab916efdd77117e8044c4f3042",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "652be0e0_04d40015",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-03-16T09:22:52Z",
+      "side": 1,
+      "message": "Used in a later patch https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/9163/3",
+      "parentUuid": "7f2e1a49_f450382d",
       "range": {
         "startLine": 297,
         "startChar": 13,
