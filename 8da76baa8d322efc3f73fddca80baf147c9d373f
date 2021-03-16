@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05bcad08_761c8e53",
+        "filename": "bl2/src/shared_data.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-16T06:48:48Z",
+      "side": 1,
+      "message": "I\u0027m still thinking over this macro. Probably we still need to improve it a bit.\nIMO, there are some implementation details:\n1. Probably sw_module be explicitly set as uint16_t type. Otherwise, the first several bits can be lost in \u003c\u003c operation, if sw_module can considered as a uint8_t type.\n2. To prevent overflowing, sw_module shall be masked with 0x3FF\n3. claim shall be masked with 0x3F to prevent overlapping with sw_module part.",
+      "range": {
+        "startLine": 16,
+        "startChar": 34,
+        "endLine": 16,
+        "endChar": 43
+      },
+      "revId": "8da76baa8d322efc3f73fddca80baf147c9d373f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad16d0ae_bc5c3abf",
+        "filename": "interface/src/tfm_firmware_update_func_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-16T06:48:48Z",
+      "side": 1,
+      "message": "Alternatively, PSA_ERROR_NOT_SUPPORTED can be returned by FWU secure service. The benefit is that NS part doesn\u0027t need to be updated if psa_fwu_set_manifest() is supported in a new S binary.",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 37
+      },
+      "revId": "8da76baa8d322efc3f73fddca80baf147c9d373f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
