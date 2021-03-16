@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a1db7ea_2281968f",
+        "filename": "platform/ext/target/mps2/an521/spm_hal.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-03-16T15:34:33Z",
+      "side": 1,
+      "message": "I\u0027m not sure entirely duplicating the function is a good idea, since it duplicates a lot of code. Could we instead have one copy of each function with ifdefs inside it? I imagine most of the code will be the same",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 47
+      },
+      "revId": "04451d677925e62bbc8edc213154b50eb37cb210",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
