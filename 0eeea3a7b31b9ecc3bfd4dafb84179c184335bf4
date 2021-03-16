@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c8efdf3_2b2e4d6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-16T10:32:21Z",
+      "side": 1,
+      "message": "Adding typedef leaded to the CI failed .https://ci.trustedfirmware.org/job/tf-m-checkpatch/1329/console\n\"\ninterface/include/psa/update.h:65: WARNING:NEW_TYPEDEFS: do not add new typedefs\ninterface/include/psa/update.h:72: WARNING:NEW_TYPEDEFS: do not add new typedefs\ninterface/include/psa/update.h:78: WARNING:NEW_TYPEDEFS: do not add new typedefs\nsecure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c:33: WARNING:NEW_TYPEDEFS: do not add new typedefs\nsecure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c:38: WARNING:NEW_TYPEDEFS: do not add new typedefs\nsecure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c:21: WARNING:NEW_TYPEDEFS: do not add new typedefs\n\n\"\nI think the typedef is necessary.\n\nIs there any solution to make the CI ignore the typedefs warning?\n",
+      "revId": "0eeea3a7b31b9ecc3bfd4dafb84179c184335bf4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
