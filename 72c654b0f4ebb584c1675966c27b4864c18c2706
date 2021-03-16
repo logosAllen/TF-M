@@ -16,6 +16,29 @@
       "message": "As this change is required for FIH, I could see no problem other than some I have mentioned and acked by others:\n- This would affect the pure software design a bit as it couples FIH with general API definiation.\n\nIt is acceptable at current as we require FIH mitigation features.",
       "revId": "72c654b0f4ebb584c1675966c27b4864c18c2706",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b049c7e_a0d6042e",
+        "filename": "platform/include/tfm_hal_isolation.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-03-16T14:25:49Z",
+      "side": 1,
+      "message": "Is this unused when fih is disabled? Seems like previously it was used.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "72c654b0f4ebb584c1675966c27b4864c18c2706",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
