@@ -166,6 +166,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f19634e_30a3327c",
+        "filename": "lib/fih/inc/fih.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-03-16T13:24:31Z",
+      "side": 1,
+      "message": "I had a good comb through after this, and I think that\u0027s the only change. I like the changes to fih_eq etc, but I do think putting a fih_delay in there again would make sense.",
+      "parentUuid": "9088ca65_9eec9a2c",
+      "range": {
+        "startLine": 166,
+        "startChar": 5,
+        "endLine": 166,
+        "endChar": 14
+      },
+      "revId": "39323e8a492e0359b702e38a6fe91a7b9897ab9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a631e15_d2e20dd3",
@@ -213,6 +237,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77bc49f7_7152545c",
+        "filename": "lib/fih/inc/fih.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-03-16T13:24:31Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s reasonable I think",
+      "parentUuid": "8fe63dfe_ea01341f",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 1
+      },
+      "revId": "39323e8a492e0359b702e38a6fe91a7b9897ab9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cffd298f_0f5c755f",
@@ -250,6 +298,30 @@
       "side": 1,
       "message": "Hmmm, I\u0027m concerned that a compiler may set return value of fih_delay_random() with \"store byte\". It can be nonsense but it won\u0027t wrong to keep it in a trusted firmware.",
       "parentUuid": "cffd298f_0f5c755f",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 3
+      },
+      "revId": "39323e8a492e0359b702e38a6fe91a7b9897ab9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a26f2ced_bcd986ea",
+        "filename": "lib/fih/inc/fih.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-03-16T13:24:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a3a7b857_ea9e37f3",
       "range": {
         "startLine": 177,
         "startChar": 0,
