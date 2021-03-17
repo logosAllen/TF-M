@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fce0a553_79ea2abf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000036
+      },
+      "writtenOn": "2021-03-17T09:28:51Z",
+      "side": 1,
+      "message": "I triggered a subset of configs to verify after this patch merged ,jobs are passing:\nhttps://ci.trustedfirmware.org/view/TF-M/job/tf-m-nightly/457/console\n\nThe regular nightly job will test for more coverage of combinations.",
+      "revId": "28659c498c3bdbbc610959e7518bece5aaf72a19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
