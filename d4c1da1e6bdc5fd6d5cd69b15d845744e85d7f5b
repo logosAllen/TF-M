@@ -141,6 +141,30 @@
       },
       "revId": "d4c1da1e6bdc5fd6d5cd69b15d845744e85d7f5b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d2821e7_c01204de",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-17T02:25:57Z",
+      "side": 1,
+      "message": "Or in the other case when image updata is not in progress, the image hash should not be returned at all. As the image existing in this case has nothing to do with FWU process.\nDoes that make sense?",
+      "parentUuid": "5a28d803_7f05e49e",
+      "range": {
+        "startLine": 433,
+        "startChar": 0,
+        "endLine": 434,
+        "endChar": 48
+      },
+      "revId": "d4c1da1e6bdc5fd6d5cd69b15d845744e85d7f5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
