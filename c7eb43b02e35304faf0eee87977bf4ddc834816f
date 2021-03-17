@@ -51,6 +51,23 @@
       "parentUuid": "e2e4ef31_f4b8e083",
       "revId": "c7eb43b02e35304faf0eee87977bf4ddc834816f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a7ef7fe_52ea6428",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2021-03-17T09:01:16Z",
+      "side": 1,
+      "message": "Looks good. The build failure is due to mbedTLS version inconsistency in CI only.",
+      "revId": "c7eb43b02e35304faf0eee87977bf4ddc834816f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
