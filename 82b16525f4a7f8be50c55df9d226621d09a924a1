@@ -22,6 +22,30 @@
       },
       "revId": "82b16525f4a7f8be50c55df9d226621d09a924a1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8270dada_d7586672",
+        "filename": "secure_fw/spm/cmsis_psa/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-17T02:14:15Z",
+      "side": 1,
+      "message": "I enhance tfm_core_panic() a bit: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/8540/6/secure_fw/spm/ffm/utilities.c#24.\n\nThe tfm_core_panic() resets the system instead of falling in a dead loop. I just make sure that the reboot can be executed.\n\nI intend to define different use cases for FIH_PANIC and other error handling. FIH_PANIC is only called when a suspicious fault injection is caught. I\u0027d prefer to let normal error handler to deal with functionality error.",
+      "parentUuid": "58027c68_9e42ecd3",
+      "range": {
+        "startLine": 90,
+        "startChar": 8,
+        "endLine": 90,
+        "endChar": 22
+      },
+      "revId": "82b16525f4a7f8be50c55df9d226621d09a924a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
