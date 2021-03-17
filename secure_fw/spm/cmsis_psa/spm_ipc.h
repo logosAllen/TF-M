@@ -30,10 +30,27 @@
 #define TFM_CONN_HANDLE_MAX_NUM         16
 
 /* Set a minimum for client handle. Reserve small values for static handle. */
-#define STATIC_HANDLE_VALUE_LIMIT       32
-#define CLIENT_HANDLE_VALUE_MIN         (STATIC_HANDLE_VALUE_LIMIT + 1)
-#define IS_STATIC_HANDLE(h)             ((h) > 0 && \
-                                         (h) <= STATIC_HANDLE_VALUE_LIMIT)
+#define STATIC_HANDLE_NUM_LIMIT         32
+#define CLIENT_HANDLE_VALUE_MIN         (STATIC_HANDLE_NUM_LIMIT + 1)
+
+#define STAIC_HANDLE_IDX_BIT_WIDTH      8
+#define STAIC_HANDLE_IDX_OFFSET         0
+#define STAIC_HANDLE_IDX_MASK \
+    (((1 << STAIC_HANDLE_IDX_BIT_WIDTH) - 1) << STAIC_HANDLE_IDX_OFFSET)
+#define GET_INDEX_FROM_STATIC_HANDLE(handle) \
+    ((handle & STAIC_HANDLE_IDX_MASK) >> STAIC_HANDLE_IDX_OFFSET)
+
+#define STAIC_HANDLE_VER_BIT_WIDTH      16
+#define STAIC_HANDLE_VER_OFFSET         8
+#define STAIC_HANDLE_VER_MASK \
+    (((1 << STAIC_HANDLE_VER_BIT_WIDTH) - 1) << STAIC_HANDLE_VER_OFFSET)
+#define GET_VERSION_FROM_STATIC_HANDLE(handle) \
+    ((handle & STAIC_HANDLE_VER_MASK) >> STAIC_HANDLE_VER_OFFSET)
+
+#define STAIC_HANDLE_INDICATOR_OFFSET   24
+
+#define IS_STATIC_HANDLE(handle) \
+    (handle & (1 << STAIC_HANDLE_INDICATOR_OFFSET))
 
 #define SPM_INVALID_PARTITION_IDX     (~0U)
 
