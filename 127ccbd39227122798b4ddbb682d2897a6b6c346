@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70853cfa_2199e648",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_profile_large.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2021-03-17T14:39:20Z",
+      "side": 1,
+      "message": "This needs updating as per the Mbed TLS 2.25 patch",
+      "range": {
+        "startLine": 853,
+        "startChar": 0,
+        "endLine": 866,
+        "endChar": 52
+      },
+      "revId": "127ccbd39227122798b4ddbb682d2897a6b6c346",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
