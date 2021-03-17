@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45834968_147e801d",
+        "filename": "bl2/src/shared_data.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-17T07:48:45Z",
+      "side": 1,
+      "message": "Any comment on this?",
+      "parentUuid": "05bcad08_761c8e53",
+      "range": {
+        "startLine": 16,
+        "startChar": 34,
+        "endLine": 16,
+        "endChar": 43
+      },
+      "revId": "8da76baa8d322efc3f73fddca80baf147c9d373f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad16d0ae_bc5c3abf",
         "filename": "interface/src/tfm_firmware_update_func_api.c",
         "patchSetId": 11
