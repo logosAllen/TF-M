@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e19d3488_46ce9a45",
+        "filename": "lib/fih/inc/fih.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-17T02:38:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5f578196_1db09630",
+      "range": {
+        "startLine": 20,
+        "startChar": 19,
+        "endLine": 20,
+        "endChar": 28
+      },
+      "revId": "cfbba60a64a44cb3506662e861c4366c328f8646",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f823e041_a17ad87e",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-03-16T18:30:49Z",
       "side": 1,
       "message": "\"neither\" -\u003e \"none\" (Neither implies that there are exactly two)",
+      "range": {
+        "startLine": 39,
+        "startChar": 16,
+        "endLine": 39,
+        "endChar": 23
+      },
+      "revId": "cfbba60a64a44cb3506662e861c4366c328f8646",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a884e9d_9fc97392",
+        "filename": "lib/fih/inc/fih.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-17T02:38:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f823e041_a17ad87e",
       "range": {
         "startLine": 39,
         "startChar": 16,
@@ -96,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "069d43fc_34267975",
+        "filename": "lib/fih/inc/fih.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-17T02:38:02Z",
+      "side": 1,
+      "message": "I guess it does need. The definitions here are used when 1. FIH is enabled but 2. double variable is not enabled.\nSo the const looks still necessary when FIH is required as setting return value as failure is a common mitigation against FI.",
+      "parentUuid": "31290d5a_b9e10006",
+      "range": {
+        "startLine": 121,
+        "startChar": 8,
+        "endLine": 121,
+        "endChar": 15
+      },
+      "revId": "cfbba60a64a44cb3506662e861c4366c328f8646",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2609bb61_8bc2c87d",
         "filename": "lib/fih/inc/fih.h",
         "patchSetId": 6
@@ -119,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d6cdf9b_a16cee8f",
+        "filename": "lib/fih/inc/fih.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-17T02:38:02Z",
+      "side": 1,
+      "message": "Long time no see, Chris.\n\nThe crazy logic here protects x or y from tampering. If x\u0027s value is tampered by FI, it may be caught here unless both x and its masked are tempered accordingly (very rare case).\n\nIt also prevents skipping a single comparison by FI. Performing a duplicate check is a common mitigation against FI.",
+      "parentUuid": "2609bb61_8bc2c87d",
+      "range": {
+        "startLine": 241,
+        "startChar": 8,
+        "endLine": 241,
+        "endChar": 18
+      },
+      "revId": "cfbba60a64a44cb3506662e861c4366c328f8646",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d029e01_ad574c43",
         "filename": "lib/fih/inc/fih.h",
         "patchSetId": 6
@@ -130,6 +226,24 @@
       "writtenOn": "2021-03-16T18:30:49Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "cfbba60a64a44cb3506662e861c4366c328f8646",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67155f1b_1189586a",
+        "filename": "lib/fih/inc/fih.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-17T02:38:02Z",
+      "side": 1,
+      "message": "Same answer ;)",
+      "parentUuid": "3d029e01_ad574c43",
       "revId": "cfbba60a64a44cb3506662e861c4366c328f8646",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
