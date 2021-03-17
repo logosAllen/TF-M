@@ -117,6 +117,30 @@
       },
       "revId": "d4c1da1e6bdc5fd6d5cd69b15d845744e85d7f5b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a28d803_7f05e49e",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-17T02:18:57Z",
+      "side": 1,
+      "message": "OK, I will add the comment.\nDuring the FWU process, it calculates the hash based on the whole downloaded image no matter the image is from header to unprotected TLV or from header to padding area. It is up to the user whether put the image from header to unprotected area or from header to padding area when creating an OTA job on the server.\n\nIn the other case when image update is not in progress, FWU partition has no information about the size of the image downloaded or the size of the unprotected TLV area. The only information is the size from header to protected TLV. So I used this size. In this case, I have no idea on what purpose this hash can be used for. As the psa_fwu_query should get the image hash, so I fill the hash field.",
+      "parentUuid": "77377d38_b0906176",
+      "range": {
+        "startLine": 433,
+        "startChar": 0,
+        "endLine": 434,
+        "endChar": 48
+      },
+      "revId": "d4c1da1e6bdc5fd6d5cd69b15d845744e85d7f5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
