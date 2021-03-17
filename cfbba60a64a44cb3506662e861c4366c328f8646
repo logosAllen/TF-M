@@ -166,6 +166,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dff81d5_0ecd4847",
+        "filename": "lib/fih/inc/fih.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-03-17T20:30:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "069d43fc_34267975",
+      "range": {
+        "startLine": 121,
+        "startChar": 8,
+        "endLine": 121,
+        "endChar": 15
+      },
+      "revId": "cfbba60a64a44cb3506662e861c4366c328f8646",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2609bb61_8bc2c87d",
@@ -203,6 +227,30 @@
       "side": 1,
       "message": "Long time no see, Chris.\n\nThe crazy logic here protects x or y from tampering. If x\u0027s value is tampered by FI, it may be caught here unless both x and its masked are tempered accordingly (very rare case).\n\nIt also prevents skipping a single comparison by FI. Performing a duplicate check is a common mitigation against FI.",
       "parentUuid": "2609bb61_8bc2c87d",
+      "range": {
+        "startLine": 241,
+        "startChar": 8,
+        "endLine": 241,
+        "endChar": 18
+      },
+      "revId": "cfbba60a64a44cb3506662e861c4366c328f8646",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "809ce595_9e5ca640",
+        "filename": "lib/fih/inc/fih.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-03-17T20:30:59Z",
+      "side": 1,
+      "message": "Yes, but in this case it gives odd results. Maybe the name of the function should change? I feel like there\u0027s an implicit assumption that once-upon-a-time the two values being tested were known to be the same, so it\u0027s more like \"fih_has_changed(old, new)\". I do feel that \"fih_eq(fih_int_encode(1), fih_int_encode(2))\" is a reasonable thing to do, like \"1 \u003d\u003d 2\"...\n\nI can\u0027t use this to test the return value of a function, for example, can I? \"if (fih_eq(fih_retval, FIH_SUCCESS))...\" because the \"not equal\" case will panic rather than going into my error handling code.",
+      "parentUuid": "8d6cdf9b_a16cee8f",
       "range": {
         "startLine": 241,
         "startChar": 8,
