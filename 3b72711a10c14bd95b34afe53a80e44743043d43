@@ -67,6 +67,40 @@
       "message": "Thanks for the updates, Öyvind, it looks good to me now. (Still room for future enhancement, looking at how more \"elaborative\" the Zephyr fault error handling is :)).",
       "revId": "3b72711a10c14bd95b34afe53a80e44743043d43",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f81fbad3_80b4f883",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-03-17T08:38:03Z",
+      "side": 1,
+      "message": "Left one minor comment about doc-improvement in the struct definition for the exception info.\n\nKevin, David, Andrzej, I \u0027d appreciate if you could take a look here, so this gets in for the 1.3 release.",
+      "revId": "3b72711a10c14bd95b34afe53a80e44743043d43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39c91d58_152032eb",
+        "filename": "secure_fw/spm/cmsis_psa/exception_info.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000429
+      },
+      "writtenOn": "2021-03-17T08:38:03Z",
+      "side": 1,
+      "message": "Just a note, this is really _only_ the basic exception frame, i.e. does not consider extended frame(s) due to FPU, for example.\nMaybe deserves a comment.",
+      "revId": "3b72711a10c14bd95b34afe53a80e44743043d43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
