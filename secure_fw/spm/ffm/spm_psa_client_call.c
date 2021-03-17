@@ -15,6 +15,8 @@
 #include "tfm_nspm.h"
 #include "ffm/spm_error_base.h"
 
+#define GET_STATELESS_SERVICE(index)    stateless_service_ref[index].p_service
+
 extern struct stateless_service_tracking_t stateless_service_ref[];
 
 uint32_t tfm_spm_client_psa_framework_version(void)
@@ -132,6 +134,8 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle, int32_t type,
     struct tfm_msg_body_t *msg;
     int i, j;
     int32_t client_id;
+    uint32_t version;
+    uint32_t index;
 
     /* It is a PROGRAMMER ERROR if in_len + out_len > PSA_MAX_IOVEC. */
     if ((in_num > PSA_MAX_IOVEC) ||
@@ -148,7 +152,12 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle, int32_t type,
 
     /* Allocate space from handle pool for static handle. */
     if (IS_STATIC_HANDLE(handle)) {
-        service = stateless_service_ref[(uint32_t)handle-1].p_service;
+        index = GET_INDEX_FROM_STATIC_HANDLE(handle) - 1;
+        service = GET_STATELESS_SERVICE(index);
+        version = GET_VERSION_FROM_STATIC_HANDLE(handle);
+        if (tfm_spm_check_client_version(service, version) != SPM_SUCCESS) {
+            TFM_PROGRAMMER_ERROR(ns_caller, PSA_ERROR_PROGRAMMER_ERROR);
+        }
         conn_handle = tfm_spm_create_conn_handle(service, client_id);
         if (!conn_handle) {
             TFM_PROGRAMMER_ERROR(ns_caller, PSA_ERROR_CONNECTION_BUSY);
