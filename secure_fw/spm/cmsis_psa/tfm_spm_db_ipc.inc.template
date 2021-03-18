@@ -248,7 +248,7 @@ static struct partition_t partition_list [] =
 };
 
 struct spm_partition_db_t g_spm_partition_db = {
-    .partition_count = sizeof(partition_list) / sizeof(partition_list[0]),
+    .partition_count = ARRAY_SIZE(partition_list),
     .partitions = partition_list,
 };
 

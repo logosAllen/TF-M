@@ -10,8 +10,6 @@
 #include "psa/crypto.h"
 #include "tfm_ns_interface.h"
 
-#define ARRAY_SIZE(arr) (sizeof(arr)/sizeof(arr[0]))
-
 #define API_DISPATCH(sfn_name, sfn_id)                               \
         tfm_ns_interface_dispatch((veneer_fn)tfm_##sfn_name##_veneer,\
         (uint32_t)in_vec, ARRAY_SIZE(in_vec),                        \

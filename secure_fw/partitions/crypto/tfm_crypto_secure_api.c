@@ -12,8 +12,6 @@
 #include "psa_manifest/sid.h"
 #endif
 
-#define ARRAY_SIZE(arr) (sizeof(arr)/sizeof(arr[0]))
-
 #ifdef TFM_PSA_API
 #include "psa/client.h"
 
