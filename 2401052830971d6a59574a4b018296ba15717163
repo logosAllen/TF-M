@@ -22,6 +22,30 @@
       },
       "revId": "2401052830971d6a59574a4b018296ba15717163",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ef0b673_3f83d8ef",
+        "filename": "secure_fw/spm/ffm/spm_psa_client_call.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-03-18T06:39:59Z",
+      "side": 1,
+      "message": "It is done in line #255 tfm_spm_fill_msg(), by \"msg-\u003emsg.rhandle \u003d tfm_spm_get_rhandle(service, conn_handle)\".",
+      "parentUuid": "e437100c_c004d443",
+      "range": {
+        "startLine": 150,
+        "startChar": 21,
+        "endLine": 150,
+        "endChar": 28
+      },
+      "revId": "2401052830971d6a59574a4b018296ba15717163",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
