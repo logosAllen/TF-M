@@ -287,6 +287,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "544b3931_dada7086",
+        "filename": "lib/fih/inc/fih.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2021-03-18T04:14:29Z",
+      "side": 1,
+      "message": "rc1 !\u003d rc2 tries to catch FIH error, instead of comparing the two input parameters.\n\nThe fih_int is constructed as {val, val ^ MASK}.\nThe val may be tampered by injecting fault when val is read or write.\nTherefore, fih_eq()/fih_not_eq() check both val and val ^ MASK.\nIn theory, for {x, x ^ MASK} and {y, y ^ MASK}, either\n(x \u003d\u003d y) \u0026\u0026 (x ^ MASK \u003d\u003d y ^ MASK)\nor (x !\u003d y) \u0026\u0026 (x ^ MASK !\u003d y ^ MASK)\n\nrc1 !\u003d r2 means the comparison between x and y, is different from the result between x^MASK and y ^ MASK. It may imply that one or more of those 4 values have been tampered, probably by a FI. Thus, FIH_PANIC is called to trap this FI error.",
+      "parentUuid": "78aa4c8d_ac14d22f",
+      "range": {
+        "startLine": 241,
+        "startChar": 8,
+        "endLine": 241,
+        "endChar": 18
+      },
+      "revId": "cfbba60a64a44cb3506662e861c4366c328f8646",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d029e01_ad574c43",
         "filename": "lib/fih/inc/fih.h",
         "patchSetId": 6
