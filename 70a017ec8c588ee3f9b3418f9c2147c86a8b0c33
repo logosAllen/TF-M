@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44cc8fd9_5fb9268c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-03-18T08:43:03Z",
+      "side": 1,
+      "message": "Ack. You can talk to Raef later I think he thought about how to use the test script on real HW.",
+      "parentUuid": "db1e6a34_7cae5c2e",
+      "revId": "70a017ec8c588ee3f9b3418f9c2147c86a8b0c33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0b5210f_f5e7aaa5",
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "Yes",
       "parentUuid": "b0b5210f_f5e7aaa5",
+      "range": {
+        "startLine": 8,
+        "startChar": 2,
+        "endLine": 8,
+        "endChar": 41
+      },
+      "revId": "70a017ec8c588ee3f9b3418f9c2147c86a8b0c33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4398702f_e5bdf9a8",
+        "filename": "platform/ext/target/mps2/an521/config.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-03-18T08:43:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "809eeabe_2acf3256",
       "range": {
         "startLine": 8,
         "startChar": 2,
