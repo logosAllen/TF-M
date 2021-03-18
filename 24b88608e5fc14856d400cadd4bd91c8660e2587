@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "805cd69c_c1f7225d",
+        "filename": "secure_fw/spm/cmsis_func/main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-03-18T08:38:49Z",
+      "side": 1,
+      "message": "Okay, it is up to the SPM maintainer to approve it.",
+      "parentUuid": "138c570c_a56ea96e",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 31
+      },
+      "revId": "24b88608e5fc14856d400cadd4bd91c8660e2587",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c2c289a_4c617512",
         "filename": "secure_fw/spm/cmsis_func/main.c",
         "patchSetId": 8
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I haven\u0027t enable FIH on Musca-B1.\n\nInstead, I implement FIH delay as HALs and leave it to platforms to directly init and configure the TRNG hardware, without dependency on other software modules. The software setting up TRNG also requires proper isolation and may be vulnerable to FI.\nTherefore, I think it is a more straightforward way to let platform to handle it directly, to get rid of the circular dpendency.",
       "parentUuid": "3c2c289a_4c617512",
+      "range": {
+        "startLine": 151,
+        "startChar": 3,
+        "endLine": 151,
+        "endChar": 21
+      },
+      "revId": "24b88608e5fc14856d400cadd4bd91c8660e2587",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33be7296_5501b3a8",
+        "filename": "secure_fw/spm/cmsis_func/main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2021-03-18T08:38:49Z",
+      "side": 1,
+      "message": "Ack. However this works on Musca-B1 with MCUboot. The CC312 provides a TRNG which can be configured by its driver. Might put an item to the backlog to implement it on Musca-B1.",
+      "parentUuid": "fe25afa5_c25f5d31",
       "range": {
         "startLine": 151,
         "startChar": 3,
