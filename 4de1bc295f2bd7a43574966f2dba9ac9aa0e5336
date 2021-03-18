@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a61bbf9d_f1d37100",
+        "filename": "secure_fw/partitions/psa_proxy/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-03-18T07:19:13Z",
+      "side": 1,
+      "message": "Don\u0027t think this is necessary because this partition is not going to be on the secure enclave which serve through \"proxy\"",
+      "range": {
+        "startLine": 56,
+        "startChar": 31,
+        "endLine": 56,
+        "endChar": 61
+      },
+      "revId": "4de1bc295f2bd7a43574966f2dba9ac9aa0e5336",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cb70a49_9c99aeca",
+        "filename": "secure_fw/partitions/tfm_ffm11_partition/tfm_ffm11_partition.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-03-18T07:19:13Z",
+      "side": 1,
+      "message": "Needs to check how many bytes read.",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 16
+      },
+      "revId": "4de1bc295f2bd7a43574966f2dba9ac9aa0e5336",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d02c71a6_fa1db22a",
+        "filename": "secure_fw/partitions/tfm_ffm11_partition/tfm_ffm11_partition.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-03-18T07:19:13Z",
+      "side": 1,
+      "message": "Why only SERVICE1 here.",
+      "range": {
+        "startLine": 60,
+        "startChar": 22,
+        "endLine": 60,
+        "endChar": 47
+      },
+      "revId": "4de1bc295f2bd7a43574966f2dba9ac9aa0e5336",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e99b9111_9871bc83",
+        "filename": "secure_fw/partitions/tfm_ffm11_partition/tfm_ffm11_partition.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-03-18T07:19:13Z",
+      "side": 1,
+      "message": "I don\u0027t see the NS interface?",
+      "range": {
+        "startLine": 19,
+        "startChar": 28,
+        "endLine": 19,
+        "endChar": 32
+      },
+      "revId": "4de1bc295f2bd7a43574966f2dba9ac9aa0e5336",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
