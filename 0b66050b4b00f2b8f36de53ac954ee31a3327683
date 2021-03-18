@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8adaeeda_4bb2df53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-18T07:46:28Z",
+      "side": 1,
+      "message": ". Mannual Test summary:\n   ).Single image update:\n     . IPC mode isolation level 1 full image updating with AWS Cloud\n     . IPC mode isolation level 2 full image updating with AWS Cloud\n     . IPC mode isolation level 3 full image updating with AWS Cloud\n   ). Multiple image update:\n     . IPC mode isolation level 1 secure image updating with AWS Cloud\n     . IPC mode isolation level 2 nonsecure image updating with AWS Cloud\n     . IPC mode isolation level 3 secure image updating with AWS Cloud ",
+      "revId": "0b66050b4b00f2b8f36de53ac954ee31a3327683",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
