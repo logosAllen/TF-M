@@ -335,6 +335,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce15d7cd_a34e07a7",
+        "filename": "lib/fih/inc/fih.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2021-03-18T17:16:37Z",
+      "side": 1,
+      "message": "What I was missing is that the \"msk\" element isn\u0027t the mask, it\u0027s the combination of the value and the mask.",
+      "parentUuid": "9b7787ff_6081a85b",
+      "range": {
+        "startLine": 241,
+        "startChar": 8,
+        "endLine": 241,
+        "endChar": 18
+      },
+      "revId": "cfbba60a64a44cb3506662e861c4366c328f8646",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d029e01_ad574c43",
         "filename": "lib/fih/inc/fih.h",
         "patchSetId": 6
