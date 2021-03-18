@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2e547b9_ed58b35d",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-18T09:38:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ece2fdac_031368f3",
+      "range": {
+        "startLine": 312,
+        "startChar": 33,
+        "endLine": 312,
+        "endChar": 43
+      },
+      "revId": "bee912fa87e40a0d8c84f905f85eee7159e5c7a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29f46efd_42690a48",
@@ -87,6 +111,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9fd6489_a5ad01ac",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-18T09:38:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cd72c9cb_86ca84b5",
+      "range": {
+        "startLine": 424,
+        "startChar": 44,
+        "endLine": 424,
+        "endChar": 47
+      },
+      "revId": "bee912fa87e40a0d8c84f905f85eee7159e5c7a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9de27bc_b57157a8",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-18T09:38:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "29f46efd_42690a48",
+      "range": {
+        "startLine": 424,
+        "startChar": 17,
+        "endLine": 424,
+        "endChar": 19
+      },
+      "revId": "bee912fa87e40a0d8c84f905f85eee7159e5c7a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96c8673f_3c25bc5d",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-03-18T09:05:26Z",
       "side": 1,
       "message": "remove",
+      "range": {
+        "startLine": 425,
+        "startChar": 14,
+        "endLine": 425,
+        "endChar": 17
+      },
+      "revId": "bee912fa87e40a0d8c84f905f85eee7159e5c7a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4f24643_89e807f9",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-18T09:38:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "96c8673f_3c25bc5d",
       "range": {
         "startLine": 425,
         "startChar": 14,
@@ -133,6 +229,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7010b7d_645cc283",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-18T09:38:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "034d5793_5fa0359c",
+      "range": {
+        "startLine": 427,
+        "startChar": 35,
+        "endLine": 428,
+        "endChar": 47
+      },
+      "revId": "bee912fa87e40a0d8c84f905f85eee7159e5c7a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd1deb60_ac0ce57c",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-03-18T09:05:26Z",
       "side": 1,
       "message": "till the end of the protected TLV area.",
+      "range": {
+        "startLine": 429,
+        "startChar": 66,
+        "endLine": 430,
+        "endChar": 25
+      },
+      "revId": "bee912fa87e40a0d8c84f905f85eee7159e5c7a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cba1325b_9d129e07",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2021-03-18T09:38:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fd1deb60_ac0ce57c",
       "range": {
         "startLine": 429,
         "startChar": 66,
