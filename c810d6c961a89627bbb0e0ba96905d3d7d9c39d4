@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe45abd0_e33d5b39",
+        "filename": "secure_fw/partitions/tfm_service_list.inc.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-03-18T03:40:14Z",
+      "side": 1,
+      "message": "Add some comments that the p_service field will be populated when spm_init.",
+      "revId": "c810d6c961a89627bbb0e0ba96905d3d7d9c39d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86091ebe_445d26b2",
+        "filename": "secure_fw/partitions/tfm_service_list.inc.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-03-18T03:40:14Z",
+      "side": 1,
+      "message": "Let\u0027s give it a meaningful name, e.g. service.",
+      "range": {
+        "startLine": 96,
+        "startChar": 11,
+        "endLine": 96,
+        "endChar": 12
+      },
+      "revId": "c810d6c961a89627bbb0e0ba96905d3d7d9c39d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89a3d816_890555ca",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2021-03-18T03:40:14Z",
+      "side": 1,
+      "message": "Add some comments this loop is to populate the p_service in stateless_service_ref.",
+      "revId": "c810d6c961a89627bbb0e0ba96905d3d7d9c39d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
