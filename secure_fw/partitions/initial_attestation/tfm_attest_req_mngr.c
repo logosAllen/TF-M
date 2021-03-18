@@ -17,7 +17,8 @@
 #include "region_defs.h"
 
 #define ECC_P256_PUBLIC_KEY_SIZE PSA_KEY_EXPORT_ECC_PUBLIC_KEY_MAX_SIZE(256)
-#define IOVEC_LEN(x) (sizeof(x)/sizeof(x[0]))
+#define ARRAY_SIZE(arr) (sizeof(arr)/sizeof(arr[0]))
+#define IOVEC_LEN(x) ARRAY_SIZE(x)
 
 typedef psa_status_t (*attest_func_t)(const psa_msg_t *msg);
 

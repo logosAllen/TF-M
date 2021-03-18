@@ -15,7 +15,8 @@
 #endif
 #include <string.h>
 
-#define IOVEC_LEN(x) (sizeof(x)/sizeof(x[0]))
+#define ARRAY_SIZE(arr) (sizeof(arr)/sizeof(arr[0]))
+#define IOVEC_LEN(x) ARRAY_SIZE(x)
 
 psa_status_t
 psa_initial_attest_get_token(const uint8_t *auth_challenge,

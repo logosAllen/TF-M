@@ -10,7 +10,8 @@
 #include "tfm_ns_interface.h"
 #include "tfm_veneers.h"
 
-#define IOVEC_LEN(x) (uint32_t)(sizeof(x)/sizeof(x[0]))
+#define ARRAY_SIZE(arr) (sizeof(arr)/sizeof(arr[0]))
+#define IOVEC_LEN(x) (uint32_t)ARRAY_SIZE(x)
 
 psa_status_t psa_ps_set(psa_storage_uid_t uid,
                         size_t data_length,

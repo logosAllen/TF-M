@@ -15,7 +15,8 @@
 #include "tfm_veneers.h"
 #endif
 
-#define IOVEC_LEN(x) (sizeof(x)/sizeof(x[0]))
+#define ARRAY_SIZE(arr) (sizeof(arr)/sizeof(arr[0]))
+#define IOVEC_LEN(x) ARRAY_SIZE(x)
 
 psa_status_t psa_its_set(psa_storage_uid_t uid,
                          size_t data_length,
