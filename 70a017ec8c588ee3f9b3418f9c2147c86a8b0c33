@@ -54,6 +54,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c01549f2_ff753ba5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2021-03-18T14:22:32Z",
+      "side": 1,
+      "message": "As I recall, the main issue with this is that the musca_b1 seems to ignore resets given by debuggers. Or at least, it ignores resets given by pyocd, which is the most reasonable gdb-compatible debugger I\u0027ve found so far. Otherwise, I think it\u0027s only minor changes to the testing script to run it on real hardware",
+      "parentUuid": "44cc8fd9_5fb9268c",
+      "revId": "70a017ec8c588ee3f9b3418f9c2147c86a8b0c33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0b5210f_f5e7aaa5",
