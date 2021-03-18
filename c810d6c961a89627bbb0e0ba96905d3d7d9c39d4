@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c6d4391_90e3fb6d",
+        "filename": "secure_fw/partitions/tfm_service_list.inc.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-03-18T08:42:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fe45abd0_e33d5b39",
+      "revId": "c810d6c961a89627bbb0e0ba96905d3d7d9c39d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86091ebe_445d26b2",
@@ -41,6 +59,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7175d3e7_9e8034c0",
+        "filename": "secure_fw/partitions/tfm_service_list.inc.template",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-03-18T08:42:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "86091ebe_445d26b2",
+      "range": {
+        "startLine": 96,
+        "startChar": 11,
+        "endLine": 96,
+        "endChar": 12
+      },
+      "revId": "c810d6c961a89627bbb0e0ba96905d3d7d9c39d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89a3d816_890555ca",
@@ -54,6 +96,24 @@
       "writtenOn": "2021-03-18T03:40:14Z",
       "side": 1,
       "message": "Add some comments this loop is to populate the p_service in stateless_service_ref.",
+      "revId": "c810d6c961a89627bbb0e0ba96905d3d7d9c39d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c287cab_6482f139",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-03-18T08:42:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "89a3d816_890555ca",
       "revId": "c810d6c961a89627bbb0e0ba96905d3d7d9c39d4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
