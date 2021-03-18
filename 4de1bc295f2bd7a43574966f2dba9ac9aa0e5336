@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65db8bf8_39f53148",
+        "filename": "secure_fw/partitions/psa_proxy/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-03-18T09:23:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a61bbf9d_f1d37100",
+      "range": {
+        "startLine": 56,
+        "startChar": 31,
+        "endLine": 56,
+        "endChar": 61
+      },
+      "revId": "4de1bc295f2bd7a43574966f2dba9ac9aa0e5336",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cb70a49_9c99aeca",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-03-18T07:19:13Z",
       "side": 1,
       "message": "Needs to check how many bytes read.",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 16
+      },
+      "revId": "4de1bc295f2bd7a43574966f2dba9ac9aa0e5336",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b72542b_3d9862b1",
+        "filename": "secure_fw/partitions/tfm_ffm11_partition/tfm_ffm11_partition.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-03-18T09:23:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6cb70a49_9c99aeca",
       "range": {
         "startLine": 38,
         "startChar": 8,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "272f4332_7c577489",
+        "filename": "secure_fw/partitions/tfm_ffm11_partition/tfm_ffm11_partition.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-03-18T09:23:58Z",
+      "side": 1,
+      "message": "Other services not used now.",
+      "parentUuid": "d02c71a6_fa1db22a",
+      "range": {
+        "startLine": 60,
+        "startChar": 22,
+        "endLine": 60,
+        "endChar": 47
+      },
+      "revId": "4de1bc295f2bd7a43574966f2dba9ac9aa0e5336",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e99b9111_9871bc83",
@@ -93,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d51f202_5429dc70",
+        "filename": "secure_fw/partitions/tfm_ffm11_partition/tfm_ffm11_partition.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-03-18T09:23:58Z",
+      "side": 1,
+      "message": "NS calls psa_call() directly.",
+      "parentUuid": "e99b9111_9871bc83",
+      "range": {
+        "startLine": 19,
+        "startChar": 28,
+        "endLine": 19,
+        "endChar": 32
+      },
+      "revId": "4de1bc295f2bd7a43574966f2dba9ac9aa0e5336",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9b8e726_a0a6645c",
@@ -106,6 +202,30 @@
       "writtenOn": "2021-03-18T07:38:43Z",
       "side": 1,
       "message": "Dev api does not take handle as parameters.\nBesides, your secure test case is not calling serving via this API.\nNeither does the non-secure test.\nEither remove this API or add valid API for both secure and non-secure.",
+      "range": {
+        "startLine": 11,
+        "startChar": 51,
+        "endLine": 11,
+        "endChar": 57
+      },
+      "revId": "4de1bc295f2bd7a43574966f2dba9ac9aa0e5336",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "290744ef_ab838558",
+        "filename": "secure_fw/partitions/tfm_ffm11_partition/tfm_ffm11_partition_secure_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000069
+      },
+      "writtenOn": "2021-03-18T09:23:58Z",
+      "side": 1,
+      "message": "Remove this.",
+      "parentUuid": "a9b8e726_a0a6645c",
       "range": {
         "startLine": 11,
         "startChar": 51,
