@@ -5,12 +5,11 @@
  *
  */
 
+#include "array.h"
 #include "tfm_veneers.h"
 #include "tfm_crypto_defs.h"
 #include "psa/crypto.h"
 #include "tfm_ns_interface.h"
-
-#define ARRAY_SIZE(arr) (sizeof(arr)/sizeof(arr[0]))
 
 #define API_DISPATCH(sfn_name, sfn_id)                               \
         tfm_ns_interface_dispatch((veneer_fn)tfm_##sfn_name##_veneer,\
